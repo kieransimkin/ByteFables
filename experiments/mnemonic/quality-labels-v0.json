@@ -1,0 +1,1022 @@
+{
+  "schema": "BFL-quality-labels/0",
+  "description": "Illustrative, AI-authored ratings for training a preliminary sentence quality proxy. Not human recall or independent preference labels.",
+  "criteria": [
+    "cool",
+    "absurd",
+    "diligent",
+    "vivid",
+    "coherent",
+    "rhythm"
+  ],
+  "rows": [
+    {
+      "group": "kitchen-personification",
+      "split": "train",
+      "text": "Jealous kettles interrogated bewildered penguins.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "kitchen-personification",
+      "split": "train",
+      "text": "Bored toasters applauded nervous judges.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 3,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "kitchen-personification",
+      "split": "train",
+      "text": "Angry spoons sued astonished chefs.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "kitchen-personification",
+      "split": "train",
+      "text": "Kettles kettles kettles applauded kettles.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 2,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 0,
+        "rhythm": 0
+      }
+    },
+    {
+      "group": "office",
+      "split": "train",
+      "text": "Careful auditors verified signed ledgers before filing invoices.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "office",
+      "split": "train",
+      "text": "Archivists methodically catalogued confidential records.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 2
+      }
+    },
+    {
+      "group": "office",
+      "split": "train",
+      "text": "Clerks sorted papers.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 2,
+        "vivid": 1,
+        "coherent": 4,
+        "rhythm": 2
+      }
+    },
+    {
+      "group": "office",
+      "split": "train",
+      "text": "Invoices meticulously drank administrators.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 3,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 1,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "wilderness",
+      "split": "train",
+      "text": "Silver wolves stalked shadows beneath ancient pines.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 1,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "wilderness",
+      "split": "train",
+      "text": "Restless ravens circled crimson cliffs.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "wilderness",
+      "split": "train",
+      "text": "Weary hikers crossed icy mountains.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 1,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "wilderness",
+      "split": "train",
+      "text": "Animals went somewhere.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 0,
+        "coherent": 3,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "laboratory",
+      "split": "train",
+      "text": "Technicians calibrated precision instruments before recording measurements.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "laboratory",
+      "split": "train",
+      "text": "Chemists carefully weighed sealed samples.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "laboratory",
+      "split": "train",
+      "text": "Scientists checked things.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 1,
+        "vivid": 0,
+        "coherent": 3,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "laboratory",
+      "split": "train",
+      "text": "Samples repaired furious scientists.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 3,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 1,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "space",
+      "split": "train",
+      "text": "Violet comets illuminated abandoned cities.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 1,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "space",
+      "split": "train",
+      "text": "Lonely astronauts discovered glowing ruins.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 1,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "space",
+      "split": "train",
+      "text": "Pilots crossed distant islands.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 1,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 2
+      }
+    },
+    {
+      "group": "space",
+      "split": "train",
+      "text": "Astronauts did things.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 0,
+        "coherent": 3,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "animal-comedy",
+      "split": "train",
+      "text": "Penguins prosecuted pirates.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "animal-comedy",
+      "split": "train",
+      "text": "Nervous otters hypnotised pompous llamas.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "animal-comedy",
+      "split": "train",
+      "text": "Pandas danced.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 2,
+        "diligent": 0,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 2
+      }
+    },
+    {
+      "group": "animal-comedy",
+      "split": "train",
+      "text": "Penguins purple therefore.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 1,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 0,
+        "rhythm": 0
+      }
+    },
+    {
+      "group": "building",
+      "split": "train",
+      "text": "Builders carefully measured beams before securing brackets.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "building",
+      "split": "train",
+      "text": "Welders inspected damaged joints.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "building",
+      "split": "train",
+      "text": "Workers moved objects.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 1,
+        "vivid": 1,
+        "coherent": 3,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "building",
+      "split": "train",
+      "text": "Beams inspected confused paperwork.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 3,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 1,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "weather",
+      "split": "train",
+      "text": "Crimson lightning shattered frozen towers.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 1,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "weather",
+      "split": "train",
+      "text": "Storms battered ancient bridges.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 3,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "weather",
+      "split": "train",
+      "text": "Winds moved clouds.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 2
+      }
+    },
+    {
+      "group": "weather",
+      "split": "train",
+      "text": "Storms stormed storms stormily.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 2,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 1,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "wordplay",
+      "split": "train",
+      "text": "Mischievous mirrors mocked miserable magicians.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "wordplay",
+      "split": "train",
+      "text": "Proud pumpkins pestered perplexed pirates.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "wordplay",
+      "split": "train",
+      "text": "Bashful books blushed.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 3,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "wordplay",
+      "split": "train",
+      "text": "Blue blue blue blue.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 0,
+        "rhythm": 0
+      }
+    },
+    {
+      "group": "logistics",
+      "split": "train",
+      "text": "Couriers checked labelled packages before loading crates.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "logistics",
+      "split": "train",
+      "text": "Packers systematically counted sealed cartons.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "logistics",
+      "split": "train",
+      "text": "Drivers drove.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 0,
+        "coherent": 3,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "logistics",
+      "split": "train",
+      "text": "Packages interrogated deliveries carelessly.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 3,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 1,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "surreal",
+      "split": "train",
+      "text": "Silent shadows swallowed silver stars.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 3,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "surreal",
+      "split": "train",
+      "text": "Curious wardrobes challenged angry ghosts.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "surreal",
+      "split": "train",
+      "text": "Windows whispered secrets.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 3,
+        "absurd": 3,
+        "diligent": 0,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "surreal",
+      "split": "train",
+      "text": "Shadows folders measured bananas.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 2,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 0,
+        "rhythm": 0
+      }
+    },
+    {
+      "group": "safety",
+      "split": "train",
+      "text": "Rescuers inspected protective harnesses before testing ropes.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "safety",
+      "split": "train",
+      "text": "Firefighters promptly checked emergency equipment.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 2
+      }
+    },
+    {
+      "group": "safety",
+      "split": "train",
+      "text": "Guards looked.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 1,
+        "vivid": 0,
+        "coherent": 3,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "safety",
+      "split": "train",
+      "text": "Harnesses tested timid alarms.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 2,
+        "diligent": 1,
+        "vivid": 1,
+        "coherent": 1,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "seaside",
+      "split": "train",
+      "text": "Golden waves engulfed ancient harbours.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "seaside",
+      "split": "train",
+      "text": "Fearless divers discovered hidden reefs.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 3,
+        "absurd": 0,
+        "diligent": 1,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "seaside",
+      "split": "train",
+      "text": "Sailors saw water.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 4,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "seaside",
+      "split": "train",
+      "text": "Waves waves saw waves.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 0,
+        "rhythm": 0
+      }
+    },
+    {
+      "group": "mechanical-comedy",
+      "split": "holdout",
+      "text": "Grumpy bicycles lectured astonished dentists.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "mechanical-comedy",
+      "split": "holdout",
+      "text": "Nervous radios recruited bewildered robots.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 3,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "mechanical-comedy",
+      "split": "holdout",
+      "text": "Chairs fell.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 4,
+        "rhythm": 2
+      }
+    },
+    {
+      "group": "mechanical-comedy",
+      "split": "holdout",
+      "text": "Radios radios radios radios.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 0,
+        "coherent": 0,
+        "rhythm": 0
+      }
+    },
+    {
+      "group": "finance",
+      "split": "holdout",
+      "text": "Precise accountants compared revised statements before approving claims.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "finance",
+      "split": "holdout",
+      "text": "Bankers carefully reviewed official vouchers.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "finance",
+      "split": "holdout",
+      "text": "People checked things.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 1,
+        "vivid": 0,
+        "coherent": 3,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "finance",
+      "split": "holdout",
+      "text": "Vouchers swallowed impatient bankers.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 3,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 2,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "mountain-night",
+      "split": "holdout",
+      "text": "Glowing meteors scattered over midnight mountains.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 1,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "mountain-night",
+      "split": "holdout",
+      "text": "Wild eagles circled distant glaciers.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 3,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "mountain-night",
+      "split": "holdout",
+      "text": "Travellers walked.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 4,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "mountain-night",
+      "split": "holdout",
+      "text": "Mountains eaten clearly clocks.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 2,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 0,
+        "rhythm": 0
+      }
+    },
+    {
+      "group": "clinical",
+      "split": "holdout",
+      "text": "Clinicians thoroughly examined labelled specimens.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 2,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 3
+      }
+    },
+    {
+      "group": "clinical",
+      "split": "holdout",
+      "text": "Pharmacists verified measured preparations.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 0,
+        "diligent": 4,
+        "vivid": 2,
+        "coherent": 4,
+        "rhythm": 2
+      }
+    },
+    {
+      "group": "clinical",
+      "split": "holdout",
+      "text": "Doctors worked.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 1,
+        "vivid": 0,
+        "coherent": 3,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "clinical",
+      "split": "holdout",
+      "text": "Specimens winked at angry registers.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 3,
+        "diligent": 0,
+        "vivid": 2,
+        "coherent": 2,
+        "rhythm": 1
+      }
+    },
+    {
+      "group": "sound-patterns",
+      "split": "holdout",
+      "text": "Silly socks startled sleepy seals.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 4,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "sound-patterns",
+      "split": "holdout",
+      "text": "Silver sparks shattered silent shutters.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 4,
+        "absurd": 1,
+        "diligent": 0,
+        "vivid": 4,
+        "coherent": 4,
+        "rhythm": 4
+      }
+    },
+    {
+      "group": "sound-patterns",
+      "split": "holdout",
+      "text": "Socks startled.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 1,
+        "absurd": 2,
+        "diligent": 0,
+        "vivid": 1,
+        "coherent": 2,
+        "rhythm": 2
+      }
+    },
+    {
+      "group": "sound-patterns",
+      "split": "holdout",
+      "text": "Socks socks socks socks.",
+      "source": "assistant-authored-illustrative-v0",
+      "ratings": {
+        "cool": 0,
+        "absurd": 0,
+        "diligent": 0,
+        "vivid": 0,
+        "coherent": 0,
+        "rhythm": 0
+      }
+    }
+  ]
+}
