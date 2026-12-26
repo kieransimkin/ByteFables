@@ -1,0 +1,59 @@
+name: Frozen Compact23 qualification
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/qualify-compact23.mjs'
+      - '.github/workflows/mnemonic-compact23-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "${{ matrix.shard < 10 && '20' || '22' }}"
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/qualify-compact23.mjs shard frozen-input qualification ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact23-shard-${{ matrix.shard }}
+          path: qualification/
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    if: always()
+    needs: qualify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: compact23-shard-*
+          path: qualification-shards
+      - run: node experiments/mnemonic/qualify-compact23.mjs aggregate qualification-shards qualification-summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact23-qualification-summary
+          path: qualification-summary/
+          if-no-files-found: error
+          retention-days: 90
