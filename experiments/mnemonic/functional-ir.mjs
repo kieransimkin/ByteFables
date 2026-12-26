@@ -1,5 +1,6 @@
 // BFL/0: pure, first-order, explicitly typed functional language.
 // Candidate ASTs are data, never evaluated as JavaScript or shell code.
+import { fallingFactorial, rankDistinct, unrankDistinct } from './distinct-permutation.mjs';
 export class CandidateFault extends Error {
   constructor(code,message){super(message);this.name='CandidateFault';this.code=code;}
 }
@@ -87,7 +88,11 @@ export const SIGNATURES=Object.freeze({
   storyExactCapacity:[['text','nat'],'nat'],storyExactRank:[['text','nat','text'],opt('nat')],
   storyExactUnrank:[['text','nat','nat'],opt('text')],
   textWords:[['text'],'nat'],textSplit:[['text','text'],list('text')],
-  textListLength:[[list('text')],'nat'],textListSlice:[[list('text'),'nat','nat'],list('text')]
+  textListLength:[[list('text')],'nat'],textListSlice:[[list('text'),'nat','nat'],list('text')],
+  natListLength:[[list('nat')],'nat'],natListSlice:[[list('nat'),'nat','nat'],list('nat')],
+  natListConcat:[[list('nat'),list('nat')],list('nat')],
+  permutationCapacity:[['nat','nat'],'nat'],permutationUnrank:[['nat','nat','nat'],opt(list('nat'))],
+  permutationRank:[['nat',list('nat')],opt('nat')]
 });
 for(const [args,result] of Object.values(SIGNATURES)){Object.freeze(args);if(Array.isArray(result))Object.freeze(result);}
 function index(n,max){return n>BigInt(max)?max:Number(n);}
@@ -125,8 +130,18 @@ function primValue(name,a,L,host,spend){
       if(parts.length>L.items)fail('resource','Split list too long');
       return Object.freeze(parts);
     }
-    case 'textListLength':return BigInt(x.length);
-    case 'textListSlice':{spend(x.length);return Object.freeze(x.slice(index(y,x.length),index(y+z,x.length)));}
+    case 'textListLength':case 'natListLength':return BigInt(x.length);
+    case 'textListSlice':case 'natListSlice':{spend(x.length);return Object.freeze(x.slice(index(y,x.length),index(y+z,x.length)));}
+    case 'natListConcat':{spend(x.length+y.length);if(x.length+y.length>L.items)fail('resource','List length exceeded');return Object.freeze([...x,...y]);}
+    case 'permutationCapacity':case 'permutationUnrank':case 'permutationRank':{
+      const options={maxBits:L.natBits,maxItems:Math.min(1024,L.items),spend};
+      try{
+        if(name==='permutationRank'){const r=rankDistinct(x,y,options);return r===null?none():some(r);}
+        if(y>BigInt(options.maxItems))fail('resource','Permutation length exceeded');
+        if(name==='permutationCapacity')return fallingFactorial(x,Number(y),options);
+        const r=unrankDistinct(x,Number(y),z,options);return r===null?none():some(Object.freeze(r));
+      }catch(e){if(e instanceof RangeError)fail('resource',e.message);throw e;}
+    }
     case 'storyCapacity':case 'storyRank':case 'storyUnrank':
     case 'storyExactCapacity':case 'storyExactRank':case 'storyExactUnrank':return host.story(name,a,spend);
     default:return fail('type','Unknown primitive '+name);

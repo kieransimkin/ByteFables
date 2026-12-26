@@ -90,6 +90,8 @@ jobs:
           node experiments/mnemonic/export-quality-vocabulary.mjs | python experiments/mnemonic/semantic_embeddings.py > semantic-embeddings.json
           node experiments/mnemonic/benchmark-semantic-quality.mjs semantic-embeddings.json semantic-reward-model.json > semantic-quality-evaluation.json
           cat semantic-quality-evaluation.json
+      - name: Compare distinct-sentence and dense-grammar founders
+        run: node experiments/mnemonic/benchmark-distinct-density.mjs semantic-embeddings.json > distinct-density-evaluation.json && cat distinct-density-evaluation.json
       - name: Run matched semantic and surface evolutionary pilots
         run: node experiments/mnemonic/pilot-semantic-evolution.mjs semantic-embeddings.json semantic-evolution-pilot.json
       - name: Compare deterministic serial and parallel evolution
@@ -107,4 +109,5 @@ jobs:
             semantic-reward-model.json
             semantic-quality-evaluation.json
             semantic-evolution-pilot.json
+            distinct-density-evaluation.json
           if-no-files-found: error

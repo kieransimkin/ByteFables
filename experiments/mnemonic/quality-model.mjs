@@ -110,11 +110,29 @@ export function predictQuality(model,text){
 export function scoreStory(model,text){
  const sentences=text.split('. ').map(s=>s.endsWith('.')?s:s+'.').filter(s=>s.trim().length>1);
  if(!sentences.length)throw Error('No sentences to score');
- const score=Object.fromEntries(CRITERIA.map(k=>[k,0]));
- for(const s of sentences){const q=predictQuality(model,s);for(const k of CRITERIA)score[k]+=q[k]/sentences.length;}
- // A separate transparent story-level diagnostic, not a training target.
+ const rawScores=Object.fromEntries(CRITERIA.map(k=>[k,0]));
+ const unique=new Set(),bigrams=new Set();let single=0,adjacent=0,bigramCount=0,repeatedBigrams=0,previous=null;
+ for(const s of sentences){
+  const ws=tokens(s),key=ws.join(' '),q=predictQuality(model,s);
+  for(const k of CRITERIA)rawScores[k]+=q[k]/sentences.length;
+  unique.add(key);if(ws.length<2)single++;
+  if(key===previous)adjacent++;previous=key;
+  // Only count within-sentence bigrams, not artificial boundary pairs.
+  for(let i=1;i<ws.length;i++){
+   const bg=ws[i-1]+' '+ws[i];bigramCount++;if(bigrams.has(bg))repeatedBigrams++;bigrams.add(bg);
+  }
+ }
+ const duplicateSentenceFraction=1-unique.size/sentences.length,oneWordFraction=single/sentences.length;
+ const repeatedBigramFraction=repeatedBigrams/Math.max(1,bigramCount);
+ // Explicit research penalty, not a learned measure of memory. Recurring
+ // characters are allowed; exact sentence repetition and fragments reduce
+ // the score. Bigram repetition is discounted more gently.
+ const storyQualityFactor=(1-duplicateSentenceFraction)*(1-oneWordFraction)*(1-0.5*repeatedBigramFraction);
+ const score=Object.fromEntries(CRITERIA.map(k=>[k,rawScores[k]*storyQualityFactor]));
  const words=tokens(text);
- return {...score,repeatFraction:(words.length-new Set(words).size)/Math.max(1,words.length),sentences:sentences.length};
+ return {...score,rawScores,storyQualityFactor,duplicateSentenceFraction,oneWordFraction,repeatedBigramFraction,
+  adjacentRepeatFraction:adjacent/Math.max(1,sentences.length-1),
+  repeatFraction:(words.length-new Set(words).size)/Math.max(1,words.length),sentences:sentences.length};
 }
 export function objectiveValue(scores,objective){
  if(objective==='compact')return 0;

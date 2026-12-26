@@ -4,6 +4,7 @@ import { canonicalJSON, DEFAULT_LIMITS } from './functional-ir.mjs';
 import { compileGenome, SIZES } from './functional-genome.mjs';
 import { makeSeed, MAPPINGS } from './functional-seeds.mjs';
 import { founderCatalogue } from './functional-founders.mjs';
+import { fallingFactorial } from './distinct-permutation.mjs';
 const programKey=p=>canonicalJSON(p);
 const unproved=reason=>({status:'unproved',reason});
 const caveat='Mathematical inverse construction only; not an independent proof of interpreter resources, memory quality or secret-backup security';
@@ -15,7 +16,7 @@ function knownPatterns(){
    const g=makeSeed({mapping,checkBytes});
    found.set(programKey(g.program),{family:'global-band',mapping,checkBytes});
   }
-  for(const row of founderCatalogue().filter(r=>['exact-length','chunked','full-radix'].includes(r.family))){
+  for(const row of founderCatalogue().filter(r=>['exact-length','chunked','full-radix','distinct-blocks'].includes(r.family))){
    const g=row.build();
    const blockBytes=row.id.endsWith('-chunk-three')?3:row.id.endsWith('-chunk-four')?4:null;
    found.set(programKey(g.program),{family:row.family,checkBytes:4,blockBytes});
@@ -62,17 +63,19 @@ export function verifyConstruction(genome){
    if(bound.capacity<limit||sizes.some(s=>s.blocks>DEFAULT_LIMITS.items||s.blocks*bound.maxChars>DEFAULT_LIMITS.textChars))return unproved('Chunk bounds exceeded');
    return verified(pattern,'power-of-two-sentence-blocks+canonical-padding',{blockBytes:k,sizes,maxWords:Math.max(...sizes.map(s=>s.maxWords))});
   }
-  if(pattern.family==='full-radix'){
+  if(pattern.family==='full-radix'||pattern.family==='distinct-blocks'){
    const w=c.run('blockWords',[]).value,bound=c.exactBounds('story',w),radix=bound.capacity,used=new Set(),sizes=[];
    if(radix<2n)return unproved('Sentence radix below two');
    for(const size of SIZES){
     const digits=c.run('digitsFor',[BigInt(size)]).value;
     if(digits<1n||digits>1024n||used.has(digits)||c.run('sizeFor',[digits]).value!==BigInt(size))return unproved('Overlapping or invalid radix widths');
-    const capacity=radix**digits,words=digits*w;
-    if(capacity<target(size)||words>1024n||digits>BigInt(DEFAULT_LIMITS.items)||!safe({maxChars:Number(digits)*bound.maxChars},capacity))return unproved('Radix schedule capacity or resource bound exceeded');
+    const distinct=pattern.family==='distinct-blocks';
+    const capacity=distinct?fallingFactorial(radix,Number(digits)):radix**digits,words=digits*w;
+    const arithmetic=distinct?capacity*target(size)+capacity:capacity;
+    if(capacity<target(size)||words>1024n||digits>BigInt(DEFAULT_LIMITS.items)||!safe({maxChars:Number(digits)*bound.maxChars},arithmetic))return unproved('Radix schedule capacity or resource bound exceeded');
     used.add(digits);sizes.push({size,digits:Number(digits),maxWords:Number(words),capacity:capacity.toString(),frameCount:target(size).toString()});
    }
-   return verified(pattern,'full-radix-positional-sentence-blocks',{radix:radix.toString(),blockWords:Number(w),sizes,maxWords:Math.max(...sizes.map(s=>s.maxWords))});
+   return verified(pattern,pattern.family==='distinct-blocks'?'distinct-sentence-partial-permutation+spread':'full-radix-positional-sentence-blocks',{radix:radix.toString(),blockWords:Number(w),sizes,maxWords:Math.max(...sizes.map(s=>s.maxWords))});
   }
   return unproved('Unknown construction');
  }catch(e){return unproved(String(e.message).slice(0,200));}

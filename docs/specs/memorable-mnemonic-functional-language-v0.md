@@ -63,3 +63,7 @@ The construction recogniser matches the exact checked seed program (including bo
 The BFL/0 interpreter also supports storyExactCapacity(story, W), storyExactRank(story, W, text), storyExactUnrank(story, W, rank). W is an exact positive word count bounded by 1024; capacity is D(0,W). Rank/unrank use the same canonical language order restricted to that length, subtracting the cumulative counts of earlier lengths. Return none outside the exact length/rank domain. Additional pure textWords, textSplit, textListLength and textListSlice primitives support recursively composed block encoders. textWords counts space-delimited fields (empty text is zero), textSplit uses a nonempty literal delimiter, textListSlice clamps start and length. Lists are immutable. Existing program semantics and published BFM0/BFM1 mappings are unchanged.
 
 See [founding population and learned quality](memorable-mnemonic-founders-v0.md) for the new executable seed families, classifier training and multi-objective selection. These new constructions have proof sketches, but the original construction recogniser does not yet certify arbitrary fixed-length/chunked programs.
+
+## Additive partial-permutation primitives
+
+See [distinct-sentence codes](memorable-mnemonic-distinct-density-v0.md) for exact ordered sampling without replacement, its BFL primitive contracts, reversible framing, proof-by-construction checks and whole-story quality diagnostics. No previous primitive's semantics are changed.
