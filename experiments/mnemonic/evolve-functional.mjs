@@ -9,6 +9,8 @@ import { verifyConstruction } from './functional-certificate.mjs';
 import { founderCatalogue } from './functional-founders.mjs';
 import { trainDefaultQuality, scoreGenomeQuality } from './quality-fitness.mjs';
 import { OBJECTIVES } from './quality-model.mjs';
+import { LEXICAL_OBJECTIVES,validateLexicalEvidence } from './lexical-fitness.mjs';
+import { corpusFounders } from './corpus-source-packs.mjs';
 import { evaluateGenome } from './candidate-evaluation.mjs';
 import { LANGUAGE_POLICIES, mutateReferenceLanguage } from './grammar-language-policy.mjs';
 export function randomSource(seed){
@@ -111,7 +113,6 @@ function select(pop,size){
 }
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const isDigest=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
-const FAMILIES=Object.freeze([...new Set(founderCatalogue().map(r=>r.family))]);
 const MAX_GENERATIONS=10000;
 const MAX_ARCHIVE=700000;
 const MAX_NICHES=2;
@@ -125,7 +126,12 @@ function configFor({seed=12345,population=12,samples=1,mode='all',objectives=['c
 function compactEntry(x){return {genome:x.genome,genes:x.genes,operator:x.operator,family:x.family,founderId:x.founderId,parents:x.parents,digest:x.report.id};}
 export function createEvolutionSession(options={}){
  const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction,languagePolicy}=config;
- const training=options.qualityTraining??trainDefaultQuality(),modelDigest=digest(JSON.stringify(training.model));
+ const training=copy(options.qualityTraining??trainDefaultQuality()),modelDigest=digest(JSON.stringify(training.model));
+ const table=training.model.lexicalEvidence??null,pack=training.model.corpusPacks??null;
+ if(goals.some(k=>LEXICAL_OBJECTIVES.includes(k))&&!table)throw Error('Lexical objectives require --lexical-evidence');
+ if(table)validateLexicalEvidence(table);
+ if(goals.includes('sensory')&&!Object.values(table.words).some(r=>r.sensory!==null))throw Error('Sensory objective requires actual sensory evidence');
+ const catalogue=[...founderCatalogue(),...corpusFounders(pack)],FAMILIES=[...new Set(catalogue.map(r=>r.family))];
  const resume=options.resume??null;
  const fixtures=syntheticFixtures(samples,seed^0x51f15e),holdout=syntheticFixtures(samples,seed^0x8f1d);
  const rand=randomSource(resume?.randomState??seed),archive=new Set(),rejections=Object.create(null),history=[],founders=[];
@@ -172,7 +178,7 @@ export function createEvolutionSession(options={}){
  if(resume){
   if(resume.schema!=='BFL-checkpoint/1'||canonicalJSON(resume.config)!==canonicalJSON(config)||resume.modelDigest!==modelDigest||!Number.isInteger(resume.randomState)||resume.randomState<0||resume.randomState>0xffffffff||!Number.isInteger(resume.generation)||resume.generation<0||resume.generation>MAX_GENERATIONS||!Number.isSafeInteger(resume.attempts)||resume.attempts<0)throw Error('Checkpoint configuration/model mismatch or invalid state');
   if(!Array.isArray(resume.archive)||resume.archive.length>MAX_ARCHIVE||resume.archive.some(x=>!isDigest(x))||new Set(resume.archive).size!==resume.archive.length||resume.attempts<resume.archive.length)throw Error('Invalid checkpoint archive');
-  if(!Array.isArray(resume.population)||resume.population.length>Math.max(population,founderCatalogue().length)||!Array.isArray(resume.niches)||resume.niches.length>FAMILIES.length*MAX_NICHES||!Array.isArray(resume.history)||resume.history.length!==resume.generation||!Array.isArray(resume.founders)||resume.founders.length>founderCatalogue().length||!resume.rejections||typeof resume.rejections!=='object'||Array.isArray(resume.rejections)||Object.values(resume.rejections).some(n=>!Number.isSafeInteger(n)||n<0))throw Error('Invalid checkpoint records');
+  if(!Array.isArray(resume.population)||resume.population.length>Math.max(population,catalogue.length)||!Array.isArray(resume.niches)||resume.niches.length>FAMILIES.length*MAX_NICHES||!Array.isArray(resume.history)||resume.history.length!==resume.generation||!Array.isArray(resume.founders)||resume.founders.length>catalogue.length||!resume.rejections||typeof resume.rejections!=='object'||Array.isArray(resume.rejections)||Object.values(resume.rejections).some(n=>!Number.isSafeInteger(n)||n<0))throw Error('Invalid checkpoint records');
   generation=resume.generation;attempts=resume.attempts;resume.archive.forEach(x=>archive.add(x));
   Object.assign(rejections,resume.rejections);history.push(...copy(resume.history));founders.push(...copy(resume.founders));
   const validated=new Map();
@@ -193,7 +199,7 @@ export function createEvolutionSession(options={}){
   pop=resume.population.map(restore);niches=resume.niches.map(restore);
   if(distinct(pop).length!==pop.length||distinct(niches).length!==niches.length||FAMILIES.some(f=>niches.filter(x=>x.family===f).length>MAX_NICHES))throw Error('Duplicate or oversized checkpoint population');
  }else{
-  for(const row of founderCatalogue())if(mode==='all'||row.mode===mode)assess(row.build,row.genes,'founder',row.family,row.id);
+  for(const row of catalogue)if(mode==='all'||row.mode===mode)assess(row.build,row.genes,'founder',row.family,row.id);
   updateNiches(pop);
  }
  function requireIdle(){if(failed)throw Error('Session failed; resume from the last committed checkpoint');if(busy)throw Error('Generation evaluation in progress');}
@@ -218,7 +224,7 @@ export function createEvolutionSession(options={}){
    else if(op===3)enqueue(()=>typedCrossover(a.genome,b.genome,rand),null,'typed-crossover',a.family,null,ids);
    else if(op===4)enqueue(()=>growAST(a.genome,rand),null,'expression-growth',a.family,null,ids);
    else if(op===5)enqueue(()=>growFunction(a.genome,rand),null,'function-growth',a.family,null,ids);
-   else if(op===6)enqueue(()=>languagePolicy==='reference'?mutateReferenceLanguage(a.genome,rand):mutateStructure(a.genome,rand),null,languagePolicy==='reference'?'reference-language-mutation':'structure-mutation',a.family,null,ids);
+   else if(op===6)enqueue(()=>languagePolicy==='reference'?mutateReferenceLanguage(a.genome,rand,pack):mutateStructure(a.genome,rand),null,languagePolicy==='reference'?'reference-language-mutation':'structure-mutation',a.family,null,ids);
    else if(op===7)enqueue(()=>crossoverResources(a.genome,b.genome,rand),null,'resource-crossover',a.family,null,ids);
    else enqueue(()=>mutateStoryStructure(a.genome,rand),null,'story-structure-mutation',a.family,null,ids);
   }

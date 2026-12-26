@@ -12,6 +12,12 @@ on:
       - 'experiments/mnemonic/reviewed-source.mjs'
       - 'experiments/mnemonic/audit_reviewed_source.py'
       - 'experiments/mnemonic/benchmark-reviewed-source.mjs'
+      - 'experiments/mnemonic/build_corpus_packs.py'
+      - 'experiments/mnemonic/export-corpus-source.mjs'
+      - 'experiments/mnemonic/corpus-source-packs.mjs'
+      - 'experiments/mnemonic/lexical-fitness.mjs'
+      - 'experiments/mnemonic/benchmark-corpus-packs.mjs'
+      - 'experiments/mnemonic/pilot-corpus-objectives.mjs'
       - '.github/workflows/mnemonic-source-research.yml'
   workflow_dispatch:
 permissions:
@@ -85,6 +91,19 @@ jobs:
           python experiments/mnemonic/audit_reviewed_source.py experiments/mnemonic/source-review-v1.json source-proposals.jsonl > source-review-audit.json
           node experiments/mnemonic/benchmark-reviewed-source.mjs > reviewed-source-evaluation.json
           cat reviewed-source-evaluation.json
+      - name: Build and evaluate constrained corpus source packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          node experiments/mnemonic/export-corpus-source.mjs > corpus-source.json
+          args=()
+          if [[ -n "${LANCASTER_FILE:-}" ]]; then args+=(--norms "$LANCASTER_FILE"); fi
+          python experiments/mnemonic/build_corpus_packs.py --proposals source-proposals.jsonl --source corpus-source.json "${args[@]}" --packs corpus-packs.json --evidence lexical-evidence.json > corpus-pack-build.json
+          cat corpus-pack-build.json
+          node experiments/mnemonic/benchmark-corpus-packs.mjs corpus-packs.json lexical-evidence.json > corpus-pack-evaluation.json
+          cat corpus-pack-evaluation.json
+      - name: Evolve with direct lexical evidence objectives
+        run: node experiments/mnemonic/pilot-corpus-objectives.mjs corpus-packs.json lexical-evidence.json corpus-objective-pilot.json
       - name: Record research source attribution
         run: |
           cp docs/specs/memorable-mnemonic-source-research-v0.md source-attribution.md
@@ -102,4 +121,10 @@ jobs:
             source-review-audit.json
             reviewed-source-evaluation.json
             wordfreq-upstream-attribution.txt
+            corpus-source.json
+            corpus-packs.json
+            lexical-evidence.json
+            corpus-pack-build.json
+            corpus-pack-evaluation.json
+            corpus-objective-pilot.json
           if-no-files-found: error
