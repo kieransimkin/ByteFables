@@ -17,14 +17,14 @@ export function compileCountedGrammar(id,spec){
     const seen=new Set();
     const edges=n.edges.map(e=>{
       if(!Object.hasOwn(raw,e.to)||!Array.isArray(e.words)||!e.words.length||e.words.length>65536)throw Error("Invalid edge at "+name);
-      const key=JSON.stringify(e.words);
-      let shared=interned.get(key);
-      const words=shared?.words??[...e.words];
-      for(const w of e.words){
+      const words=[...e.words];
+      for(const w of words){
         if(typeof w!=="string"||! /^[a-z]{1,64}$/.test(w))throw Error("Invalid token at "+name);
         if(seen.has(w))throw Error("Overlapping outgoing token "+w+" at "+name);
         seen.add(w);
       }
+      const key=JSON.stringify(words);
+      let shared=interned.get(key);
       if(!shared){shared={words,index:new Map(words.map((w,i)=>[w,i]))};interned.set(key,shared);}
       return {to:e.to,...shared};
     });
