@@ -2,6 +2,7 @@
 // Labels 0..4; sigmoid regression predicts ordinal quality / 4. Not calibrated
 // probability, objective truth, human preference, or a measured recall rate.
 import { lexicalAnnotations } from './conditional-profiles.mjs';
+import { validateSemanticEmbeddings, semanticFeatures } from './semantic-quality-features.mjs';
 export const CRITERIA=Object.freeze(['cool','absurd','diligent','vivid','coherent','rhythm']);
 export const OBJECTIVES=Object.freeze(['compact',...CRITERIA,'balanced']);
 const lexical=new Map();
@@ -14,7 +15,7 @@ const procedural=new Set(('carefully methodically consistently diligently system
 const commonConnectors=new Set(['before','after','beneath','over','at','through','into','near','with','and']);
 const tokens=s=>s.toLowerCase().match(/[a-z]+/g)??[];
 function syllableProxy(w){return Math.max(1,(w.replace(/e$/,'').match(/[aeiouy]+/g)??[]).length);}
-export function qualityFeatures(text){
+export function qualityFeatures(text,semantic=null){
  const words=tokens(text),n=words.length||1,set=new Set(words),f=Object.create(null);
  const has=(w,p)=>[...(lexical.get(w)??[])].some(t=>p(t));
  const frac=pred=>words.filter(pred).length/n;
@@ -43,6 +44,7 @@ export function qualityFeatures(text){
  f.repeatedBigram/=Math.max(1,words.length-1);
  // Lexical evidence, not a hand-written output classification.
  for(const w of set)f['word:'+w]=1/Math.sqrt(n);
+ if(semantic)Object.assign(f,semanticFeatures(semantic,text));
  return f;
 }
 export function validateLabels(dataset){
@@ -61,11 +63,12 @@ export function validateLabels(dataset){
 const sigmoid=x=>1/(1+Math.exp(-Math.max(-40,Math.min(40,x))));
 function dot(weights,features){let sum=0;for(let i=0;i<weights.length;i++)sum+=weights[i]*features[i];return sum;}
 function vector(f,keys){return keys.map(k=>f[k]??0);}
-export function trainQuality(dataset,{epochs=600,learningRate=0.5,l2=0.015}={}){
+export function trainQuality(dataset,{epochs=600,learningRate=0.5,l2=0.015,semantic=null}={}){
  const counts=validateLabels(dataset);
+ if(semantic)semantic=JSON.parse(JSON.stringify(validateSemanticEmbeddings(semantic)));
  if(!Number.isSafeInteger(epochs)||epochs<1||epochs>2000||!Number.isFinite(learningRate)||learningRate<=0||learningRate>1||!Number.isFinite(l2)||l2<0||l2>1)throw Error('Invalid training options');
  const train=dataset.rows.filter(r=>r.split==='train'),holdout=dataset.rows.filter(r=>r.split==='holdout');
- const fs=train.map(r=>qualityFeatures(r.text)),freq=new Map();
+ const fs=train.map(r=>qualityFeatures(r.text,semantic)),freq=new Map();
  for(const f of fs)for(const k of Object.keys(f))freq.set(k,(freq.get(k)??0)+1);
  const keys=[...freq.keys()].filter(k=>!k.startsWith('word:')||freq.get(k)>=2).sort();
  const X=fs.map(f=>vector(f,keys)),weights={};
@@ -82,6 +85,7 @@ export function trainQuality(dataset,{epochs=600,learningRate=0.5,l2=0.015}={}){
   weights[k]=w;
  }
  const model={schema:'BFL-quality-model/0',criteria:[...CRITERIA],keys,weights,training:{epochs,learningRate,l2,counts}};
+ if(semantic)model.semantic=semantic;
  const evaluation={};
  for(const k of CRITERIA){
   const prior=train.reduce((sum,r)=>sum+r.ratings[k]/4,0)/train.length;
@@ -99,7 +103,7 @@ export function trainQuality(dataset,{epochs=600,learningRate=0.5,l2=0.015}={}){
 }
 export function predictQuality(model,text){
  if(model?.schema!=='BFL-quality-model/0'||typeof text!=='string')throw Error('Invalid quality model/input');
- const x=vector(qualityFeatures(text),model.keys),result={};
+ const x=vector(qualityFeatures(text,model.semantic??null),model.keys),result={};
  for(const k of CRITERIA)result[k]=sigmoid(dot(model.weights[k],x));
  return result;
 }
