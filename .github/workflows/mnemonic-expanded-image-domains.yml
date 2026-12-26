@@ -5,6 +5,12 @@ on:
       - 'experiments/mnemonic/compound-image-policy-v1.json'
       - 'experiments/mnemonic/build_compound_images.py'
       - 'experiments/mnemonic/benchmark-compact-density.mjs'
+      - 'experiments/mnemonic/grammar-language-policy.mjs'
+      - 'experiments/mnemonic/grammar-minimization.mjs'
+      - 'experiments/mnemonic/mixed-word-layout.mjs'
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'experiments/mnemonic/functional-genome.mjs'
+      - 'experiments/mnemonic/genome-archive.mjs'
       - '.github/workflows/mnemonic-expanded-image-domains.yml'
   workflow_dispatch:
     inputs:
