@@ -6,6 +6,7 @@ on:
       - 'experiments/mnemonic/compact23-recall-design.mjs'
       - 'experiments/mnemonic/compact23-recall-expanded.mjs'
       - 'experiments/mnemonic/compact23-recall-tipping.mjs'
+      - 'experiments/mnemonic/compact23-recall-tipping-calibration.mjs'
       - 'experiments/mnemonic/compact23-recall-blocks.mjs'
       - 'experiments/mnemonic/compact23-recall-expanded-study.mjs'
       - 'experiments/mnemonic/compact23-recall-allocate.mjs'
@@ -13,11 +14,13 @@ on:
       - 'tests/mnemonic-compact23-recall-design.test.mjs'
       - 'tests/mnemonic-compact23-recall-expanded.test.mjs'
       - 'tests/mnemonic-compact23-recall-tipping.test.mjs'
+      - 'tests/mnemonic-compact23-recall-tipping-calibration.test.mjs'
       - 'tests/mnemonic-compact23-recall-expanded-study.test.mjs'
       - 'tests/mnemonic-compact23-recall-allocate.test.mjs'
       - 'docs/specs/memorable-mnemonic-compact23-recall-power-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-expanded-design-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-missingness-tipping-point-v1.md'
+      - 'docs/specs/memorable-mnemonic-compact23-tipping-calibration-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-preregistration-draft-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-participant-information-draft-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-consent-draft-v1.md'
@@ -27,6 +30,7 @@ on:
       - 'docs/research-paper/manuscript.md'
       - 'docs/research-paper/compact23-expanded-recall-sensitivity-v1.json'
       - 'docs/research-paper/compact23-recall-missingness-sensitivity-v1.json'
+      - 'docs/research-paper/compact23-recall-tipping-calibration-v1.json'
       - '.github/workflows/mnemonic-compact23-recall.yml'
   workflow_dispatch:
 permissions:
@@ -35,13 +39,13 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs tests/mnemonic-compact23-recall-tipping.test.mjs tests/mnemonic-compact23-recall-expanded-study.test.mjs tests/mnemonic-compact23-recall-allocate.test.mjs
+      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs tests/mnemonic-compact23-recall-tipping.test.mjs tests/mnemonic-compact23-recall-expanded-study.test.mjs tests/mnemonic-compact23-recall-allocate.test.mjs tests/mnemonic-compact23-recall-tipping-calibration.test.mjs
       - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 200 --seed 20261226 --out recall-design-smoke.json
       - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 100 --seed 20261228 --out recall-expanded-smoke.json
       - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 1500 --seed 20261228 --out recall-expanded-sensitivity.json
@@ -123,4 +127,11 @@ jobs:
           assert.equal(recall.items.length,8);
           assert.ok(recall.items.every(x=>!('text' in x)&&!('codec' in x)&&!('payload' in x)));
           NODE
+      - run: node experiments/mnemonic/compact23-recall-tipping-calibration.mjs --replications 2000 --imputations 30 --cohorts 48 --seed 20261231 --out recall-tipping-calibration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-recall-tipping-calibration
+          path: recall-tipping-calibration.json
+          if-no-files-found: error
+          retention-days: 90
       # Do not upload the learning packets, allocation manifest, or researcher-only key.
