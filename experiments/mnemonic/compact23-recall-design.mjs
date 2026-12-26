@@ -90,7 +90,8 @@ export function simulateScenario(options={}){
  assert.ok(cfg.alpha>0&&cfg.alpha<0.2);
  const rng=rngFor(cfg.seed),maxC=Math.max(...cfg.cohortCounts);
  const targets=new Set(cfg.cohortCounts),stats=new Map();
- for(const n of cfg.cohortCounts)stats.set(n,{successes:cfg.margins.map(()=>0),meanDelta:0,complete:0,observedCohorts:0});
+ const formsByCohort=Array.from({length:maxC},(_,cohort)=>assignments(cohort));
+ for(const n of cfg.cohortCounts)stats.set(n,{successes:cfg.margins.map(()=>0),meanDelta:0,complete:0});
  for(let rep=0;rep<cfg.replications;rep++){
   const deltas=[];
   let completeTotal=0;
@@ -98,7 +99,7 @@ export function simulateScenario(options={}){
    const itemEffects=Array.from({length:4},()=>normal(rng)*cfg.itemLogitSd);
    const cohortShift=normal(rng)*cfg.cohortTreatmentSd;
    const paired=[];
-   for(const form of assignments(cohort)){
+   for(const form of formsByCohort[cohort]){
     if(rng()<cfg.attrition)continue;
     const ability=normal(rng)*cfg.participantLogitSd;
     const personalShift=normal(rng)*cfg.participantTreatmentSd;
@@ -121,7 +122,6 @@ export function simulateScenario(options={}){
     const usable=deltas.filter(Number.isFinite);
     row.meanDelta+=usable.length?mean(usable):0;
     row.complete+=completeTotal;
-    row.observedCohorts+=usable.length;
    }
   }
  }
