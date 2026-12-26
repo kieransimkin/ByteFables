@@ -94,3 +94,29 @@ test('shared verb coordinates two objects from the same authored group',()=>{
   }
  }
 });
+
+test('flexible arity accepts one or two actions or objects without ambiguous rank',()=>{
+ const opening='Carlos the bat greeted snail. Go faster snail rescued carlos. ';
+ for(const sharedObjects of [true,false]){
+  const o={reciprocalOpening:true,sharedObjects,compound:!sharedObjects,flexible:true};
+  const v=namedCastValidator(policy,o);
+  const single='Carlos chased moths. Snail carried lanterns.';
+  const mixed=sharedObjects?'Carlos chased moths and butterflies. Snail carried lanterns.':'Carlos chased moths and carried lanterns. Snail carried lanterns.';
+  assert.ok(v(opening+single));assert.ok(v(opening+mixed));
+  assert.ok(!v(opening+mixed.replace('Snail carried','Carlos carried')));
+  assert.ok(!v(opening+mixed.replace('and ','and and ')));
+  assert.ok(!namedCastValidator(policy,{...o,flexible:false})(opening+single));
+  for(const aliases of [true,false]){
+   const opts={...o,aliases},g=makeNamedCastSeed(policy,opts),c=compileGenome(g),cert=verifyConstruction(g);
+   assert.equal(cert.status,'construction-verified',JSON.stringify(cert));assert.equal(cert.checksumBits,32);
+   assert.ok(exactNamedReference(g,policy,opts));
+   for(const x of syntheticFixtures(0)){
+    const s=c.run('encode',[x]).value;assert.equal(s.tag,'some');
+    assert.ok(namedCastValidator(policy,opts)(s.value));
+    assert.deepEqual(c.run('decode',[s.value]).value,{tag:'some',value:x});
+    assert.equal(restoreNamedCast(displayNamedCast(s.value)),s.value);
+   }
+  }
+ }
+ assert.throws(()=>namedResources(policy,{flexible:true}));
+});
