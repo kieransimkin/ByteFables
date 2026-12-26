@@ -219,7 +219,8 @@ jobs:
             --surface-evaluation research-input/source-quality-evaluation.json \
             --onnx pretrained/model.onnx --tokenizer pretrained/tokenizer.json \
             --output pretrained-reward-model.json --report pretrained-evaluation.json \
-            --predictions pretrained-context-predictions.json --review pretrained-review-queue.json
+            --predictions pretrained-context-predictions.json --review pretrained-review-queue.json \
+            --blind-review pretrained-blind-review.json
       - uses: actions/upload-artifact@v4
         with:
           name: mnemonic-pretrained-research
@@ -228,5 +229,6 @@ jobs:
             pretrained-evaluation.json
             pretrained-context-predictions.json
             pretrained-review-queue.json
+            pretrained-blind-review.json
             pretrained-model-card.md
           if-no-files-found: error

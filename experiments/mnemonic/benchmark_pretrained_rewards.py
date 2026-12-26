@@ -15,6 +15,20 @@ def read(p):
 def write(p,x):
     Path(p).write_text(json.dumps(x,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n",encoding="utf-8")
 
+def lemma_summary(z,y,rows):
+    # Pairs within a verb lemma are dependent. Report equal-lemma macro
+    # accuracy and an exploratory cluster bootstrap, not an iid pair CI.
+    by=defaultdict(list)
+    for score,target,row in zip(z,y,rows):
+        by[row["lemma"]].append(float((target==1 and score>1e-10) or (target==0 and score < -1e-10)))
+    if not by:
+        return {"lemmas":0,"macroAccuracy":None,"clusterBootstrap95":None}
+    means=np.asarray([np.mean(by[k]) for k in sorted(by)])
+    rng=np.random.default_rng(0x4c454d4d)
+    samples=means[rng.integers(0,len(means),size=(2000,len(means)))].mean(axis=1)
+    return {"lemmas":len(means),"macroAccuracy":float(means.mean()),
+            "clusterBootstrap95":[float(x) for x in np.percentile(samples,[2.5,97.5])]}
+
 def context_benchmark(rows, encoder):
     sentences=sorted({r[k] for r in rows for k in ("left","right")})
     enc=encoder.encode(sentences,target=True)
@@ -40,7 +54,8 @@ def context_benchmark(rows, encoder):
             results[name][split]={}
             for kind in ("all","original","reciprocal"):
                 select=[i for i,r in enumerate(rows) if r["split"]==split and (kind=="all" or kind==r["kind"])]
-                results[name][split][kind]=pair_metrics(z[select],y[select],[rows[i]["block"] for i in select])
+                results[name][split][kind]={**pair_metrics(z[select],y[select],[rows[i]["block"] for i in select]),
+                    **lemma_summary(z[select],y[select],[rows[i] for i in select])}
     # Review selection is train-side only. Prioritise small absolute margins,
     # not the heldout benchmark. Human review is not fabricated here.
     primary=np.asarray(predictions["sentence-plus-target"])
@@ -97,7 +112,7 @@ def quality_benchmark(rows, original, encoder):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ["dataset","previous-evaluation","previous-model","labels","original-labels","surface-evaluation","onnx","tokenizer","output","report","predictions","review"]:
+    for name in ["dataset","previous-evaluation","previous-model","labels","original-labels","surface-evaluation","onnx","tokenizer","output","report","predictions","review","blind-review"]:
         p.add_argument("--"+name,required=True)
     a=p.parse_args()
     dataset=read(a.dataset)
@@ -131,6 +146,13 @@ def main():
                         "modelSha256":sha256(a.output),"logitDifferences":preds})
     write(a.review,{"schema":"BFL-pretrained-review-queue/0","datasetSha256":provenance["datasetSha256"],
                    "modelSha256":sha256(a.output),"rows":review,"warning":"Training-side suggestions only; obtain real human votes separately."})
+    # Publish a separate reviewer view with no expected answer, model score,
+    # lexical category or action tag. The keyed review queue stays separate.
+    blind_rows=[{"id":"context-"+str(r["rowIndex"]),"left":r["left"],"right":r["right"],
+                 "choice":None,"comment":""} for r in review]
+    write(a.blind_review,{"schema":"BFL-blind-context-review/0","datasetSha256":provenance["datasetSha256"],
+          "instructions":"For each pair, independently choose left, right, tie, or unsure according to naturalness of the verb-object combination in the intended literal or whimsical sentence. Absurdity is intentional; do not require literal subject plausibility. No expected answers are shown.",
+          "rows":blind_rows})
     report={"schema":"BFL-pretrained-evaluation/0","provenance":provenance,"modelSha256":sha256(a.output),
             "contextual":{"wordnetBaselines":previous["evaluation"],"pretrained":ce},
             "quality":{"surfaceBaselines":{"ordinal":surface["ordinal"],"preferences":surface["preferences"]},"pretrained":qe},
