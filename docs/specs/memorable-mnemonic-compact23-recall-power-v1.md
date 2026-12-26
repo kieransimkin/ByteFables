@@ -40,11 +40,12 @@ Default sensitivity grid:
 - 8 participants, 4 distinct stories and 32 story exposures per cohort.
 - Participant and item baseline random intercepts: standard deviations 0.7 and 0.5 on the logit scale.
 - Participant-specific treatment heterogeneity: standard deviation 0.04 probability points.
+- Story-specific codec-by-item treatment heterogeneity: standard deviation 0.04 probability points.
 - Content-cohort treatment heterogeneity: standard deviation 0.02 probability points.
 - Participant-level attrition/ineligibility: 15%; per-item missing response: 2%.
 - 3,000 Monte Carlo replications; one-sided alpha 0.05.
 
-For each participant and story, the control recall probability is generated from the baseline logit plus participant and item effects. The Compact23 probability adds the specified risk difference, cohort treatment shift and participant treatment shift, then is bounded away from zero and one. Responses are Bernoulli draws. A participant contributes to the primary paired estimate only if all four items are observed. The simulation aggregates paired participant differences within content cohorts, then evaluates the non-inferiority lower bound across cohorts.
+For each participant and story, the control recall probability is generated from the baseline logit plus participant and item effects. The Compact23 probability adds the specified risk difference, cohort treatment shift, participant treatment shift and story-specific treatment shift, then is bounded away from zero and one. Responses are Bernoulli draws. A participant contributes to the primary paired estimate only if all four items are observed. The simulation aggregates paired participant differences within content cohorts, then evaluates the non-inferiority lower bound across cohorts.
 
 The reported Monte Carlo standard error quantifies simulation noise only. It is not a standard error from human data. The risk-difference model, variance components, missingness assumptions and baseline rates are deliberately visible so they can be challenged rather than mistaken for measured facts.
 
