@@ -13,7 +13,7 @@ PR #66 merged as \`0205d00ce94fab5820ec1f9bd622d5131b5549e8\`.
 - Payload-unique decoder and mutation regression: [run 51990209127](https://github.com/kieransimkin/ByteFables/actions/runs/51990209127), successful. It recovered all 284 ambiguous originals and found no second distinct payload. It also rejected 120,000 deterministic corruption cases: 20,000 each of canonical substitution, clause transposition, word-only substitution, omission, insertion and adjacent word transposition. No mutation was newly accepted, accepted as the original payload, or accepted as a wrong payload.
 - The decoder enumerates every grammar parse up to a hard 1,024-parse budget. It returns bytes only when all parses have been examined and exactly one distinct payload survives the unchanged rank-image and checksum decoder. It rejects zero candidates, multiple distinct candidates, malformed input and budget exhaustion. It does not use a partial search or choose the first valid parse.
 
-These are finite public synthetic fixtures. The 120,000 corruption cases are not a representative distribution of human transcription errors and do not establish a false-acceptance probability.
+These are finite public synthetic fixtures. The 120,000 corruption cases are not a representative distribution of human transcription errors and do not establish a false-acceptance probability. The expanded [run 51990761880](https://github.com/kieransimkin/ByteFables/actions/runs/51990761880) also recovered 2,000 independently generated payloads at each supported width (32, 33, 256 and 264 bytes), 8,000 total, with one grammar parse per sample and no budget exhaustion.
 
 ## Why this is not a global injectivity proof
 
@@ -44,7 +44,7 @@ Consequently, a 33-bit checksum would require a 289-bit frame and does not fit t
 
 - The original encoder, frozen genome, canonical decoder and conservative unique-segmentation adapter remain unchanged.
 - The payload-unique word-only adapter is separate and experimental.
-- The 23-word, 256-bit case is the primary target. Other payload widths must be separately qualified for this adapter.
+- The 23-word, 256-bit case is the primary target. Each of the four supported payload widths has 2,000 additional successful random samples; these finite samples do not prove all-input recovery.
 - Correctly re-encoded alternate payloads remain valid by design; the checksum is not a MAC or password.
 - No genuine secrets, human recall participants, or external security review are included.
 - Do not describe the codec as a universally collision-free punctuation-free secret backup until a stronger proof or adequate security argument exists.
