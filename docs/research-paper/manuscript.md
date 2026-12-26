@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.26 — 26 December 2026**  
+**Working research manuscript, revision 0.27 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -424,6 +424,17 @@ The default 3,000-replication grid covers baseline control recall probabilities 
 
 These results show that the present four-story-per-participant design may require a large sample if the shorter codec causes even a modest recall loss. They do not justify a 15-point margin; that choice must be justified by practical consequences before recruitment. The next design decision is whether to increase the number of stories per participant or use a preregistered item-level mixed-effects analysis to improve efficiency while preserving counterbalancing. The current pilot remains a feasibility exercise, not a powered trial. The assumptions are not estimated from humans, and the simulation is neither a final sample-size justification nor security evidence. See the [design sensitivity protocol](../specs/memorable-mnemonic-compact23-recall-power-v1.md), the [full sensitivity results](compact23-recall-design-sensitivity-v1.json), and the [larger-cohort extension](compact23-recall-design-extended-v1.json).
 
+### Expanded repeated-measures design and missingness sensitivity
+
+A subsequent design simulation keeps eight participants per content cohort but varies the story bank and the number of stories studied per participant. A balanced incomplete-block schedule assigns each story-position cell once to each codec, each participant receives equal numbers of Compact23 and Control24 stories, and each story is observed equally often in both codecs. The primary simulated estimator is the participant-paired difference in mean exact-word recall using all observed items in both codecs; cohort-level estimates, rather than individual story responses, enter the one-sided Student-t interval. A complete-case paired estimator is retained as a comparator.
+
+Across 1,500 replications at baseline Control24 recall 0.60, true Compact23 difference -0.05, a 10-point margin, 15% participant attrition and 2% item missingness, the available-item estimator gave the following power at 48 independent cohorts (384 planned participants): 57.4% for the current four-story design, 55.9% for an eight-story bank with four stories per participant, 74.6% for six stories per participant, 83.7% for eight stories per participant from an eight-story bank, and 82.5% for eight stories per participant from a 16-story bank. The leading designs take 16 minutes per participant at 120 seconds per story. Their difference is within Monte Carlo uncertainty. Merely expanding the bank without increasing per-participant exposures did not improve power; the gain came from additional within-participant story observations. The committed [expanded-design results](compact23-expanded-recall-sensitivity-v1.json) record both complete-case and available-item power, Monte Carlo errors and conservative missing-data bounds.
+
+A separate 1,000-replication stress grid examined the non-inferiority boundary and no-loss scenario. Under 2% missing completely at random, the 8×8 available-item estimator's false non-inferiority pass rate was 4.9% at 48 cohorts. If an incorrect latent response had an additional 25-percentage-point probability of being missing, the 8×8 available-item boundary pass rate rose to 7.2%, with an estimated difference of -0.096 when the simulated truth was -0.10. Eight-percentage-point codec-dependent missingness that was independent of correctness did not show the same bias. An extreme bound that imputes every missing Compact23 response as failure, every missing Control24 response as success and all attrited participants adversely had zero power; it is too conservative to serve as a useful primary analysis. These findings mean the available-item estimator cannot stand alone: a confirmatory protocol needs a prespecified pattern-mixture/tipping-point sensitivity analysis and explicit attrition rules. See the [missingness results](compact23-recall-missingness-sensitivity-v1.json) and [expanded design protocol](../specs/memorable-mnemonic-compact23-expanded-design-v1.md).
+
+All expanded-design results are synthetic planning evidence. No human observations or recruitment are reported. They do not establish mnemonic quality, private-backup suitability or cryptographic security, and they are not a final sample-size justification.
+
+
 ## Research result ledger
 
 | Experiment | Evidence |
@@ -473,6 +484,9 @@ These results show that the present four-story-per-participant design may requir
 | Payload-unique decoding and 120,000 mutation regressions | [Run 51990209127](https://github.com/kieransimkin/ByteFables/actions/runs/51990209127), PR #66 |
 | Recall design sensitivity (3,000 replications, 12 scenarios) | [Run 51993066822](https://github.com/kieransimkin/ByteFables/actions/runs/51993066822), branch research/compact23-recall-power-sensitivity |
 | Recall design extended cohort grid (3,000 replications) | [Run 51993066822](https://github.com/kieransimkin/ByteFables/actions/runs/51993066822), second committed artifact |
+| Expanded repeated-measures design (1,500 replications, 10 scenarios) | [Run 51995297846](https://github.com/kieransimkin/ByteFables/actions/runs/51995297846), artifact 17930164130 |
+| Recall missingness stress (1,000 replications, 12 scenarios) | [Run 51995297846](https://github.com/kieransimkin/ByteFables/actions/runs/51995297846), artifact 17930069702 |
+| Expanded recall assignment, analysis and frozen-study smoke tests | [Run 51995297804](https://github.com/kieransimkin/ByteFables/actions/runs/51995297804) |
 | Expanded payload-width recovery (8,000 cases) | [Run 51991251481](https://github.com/kieransimkin/ByteFables/actions/runs/51991251481), follow-up to PR #66 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
