@@ -5,6 +5,7 @@ import { compileGenome, SIZES } from './functional-genome.mjs';
 import { makeSeed, MAPPINGS } from './functional-seeds.mjs';
 import { founderCatalogue } from './functional-founders.mjs';
 import { fallingFactorial } from './distinct-permutation.mjs';
+import { BAND_VARIANTS,makeBandProgram } from './prefix-bands.mjs';
 const programKey=p=>canonicalJSON(p);
 const unproved=reason=>({status:'unproved',reason});
 const caveat='Mathematical inverse construction only; not an independent proof of interpreter resources, memory quality or secret-backup security';
@@ -20,6 +21,9 @@ function knownPatterns(){
    const g=row.build();
    const blockBytes=row.id.endsWith('-chunk-three')?3:row.id.endsWith('-chunk-four')?4:null;
    found.set(programKey(g.program),{family:row.family,checkBytes:4,blockBytes});
+  }
+  for(const variant of BAND_VARIANTS)for(const checkBytes of [1,4]){
+   found.set(programKey(makeBandProgram({...variant,checkBytes})),{family:'prefix-optimal-band',variant:variant.id,checkBytes});
   }
   patterns=found;
  }
@@ -45,6 +49,25 @@ export function verifyConstruction(genome){
    const limit=SIZES.reduce((s,n)=>s+target(n),0n),bound=c.storyBounds('story',limit);
    if(bound.capacity<limit||!safe(bound,limit*bound.capacity+bound.capacity))return unproved('Construction exceeds conservative text or arithmetic bounds');
    return verified(pattern,'disjoint-frame-bands+exact-story-rank',{mapping:pattern.mapping,maxWords:bound.maxWords,maxCharsBound:bound.maxChars,capacity:bound.capacity.toString(),frameCount:limit.toString()});
+  }
+  if(pattern.family==='prefix-optimal-band'){
+   // Check resource-dependent bounds against the exact independent host
+   // capacity function, in addition to matching the complete program AST.
+   let required=0n,previous=0n;
+   const rows=[];
+   for(const size of SIZES){
+    const T=target(size);required+=T;
+    const minBound=c.storyBounds('story',required);
+    const lo=c.run('lower',[BigInt(size)]).value,hi=c.run('upper',[BigInt(size)]).value;
+    const width=hi-lo;
+    if(lo!==previous||width<T||hi>minBound.capacity||hi<required||!safe(minBound,(T+width)**2n))return unproved('Prefix band allocation or arithmetic bound failed');
+    if(c.run('sizeAt',[lo]).value!==BigInt(size)||c.run('sizeAt',[hi-1n]).value!==BigInt(size))return unproved('Incorrect band size recovery');
+    const bound=c.storyBounds('story',hi);
+    if(bound.maxWords!==minBound.maxWords)return unproved('Nonoptimal prefix word bound');
+    rows.push({size,maxWords:bound.maxWords,lower:lo.toString(),upper:hi.toString(),capacity:width.toString(),frameCount:T.toString()});previous=hi;
+   }
+   if(previous!==c.storyBounds('story',required).capacity)return unproved('Incomplete final band');
+   return verified(pattern,'prefix-optimal-local-spread+affine-bijection',{variant:pattern.variant,sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
   }
   if(pattern.family==='exact-length'){
    const rows=[],used=new Set();
