@@ -29,7 +29,10 @@ function validateVectors(data){
    vectors[k].set(w,v.map(x=>x/127));
   }
  }
- return {roleSets,vectors};
+ const meanTarget=Array(D).fill(0),targets=[...roleSets.targets].filter(w=>vectors.nouns.has(w));
+ if(!targets.length)throw Error('No covered contextual targets');
+ for(const w of targets)for(let j=0;j<D;j++)meanTarget[j]+=vectors.nouns.get(w)[j]/targets.length;
+ return {roleSets,vectors,meanTarget};
 }
 function extract(text,{roleSets:r,vectors}){
  const ws=tokens(text);if(!ws)return null;
@@ -129,8 +132,11 @@ export function validateContextualModel(model){
  cache.set(model,validateVectors(model.features));return model;
 }
 export function predictCompatibility(model,text){
- validateContextualModel(model);const a=extract(text,cache.get(model));
- return a?{score:sigmoid(logit(model,a)),covered:true}:{score:null,covered:false};
+ validateContextualModel(model);const index=cache.get(model),a=extract(text,index);
+ // Centre within the same actor/verb context against the fixed public
+ // target mean. This preserves all pairwise ordering, removes an arbitrary
+ // target-pool offset, and is still not a calibrated acceptability score.
+ return a?{score:sigmoid(logit(model,{...a,t:a.t.map((x,i)=>x-index.meanTarget[i])})),covered:true}:{score:null,covered:false};
 }
 export function scoreCompatibilityStory(model,text){
  const sentences=text.split('. ').map(s=>s.endsWith('.')?s:s+'.');
