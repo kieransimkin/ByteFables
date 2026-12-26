@@ -225,7 +225,7 @@ function findTippingPoint(rows,margin){
   lowerBoundAtMostAdverseShift:ordered[0].lowerBound};
 }
 
-export function analyzeRecallTippingPoint(key,summary,options={}){
+function analysisConfig(options={}){
  const cfg={margin:0.10,alpha:0.05,imputations:100,seed:20261230,priorStrength:2,
   commonShifts:[-0.20,-0.10,0],
   differentialShifts:[-0.40,-0.30,-0.20,-0.10,0,0.10,0.20,0.30,0.40],...options};
@@ -241,6 +241,22 @@ export function analyzeRecallTippingPoint(key,summary,options={}){
  assert.equal(new Set(cfg.commonShifts).size,cfg.commonShifts.length,'Common shifts must be unique');
  assert.equal(new Set(cfg.differentialShifts).size,cfg.differentialShifts.length,'Differential shifts must be unique');
  assert.ok(cfg.differentialShifts.some(x=>x<0),'Differential-shift grid must include an adverse Compact23 scenario');
+ return cfg;
+}
+
+// Exposes one production imputation cell so calibration exercises the same
+// validation, posterior draws, Rubin pooling and confidence bound as the full grid.
+export function analyzeRecallTippingPointCell(key,summary,
+ {commonShift=0,differentialShift=0}={},options={}){
+ const cfg=analysisConfig(options);
+ assert.ok(Number.isFinite(commonShift)&&commonShift>=-1&&commonShift<=1);
+ assert.ok(Number.isFinite(differentialShift)&&differentialShift>=-1&&differentialShift<=1);
+ const data=prepareObservedData(key,summary);
+ return imputeGridPoint(data,{commonShift,differentialShift},cfg);
+}
+
+export function analyzeRecallTippingPoint(key,summary,options={}){
+ const cfg=analysisConfig(options);
  const data=prepareObservedData(key,summary);
  const grid=[];
  for(const commonShift of cfg.commonShifts){
@@ -268,8 +284,8 @@ export function analyzeRecallTippingPoint(key,summary,options={}){
    cohortPriorStrengthInItems:cfg.priorStrength,
    cohortRatePosterior:'Beta(1+other-participant successes, 1+other-participant failures); if the cohort has no other observed responses, use the other-cohort observations, falling back to Beta(1,1).',
    commonMissingShiftMeaning:'Additive risk-difference shift applied equally to the predicted success probability of missing items in both codecs.',
-   differentialMissingShiftMeaning:'Additional Compact23-minus-Control24 risk-difference shift among missing items; half is added to Compact23 and half subtracted from Control24.',
-   zeroShift:'Missing outcomes are assumed exchangeable with observed outcomes conditional on the participant/cohort shrinkage model (MAR reference).',
+   differentialMissingShiftMeaning:'Additional Compact23-minus-Control24 risk-difference shift among missing outcomes; half is added to Compact23 and half subtracted from Control24.',
+   zeroShift:'Missing outcomes are assumed exchangeable with observed outcomes conditional on this cohort/participant shrinkage model (MAR reference).',
    ineligibleAndUnsubmitted:'All assigned outcomes for ineligible or unsubmitted participants are treated as missing and imputed under the same sensitivity assumptions.',
    inference:'Rubin multiple-imputation combining rules; one-sided Student-t lower bound, with degrees of freedom capped at independent cohorts minus one.'},
   availableItemReference:availableItemReference(data,cfg.alpha,cfg.margin),
