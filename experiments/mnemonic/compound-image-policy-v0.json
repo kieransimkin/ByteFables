@@ -1,0 +1,233 @@
+{
+  "schema": "BFL-compound-image-policy/0",
+  "warning": "Productive noun compounds and imaginative design labels, not verified dictionary collocations or complete sentences.",
+  "groups": [
+    {
+      "id": "material",
+      "stage": 1,
+      "modifierWords": [
+        "wood",
+        "glass",
+        "copper",
+        "iron",
+        "steel",
+        "brass",
+        "bronze",
+        "silver",
+        "gold",
+        "stone",
+        "clay",
+        "ceramic",
+        "porcelain",
+        "plastic",
+        "rubber",
+        "leather",
+        "cotton",
+        "wool",
+        "silk",
+        "linen",
+        "velvet",
+        "denim",
+        "paper",
+        "cardboard",
+        "bamboo",
+        "cork",
+        "straw",
+        "marble",
+        "granite",
+        "slate",
+        "cement",
+        "concrete",
+        "aluminium",
+        "aluminum",
+        "tin",
+        "zinc",
+        "wax",
+        "resin",
+        "foam"
+      ],
+      "headClasses": [
+        "noun.artifact"
+      ],
+      "headRoots": [
+        "container.n.01",
+        "furniture.n.01",
+        "utensil.n.01",
+        "tool.n.01",
+        "clothing.n.01",
+        "instrument.n.01"
+      ],
+      "headWords": [
+        "lamps",
+        "lanterns",
+        "bowls",
+        "cups",
+        "mugs",
+        "plates",
+        "pots",
+        "kettles",
+        "spoons",
+        "forks",
+        "knives",
+        "chairs",
+        "tables",
+        "cabinets",
+        "shelves",
+        "boxes",
+        "baskets",
+        "bottles",
+        "jars",
+        "vases",
+        "tiles",
+        "doors",
+        "windows",
+        "clocks",
+        "watches",
+        "rings",
+        "necklaces",
+        "bracelets",
+        "buttons",
+        "handles",
+        "frames",
+        "mirrors"
+      ]
+    },
+    {
+      "id": "setting",
+      "stage": 1,
+      "modifierClasses": [
+        "noun.location"
+      ],
+      "headClasses": [
+        "noun.artifact"
+      ],
+      "headRoots": [
+        "structure.n.01",
+        "furniture.n.01",
+        "vehicle.n.01"
+      ],
+      "headWords": [
+        "lanterns",
+        "lamps",
+        "gates",
+        "fences",
+        "signs",
+        "benches",
+        "seats",
+        "chairs",
+        "tables",
+        "sheds",
+        "huts",
+        "cabins",
+        "shelters",
+        "paths",
+        "tracks",
+        "roads",
+        "bridges",
+        "boats",
+        "carts",
+        "wagons",
+        "tents"
+      ]
+    },
+    {
+      "id": "food",
+      "stage": 1,
+      "modifierClasses": [
+        "noun.food"
+      ],
+      "headClasses": [
+        "noun.artifact",
+        "noun.food"
+      ],
+      "headRoots": [
+        "container.n.01",
+        "utensil.n.01"
+      ],
+      "headWords": [
+        "bowls",
+        "cups",
+        "plates",
+        "dishes",
+        "jars",
+        "bottles",
+        "baskets",
+        "boxes",
+        "trays",
+        "tins",
+        "bags",
+        "packets",
+        "pies",
+        "cakes",
+        "biscuits",
+        "sandwiches",
+        "soups",
+        "salads",
+        "sauces",
+        "rolls",
+        "breads",
+        "pastries",
+        "puddings"
+      ]
+    },
+    {
+      "id": "nature",
+      "stage": 1,
+      "modifierClasses": [
+        "noun.animal",
+        "noun.plant"
+      ],
+      "headClasses": [
+        "noun.artifact"
+      ],
+      "headWords": [
+        "statues",
+        "sculptures",
+        "figurines",
+        "models",
+        "pictures",
+        "paintings",
+        "prints",
+        "posters",
+        "masks",
+        "toys",
+        "puppets",
+        "ornaments",
+        "pendants",
+        "badges",
+        "stickers",
+        "carvings",
+        "drawings",
+        "patterns",
+        "costumes"
+      ]
+    },
+    {
+      "id": "theme",
+      "stage": 2,
+      "modifierClasses": [
+        "noun.animal",
+        "noun.plant",
+        "noun.location",
+        "noun.phenomenon",
+        "noun.food"
+      ],
+      "headClasses": [
+        "noun.artifact",
+        "noun.object"
+      ]
+    },
+    {
+      "id": "fusion",
+      "stage": 3,
+      "modifierClasses": [
+        "noun.artifact",
+        "noun.object"
+      ],
+      "headClasses": [
+        "noun.artifact",
+        "noun.object"
+      ]
+    }
+  ]
+}

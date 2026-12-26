@@ -1,6 +1,6 @@
 // Size-local enumerative bands. No new decoder primitive and no model
 // inference. The exact finite language still comes from the BFL story DFA.
-import { SIZES } from './functional-genome.mjs';
+import { SIZES,EXPANDED_SCHEMA } from './functional-genome.mjs';
 import { makeSeed } from './functional-seeds.mjs';
 const n=v=>({op:'nat',value:String(v)}),t=value=>({op:'text',value}),b=value=>({op:'bool',value}),v=name=>({op:'var',name});
 const p=(name,...args)=>({op:'prim',name,args}),c=(name,...args)=>({op:'call',name,args});
@@ -68,7 +68,8 @@ export function makeBandProgram({checkBytes=4,multiplier=1,placement='suffix'}={
   enc,decode]};
 }
 export function makeBandSeed(resources,options={}){
- return {schema:'BFL/0',resources:JSON.parse(JSON.stringify(resources)),program:makeBandProgram(options)};
+ if(options.expandedResources!==undefined&&typeof options.expandedResources!=='boolean')throw Error('Invalid expanded resource option');
+ return {schema:options.expandedResources?EXPANDED_SCHEMA:'BFL/0',resources:JSON.parse(JSON.stringify(resources)),program:makeBandProgram(options)};
 }
 // Four fixed 32-bit checksum constructions available to the constructive
 // search. Program switching never changes the candidate's language resources.
