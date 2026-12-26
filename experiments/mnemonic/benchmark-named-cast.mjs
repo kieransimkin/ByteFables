@@ -10,6 +10,7 @@ import {createFixedWordLayout,storyStructure} from './structured-layout.mjs';
 import {actorCapacities} from './recurring-cast.mjs';
 import {packGenome} from './genome-archive.mjs';
 import {atomicWriteJSON} from './evolution-checkpoint.mjs';
+import {castFrontiers} from './cast-frontiers.mjs';
 import {musicPolicy} from './music-motifs.mjs';
 const [out,prior,policyPath,rosterPath,scenePath,musicPath]=process.argv.slice(2);
 if(!scenePath)throw Error('Usage: benchmark-named-cast.mjs OUT PRIOR POLICY ROSTER SCENE_PACK [MUSIC_CORPUS]');
@@ -104,5 +105,6 @@ for(const aliases of [true,false])for(const boundedImbalance of [false,true]){
 const crewSeed=makeCrewSeed(roster,policy);
 evaluate('quirky-bass-ben-crew'+suffix,crewSeed,exactCrewReference(crewSeed,roster,policy),crewValidator(roster,policy),t=>crewDisplay(roster,t),t=>crewRestore(roster,t),t=>crewDiagnostics(roster,policy,t));
 const report={schema:'BFL-named-cast-research/0',provenance:{priorReportSha256:sha(join(prior,'report.json')),policySha256:sha(policyPath),rosterSha256:sha(rosterPath),scenePackSha256:sha(scenePath),musicCorpusSha256:musicPath?sha(musicPath):null,validationSeed:0x43415356,holdoutSeed:0x43415348},baselines,actorAudit,music:music?{objects:music.audit.objects.length,modifiers:music.audit.modifiers.length}:null,candidates,warning:'Authored cast and deterministic subject cycles are codebook structure, not encoded entropy. Repetition measured, not excluded. Music motifs are curated words, not whole lyrics or causal narrative. No automatic promotion or security qualification.'};
+report.selection=castFrontiers(candidates);
 atomicWriteJSON(join(out,'report.json'),report);
 console.log(JSON.stringify(report,null,2));
