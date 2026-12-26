@@ -484,6 +484,9 @@ All expanded-design results are synthetic planning evidence. No human observatio
 | Payload-unique decoding and 120,000 mutation regressions | [Run 51990209127](https://github.com/kieransimkin/ByteFables/actions/runs/51990209127), PR #66 |
 | Recall design sensitivity (3,000 replications, 12 scenarios) | [Run 51993066822](https://github.com/kieransimkin/ByteFables/actions/runs/51993066822), branch research/compact23-recall-power-sensitivity |
 | Recall design extended cohort grid (3,000 replications) | [Run 51993066822](https://github.com/kieransimkin/ByteFables/actions/runs/51993066822), second committed artifact |
+| Expanded repeated-measures design (1,500 replications, 10 scenarios) | [Run 51995297846](https://github.com/kieransimkin/ByteFables/actions/runs/51995297846), artifact 17930164130 |
+| Recall missingness stress (1,000 replications, 12 scenarios) | [Run 51995297846](https://github.com/kieransimkin/ByteFables/actions/runs/51995297846), artifact 17930069702 |
+| Expanded recall assignment, analysis and frozen-study smoke tests | [Run 51995297804](https://github.com/kieransimkin/ByteFables/actions/runs/51995297804) |
 | Expanded payload-width recovery (8,000 cases) | [Run 51991251481](https://github.com/kieransimkin/ByteFables/actions/runs/51991251481), follow-up to PR #66 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
