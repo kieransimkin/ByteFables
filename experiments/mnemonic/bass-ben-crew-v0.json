@@ -1,0 +1,66 @@
+{
+  "schema": "BFL-crew-roster/0",
+  "source": "https://kieransimkin.co.uk/bass-ben/",
+  "characters": [
+    {
+      "id": "carlos",
+      "name": "Carlos the bat",
+      "canonical": "carlos the bat",
+      "alias": "carlos"
+    },
+    {
+      "id": "snail",
+      "name": "Go-faster Snail",
+      "canonical": "go faster snail",
+      "alias": "snail"
+    },
+    {
+      "id": "bass-ben",
+      "name": "Bass Ben",
+      "canonical": "bass ben",
+      "alias": "ben"
+    },
+    {
+      "id": "kandi-boom",
+      "name": "Kandi Boom",
+      "canonical": "kandi boom",
+      "alias": "kandi"
+    },
+    {
+      "id": "disco-ginge",
+      "name": "Disco Ginge",
+      "canonical": "disco ginge",
+      "alias": "ginge"
+    },
+    {
+      "id": "rewind",
+      "name": "Rewind the Cat",
+      "canonical": "rewind the cat",
+      "alias": "rewind"
+    },
+    {
+      "id": "wob-wob",
+      "name": "Wob Wob the Robot",
+      "canonical": "wob wob the robot",
+      "alias": "wob"
+    },
+    {
+      "id": "amen-snake",
+      "name": "The Amen Snake",
+      "canonical": "the amen snake",
+      "alias": "amen"
+    },
+    {
+      "id": "flava-fish",
+      "name": "Flava Fish",
+      "canonical": "flava fish",
+      "alias": "flava"
+    },
+    {
+      "id": "granny-boom",
+      "name": "Granny Boom",
+      "canonical": "granny boom",
+      "alias": "granny"
+    }
+  ]
+}
