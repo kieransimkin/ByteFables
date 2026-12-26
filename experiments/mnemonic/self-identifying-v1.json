@@ -1,0 +1,335 @@
+{
+  "schema": "BFM1-research-v1",
+  "payloadSizes": [
+    32,
+    33,
+    256,
+    264
+  ],
+  "checksumBits": 32,
+  "allocation": "Sorted conditional roots round robin over eligible profile order plus one reserved slot; intersect with each projected root. Frozen explicit lists.",
+  "profiles": [
+    {
+      "id": "absurd-conditional-en-gb",
+      "mode": "conditional",
+      "alternating": false,
+      "graphs": [
+        {
+          "style": "absurd",
+          "graphSha256": "c79eebaa6be6c797dd17097d8c94a5de8e925b4561d8ee5e3176e3b3e795b769",
+          "firstWords": [
+            "acorns",
+            "arrogant",
+            "bags",
+            "beans",
+            "bikes",
+            "boots",
+            "buckets",
+            "canoes",
+            "cheerful",
+            "confused",
+            "cups",
+            "drums",
+            "fences",
+            "frantic",
+            "grumpy",
+            "hooks",
+            "jolly",
+            "lamps",
+            "logs",
+            "mischievous",
+            "notebooks",
+            "paddles",
+            "planks",
+            "purses",
+            "ropes",
+            "scared",
+            "shovels",
+            "spoons",
+            "teapots",
+            "tomatoes",
+            "trousers",
+            "wallets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "absurd-clear-en-gb",
+      "mode": "clear",
+      "alternating": false,
+      "graphs": [
+        {
+          "style": "absurd",
+          "graphSha256": "8961c796f65b7d4ef22cfc11c9dc4ab4658bcfe81f5ed646c5334f44fff0b9ee",
+          "firstWords": [
+            "angry",
+            "balloons",
+            "buns",
+            "carpets",
+            "chests",
+            "cookies",
+            "curious",
+            "eggs",
+            "flags",
+            "fridges",
+            "guilty",
+            "hopeful",
+            "jugs",
+            "lanterns",
+            "lonely",
+            "offended",
+            "parcels",
+            "plates",
+            "quilts",
+            "scarves",
+            "sleepy",
+            "stools",
+            "tents",
+            "trumpets",
+            "wardrobes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "absurd-two-syllable-en-gb",
+      "mode": "two-syllable",
+      "alternating": false,
+      "graphs": [
+        {
+          "style": "absurd",
+          "graphSha256": "965bace92247d7b8b83e6a7436fdbffcef4eb7f7dab79bda9882df6cec2481f9",
+          "firstWords": [
+            "belts",
+            "blankets",
+            "bowls",
+            "buttons",
+            "carrots",
+            "clocks",
+            "cushions",
+            "flowers",
+            "guitars",
+            "kettles",
+            "lazy",
+            "mats",
+            "needles",
+            "onions",
+            "pears",
+            "sacks",
+            "scissors",
+            "smug",
+            "tickets",
+            "torches",
+            "trunks",
+            "wheels"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diligent-conditional-en-gb",
+      "mode": "conditional",
+      "alternating": false,
+      "graphs": [
+        {
+          "style": "diligent",
+          "graphSha256": "be3ce18a23ef89c1a074401060820385041f85e149e56fea4ca683d871cc8783",
+          "firstWords": [
+            "accountants",
+            "archivists",
+            "bookkeepers",
+            "chemists",
+            "contractors",
+            "dispatchers",
+            "examiners",
+            "guards",
+            "librarians",
+            "methodical",
+            "organised",
+            "pharmacists",
+            "precise",
+            "researchers",
+            "scientists",
+            "suppliers",
+            "translators"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diligent-clear-en-gb",
+      "mode": "clear",
+      "alternating": false,
+      "graphs": [
+        {
+          "style": "diligent",
+          "graphSha256": "2514411cfb140ae11820063fd54572f3e9c94a1f5ccb36997d96644384dc7583",
+          "firstWords": [
+            "accurate",
+            "assessors",
+            "builders",
+            "clerks",
+            "coordinators",
+            "distributors",
+            "executives",
+            "handlers",
+            "lifeguards",
+            "meticulous",
+            "physicians",
+            "programmers",
+            "responsible",
+            "secretaries",
+            "surveyors",
+            "treasurers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diligent-two-syllable-en-gb",
+      "mode": "two-syllable",
+      "alternating": false,
+      "graphs": [
+        {
+          "style": "diligent",
+          "graphSha256": "93a63b6dd84c8357d695b116f7dd0e15fc3eac975bf04cbf39bbbb8f2f8d3afe",
+          "firstWords": [
+            "buyers",
+            "drivers",
+            "packers",
+            "planners",
+            "shippers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alternating-conditional-en-gb",
+      "mode": "conditional",
+      "alternating": true,
+      "graphs": [
+        {
+          "style": "absurd",
+          "graphSha256": "c79eebaa6be6c797dd17097d8c94a5de8e925b4561d8ee5e3176e3b3e795b769",
+          "firstWords": [
+            "apples",
+            "axes",
+            "barrels",
+            "benches",
+            "boastful",
+            "boxes",
+            "cabbages",
+            "carts",
+            "coats",
+            "cranky",
+            "delighted",
+            "envelopes",
+            "foolish",
+            "furious",
+            "happy",
+            "indignant",
+            "keys",
+            "leaves",
+            "mattresses",
+            "nervous",
+            "oranges",
+            "pebbles",
+            "pots",
+            "relieved",
+            "sad",
+            "shells",
+            "socks",
+            "suspicious",
+            "tiles",
+            "towels",
+            "umbrellas",
+            "whistles"
+          ]
+        },
+        {
+          "style": "diligent",
+          "graphSha256": "be3ce18a23ef89c1a074401060820385041f85e149e56fea4ca683d871cc8783",
+          "firstWords": [
+            "advisers",
+            "auditors",
+            "careful",
+            "conscientious",
+            "curators",
+            "editors",
+            "firefighters",
+            "installers",
+            "managers",
+            "notaries",
+            "painters",
+            "plasterers",
+            "receivers",
+            "reviewers",
+            "skilful",
+            "testers",
+            "wardens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alternating-clear-en-gb",
+      "mode": "clear",
+      "alternating": true,
+      "graphs": [
+        {
+          "style": "absurd",
+          "graphSha256": "8961c796f65b7d4ef22cfc11c9dc4ab4658bcfe81f5ed646c5334f44fff0b9ee",
+          "firstWords": [
+            "aprons",
+            "backpacks",
+            "baskets",
+            "bricks",
+            "cakes",
+            "chains",
+            "coins",
+            "crates",
+            "desperate",
+            "excited",
+            "forks",
+            "gloves",
+            "jars",
+            "lemons",
+            "medals",
+            "nets",
+            "outraged",
+            "pencils",
+            "proud",
+            "restless",
+            "shields",
+            "sofas",
+            "timid",
+            "toys",
+            "windows"
+          ]
+        },
+        {
+          "style": "diligent",
+          "graphSha256": "2514411cfb140ae11820063fd54572f3e9c94a1f5ccb36997d96644384dc7583",
+          "firstWords": [
+            "analysts",
+            "bankers",
+            "carpenters",
+            "consistent",
+            "decorators",
+            "electricians",
+            "investigators",
+            "masons",
+            "officers",
+            "pathologists",
+            "plumbers",
+            "registrars",
+            "roofers",
+            "thorough",
+            "welders"
+          ]
+        }
+      ]
+    }
+  ]
+}
