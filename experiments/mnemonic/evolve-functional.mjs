@@ -1,6 +1,7 @@
 // Deterministic evolutionary search over functional ASTs and linked grammar genes.
 // Search and validation use public synthetic inputs only.
 import { canonicalJSON } from './functional-ir.mjs';
+import { createHash } from 'node:crypto';
 import { validateCandidate, syntheticFixtures } from './functional-genome.mjs';
 import { makeSeed, MODES, FILTERS, MAPPINGS } from './functional-seeds.mjs';
 import { typedCrossover, growAST, growFunction, mutateStructure, crossoverResources } from './functional-genetics.mjs';
@@ -10,7 +11,15 @@ import { trainDefaultQuality, scoreGenomeQuality } from './quality-fitness.mjs';
 import { OBJECTIVES } from './quality-model.mjs';
 export function randomSource(seed){
  let state=seed>>>0;
- return n=>{if(!Number.isSafeInteger(n)||n<1)throw Error('Invalid random range');state=(Math.imul(state,1664525)+1013904223)>>>0;return state%n;};
+ const next=n=>{
+  if(!Number.isSafeInteger(n)||n<1||n>0x100000000)throw Error('Invalid random range');
+  // Use equal-width intervals of the full 32-bit output, with rejection of
+  // the incomplete final interval. Avoid the LCG's correlated low bits.
+  const width=Math.floor(0x100000000/n),limit=width*n;
+  do{state=(Math.imul(state,1664525)+1013904223)>>>0;}while(state>=limit);
+  return Math.floor(state/width);
+ };
+ next.snapshot=()=>state;return next;
 }
 const copy=x=>JSON.parse(JSON.stringify(x));
 function walk(x,path=[],out=[]){
@@ -96,46 +105,95 @@ function select(pop,size){
  }
  return selected;
 }
-export function evolve({seed=12345,generations=3,population=12,samples=1,mode='all',objectives=['cool','coherent'],qualityTraining=null,requireConstruction=false}={}){
- if(!Number.isSafeInteger(seed)||!Number.isSafeInteger(generations)||generations<1||generations>32||!Number.isSafeInteger(population)||population<2||population>32||!Number.isSafeInteger(samples)||samples<0||samples>8||!(mode==='all'||MODES.includes(mode))||typeof requireConstruction!=='boolean')throw Error('Invalid evolutionary budget');
- const goals=objectiveList(objectives),training=qualityTraining??trainDefaultQuality();
- const rand=randomSource(seed),fixtures=syntheticFixtures(samples,seed^0x51f15e),holdout=syntheticFixtures(samples,seed^0x8f1d);
- const archive=new Map(),rejections={},history=[],founders=[];let pop=[],attempts=0;
- const reject=(code)=>{rejections[code]=(rejections[code]??0)+1;};
+const digest=x=>createHash('sha256').update(x).digest('hex');
+const isDigest=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
+const FAMILIES=Object.freeze([...new Set(founderCatalogue().map(r=>r.family))]);
+const MAX_GENERATIONS=10000;
+const MAX_ARCHIVE=700000;
+const MAX_NICHES=2;
+function distinct(rows){
+ const seen=new Set();return rows.filter(r=>{if(seen.has(r.report.id))return false;seen.add(r.report.id);return true;});
+}
+function configFor({seed=12345,population=12,samples=1,mode='all',objectives=['cool','coherent'],requireConstruction=false}={}){
+ if(!Number.isSafeInteger(seed)||!Number.isSafeInteger(population)||population<2||population>32||!Number.isSafeInteger(samples)||samples<0||samples>8||!(mode==='all'||MODES.includes(mode))||typeof requireConstruction!=='boolean')throw Error('Invalid evolutionary budget');
+ return {seed,population,samples,mode,objectives:objectiveList(objectives),requireConstruction};
+}
+function compactEntry(x){return {genome:x.genome,genes:x.genes,operator:x.operator,family:x.family,founderId:x.founderId,parents:x.parents,digest:x.report.id};}
+export function createEvolutionSession(options={}){
+ const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction}=config;
+ const training=options.qualityTraining??trainDefaultQuality(),modelDigest=digest(JSON.stringify(training.model));
+ const resume=options.resume??null;
+ const fixtures=syntheticFixtures(samples,seed^0x51f15e),holdout=syntheticFixtures(samples,seed^0x8f1d);
+ const rand=randomSource(resume?.randomState??seed),archive=new Set(),rejections=Object.create(null),history=[],founders=[];
+ let pop=[],niches=[],attempts=0,generation=0;
+ const reject=code=>{rejections[code]=(rejections[code]??0)+1;};
+ function qualify(genome,metadata){
+  const report=validateCandidate(genome,{fixtures});
+  if(report.status!=='tested')return {failure:report};
+  if(requireConstruction){
+   const c=verifyConstruction(genome);
+   if(c.status!=='construction-verified')return {failure:{code:'unproved',reason:c.reason}};
+  }
+  const quality=scoreGenomeQuality(genome,training.model,fixtures,goals);
+  return {entry:{genome,...metadata,report,quality}};
+ }
  function assess(build,genes,operator,family,founderId=null,parents=[]){
   attempts++;
   try{
-   const genome=build(),key=canonicalJSON(genome);
+   const genome=build(),key=digest(canonicalJSON(genome));
    if(archive.has(key)){if(founderId)founders.push({id:founderId,family,status:'duplicate'});return;}
-   const report=validateCandidate(genome,{fixtures});
-   archive.set(key,report.status);
-   if(report.status!=='tested'){
-    reject(report.code);if(founderId)founders.push({id:founderId,family,status:'rejected',code:report.code,reason:report.reason});return;
+   if(archive.size>=MAX_ARCHIVE)throw Error('Archive budget reached');
+   archive.add(key);
+   const {entry,failure}=qualify(genome,{genes,operator,family,founderId,parents});
+   if(failure){
+    reject(failure.code);if(founderId)founders.push({id:founderId,family,status:'rejected',code:failure.code,reason:failure.reason});return;
    }
-   // Correctness first, then optional known-construction requirement, then quality.
-   const construction=requireConstruction?verifyConstruction(genome):null;
-   if(requireConstruction&&construction.status!=='construction-verified'){
-    reject('unproved');if(founderId)founders.push({id:founderId,family,status:'unproved',reason:construction.reason});return;
-   }
-   const quality=scoreGenomeQuality(genome,training.model,fixtures,goals);
-   const entry={genome,genes,operator,family,founderId,parents,report,quality};
    pop.push(entry);
-   if(founderId)founders.push({id:founderId,family,status:'tested',digest:report.id,bySize:report.bySize,quality});
+   if(founderId)founders.push({id:founderId,family,status:'tested',digest:entry.report.id,bySize:entry.report.bySize,quality:entry.quality});
   }catch(e){
    const code=typeof e.code==='string'?e.code:'candidate-build-or-fitness';reject(code);
    if(founderId)founders.push({id:founderId,family,status:'rejected',code,reason:String(e.message).slice(0,200)});
   }
  }
- for(const row of founderCatalogue())if(mode==='all'||row.mode===mode)assess(row.build,row.genes,'founder',row.family,row.id);
- for(let g=0;g<generations;g++){
-  // Every surviving founder is eligible in the first generation. Preserve
-  // independent algorithms rather than truncating by word count before mating.
-  const parents=g===0?[...pop]:select(pop,population);
-  if(!parents.length)break;
+ function updateNiches(candidates){
+  const pool=distinct([...niches,...candidates]);
+  niches=FAMILIES.flatMap(f=>select(pool.filter(x=>x.family===f),MAX_NICHES));
+ }
+ if(resume){
+  if(resume.schema!=='BFL-checkpoint/1'||canonicalJSON(resume.config)!==canonicalJSON(config)||resume.modelDigest!==modelDigest||!Number.isInteger(resume.randomState)||resume.randomState<0||resume.randomState>0xffffffff||!Number.isInteger(resume.generation)||resume.generation<0||resume.generation>MAX_GENERATIONS||!Number.isSafeInteger(resume.attempts)||resume.attempts<0)throw Error('Checkpoint configuration/model mismatch or invalid state');
+  if(!Array.isArray(resume.archive)||resume.archive.length>MAX_ARCHIVE||resume.archive.some(x=>!isDigest(x))||new Set(resume.archive).size!==resume.archive.length||resume.attempts<resume.archive.length)throw Error('Invalid checkpoint archive');
+  if(!Array.isArray(resume.population)||resume.population.length>Math.max(population,founderCatalogue().length)||!Array.isArray(resume.niches)||resume.niches.length>FAMILIES.length*MAX_NICHES||!Array.isArray(resume.history)||resume.history.length!==resume.generation||!Array.isArray(resume.founders)||resume.founders.length>founderCatalogue().length||!resume.rejections||typeof resume.rejections!=='object'||Array.isArray(resume.rejections)||Object.values(resume.rejections).some(n=>!Number.isSafeInteger(n)||n<0))throw Error('Invalid checkpoint records');
+  generation=resume.generation;attempts=resume.attempts;resume.archive.forEach(x=>archive.add(x));
+  Object.assign(rejections,resume.rejections);history.push(...copy(resume.history));founders.push(...copy(resume.founders));
+  const validated=new Map();
+  function restore(row){
+   if(!row||!isDigest(row.digest)||!archive.has(row.digest)||!FAMILIES.includes(row.family)||typeof row.operator!=='string'||!(row.founderId===null||typeof row.founderId==='string')||!Array.isArray(row.parents)||row.parents.some(x=>!isDigest(x))||digest(canonicalJSON(row.genome))!==row.digest)throw Error('Invalid checkpoint candidate');
+   const key=row.digest;
+   if(validated.has(key)){
+    const old=validated.get(key);
+    if(canonicalJSON(compactEntry(old))!==canonicalJSON(row))throw Error('Conflicting checkpoint lineage');
+    return old;
+   }
+   // Recompute all active scores and re-run mandatory tests; do not trust
+   // serialized fitness or historical approval records.
+   const {entry,failure}=qualify(copy(row.genome),{genes:copy(row.genes),operator:row.operator,family:row.family,founderId:row.founderId,parents:copy(row.parents)});
+   if(failure||entry.report.id!==key)throw Error('Checkpoint candidate failed validation: '+(failure?.code??'digest'));
+   validated.set(key,entry);return entry;
+  }
+  pop=resume.population.map(restore);niches=resume.niches.map(restore);
+  if(distinct(pop).length!==pop.length||distinct(niches).length!==niches.length||FAMILIES.some(f=>niches.filter(x=>x.family===f).length>MAX_NICHES))throw Error('Duplicate or oversized checkpoint population');
+ }else{
+  for(const row of founderCatalogue())if(mode==='all'||row.mode===mode)assess(row.build,row.genes,'founder',row.family,row.id);
+  updateNiches(pop);
+ }
+ function step(){
+  if(generation>=MAX_GENERATIONS)throw Error('Maximum generations reached');
+  const parents=distinct([...pop,...niches]);
+  if(!parents.length)return false;
   pop=[...parents];
   const families=[...new Set(parents.map(p=>p.family))];
   for(let i=0;i<population*2;i++){
-   const lineage=families[i%families.length],pool=parents.filter(p=>p.family===lineage);
+   const lineage=families[(i+generation)%families.length],pool=parents.filter(p=>p.family===lineage);
    const a=pool[rand(pool.length)],b=parents[rand(parents.length)],op=rand(8),ids=[a.report.id,b.report.id];
    if(op===0&&a.genes){
     const genes=mutateGenes(a.genes,rand);
@@ -149,17 +207,41 @@ export function evolve({seed=12345,generations=3,population=12,samples=1,mode='a
    else if(op===6)assess(()=>mutateStructure(a.genome,rand),null,'structure-mutation',a.family,null,ids);
    else assess(()=>crossoverResources(a.genome,b.genome,rand),null,'resource-crossover',a.family,null,ids);
   }
+  updateNiches(pop);
   pop=select(pop,population);
-  history.push({generation:g+1,survivors:pop.length,families:[...new Set(pop.map(x=>x.family))],attempts,rejections:{...rejections}});
+  generation++;
+  history.push({generation,survivors:pop.length,families:[...new Set(pop.map(x=>x.family))],nicheFamilies:[...new Set(niches.map(x=>x.family))],attempts,rejections:{...rejections}});
+  return true;
  }
- const frontier=pop.filter(a=>!pop.some(b=>b!==a&&dominates(b,a)));
- const evaluated=frontier.map(x=>{
-  const held=validateCandidate(x.genome,{fixtures:holdout});
-  return {...x,holdout:held,heldOutQuality:held.status==='tested'?scoreGenomeQuality(x.genome,training.model,holdout,goals):null,construction:verifyConstruction(x.genome)};
- });
- const finalists=evaluated.filter(x=>x.holdout.status==='tested');
- const holdoutRejections=evaluated.filter(x=>x.holdout.status!=='tested').map(x=>({id:x.report.id,reason:x.holdout}));
- return {schema:'BFL-evolution/1',seed,mode,objectives:goals,requireConstruction,attempts,unique:archive.size,rejections,founders,history,finalists,holdoutRejections,
-  qualityTraining:{datasetSha256:training.datasetSha256??null,evaluation:training.evaluation,training:training.model.training},
-  warning:'Tested, not certified. Sample maxima are not exact capacity bounds. Quality scores are learned proxies, not human preference/recall. Arbitrary AST operators can change error-detection strength; no promotion to a production standard.'};
+ function snapshot(){
+  return copy({schema:'BFL-checkpoint/1',config,modelDigest,randomState:rand.snapshot(),generation,attempts,archive:[...archive],rejections,history,founders,population:pop.map(compactEntry),niches:niches.map(compactEntry)});
+ }
+ function finish(){
+  const frontier=pop.filter(a=>!pop.some(b=>b!==a&&dominates(b,a))),evaluated=new Map();
+  function held(x){
+   if(!evaluated.has(x.report.id)){
+    const validation=validateCandidate(x.genome,{fixtures:holdout});
+    evaluated.set(x.report.id,{...x,holdout:validation,heldOutQuality:validation.status==='tested'?scoreGenomeQuality(x.genome,training.model,holdout,goals):null,construction:verifyConstruction(x.genome)});
+   }
+   return evaluated.get(x.report.id);
+  }
+  const finalists=frontier.map(held).filter(x=>x.holdout.status==='tested');
+  const lineageFinalists=niches.map(held).filter(x=>x.holdout.status==='tested');
+  const holdoutRejections=[...evaluated.values()].filter(x=>x.holdout.status!=='tested').map(x=>({id:x.report.id,reason:x.holdout}));
+  return copy({schema:'BFL-evolution/2',seed,mode,objectives:goals,requireConstruction,generation,attempts,unique:archive.size,rejections:{...rejections},founders:copy(founders),history:copy(history),finalists,lineageFinalists,holdoutRejections,
+   qualityTraining:{datasetSha256:training.datasetSha256??null,modelDigest,evaluation:training.evaluation,training:training.model.training},
+   warning:'Tested, not certified. Sample maxima are not exact capacity bounds. Quality scores are learned proxies, not human preference/recall. Arbitrary AST operators can change error-detection strength; no promotion to a production standard.'});
+ }
+ function progress(){return {generation,attempts,unique:archive.size,population:pop.length,niches:niches.length,families:[...new Set(niches.map(x=>x.family))],rejections:{...rejections}};}
+ return Object.freeze({step,snapshot,finish,progress});
+}
+export function restoreEvolutionSession(checkpoint,{qualityTraining=null}={}){
+ if(!checkpoint||typeof checkpoint!=='object'||!checkpoint.config)throw Error('Invalid checkpoint');
+ return createEvolutionSession({...checkpoint.config,qualityTraining,resume:checkpoint});
+}
+export function evolve({generations=3,...options}={}){
+ if(!Number.isSafeInteger(generations)||generations<1||generations>MAX_GENERATIONS)throw Error('Invalid generation count');
+ const session=createEvolutionSession(options);
+ while(session.progress().generation<generations&&session.step()){}
+ return session.finish();
 }

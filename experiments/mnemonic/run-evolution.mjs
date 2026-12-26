@@ -1,0 +1,72 @@
+// Explicit local long-running research command. The interpreter has no I/O;
+// this host CLI persists only public synthetic candidate genomes and reports.
+import { readFileSync,existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { setImmediate as yieldTurn } from 'node:timers/promises';
+import { createEvolutionSession,restoreEvolutionSession } from './evolve-functional.mjs';
+import { trainQuality } from './quality-model.mjs';
+import { trainPreferences } from './quality-preferences.mjs';
+import { trainDefaultQuality } from './quality-fitness.mjs';
+import { engineFingerprint,loadCheckpoint,saveCheckpoint,atomicWriteJSON } from './evolution-checkpoint.mjs';
+const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--labels labels.json] [--preferences votes.json] [--report result.json] [--require-construction]';
+const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','labels','preferences','report']),bools=new Set(['resume','require-construction']);
+for(let i=2;i<process.argv.length;i++){
+ const token=process.argv[i];if(token==='--help'){console.log(usage);process.exit(0);}
+ if(!token.startsWith('--'))throw Error(usage);
+ const k=token.slice(2);
+ if(Object.hasOwn(opts,k))throw Error('Duplicate argument --'+k);
+ if(bools.has(k))opts[k]=true;
+ else if(values.has(k)&&i+1<process.argv.length&&!process.argv[i+1].startsWith('--'))opts[k]=process.argv[++i];
+ else throw Error('Unknown or incomplete option '+token);
+}
+if(!opts.checkpoint)throw Error(usage);
+if(opts.report&&opts.report===opts.checkpoint)throw Error('Report cannot overwrite the checkpoint');
+const target=Number(opts.generations??1000),every=Number(opts.every??5);
+if(!Number.isSafeInteger(target)||target<1||target>10000||!Number.isSafeInteger(every)||every<1||every>1000)throw Error('Invalid generation/checkpoint interval');
+let training;
+if(opts.labels||opts.preferences){
+ const raw=readFileSync(opts.labels??new URL('./quality-labels-v0.json',import.meta.url),'utf8'),labels=JSON.parse(raw),digest=createHash('sha256').update(raw);
+ if(opts.preferences){
+  const pairs=readFileSync(opts.preferences,'utf8');training=trainPreferences(labels,JSON.parse(pairs));digest.update('\0').update(pairs);
+ }else training=trainQuality(labels);
+ training.datasetSha256=digest.digest('hex');
+}else training=trainDefaultQuality();
+const fingerprint=engineFingerprint();
+let session;
+if(opts.resume){
+ const state=loadCheckpoint(opts.checkpoint);
+ const flags=['population','seed','samples','mode','objectives','require-construction'];
+ for(const k of flags)if(Object.hasOwn(opts,k)){
+  const key=k==='require-construction'?'requireConstruction':k;
+  const value=['population','seed','samples'].includes(k)?Number(opts[k]):k==='objectives'?opts[k].split(','):opts[k];
+  if(JSON.stringify(value)!==JSON.stringify(state.config[key]))throw Error('Resume requires matching --'+k);
+ }
+ session=restoreEvolutionSession(state,{qualityTraining:training});
+}else{
+ if(existsSync(opts.checkpoint))throw Error('Checkpoint already exists; use --resume or a new filename');
+ session=createEvolutionSession({seed:Number(opts.seed??12345),population:Number(opts.population??24),samples:Number(opts.samples??2),mode:opts.mode??'all',objectives:(opts.objectives??'cool,coherent').split(','),requireConstruction:!!opts['require-construction'],qualityTraining:training});
+}
+if(session.progress().generation>target)throw Error('Requested total generations precede the checkpoint');
+let stopping=0;
+process.on('SIGINT',()=>{stopping=130;});
+process.on('SIGTERM',()=>{stopping=143;});
+const save=()=>saveCheckpoint(opts.checkpoint,session.snapshot(),fingerprint);
+save();
+let exhausted=false;
+while(!stopping&&session.progress().generation<target){
+ if(!session.step()){exhausted=true;break;}
+ const p=session.progress();
+ if(p.generation%every===0){save();console.error(JSON.stringify({event:'checkpoint',...p}));}
+ // Let Node deliver signals at a generation boundary. A hard kill may lose
+ // work since the last periodic save, but not the previous atomic checkpoint.
+ await yieldTurn();
+}
+save();
+if(stopping){
+ console.log(JSON.stringify({status:'paused',checkpoint:opts.checkpoint,...session.progress()},null,2));process.exitCode=stopping;
+}else{
+ const result=session.finish();
+ const output={...result,status:exhausted?'population-exhausted':'complete'};
+ if(opts.report)atomicWriteJSON(opts.report,output);
+ console.log(JSON.stringify(output,null,2));
+}
