@@ -6,6 +6,10 @@ on:
       - 'experiments/mnemonic/tiered-scorer.mjs'
       - 'experiments/mnemonic/tier_worker.py'
       - 'experiments/mnemonic/evolve-functional.mjs'
+      - 'experiments/mnemonic/prefix-bands.mjs'
+      - 'experiments/mnemonic/constructive-search.mjs'
+      - 'experiments/mnemonic/benchmark-prefix-bands.mjs'
+      - 'experiments/mnemonic/pilot-constructive-search.mjs'
       - 'tests/mnemonic-tiered*.test.mjs'
       - 'tests/python/test_tier_worker.py'
       - '.github/workflows/mnemonic-tiered-research.yml'
@@ -21,7 +25,7 @@ permissions:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       SOURCE_RUN: "${{ inputs.source_run || '51912133258' }}"
       OPENBLAS_NUM_THREADS: '1'
@@ -58,6 +62,12 @@ jobs:
           python -m pip install --disable-pip-version-check 'numpy==2.2.6' 'onnxruntime==1.23.2' 'tokenizers==0.22.1'
           python -m unittest discover -s tests/python -p 'test_tier_worker.py' -v
           node --test tests/mnemonic-tiered-evolution.test.mjs tests/mnemonic-tiered-scorer.test.mjs
+      - name: Compare exact size-local codec capacities and checksum controls
+        run: |
+          node experiments/mnemonic/benchmark-prefix-bands.mjs research-input/valency-packs.json > prefix-band-benchmark.json
+          cat prefix-band-benchmark.json
+      - name: Compare matched 288-proposal constructive and mixed searches
+        run: node experiments/mnemonic/pilot-constructive-search.mjs research-input/valency-packs.json research-input/lexical-evidence.json pretrained-input/specialist-ensemble.json constructive-pilot.json
       - name: Acquire pinned local transformer weights
         shell: bash
         run: |
@@ -102,6 +112,34 @@ jobs:
           writeFileSync('two-tier-pilot.json',JSON.stringify(report,null,2)+'\n');
           console.log(JSON.stringify(report,null,2));
           JS
+      - name: Run expanded transformer-guided constructive search
+        shell: bash
+        run: |
+          set -euo pipefail
+          node experiments/mnemonic/run-tiered-evolution.mjs \
+            --ensemble-model pretrained-input/specialist-ensemble.json \
+            --minilm-onnx pretrained/model.onnx --minilm-tokenizer pretrained/tokenizer.json \
+            --masked-model masked-input/masked-reward-model.json \
+            --masked-onnx masked/model.onnx --masked-tokenizer masked/tokenizer.json \
+            --corpus-packs research-input/valency-packs.json --lexical-evidence research-input/lexical-evidence.json \
+            --mode absurd --population 6 --samples 1 --seed 1414091332 \
+            --construction-search --proposal-factor 4 --tier-every 3 --tier-limit 12 --workers 2 --threads 2 \
+            --objectives absurd,coherent,vivid,familiarity,phonetic \
+            --checkpoint expanded-tier.json --generations 12 --report expanded-tier-report.json
+          node --input-type=module - <<'JS'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(readFileSync('expanded-tier-report.json','utf8'));
+          assert.equal(r.generation,12);assert.equal(r.history.filter(h=>h.tier).length,4);
+          assert.ok(r.tierSurvivors.length);
+          assert.ok(r.tierSurvivors.every(f=>f.construction.checksumBits===32&&f.frameBounds.length===4));
+          const summary={schema:'BFL-expanded-tier-pilot/0',generations:r.generation,attempts:r.attempts,
+            offspring:r.history.reduce((a,h)=>({proposals:a.proposals+h.offspring.proposals,staged:a.staged+h.offspring.staged,qualified:a.qualified+h.offspring.qualified}),{proposals:0,staged:0,qualified:0}),
+            tournaments:r.history.filter(h=>h.tier).map(h=>h.tier),survivors:r.tierSurvivors.map(f=>({id:f.report.id,scheme:f.construction.scheme,frameBounds:f.frameBounds})),
+            heldout:r.tierHeldOutScores,warning:'Learned illustrative scores, not human recall.'};
+          writeFileSync('expanded-tier-summary.json',JSON.stringify(summary,null,2)+'\n');
+          console.log(JSON.stringify(summary,null,2));
+          JS
       - uses: actions/upload-artifact@v4
         with:
           name: mnemonic-two-tier-research
@@ -112,4 +150,9 @@ jobs:
             tier-uninterrupted.json
             tier-uninterrupted-report.json
             two-tier-pilot.json
+            prefix-band-benchmark.json
+            constructive-pilot.json
+            expanded-tier.json
+            expanded-tier-report.json
+            expanded-tier-summary.json
           if-no-files-found: error
