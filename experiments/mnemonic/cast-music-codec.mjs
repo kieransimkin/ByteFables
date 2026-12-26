@@ -16,14 +16,14 @@ function check(source,policy){
  if(source.characters.map(c=>c.id).join(',')!==REQUIRED.join(','))throw Error('Required cast or order changed');
  const roots=new Set();
  for(const c of source.characters){
-  if(!Array.isArray(c.tokens)||c.tokens.some(w=>!WORD.test(w)))throw Error('Invalid cast name tokens');
+  if(!Array.isArray(c.tokens)||c.tokens.some(w=>typeof w!=='string'||!WORD.test(w)))throw Error('Invalid cast name tokens');
   // Repeated tokens in a name are allowed (Wob Wob). Validate separately.
   if(!ID.test(c.id)||typeof c.name!=='string'||!c.tokens.length||c.tokens.length>5||roots.has(c.tokens[0]))throw Error('Invalid cast character');
   roots.add(c.tokens[0]);
  }
  for(const s of source.songs){
   if(typeof s.title!=='string'||!s.title||!['Kieran Simkin','Bass Ben & Friends'].includes(s.artist)||!['forthcoming','site-future-date-passed','site-listed-released','site-listed-available'].includes(s.status)||
-    typeof s.url!=='string'||!s.url.startsWith('https://kieransimkin.co.uk/')||!Array.isArray(s.motifs)||s.motifs.some(w=>!WORD.test(w)))throw Error('Invalid song record');
+    typeof s.url!=='string'||!s.url.startsWith('https://kieransimkin.co.uk/')||!Array.isArray(s.motifs)||s.motifs.some(w=>typeof w!=='string'||!WORD.test(w)))throw Error('Invalid song record');
  }
 }
 export function compileCastResources(source,policy,{includeFuture=true,ensemble='free'}={}){
@@ -103,4 +103,26 @@ export function castDiagnostics(text,source){
  const ids=text.slice(0,-1).split('. ').map(s=>names.get(s.split(' ')[0].toLowerCase())?.id);
  if(ids.some(x=>!x))throw Error('Unknown cast scene');
  return {words:text.split(' ').length,scenes:ids.length,distinctCast:new Set(ids).size,allCast:REQUIRED.every(id=>ids.includes(id)),characters:ids};
+}
+
+export function castFrameBounds(resources){
+ const sizes=[32,33,256,264],grammar=new Map(resources.sentences.map(s=>[s.id,compileCountedGrammar(s.id,s.graph).rows]));
+ const states=resources.stories[0].states,dp=states.map(s=>[s.accept?1n:0n]),bounds=[];
+ let total=0n,required=1n<<288n;
+ for(let w=1;w<=1024&&bounds.length<sizes.length;w++){
+  for(const [i,s] of states.entries()){
+   let count=0n;
+   for(const e of s.edges)for(const row of grammar.get(e.grammar)){
+    if(row.words<=w&&row.words<=e.maxWords)count+=row.capacity*dp[e.to][w-row.words];
+   }
+   dp[i].push(count);
+  }
+  total+=dp[0][w];
+  while(bounds.length<sizes.length&&total>=required){
+   bounds.push({size:sizes[bounds.length],maxWords:w,capacity:total.toString(),required:required.toString()});
+   if(bounds.length<sizes.length)required+=1n<<BigInt(8*(sizes[bounds.length]+4));
+  }
+ }
+ if(bounds.length!==sizes.length)throw Error('Cast language lacks full-frame capacity');
+ return bounds;
 }
