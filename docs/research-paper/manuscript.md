@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.22 — 26 December 2026**  
+**Working research manuscript, revision 0.23 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -390,7 +390,17 @@ Future reports identify nondominated candidates separately for aliases, full nam
 
 The completed v10 descriptive-pair experiment [run 51981473040](https://github.com/kieransimkin/ByteFables/actions/runs/51981473040) counted 50,935,274 distinct two-word clauses. Exact suffix-state minimization reduced the graph from 243 to 113 nodes while retaining its finite language; canonical ordering changes were treated as a separately identified candidate. The minimized mixed-width construction has certified ceilings of 23, 24, 163 and 168 words at the four respective payload byte widths 32, 33, 256 and 264, retaining all 32 checksum bits. Its genome identity is b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117. All 192 held-out punctuation-free recoveries in that experiment passed, without observed ambiguity.
 
-Independent Python/TypeScript interoperability [run 51983965970](https://github.com/kieransimkin/ByteFables/actions/runs/51983965970) subsequently passed explicit small-domain combinatorial enumeration and 1,040 fresh vectors (260 per byte width). Every encoded sentence, decoded payload and segmentation decision agreed; all 1,040 segmentations were unique. The exported vector file SHA-256 is f8af9db823926a02d079c521d5b6fa385c66071892bc9502f58b47c5bda46f3c. This does not establish universal unpunctuated recovery, human recall or security. The 23-word candidate is frozen; further vocabulary expansion is not part of the qualification programme. Million-case aggregate runtime evidence, structured negative qualification, actual human recall and independent security review remain separate gates.
+Independent Python/TypeScript interoperability [run 51983965970](https://github.com/kieransimkin/ByteFables/actions/runs/51983965970) subsequently passed explicit small-domain combinatorial enumeration and 1,040 fresh vectors (260 per byte width). Every encoded sentence, decoded payload and segmentation decision agreed; all 1,040 segmentations were unique. The exported vector file SHA-256 is f8af9db823926a02d079c521d5b6fa385c66071892bc9502f58b47c5bda46f3c. This does not establish universal unpunctuated recovery, human recall or security. The 23-word candidate is frozen; further vocabulary expansion is not part of the qualification programme. The completed aggregate runtime and structured negative gates are reported below. Actual human recall and independent security review remain outstanding.
+
+### Frozen Compact23 runtime and rejection results
+
+The completed main-branch aggregate [run 51983096891](https://github.com/kieransimkin/ByteFables/actions/runs/51983096891) passed all 20 shards. The 1,000,000 primary, 6,000 other-width, 16 boundary and 4,680 individual-bit-flip fixtures yielded 1,010,696 successful canonical round trips. The optional punctuation-free adapter uniquely segmented and recovered 1,010,412 of these; the remaining 284 (approximately 0.0281% of this combined test population) were ambiguous and correctly rejected without guessing. All 120,000 transcription mutations were rejected, with zero wrong-payload or same-payload acceptances in that particular mutation suite. All shards produced the same 12-vector canonical digest, b32aeb8dfa50f4e7fb60ce5be26ebbd8ab8911eef958114df689c644081c0f86. These are finite test populations, not a universal error-rate or ambiguity bound.
+
+The independently generated structured negative suite [run 51984946271](https://github.com/kieransimkin/ByteFables/actions/runs/51984946271) rejected all 832 canonical negative fixtures (256 bad-checksum in-image ranks, 256 off-image ranks, and 64 each of five malformed-input classes). For the optional word-only adapter, 768 inputs were uniquely segmentable and 64 invalid; 192 of the uniquely segmentable cases intentionally recovered after formatting normalization. The four correctly encoded alternative-payload witnesses were accepted as designed: an unkeyed checksum does not authenticate the intended payload. The independent negative vector file SHA-256 is 31740f380964630d3c801368b9ca05657aff8497c1f62fe6028915796250c720.
+
+The matched human recall pilot preparation/scoring smoke test [run 51984467779](https://github.com/kieransimkin/ByteFables/actions/runs/51984467779) passed with the frozen 23-word and previous 24-word genomes. This verifies tooling only; no human recall observations exist.
+
+The [evidence ledger](compact23-evidence-v1.json) pins the source genome, observed counters, original CI run commits and all 24 original artifact identifiers and SHA-256 receipts. The archive workflow is designed to preserve the original ZIP bytes and cross-check the ledger against their contents before expiry; its own qualification is a separate pending gate. The ledger is not a digital signature or an external security review. Retain a verified copy of the bundle outside temporary CI storage.
 
 ## Research result ledger
 
@@ -433,5 +443,9 @@ Independent Python/TypeScript interoperability [run 51983965970](https://github.
 
 | Frozen Compact23 reference qualification | [Run 51981473040](https://github.com/kieransimkin/ByteFables/actions/runs/51981473040), PR #60 |
 | Independent Python interoperability | [Run 51983965970](https://github.com/kieransimkin/ByteFables/actions/runs/51983965970), PR #62 |
+
+| Million-case Compact23 runtime and mutation qualification | [Run 51983096891](https://github.com/kieransimkin/ByteFables/actions/runs/51983096891), PR #61 |
+| Recall study tooling smoke test (no participants) | [Run 51984467779](https://github.com/kieransimkin/ByteFables/actions/runs/51984467779), PR #63 |
+| Structured negative qualification | [Run 51984946271](https://github.com/kieransimkin/ByteFables/actions/runs/51984946271), PR #64 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
