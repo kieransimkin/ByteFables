@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {balancedIncompleteAssignments,simulateExpandedScenario,runExpandedSensitivity,runMissingnessSensitivity} from '../experiments/mnemonic/compact23-recall-expanded.mjs';
 
