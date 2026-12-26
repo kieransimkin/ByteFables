@@ -197,3 +197,26 @@ test('bounded imbalance accepts exactly balanced walks with prefix difference at
   }
  }
 });
+
+test('encoded connectives permit and or then while retaining deterministic reference grammar',()=>{
+ const o={reciprocalOpening:true,compound:true,flexible:true,adaptiveOrder:true,connectives:true};
+ const opening='Carlos the bat greeted snail. Go faster snail rescued carlos. ';
+ const tail='Carlos chased moths then carried lanterns. Snail tasted apples.';
+ const v=namedCastValidator(policy,o);
+ assert.ok(v(opening+tail));assert.ok(v(opening+tail.replace(' then ',' and ')));
+ assert.ok(!v(opening+tail.replace(' then ',' because ')));
+ assert.ok(!namedCastValidator(policy,{...o,connectives:false})(opening+tail));
+ assert.throws(()=>namedResources(policy,{connectives:true}));
+ for(const aliases of [true,false])for(const boundedImbalance of [true,false]){
+  const opts={...o,aliases,boundedImbalance};
+  const g=makeNamedCastSeed(policy,opts),c=compileGenome(g),cert=verifyConstruction(g);
+  assert.equal(cert.status,'construction-verified',JSON.stringify(cert));assert.equal(cert.checksumBits,32);
+  assert.ok(exactNamedReference(g,policy,opts));
+  for(const x of syntheticFixtures(0)){
+   const s=c.run('encode',[x]).value;assert.equal(s.tag,'some');
+   assert.ok(namedCastValidator(policy,opts)(s.value));
+   assert.deepEqual(c.run('decode',[s.value]).value,{tag:'some',value:x});
+   assert.equal(restoreNamedCast(displayNamedCast(s.value)),s.value);
+  }
+ }
+});
