@@ -2,6 +2,7 @@
 // in every BFL genome; no corpus, filesystem or NLP model enters the decoder.
 import { compileCountedGrammar } from './counted-grammar.mjs';
 import { makeSeed } from './functional-seeds.mjs';
+import { overlayPairs } from './pair-overlay.mjs';
 const id=/^[a-z][a-z0-9-]{0,63}$/;
 const checked=new WeakMap();
 function words(xs){
@@ -77,7 +78,7 @@ function compactGraph(p){
  }
  // V2 permits independent subject groups for short clauses. They are
  // deliberately separate from the SVO cross-products and their modifiers.
- if(['compact-v2','compact-v3'].includes(p.syntax)){
+ if(['compact-v2','compact-v3','compact-v4'].includes(p.syntax)){
   if(!Array.isArray(p.shortClauses)||p.shortClauses.length>12)throw Error('Invalid independent short clause groups');
   const used=new Set();
   for(const [i,g] of p.shortClauses.entries()){
@@ -87,8 +88,10 @@ function compactGraph(p){
    edge('root',words(g.actors),a);edge(a,words(g.verbs),'end');
   }
  }else if(p.shortClauses!==undefined)throw Error('Independent short clauses require compact-v2');
- if(p.syntax==='compact-v3')addCaptions(graph,p);
+ if(['compact-v3','compact-v4'].includes(p.syntax))addCaptions(graph,p);
  else if(p.captionGroups!==undefined)throw Error('Caption groups require explicit caption syntax');
+ if(p.syntax==='compact-v4')return overlayPairs(graph,p.extraPairs);
+ if(p.extraPairs!==undefined)throw Error('Pair overlays require compact-v4');
  return graph;
 }
 // Captions are intentional noun phrases, not assertions of complete
@@ -121,8 +124,9 @@ export function corpusPackReferences(pack){
   for(const g of p.groups){if(!g||!id.test(g.id)||groups.has(g.id))throw Error('Invalid corpus group');groups.add(g.id);}
   const strict=pack.schema==='BFL-corpus-packs/1';
   if(strict!==p.id.startsWith('corpus-'+p.mode+'-valency-'))throw Error('Valency profile id and pack schema mismatch');
-  if(p.syntax!==undefined&&(!strict||!['compact-v1','compact-v2','compact-v3','caption-v1'].includes(p.syntax)||!p.id.includes('-compact-')))throw Error('Invalid compact syntax marker');
-  if(p.captionGroups!==undefined&&!['compact-v3','caption-v1'].includes(p.syntax))throw Error('Caption groups require explicit caption syntax');
+  if(p.syntax!==undefined&&(!strict||!['compact-v1','compact-v2','compact-v3','compact-v4','caption-v1'].includes(p.syntax)||!p.id.includes('-compact-')))throw Error('Invalid compact syntax marker');
+  if(p.captionGroups!==undefined&&!['compact-v3','compact-v4','caption-v1'].includes(p.syntax))throw Error('Caption groups require explicit caption syntax');
+  if(p.extraPairs!==undefined&&p.syntax!=='compact-v4')throw Error('Pair overlays require compact-v4');
   const g=strict?(p.syntax==='caption-v1'?captionGraph(p):p.syntax?compactGraph(p):valencyGraph(p)):flatGraph(p);compileCountedGrammar(p.id,g);refs.push({id:p.id,style:p.mode,graph:g});
  }
  checked.set(pack,refs);return refs;
