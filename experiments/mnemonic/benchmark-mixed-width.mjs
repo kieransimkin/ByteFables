@@ -12,7 +12,7 @@ import {atomicWriteJSON} from './evolution-checkpoint.mjs';
 import {canonicalJSON} from './functional-ir.mjs';
 import {STYLE_OBJECTIVES,weightedQuality,validateTrack} from './style-tailoring.mjs';
 import {createFixedWordLayout,storyStructure,measureStructure} from './structured-layout.mjs';
-import {exactPairGroups,pairGraph,auditPairAmbiguity,minimumDistinctPairs,trimHomophones} from './compact-precision.mjs';
+import {exactPairGroups,pairGraph,auditPairAmbiguity,minimumDistinctPairs,trimHomophones,compactPairCapacityAudit} from './compact-precision.mjs';
 const [out,prior,ensemblePath,compoundPath,compoundEv,scenePath,sceneEv]=process.argv.slice(2);
 if(!sceneEv)throw Error('Usage: benchmark-mixed-width.mjs OUT PRIOR ENSEMBLE COMPOUND_PACK EVIDENCE SCENE_PACK EVIDENCE');
 const read=p=>JSON.parse(readFileSync(p,'utf8')),sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
@@ -37,6 +37,7 @@ for(const [i,id] of ['compact','quirky'].entries()){
   const groups=exactPairGroups(s.graph);baselineAudit=auditPairAmbiguity(groups,input.table);
   const minimum=minimumDistinctPairs(),reserve=BigInt(baselineAudit.pairs)-minimum;
   if(reserve<0n)throw Error('Incumbent pair capacity insufficient');
+  diagnostics.capacityAudit=compactPairCapacityAudit(groups);
   diagnostics.minimumPairs=minimum.toString();diagnostics.removablePairReserve=reserve.toString();
   proposals.push({name:'baseline',genome:source,audit:baselineAudit,deleted:'0',changes:[]});
   for(const percent of [25,50,100]){
