@@ -21,3 +21,7 @@ Main CI run 51894039873 succeeded after the prior transient HTTP 503. WordNet 3.
 | projected-plural-density | 13344 | 3554 | 9669 | 20 | 22 |
 
 Next use the corpus-backed proposals to select and review concrete countable nouns and compatible verb frames; compare against BIP39's exact word count including self-identifying metadata. Do not silently promote optimistic density experiments.
+
+## Corpus-backed conditional candidate search
+
+The CI job also feeds the actual reviewed-only plural proposal export into `benchmark-expansion.mjs`. For each of absurd and diligent, construct a fresh conditional graph at similarity thresholds 0.25, 0.5 and 0.75. Add only the model's globally highest-scoring noun actor/object label if it matches an existing semantic slot and threshold. Skip already-used surface tokens, preserve original source ordering, and compile the resulting grammar with the exact counted DAG engine. These cutoffs are illustrative, not calibrated confidence. Report added word counts and exact worst-case words for all input sizes and both checksum-overhead choices. No candidate is registered or persisted as a final codebook. The existing graph definitions are unchanged; the original graph is reconstructed independently. Real proposal and candidate statistics will be available from the CI artifact, not guessed in advance.
