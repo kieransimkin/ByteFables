@@ -1251,5 +1251,6 @@
     }
   ],
   "warning": "Synthetic assumptions only. Not human data, an empirical variance estimate, a final sample-size justification, or a security result. Choose the non-inferiority margin before recruitment and obtain appropriate ethics review.",
-  "sourceArtifactZipSha256": "3f670017be88a1a44f8692a96fa4aeb8e449eb134898c09e9e8ab4857493bbb0"
+  "sourceArtifactZipSha256": "3f670017be88a1a44f8692a96fa4aeb8e449eb134898c09e9e8ab4857493bbb0",
+  "sourceArtifactId": 17930035400
 }
