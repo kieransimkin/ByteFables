@@ -108,3 +108,37 @@ test('missingness sensitivity distinguishes MCAR, outcome-dependent and codec-de
   assert.ok(scenario.results[0].methods['available-item participant pairs']);
  }
 });
+
+test('committed expanded-design and missingness ledgers pin reproducible CI evidence',()=>{
+ const design=JSON.parse(readFileSync(new URL('../docs/research-paper/compact23-expanded-recall-sensitivity-v1.json',import.meta.url)));
+ const missing=JSON.parse(readFileSync(new URL('../docs/research-paper/compact23-recall-missingness-sensitivity-v1.json',import.meta.url)));
+ assert.equal(design.schema,'BFL-compact23-expanded-recall-sensitivity/1');
+ assert.equal(design.replications,1500);assert.equal(design.sourceWorkflowRunId,51995297846);
+ assert.equal(design.sourceArtifactId,17930164130);
+ assert.match(design.sourceArtifactZipSha256,/^[a-f0-9]{64}$/);
+ assert.equal(design.scenarios.length,10);
+ const findDesign=(name,difference)=>design.scenarios.find(x=>x.design.name===name&&x.trueDifference===difference);
+ const row=(scenario,cohorts)=>scenario.rows.find(x=>x[0]===cohorts);
+ const baseline=row(findDesign('current-4x4',-0.05),48);
+ const six=row(findDesign('12-item-bank-6-per-person',-0.05),48);
+ const eight=row(findDesign('8-item-bank-8-per-person',-0.05),48);
+ const sixteen=row(findDesign('16-item-bank-8-per-person',-0.05),48);
+ const bankOnly=row(findDesign('8-item-bank-4-per-person',-0.05),48);
+ assert.ok(Math.abs(baseline[8][0]-0.574)<0.0001);
+ assert.ok(Math.abs(bankOnly[8][0]-0.5587)<0.0001);
+ assert.ok(Math.abs(six[8][0]-0.746)<0.0001);
+ assert.ok(Math.abs(eight[8][0]-0.8367)<0.0001);
+ assert.ok(Math.abs(sixteen[8][0]-0.8247)<0.0001);
+ assert.equal(eight[9][0],0);
+
+ assert.equal(missing.schema,'BFL-compact23-recall-missingness-sensitivity/1');
+ assert.equal(missing.replications,1000);assert.equal(missing.sourceWorkflowRunId,51995297846);
+ assert.equal(missing.sourceArtifactId,17930069702);
+ assert.match(missing.sourceArtifactZipSha256,/^[a-f0-9]{64}$/);
+ assert.equal(missing.scenarios.length,12);
+ const boundary=missing.scenarios.find(x=>x.design.name==='8-item-bank-8-per-person'&&
+  x.missingness.name==='failure-dependent missingness'&&x.trueDifference===-0.1).rows.find(x=>x[0]===48);
+ assert.ok(Math.abs(boundary[5][0]-0.072)<0.0001);
+ assert.ok(Math.abs(boundary[5][2]-(-0.09648))<0.0001);
+ assert.equal(boundary[6][0],0);
+});
