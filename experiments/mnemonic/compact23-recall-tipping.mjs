@@ -71,7 +71,10 @@ function prepareObservedData(key,summary){
   assert.equal(row.cohort,slot.cohort);assert.equal(row.codec,item.codec);assert.equal(row.position,item.position);
   assert.ok(participants.has(row.slot),'Observation exists for a slot without a participant record');
   assert.equal(row.eligible,participants.get(row.slot).eligible);
+  assert.ok(['missing','blank-attempt','attempted'].includes(row.responseStatus));
   assert.ok(row.result===null||typeof row.result==='object'&&typeof row.result.exactWords==='boolean');
+  assert.equal(row.responseStatus==='missing',row.result===null,'Missing status and scored outcome disagree');
+  if(row.responseStatus==='blank-attempt')assert.equal(row.result.exactWords,false,'A submitted blank response must score as an observed failure');
   const id=row.slot+'\\0'+row.itemId;assert.ok(!observations.has(id),'Duplicate item observation');
   observations.set(id,row);
  }
@@ -202,6 +205,8 @@ export function analyzeRecallTippingPoint(key,summary,options={}){
  assert.ok(Array.isArray(cfg.differentialShifts)&&cfg.differentialShifts.length>1&&cfg.differentialShifts.includes(0));
  assert.ok(cfg.commonShifts.every(x=>Number.isFinite(x)&&x>=-1&&x<=1));
  assert.ok(cfg.differentialShifts.every(x=>Number.isFinite(x)&&x>=-1&&x<=1));
+ assert.equal(new Set(cfg.commonShifts).size,cfg.commonShifts.length,'Common shifts must be unique');
+ assert.equal(new Set(cfg.differentialShifts).size,cfg.differentialShifts.length,'Differential shifts must be unique');
  assert.ok(cfg.differentialShifts.some(x=>x<0),'Differential-shift grid must include an adverse Compact23 scenario');
  const data=prepareObservedData(key,summary);
  const grid=[];
