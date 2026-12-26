@@ -144,7 +144,14 @@ export function compileGenome(input,limits={}){
   }
   return fault('capacity','No exact-length schedule');
  }
- return Object.freeze({id,run:vm.run,nodeCount:vm.nodeCount,storyBounds,exactSchedule});
+ function exactBounds(storyId,words){
+  const pack=stories.get(storyId);if(!pack)fault('domain','Unknown story resource');
+  const p=exactPlan(pack,words,()=>{});
+  let longest=0;
+  for(const s of genome.resources.sentences)for(const n of Object.values(s.graph.nodes))for(const e of n.edges)for(const w of e.words)longest=Math.max(longest,w.length);
+  return {maxWords:p.maxWords,maxChars:p.maxWords*(longest+2),capacity:p.exact};
+ }
+ return Object.freeze({id,run:vm.run,nodeCount:vm.nodeCount,storyBounds,exactSchedule,exactBounds});
 }
 export function syntheticFixtures(samples=4,seed=0x5eed){
  if(!Number.isSafeInteger(samples)||samples<0||samples>64||!Number.isSafeInteger(seed))fault('schema','Invalid fixture configuration');

@@ -94,6 +94,68 @@ export function makeChunkSeed({mode='absurd',filter='conditional',blockBytes=4,c
     iff(p('lt',n(maxBlocks),p('textListLength',v('xs'))),none('bytes'),match(c('decodeBlocks',v('xs')),'frame',recovered,none('bytes')))),none('bytes'))));
  return {...base,program:{functions:[allowed(),checksum(checkBytes),tagFor,sizeFor,pad,encodeBlocks,decodeBlocks,enc,dec]}};
 }
+
+// Full-radix block family: use ALL sentences of an exact length, not just
+// a power-of-two subset. Encode a frame as a fixed-width base-C integer.
+// All arithmetic and balanced recursion are executable BFL AST.
+export function makeRadixSeed({mode='absurd',filter='conditional',blockWords=4,checkBytes=4,placement='suffix'}={}){
+ if(!['absurd','diligent','mixed'].includes(mode)||![3,4,5,6].includes(blockWords)||![1,2,4,8].includes(checkBytes)||!['prefix','suffix'].includes(placement))throw Error('Invalid radix genes');
+ const base=makeSeed({mode,filter,checkBytes}),w=n(blockWords);
+ const edges=base.resources.sentences.map(s=>({grammar:s.id,to:1,maxWords:blockWords}));
+ base.resources.stories=[{id:'story',states:[{accept:false,edges},{accept:true,edges:[]}]}];
+ const capacity=compileGenome(base).exactBounds('story',BigInt(blockWords)).capacity;
+ if(capacity<2n)throw Error('Insufficient exact sentence radix');
+ let digits=0,power=1n;
+ const schedule=SIZES.map(size=>{
+  const target=1n<<BigInt(8*(size+checkBytes));
+  do{digits++;power*=capacity;}while(power<target);
+  if(digits*blockWords>1024)throw Error('Radix story word budget exceeded');
+  return {size,digits};
+ });
+ const width=fn('blockWords',[],'nat',w);
+ const radix=fn('radix',[],'nat',p('storyExactCapacity',story,c('blockWords')));
+ const digitsFor=fn('digitsFor',[['size','nat']],'nat',table('size',schedule.map(r=>[r.size,n(r.digits)]),n(0)));
+ const sizeFor=fn('sizeFor',[['digits','nat']],'nat',table('digits',schedule.map(r=>[r.digits,n(r.size)]),n(0)));
+ const exponent=fn('power',[['base','nat'],['exponent','nat']],'nat',iff(p('natEq',v('exponent'),n(0)),n(1),
+  letIn('half',c('power',v('base'),p('div',v('exponent'),n(2))),
+   letIn('square',p('mul',v('half'),v('half')),iff(p('natEq',p('mod',v('exponent'),n(2)),n(0)),v('square'),p('mul',v('square'),v('base')))))));
+ const encodeDigits=fn('encodeDigits',[['x','nat'],['digits','nat'],['base','nat']],opt('text'),
+  iff(p('natEq',v('digits'),n(1)),p('storyExactUnrank',story,c('blockWords'),v('x')),
+   iff(p('lt',v('digits'),n(1)),none('text'),
+    letIn('leftCount',p('div',v('digits'),n(2)),
+     letIn('rightCount',p('sub',v('digits'),v('leftCount')),
+      letIn('factor',c('power',v('base'),v('rightCount')),
+       match(c('encodeDigits',p('div',v('x'),v('factor')),v('leftCount'),v('base')),'left',
+        match(c('encodeDigits',p('mod',v('x'),v('factor')),v('rightCount'),v('base')),'right',
+         some(p('textConcat',p('textConcat',v('left'),t(' ')),v('right'))),none('text')),none('text'))))))));
+ const single={op:'matchList',value:v('xs'),empty:none('nat'),head:'head',tail:'tail',nonempty:
+  p('storyExactRank',story,c('blockWords'),p('textConcat',v('head'),t('.')))};
+ const decodeDigits=fn('decodeDigits',[['xs',list('text')],['base','nat']],opt('nat'),
+  letIn('len',p('textListLength',v('xs')),iff(p('lt',v('len'),n(1)),none('nat'),
+   iff(p('natEq',v('len'),n(1)),single,
+    letIn('leftCount',p('div',v('len'),n(2)),
+     letIn('rightCount',p('sub',v('len'),v('leftCount')),
+      match(c('decodeDigits',p('textListSlice',v('xs'),n(0),v('leftCount')),v('base')),'left',
+       match(c('decodeDigits',p('textListSlice',v('xs'),v('leftCount'),v('rightCount')),v('base')),'right',
+        some(p('add',p('mul',v('left'),c('power',v('base'),v('rightCount'))),v('right'))),none('nat')),none('nat'))))))));
+ const frame=placement==='suffix'?p('bytesConcat',v('payload'),c('checksum',v('payload'))):p('bytesConcat',c('checksum',v('payload')),v('payload'));
+ const enc=fn('encode',[['payload','bytes']],opt('text'),letIn('size',p('byteLength',v('payload')),
+  iff(c('validSize',v('size')),letIn('base',c('radix'),
+   iff(p('lt',n(1),v('base')),c('encodeDigits',p('bytesNat',frame),c('digitsFor',v('size')),v('base')),none('text'))),none('text'))));
+ const payload=placement==='suffix'?p('bytesSlice',v('frame'),n(0),v('size')):p('bytesSlice',v('frame'),n(checkBytes),v('size'));
+ const check=placement==='suffix'?p('bytesSlice',v('frame'),v('size'),n(checkBytes)):p('bytesSlice',v('frame'),n(0),n(checkBytes));
+ const recovered=match(p('natBytes',v('integer'),p('add',v('size'),n(checkBytes))),'frame',
+  letIn('payload',payload,iff(p('bytesEq',check,c('checksum',v('payload'))),
+   match(c('encode',v('payload')),'canonical',iff(p('textEq',v('canonical'),v('sentence')),some(v('payload')),none('bytes')),none('bytes')),none('bytes'))),none('bytes'));
+ const dec=fn('decode',[['sentence','text']],opt('bytes'),letIn('len',p('textLength',v('sentence')),
+  iff(p('textEq',p('textSlice',v('sentence'),p('sub',v('len'),n(1)),n(1)),t('.')),
+   letIn('xs',p('textSplit',p('textSlice',v('sentence'),n(0),p('sub',v('len'),n(1))),t('. ')),
+    letIn('size',c('sizeFor',p('textListLength',v('xs'))),
+     iff(c('validSize',v('size')),letIn('base',c('radix'),
+      iff(p('lt',n(1),v('base')),match(c('decodeDigits',v('xs'),v('base')),'integer',recovered,none('bytes')),none('bytes'))),none('bytes')))),none('bytes'))));
+ return {...base,program:{functions:[allowed(),checksum(checkBytes),width,radix,digitsFor,sizeFor,exponent,encodeDigits,decodeDigits,enc,dec]}};
+}
+
 // Deterministic multi-sentence style schedule. A complete cycle is required.
 export function makeCycleSeed({pattern=['absurd','absurd','diligent'],filter='conditional',maxWords=9,mapping='direct'}={}){
  if(!Array.isArray(pattern)||pattern.length<2||pattern.length>8||!pattern.includes('absurd')||!pattern.includes('diligent')||pattern.some(x=>!['absurd','diligent'].includes(x)))throw Error('Invalid style cycle');
@@ -151,6 +213,8 @@ export function founderCatalogue(){
  for(const mode of ['absurd','diligent','mixed']){
   add(mode+'-chunk-three','chunked',mode,null,()=>makeChunkSeed({mode,blockBytes:3}));
   add(mode+'-chunk-four','chunked',mode,null,()=>makeChunkSeed({mode,blockBytes:4,placement:'prefix'}));
+  add(mode+'-radix-four','full-radix',mode,null,()=>makeRadixSeed({mode,blockWords:4}));
+  add(mode+'-radix-five','full-radix',mode,null,()=>makeRadixSeed({mode,blockWords:5,placement:'prefix'}));
  }
  add('absurd-compact-three','global-band','absurd',{mode:'absurd',filter:'conditional',maxWords:3,mapping:'direct',checkBytes:4},()=>makeSeed({mode:'absurd',maxWords:3}));
  add('diligent-compact-four','global-band','diligent',{mode:'diligent',filter:'conditional',maxWords:4,mapping:'direct',checkBytes:4},()=>makeSeed({mode:'diligent',maxWords:4}));
