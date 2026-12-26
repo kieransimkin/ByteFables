@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
@@ -31,8 +32,8 @@ def canonical(value):
 def receipts(manifest):
     require(manifest["schema"] == "BFL-compact23-evidence/1", "wrong manifest schema")
     rows = [a for run in manifest["runs"] for a in run["artifacts"]]
-    require(len(rows) == 24 and len({r["id"] for r in rows}) == 24, "incomplete artifact inventory")
-    require(len({r["name"] for r in rows}) == 24, "duplicate artifact names")
+    require(len(rows) == 27 and len({r["id"] for r in rows}) == 27, "incomplete artifact inventory")
+    require(len({r["name"] for r in rows}) == 27, "duplicate artifact names")
     for row in rows:
         require(isinstance(row["id"], int) and row["id"] > 0, "invalid artifact ID")
         require(0 < row["bytes"] <= MAX_ORIGINAL, "invalid artifact size")
@@ -83,6 +84,24 @@ def check_evidence(manifest, get):
                 "construction or checksum mismatch")
         require([r["size"] for r in cert["sizes"]] == m["payloadBytes"], "payload widths mismatch")
         require([r["maxWords"] for r in cert["sizes"]] == m["canonicalWordCeilings"], "word ceilings mismatch")
+        capacity = m["capacityAnalysis"]
+        primary = next(r for r in cert["sizes"] if r["size"] == 32)
+        cap, frame = int(primary["capacity"]), int(primary["frameCount"])
+        require(capacity["payloadBytes"] == 32 and capacity["words"] == 23, "wrong primary capacity target")
+        require(capacity["frameBits"] == 288 and frame == 1 << 288 and
+                str(cap) == capacity["capacity"] and str(frame) == capacity["frameCount"],
+                "wrong 256-bit frame size or exact capacity receipt")
+        require(abs(math.log2(cap) - capacity["capacityBits"]) < 1e-12, "capacity bit count mismatch")
+        require(abs(math.log2(cap / frame) - capacity["slackBits"]) < 1e-12, "capacity slack mismatch")
+        require(cap < 2 * frame and capacity["additionalWholeChecksumBitsAtSameWordCount"] == 0,
+                "incorrect additional-checksum capacity claim")
+        compositions = [0] * 25
+        compositions[0] = 1
+        for n in range(1, 25):
+            compositions[n] = (compositions[n-2] if n >= 2 else 0) + (compositions[n-3] if n >= 3 else 0)
+        require(compositions[23] == int(capacity["maxGrammarSegmentations"]) == 265 and
+                compositions[23] - 1 == int(capacity["maxAlternativeParses"]) == 264,
+                "grammar segmentation upper bound mismatch")
 
     with archive("compact23-qualification-summary") as z:
         summary = json_member(z, "summary.json")
@@ -130,6 +149,67 @@ def check_evidence(manifest, get):
         require(r[k] == negative[k], "negative count mismatch: " + k)
     require(sha(vectors_raw) == negative["vectorsSha256"], "negative vector digest mismatch")
     require(len(json.loads(vectors_raw)["rows"]) == negative["strictRejected"], "negative vector inventory mismatch")
+    with archive("compact23-ambiguity-audit") as z:
+        audit_raw = member(z, "ambiguity-audit.json")
+        audit = json.loads(audit_raw)
+    ambiguity = expected["ambiguity"]
+    require(sha(audit_raw) == ambiguity["auditJsonSha256"], "ambiguity audit digest mismatch")
+    require(audit["schema"] == "BFL-compact23-ambiguity-audit/1" and audit["id"] == m["genomeId"],
+            "wrong ambiguity audit")
+    require(audit["stressRun"] == 51983096891, "wrong ambiguity source run")
+    require(audit["counts"]["ambiguous"] == ambiguity["cases"] and
+            audit["counts"]["unique"] == 1010412 and audit["allAmbiguousCasesRecoveredWithMarks"] == 284,
+            "ambiguity replay totals mismatch")
+    require(audit["minimalMarkHistogram"] == {"1": 284} and audit["parseCountHistogram"] == {"2": 284},
+            "ambiguity histogram mismatch")
+    require(len(audit["cases"]) == 284, "missing ambiguity witnesses")
+
+    with archive("compact23-payload-qualification-initial") as z:
+        initial = json_member(z, "report.json")
+    require(initial["schema"] == "BFL-compact23-payload-qualification/1" and initial["id"] == m["genomeId"],
+            "wrong initial payload-unique qualification")
+    require(initial["ambiguousCases"] == 284 and initial["recoveredOriginal"] == 284 and
+            initial["competingPayloads"] == 0 and initial["mutations"] == 120000 and
+            initial["acceptedSame"] == initial["acceptedWrong"] == initial["newlyAccepted"] == 0,
+            "initial payload-unique results mismatch")
+
+    with archive("compact23-payload-qualification-extended") as z:
+        independent = json_member(z, "independent.json")
+        payload_raw = member(z, "report.json")
+        payload = json.loads(payload_raw)
+    observed = expected["payloadUnique"]
+    require(sha(payload_raw) == observed["reportSha256"], "extended payload report digest mismatch")
+    require(payload["schema"] == "BFL-compact23-payload-qualification/1" and payload["id"] == m["genomeId"],
+            "wrong extended payload-unique qualification")
+    require(payload["sourceRun"] == 51985811234 and payload["auditSha256"] == ambiguity["auditJsonSha256"],
+            "payload qualification source mismatch")
+    require(payload["ambiguousCases"] == observed["recoveredOriginal"] == 284 and
+            payload["competingPayloads"] == observed["competingPayloads"] == 0,
+            "payload recovery totals mismatch")
+    require(payload["mutations"] == observed["mutations"] == 120000 and
+            payload["acceptedSame"] == observed["acceptedSame"] == 0 and
+            payload["acceptedWrong"] == observed["acceptedWrong"] == 0 and
+            payload["newlyAccepted"] == observed["newlyAccepted"] == 0,
+            "mutation acceptance mismatch")
+    require(payload["maximumGrammarParses"] == observed["maximumGrammarParses"] == {"23": 265, "24": 351},
+            "maximum grammar parse count mismatch")
+    require(payload["extendedWidths"] == observed["extendedWidths"], "extended-width observations mismatch")
+    require(all(v["uniquePayload"] == v["samples"] == 2000 and
+                v["uniqueGrammar"] + v["ambiguousGrammar"] == 2000 and
+                v["parseBudget"] == v["zeroPayload"] == v["multiplePayloads"] == 0 and
+                v["maxParses"] == 1 for v in payload["extendedWidths"].values()),
+            "extended-width recovery failure")
+    require(payload["maximumGrammarParses"] == observed["maximumGrammarParses"] == {"23": 265, "24": 351},
+            "maximum grammar parse count mismatch")
+    require(payload["extendedWidths"] == observed["extendedWidths"], "extended-width observations mismatch")
+    require(all(v["uniquePayload"] == v["samples"] == 2000 and
+                v["uniqueGrammar"] + v["ambiguousGrammar"] == 2000 and
+                v["parseBudget"] == v["zeroPayload"] == v["multiplePayloads"] == 0 and
+                v["maxParses"] == 1 for v in payload["extendedWidths"].values()),
+            "extended-width recovery failure")
+    require(independent["id"] == m["genomeId"] and independent["cases"] == 284 and
+            independent["interpretations"] == 568 and independent["outcomes"] == {"valid": 284, "checksum": 220, "off-image": 64} and
+            independent["competingPayloads"] == 0, "independent ambiguity classification mismatch")
     return originals
 
 

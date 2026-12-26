@@ -10,14 +10,16 @@ When making a research change, update the result ledger and relevant methods; di
 ## Frozen Compact23 qualification evidence (26 December 2026)
 
 The [committed evidence ledger](compact23-evidence-v1.json) pins the original
-frozen genome, all 24 machine-readable CI artifact receipts and completed
+frozen genome, all 27 machine-readable CI artifact receipts and completed
 qualification results. The million-case aggregate reports 1,010,696
-canonical round trips in total, with 1,010,412 unique punctuation-free
-segmentations and 284 ambiguous inputs safely rejected by the optional
-adapter. All 120,000 transcription mutations were rejected. Independent
-Python/TypeScript agreement passed 1,040 vectors; the structured negative
-suite rejected 832 canonical negatives. The recall study smoke test passed;
-there are no human observations yet.
+canonical round trips, including 284 grammatical ambiguities. All 284
+were independently shown to have exactly one valid payload in the tested
+fixtures. The bounded payload-unique adapter recovered all 284 and rejected
+120,000 deterministic mutations. Independent Python/TypeScript agreement
+passed 1,040 vectors; the structured negative suite rejected 832 canonical
+negatives. This is not a proof of global injectivity; see the
+[payload-uniqueness risk note](../specs/compact23-payload-uniqueness-risk.md).
+The adapter also recovered 2,000 samples at each of the four supported payload widths (32, 33, 256 and 264 bytes), without budget exhaustion. The recall study smoke test passed; there are no human observations yet.
 
 The [archive workflow](../../.github/workflows/mnemonic-compact23-evidence.yml)
 retrieves original ZIP bytes, checks their committed SHA-256 receipts,

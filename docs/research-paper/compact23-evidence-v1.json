@@ -188,6 +188,45 @@
           "bytes": 363850
         }
       ]
+    },
+    {
+      "id": 51985811234,
+      "commit": "f021e3d3d6f89adcf1cc2661f571d31d8679e656",
+      "role": "ambiguity-replay",
+      "artifacts": [
+        {
+          "id": 17927265059,
+          "name": "compact23-ambiguity-audit",
+          "sha256": "50e288c1782801270c3d8451018a92a448c236062554ab0d9105fa9e8b268c2f",
+          "bytes": 57015
+        }
+      ]
+    },
+    {
+      "id": 51990209127,
+      "commit": "0205d00ce94fab5820ec1f9bd622d5131b5549e8",
+      "role": "payload-unique-recovery",
+      "artifacts": [
+        {
+          "id": 17928736963,
+          "name": "compact23-payload-qualification-initial",
+          "sha256": "6746f5d9cd7b0eaac158c301337900db345f90cb24df9db014064780fb474820",
+          "bytes": 891
+        }
+      ]
+    },
+    {
+      "id": 51991251481,
+      "commit": "988d638cf655a4b695d8a5ccb9fe16e686ea2468",
+      "role": "payload-unique-extended-widths",
+      "artifacts": [
+        {
+          "id": 17929072096,
+          "name": "compact23-payload-qualification-extended",
+          "sha256": "cf905725064844ceec6a58c2f3bb4f77835263b5cd7e13d871b7d087fe674ebf",
+          "bytes": 1055
+        }
+      ]
     }
   ],
   "observations": {
@@ -225,12 +264,117 @@
       "commit": "a4459f6939ab9ec66920721b71d855225e3498fb",
       "status": "passed",
       "humanObservations": 0
+    },
+    "ambiguity": {
+      "cases": 284,
+      "interpretations": 568,
+      "valid": 284,
+      "checksumRejected": 220,
+      "offImageRejected": 64,
+      "competingPayloads": 0,
+      "minimalBoundaryMarks": {
+        "1": 284
+      },
+      "parseCounts": {
+        "2": 284
+      },
+      "auditJsonSha256": "049136daf2f86425687ec1cd2509edfed738f29ce3a0566bf577752a565e4be6"
+    },
+    "payloadUnique": {
+      "recoveredOriginal": 284,
+      "competingPayloads": 0,
+      "mutations": 120000,
+      "acceptedSame": 0,
+      "acceptedWrong": 0,
+      "newlyAccepted": 0,
+      "mutationTypes": [
+        "substitute-canonical",
+        "transpose-clauses",
+        "substitute-word-only",
+        "omit-word-only",
+        "insert-word-only",
+        "transpose-word-only"
+      ],
+      "casesPerType": 20000,
+      "reportSha256": "3c9c4ffa0162e213e3263d3f7e808472d3d054e95ab83da71cd7f30cc442509a",
+      "independentSha256": "8c53a9142b634e343829339103895722237c3ebf95a2c4a439444ee443a8a0b3",
+      "extendedWidths": {
+        "32": {
+          "payloadBytes": 32,
+          "wordCount": 23,
+          "samples": 2000,
+          "uniqueGrammar": 2000,
+          "ambiguousGrammar": 0,
+          "uniquePayload": 2000,
+          "parseBudget": 0,
+          "zeroPayload": 0,
+          "multiplePayloads": 0,
+          "maxParses": 1
+        },
+        "33": {
+          "payloadBytes": 33,
+          "wordCount": 24,
+          "samples": 2000,
+          "uniqueGrammar": 2000,
+          "ambiguousGrammar": 0,
+          "uniquePayload": 2000,
+          "parseBudget": 0,
+          "zeroPayload": 0,
+          "multiplePayloads": 0,
+          "maxParses": 1
+        },
+        "256": {
+          "payloadBytes": 256,
+          "wordCount": 163,
+          "samples": 2000,
+          "uniqueGrammar": 2000,
+          "ambiguousGrammar": 0,
+          "uniquePayload": 2000,
+          "parseBudget": 0,
+          "zeroPayload": 0,
+          "multiplePayloads": 0,
+          "maxParses": 1
+        },
+        "264": {
+          "payloadBytes": 264,
+          "wordCount": 168,
+          "samples": 2000,
+          "uniqueGrammar": 2000,
+          "ambiguousGrammar": 0,
+          "uniquePayload": 2000,
+          "parseBudget": 0,
+          "zeroPayload": 0,
+          "multiplePayloads": 0,
+          "maxParses": 1
+        }
+      },
+      "maximumGrammarParses": {
+        "23": 265,
+        "24": 351
+      },
+      "artifactSha256": "cf905725064844ceec6a58c2f3bb4f77835263b5cd7e13d871b7d087fe674ebf"
     }
   },
   "limits": [
     "Public synthetic data only",
     "Human recall and external security review not qualified",
-    "Ambiguous word-only stories require canonical punctuation",
-    "Artifact digests identify original CI ZIP bytes; they are not signatures"
-  ]
+    "Artifact digests identify original CI ZIP bytes; they are not signatures",
+    "Payload-unique recovery is empirically qualified on 284 ambiguous fixtures, not proven injective over the full entropy domain",
+    "32-bit checksum is not authentication; global collision-free ambiguity resolution is not proven",
+    "No additional whole checksum bit fits the 23-word, 256-bit payload capacity"
+  ],
+  "capacityAnalysis": {
+    "payloadBytes": 32,
+    "words": 23,
+    "capacityBits": 288.4178980050126,
+    "frameBits": 288,
+    "slackBits": 0.4178980050126,
+    "additionalWholeChecksumBitsAtSameWordCount": 0,
+    "maxGrammarSegmentations": "265",
+    "maxAlternativeParses": "264",
+    "checksum": "SHA-256 first 32 bits, genome domain separated",
+    "riskModel": "Under a random-oracle assumption, union-bound probability for at least one alternative candidate passing a 32-bit checksum is at most 264/2^32 per ambiguous input; this is a heuristic model, not a proof or measured error rate.",
+    "capacity": "664413710674203021126650156976666524670464885469972848648525846019472185840022449715200",
+    "frameCount": "497323236409786642155382248146820840100456150797347717440463976893159497012533375533056"
+  }
 }

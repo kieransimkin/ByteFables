@@ -5,6 +5,10 @@ import {compileCountedGrammar} from './counted-grammar.mjs';
 import {compileGenome} from './functional-genome.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
 
+// 23- and 24-word inputs have at most 265 and 351 two/three-word
+// compositions respectively, so this budget exhausts every possible parse
+// for the 256- and 264-bit payload sizes. Longer schedules fail closed if
+// their grammar admits more than the same bounded number of parses.
 export const MAX_PARSES=1024;
 const NONE=()=>({tag:'none'});
 export function resolvePayloads(words,rows,decode,{maxParses=MAX_PARSES}={}){

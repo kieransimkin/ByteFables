@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.23 — 26 December 2026**  
+**Working research manuscript, revision 0.25 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -402,6 +402,18 @@ The matched human recall pilot preparation/scoring smoke test [run 51984467779](
 
 The [evidence ledger](compact23-evidence-v1.json) pins the source genome, observed counters, original CI run commits and all 24 original artifact identifiers and SHA-256 receipts. The archive workflow is designed to preserve the original ZIP bytes and cross-check the ledger against their contents before expiry; its own qualification is a separate pending gate. The ledger is not a digital signature or an external security review. Retain a verified copy of the bundle outside temporary CI storage.
 
+## Payload-unique recovery: completed finite qualification and residual risk
+
+PR #66 merged as commit `0205d00ce94fab5820ec1f9bd622d5131b5549e8`. The independent ambiguity replay [run 51985811234](https://github.com/kieransimkin/ByteFables/actions/runs/51985811234) reproduced 1,010,696 original fixtures. It found 284 ambiguous word-only inputs; every one had exactly two grammatical parses. A separate rank/image/checksum audit examined all 568 interpretations: 284 recovered the original payload, 220 failed the 32-bit checksum, and 64 fell outside the spread image. No competing payload was observed.
+
+The bounded payload-unique adapter passed [run 51990209127](https://github.com/kieransimkin/ByteFables/actions/runs/51990209127). It enumerates every grammar parse within a 1,024-parse budget and returns a payload only if exactly one distinct value survives the unchanged decoder. It recovered all 284 ambiguous fixtures. A 120,000-case deterministic corruption regression (20,000 each of canonical substitution, clause transposition, word-only substitution, omission, insertion and adjacent word transposition) produced zero newly accepted mutations, zero same-payload acceptances and zero wrong-payload acceptances. These are finite synthetic tests, not a measured human transcription-error distribution. A subsequent expanded-width run [51991251481](https://github.com/kieransimkin/ByteFables/actions/runs/51991251481) additionally recovered 2,000 independently generated payloads at each of 32, 33, 256 and 264 bytes (8,000 total), with one grammar parse per sample and no budget exhaustion.
+
+This does not prove global injectivity over the complete 256-bit entropy domain. The checksum is the first 32 bits of a domain-separated SHA-256 digest, not an authenticator. A 23-token string has at most 265 segmentations into two- and three-word clauses, and a 24-token string at most 351, by the recurrence for compositions into 2 and 3. Thus there are at most 264 and 350 alternate parses respectively. Both are below the adapter's 1,024-parse budget, so its search is exhaustive for the primary 256-bit (23-word) and 264-bit (24-word) payloads; longer schedules may fail closed if their grammar admits too many parses. Under a random-oracle model, a conservative union bound for at least one alternate parse passing a 32-bit checksum is 264/2^32, conditional on a multi-parse input. This is a model-based risk estimate, not a proof or observed probability. The decoder fails closed if multiple distinct payloads survive, so it avoids silently choosing between them, but a rare valid payload could be unrecoverable without boundary marks.
+
+At 32 payload bytes, the frozen 23-word grammar has rank capacity 664413710674203021126650156976666524670464885469972848648525846019472185840022449715200, or 288.4178980050126 bits. The frame is 288 bits (256 payload plus 32 checksum), leaving 0.4178980050126 bits of spare capacity. A 33-bit checksum would require 289 bits and cannot fit this 23-word construction. Increasing checksum width therefore requires more words, fewer payload bits, or a different grammar/capacity construction. The frozen vocabulary and codec are unchanged.
+
+The payload-unique adapter remains experimental. The canonical encoder and conservative decoder are unchanged. Human recall, wider adversarial error distributions, and external security review remain outstanding. See [the payload-uniqueness risk note](../specs/compact23-payload-uniqueness-risk.md) and the [evidence ledger](compact23-evidence-v1.json).
+
 ## Research result ledger
 
 | Experiment | Evidence |
@@ -447,5 +459,8 @@ The [evidence ledger](compact23-evidence-v1.json) pins the source genome, observ
 | Million-case Compact23 runtime and mutation qualification | [Run 51983096891](https://github.com/kieransimkin/ByteFables/actions/runs/51983096891), PR #61 |
 | Recall study tooling smoke test (no participants) | [Run 51984467779](https://github.com/kieransimkin/ByteFables/actions/runs/51984467779), PR #63 |
 | Structured negative qualification | [Run 51984946271](https://github.com/kieransimkin/ByteFables/actions/runs/51984946271), PR #64 |
+| Full ambiguity replay and minimal boundary analysis | [Run 51985811234](https://github.com/kieransimkin/ByteFables/actions/runs/51985811234), PR #66 |
+| Payload-unique decoding and 120,000 mutation regressions | [Run 51990209127](https://github.com/kieransimkin/ByteFables/actions/runs/51990209127), PR #66 |
+| Expanded payload-width recovery (8,000 cases) | [Run 51991251481](https://github.com/kieransimkin/ByteFables/actions/runs/51991251481), follow-up to PR #66 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
