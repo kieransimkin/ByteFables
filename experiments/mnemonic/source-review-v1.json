@@ -1,0 +1,2311 @@
+{
+  "schema": "BFL-source-review/1",
+  "scope": "Editorial review of a small queue sample and additional author-created hypotheses for experimental grammars, not independent human qualification. Reject decisions apply only to the named role/tag, not every sense of the word.",
+  "sourceRun": "https://github.com/kieransimkin/ByteFables/actions/runs/51903900032",
+  "decisions": [
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "cars",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "stars",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "houses",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "plants",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "trees",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "buildings",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "streets",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "ships",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "balls",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "covers",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "mountains",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "islands",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "offices",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "hills",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "phones",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "rocks",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "ties",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "holes",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "shops",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "photographs",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "restaurants",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "hospitals",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "stones",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "nuts",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "rivers",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "seeds",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "trains",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "gardens",
+      "decision": "accept",
+      "reason": "concrete scene-bearing plural; editorially selected from corpus queue",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "friends",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "guys",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "members",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "players",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "kids",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "students",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "parents",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "girls",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "workers",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "patients",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "soldiers",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "brothers",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "ladies",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "birds",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "adults",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "babies",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "clients",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "sisters",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "cops",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "guests",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "readers",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "authors",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "visitors",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "customers",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "voters",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:target",
+      "word": "experts",
+      "decision": "accept",
+      "reason": "animate plural target with ordinary direct-object interpretation",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "called",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "married",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "described",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "named",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "helped",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "mentioned",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "excited",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "joined",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "introduced",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "treated",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "selected",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "supported",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "saved",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "caught",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "reported",
+      "decision": "accept",
+      "reason": "past form with plausible direct animate object in the personification frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "scholars",
+      "decision": "accept",
+      "reason": "professional or scholarly record-handling role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "critics",
+      "decision": "accept",
+      "reason": "professional or scholarly record-handling role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "copies",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "texts",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "updates",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "poems",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "novels",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "recipes",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "listings",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "amendments",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "patents",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "sketches",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "studies",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:target",
+      "word": "stories",
+      "decision": "accept",
+      "reason": "document-like object for record-handling frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "structures",
+      "decision": "accept",
+      "reason": "physical object potentially subject to inspection",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "markers",
+      "decision": "accept",
+      "reason": "physical object potentially subject to inspection",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "gadgets",
+      "decision": "accept",
+      "reason": "physical object potentially subject to inspection",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "assemblies",
+      "decision": "accept",
+      "reason": "physical object potentially subject to inspection",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "implements",
+      "decision": "accept",
+      "reason": "physical object potentially subject to inspection",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "utensils",
+      "decision": "accept",
+      "reason": "physical object potentially subject to inspection",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "skis",
+      "decision": "accept",
+      "reason": "physical object potentially subject to inspection",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "balconies",
+      "decision": "accept",
+      "reason": "physical object potentially subject to inspection",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "chemicals",
+      "decision": "accept",
+      "reason": "material or specimen potentially subject to laboratory handling",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "minerals",
+      "decision": "accept",
+      "reason": "material or specimen potentially subject to laboratory handling",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "residues",
+      "decision": "accept",
+      "reason": "material or specimen potentially subject to laboratory handling",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "alloys",
+      "decision": "accept",
+      "reason": "material or specimen potentially subject to laboratory handling",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "pigments",
+      "decision": "accept",
+      "reason": "material or specimen potentially subject to laboratory handling",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "inks",
+      "decision": "accept",
+      "reason": "material or specimen potentially subject to laboratory handling",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "solvents",
+      "decision": "accept",
+      "reason": "material or specimen potentially subject to laboratory handling",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "catalysts",
+      "decision": "accept",
+      "reason": "material or specimen potentially subject to laboratory handling",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "systems",
+      "decision": "reject",
+      "reason": "ambiguous abstract/category or unsuitable for concrete personification source",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "agents",
+      "decision": "reject",
+      "reason": "ambiguous abstract/category or unsuitable for concrete personification source",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "releases",
+      "decision": "reject",
+      "reason": "ambiguous abstract/category or unsuitable for concrete personification source",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "rounds",
+      "decision": "reject",
+      "reason": "ambiguous abstract/category or unsuitable for concrete personification source",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "drugs",
+      "decision": "reject",
+      "reason": "ambiguous abstract/category or unsuitable for concrete personification source",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "absurd:actor",
+      "word": "guns",
+      "decision": "reject",
+      "reason": "ambiguous abstract/category or unsuitable for concrete personification source",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "did",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "made",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "took",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "worked",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "tried",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "decided",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "considered",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "related",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "learned",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "forced",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "proposed",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "verbs",
+      "tag": "absurd:action",
+      "word": "established",
+      "decision": "reject",
+      "reason": "generic action, unclear direct-object valency or insufficiently picturable in this frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "just",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "more",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "some",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "only",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "first",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "after",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "two",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "any",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "back",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "most",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "much",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "even",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "right",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "going",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "still",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "made",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "many",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "world",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "such",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "same",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "used",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "every",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "three",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "own",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "under",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "next",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "each",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "found",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "must",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "second",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "few",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "set",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "top",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "looking",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "public",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "enough",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "based",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "side",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "far",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "united",
+      "decision": "reject",
+      "reason": "determiner, adverb, numeral, noun or ambiguous participle in the intended prenominal expressive role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "victims",
+      "decision": "reject",
+      "reason": "not an occupation-specific inspection role; avoid generic or identity-laden grouping",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "candidates",
+      "decision": "reject",
+      "reason": "not an occupation-specific inspection role; avoid generic or identity-laden grouping",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "democrats",
+      "decision": "reject",
+      "reason": "not an occupation-specific inspection role; avoid generic or identity-laden grouping",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "females",
+      "decision": "reject",
+      "reason": "not an occupation-specific inspection role; avoid generic or identity-laden grouping",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "prisoners",
+      "decision": "reject",
+      "reason": "not an occupation-specific inspection role; avoid generic or identity-laden grouping",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "immigrants",
+      "decision": "reject",
+      "reason": "not an occupation-specific inspection role; avoid generic or identity-laden grouping",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "terrorists",
+      "decision": "reject",
+      "reason": "not an occupation-specific inspection role; avoid generic or identity-laden grouping",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "slaves",
+      "decision": "reject",
+      "reason": "not an occupation-specific inspection role; avoid generic or identity-laden grouping",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "citizens",
+      "decision": "reject",
+      "reason": "not a laboratory-specific occupational role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "victims",
+      "decision": "reject",
+      "reason": "not a laboratory-specific occupational role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "candidates",
+      "decision": "reject",
+      "reason": "not a laboratory-specific occupational role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "prisoners",
+      "decision": "reject",
+      "reason": "not a laboratory-specific occupational role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "warriors",
+      "decision": "reject",
+      "reason": "not a laboratory-specific occupational role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "terrorists",
+      "decision": "reject",
+      "reason": "not a laboratory-specific occupational role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "slaves",
+      "decision": "reject",
+      "reason": "not a laboratory-specific occupational role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "strangers",
+      "decision": "reject",
+      "reason": "not a laboratory-specific occupational role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "victims",
+      "decision": "reject",
+      "reason": "not a record-handling-specific role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "females",
+      "decision": "reject",
+      "reason": "not a record-handling-specific role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "prisoners",
+      "decision": "reject",
+      "reason": "not a record-handling-specific role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "immigrants",
+      "decision": "reject",
+      "reason": "not a record-handling-specific role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "terrorists",
+      "decision": "reject",
+      "reason": "not a record-handling-specific role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "slaves",
+      "decision": "reject",
+      "reason": "not a record-handling-specific role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "lovers",
+      "decision": "reject",
+      "reason": "not a record-handling-specific role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "strangers",
+      "decision": "reject",
+      "reason": "not a record-handling-specific role",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "comes",
+      "decision": "reject",
+      "reason": "wrong sense, ambiguous inflection or unsuitable general target for laboratory frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "refuses",
+      "decision": "reject",
+      "reason": "wrong sense, ambiguous inflection or unsuitable general target for laboratory frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "fills",
+      "decision": "reject",
+      "reason": "wrong sense, ambiguous inflection or unsuitable general target for laboratory frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "fires",
+      "decision": "reject",
+      "reason": "wrong sense, ambiguous inflection or unsuitable general target for laboratory frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "wallpapers",
+      "decision": "reject",
+      "reason": "wrong sense, ambiguous inflection or unsuitable general target for laboratory frame",
+      "source": "source-research-run-51903900032-queue-preview"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "crimson",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "turquoise",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "purple",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "silver",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "golden",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "glittering",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "rusty",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "dusty",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "striped",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "spotted",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "soggy",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "muddy",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "smoky",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "shiny",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "sparkly",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "colourful",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "enormous",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "tiny",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "miniature",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "gigantic",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "frozen",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "fiery",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "furry",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "hairy",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "prickly",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "spiky",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "sticky",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "slimy",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "squishy",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "squeaky",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "crunchy",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "rattling",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "noisy",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "silent",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "wrinkled",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "crooked",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "battered",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "broken",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "wooden",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "woollen",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "fluffy",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "rubbery",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "leathery",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "velvety",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "icy",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "damp",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "wet",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "dry",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "blazing",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "luminous",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "glowing",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "transparent",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "translucent",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "polished",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "hollow",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "dented",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "cracked",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "faded",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "bright",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "pale",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "scarlet",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "blue",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "green",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "violet",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "adjectives",
+      "tag": "absurd:modifier",
+      "word": "magenta",
+      "decision": "accept",
+      "reason": "authored sensory or physical descriptor, not a statistical classification",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "authors",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "solicitors",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "barristers",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "lawyers",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "journalists",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "reporters",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "correspondents",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "councillors",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:records:actor",
+      "word": "directors",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "verbs",
+      "tag": "diligent:records:action",
+      "word": "rechecked",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "verbs",
+      "tag": "diligent:records:action",
+      "word": "collated",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "verbs",
+      "tag": "diligent:records:action",
+      "word": "archived",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "verbs",
+      "tag": "diligent:records:action",
+      "word": "validated",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "verbs",
+      "tag": "diligent:records:action",
+      "word": "registered",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "craftspeople",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "artisans",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "mechanics",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "technicians",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:actor",
+      "word": "inspectors",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "handrails",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "guardrails",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "shutters",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "hinges",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "girders",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:inspection:target",
+      "word": "scaffolds",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "radiographers",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "radiologists",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "dentists",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "nurses",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:actor",
+      "word": "veterinarians",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "cultures",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "swabs",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "solutions",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "suspensions",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "pellets",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "slides",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    },
+    {
+      "role": "nouns",
+      "tag": "diligent:laboratory:target",
+      "word": "sections",
+      "decision": "accept",
+      "reason": "authored domain-specific extension; combination review still required",
+      "source": "assistant-authored-review-v1"
+    }
+  ]
+}

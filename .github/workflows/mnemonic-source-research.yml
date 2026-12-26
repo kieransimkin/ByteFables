@@ -8,6 +8,10 @@ on:
       - 'tests/python/test_mnemonic_sources.py'
       - 'experiments/mnemonic/quality-labels-v1.json'
       - 'experiments/mnemonic/benchmark-source-quality.mjs'
+      - 'experiments/mnemonic/source-review-v1.json'
+      - 'experiments/mnemonic/reviewed-source.mjs'
+      - 'experiments/mnemonic/audit_reviewed_source.py'
+      - 'experiments/mnemonic/benchmark-reviewed-source.mjs'
       - '.github/workflows/mnemonic-source-research.yml'
   workflow_dispatch:
 permissions:
@@ -76,8 +80,15 @@ jobs:
           cat source-evaluation.json
       - name: Compare expanded contrastive sentence quality labels
         run: node experiments/mnemonic/benchmark-source-quality.mjs > source-quality-evaluation.json && cat source-quality-evaluation.json
+      - name: Audit editorial source decisions and benchmark new experimental grammars
+        run: |
+          python experiments/mnemonic/audit_reviewed_source.py experiments/mnemonic/source-review-v1.json source-proposals.jsonl > source-review-audit.json
+          node experiments/mnemonic/benchmark-reviewed-source.mjs > reviewed-source-evaluation.json
+          cat reviewed-source-evaluation.json
       - name: Record research source attribution
-        run: cp docs/specs/memorable-mnemonic-source-research-v0.md source-attribution.md
+        run: |
+          cp docs/specs/memorable-mnemonic-source-research-v0.md source-attribution.md
+          python -c 'import importlib.metadata as m; print(m.metadata("wordfreq").get_payload())' > wordfreq-upstream-attribution.txt
       - uses: actions/upload-artifact@v4
         with:
           name: mnemonic-source-research
@@ -88,4 +99,7 @@ jobs:
             expanded-seeds.jsonl
             source-attribution.md
             source-quality-evaluation.json
+            source-review-audit.json
+            reviewed-source-evaluation.json
+            wordfreq-upstream-attribution.txt
           if-no-files-found: error

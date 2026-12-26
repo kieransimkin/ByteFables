@@ -4,6 +4,7 @@ import { makeSeed } from './functional-seeds.mjs';
 import { compileGenome, SIZES } from './functional-genome.mjs';
 import { denseAbsurdGraph } from './dense-absurd.mjs';
 import { denseDiligentGraph } from './dense-diligent.mjs';
+import { reviewedAbsurdGraph,reviewedDiligentGraph } from './reviewed-source.mjs';
 const n=v=>({op:'nat',value:String(v)}),t=value=>({op:'text',value}),b=value=>({op:'bool',value}),v=name=>({op:'var',name});
 const p=(name,...args)=>({op:'prim',name,args}),c=(name,...args)=>({op:'call',name,args});
 const iff=(test,then,otherwise)=>({op:'if',test,then,else:otherwise});
@@ -236,6 +237,13 @@ export function makeDenseDiligentSeed({triplesOnly=false,mapping='spread'}={}){
  return g;
 }
 
+export function makeReviewedSourceSeed({mode='absurd',triplesOnly=false,mapping='spread'}={}){
+ if(!['absurd','diligent'].includes(mode))throw Error('Invalid reviewed source style');
+ const g=makeSeed({mode,mapping}),id='reviewed-'+mode,graph=mode==='absurd'?reviewedAbsurdGraph({triplesOnly}):reviewedDiligentGraph({triplesOnly});
+ g.resources={sentences:[{id,graph}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:id,to:0,maxWords:triplesOnly?3:5}]}]}]};
+ return g;
+}
+
 // Deterministic multi-sentence style schedule. A complete cycle is required.
 export function makeCycleSeed({pattern=['absurd','absurd','diligent'],filter='conditional',maxWords=9,mapping='direct'}={}){
  if(!Array.isArray(pattern)||pattern.length<2||pattern.length>8||!pattern.includes('absurd')||!pattern.includes('diligent')||pattern.some(x=>!['absurd','diligent'].includes(x)))throw Error('Invalid style cycle');
@@ -303,6 +311,9 @@ export function founderCatalogue(){
  add('dense-absurd-distinct','distinct-blocks','absurd',null,()=>makeDistinctSeed({dense:true,blockWords:3}));
  add('dense-diligent-triples','dense-grammar','diligent',null,()=>makeDenseDiligentSeed({triplesOnly:true}));
  add('dense-diligent-flexible','dense-grammar','diligent',null,()=>makeDenseDiligentSeed());
+ add('reviewed-absurd-triples','source-reviewed','absurd',null,()=>makeReviewedSourceSeed({triplesOnly:true}));
+ add('reviewed-absurd-flexible','source-reviewed','absurd',null,()=>makeReviewedSourceSeed());
+ add('reviewed-diligent-flexible','source-reviewed','diligent',null,()=>makeReviewedSourceSeed({mode:'diligent'}));
  add('absurd-compact-three','global-band','absurd',{mode:'absurd',filter:'conditional',maxWords:3,mapping:'direct',checkBytes:4},()=>makeSeed({mode:'absurd',maxWords:3}));
  add('diligent-compact-four','global-band','diligent',{mode:'diligent',filter:'conditional',maxWords:4,mapping:'direct',checkBytes:4},()=>makeSeed({mode:'diligent',maxWords:4}));
  add('contrast-two-to-one','style-cycle','mixed',null,()=>makeCycleSeed({pattern:['absurd','absurd','diligent']}));

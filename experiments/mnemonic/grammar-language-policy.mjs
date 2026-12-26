@@ -4,6 +4,7 @@ import { compileCountedGrammar } from './counted-grammar.mjs';
 import { graphDefinition } from './conditional-profiles.mjs';
 import { denseAbsurdGraph } from './dense-absurd.mjs';
 import { denseDiligentGraph } from './dense-diligent.mjs';
+import { reviewedAbsurdGraph,reviewedDiligentGraph } from './reviewed-source.mjs';
 import { imageryGraph } from './functional-founders.mjs';
 
 export const LANGUAGE_POLICIES=Object.freeze(['reference','open']);
@@ -27,13 +28,15 @@ function references(){
    {id:'absurd-dense',style:'absurd',graph:denseAbsurdGraph()},
    {id:'diligent-conditional',style:'diligent',graph:graphDefinition('diligent-conditional-en-gb')},
    {id:'diligent-dense',style:'diligent',graph:denseDiligentGraph()},
+   {id:'absurd-reviewed-v1',style:'absurd',graph:reviewedAbsurdGraph()},
+   {id:'diligent-reviewed-v1',style:'diligent',graph:reviewedDiligentGraph()},
    {id:'imagery',style:'imagery',graph:imageryGraph()}
   ].map(r=>({...r,index:indexGraph(r.graph)}));
  }
  return cached;
 }
 function applicable(id,refs=references()){
- const kind=id==='absurd'||id==='dense-absurd'?'absurd':id==='diligent'||id==='dense-diligent'?'diligent':id==='imagery'?'imagery':null;
+ const kind=id==='absurd'||id==='dense-absurd'||id==='reviewed-absurd'?'absurd':id==='diligent'||id==='dense-diligent'||id==='reviewed-diligent'?'diligent':id==='imagery'?'imagery':null;
  return kind?refs.filter(r=>r.style===kind):refs;
 }
 export function referenceGraphs(id=null){
