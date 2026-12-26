@@ -18,7 +18,7 @@ function validatePolicy(p){
  for(const g of p.groups){words(g.objects);for(const v of words(g.verbs)){if(seen.has(v))throw Error('Overlapping action verbs');seen.add(v);}}
  words(p.modifiers);words(p.interactionVerbs);words(p.interactionAdverbs);
 }
-function graph(prefix,p,interaction=null,compound=false,sharedObjects=false){
+function graph(prefix,p,interaction=null,compound=false,sharedObjects=false,flexible=false){
  const nodes={root:{accept:false,edges:[]},end:{accept:true,edges:[]}};
  function node(id){nodes[id]={accept:false,edges:[]};return id;}
  function edge(from,ws,to){nodes[from].edges.push({words:[...ws],to});}
@@ -31,13 +31,14 @@ function graph(prefix,p,interaction=null,compound=false,sharedObjects=false){
   edge(target,p.interactionAdverbs,'end');
  }else {
   const firstEnd=compound?node('first-action-end'):'end';
+  if(compound&&flexible)nodes[firstEnd].accept=true;
   function actions(start,finish,label,modifiers){
    for(const [i,g] of p.groups.entries()){
     const a=node(label+'action'+i);
     edge(start,g.verbs,a);
     if(sharedObjects){
      const first=node(label+'first-object'+i),second=node(label+'second-object'+i);
-     edge(a,g.objects,first);edge(first,['and'],second);edge(second,g.objects,finish);
+     edge(a,g.objects,first);if(flexible)nodes[first].accept=true;edge(first,['and'],second);edge(second,g.objects,finish);
     }else edge(a,g.objects,finish);
     if(modifiers){const z=node(label+'target'+i);edge(a,p.modifiers,z);edge(z,g.objects,sharedObjects?label+'first-object'+i:finish);}
    }
@@ -51,13 +52,13 @@ function graph(prefix,p,interaction=null,compound=false,sharedObjects=false){
  }
  const result={start:'root',nodes};compileCountedGrammar('named-cast',result);return result;
 }
-export function namedResources(policy,{aliases=true,compound=false,reciprocalOpening=false,sharedObjects=false}={}){
- validatePolicy(policy);if(typeof aliases!=='boolean'||typeof compound!=='boolean'||typeof reciprocalOpening!=='boolean'||typeof sharedObjects!=='boolean'||(sharedObjects&&compound))throw Error('Invalid aliases option');
+export function namedResources(policy,{aliases=true,compound=false,reciprocalOpening=false,sharedObjects=false,flexible=false}={}){
+ validatePolicy(policy);if(typeof aliases!=='boolean'||typeof compound!=='boolean'||typeof reciprocalOpening!=='boolean'||typeof sharedObjects!=='boolean'||(sharedObjects&&compound)||typeof flexible!=='boolean'||(flexible&&!compound&&!sharedObjects))throw Error('Invalid aliases option');
  const [c,s]=policy.characters,cn=aliases?c.alias:c.name,sn=aliases?s.alias:s.name;
  const sentences=[
   {id:'carlos-intro',graph:graph(c.name,policy)},{id:'snail-intro',graph:graph(s.name,policy)},
   {id:'carlos-interaction',graph:graph(cn,policy,'snail')},{id:'snail-interaction',graph:graph(sn,policy,'carlos')},
-  {id:'carlos-scene',graph:graph(cn,policy,null,compound,sharedObjects)},{id:'snail-scene',graph:graph(sn,policy,null,compound,sharedObjects)}
+  {id:'carlos-scene',graph:graph(cn,policy,null,compound,sharedObjects,flexible)},{id:'snail-scene',graph:graph(sn,policy,null,compound,sharedObjects,flexible)}
  ];
  // First both named introductions, then one direct interaction each,
  // followed by alternating character-led action scenes. Only complete
@@ -76,8 +77,8 @@ export function namedResources(policy,{aliases=true,compound=false,reciprocalOpe
  const states=sentences.map((s,i)=>({accept:i===4,edges:[{grammar:s.id,to:i===5?4:i+1,maxWords:(compound||sharedObjects)&&i>=4?(aliases?8:10):6}]}));
  return {sentences,stories:[{id:'story',states}]};
 }
-export function makeNamedCastSeed(policy,{aliases=true,compound=false,reciprocalOpening=false,sharedObjects=false,placement='suffix',multiplier=1}={}){
- const source={...makeSeed(),resources:namedResources(policy,{aliases,compound,reciprocalOpening,sharedObjects})};
+export function makeNamedCastSeed(policy,{aliases=true,compound=false,reciprocalOpening=false,sharedObjects=false,flexible=false,placement='suffix',multiplier=1}={}){
+ const source={...makeSeed(),resources:namedResources(policy,{aliases,compound,reciprocalOpening,sharedObjects,flexible})};
  return makeFixedSeed({source,checkBytes:4,placement,multiplier,spread:true});
 }
 export function namedCastValidator(policy,options={}){
