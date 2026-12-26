@@ -52,3 +52,24 @@ test('compound action scenes retain introductions, mutual actions and alternatin
   }
  }
 });
+
+test('reciprocal opening combines full introductions and interactions without changing legacy grammar',()=>{
+ const story='Carlos the bat greeted snail. Go faster snail rescued carlos. Carlos chased moths. Snail carried lanterns.';
+ const v=namedCastValidator(policy,{reciprocalOpening:true});
+ assert.ok(v(story));assert.ok(!namedCastValidator(policy)(story));
+ assert.ok(!v(story.replace('greeted snail','greeted carlos')));
+ assert.ok(!v(story.replace('Go faster snail','Snail')));
+ assert.ok(!v(story.replace('Snail carried','Carlos carried')));
+ assert.ok(!v(story.slice(0,story.lastIndexOf('. ')+1)));
+ for(const aliases of [true,false])for(const compound of [false,true]){
+  const o={aliases,compound,reciprocalOpening:true},g=makeNamedCastSeed(policy,o),c=compileGenome(g),cert=verifyConstruction(g);
+  assert.equal(cert.status,'construction-verified',JSON.stringify(cert));assert.equal(cert.checksumBits,32);
+  assert.ok(exactNamedReference(g,policy,o));assert.ok(!exactNamedReference(g,policy,{aliases,compound}));
+  for(const x of syntheticFixtures(0)){
+   const s=c.run('encode',[x]).value;assert.equal(s.tag,'some');
+   assert.ok(namedCastValidator(policy,o)(s.value));
+   assert.deepEqual(c.run('decode',[s.value]).value,{tag:'some',value:x});
+   assert.equal(restoreNamedCast(displayNamedCast(s.value)),s.value);
+  }
+ }
+});
