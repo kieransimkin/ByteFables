@@ -163,7 +163,7 @@ export function syntheticFixtures(samples=4,seed=0x5eed){
  }
  return [...new Set(rows)];
 }
-export function validateCandidate(genome,{samples=4,seed=0x5eed,limits={},fixtures=null}={}){
+export function validateCandidate(genome,{samples=4,seed=0x5eed,limits={},fixtures=null,validateStory=null}={}){
  let count=0,fuel=0,maxWords=0,chars=0,words=0;const bySize={},seen=new Map(),encoded=[];
  try{
   const c=compileGenome(genome,limits);
@@ -176,6 +176,7 @@ export function validateCandidate(genome,{samples=4,seed=0x5eed,limits={},fixtur
    const out=call('encode',x);
    if(out.tag!=='some'||!canonicalSentence(out.value))fault('output','Invalid canonical sentence');
    const s=out.value;
+   if(validateStory&&!validateStory(s))fault('language','Encoded story outside declared reference language');
    if(seen.has(s)&&seen.get(s)!==x)fault('collision','Observed collision');
    seen.set(s,x);
    const again=call('encode',x);if(again.tag!=='some'||again.value!==s)fault('determinism','Non-deterministic encoding');
@@ -208,6 +209,7 @@ export function validateCandidate(genome,{samples=4,seed=0x5eed,limits={},fixtur
     const r=call('decode',changed);
     if(r.tag==='some'){
      if(!canonicalSentence(changed)||!SIZES.includes(r.value.length/2))fault('canonical','Noncanonical or wrong-sized decoded data');
+     if(validateStory&&!validateStory(changed))fault('language','Accepted mutated story outside declared reference language');
      const rec=call('encode',r.value);
      if(rec.tag!=='some'||rec.value!==changed)fault('canonical','Decoder accepted text outside encoder image');
      mutationAccepts++;

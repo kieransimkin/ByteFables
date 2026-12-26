@@ -92,6 +92,8 @@ jobs:
           cat semantic-quality-evaluation.json
       - name: Compare distinct-sentence and dense-grammar founders
         run: node experiments/mnemonic/benchmark-distinct-density.mjs semantic-embeddings.json > distinct-density-evaluation.json && cat distinct-density-evaluation.json
+      - name: Qualify reference languages and compare exact frame bounds
+        run: node experiments/mnemonic/benchmark-language-policy.mjs > language-qualification.json && cat language-qualification.json
       - name: Run matched semantic and surface evolutionary pilots
         run: node experiments/mnemonic/pilot-semantic-evolution.mjs semantic-embeddings.json semantic-evolution-pilot.json
       - name: Compare deterministic serial and parallel evolution
@@ -110,4 +112,5 @@ jobs:
             semantic-quality-evaluation.json
             semantic-evolution-pilot.json
             distinct-density-evaluation.json
+            language-qualification.json
           if-no-files-found: error

@@ -109,3 +109,18 @@ export function crossoverResources(a,b,rand){
  const i=rand(xs.length),donor=b.resources[kind].find(r=>r.id===xs[i].id);
  if(donor)xs[i]=copy(donor);return out;
 }
+
+// Story automata can change independently of the sentence language. This
+// proposal never changes an individual grammar; the compiler/validator must
+// still reject unreachable states, ambiguous transitions or lost capacity.
+export function mutateStoryStructure(g,rand){
+ const out=copy(g),stories=out.resources.stories;
+ if(!stories.length)return out;
+ const states=stories[rand(stories.length)].states,state=states[rand(states.length)];
+ if(state.edges.length&&rand(2)){
+  const e=state.edges[rand(state.edges.length)];
+  if(rand(2))e.to=rand(states.length);
+  else e.maxWords=Math.max(1,Math.min(64,e.maxWords+(rand(2)?1:-1)));
+ }else state.accept=!state.accept;
+ return out;
+}

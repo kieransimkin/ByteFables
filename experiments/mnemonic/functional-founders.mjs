@@ -3,6 +3,7 @@
 import { makeSeed } from './functional-seeds.mjs';
 import { compileGenome, SIZES } from './functional-genome.mjs';
 import { denseAbsurdGraph } from './dense-absurd.mjs';
+import { denseDiligentGraph } from './dense-diligent.mjs';
 const n=v=>({op:'nat',value:String(v)}),t=value=>({op:'text',value}),b=value=>({op:'bool',value}),v=name=>({op:'var',name});
 const p=(name,...args)=>({op:'prim',name,args}),c=(name,...args)=>({op:'call',name,args});
 const iff=(test,then,otherwise)=>({op:'if',test,then,else:otherwise});
@@ -229,6 +230,12 @@ export function makeDenseSeed({triplesOnly=false,mapping='spread'}={}){
  return g;
 }
 
+export function makeDenseDiligentSeed({triplesOnly=false,mapping='spread'}={}){
+ const g=makeSeed({mode:'diligent',mapping});
+ g.resources={sentences:[{id:'dense-diligent',graph:denseDiligentGraph({triplesOnly})}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:'dense-diligent',to:0,maxWords:triplesOnly?3:5}]}]}]};
+ return g;
+}
+
 // Deterministic multi-sentence style schedule. A complete cycle is required.
 export function makeCycleSeed({pattern=['absurd','absurd','diligent'],filter='conditional',maxWords=9,mapping='direct'}={}){
  if(!Array.isArray(pattern)||pattern.length<2||pattern.length>8||!pattern.includes('absurd')||!pattern.includes('diligent')||pattern.some(x=>!['absurd','diligent'].includes(x)))throw Error('Invalid style cycle');
@@ -294,6 +301,8 @@ export function founderCatalogue(){
  add('dense-absurd-triples','dense-grammar','absurd',null,()=>makeDenseSeed({triplesOnly:true}));
  add('dense-absurd-flexible','dense-grammar','absurd',null,()=>makeDenseSeed());
  add('dense-absurd-distinct','distinct-blocks','absurd',null,()=>makeDistinctSeed({dense:true,blockWords:3}));
+ add('dense-diligent-triples','dense-grammar','diligent',null,()=>makeDenseDiligentSeed({triplesOnly:true}));
+ add('dense-diligent-flexible','dense-grammar','diligent',null,()=>makeDenseDiligentSeed());
  add('absurd-compact-three','global-band','absurd',{mode:'absurd',filter:'conditional',maxWords:3,mapping:'direct',checkBytes:4},()=>makeSeed({mode:'absurd',maxWords:3}));
  add('diligent-compact-four','global-band','diligent',{mode:'diligent',filter:'conditional',maxWords:4,mapping:'direct',checkBytes:4},()=>makeSeed({mode:'diligent',maxWords:4}));
  add('contrast-two-to-one','style-cycle','mixed',null,()=>makeCycleSeed({pattern:['absurd','absurd','diligent']}));
