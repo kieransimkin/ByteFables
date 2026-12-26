@@ -6,10 +6,13 @@ on:
       - 'experiments/mnemonic/compact23-recall-design.mjs'
       - 'experiments/mnemonic/compact23-recall-expanded.mjs'
       - 'experiments/mnemonic/compact23-recall-tipping.mjs'
+      - 'experiments/mnemonic/compact23-recall-blocks.mjs'
+      - 'experiments/mnemonic/compact23-recall-expanded-study.mjs'
       - 'tests/mnemonic-compact23-recall.test.mjs'
       - 'tests/mnemonic-compact23-recall-design.test.mjs'
       - 'tests/mnemonic-compact23-recall-expanded.test.mjs'
       - 'tests/mnemonic-compact23-recall-tipping.test.mjs'
+      - 'tests/mnemonic-compact23-recall-expanded-study.test.mjs'
       - 'docs/specs/memorable-mnemonic-compact23-recall-power-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-expanded-design-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-missingness-tipping-point-v1.md'
@@ -31,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs tests/mnemonic-compact23-recall-tipping.test.mjs
+      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs tests/mnemonic-compact23-recall-tipping.test.mjs tests/mnemonic-compact23-recall-expanded-study.test.mjs
       - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 200 --seed 20261226 --out recall-design-smoke.json
       - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 100 --seed 20261228 --out recall-expanded-smoke.json
       - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 1500 --seed 20261228 --out recall-expanded-sensitivity.json

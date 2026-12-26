@@ -9,6 +9,7 @@ import {verifyConstruction} from './functional-certificate.mjs';
 import {createFixedWordLayout} from './structured-layout.mjs';
 import {createMixedWordLayout} from './mixed-word-layout.mjs';
 import {atomicWriteJSON} from './evolution-checkpoint.mjs';
+import {balancedIncompleteAssignments} from './compact23-recall-blocks.mjs';
 const SOURCE=51981473040;
 const IDS={compact23:'b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117',control24:'d8aea10c8e67c51ca2d93856163b9d1270f8feb7618b03d13b8765cd726d8881'};
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -38,7 +39,7 @@ export function assignments(cohort){
   return {item,codec:labels[(item+f%2)%2]};
  })}));
 }
-function load(input){
+export function loadCodecs(input){
  const report=read(join(input,'report.json'));
  assert.equal(report.failures.length,0);
  const result={};
@@ -70,6 +71,32 @@ export function buildStudy(codecs,cohorts){
  }
  return {schema:'BFL-compact23-recall-key/1',sourceRun:SOURCE,ids:IDS,cohorts,slots};
 }
+
+export function buildExpandedStudy(codecs,cohorts,design){
+ assert.ok(Number.isInteger(cohorts)&&cohorts>=1&&cohorts<=100);
+ const {itemCount,itemsPerParticipant}=design;
+ // Calling the assignment constructor validates every supported dimension.
+ balancedIncompleteAssignments(0,{itemCount,itemsPerParticipant});
+ const expandedDesign={schema:'BFL-compact23-balanced-incomplete-block/1',itemCount,itemsPerParticipant,
+  participantsPerCohort:8,appearancesPerItemPerCodec:4*itemsPerParticipant/itemCount,
+  studySecondsPerItem:120,plannedMinutesPerParticipant:itemsPerParticipant*2};
+ const slots=[];
+ for(let cohort=0;cohort<cohorts;cohort++){
+  const stories=Array.from({length:itemCount},(_,item)=>{
+   const payload=hash('BFL-compact23-recall-expanded-payload/1:'+cohort+':'+item);
+   return {payload,texts:Object.fromEntries(labels.map(codec=>[codec,codecs[codec].encode(payload)]))};
+  });
+  for(const form of balancedIncompleteAssignments(cohort,expandedDesign)){
+   const slot='p-'+hash('BFL-compact23-recall-expanded-slot/1:'+cohort+':'+form.block+':'+form.orientation).slice(0,20);
+   slots.push({slot,cohort,items:form.items.map(({item,codec,position})=>({
+    id:hash('BFL-compact23-recall-expanded-item/1:'+slot+':'+(position+1)).slice(0,24),
+    position:position+1,codec,payload:stories[item].payload,text:stories[item].texts[codec]
+   }))});
+  }
+ }
+ return {schema:'BFL-compact23-recall-key/1',sourceRun:SOURCE,ids:IDS,cohorts,design:expandedDesign,slots};
+}
+
 export function packets(slot){
  return {
   learning:{schema:'BFL-compact23-learning/1',slot:slot.slot,instructions:'Study each numbered synthetic story in order for 120 seconds, without copying, photographing, or saving it for later review. After each story rate coherence, familiarity and vividness from 0 to 4 or leave null. Do not revisit any story after learning. No real mnemonic or secret data.',studySecondsPerItem:120,items:slot.items.map(({id,position,text})=>({id,position,text,ratings:Object.fromEntries(criteria.map(k=>[k,null]))}))},
@@ -98,7 +125,8 @@ export function summarize(key,files,codecs){
  assert.equal(key.schema,'BFL-compact23-recall-key/1');assert.equal(key.sourceRun,SOURCE);assert.deepEqual(key.ids,IDS);
  assert.ok(Number.isInteger(key.cohorts)&&key.cohorts>=1&&key.cohorts<=100);
  // Rebuild the deterministic assignment and key: detect tampered assignments.
- assert.deepEqual(key,buildStudy(codecs,key.cohorts));
+ const rebuilt=key.design?buildExpandedStudy(codecs,key.cohorts,key.design):buildStudy(codecs,key.cohorts);
+ assert.deepEqual(key,rebuilt);
  const slotMap=new Map(key.slots.map(x=>[x.slot,x])),seen=new Set(),rows=[],participants=[];
  for(const file of files){
   assert.equal(file.schema,'BFL-compact23-recall/1');
@@ -109,7 +137,7 @@ export function summarize(key,files,codecs){
   assert.ok(delay>=0&&Date.parse(file.recallEndedAt)>=Date.parse(file.recallStartedAt),'Invalid time ordering');
   assert.equal(typeof file.followedProtocol,'boolean');
   const eligible=delay>=22&&delay<=26&&file.followedProtocol;
-  assert.ok(Array.isArray(file.items)&&file.items.length===4);
+  assert.ok(Array.isArray(file.items)&&file.items.length===slot.items.length);
   const scored=[];
   for(const [i,expected] of slot.items.entries()){
    const got=file.items[i];
@@ -139,7 +167,7 @@ export function summarize(key,files,codecs){
  const deltas=Object.fromEntries(metrics.map(metric=>[metric,mean(paired.map(p=>{
   const r=rows.filter(x=>x.slot===p.slot);return mean(r.filter(x=>x.codec==='compact23').map(x=>Number(x.result[metric])))-mean(r.filter(x=>x.codec==='control24').map(x=>Number(x.result[metric])));
  }))]));
- return {schema:'BFL-compact23-recall-summary/1',sourceRun:SOURCE,ids:IDS,plannedSlots:key.slots.length,submittedSlots:seen.size,
+ return {schema:'BFL-compact23-recall-summary/1',sourceRun:SOURCE,ids:IDS,...(key.design?{design:key.design}:{}),plannedSlots:key.slots.length,submittedSlots:seen.size,
   missingSlots:key.slots.length-seen.size,eligibleSlots:participants.filter(p=>p.eligible).length,completeEligiblePairs:paired.length,
   allSubmitted:Object.fromEntries(labels.map(k=>[k,byCodec(k,rows)])),
   eligible:Object.fromEntries(labels.map(k=>[k,byCodec(k,eligible)])),
@@ -149,7 +177,7 @@ export function summarize(key,files,codecs){
 function main(){
  const [mode,input,out,arg,...rest]=process.argv.slice(2);
  if(!out||!arg||!['prepare','score'].includes(mode))throw Error('Usage: compact23-recall.mjs prepare FROZEN_INPUT OUT COHORTS | score FROZEN_INPUT SUMMARY KEY [RECALL...]');
- const codecs=load(input);
+ const codecs=loadCodecs(input);
  if(mode==='prepare'){
   assert.equal(rest.length,0);const key=buildStudy(codecs,Number(arg));
   mkdirSync(join(out,'researcher-only'),{recursive:true});mkdirSync(join(out,'packets'),{recursive:true});

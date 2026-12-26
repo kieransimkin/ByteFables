@@ -121,3 +121,20 @@ These stress runs are planning simulations, not empirical estimates of how volun
     node experiments/mnemonic/compact23-recall-expanded.mjs --replications 1500 --seed 20261228 --out recall-expanded-sensitivity.json
 
 The output is synthetic design-planning evidence only, not a human result or final sample-size justification. To stress-test missingness, run `node experiments/mnemonic/compact23-recall-expanded.mjs --missingness --replications 1000 --seed 20261229 --out recall-missingness-sensitivity.json`. This compares MCAR, failure-dependent missingness and Compact23-dependent missingness at the non-inferiority boundary and under no recall loss, reporting the complete-case, available-item and worst-case estimators.
+
+
+## Expanded participant packet generator
+
+The original compact23-recall.mjs prepare command remains the frozen four-story feasibility generator. A separate command prepares balanced incomplete-block packets for the expanded candidates without changing the original packet format:
+
+    node experiments/mnemonic/compact23-recall-expanded-study.mjs prepare FROZEN_INPUT OUT_DIR COHORTS ITEM_COUNT ITEMS_PER_PARTICIPANT
+
+For the leading candidate, use 48 cohorts, an eight-story bank and eight stories per participant (384 planned participants, 16 minutes of learning time per participant). The generator creates eight participant slots per cohort, balances four Compact23 and four Control24 stories per participant, and uses the same validated cyclic assignment schedule as the simulation. It writes a researcher-only study key plus separate learning and delayed-recall JSON packets. The recall packets omit story text, codec labels and payloads.
+
+Score collected packets with:
+
+    node experiments/mnemonic/compact23-recall-expanded-study.mjs score FROZEN_INPUT SUMMARY_OUT STUDY_KEY.json RECALL.json...
+
+The scorer verifies the expanded assignment key before scoring, preserves missing-versus-blank response semantics, and records the design metadata in the de-identified summary. The output can be passed with the researcher-only key to the missing-data tipping-point command.
+
+This generator creates files only. It does not contact participants, distribute packets, recruit volunteers or authorize a study. The 8×8 candidate remains a planning design; participant burden, consent, data handling, the non-inferiority margin and the statistical analysis must be reviewed before any human study.

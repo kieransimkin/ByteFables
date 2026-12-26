@@ -442,6 +442,12 @@ For each participant and codec, the imputation model shrinks the observed exact-
 
 The default zero-shift cell is a missing-at-random reference conditional on the explicit cohort/participant shrinkage model; it is not evidence that missingness is random. The two-pseudo-item prior, additive risk shifts and imputation model are assumptions, not parameters identified by the missing observations. This command has been tested with synthetic fixtures only. No participant data have been analysed, no recruitment has started, and the analysis is not a preregistered protocol or final sample-size justification. See the [tipping-point specification](../specs/memorable-mnemonic-compact23-missingness-tipping-point-v1.md) and the implementation in `experiments/mnemonic/compact23-recall-tipping.mjs`.
 
+### Expanded participant packet generator
+
+A separate expanded-study command now builds the balanced incomplete-block packets described above. It supports the frozen codec pair and validates the story-bank dimensions through the shared assignment generator. Each cohort contains eight participant slots; each participant receives equal numbers of Compact23 and Control24 stories, with the story/position schedule balanced across the cohort. The generator preserves the original four-story prepare command and packet schema, writes the researcher-only key separately from participant packets, and keeps codec labels, payloads and story text out of the delayed-recall packet. The scorer rebuilds and verifies the deterministic key before accepting recall files, supports the expanded item count, and emits design metadata for the tipping-point analysis.
+
+The command and its scorer are covered by synthetic tests, including an end-to-end eight-story packet, score and tipping-analysis path. No human packets have been distributed and no recruitment has started. See the [expanded design protocol](../specs/memorable-mnemonic-compact23-expanded-design-v1.md) and the separate entry point `experiments/mnemonic/compact23-recall-expanded-study.mjs`.
+
 
 ## Research result ledger
 
