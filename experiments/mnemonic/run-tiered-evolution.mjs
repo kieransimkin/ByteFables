@@ -10,15 +10,15 @@ import { syntheticFixtures } from './functional-genome.mjs';
 import { canonicalJSON } from './functional-ir.mjs';
 import { engineFingerprint,loadCheckpoint,saveCheckpoint,atomicWriteJSON } from './evolution-checkpoint.mjs';
 
-const usage='node experiments/mnemonic/run-tiered-evolution.mjs --checkpoint run.json --ensemble-model ensemble.json --minilm-onnx model.onnx --minilm-tokenizer tokenizer.json --corpus-packs valency-packs.json --lexical-evidence lexical-evidence.json [--masked-model masked.json --masked-onnx model.onnx --masked-tokenizer tokenizer.json] [--generations 1000] [--mode absurd] [--population 12] [--samples 1] [--tier-every 5] [--tier-limit 24] [--objectives absurd,coherent,familiarity,phonetic] [--workers 4] [--threads 2] [--python python] [--timeout-ms 180000] [--contextual-model context.json] [--seed 12345] [--report report.json] [--resume]';
-const values=new Set(['checkpoint','ensemble-model','minilm-onnx','minilm-tokenizer','corpus-packs','lexical-evidence','masked-model','masked-onnx','masked-tokenizer','generations','mode','population','samples','tier-every','tier-limit','objectives','workers','threads','python','timeout-ms','contextual-model','seed','report']),opts={};
+const usage='node experiments/mnemonic/run-tiered-evolution.mjs --checkpoint run.json --ensemble-model ensemble.json --minilm-onnx model.onnx --minilm-tokenizer tokenizer.json --corpus-packs valency-packs.json --lexical-evidence lexical-evidence.json [--masked-model masked.json --masked-onnx model.onnx --masked-tokenizer tokenizer.json] [--generations 1000] [--mode absurd] [--population 12] [--samples 1] [--tier-every 5] [--tier-limit 24] [--objectives absurd,coherent,familiarity,phonetic] [--workers 4] [--threads 2] [--python python] [--timeout-ms 180000] [--contextual-model context.json] [--seed 12345] [--construction-search] [--proposal-factor 4] [--report report.json] [--resume]';
+const values=new Set(['checkpoint','ensemble-model','minilm-onnx','minilm-tokenizer','corpus-packs','lexical-evidence','masked-model','masked-onnx','masked-tokenizer','generations','mode','population','samples','tier-every','tier-limit','objectives','workers','threads','python','timeout-ms','contextual-model','seed','proposal-factor','report']),opts={};
 for(let i=2;i<process.argv.length;i++){
  const token=process.argv[i];
  if(token==='--help'){console.log(usage);process.exit(0);}
  if(!token.startsWith('--'))throw Error(usage);
  const k=token.slice(2);
  if(Object.hasOwn(opts,k))throw Error('Duplicate argument '+token);
- if(k==='resume')opts[k]=true;
+ if(k==='resume'||k==='construction-search')opts[k]=true;
  else if(values.has(k)&&i+1<process.argv.length&&!process.argv[i+1].startsWith('--'))opts[k]=process.argv[++i];
  else throw Error('Unknown or incomplete option '+token);
 }
@@ -49,7 +49,7 @@ try{
  if(opts['contextual-model'])model.contextual=read(opts['contextual-model']);
  const qualityTraining={model,datasetSha256:scorer.ensemble.provenance.labelsSha256??null,evaluation:{source:'frozen specialist surface component'}};
  const tierPolicy={every,limit,digest:scorer.digest,masked:scorer.masked};
- const config={seed,population,samples,mode,objectives,requireConstruction:true,languagePolicy:'valency',tierPolicy};
+ const config={seed,population,samples,mode,objectives,requireConstruction:true,languagePolicy:'valency',tierPolicy,constructionSearch:opts['construction-search']??previous.constructionSearch??false,proposalFactor:number('proposal-factor',previous.proposalFactor??2)};
  if(state&&canonicalJSON(state.config)!==canonicalJSON(config))throw Error('Resume requires matching tier configuration, model artifacts and runtime');
  const session=createEvolutionSession({...config,qualityTraining,...(state?{resume:state}:{})});
  const fingerprint=engineFingerprint(),save=()=>saveCheckpoint(checkpoint,session.snapshot(),fingerprint);
