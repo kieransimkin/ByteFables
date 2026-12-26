@@ -148,3 +148,38 @@ natural transcription errors, targeted modification, or accepted
 punctuation-free strings. The suite records C, image size, and off-image
 count explicitly. CI execution of the new negative suite is pending;
 no external audit or production security claim.
+
+
+## Payload-unique punctuation-free recovery (experimental)
+
+The independent [ambiguity replay](https://github.com/kieransimkin/ByteFables/actions/runs/51985811234)
+reproduced all 1,010,696 canonical cases, including 284 grammatical ambiguities,
+all in 32-byte primary fixtures. Every ambiguous case has two grammatical
+segmentations and can be uniquely segmented with one explicit boundary mark.
+However, grammatical uniqueness is stronger than necessary for payload recovery.
+
+An independent local audit of all 284 witnesses, using the frozen grammar,
+distinct-clause rank, spread-image membership test and genome-bound checksum,
+found 284 valid interpretations, 220 checksum failures, 64 off-image ranks,
+and zero competing valid payloads. Thus every original word sequence in the
+completed stress population has exactly one demonstrated valid payload; this
+does not prove injectivity on the entire 256-bit or other payload domains.
+
+The separate experimental payload-unique adapter enumerates all possible
+grammatical parses, passes each canonical candidate to the unchanged decoder,
+and returns bytes only if exactly one distinct payload survives. If there are
+zero survivors, multiple distinct survivors, invalid syntax, or more than 1,024
+possible parses, recovery fails closed. The bounded path count is computed
+before any candidate decoding; no partial enumeration can return a payload.
+The original conservative adapter remains available unchanged.
+
+The new qualification workflow independently repeats the 568-interpretation
+classification and checks the adapter on the 284 witnesses. It separately
+repeats all 120,000 original mutations and compares old and new acceptance,
+reporting same-payload and wrong-payload acceptance independently. Any
+observed mutation acceptance fails this finite qualification gate. This does
+not imply a bound on arbitrary errors or provide authentication: valid
+alternate payloads may be substituted, and testing multiple candidate frames
+can increase false acceptance under some error distributions. No claim of
+production secret-backup suitability is made. The new adapter's CI result
+is pending.
