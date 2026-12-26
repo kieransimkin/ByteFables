@@ -17,6 +17,7 @@ test('scenario simulation is deterministic and emits cluster-level planning outp
  assert.equal(a.results[0].plannedParticipants,32);
  assert.equal(a.results[0].distinctSyntheticStories,16);
  assert.equal(a.results[0].plannedStoryExposures,128);
+ assert.equal(a.assumptions.itemTreatmentSd,0.04);
  assert.equal(a.results[1].plannedParticipants,64);
  for(const row of a.results){
   assert.equal(row.margins.length,2);
