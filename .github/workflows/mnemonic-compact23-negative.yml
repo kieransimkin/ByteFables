@@ -1,0 +1,41 @@
+name: Frozen Compact23 negative qualification
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/compact23_negative.py'
+      - 'experiments/mnemonic/compact23-negative.mjs'
+      - 'experiments/mnemonic/compact23_reference.py'
+      - '.github/workflows/mnemonic-compact23-negative.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  negative:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - run: |
+          mkdir -p negative
+          python experiments/mnemonic/compact23_negative.py frozen-input/minimized-mixed.genome.json negative/vectors.json
+          node experiments/mnemonic/compact23-negative.mjs frozen-input/minimized-mixed.genome.json negative/vectors.json negative/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact23-negative-qualification
+          path: negative/
+          if-no-files-found: warn
+          retention-days: 90
