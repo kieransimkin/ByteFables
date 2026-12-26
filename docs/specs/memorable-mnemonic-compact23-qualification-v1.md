@@ -81,3 +81,34 @@ implementation interoperability, human recall and security review remain
 separate, unpassed gates. No secret or wallet-backup promotion.
 
 This supersedes further vocabulary expansion as the active Compact milestone.
+
+
+## Independent interoperability gate
+
+The separately implemented Python reference (standard library only) accepts
+only the pinned genome identity. It does not import or invoke the TypeScript
+codec, interpreter, grammar compiler, or ranking primitives. It computes
+exact-width suffix counts from the ordered graph, then lexicographic partial
+permutation ranks within count groups in increasing short-clause count.
+Class patterns are ranked lexicographically (two words before three), with
+the short and long clause ranks as the next two mixed-radix digits.
+For each width, total capacity is the sum over admissible (a,b) with
+2a+3b=W of binomial(a+b,a) * P(A,a) * P(B,b).
+
+The frame is the first four SHA-256 bytes of ASCII("BFL/0:" + genome ID)
+concatenated with the payload, followed by the payload. Interpret the
+frame as a big-endian integer x. Its rank is floor(x*C/T), where C is the
+capacity and T = 2^(8*(payload bytes+4)). Inverse uses ceil(rank*T/C),
+requires exact forward membership, and checks the four checksum bytes.
+A separate recursive parser counts grammatical segmentations saturated
+at two; it does not use the checksum to disambiguate.
+
+CI enumerates small combinatorial domains against explicit ordered lists
+and checks a toy grammar. It then exports 260 vectors per supported byte
+width from the existing TypeScript implementation (four boundaries and
+256 domain-separated SHA-256 samples). Python must produce the identical
+canonical sentence, recover the identical bytes, and agree on punctuation-
+free segmentation for every one of the 1,040 vectors. The workflow retains
+the vectors and report; successful execution is required before claiming
+independent interoperability. The reference is research-only, not a
+general genome loader, security audit or a production wallet tool.
