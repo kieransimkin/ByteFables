@@ -1,0 +1,1384 @@
+{
+  "schema": "BFL-cast-music-source/0",
+  "snapshotDate": "2026-12-26",
+  "sources": [
+    "https://kieransimkin.co.uk/my-songs/",
+    "https://kieransimkin.co.uk/bass-ben/",
+    "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+    "https://kieransimkin.co.uk/bass-ben/star-lights-glow/"
+  ],
+  "coverage": "Personal title snapshot: 68 visible records (50 site-listed released, 18 site-labelled future, including two elapsed scheduled dates). Bass Ben: 32 album/track-family entries; not a complete mix-by-mix discography. Selected lyric pages inspected; remaining entries use titles, descriptions or editorial adaptations. Titles with no suitable concrete motif are retained but not forced into the grammar. Motifs are words or adaptations, not lyric passages.",
+  "characters": [
+    {
+      "id": "carlos-the-bat",
+      "name": "Carlos the Bat",
+      "tokens": [
+        "carlos",
+        "the",
+        "bat"
+      ],
+      "role": "carlos",
+      "source": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/"
+    },
+    {
+      "id": "go-faster-snail",
+      "name": "Go-Faster Snail",
+      "tokens": [
+        "go",
+        "faster",
+        "snail"
+      ],
+      "role": "snail",
+      "source": "user-request"
+    },
+    {
+      "id": "bass-ben",
+      "name": "Bass Ben",
+      "tokens": [
+        "bass",
+        "ben"
+      ],
+      "role": "music",
+      "source": "https://kieransimkin.co.uk/bass-ben/"
+    },
+    {
+      "id": "kandi-boom",
+      "name": "Kandi Boom",
+      "tokens": [
+        "kandi",
+        "boom"
+      ],
+      "role": "dance",
+      "source": "https://kieransimkin.co.uk/bass-ben/"
+    },
+    {
+      "id": "disco-ginge",
+      "name": "Disco Ginge",
+      "tokens": [
+        "disco",
+        "ginge"
+      ],
+      "role": "disco",
+      "source": "https://kieransimkin.co.uk/bass-ben/"
+    },
+    {
+      "id": "rewind-the-cat",
+      "name": "Rewind the Cat",
+      "tokens": [
+        "rewind",
+        "the",
+        "cat"
+      ],
+      "role": "cat",
+      "source": "https://kieransimkin.co.uk/bass-ben/"
+    },
+    {
+      "id": "wob-wob-the-robot",
+      "name": "Wob Wob the Robot",
+      "tokens": [
+        "wob",
+        "wob",
+        "the",
+        "robot"
+      ],
+      "role": "robot",
+      "source": "https://kieransimkin.co.uk/bass-ben/"
+    },
+    {
+      "id": "the-amen-snake",
+      "name": "The Amen Snake",
+      "tokens": [
+        "the",
+        "amen",
+        "snake"
+      ],
+      "role": "snake",
+      "source": "https://kieransimkin.co.uk/bass-ben/"
+    },
+    {
+      "id": "flava-fish",
+      "name": "Flava Fish",
+      "tokens": [
+        "flava",
+        "fish"
+      ],
+      "role": "fish",
+      "source": "https://kieransimkin.co.uk/bass-ben/"
+    },
+    {
+      "id": "granny-boom",
+      "name": "Granny Boom",
+      "tokens": [
+        "granny",
+        "boom"
+      ],
+      "role": "granny",
+      "source": "https://kieransimkin.co.uk/bass-ben/"
+    }
+  ],
+  "songs": [
+    {
+      "artist": "Kieran Simkin",
+      "title": "Five Alive",
+      "date": "2027-04-16",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/five-alive/",
+      "basis": "title-artwork",
+      "theme": "machine",
+      "motifs": [
+        "robots",
+        "circuits",
+        "eyes"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Spliff Tree",
+      "date": "2027-04-09",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/spliff-tree/",
+      "basis": "lyrics",
+      "theme": "nature",
+      "motifs": [
+        "branches",
+        "roses",
+        "parachutes",
+        "canopies",
+        "sunrise",
+        "lakes"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Kintsugi",
+      "date": "2027-04-02",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/kintsugi/",
+      "basis": "lyrics",
+      "theme": "repair",
+      "motifs": [
+        "cups",
+        "fragments",
+        "gold",
+        "seams"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Gold to Dust",
+      "date": "2027-03-26",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/gold-to-dust/",
+      "basis": "lyrics",
+      "theme": "repair",
+      "motifs": [
+        "sand",
+        "rust",
+        "bridges",
+        "crowns"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Bring the Colour",
+      "date": "2027-03-19",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/bring-the-colour/",
+      "basis": "lyrics",
+      "theme": "colour",
+      "motifs": [
+        "powder",
+        "flowers",
+        "drums",
+        "bonfires"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "All Hands In (Zum Gali Gali)",
+      "date": "2027-03-12",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/all-hands-in-zum-gali-gali/",
+      "basis": "lyrics",
+      "theme": "work",
+      "motifs": [
+        "bricks",
+        "flasks",
+        "spoons",
+        "rakes",
+        "trainers",
+        "beans",
+        "fences"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Burnt Toast",
+      "date": "2027-03-05",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/burnt-toast/",
+      "basis": "title-description",
+      "theme": "food",
+      "motifs": [
+        "toast",
+        "buses"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Round and Round",
+      "date": "2027-02-26",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/round-and-round/",
+      "basis": "lyrics-description",
+      "theme": "music",
+      "motifs": [
+        "lists",
+        "bass",
+        "guitars"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Dreamers of Dreams",
+      "date": "2027-02-19",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/dreamers-of-dreams/",
+      "basis": "lyrics",
+      "theme": "sky",
+      "motifs": [
+        "breakers",
+        "streams",
+        "moon",
+        "water"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Bum Goblin",
+      "date": "2027-02-12",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/bum-goblin/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "goblins",
+        "skips"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Out of Tokens",
+      "date": "2027-02-05",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/out-of-tokens/",
+      "basis": "lyrics",
+      "theme": "machine",
+      "motifs": [
+        "tokens",
+        "code",
+        "tea"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Headphones On",
+      "date": "2027-01-29",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/headphones-on/",
+      "basis": "lyrics",
+      "theme": "work",
+      "motifs": [
+        "headphones",
+        "doors",
+        "bells",
+        "screws",
+        "shoes"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Singin’ the AI blues",
+      "date": "2027-01-22",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/singin-the-ai-blues/",
+      "basis": "title",
+      "theme": "music",
+      "motifs": [
+        "blues"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "California Screamin’",
+      "date": "2027-01-15",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/california-screamin/",
+      "basis": "lyrics",
+      "theme": "travel",
+      "motifs": [
+        "bridges",
+        "wires",
+        "traffic",
+        "rain"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Hell Gondola",
+      "date": "2027-01-08",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/hell-gondola/",
+      "basis": "lyrics",
+      "theme": "travel",
+      "motifs": [
+        "gondolas",
+        "rails",
+        "cameras"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Mukbang",
+      "date": "2027-01-01",
+      "status": "forthcoming",
+      "url": "https://kieransimkin.co.uk/mukbang/",
+      "basis": "lyrics",
+      "theme": "food",
+      "motifs": [
+        "buffets",
+        "buckets",
+        "kettles"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "A Whole New Christmas",
+      "date": "2026-12-25",
+      "status": "site-future-date-passed",
+      "url": "https://kieransimkin.co.uk/a-whole-new-christmas/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "chairs",
+        "tables",
+        "houses"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Excessive Stuffing",
+      "date": "2026-12-18",
+      "status": "site-future-date-passed",
+      "url": "https://kieransimkin.co.uk/excessive-stuffing/",
+      "basis": "lyrics",
+      "theme": "food",
+      "motifs": [
+        "salmon",
+        "eggs",
+        "pies",
+        "cream",
+        "rolls",
+        "plates"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Santa Flies Tonight",
+      "date": "2026-12-11",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "winter",
+      "motifs": [
+        "sleighs"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Presents & Chocolate",
+      "date": "2026-12-04",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "food",
+      "motifs": [
+        "presents",
+        "chocolate"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Christmas Tat",
+      "date": "2026-11-27",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "winter",
+      "motifs": [
+        "decorations"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Fighting Entropy",
+      "date": "2026-11-20",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/fighting-entropy/",
+      "basis": "lyrics",
+      "theme": "repair",
+      "motifs": [
+        "rust",
+        "taps",
+        "stones",
+        "plates",
+        "shelves"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "November Christmas",
+      "date": "2026-11-13",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "winter",
+      "motifs": [
+        "tinsel"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Licensed to Lie (BBC Protest)",
+      "date": "2026-11-07",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "machine",
+      "motifs": [
+        "screens",
+        "microphones"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Light Will Win (Shubh Diwali)",
+      "date": "2026-11-06",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "colour",
+      "motifs": [
+        "lamps"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "PBXin’",
+      "date": "2026-10-30",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "machine",
+      "motifs": [
+        "telephones",
+        "switchboards"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Gilt Trip",
+      "date": "2026-10-28",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "repair",
+      "motifs": [
+        "gilding"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Made from the clay and the stars (Anunnaki)",
+      "date": "2026-10-23",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "repair",
+      "motifs": [
+        "clay",
+        "stars"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Blame Putin",
+      "date": "2026-10-16",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Paper dreams from the sky",
+      "date": "2026-10-09",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "sky",
+      "motifs": [
+        "paper",
+        "clouds"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Free Danny Tommo",
+      "date": "2026-10-07",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Silly Sausage Britain",
+      "date": "2026-10-02",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "food",
+      "motifs": [
+        "sausages"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Arcadians",
+      "date": "2026-09-25",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "nature",
+      "motifs": [
+        "meadows"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Chips and Ketchup",
+      "date": "2026-09-18",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "food",
+      "motifs": [
+        "chips",
+        "ketchup"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Dying for a Diagnosis",
+      "date": "2026-09-11",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Patriotic Revolution",
+      "date": "2026-09-07",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "The Truth is a Virus",
+      "date": "2026-09-04",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "machine",
+      "motifs": [
+        "viruses"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Moderate or Good",
+      "date": "2026-08-28",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Birth Stories",
+      "date": "2026-08-21",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Hit Piece",
+      "date": "2026-08-14",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Fully Nocturnal",
+      "date": "2026-08-07",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "sky",
+      "motifs": [
+        "moonlight"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Amnesty, honestly? (Spanish Migrant Invasion)",
+      "date": "2026-08-01",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "So you’re a racist now, father?",
+      "date": "2026-07-31",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Bed of Lies",
+      "date": "2026-07-24",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "work",
+      "motifs": [
+        "beds"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Walk With Me",
+      "date": "2026-07-17",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "travel",
+      "motifs": [
+        "footpaths"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Battling a Bin (Nigel Farage Vs Count BinFace)",
+      "date": "2026-07-10",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "work",
+      "motifs": [
+        "bins"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Fur Coat Taxi",
+      "date": "2026-07-10",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "travel",
+      "motifs": [
+        "taxis",
+        "coats"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Tool of the State",
+      "date": "2026-07-03",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "work",
+      "motifs": [
+        "tools"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Wardialing",
+      "date": "2026-06-26",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "machine",
+      "motifs": [
+        "modems"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "They Listen",
+      "date": "2026-06-19",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "machine",
+      "motifs": [
+        "receivers"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "I Don’t Care (Restore Britain Anthem)",
+      "date": "2026-06-18",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "On Top Of The World",
+      "date": "2026-06-12",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "travel",
+      "motifs": [
+        "mountains"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Gremlins",
+      "date": "2026-06-05",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "creatures",
+      "motifs": [
+        "gremlins"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Time is a gift",
+      "date": "2026-05-29",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "work",
+      "motifs": [
+        "clocks",
+        "gifts"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Lost Girls",
+      "date": "2026-05-22",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Dmitri My Talisman",
+      "date": "2026-05-15",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "repair",
+      "motifs": [
+        "talismans"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Edie Rose (feat. DarthTwisty101’s Music)",
+      "date": "2026-05-08",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "nature",
+      "motifs": [
+        "roses"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Vibe Killer",
+      "date": "2026-05-07",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Tarquin and the Hairy Biker",
+      "date": "2026-04-27",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "travel",
+      "motifs": [
+        "motorbikes"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Emerald Shooting Star",
+      "date": "2026-04-21",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/emerald-shooting-star/",
+      "basis": "lyrics",
+      "theme": "sky",
+      "motifs": [
+        "emeralds",
+        "fireballs",
+        "hedgerows",
+        "glowworms",
+        "wheat"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Faded Dreams",
+      "date": "2026-04-17",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "We Don’t Need No Room To Roll",
+      "date": "2026-04-08",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "dance",
+      "motifs": [
+        "rollers"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Rupert Lowe for PM",
+      "date": "2026-04-02",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Parallel Life (feat. North Laine)",
+      "date": "2026-03-31",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Alfie",
+      "date": "2026-03-18",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Mouse Ali Bye Bye (موش علی بای بای)",
+      "date": "2026-03-01",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "creatures",
+      "motifs": [
+        "mice"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "So Slow Down",
+      "date": "2026-02-25",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": "travel",
+      "motifs": [
+        "bicycles"
+      ]
+    },
+    {
+      "artist": "Kieran Simkin",
+      "title": "Return of Freedom (بازگشت آزادی)",
+      "date": "2026-01-10",
+      "status": "site-listed-released",
+      "url": "https://kieransimkin.co.uk/my-songs/",
+      "basis": "title-adaptation",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Five Little Speckled Frogs (Bouncing Bass)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "frogs",
+        "bugs",
+        "logs",
+        "ponds"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Little Bo Peep (Funky Garage Mix)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "sheep",
+        "crooks",
+        "meadows"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "The Farmer's in the Dell (UK Garage VIP)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "cows",
+        "dogs",
+        "cats",
+        "mice",
+        "cheese"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Ring-a-ring o'roses (Hands in the air)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "nature",
+      "motifs": [
+        "petals",
+        "puddles",
+        "rainbows"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Pop goes the weasel (Tech house)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "weasels",
+        "monkeys",
+        "needles",
+        "spools"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Carlos the bat (Bat House Boom)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+      "basis": "lyrics",
+      "theme": "food",
+      "motifs": [
+        "mangoes",
+        "bananas",
+        "pears"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Five little ducks",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "ducks",
+        "reeds",
+        "seeds"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Humpty Dumpty (Massive Euphoria VIP)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title-adaptation",
+      "theme": "repair",
+      "motifs": [
+        "walls",
+        "eggs"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Mary had a lamb",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "creatures",
+      "motifs": [
+        "lambs"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "31 Days",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title-adaptation",
+      "theme": "work",
+      "motifs": [
+        "calendars"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Here we go round the mulberry bush (Electro beat)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "nature",
+      "motifs": [
+        "mulberries",
+        "bushes"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Five Silly Snakes",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "creatures",
+      "motifs": [
+        "snakes"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Twinkle Twinkle Little Star (Bass Ben Boogie)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "sky",
+      "motifs": [
+        "stars"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Hey Diddle Diddle (Big Beat Garage VIP)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "description",
+      "theme": "sky",
+      "motifs": [
+        "moon",
+        "fiddles"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "London Bridge is burning down",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "travel",
+      "motifs": [
+        "bridges"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Can I have a snack? (DnB Pop)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "food",
+      "motifs": [
+        "snacks"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Wind the bobbin up (UK Garage)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "work",
+      "motifs": [
+        "bobbins"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Twinkle, Twinkle, Chocolate Bar (Big Beat Rave Mix)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "description",
+      "theme": "food",
+      "motifs": [
+        "chocolate",
+        "cars"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "If you’re happy and you know it (Bass Ben Glitch)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title-adaptation",
+      "theme": "dance",
+      "motifs": [
+        "hands"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Michael Finnegan (Liquid VIP)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Twinkle Twinkle Yellow Car",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title",
+      "theme": "travel",
+      "motifs": [
+        "cars"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Jack and Jill",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title-adaptation",
+      "theme": "work",
+      "motifs": [
+        "pails",
+        "hills"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Coming round the mountain (Kandi Dancing)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title",
+      "theme": "travel",
+      "motifs": [
+        "mountains"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Ding Dong Merrily on High",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title-adaptation",
+      "theme": "music",
+      "motifs": [
+        "bells"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Star Lights Glow (Mystery Liquid Kick)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "rooftops",
+        "snowflakes",
+        "lakes",
+        "meadows",
+        "stars"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Star Lights Glow (Anthem)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "snow",
+        "ridges",
+        "rooftops"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Away in a manger (Tropical Christmas)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "hay",
+        "owls",
+        "frost"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Away in a manger (Squelchy Shoes Version)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "cradles",
+        "trees"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Away in a manger (Nu-disco)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "snow",
+        "stars"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Away in a manger (Tropical Breeze)",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "forests",
+        "meadows"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Jingle Bells",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title",
+      "theme": "music",
+      "motifs": [
+        "bells"
+      ]
+    },
+    {
+      "artist": "Bass Ben & Friends",
+      "title": "Silent Night",
+      "date": null,
+      "status": "site-listed-available",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title",
+      "theme": "winter",
+      "motifs": [
+        "night"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "schema": "BFL-cast-scene-policy/0",
+  "warning": "Authored scene templates and selective source adaptations; not independently validated natural English. Family-friendly concrete imagery only; adult/political themes and private people are not forced into this cast.",
+  "themes": [
+    {
+      "id": "music",
+      "verbs": [
+        "played",
+        "tuned",
+        "remixed",
+        "sampled"
+      ],
+      "adjectives": [
+        "glowing",
+        "golden",
+        "silver",
+        "tiny",
+        "giant",
+        "squeaky",
+        "battered"
+      ],
+      "objects": [
+        "drums",
+        "guitars",
+        "bells",
+        "synths",
+        "records",
+        "keyboards",
+        "speakers"
+      ],
+      "approvedMotifs": [
+        "drums",
+        "guitars",
+        "bells",
+        "bass",
+        "fiddles"
+      ]
+    },
+    {
+      "id": "dance",
+      "verbs": [
+        "twirled",
+        "waved",
+        "bounced"
+      ],
+      "adjectives": [
+        "sparkling",
+        "striped",
+        "rainbow",
+        "shiny",
+        "neon"
+      ],
+      "objects": [
+        "ribbons",
+        "hoops",
+        "scarves",
+        "balls"
+      ],
+      "approvedMotifs": [
+        "rollers",
+        "hands"
+      ]
+    },
+    {
+      "id": "machine",
+      "verbs": [
+        "wired",
+        "programmed",
+        "assembled",
+        "tested"
+      ],
+      "adjectives": [
+        "copper",
+        "glowing",
+        "miniature",
+        "rattling",
+        "rusty",
+        "clever"
+      ],
+      "objects": [
+        "robots",
+        "circuits",
+        "keyboards",
+        "modems",
+        "telephones"
+      ],
+      "approvedMotifs": [
+        "robots",
+        "circuits",
+        "modems",
+        "telephones",
+        "switchboards",
+        "microphones",
+        "screens",
+        "receivers",
+        "tokens",
+        "wires"
+      ]
+    },
+    {
+      "id": "repair",
+      "verbs": [
+        "mended",
+        "polished",
+        "glazed",
+        "restored"
+      ],
+      "adjectives": [
+        "cracked",
+        "golden",
+        "ceramic",
+        "battered",
+        "silver",
+        "crooked"
+      ],
+      "objects": [
+        "cups",
+        "bowls",
+        "plates",
+        "vases",
+        "pots",
+        "kettles"
+      ],
+      "approvedMotifs": [
+        "cups",
+        "fragments",
+        "seams",
+        "bridges",
+        "crowns",
+        "taps",
+        "stones",
+        "plates",
+        "shelves",
+        "walls",
+        "eggs",
+        "talismans"
+      ]
+    },
+    {
+      "id": "colour",
+      "verbs": [
+        "painted",
+        "decorated",
+        "coloured"
+      ],
+      "adjectives": [
+        "purple",
+        "pink",
+        "orange",
+        "green",
+        "scarlet",
+        "turquoise"
+      ],
+      "objects": [
+        "lanterns",
+        "murals",
+        "banners",
+        "petals",
+        "flowers"
+      ],
+      "approvedMotifs": [
+        "flowers",
+        "lamps"
+      ]
+    },
+    {
+      "id": "work",
+      "verbs": [
+        "carried",
+        "collected",
+        "stacked"
+      ],
+      "adjectives": [
+        "wooden",
+        "tiny",
+        "enormous",
+        "rusty",
+        "shiny",
+        "striped"
+      ],
+      "objects": [
+        "boxes",
+        "baskets",
+        "spoons",
+        "spades",
+        "bricks",
+        "clocks"
+      ],
+      "approvedMotifs": [
+        "bricks",
+        "flasks",
+        "spoons",
+        "rakes",
+        "trainers",
+        "beans",
+        "fences",
+        "headphones",
+        "doors",
+        "bells",
+        "screws",
+        "shoes",
+        "beds",
+        "bins",
+        "tools",
+        "clocks",
+        "gifts",
+        "calendars",
+        "pails",
+        "hills",
+        "bobbins"
+      ]
+    },
+    {
+      "id": "food",
+      "verbs": [
+        "prepared",
+        "shared",
+        "served"
+      ],
+      "adjectives": [
+        "crispy",
+        "golden",
+        "sweet",
+        "juicy",
+        "spicy",
+        "enormous"
+      ],
+      "objects": [
+        "cakes",
+        "apples",
+        "pears",
+        "chips",
+        "biscuits",
+        "sandwiches"
+      ],
+      "approvedMotifs": [
+        "toast",
+        "salmon",
+        "eggs",
+        "pies",
+        "cream",
+        "rolls",
+        "plates",
+        "presents",
+        "chocolate",
+        "sausages",
+        "chips",
+        "ketchup",
+        "mangoes",
+        "bananas",
+        "pears",
+        "snacks",
+        "cheese",
+        "buffets",
+        "buckets",
+        "kettles"
+      ]
+    },
+    {
+      "id": "creatures",
+      "verbs": [
+        "counted",
+        "greeted",
+        "followed"
+      ],
+      "adjectives": [
+        "sleepy",
+        "mischievous",
+        "spotted",
+        "tiny",
+        "enormous",
+        "dancing"
+      ],
+      "objects": [
+        "frogs",
+        "ducks",
+        "sheep",
+        "cats",
+        "mice",
+        "snails"
+      ],
+      "approvedMotifs": [
+        "frogs",
+        "bugs",
+        "sheep",
+        "cows",
+        "dogs",
+        "cats",
+        "mice",
+        "weasels",
+        "monkeys",
+        "ducks",
+        "lambs",
+        "snakes",
+        "gremlins",
+        "goblins"
+      ]
+    },
+    {
+      "id": "sky",
+      "verbs": [
+        "watched",
+        "sketched",
+        "photographed"
+      ],
+      "adjectives": [
+        "emerald",
+        "silver",
+        "glowing",
+        "distant",
+        "shimmering",
+        "pale"
+      ],
+      "objects": [
+        "stars",
+        "comets",
+        "clouds",
+        "planets",
+        "moons",
+        "meteors"
+      ],
+      "approvedMotifs": [
+        "moon",
+        "stars",
+        "fireballs",
+        "glowworms",
+        "breakers",
+        "streams",
+        "clouds",
+        "planets"
+      ]
+    },
+    {
+      "id": "nature",
+      "verbs": [
+        "watered",
+        "planted",
+        "gathered"
+      ],
+      "adjectives": [
+        "golden",
+        "purple",
+        "colourful",
+        "tiny",
+        "leafy",
+        "wild"
+      ],
+      "objects": [
+        "flowers",
+        "roses",
+        "seeds",
+        "bushes",
+        "trees"
+      ],
+      "approvedMotifs": [
+        "branches",
+        "roses",
+        "petals",
+        "flowers",
+        "bushes",
+        "mulberries"
+      ]
+    },
+    {
+      "id": "travel",
+      "verbs": [
+        "crossed",
+        "explored",
+        "circled"
+      ],
+      "adjectives": [
+        "winding",
+        "snowy",
+        "moonlit",
+        "colourful",
+        "narrow",
+        "steep"
+      ],
+      "objects": [
+        "bridges",
+        "roads",
+        "paths",
+        "hills",
+        "mountains"
+      ],
+      "approvedMotifs": [
+        "bridges",
+        "footpaths",
+        "taxis",
+        "motorbikes",
+        "bicycles",
+        "mountains",
+        "gondolas",
+        "rails",
+        "cars"
+      ]
+    },
+    {
+      "id": "winter",
+      "verbs": [
+        "unwrapped",
+        "hung",
+        "displayed"
+      ],
+      "adjectives": [
+        "frosted",
+        "snowy",
+        "sparkling",
+        "golden",
+        "silver",
+        "glowing"
+      ],
+      "objects": [
+        "lanterns",
+        "decorations",
+        "presents",
+        "baubles",
+        "stockings"
+      ],
+      "approvedMotifs": [
+        "sleighs",
+        "decorations",
+        "tinsel",
+        "presents",
+        "chairs",
+        "tables",
+        "houses",
+        "rooftops",
+        "snowflakes",
+        "lakes",
+        "meadows",
+        "stars",
+        "ridges",
+        "cradles",
+        "trees",
+        "forests"
+      ]
+    }
+  ],
+  "settings": [
+    "rooftops",
+    "lanterns",
+    "gardens",
+    "trees",
+    "ponds",
+    "bridges",
+    "speakers",
+    "stars",
+    "hills",
+    "meadows"
+  ],
+  "special": [
+    {
+      "id": "carlos",
+      "verbs": [
+        "nibbled",
+        "munched"
+      ],
+      "adjectives": [
+        "juicy",
+        "golden",
+        "ripe",
+        "sweet"
+      ],
+      "objects": [
+        "mangoes",
+        "bananas",
+        "pears"
+      ]
+    },
+    {
+      "id": "snail",
+      "verbs": [
+        "outran",
+        "overtook"
+      ],
+      "adjectives": [
+        "speedy",
+        "rattling",
+        "tiny",
+        "bright"
+      ],
+      "objects": [
+        "bicycles",
+        "scooters",
+        "taxis",
+        "skateboards",
+        "cars"
+      ]
+    },
+    {
+      "id": "music",
+      "verbs": [
+        "scratched"
+      ],
+      "adjectives": [
+        "glowing",
+        "silver",
+        "golden"
+      ],
+      "objects": [
+        "records",
+        "turntables"
+      ]
+    },
+    {
+      "id": "dance",
+      "verbs": [
+        "spun"
+      ],
+      "adjectives": [
+        "sparkling",
+        "pink",
+        "neon"
+      ],
+      "objects": [
+        "hoops",
+        "ribbons",
+        "poi"
+      ]
+    },
+    {
+      "id": "disco",
+      "verbs": [
+        "juggled"
+      ],
+      "adjectives": [
+        "shiny",
+        "golden",
+        "silver"
+      ],
+      "objects": [
+        "mirrors",
+        "balls",
+        "lanterns"
+      ]
+    },
+    {
+      "id": "cat",
+      "verbs": [
+        "pounced"
+      ],
+      "adjectives": [
+        "fluffy",
+        "squeaky"
+      ],
+      "objects": [
+        "toys",
+        "cushions",
+        "mice"
+      ],
+      "particle": "on"
+    },
+    {
+      "id": "robot",
+      "verbs": [
+        "vacuumed"
+      ],
+      "adjectives": [
+        "dusty",
+        "sparkling"
+      ],
+      "objects": [
+        "rugs",
+        "carpets",
+        "floors"
+      ]
+    },
+    {
+      "id": "snake",
+      "verbs": [
+        "slithered"
+      ],
+      "adjectives": [
+        "striped",
+        "colourful"
+      ],
+      "objects": [
+        "hoops",
+        "tunnels",
+        "arches"
+      ],
+      "particle": "through"
+    },
+    {
+      "id": "fish",
+      "verbs": [
+        "splashed"
+      ],
+      "adjectives": [
+        "sparkling",
+        "shimmering"
+      ],
+      "objects": [
+        "bubbles",
+        "waves",
+        "droplets"
+      ]
+    },
+    {
+      "id": "granny",
+      "verbs": [
+        "knitted"
+      ],
+      "adjectives": [
+        "striped",
+        "golden",
+        "colourful"
+      ],
+      "objects": [
+        "scarves",
+        "jumpers",
+        "hats"
+      ]
+    }
+  ]
+}

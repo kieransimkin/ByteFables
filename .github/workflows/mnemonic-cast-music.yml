@@ -1,0 +1,52 @@
+name: Mnemonic cast and music catalogue research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/cast-music-codec.mjs'
+      - 'experiments/mnemonic/cast-music-source-v0.json'
+      - 'experiments/mnemonic/cast-scene-policy-v0.json'
+      - 'experiments/mnemonic/benchmark-cast-music.mjs'
+      - 'tests/mnemonic-cast-music.test.mjs'
+      - '.github/workflows/mnemonic-cast-music.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test exact cast grammar and source provenance
+        run: node --test tests/mnemonic-cast-music.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-themed-narrative-research
+          path: prior-input
+          run-id: '51938762329'
+          github-token: '${{ github.token }}'
+      - name: Benchmark all four cast variants and frozen flagship controls
+        run: |
+          node experiments/mnemonic/benchmark-cast-music.mjs cast \
+            experiments/mnemonic/cast-music-source-v0.json \
+            experiments/mnemonic/cast-scene-policy-v0.json prior-input
+      - name: Preserve source snapshot and separate blinded tasks
+        run: |
+          cp experiments/mnemonic/cast-music-source-v0.json cast/
+          cp experiments/mnemonic/cast-scene-policy-v0.json cast/
+          mkdir blind
+          mv cast/cast-review.json blind/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-cast-music-research
+          path: cast/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-blind-cast-review
+          path: blind/
+          if-no-files-found: error
