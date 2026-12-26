@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
@@ -83,6 +84,22 @@ def check_evidence(manifest, get):
                 "construction or checksum mismatch")
         require([r["size"] for r in cert["sizes"]] == m["payloadBytes"], "payload widths mismatch")
         require([r["maxWords"] for r in cert["sizes"]] == m["canonicalWordCeilings"], "word ceilings mismatch")
+        capacity = m["capacityAnalysis"]
+        primary = next(r for r in cert["sizes"] if r["size"] == 32)
+        cap, frame = int(primary["capacity"]), int(primary["frameCount"])
+        require(capacity["payloadBytes"] == 32 and capacity["words"] == 23, "wrong primary capacity target")
+        require(capacity["frameBits"] == 288 and frame == 1 << 288, "wrong 256-bit frame size")
+        require(abs(math.log2(cap) - capacity["capacityBits"]) < 1e-12, "capacity bit count mismatch")
+        require(abs(math.log2(cap / frame) - capacity["slackBits"]) < 1e-12, "capacity slack mismatch")
+        require(cap < 2 * frame and capacity["additionalWholeChecksumBitsAtSameWordCount"] == 0,
+                "incorrect additional-checksum capacity claim")
+        compositions = [0] * 25
+        compositions[0] = 1
+        for n in range(1, 25):
+            compositions[n] = (compositions[n-2] if n >= 2 else 0) + (compositions[n-3] if n >= 3 else 0)
+        require(compositions[23] == int(capacity["maxGrammarSegmentations"]) == 265 and
+                compositions[23] - 1 == capacity["maxAlternativeParses"] == 264,
+                "grammar segmentation upper bound mismatch")
 
     with archive("compact23-qualification-summary") as z:
         summary = json_member(z, "summary.json")
