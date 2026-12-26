@@ -88,7 +88,9 @@ def check_evidence(manifest, get):
         primary = next(r for r in cert["sizes"] if r["size"] == 32)
         cap, frame = int(primary["capacity"]), int(primary["frameCount"])
         require(capacity["payloadBytes"] == 32 and capacity["words"] == 23, "wrong primary capacity target")
-        require(capacity["frameBits"] == 288 and frame == 1 << 288, "wrong 256-bit frame size")
+        require(capacity["frameBits"] == 288 and frame == 1 << 288 and
+                str(cap) == capacity["capacity"] and str(frame) == capacity["frameCount"],
+                "wrong 256-bit frame size or exact capacity receipt")
         require(abs(math.log2(cap) - capacity["capacityBits"]) < 1e-12, "capacity bit count mismatch")
         require(abs(math.log2(cap / frame) - capacity["slackBits"]) < 1e-12, "capacity slack mismatch")
         require(cap < 2 * frame and capacity["additionalWholeChecksumBitsAtSameWordCount"] == 0,
