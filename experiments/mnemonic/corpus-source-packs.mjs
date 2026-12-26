@@ -52,7 +52,7 @@ export function corpusPackReferences(pack){
   ids.add(p.id);const groups=new Set();
   for(const g of p.groups){if(!g||!id.test(g.id)||groups.has(g.id))throw Error('Invalid corpus group');groups.add(g.id);}
   const strict=pack.schema==='BFL-corpus-packs/1';
-  if(strict&&!p.id.startsWith('corpus-'+p.mode+'-valency-'))throw Error('Valency pack requires a versioned valency profile id');
+  if(strict!==p.id.startsWith('corpus-'+p.mode+'-valency-'))throw Error('Valency profile id and pack schema mismatch');
   const g=strict?valencyGraph(p):flatGraph(p);compileCountedGrammar(p.id,g);refs.push({id:p.id,style:p.mode,graph:g});
  }
  checked.set(pack,refs);return refs;

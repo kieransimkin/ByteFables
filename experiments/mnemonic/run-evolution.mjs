@@ -10,7 +10,7 @@ import { trainQuality } from './quality-model.mjs';
 import { trainPreferences } from './quality-preferences.mjs';
 import { trainDefaultQuality } from './quality-fitness.mjs';
 import { engineFingerprint,loadCheckpoint,saveCheckpoint,atomicWriteJSON } from './evolution-checkpoint.mjs';
-const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--workers 4] [--labels labels.json] [--preferences votes.json] [--semantic-embeddings embeddings.json] [--lexical-evidence evidence.json] [--corpus-packs packs.json] [--report result.json] [--require-construction] [--language-policy reference|open]';
+const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--workers 4] [--labels labels.json] [--preferences votes.json] [--semantic-embeddings embeddings.json] [--lexical-evidence evidence.json] [--corpus-packs packs.json] [--report result.json] [--require-construction] [--language-policy reference|valency|open]';
 const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','workers','labels','preferences','semantic-embeddings','lexical-evidence','corpus-packs','report','language-policy']),bools=new Set(['resume','require-construction']);
 for(let i=2;i<process.argv.length;i++){
  const token=process.argv[i];if(token==='--help'){console.log(usage);process.exit(0);}
