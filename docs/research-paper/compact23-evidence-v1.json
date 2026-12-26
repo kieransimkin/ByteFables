@@ -373,6 +373,8 @@
     "maxGrammarSegmentations": "265",
     "maxAlternativeParses": "264",
     "checksum": "SHA-256 first 32 bits, genome domain separated",
-    "riskModel": "Under a random-oracle assumption, union-bound probability for at least one alternative candidate passing a 32-bit checksum is at most 264/2^32 per ambiguous input; this is a heuristic model, not a proof or measured error rate."
+    "riskModel": "Under a random-oracle assumption, union-bound probability for at least one alternative candidate passing a 32-bit checksum is at most 264/2^32 per ambiguous input; this is a heuristic model, not a proof or measured error rate.",
+    "capacity": "664413710674203021126650156976666524670464885469972848648525846019472185840022449715200",
+    "frameCount": "497323236409786642155382248146820840100456150797347717440463976893159497012533375533056"
   }
 }
