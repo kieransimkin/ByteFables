@@ -91,6 +91,7 @@ async function main(){
  if(rest.length!==1||resolve(taskPath)===resolve(filePath))throw Error('Use a separate vote filename and one pseudonym');
  const rater=rest[0],votes=existsSync(filePath)?validateVotes(read(filePath),tasks,digest):createVotes(tasks,digest,rater);
  if(votes.rater!==rater)throw Error('Vote reviewer mismatch');
+ if(!existsSync(filePath))atomicWriteJSON(filePath,votes);
  const done=new Set(votes.rows.map(r=>r.id));
  const rl=createInterface({input:process.stdin,output:process.stdout});
  try{
@@ -99,7 +100,7 @@ async function main(){
    if(done.has(task.id))continue;
    console.log('\n'+(votes.rows.length+1)+'/'+tasks.rows.length+': '+task.text);
    let ratings;
-   while(true){try{ratings=parseRatings(await rl.question('Ratings: '));break;}catch(e){console.log(e.message);}}
+   while(true){const answer=await rl.question('Ratings: ');try{ratings=parseRatings(answer);break;}catch(e){console.log(e.message);}}
    if(ratings===null)break;
    const comment=ratings&&REVIEW_CRITERIA.every(k=>ratings[k]===null)?'':(await rl.question('Optional comment: ')).slice(0,1000);
    votes.rows.push({id:task.id,ratings,comment});

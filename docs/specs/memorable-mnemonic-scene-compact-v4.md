@@ -37,3 +37,16 @@ node experiments/mnemonic/scene-review-cli.mjs summary scene-review.json scene-r
 ~~~
 
 The summary validates task/key byte digests, balanced assignments and distinct reviewer pseudonyms, and reports rated clause counts, vote counts and equal-clause means (average across reviewers for each clause, then across clauses). Cross-profile duplicates and repeated participants are dependent. This is a descriptive subjective review, not an independent memory outcome or hypothesis test; no automated model training is performed.
+
+## Measured results
+
+[Run 51920086467](https://github.com/kieransimkin/ByteFables/actions/runs/51920086467) completed successfully, with both Tests and Mnemonic lexical research passing on the same commit. All eight profiles passed the shared-language inclusion checks, two-word component count checks, and 24 public byte fixtures at each checksum length (384 successful fixture cases). The pack SHA256 is 12a03b78463c8b8441172a5f98caf3c64271da35dfacc994d52ff206f0583012, evidence SHA256 accc4ee20268e7d78e2eed6cc18878cbd4e4c887c5f8dffb101525ffbfce5d42. There were 238 new evidence records.
+
+| Variant | Wide 32-bit | Wide 8-bit | Familiar 32-bit | Familiar 8-bit |
+|---|---:|---:|---:|---:|
+| v3 agreement control | 29 | 26 | 32 | 29 |
+| Past | 28 | 26 | 31 | 29 |
+| Scene | 31 | 28 | 35 | 32 |
+| Expanded scene | 30 | 28 | 34 | 31 |
+
+Wide two-word capacity grows 1,218,701→1,791,106 under past morphology, reaching 250.424 bits at 24 words (37.576 bits short of 288, 13.576 bits short of 264). Wide scene filtering shrinks the two-word space to 410,881 and improves the frozen coherence proxy .448→.615 and vividness .241→.412. Additional animal/occupation groups add 114,104 two-word combinations, recovering one word of density at the 32-bit checksum, but the sampled coherence proxy falls to .497. These are not paired human judgments and the grammar-bound checksums change the generated outputs. Awkward inherited noun senses and undesirable words remain possible; the scene anchors constrain actions, not all actors. The initial run generated 128 distinct blind tasks with 128 assignments. No votes have been collected, no fresh evolutionary pilot or transformer training was conducted, and neither grammar is automatically promoted. See manuscript revision 0.3.
