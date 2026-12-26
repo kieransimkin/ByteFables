@@ -1,6 +1,7 @@
 // BFL/0: pure, first-order, explicitly typed functional language.
 // Candidate ASTs are data, never evaluated as JavaScript or shell code.
 import { fallingFactorial, rankDistinct, unrankDistinct } from './distinct-permutation.mjs';
+import {weightedDistinctCapacity,rankWeightedDistinct,unrankWeightedDistinct} from './weighted-permutation.mjs';
 export class CandidateFault extends Error {
   constructor(code,message){super(message);this.name='CandidateFault';this.code=code;}
 }
@@ -92,7 +93,10 @@ export const SIGNATURES=Object.freeze({
   natListLength:[[list('nat')],'nat'],natListSlice:[[list('nat'),'nat','nat'],list('nat')],
   natListConcat:[[list('nat'),list('nat')],list('nat')],
   permutationCapacity:[['nat','nat'],'nat'],permutationUnrank:[['nat','nat','nat'],opt(list('nat'))],
-  permutationRank:[['nat',list('nat')],opt('nat')]
+  permutationRank:[['nat',list('nat')],opt('nat')],
+  weightedPermutationCapacity:[['nat','nat','nat','nat','nat'],'nat'],
+  weightedPermutationRank:[['nat','nat','nat','nat','nat',list('nat')],opt('nat')],
+  weightedPermutationUnrank:[['nat','nat','nat','nat','nat','nat'],opt(list('nat'))]
 });
 for(const [args,result] of Object.values(SIGNATURES)){Object.freeze(args);if(Array.isArray(result))Object.freeze(result);}
 function index(n,max){return n>BigInt(max)?max:Number(n);}
@@ -140,6 +144,17 @@ function primValue(name,a,L,host,spend){
         if(y>BigInt(options.maxItems))fail('resource','Permutation length exceeded');
         if(name==='permutationCapacity')return fallingFactorial(x,Number(y),options);
         const r=unrankDistinct(x,Number(y),z,options);return r===null?none():some(Object.freeze(r));
+      }catch(e){if(e instanceof RangeError)fail('resource',e.message);throw e;}
+    }
+    case 'weightedPermutationCapacity':case 'weightedPermutationRank':case 'weightedPermutationUnrank':{
+      const [A,B,wa,wb,W,arg]=a;
+      const options={maxBits:L.natBits,maxItems:Math.min(1024,L.items),spend};
+      try{
+        if(wa>6n||wb>6n||W>1024n)fail('domain','Invalid weighted permutation widths');
+        const args=[A,B,Number(wa),Number(wb),Number(W)];
+        if(name==='weightedPermutationCapacity')return weightedDistinctCapacity(...args,options);
+        if(name==='weightedPermutationRank'){const r=rankWeightedDistinct(...args,arg,options);return r===null?none():some(r);}
+        const r=unrankWeightedDistinct(...args,arg,options);return r===null?none():some(Object.freeze(r));
       }catch(e){if(e instanceof RangeError)fail('resource',e.message);throw e;}
     }
     case 'storyCapacity':case 'storyRank':case 'storyUnrank':

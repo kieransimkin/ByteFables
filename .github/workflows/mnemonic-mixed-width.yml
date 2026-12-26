@@ -1,0 +1,72 @@
+name: Mnemonic mixed-width flagship research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/weighted-permutation.mjs'
+      - 'experiments/mnemonic/functional-ir.mjs'
+      - 'experiments/mnemonic/functional-founders.mjs'
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'experiments/mnemonic/compact-precision.mjs'
+      - 'experiments/mnemonic/benchmark-mixed-width.mjs'
+      - 'tests/mnemonic-mixed-width.test.mjs'
+      - '.github/workflows/mnemonic-mixed-width.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate weighted ranks and conditional ambiguity counts
+        run: node --test tests/mnemonic-mixed-width.test.mjs tests/mnemonic-structured-layout.test.mjs
+      - name: Check historical founder identities against prior revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin f35c31e6daa1990cd80168f2f1da6b8569b025be
+          git worktree add --detach "$RUNNER_TEMP/bytefables-old" FETCH_HEAD
+          node experiments/mnemonic/check-founder-parity.mjs "$RUNNER_TEMP/bytefables-old" > founder-parity.json
+          cat founder-parity.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-structured-flagship-research
+          path: prior-input
+          run-id: '51933513967'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-compound-image-research
+          path: compound-input
+          run-id: '51928233179'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-scene-compact-research
+          path: scene-input
+          run-id: '51920458199'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '51912133258'
+          github-token: '${{ github.token }}'
+      - name: Compare precision-trimmed pairs and mixed-width distinct scenes
+        run: |
+          node experiments/mnemonic/benchmark-mixed-width.mjs mixed prior-input pretrained-input/specialist-ensemble.json \
+            compound-input/compound-packs.json compound-input/compound-evidence.json \
+            scene-input/scene-packs.json scene-input/scene-evidence.json
+          cp founder-parity.json mixed/
+          cp compound-input/source-attribution.md mixed/
+          cp compound-input/wordfreq-upstream-attribution.txt mixed/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-mixed-width-flagship-research
+          path: mixed/
+          if-no-files-found: error
