@@ -118,7 +118,7 @@ function primValue(name,a,L,host,spend){
     }
     case 'sha256':spend(1+x.length/2);return host.sha256(x);
     case 'genomeId':return host.id;
-    case 'textWords':return BigInt(x.length?1+x.split(' ').length-1:0);
+    case 'textWords':return BigInt(x.length?x.split(' ').length:0);
     case 'textSplit':{
       if(!y.length)fail('domain','Empty split delimiter');
       spend(1+x.length);const parts=x.split(y);

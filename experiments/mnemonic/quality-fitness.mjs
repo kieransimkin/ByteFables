@@ -19,5 +19,6 @@ export function scoreGenomeQuality(genome,model,fixtures,objective){
   const score=scoreStory(model,out.value);
   for(const k of Object.keys(totals))totals[k]+=score[k]/inputs.length;
  }
- return {scores:totals,objective,objectiveValue:objectiveValue(totals,objective),stories:inputs.length};
+ const objectives=Array.isArray(objective)?objective:[objective];
+ return {scores:totals,objectives,objectiveValues:Object.fromEntries(objectives.map(k=>[k,objectiveValue(totals,k)])),stories:inputs.length};
 }
