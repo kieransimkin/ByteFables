@@ -12,13 +12,14 @@ import {createFixedWordLayout,storyStructure} from './structured-layout.mjs';
 import {compactCapacity,requiredMixedPairs} from './compact-density.mjs';
 import {atomicWriteJSON} from './evolution-checkpoint.mjs';
 import {packGenome} from './genome-archive.mjs';
-const [out,packPath,prior]=process.argv.slice(2);
+const [out,packPath,prior,profile='corpus-absurd-valency-compact-image-fusion-wide-v8',controlPackPath=packPath]=process.argv.slice(2);
 if(!prior)throw Error('Usage: OUT COMPOUND_PACK PRIOR_THEMED_DIR');
 const read=p=>JSON.parse(readFileSync(p,'utf8')),sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const pack=read(packPath),old=read(join(prior,'report.json')),baseline=read(join(prior,'compact.genome.json'));
 if(old.schema!=='BFL-themed-narratives/1'||compileGenome(baseline).id!==old.compact.id)throw Error('Frozen control mismatch');
-const founder=corpusFounders(pack).find(f=>f.id==='corpus-absurd-valency-compact-image-fusion-wide-v8');
-if(!founder)throw Error('Missing wide fusion profile');
+const founder=corpusFounders(pack).find(f=>f.id===profile);
+if(!founder)throw Error('Missing requested profile');
+const controlPack=read(controlPackPath);
 const source=founder.build(),rows=compileCountedGrammar(founder.id,source.resources.sentences[0].graph).rows;
 const targets=[22,23,24].map(words=>({words,exact:compactCapacity(rows,words).toString(),through:compactCapacity(rows,words,{through:true}).toString(),requiredPairs:requiredMixedPairs(rows,words,288)?.toString()??null}));
 const fixtures=syntheticFixtures(4,0x43444e56),fixed=new Set(syntheticFixtures(0)),holdout=syntheticFixtures(48,0x43444e48).filter(x=>!fixed.has(x));
@@ -26,8 +27,8 @@ mkdirSync(out,{recursive:true});
 const candidates=[];
 for(const [name,g,flat] of [['baseline',baseline,true],['wide-pairs',makeDistinctSeed({source,blockWords:2,placement:'prefix'}),true],['wide-mixed',makeMixedDistinctSeed({source,shortWords:2,longWords:3,placement:'prefix'}),false]]){
  const c=compileGenome(g),cert=verifyConstruction(g);
- if(cert.status!=='construction-verified'||cert.checksumBits!==32||qualifyLanguage(g,'valency',pack).status!=='reference-qualified')throw Error('Unqualified '+name);
- const validator=candidateStoryValidator(g,pack,'valency'),v=validateCandidate(g,{fixtures,validateStory:validator});
+ if(cert.status!=='construction-verified'||cert.checksumBits!==32||qualifyLanguage(g,'valency',name==='baseline'?controlPack:pack).status!=='reference-qualified')throw Error('Unqualified '+name);
+ const validator=candidateStoryValidator(g,name==='baseline'?controlPack:pack,'valency'),v=validateCandidate(g,{fixtures,validateStory:validator});
  if(v.status!=='tested')throw Error('Validation failed '+name);
  const layout=flat?createFixedWordLayout(g):null,counts={};
  for(const x of holdout){
@@ -40,5 +41,5 @@ for(const [name,g,flat] of [['baseline',baseline,true],['wide-pairs',makeDistinc
  atomicWriteJSON(join(out,name+'.genome.json'),g);atomicWriteJSON(join(out,name+'.archive.json'),packGenome(g));
  candidates.push({name,id:c.id,certificate:cert,validation:v,wordOnly:flat,holdout:counts});
 }
-const report={schema:'BFL-compact-density/0',provenance:{packSha256:sha(packPath),priorSha256:sha(join(prior,'report.json'))},targets,candidates,warning:'Cumulative capacity is an upper bound for unambiguous word-only layouts. Mixed candidate requires punctuation. No human transcription or quality result; no promotion.'};
+const report={schema:'BFL-compact-density/0',provenance:{packSha256:sha(packPath),priorSha256:sha(join(prior,'report.json')),profile,controlPackSha256:sha(controlPackPath)},targets,candidates,warning:'Cumulative capacity is an upper bound for unambiguous word-only layouts. Mixed candidate requires punctuation. No human transcription or quality result; no promotion.'};
 atomicWriteJSON(join(out,'report.json'),report);console.log(JSON.stringify(report,null,2));
