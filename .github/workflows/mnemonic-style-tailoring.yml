@@ -1,0 +1,52 @@
+name: Mnemonic tailored style research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/style-tailoring.mjs'
+      - 'experiments/mnemonic/search-style-codecs.mjs'
+      - 'tests/mnemonic-style-tailoring.test.mjs'
+      - '.github/workflows/mnemonic-style-tailoring.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-compound-image-research
+          path: compound-input
+          run-id: '51928233179'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-scene-compact-research
+          path: scene-input
+          run-id: '51920458199'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '51912133258'
+          github-token: '${{ github.token }}'
+      - name: Test style requirements and capacity gates
+        run: node --test tests/mnemonic-style-tailoring.test.mjs
+      - name: Select compact and quirky codebooks independently
+        run: node experiments/mnemonic/search-style-codecs.mjs tailored pretrained-input/specialist-ensemble.json default compound-input/compound-packs.json compound-input/compound-evidence.json scene-input/scene-packs.json scene-input/scene-evidence.json
+      - name: Preserve source attribution
+        run: |
+          cp compound-input/source-attribution.md tailored/
+          cp compound-input/wordfreq-upstream-attribution.txt tailored/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-tailored-style-research
+          path: tailored/
+          if-no-files-found: error
