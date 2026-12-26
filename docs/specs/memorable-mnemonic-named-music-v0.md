@@ -30,3 +30,9 @@ An opt-in grammar keeps the original full-name introductions and reciprocal acti
 ## Reciprocal opening experiment
 
 Combine both full-name introductions with the required reciprocal actions instead of spending separate introductory clauses. This changes the exact language and therefore requires a new genome identity. Compare single and compound follow-up actions with alias and full-name subjects, under both frozen and music-informed policies. The shorter opening also removes two independently encoded actions; a lower total word ceiling is a hypothesis, not a guaranteed outcome. The existing four-clause opening and its genomes remain unchanged. All widths must retain exact recovery and 32-bit checksums. Results pending.
+
+## Shared-verb object coordination
+
+An opt-in follow-up clause uses a single action with two ordered objects from that action's existing authored group, with optional first-object modifier (Carlos chased moths and butterflies). Compare aliases/full names and original/reciprocal introductions under both vocabulary policies. Repeated objects are allowed and the conjunction carries no independent information. This is a capacity/coherence tradeoff, not a guaranteed improvement. Default resources remain unchanged. All-width exact recovery and reference membership are required; results pending.
+
+The completed compound-action experiments (runs 51945551481 and 51945551451) measured 32-byte ceilings of 76/75 words for alias compound (original/music), and 96/95 for full-name compound, versus 76/74 and 112/107 for their single-action controls. Zero duplicate clauses observed for the duet variants on the 48 held-out 32-byte stories per candidate. Human recall remains unmeasured.
