@@ -57,6 +57,27 @@ The reported Monte Carlo standard error quantifies simulation noise only. It is 
 - More cohorts add independent story sets; adding participants to the same four-story cohort does not provide the same protection against content-specific effects.
 - The original four-cohort feasibility pilot is not expected to establish non-inferiority. It is intended to test packet usability, adherence, recruitment and variance assumptions.
 
+## First reproducible sensitivity results
+
+The default 3,000-replication grid completed in [workflow run 51993066822](https://github.com/kieransimkin/ByteFables/actions/runs/51993066822). Its compact committed results are in [compact23-recall-design-sensitivity-v1.json](../research-paper/compact23-recall-design-sensitivity-v1.json); the original workflow artifact ZIP SHA-256 is `3f670017be88a1a44f8692a96fa4aeb8e449eb134898c09e9e8ab4857493bbb0`.
+
+A focused extension used 3,000 replications at a 10-point margin, baseline control recall 0.60 and candidate true differences of 0 and -0.05. It extended the grid to 128 cohorts; see [the extended committed results](../research-paper/compact23-recall-design-extended-v1.json) and the original artifact digest `4abff756fbcc0c13ad7ea90f0f05baef01eda7f1d5e1bbbac0adaf07084d4399`.
+
+Under these assumptions:
+
+| True Compact23 difference | Cohorts | Planned participants | Estimated non-inferiority power |
+|---:|---:|---:|---:|
+| 0 percentage points | 24 | 192 | 79.1% |
+| 0 percentage points | 32 | 256 | 89.1% |
+| -5 percentage points | 32 | 256 | 42.4% |
+| -5 percentage points | 64 | 512 | 65.8% |
+| -5 percentage points | 96 | 768 | 82.4% |
+| -5 percentage points | 128 | 1,024 | 90.4% |
+
+At the 10-point non-inferiority boundary (true difference -10 percentage points), the simulated pass rate remained close to the nominal 5% one-sided level. The model therefore behaves plausibly at the decision boundary. Monte Carlo standard errors for the displayed power estimates are approximately 0.005–0.009.
+
+The practical implication is important: with this four-story-per-person design, a 10-point margin needs about 32 cohorts if the true recall difference is zero, but about 96 cohorts if Compact23 is actually five points worse. A five-point margin is substantially harder to establish. These are conditional simulation outputs, not participant findings or a final recruitment target. The 15-point margin can produce higher power, but must not be adopted merely to make the sample size manageable.
+
 ## Decisions required before a confirmatory study
 
 1. Select and justify one non-inferiority margin using the practical value of a shorter mnemonic and the consequences of recall loss. Do not choose the margin after seeing treatment results.
