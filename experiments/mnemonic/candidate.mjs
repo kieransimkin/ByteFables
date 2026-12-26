@@ -1,6 +1,9 @@
 // Experimental public/synthetic-data-only research. Not a production secret backup.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { PROFILE_PACK_IDS, profileDefinition } from './profiles.mjs';
+import { compileCountedGrammar } from './counted-grammar.mjs';
+import { CONDITIONAL_PACK_IDS, graphDefinition } from './conditional-profiles.mjs';
 
 export function compile(id, roles, templates) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error("Bad pack id");
@@ -49,8 +52,8 @@ export function unrankStory(p,rank){
       const tails=p.counts[remaining-row.words],block=row.capacity*tails;
       if(rank>=block){rank-=block;continue;}
       let n=rank/tails;rank%=tails;
-      const words=Array(row.words);
-      for(let i=row.parts.length-1;i>=0;i--){
+      const words=row.unrankWords?row.unrankWords(n):Array(row.words);
+      if(!row.unrankWords)for(let i=row.parts.length-1;i>=0;i--){
         const part=row.parts[i],radix=BigInt(part.words.length);
         words[i]=part.words[Number(n%radix)];n/=radix;
       }
@@ -78,11 +81,13 @@ export function rankStory(p,story){
     for(const row of p.pack.rows){
       if(row.words>remaining)continue;
       const tails=p.counts[remaining-row.words];
-      if(row.words!==words.length||!words.every((w,i)=>row.parts[i].indices.has(w))){
-        rank+=row.capacity*tails;continue;
-      }
-      let n=0n;
-      for(let i=0;i<words.length;i++)n=n*BigInt(row.parts[i].words.length)+BigInt(row.parts[i].indices.get(words[i]));
+      if(row.words!==words.length){rank+=row.capacity*tails;continue;}
+      let n;
+      if(row.rankWords)n=row.rankWords(words);
+      else if(words.every((w,i)=>row.parts[i].indices.has(w))){
+        n=0n;for(let i=0;i<words.length;i++)n=n*BigInt(row.parts[i].words.length)+BigInt(row.parts[i].indices.get(words[i]));
+      }else n=null;
+      if(n===null){rank+=row.capacity*tails;continue;}
       rank+=n*tails;remaining-=row.words;chosen=true;break;
     }
     if(!chosen)throw Error("No matching grammar row");
@@ -725,7 +730,7 @@ const denseTemplates = [
   "the @adj @noun @verb the @adj @noun near the @noun"
 ];
 export const SIZES=Object.freeze([32,33,256,264]);
-export const PACK_IDS=Object.freeze(['dense-en-gb','pilot-en-gb']);
+export const PACK_IDS=Object.freeze(['dense-en-gb','pilot-en-gb',...PROFILE_PACK_IDS,...CONDITIONAL_PACK_IDS]);
 export function getPack(id){
   let p;
   if(id==='pilot-en-gb')p=compile(id,pilot,pilotTemplates);
@@ -736,7 +741,11 @@ export function getPack(id){
       if(roles[role].length!==count)throw Error('Dense dictionary count changed');
     }
     p=compile(id,roles,denseTemplates);
-  }else throw Error('Unknown research pack');
+  }else if(PROFILE_PACK_IDS.includes(id)){
+    const {roles,templates}=profileDefinition(id);
+    p=compile(id,roles,templates);
+  }else if(CONDITIONAL_PACK_IDS.includes(id))p=compileCountedGrammar(id,graphDefinition(id));
+  else throw Error('Unknown research pack');
   // Return a fresh copy rather than expose mutable shared dictionaries. No cache.
   return p;
 }
@@ -750,8 +759,8 @@ export function encodeSyntheticMnemonic(bytes,id='pilot-en-gb'){
 }
 export function decodeSyntheticMnemonic(text){
   if(typeof text!=='string'||text.length>65600)throw Error('Invalid mnemonic');
-  const match=/^BFM0:(dense-en-gb|pilot-en-gb):(32|33|256|264)\n([^\n]+)$/.exec(text);
-  if(!match||match[0]!==text)throw Error('Invalid mnemonic header');
+  const match=/^BFM0:([a-z0-9-]+):(32|33|256|264)\n([^\n]+)$/.exec(text);
+  if(!match||match[0]!==text||!PACK_IDS.includes(match[1]))throw Error('Invalid mnemonic header');
   const id=match[1],size=Number(match[2]),header=label(id,size),p=plan(getPack(id),size*8+32);
   const x=decodeRank(p,match[3]);
   const frame=Buffer.from(x.toString(16).padStart((size+4)*2,'0'),'hex');
