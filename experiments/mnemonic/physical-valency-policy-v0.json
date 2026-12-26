@@ -1,0 +1,456 @@
+{
+  "schema": "BFL-physical-valency-policy/0",
+  "warning": "Authored action/target hypotheses; WordNet membership does not prove universal compatibility or countability.",
+  "rules": [
+    {
+      "id": "clean",
+      "verbs": [
+        "cleaned",
+        "washed",
+        "rinsed",
+        "scrubbed",
+        "dusted",
+        "wiped",
+        "polished"
+      ],
+      "roots": [
+        "furniture.n.01",
+        "utensil.n.01",
+        "container.n.01",
+        "tool.n.01",
+        "clothing.n.01",
+        "instrument.n.01"
+      ],
+      "allow": [
+        "boots",
+        "bowls",
+        "brushes",
+        "cabinets",
+        "carpets",
+        "chairs",
+        "coats",
+        "cups",
+        "dishes",
+        "doors",
+        "floors",
+        "glasses",
+        "helmets",
+        "jars",
+        "kettles",
+        "mirrors",
+        "mugs",
+        "pans",
+        "plates",
+        "pots",
+        "shelves",
+        "shoes",
+        "sinks",
+        "spoons",
+        "tables",
+        "tiles",
+        "trays",
+        "windows"
+      ],
+      "mods": [
+        "dirty",
+        "dusty",
+        "greasy",
+        "muddy",
+        "rusty",
+        "stained",
+        "sticky",
+        "wet",
+        "wooden"
+      ]
+    },
+    {
+      "id": "carry",
+      "verbs": [
+        "carried",
+        "lifted",
+        "hauled",
+        "dragged",
+        "transported",
+        "fetched",
+        "delivered",
+        "moved",
+        "shifted",
+        "hoisted"
+      ],
+      "roots": [
+        "container.n.01",
+        "tool.n.01",
+        "furniture.n.01",
+        "clothing.n.01",
+        "instrument.n.01",
+        "package.n.01"
+      ],
+      "allow": [
+        "bags",
+        "baskets",
+        "barrels",
+        "boxes",
+        "buckets",
+        "bundles",
+        "cartons",
+        "crates",
+        "drums",
+        "parcels",
+        "sacks",
+        "suitcases",
+        "trunks"
+      ],
+      "mods": [
+        "heavy",
+        "light",
+        "bulky",
+        "empty",
+        "full",
+        "wooden",
+        "metal",
+        "rusty",
+        "tiny",
+        "enormous"
+      ]
+    },
+    {
+      "id": "pack",
+      "verbs": [
+        "packed",
+        "boxed",
+        "bundled",
+        "wrapped",
+        "unpacked"
+      ],
+      "roots": [
+        "clothing.n.01",
+        "utensil.n.01",
+        "tool.n.01",
+        "toy.n.01",
+        "publication.n.01"
+      ],
+      "allow": [
+        "books",
+        "boots",
+        "bowls",
+        "clothes",
+        "cups",
+        "gifts",
+        "mugs",
+        "parcels",
+        "plates",
+        "presents",
+        "shoes",
+        "souvenirs",
+        "spoons",
+        "toys"
+      ],
+      "mods": [
+        "fragile",
+        "tiny",
+        "dusty",
+        "wooden",
+        "colourful",
+        "new",
+        "old"
+      ]
+    },
+    {
+      "id": "paint",
+      "verbs": [
+        "painted",
+        "decorated",
+        "varnished",
+        "stained",
+        "repainted"
+      ],
+      "roots": [
+        "furniture.n.01",
+        "structure.n.01",
+        "vehicle.n.01",
+        "toy.n.01"
+      ],
+      "allow": [
+        "benches",
+        "boards",
+        "boats",
+        "cabinets",
+        "chairs",
+        "doors",
+        "fences",
+        "frames",
+        "gates",
+        "houses",
+        "panels",
+        "sheds",
+        "signs",
+        "stools",
+        "tables",
+        "walls",
+        "windows"
+      ],
+      "mods": [
+        "bare",
+        "faded",
+        "wooden",
+        "dull",
+        "old",
+        "battered",
+        "plain"
+      ]
+    },
+    {
+      "id": "repair",
+      "verbs": [
+        "repaired",
+        "fixed",
+        "restored",
+        "mended",
+        "rebuilt",
+        "serviced"
+      ],
+      "roots": [
+        "machine.n.01",
+        "device.n.01",
+        "vehicle.n.01",
+        "tool.n.01",
+        "furniture.n.01",
+        "instrument.n.01"
+      ],
+      "allow": [
+        "bicycles",
+        "clocks",
+        "computers",
+        "engines",
+        "fans",
+        "gears",
+        "hinges",
+        "locks",
+        "motors",
+        "pumps",
+        "radios",
+        "screens",
+        "switches",
+        "watches",
+        "wheels"
+      ],
+      "mods": [
+        "broken",
+        "damaged",
+        "dented",
+        "faulty",
+        "rusty",
+        "battered",
+        "old"
+      ]
+    },
+    {
+      "id": "cook",
+      "verbs": [
+        "cooked",
+        "roasted",
+        "grilled",
+        "fried",
+        "boiled",
+        "baked",
+        "steamed",
+        "heated"
+      ],
+      "roots": [
+        "vegetable.n.01",
+        "edible_fruit.n.01"
+      ],
+      "allow": [
+        "apples",
+        "beans",
+        "biscuits",
+        "breads",
+        "burgers",
+        "carrots",
+        "chips",
+        "dumplings",
+        "eggs",
+        "mushrooms",
+        "noodles",
+        "onions",
+        "pancakes",
+        "pastries",
+        "peas",
+        "peppers",
+        "pies",
+        "pizzas",
+        "potatoes",
+        "sausages",
+        "tomatoes",
+        "waffles"
+      ],
+      "mods": [
+        "fresh",
+        "frozen",
+        "chopped",
+        "peeled",
+        "sliced",
+        "ripe",
+        "tiny"
+      ]
+    },
+    {
+      "id": "plant",
+      "verbs": [
+        "planted",
+        "sowed",
+        "transplanted",
+        "watered",
+        "cultivated"
+      ],
+      "roots": [
+        "plant.n.02",
+        "seed.n.01",
+        "flower.n.01"
+      ],
+      "allow": [
+        "bulbs",
+        "bushes",
+        "carrots",
+        "flowers",
+        "herbs",
+        "lilies",
+        "oaks",
+        "orchids",
+        "roses",
+        "saplings",
+        "seedlings",
+        "shrubs",
+        "sprouts",
+        "tulips",
+        "vines"
+      ],
+      "mods": [
+        "tiny",
+        "young",
+        "wilted",
+        "thirsty",
+        "fresh",
+        "delicate"
+      ]
+    },
+    {
+      "id": "music",
+      "verbs": [
+        "played",
+        "tuned",
+        "strummed",
+        "plucked"
+      ],
+      "roots": [
+        "stringed_instrument.n.01"
+      ],
+      "allow": [
+        "banjos",
+        "cellos",
+        "guitars",
+        "harps",
+        "lutes",
+        "mandolins",
+        "ukuleles",
+        "violins"
+      ],
+      "mods": [
+        "wooden",
+        "battered",
+        "dusty",
+        "antique",
+        "shiny",
+        "old"
+      ]
+    },
+    {
+      "id": "read",
+      "verbs": [
+        "read",
+        "studied",
+        "reviewed",
+        "examined",
+        "annotated",
+        "proofread"
+      ],
+      "roots": [
+        "document.n.01",
+        "publication.n.01",
+        "written_communication.n.01"
+      ],
+      "allow": [
+        "articles",
+        "books",
+        "charts",
+        "comics",
+        "diaries",
+        "documents",
+        "drafts",
+        "letters",
+        "magazines",
+        "manuals",
+        "maps",
+        "manuscripts",
+        "newspapers",
+        "notes",
+        "pages",
+        "papers",
+        "poems",
+        "reports",
+        "scripts",
+        "stories"
+      ],
+      "mods": [
+        "ancient",
+        "battered",
+        "dusty",
+        "faded",
+        "handwritten",
+        "printed",
+        "torn"
+      ]
+    },
+    {
+      "id": "sort",
+      "verbs": [
+        "sorted",
+        "arranged",
+        "stacked",
+        "counted",
+        "collected",
+        "grouped"
+      ],
+      "roots": [
+        "container.n.01",
+        "utensil.n.01",
+        "toy.n.01",
+        "publication.n.01"
+      ],
+      "allow": [
+        "blocks",
+        "books",
+        "bottles",
+        "bowls",
+        "boxes",
+        "coins",
+        "cups",
+        "jars",
+        "logs",
+        "mugs",
+        "plates",
+        "sheets",
+        "tiles",
+        "trays"
+      ],
+      "mods": [
+        "tiny",
+        "coloured",
+        "wooden",
+        "empty",
+        "dusty",
+        "shiny"
+      ]
+    }
+  ]
+}
