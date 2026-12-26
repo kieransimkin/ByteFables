@@ -1,0 +1,256 @@
+// Pattern-mixture multiple-imputation tipping-point analysis for delayed exact-word recall.
+// Reads only the researcher study key and de-identified scored summary; never raw free-text responses.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {studentTQuantile} from './compact23-recall-design.mjs';
+
+const CODECS=['compact23','control24'];
+const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+
+function rngFor(seed){
+ let state=seed>>>0;if(state===0)state=0x9e3779b9;
+ return ()=>{state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296;};
+}
+function variance(xs,center=mean(xs)){
+ return xs.length>1?xs.reduce((s,x)=>s+(x-center)**2,0)/(xs.length-1):0;
+}
+function summarizeCohorts(deltas,alpha){
+ const usable=deltas.filter(Number.isFinite);
+ if(usable.length<3)return {cohorts:usable.length,meanDifference:null,standardError:null,lowerBound:null,nonInferiority:false};
+ const estimate=mean(usable),se=Math.sqrt(variance(usable,estimate)/usable.length);
+ const lowerBound=estimate-studentTQuantile(1-alpha,usable.length-1)*se;
+ return {cohorts:usable.length,meanDifference:estimate,standardError:se,lowerBound,nonInferiority:null};
+}
+
+function prepareObservedData(key,summary){
+ assert.equal(key?.schema,'BFL-compact23-recall-key/1','Unsupported or invalid researcher study key');
+ assert.equal(summary?.schema,'BFL-compact23-recall-summary/1','Unsupported or invalid scored recall summary');
+ assert.ok(Array.isArray(key.slots)&&key.slots.length>0);
+ assert.equal(summary.plannedSlots,key.slots.length,'Summary and key planned-slot counts differ');
+ assert.ok(Array.isArray(summary.participants)&&Array.isArray(summary.observations));
+ assert.equal(summary.submittedSlots,summary.participants.length,'Submitted-slot count does not match participant records');
+ assert.equal(summary.missingSlots,summary.plannedSlots-summary.submittedSlots);
+
+ const slots=new Map(),participants=new Map(),observations=new Map(),cohortSlots=new Map();
+ for(const slot of key.slots){
+  assert.equal(typeof slot.slot,'string');assert.ok(slot.slot.length>0&&!slots.has(slot.slot),'Duplicate study slot');
+  assert.ok(Number.isInteger(slot.cohort)&&slot.cohort>=0&&slot.cohort<key.cohorts);
+  assert.ok(Array.isArray(slot.items)&&slot.items.length>=2&&slot.items.length%2===0);
+  const assigned={compact23:0,control24:0},itemIds=new Set();
+  for(const item of slot.items){
+   assert.ok(CODECS.includes(item.codec),'Unknown codec in study key');
+   assert.equal(typeof item.id,'string');assert.ok(!itemIds.has(item.id),'Duplicate item ID in slot');
+   assert.ok(Number.isInteger(item.position)&&item.position>=1&&item.position<=slot.items.length);
+   itemIds.add(item.id);assigned[item.codec]++;
+  }
+  assert.ok(assigned.compact23>0&&assigned.compact23===assigned.control24,
+   'Each participant must have equal non-zero assignments for both codecs');
+  slots.set(slot.slot,{...slot,assigned});
+  cohortSlots.set(slot.cohort,(cohortSlots.get(slot.cohort)??0)+1);
+ }
+ assert.ok(Number.isInteger(key.cohorts)&&key.cohorts>=3);
+ for(let cohort=0;cohort<key.cohorts;cohort++)assert.equal(cohortSlots.get(cohort),8,
+  'The inferential unit must contain exactly eight planned participants');
+
+ for(const p of summary.participants){
+  assert.ok(slots.has(p.slot),'Unknown participant slot in summary');
+  assert.equal(typeof p.eligible,'boolean');
+  assert.ok(!participants.has(p.slot),'Duplicate participant record');
+  participants.set(p.slot,p);
+ }
+ for(const row of summary.observations){
+  const slot=slots.get(row.slot);assert.ok(slot,'Observation references an unknown slot');
+  const item=slot.items.find(x=>x.id===row.itemId);assert.ok(item,'Observation references an unknown item');
+  assert.equal(row.cohort,slot.cohort);assert.equal(row.codec,item.codec);assert.equal(row.position,item.position);
+  assert.ok(participants.has(row.slot),'Observation exists for a slot without a participant record');
+  assert.equal(row.eligible,participants.get(row.slot).eligible);
+  assert.ok(row.result===null||typeof row.result==='object'&&typeof row.result.exactWords==='boolean');
+  const id=row.slot+'\\0'+row.itemId;assert.ok(!observations.has(id),'Duplicate item observation');
+  observations.set(id,row);
+ }
+ for(const [slotId] of participants){
+  const slot=slots.get(slotId);
+  for(const item of slot.items)assert.ok(observations.has(slotId+'\\0'+item.id),
+   'A submitted participant must have one scored row for every assigned item');
+ }
+
+ const people=[];
+ for(const slot of slots.values()){
+  const participant=participants.get(slot.slot),eligible=participant?.eligible===true;
+  const observed={compact23:[],control24:[]},assigned={...slot.assigned};
+  for(const item of slot.items){
+   const row=observations.get(slot.slot+'\\0'+item.id);
+   if(eligible&&row?.result!==null&&row?.result!==undefined)observed[item.codec].push(row.result.exactWords?1:0);
+  }
+  people.push({slot:slot.slot,cohort:slot.cohort,eligible,submitted:Boolean(participant),assigned,observed});
+ }
+ const totals=Object.fromEntries(CODECS.map(codec=>[codec,{
+  assigned:people.reduce((n,p)=>n+p.assigned[codec],0),
+  observed:people.reduce((n,p)=>n+p.observed[codec].length,0),
+  successes:people.reduce((n,p)=>n+p.observed[codec].reduce((a,b)=>a+b,0),0)
+ }]));
+ for(const codec of CODECS)assert.ok(totals[codec].observed>0,
+  'At least one eligible observed response per codec is required to anchor the pattern-mixture model');
+ const globalRates=Object.fromEntries(CODECS.map(codec=>[codec,totals[codec].successes/totals[codec].observed]));
+ const cohorts=Array.from({length:key.cohorts},(_,cohort)=>{
+  const members=people.filter(p=>p.cohort===cohort);
+  const rates=Object.fromEntries(CODECS.map(codec=>{
+   const outcomes=members.flatMap(p=>p.observed[codec]);
+   return [codec,outcomes.length?mean(outcomes):globalRates[codec]];
+  }));
+  return {cohort,members,rates};
+ });
+ return {people,cohorts,totals,globalRates,key};
+}
+
+function availableItemReference(data,alpha,margin){
+ const cohortDeltas=data.cohorts.map(({members})=>{
+  const deltas=members.filter(p=>p.observed.compact23.length&&p.observed.control24.length)
+   .map(p=>mean(p.observed.compact23)-mean(p.observed.control24));
+  return mean(deltas);
+ });
+ const result=summarizeCohorts(cohortDeltas,alpha);
+ return {...result,margin,nonInferiority:result.lowerBound!==null&&result.lowerBound>-margin,
+  pairedParticipantsPerCohort:mean(data.cohorts.map(({members})=>
+   members.filter(p=>p.observed.compact23.length&&p.observed.control24.length).length))};
+}
+
+function imputeGridPoint(data,{commonShift,differentialShift},cfg){
+ const rng=rngFor(cfg.seed),qValues=[],withinVariances=[];
+ for(let imputation=0;imputation<cfg.imputations;imputation++){
+  const cohortDeltas=[];
+  for(const cohort of data.cohorts){
+   const participantDeltas=[];
+   for(const person of cohort.members){
+    const scores={};
+    for(const codec of CODECS){
+     const observed=person.observed[codec],assigned=person.assigned[codec];
+     const successes=observed.reduce((a,b)=>a+b,0),missing=assigned-observed.length;
+     const priorRate=(successes+cfg.priorStrength*cohort.rates[codec])/(observed.length+cfg.priorStrength);
+     const directional=codec==='compact23'?differentialShift/2:-differentialShift/2;
+     const pMissing=clamp(priorRate+commonShift+directional,0,1);
+     let imputed=successes;
+     for(let i=0;i<missing;i++)if(rng()<pMissing)imputed++;
+     scores[codec]=imputed/assigned;
+    }
+    participantDeltas.push(scores.compact23-scores.control24);
+   }
+   cohortDeltas.push(mean(participantDeltas));
+  }
+  const q=mean(cohortDeltas);
+  qValues.push(q);
+  withinVariances.push(variance(cohortDeltas,q)/cohortDeltas.length);
+ }
+ const estimate=mean(qValues),within=mean(withinVariances),between=variance(qValues,estimate);
+ const totalVariance=within+(1+1/cfg.imputations)*between;
+ const rubinDf=between>0
+  ?(cfg.imputations-1)*(1+within/((1+1/cfg.imputations)*between))**2
+  :data.cohorts.length-1;
+ // Cap Rubin's degrees of freedom at the number of independent cohorts minus one.
+ // Flooring is conservative because the shared Student-t helper accepts integer df.
+ const df=Math.max(1,Math.min(data.cohorts.length-1,Math.floor(rubinDf)));
+ const standardError=Math.sqrt(totalVariance);
+ const lowerBound=estimate-studentTQuantile(1-cfg.alpha,df)*standardError;
+ return {commonMissingShift:commonShift,differentialMissingShift:differentialShift,
+  meanDifference:estimate,standardError,lowerBound,degreesOfFreedom:df,
+  withinImputationVariance:within,betweenImputationVariance:between,
+  nonInferiority:lowerBound>-cfg.margin};
+}
+
+function findTippingPoint(rows,margin){
+ const ordered=rows.slice().sort((a,b)=>a.differentialMissingShift-b.differentialMissingShift);
+ const zero=ordered.find(x=>Math.abs(x.differentialMissingShift)<1e-12);
+ assert.ok(zero,'Differential-shift grid must include zero');
+ if(zero.lowerBound===null)return {status:'insufficient_data',commonMissingShift:zero.commonMissingShift};
+ if(!zero.nonInferiority)return {status:'not_established_at_reference',commonMissingShift:zero.commonMissingShift,
+  referenceLowerBound:zero.lowerBound};
+ let lastPassing=zero;
+ for(const candidate of ordered.filter(x=>x.differentialMissingShift<0).sort((a,b)=>b.differentialMissingShift-a.differentialMissingShift)){
+  if(!candidate.nonInferiority){
+   const y0=candidate.lowerBound,y1=lastPassing.lowerBound,target=-margin;
+   const interpolated=y1===y0?candidate.differentialMissingShift:
+    candidate.differentialMissingShift+(target-y0)*(lastPassing.differentialMissingShift-candidate.differentialMissingShift)/(y1-y0);
+   return {status:'crosses_within_grid',commonMissingShift:zero.commonMissingShift,
+    lastPassingDifferentialShift:lastPassing.differentialMissingShift,
+    firstFailingDifferentialShift:candidate.differentialMissingShift,
+    interpolatedTippingPoint:clamp(interpolated,candidate.differentialMissingShift,lastPassing.differentialMissingShift)};
+  }
+  lastPassing=candidate;
+ }
+ return {status:'not_tipped_within_tested_range',commonMissingShift:zero.commonMissingShift,
+  mostAdverseTestedDifferentialShift:ordered[0].differentialMissingShift,
+  lowerBoundAtMostAdverseShift:ordered[0].lowerBound};
+}
+
+export function analyzeRecallTippingPoint(key,summary,options={}){
+ const cfg={margin:0.10,alpha:0.05,imputations:100,seed:20261230,priorStrength:2,
+  commonShifts:[-0.20,-0.10,0],
+  differentialShifts:[-0.40,-0.30,-0.20,-0.10,0,0.10,0.20,0.30,0.40],...options};
+ assert.ok(Number.isFinite(cfg.margin)&&cfg.margin>0&&cfg.margin<0.5);
+ assert.ok(Number.isFinite(cfg.alpha)&&cfg.alpha>0&&cfg.alpha<0.2);
+ assert.ok(Number.isInteger(cfg.imputations)&&cfg.imputations>=20&&cfg.imputations<=2000);
+ assert.ok(Number.isInteger(cfg.seed)&&cfg.seed>=0&&cfg.seed<=0xffffffff);
+ assert.ok(Number.isFinite(cfg.priorStrength)&&cfg.priorStrength>0&&cfg.priorStrength<=100);
+ assert.ok(Array.isArray(cfg.commonShifts)&&cfg.commonShifts.length>0&&cfg.commonShifts.includes(0));
+ assert.ok(Array.isArray(cfg.differentialShifts)&&cfg.differentialShifts.length>1&&cfg.differentialShifts.includes(0));
+ assert.ok(cfg.commonShifts.every(x=>Number.isFinite(x)&&x>=-1&&x<=1));
+ assert.ok(cfg.differentialShifts.every(x=>Number.isFinite(x)&&x>=-1&&x<=1));
+ const data=prepareObservedData(key,summary);
+ const grid=[];
+ for(const commonShift of cfg.commonShifts){
+  for(const differentialShift of cfg.differentialShifts){
+   grid.push(imputeGridPoint(data,{commonShift,differentialShift},cfg));
+  }
+ }
+ const tippingPoints=cfg.commonShifts.map(commonShift=>
+  findTippingPoint(grid.filter(x=>x.commonMissingShift===commonShift),cfg.margin));
+ const marReference=grid.find(x=>x.commonMissingShift===0&&x.differentialMissingShift===0);
+ return {schema:'BFL-compact23-recall-tipping-point/1',
+  estimand:'Participant-level difference in mean exact-word recall proportion (Compact23 minus Control24).',
+  independentUnit:'Content cohort; the eight participant-level paired contrasts are averaged within each cohort before inference.',
+  population:{plannedCohorts:data.key.cohorts,plannedParticipants:data.people.length,
+   submittedParticipants:data.people.filter(p=>p.submitted).length,
+   eligibleParticipants:data.people.filter(p=>p.eligible).length,
+   ineligibleParticipants:data.people.filter(p=>p.submitted&&!p.eligible).length,
+   unsubmittedParticipants:data.people.filter(p=>!p.submitted).length},
+  outcomes:{exactWordRecall:true,assignedItemsPerCodec:data.totals.compact23.assigned,
+   compact23:data.totals.compact23,control24:data.totals.control24,
+   globalObservedRates:data.globalRates,
+   missingFractionByCodec:Object.fromEntries(CODECS.map(codec=>[codec,
+    1-data.totals[codec].observed/data.totals[codec].assigned]))},
+  assumptions:{margin:cfg.margin,alphaOneSided:cfg.alpha,imputations:cfg.imputations,seed:cfg.seed,
+   cohortPriorStrengthInItems:cfg.priorStrength,
+   commonMissingShiftMeaning:'Additive risk-difference shift applied equally to the predicted success probability of missing items in both codecs.',
+   differentialMissingShiftMeaning:'Additional Compact23-minus-Control24 risk-difference shift among missing items; half is added to Compact23 and half subtracted from Control24.',
+   zeroShift:'Missing outcomes are assumed exchangeable with observed outcomes conditional on the participant/cohort shrinkage model (MAR reference).',
+   ineligibleAndUnsubmitted:'All assigned outcomes for ineligible or unsubmitted participants are treated as missing and imputed under the same sensitivity assumptions.',
+   inference:'Rubin multiple-imputation combining rules; one-sided Student-t lower bound, with degrees of freedom capped at independent cohorts minus one.'},
+  availableItemReference:availableItemReference(data,cfg.alpha,cfg.margin),
+  marReference,
+  sensitivityGrid:grid,
+  tippingPoints,
+  warning:'This is a sensitivity analysis, not a correction for unknown missingness. The cohort-pooled empirical-Bayes shrinkage and additive risk-difference shifts are explicit modelling assumptions; report the full grid and tipping points, not only a favourable cell. Blank submitted responses count as observed failures; skipped, ineligible and unsubmitted outcomes are missing. No human observations are created or inferred.'};
+}
+
+function main(){
+ const args=process.argv.slice(2),keyPath=args[0],summaryPath=args[1];
+ if(!keyPath||!summaryPath)throw Error('Usage: compact23-recall-tipping.mjs STUDY_KEY.json RECALL_SUMMARY.json [--out REPORT.json] [--margin 0.10] [--imputations 100] [--seed 20261230]');
+ const value=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:Number(args[i+1]);};
+ const list=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:args[i+1].split(',').map(Number);};
+ const keyBytes=readFileSync(keyPath),summaryBytes=readFileSync(summaryPath);
+ const report=analyzeRecallTippingPoint(JSON.parse(keyBytes),JSON.parse(summaryBytes),{
+  margin:value('--margin',0.10),imputations:value('--imputations',100),seed:value('--seed',20261230),
+  priorStrength:value('--prior-strength',2),
+  commonShifts:list('--common-shifts',[-0.20,-0.10,0]),
+  differentialShifts:list('--differential-shifts',[-0.40,-0.30,-0.20,-0.10,0,0.10,0.20,0.30,0.40])
+ });
+ report.inputSha256={studyKey:createHash('sha256').update(keyBytes).digest('hex'),
+  scoredSummary:createHash('sha256').update(summaryBytes).digest('hex')};
+ const json=JSON.stringify(report,null,2)+'\\n',out=args.indexOf('--out');
+ if(out>=0){assert.ok(args[out+1],'--out requires a path');writeFileSync(args[out+1],json);}
+ else process.stdout.write(json);
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main();
