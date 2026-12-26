@@ -1,0 +1,154 @@
+// BFL genome compiler and exact story-DFA primitives. Public/synthetic only.
+import { createHash } from 'node:crypto';
+import { compileCountedGrammar } from './counted-grammar.mjs';
+import { rankMachineStory, unrankMachineStory } from './alternating.mjs';
+import { CandidateFault, canonicalJSON, compileProgram } from './functional-ir.mjs';
+const fault=(code,message)=>{throw new CandidateFault(code,message);};
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const ID=/^[a-z][a-z0-9-]{0,63}$/;
+export const SIZES=Object.freeze([32,33,256,264]);
+export const canonicalSentence=s=>typeof s==='string'&&/^[A-Z][a-z]*(?: [a-z]+)*\.(?: [A-Z][a-z]*(?: [a-z]+)*\.)*$/.test(s)&&!s.endsWith('\n');
+const none=()=>Object.freeze({tag:'none'}),some=value=>Object.freeze({tag:'some',value});
+function fields(x,keys){
+ if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).length!==keys.length||keys.some(k=>!Object.hasOwn(x,k)))fault('schema','Expected '+keys.join(','));
+}
+function resources(spec){
+ fields(spec,['sentences','stories']);
+ if(!Array.isArray(spec.sentences)||!Array.isArray(spec.stories)||spec.sentences.length>16||spec.stories.length>16)fault('schema','Resource count exceeded');
+ const grammars=new Map(),stories=new Map();
+ for(const g of spec.sentences){
+  fields(g,['id','graph']);
+  if(!ID.test(g.id)||grammars.has(g.id))fault('schema','Invalid grammar ID');
+  let pack;try{pack=compileCountedGrammar(g.id,g.graph);}catch(e){fault('grammar',e.message);}
+  const roots=new Set(g.graph.nodes[g.graph.start].edges.flatMap(e=>e.words));
+  grammars.set(g.id,{pack,roots});
+ }
+ for(const s of spec.stories){
+  fields(s,['id','states']);
+  if(!ID.test(s.id)||stories.has(s.id)||!Array.isArray(s.states)||!s.states.length||s.states.length>16)fault('grammar','Invalid story automaton');
+  const machine=s.states.map(state=>{
+   fields(state,['accept','edges']);
+   if(typeof state.accept!=='boolean'||!Array.isArray(state.edges)||state.edges.length>16)fault('grammar','Invalid story state');
+   const seen=new Set(),edges=[];
+   for(const e of state.edges){
+    fields(e,['grammar','to','maxWords']);
+    const g=grammars.get(e.grammar);
+    if(!g||!Number.isSafeInteger(e.to)||e.to<0||e.to>=s.states.length||!Number.isSafeInteger(e.maxWords)||e.maxWords<1||e.maxWords>64)fault('grammar','Invalid story transition');
+    // Conservative sufficient condition for disjoint outgoing sentence languages.
+    for(const w of g.roots){if(seen.has(w))fault('grammar','Ambiguous story transition');seen.add(w);}
+    const rows=g.pack.rows.filter(r=>r.words<=e.maxWords);
+    if(!rows.length)fault('grammar','Transition has no sentence');
+    for(const row of rows)edges.push({row,to:e.to});
+   }
+   return {accept:state.accept,edges};
+  });
+  const reachable=new Set([0]),live=new Set(machine.flatMap((s,i)=>s.accept?[i]:[]));
+  for(let i=0;i<machine.length;i++){
+   for(const n of [...reachable])for(const e of machine[n].edges)reachable.add(e.to);
+   for(let n=0;n<machine.length;n++)if(machine[n].edges.some(e=>live.has(e.to)))live.add(n);
+  }
+  if(reachable.size!==machine.length||live.size!==machine.length||!machine[0].edges.length)fault('grammar','Unreachable or nonproductive story state');
+  stories.set(s.id,{id:s.id,machine});
+ }
+ return stories;
+}
+function rankPlan(pack,limit,spend){
+ if(typeof limit!=='bigint'||limit<1n||limit>(1n<<2304n))fault('domain','Invalid capacity limit');
+ const byState=pack.machine.map(s=>[s.accept?1n:0n]);let capacity=0n,work=0;
+ for(let w=1;w<=1024;w++){
+  for(let s=0;s<pack.machine.length;s++){
+   let c=0n;
+   for(const {row,to} of pack.machine[s].edges){
+    work++;spend(1);
+    if(row.words<=w)c+=row.capacity*byState[to][w-row.words];
+   }
+   byState[s].push(c);
+  }
+  capacity+=byState[0][w];
+  if(capacity>=limit)return {pack,byState,counts:byState[0],maxWords:w,capacity,work};
+ }
+ return fault('capacity','Insufficient story capacity');
+}
+export function compileGenome(input,limits={}){
+ const json=canonicalJSON(input);
+ if(json.length>1000000)fault('resource','Genome exceeds 1 MB');
+ const genome=JSON.parse(json);
+ fields(genome,['schema','resources','program']);
+ if(genome.schema!=='BFL/0')fault('schema','Unknown genome version');
+ const id=hash(json),stories=resources(genome.resources),cache=new Map();
+ const host={id,sha256:x=>createHash('sha256').update(Buffer.from(x,'hex')).digest('hex'),story(name,[storyId,limit,arg],spend){
+  const pack=stories.get(storyId);if(!pack)fault('domain','Unknown story resource');
+  const key=storyId+':'+limit;let p=cache.get(key);
+  if(!p){p=rankPlan(pack,limit,spend);if(cache.size<8)cache.set(key,p);}
+  else spend(p.work); // cache cannot change the candidate's fuel semantics
+  if(name==='storyCapacity')return p.capacity;
+  spend(p.maxWords*Math.max(...pack.machine.map(s=>s.edges.length)));
+  if(name==='storyUnrank'){
+   if(arg<0n||arg>=p.capacity)return none();
+   return some(unrankMachineStory(p,arg));
+  }
+  if(name==='storyRank'){
+   if(!canonicalSentence(arg))return none();
+   try{return some(rankMachineStory(p,arg));}catch{return none();}
+  }
+  return fault('type','Unknown story primitive');
+ }};
+ const vm=compileProgram(genome.program,host,limits);
+ if(vm.signatures.encode!==JSON.stringify([['bytes'],['option','text']])||vm.signatures.decode!==JSON.stringify([['text'],['option','bytes']]))fault('contract','Required encode(bytes)->option<text>, decode(text)->option<bytes>');
+ return Object.freeze({id,run:vm.run,nodeCount:vm.nodeCount});
+}
+export function syntheticFixtures(samples=4,seed=0x5eed){
+ if(!Number.isSafeInteger(samples)||samples<0||samples>64||!Number.isSafeInteger(seed))fault('schema','Invalid fixture configuration');
+ let state=seed>>>0;const next=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return (state>>>24).toString(16).padStart(2,'0');};
+ const rows=[];
+ for(const n of SIZES){
+  rows.push('00'.repeat(n),'ff'.repeat(n),Array.from({length:n},(_,i)=>(i%256).toString(16).padStart(2,'0')).join(''));
+  for(let j=0;j<samples;j++)rows.push(Array.from({length:n},next).join(''));
+ }
+ return [...new Set(rows)];
+}
+export function validateCandidate(genome,{samples=4,seed=0x5eed,limits={},fixtures=null}={}){
+ let count=0,fuel=0,maxWords=0,chars=0,words=0;const bySize={},seen=new Map(),encoded=[];
+ try{
+  const c=compileGenome(genome,limits);
+  const call=(name,value)=>{const r=c.run(name,[value]);fuel+=r.fuelUsed;return r.value;};
+  const inputs=fixtures??syntheticFixtures(samples,seed);
+  for(const x of inputs){
+   if(typeof x!=='string'||!/^(?:[0-9a-f]{2})+$/.test(x)||!SIZES.includes(x.length/2))fault('contract','Invalid synthetic fixture');
+   const out=call('encode',x);
+   if(out.tag!=='some'||!canonicalSentence(out.value))fault('output','Invalid canonical sentence');
+   const s=out.value;
+   if(seen.has(s)&&seen.get(s)!==x)fault('collision','Observed collision');
+   seen.set(s,x);
+   const again=call('encode',x);if(again.tag!=='some'||again.value!==s)fault('determinism','Non-deterministic encoding');
+   const back=call('decode',s);
+   if(back.tag!=='some'||back.value!==x)fault('roundtrip','Byte recovery failed');
+   const n=s.split(' ').length,sz=x.length/2;maxWords=Math.max(maxWords,n);words+=n;chars+=s.length;
+   bySize[sz]??={n:0,maxWords:0,totalWords:0,totalChars:0};
+   const stat=bySize[sz];stat.n++;stat.maxWords=Math.max(stat.maxWords,n);stat.totalWords+=n;stat.totalChars+=s.length;
+   count++;encoded.push(s);
+  }
+  for(const s of ['', 'Not a sentence', 'lowercase words.', 'A  double space.', 'A word.\n','123.']){
+   if(call('decode',s).tag!=='none')fault('canonical','Malformed input accepted');
+  }
+  for(const n of [0,1,31,34,255,257,263,265]){
+   if(call('encode','00'.repeat(n)).tag!=='none')fault('contract','Unsupported byte length accepted');
+  }
+  let mutations=0,mutationAccepts=0;
+  for(const s of encoded){
+   for(const changed of [s.slice(0,-1),s+' ',s.replace(/^[A-Z][a-z]*/, 'Unallocatedword')]){
+    if(changed===s)continue;mutations++;
+    const r=call('decode',changed);
+    if(r.tag==='some'){
+     if(!canonicalSentence(changed)||!SIZES.includes(r.value.length/2))fault('canonical','Noncanonical or wrong-sized decoded data');
+     const rec=call('encode',r.value);
+     if(rec.tag!=='some'||rec.value!==changed)fault('canonical','Decoder accepted text outside encoder image');
+     mutationAccepts++;
+    }
+   }
+  }
+  return {status:'tested',id:c.id,tests:count,fuelUsed:fuel,nodeCount:c.nodeCount,maxWords,meanWords:words/count,meanChars:chars/count,bySize,mutations,mutationAccepts};
+ }catch(e){
+  return {status:'rejected',tests:count,code:e instanceof CandidateFault?e.code:'implementation',reason:String(e.message).slice(0,240)};
+ }
+}
