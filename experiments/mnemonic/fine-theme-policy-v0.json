@@ -1,0 +1,63 @@
+{
+  "schema": "BFL-fine-theme-policy/0",
+  "warning": "Primary-sense hypernym hypotheses, not human judgments or verified narrative roles.",
+  "roots": [
+    {
+      "id": "music",
+      "roots": [
+        "musical_instrument.n.01"
+      ]
+    },
+    {
+      "id": "clothing",
+      "roots": [
+        "clothing.n.01"
+      ]
+    },
+    {
+      "id": "furniture",
+      "roots": [
+        "furniture.n.01"
+      ]
+    },
+    {
+      "id": "transport",
+      "roots": [
+        "vehicle.n.01"
+      ]
+    },
+    {
+      "id": "buildings",
+      "roots": [
+        "structure.n.01"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "roots": [
+        "utensil.n.01",
+        "container.n.01"
+      ]
+    },
+    {
+      "id": "tools",
+      "roots": [
+        "tool.n.01",
+        "instrument.n.01",
+        "device.n.01"
+      ]
+    }
+  ],
+  "lexnames": {
+    "noun.artifact": "other-artifacts",
+    "noun.food": "food",
+    "noun.plant": "plants",
+    "noun.location": "locations",
+    "noun.object": "natural-objects",
+    "noun.phenomenon": "phenomena",
+    "noun.animal": "animals",
+    "noun.person": "people",
+    "noun.substance": "materials",
+    "noun.body": "body"
+  }
+}

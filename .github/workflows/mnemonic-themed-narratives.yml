@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/mnemonic/weighted-subset.mjs'
       - 'experiments/mnemonic/themed-order.mjs'
+      - 'experiments/mnemonic/build_fine_actor_themes.py'
+      - 'experiments/mnemonic/fine-theme-policy-v0.json'
       - 'experiments/mnemonic/functional-ir.mjs'
       - 'experiments/mnemonic/functional-founders.mjs'
       - 'experiments/mnemonic/functional-certificate.mjs'
@@ -23,6 +25,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Test exact subset rank, actor order and recovery
         run: node --test tests/mnemonic-themed-narratives.test.mjs tests/mnemonic-mixed-width.test.mjs
       - name: Verify prior founder identities
@@ -57,11 +62,23 @@ jobs:
           path: pretrained-input
           run-id: '51912133258'
           github-token: '${{ github.token }}'
+      - name: Acquire checksum-pinned WordNet and classify actor themes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check 'nltk==3.9.2'
+          data="$RUNNER_TEMP/bytefables-nltk"
+          mkdir -p "$data/corpora" themed
+          root="https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora"
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 120 "$root/wordnet.zip" -o "$data/corpora/wordnet.zip"
+          printf '%s  %s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59' "$data/corpora/wordnet.zip" | sha256sum --check
+          NLTK_DATA="$data" python experiments/mnemonic/build_fine_actor_themes.py --pack scene-input/scene-packs.json \
+            --prior-report prior-input/report.json --policy experiments/mnemonic/fine-theme-policy-v0.json --output themed/fine-themes.json
       - name: Benchmark themed subset against frozen flagships and matched ordering controls
         run: |
           node experiments/mnemonic/benchmark-themed-narratives.mjs themed prior-input pretrained-input/specialist-ensemble.json \
             compound-input/compound-packs.json compound-input/compound-evidence.json \
-            scene-input/scene-packs.json scene-input/scene-evidence.json
+            scene-input/scene-packs.json scene-input/scene-evidence.json themed/fine-themes.json
           cp founder-parity.json themed/
           cp compound-input/source-attribution.md themed/
           cp compound-input/wordfreq-upstream-attribution.txt themed/
