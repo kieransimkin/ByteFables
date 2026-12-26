@@ -73,3 +73,24 @@ test('reciprocal opening combines full introductions and interactions without ch
   }
  }
 });
+
+test('shared verb coordinates two objects from the same authored group',()=>{
+ const options={sharedObjects:true,reciprocalOpening:true};
+ const v=namedCastValidator(policy,options);
+ const story='Carlos the bat greeted snail. Go faster snail rescued carlos. Carlos chased moths and butterflies. Snail carried golden lanterns and clocks.';
+ assert.ok(v(story));assert.ok(!v(story.replace('and butterflies','and lanterns')));
+ assert.ok(!v(story.replace(' and butterflies','')));
+ assert.ok(!v(story.replace('and clocks','and chased moths')));
+ assert.throws(()=>namedResources(policy,{sharedObjects:true,compound:true}));
+ for(const aliases of [true,false])for(const reciprocalOpening of [true,false]){
+  const o={aliases,reciprocalOpening,sharedObjects:true},g=makeNamedCastSeed(policy,o),c=compileGenome(g),cert=verifyConstruction(g);
+  assert.equal(cert.status,'construction-verified',JSON.stringify(cert));assert.equal(cert.checksumBits,32);
+  assert.ok(exactNamedReference(g,policy,o));
+  for(const x of syntheticFixtures(0)){
+   const s=c.run('encode',[x]).value;assert.equal(s.tag,'some');
+   assert.ok(namedCastValidator(policy,o)(s.value));
+   assert.deepEqual(c.run('decode',[s.value]).value,{tag:'some',value:x});
+   assert.equal(restoreNamedCast(displayNamedCast(s.value)),s.value);
+  }
+ }
+});
