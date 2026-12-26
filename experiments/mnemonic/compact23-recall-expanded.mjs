@@ -213,6 +213,34 @@ export function simulateExpandedScenario(options={}){
   })};
 }
 
+export function runMissingnessSensitivity(options={}){
+ const designs=options.designs??[
+  {name:'current-4x4',itemCount:4,itemsPerParticipant:4},
+  {name:'8-item-bank-8-per-person',itemCount:8,itemsPerParticipant:8}
+ ];
+ const missingnessCases=options.missingnessCases??[
+  {name:'MCAR 2%',itemMissingProbability:0.02,incorrectResponseMissingIncrement:0,compact23MissingIncrement:0},
+  {name:'failure-dependent missingness',itemMissingProbability:0.02,incorrectResponseMissingIncrement:0.25,compact23MissingIncrement:0},
+  {name:'Compact23-dependent missingness',itemMissingProbability:0.02,incorrectResponseMissingIncrement:0,compact23MissingIncrement:0.08}
+ ];
+ const trueDifferences=options.trueDifferences??[-0.10,0],cohortCounts=options.cohortCounts??[24,48];
+ const replications=options.replications??1000,seed=options.seed??20261229;
+ let index=0;const scenarios=[];
+ for(const design of designs)for(const missingness of missingnessCases)for(const trueDifference of trueDifferences){
+  const result=simulateExpandedScenario({...design,baseRate:options.baseRate??0.6,trueDifference,
+   margins:options.margins??[0.10],cohortCounts,replications,seed:(seed+index*104729)>>>0,
+   attrition:options.attrition??0.15,positionEffectPerStep:options.positionEffectPerStep??-0.01,
+   participantFatigueSd:options.participantFatigueSd??0.005,...missingness});
+  scenarios.push({design:result.design,missingness,trueDifference,baseRate:result.baseRate,
+   assumptions:result.assumptions,results:result.results});
+  index++;
+ }
+ return {schema:'BFL-compact23-recall-missingness-sensitivity/1',
+  method:'Compare complete-case, available-item paired and worst-case missing-data-bound estimators under MCAR, outcome-dependent and codec-dependent missingness.',
+  replications,seed,scenarios,
+  warning:'Synthetic assumptions only. The available-item estimator relies on missing-at-random assumptions; the worst-case bound imputes every missing Compact23 outcome as failure and every missing Control24 outcome as success, including total participant attrition.'};
+}
+
 export function runExpandedSensitivity(options={}){
  const designs=options.designs??DEFAULT_DESIGNS;
  const baseRates=options.baseRates??[0.6],trueDifferences=options.trueDifferences??[-0.05,0];
@@ -238,7 +266,10 @@ export function runExpandedSensitivity(options={}){
 function main(){
  const args=process.argv.slice(2),value=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:Number(args[i+1]);};
  const outIndex=args.indexOf('--out');
- const result=runExpandedSensitivity({replications:value('--replications',1500),seed:value('--seed',20261228)});
+ const common={replications:value('--replications',1500),seed:value('--seed',20261228)};
+ const result=args.includes('--missingness')
+  ?runMissingnessSensitivity({...common,replications:value('--replications',1000),seed:value('--seed',20261229)})
+  :runExpandedSensitivity(common);
  const json=JSON.stringify(result,null,2)+'\n';
  if(outIndex>=0){assert.ok(args[outIndex+1],'--out requires a path');writeFileSync(args[outIndex+1],json);}else process.stdout.write(json);
 }
