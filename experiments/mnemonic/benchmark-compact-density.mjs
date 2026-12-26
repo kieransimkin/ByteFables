@@ -9,6 +9,7 @@ import {makeDistinctSeed,makeMixedDistinctSeed} from './functional-founders.mjs'
 import {verifyConstruction} from './functional-certificate.mjs';
 import {qualifyLanguage,candidateStoryValidator} from './grammar-language-policy.mjs';
 import {createFixedWordLayout,storyStructure} from './structured-layout.mjs';
+import {createMixedWordLayout} from './mixed-word-layout.mjs';
 import {compactCapacity,requiredMixedPairs} from './compact-density.mjs';
 import {atomicWriteJSON} from './evolution-checkpoint.mjs';
 import {packGenome} from './genome-archive.mjs';
@@ -30,16 +31,27 @@ for(const [name,g,flat] of [['baseline',baseline,true],['wide-pairs',makeDistinc
  if(cert.status!=='construction-verified'||cert.checksumBits!==32||qualifyLanguage(g,'valency',name==='baseline'?controlPack:pack).status!=='reference-qualified')throw Error('Unqualified '+name);
  const validator=candidateStoryValidator(g,name==='baseline'?controlPack:pack,'valency'),v=validateCandidate(g,{fixtures,validateStory:validator});
  if(v.status!=='tested')throw Error('Validation failed '+name);
- const layout=flat?createFixedWordLayout(g):null,counts={};
+ const layout=flat?createFixedWordLayout(g):null,mixed=flat?null:createMixedWordLayout(g),counts={},segmentation={};
  for(const x of holdout){
   const t=c.run('encode',[x]).value.value,sz=x.length/2,s=storyStructure(t);
   if(!validator(t)||c.run('decode',[t]).value.value!==x||s.duplicateClauseFraction!==0||s.words!==cert.sizes.find(r=>r.size===sz).maxWords)throw Error('Held-out failure '+name);
   if(layout&&layout.decode(layout.wordsOnly(t)).value!==x)throw Error('Flat recovery failed');
+  if(mixed){
+   const words=t.toLowerCase().replaceAll('.',''),result=mixed.inspect(words);
+   const stats=segmentation[sz]??={unique:0,ambiguous:0};
+   if(result.status==='unique'){
+    if(result.canonical!==t||mixed.wordsOnly(t)!==words||mixed.decode(words).value!==x)throw Error('Unique segmentation recovery failed');
+    stats.unique++;
+   }else if(result.status==='ambiguous'){
+    if(mixed.wordsOnly(t)!==null||mixed.decode(words).tag!=='none')throw Error('Ambiguity accepted');
+    stats.ambiguous++;
+   }else throw Error('Encoded story has no segmentation');
+  }
   counts[sz]=(counts[sz]??0)+1;
  }
  if(cert.sizes.some(s=>counts[s.size]!==48))throw Error('Incomplete holdout');
  atomicWriteJSON(join(out,name+'.genome.json'),g);atomicWriteJSON(join(out,name+'.archive.json'),packGenome(g));
- candidates.push({name,id:c.id,certificate:cert,validation:v,wordOnly:flat,holdout:counts});
+ candidates.push({name,id:c.id,certificate:cert,validation:v,wordOnly:flat,holdout:counts,segmentation});
 }
-const report={schema:'BFL-compact-density/0',provenance:{packSha256:sha(packPath),priorSha256:sha(join(prior,'report.json')),profile,controlPackSha256:sha(controlPackPath)},targets,candidates,warning:'Cumulative capacity is an upper bound for unambiguous word-only layouts. Mixed candidate requires punctuation. No human transcription or quality result; no promotion.'};
+const report={schema:'BFL-compact-density/0',provenance:{packSha256:sha(packPath),priorSha256:sha(join(prior,'report.json')),profile,controlPackSha256:sha(controlPackPath)},targets,candidates,warning:'Cumulative capacity is an upper bound for unambiguous word-only layouts. Mixed candidate supports conservative recovery only for uniquely segmented input; punctuation remains required for ambiguous stories. No human transcription or quality result; no promotion.'};
 atomicWriteJSON(join(out,'report.json'),report);console.log(JSON.stringify(report,null,2));
