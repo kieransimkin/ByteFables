@@ -1,0 +1,91 @@
+// Exact density/quality ablation and blind review task export. All payloads
+// and sentence samples are internal, public research fixtures.
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {compileCountedGrammar} from './counted-grammar.mjs';
+import {corpusPackReferences,corpusFounders} from './corpus-source-packs.mjs';
+import {checkLanguageInclusion,qualifyLanguage,candidateStoryValidator} from './grammar-language-policy.mjs';
+import {makeBandSeed} from './prefix-bands.mjs';
+import {verifyConstruction} from './functional-certificate.mjs';
+import {compileGenome,validateCandidate,syntheticFixtures} from './functional-genome.mjs';
+import {scoreGenomeQuality} from './quality-fitness.mjs';
+import {validateLexicalEvidence} from './lexical-fitness.mjs';
+import {atomicWriteJSON} from './evolution-checkpoint.mjs';
+const [basePath,packPath,evidencePath,ensemblePath,reviewPath,keyPath]=process.argv.slice(2);
+if(!keyPath)throw Error('Usage: benchmark-scene-compact.mjs compact.json scenes.json evidence.json ensemble.json review.json key.json');
+const read=p=>JSON.parse(readFileSync(p,'utf8')),hash=x=>createHash('sha256').update(x).digest('hex'),sha=p=>hash(readFileSync(p));
+const base=read(basePath),pack=read(packPath),evidence=validateLexicalEvidence(read(evidencePath)),ensemble=read(ensemblePath);
+if(pack.provenance.compactPackSha256!==sha(basePath)||JSON.stringify(pack.provenance)!==JSON.stringify(evidence.provenance)||ensemble.schema!=='BFL-specialist-ensemble/0')throw Error('Mismatched scene artifacts');
+const prior=new Map(corpusPackReferences(base).map(r=>[r.id,r])),refs=new Map(corpusPackReferences(pack).map(r=>[r.id,r]));
+const profiles=new Map(pack.profiles.map(p=>[p.id,p]));
+const model=ensemble.surfaceModel;model.corpusPacks=pack;model.lexicalEvidence=evidence;
+const fixtures=syntheticFixtures(3,0x5343454e),objectives=['absurd','coherent','cool','vivid','familiarity','phonetic'];
+const results=[],review=new Map(),perProfile=16;
+function log2(x){const s=x.toString(2),n=Math.min(52,s.length);return s.length-n+Math.log2(parseInt(s.slice(0,n),2));}
+function capacityThrough(rows,W){
+ const counts=[1n];let total=0n;
+ for(let w=1;w<=W;w++){
+  let c=0n;for(const r of rows)if(r.words<=w)c+=r.capacity*counts[w-r.words];
+  counts.push(c);total+=c;
+ }
+ return total;
+}
+// Exact rejection sampling over the SHA-256 counter stream. No selection
+// by the current quality model. De-duplicate within each profile.
+function reviewSamples(id,row){
+ const seen=new Set(),domain=1n<<256n,cut=domain-domain%row.capacity;
+ if(row.capacity<BigInt(perProfile))throw Error('Insufficient review language');
+ for(let i=0;seen.size<perProfile;i++){
+  const r=BigInt('0x'+hash('BFL-scene-review-v0:'+id+':'+i));if(r>=cut)continue;
+  const k=r%row.capacity;if(seen.has(k))continue;seen.add(k);
+  const ws=row.unrankWords(k),text=ws[0][0].toUpperCase()+ws[0].slice(1)+' '+ws[1]+'.';
+  if(row.rankWords(ws)!==k)throw Error('Review rank mismatch');
+  const key=hash('BFL-scene-review-text-v0:'+text).slice(0,24);
+  if(!review.has(key))review.set(key,{id:key,text,assignments:[]});
+  const entry=review.get(key);if(entry.text!==text)throw Error('Review ID collision');
+  entry.assignments.push({profile:id,rank:k.toString()});
+ }
+}
+for(const f of corpusFounders(pack)){
+ const tier=f.id.includes('familiar')?'familiar':'wide',baseline='corpus-absurd-valency-compact-agreement-'+tier+'-v3';
+ const sceneId='corpus-absurd-valency-compact-scene-'+tier+'-v4',reference=refs.get(f.id),p=profiles.get(f.id);
+ const old=prior.get(baseline);
+ if(f.id===baseline&&JSON.stringify(old.graph)!==JSON.stringify(reference.graph))throw Error('Old rank order changed');
+ const common=JSON.parse(JSON.stringify(base.profiles.find(p=>p.id===baseline)));
+ common.id='corpus-absurd-valency-compact-common-'+tier+'-v4';common.groups.forEach(g=>g.intransitive=[]);
+ const commonGraph=corpusPackReferences({schema:pack.schema,provenance:pack.provenance,profiles:[common]})[0].graph;
+ const inclusion=checkLanguageInclusion(commonGraph,[reference.graph]);
+ if(!inclusion.included)throw Error('Original transitive/imperative/singular language lost: '+inclusion.witness);
+ if(f.id.includes('-past-')&&!checkLanguageInclusion(old.graph,[reference.graph]).included)throw Error('Past expansion lost original language');
+ if(f.id.includes('-scene-expanded-')&&!checkLanguageInclusion(refs.get(sceneId).graph,[reference.graph]).included)throw Error('Independent scene groups lost earlier scene paths');
+ const grammar=compileCountedGrammar(f.id,reference.graph),tokens=new Set(Object.values(reference.graph.nodes).flatMap(n=>n.edges.flatMap(e=>e.words)));
+ if([...tokens].some(w=>!Object.hasOwn(evidence.words,w)))throw Error('Missing lexical evidence for '+f.id);
+ const two=grammar.rows.find(r=>r.words===2);reviewSamples(f.id,two);
+ const C24=capacityThrough(grammar.rows,24),bounds=[];
+ for(const checkBytes of [4,1]){
+  const g=makeBandSeed(f.build().resources,{checkBytes}),cert=verifyConstruction(g),c=compileGenome(g);
+  if(cert.status!=='construction-verified'||qualifyLanguage(g,'valency',pack).status!=='reference-qualified')throw Error(f.id+': '+JSON.stringify(cert));
+  const valid=candidateStoryValidator(g,pack,'valency'),report=validateCandidate(g,{fixtures,validateStory:valid});
+  if(report.status!=='tested')throw Error(f.id+': '+JSON.stringify(report));
+  const quality=scoreGenomeQuality(g,model,fixtures,objectives),texts=fixtures.filter(x=>x.length===64).map(x=>c.run('encode',[x]).value.value);
+  let clauses=0,short=0;
+  for(const text of texts)for(const s of text.split('. ')){clauses++;if(s.split(' ').length===2)short++;}
+  bounds.push({checksumBits:checkBytes*8,sizes:cert.sizes.map(r=>({size:r.size,maxWords:r.maxWords,sampledMax:report.bySize[r.size].maxWords})),tests:report.tests,
+   quality:quality.objectiveValues,shortClauseFraction:short/clauses,example:texts.at(-1)});
+ }
+ const g=p.groups[0];
+ const components={imperative:g.imperatives.reduce((n,a)=>n+a.verbs.length*a.objects.length,0),originalActorIntransitive:g.actors.length*g.intransitive.length,
+  additional:p.shortClauses?.map(x=>({id:x.id,actors:x.actors.length,verbs:x.verbs.length,capacity:x.actors.length*x.verbs.length}))??[]};
+ const expected=BigInt(components.imperative+components.originalActorIntransitive+components.additional.reduce((n,a)=>n+a.capacity,0));
+ if(two.capacity!==expected)throw Error('Independent two-word count inconsistent');
+ results.push({id:f.id,baseline,tokens:tokens.size,components,twoWordCapacity:two.capacity.toString(),
+  sentenceCapacities:grammar.rows.map(r=>({words:r.words,capacity:r.capacity.toString()})),capacity24:C24.toString(),bits24:log2(C24),gapTo288:288-log2(C24),bounds});
+}
+const rows=[...review.values()].sort((a,b)=>hash('review-order:'+a.id).localeCompare(hash('review-order:'+b.id)));
+const provenance={packSha256:sha(packPath),evidenceSha256:sha(evidencePath),sampleMethod:'deterministic SHA-256 rejection sample of exact two-word ranks',perProfile};
+const key={schema:'BFL-scene-review-key/0',provenance,rows:rows.map(({id,assignments})=>({id,assignments}))};
+const tasks={schema:'BFL-scene-blind-review/0',provenance:{packSha256:provenance.packSha256},instructions:'Read each independent two-word clause. Intentional personification is allowed. Rate naturalness of the grammar/word sense, ease of visualising a distinctive scene, and perceived distinctiveness on 0–4 scales (0 very low, 4 very high), or leave null if unsure. Add an optional comment. Do not infer actual memorability from these ratings. Do not consult the separate research key until rating is complete.',
+ rows:rows.map(({id,text})=>({id,text,ratings:{naturalness:null,vividness:null,distinctiveness:null},comment:''}))};
+atomicWriteJSON(reviewPath,tasks);atomicWriteJSON(keyPath,key);
+console.log(JSON.stringify({schema:'BFL-scene-compact-benchmark/0',provenance,results,reviewTasks:rows.length,reviewAssignments:rows.reduce((n,r)=>n+r.assignments.length,0),
+ warning:'Full-frame capacities; learned quality proxies on a shifted grammar distribution. Blind tasks have no human labels yet. No recall/security qualification.'},null,2));
