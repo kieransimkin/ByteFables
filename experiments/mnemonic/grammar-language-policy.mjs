@@ -58,6 +58,27 @@ function containsIndexed(candidate,refs,{maxWork=MAX_WORK,maxStates=MAX_STATES,l
  if(!Number.isSafeInteger(maxWork)||maxWork<1||maxWork>(large?LARGE_WORK:MAX_WORK)||!Number.isSafeInteger(maxStates)||maxStates<1||maxStates>MAX_STATES)throw Error('Invalid language inclusion budget');
  const seen=new Set();let work=0,states=0;
  const charge=n=>{work+=n;if(work>maxWork)throw Error('Language inclusion work budget exceeded');};
+ // Exact structural equivalence of suffix languages, using shared interned
+ // IDs instead of probabilistic hashes. Compute lazily only for single
+ // reference checks; union containment retains the original algorithm.
+ const intern=new Map(),memo=new WeakMap();
+ function suffix(index,id){
+  if(!memo.has(index))memo.set(index,new Map());
+  const m=memo.get(index);if(m.has(id))return m.get(id);
+  const n=index.nodes.get(id),byDest=new Map();
+  // Resolve each distinct child once, not once per token.
+  const children=new Map();
+  for(const [w,to] of n.transitions){
+   charge(1);
+   if(!children.has(to))children.set(to,suffix(index,to));
+   const d=children.get(to);
+   if(!byDest.has(d))byDest.set(d,[]);
+   byDest.get(d).push(w);
+  }
+  const key=JSON.stringify([n.accept,[...byDest].sort((a,b)=>a[0]-b[0]).map(([d,ws])=>[d,ws.sort()])]);
+  if(!intern.has(key))intern.set(key,intern.size);
+  const value=intern.get(key);m.set(id,value);return value;
+ }
  // Candidate nodes and all live reference nodes reached by the same prefix.
  // Each product state has one deterministic continuation per token.
  function visit(id,live){
@@ -82,6 +103,10 @@ function containsIndexed(candidate,refs,{maxWork=MAX_WORK,maxStates=MAX_STATES,l
   }
   seen.add(key);return null;
  }
+ // Opt-in large-profile fast path: equal canonical suffix identities
+ // constitute an exact language equality proof. If unequal, fall back
+ // to ordinary inclusion and preserve counterexample generation.
+ if(large&&refs.length===1&&suffix(candidate,candidate.start)===suffix(refs[0],refs[0].start))return {included:true,witness:null,states:0,work,method:'exact-suffix-equivalence'};
  const witness=visit(candidate.start,refs.map((r,i)=>[i,r.start]));
  return {included:witness===null,witness:witness===null?null:witness.join(' '),states,work};
 }
