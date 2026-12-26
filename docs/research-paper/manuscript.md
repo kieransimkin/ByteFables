@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.20 — 26 December 2026**  
+**Working research manuscript, revision 0.21 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -380,6 +380,12 @@ Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706
 
 The paired completed runs 51943779745 and 51943779964 retained identical prior report, authored roster, policy, scene pack and fixture seeds. At 32 bytes with 32-bit checksums, certified canonical word ceilings changed from 76 to 74 (Carlos/Snail aliases), 112 to 107 (full names), and 107 to 105 (ten-character crew). The unchanged controls remained 24, 48 and 54 words. Music corpus digest: `18f950ebbbe2241a485e73ba82afb2eaedb433c5998bad13e4812bed88b34bf0`. The derived policy admitted 96 object words and 13 modifiers. Across 48 held-out 32-byte stories per candidate, all music-informed samples overlapped the audited object vocabulary; this is lexical overlap rather than a role-level or narrative-quality measurement. The duet variants had zero observed duplicate clauses; mean duplicate-clause fraction rose from zero to 0.0041667 for the music crew. Required mutual interactions were retained. These are synthetic structural comparisons, not evidence of improved recall. The next protocol extends held-out decoding and reference-language checks to every supported width, without modifying existing genomes.
 
+### Subsequent structural ablations
+
+Using 32-bit checksums, the same fixture seeds and frozen prior scene pack, compound full-name actions reduced the original-vocabulary 32-byte ceiling from 112 to 96 words; reciprocal introductions alone did not uniformly improve it. Mandatory shared-verb object coordination was counterproductive (85/83 words for aliases and 113/111 for full names, original/music vocabulary). Flexible action arity and adaptive ordering improved the music-informed alias bound to 70 words. Bounded balance further reduced the long-payload bounds to [70,72,448,462]. Original-vocabulary encoded connectives with bounded balance reached [71,72,454,468]. The completed original-vocabulary triple-action run reached [70,72,449,462] for bounded aliases and [84,86,553,570] for bounded full names, with zero duplicate clauses observed among the 48 held-out 32-byte stories per candidate. Music-informed triple-action results were pending at this revision. These experiments preserve equal clause counts, not necessarily equal action counts. No human recall improvement is inferred.
+
+Future reports identify nondominated candidates separately for aliases, full names and crew, using all four certified word ceilings and observed worst duplicate-clause fractions. This is a descriptive structural frontier, not a memorability ranking or automatic promotion.
+
 ## Research result ledger
 
 | Experiment | Evidence |
@@ -408,5 +414,15 @@ The paired completed runs 51943779745 and 51943779964 retained identical prior r
 
 | Named recurring cast | [Run 51943779745](https://github.com/kieransimkin/ByteFables/actions/runs/51943779745), PR #36 |
 | Music-informed cast comparison | [Run 51943779964](https://github.com/kieransimkin/ByteFables/actions/runs/51943779964), PR #36 |
+
+| Compound actions | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51945551481), [music](https://github.com/kieransimkin/ByteFables/actions/runs/51945551451), PR #40 |
+| Reciprocal openings | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51945804129), [music](https://github.com/kieransimkin/ByteFables/actions/runs/51945804134), PR #41 |
+| Shared verbs | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51945996702), [music](https://github.com/kieransimkin/ByteFables/actions/runs/51945996669), PR #42 |
+| Flexible actions | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51956714279), [music](https://github.com/kieransimkin/ByteFables/actions/runs/51956714261), PR #43 |
+| Adaptive order | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51957069818), [music](https://github.com/kieransimkin/ByteFables/actions/runs/51957069829), PR #44 |
+| Balanced quartets | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51957318229), [music](https://github.com/kieransimkin/ByteFables/actions/runs/51957318178), PR #45 |
+| Bounded balance | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51957533391), [music](https://github.com/kieransimkin/ByteFables/actions/runs/51957533362), PR #46 |
+| Encoded connectives | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51957728017), PR #47 |
+| Triple actions | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51958085176), PR #48 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
