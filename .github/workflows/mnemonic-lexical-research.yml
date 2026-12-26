@@ -82,6 +82,14 @@ jobs:
           cat expansion-evaluation.json
           node experiments/mnemonic/benchmark-density.mjs > density-evaluation.json
           cat density-evaluation.json
+      - name: Train and evaluate corpus-derived semantic reward model
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests/python -p 'test_mnemonic_embeddings.py' -v
+          node experiments/mnemonic/export-quality-vocabulary.mjs | python experiments/mnemonic/semantic_embeddings.py > semantic-embeddings.json
+          node experiments/mnemonic/benchmark-semantic-quality.mjs semantic-embeddings.json semantic-reward-model.json > semantic-quality-evaluation.json
+          cat semantic-quality-evaluation.json
       - name: Compare deterministic serial and parallel evolution
         run: node experiments/mnemonic/benchmark-parallel.mjs 2 2 6 > parallel-evaluation.json && cat parallel-evaluation.json
       - uses: actions/upload-artifact@v4
@@ -93,4 +101,7 @@ jobs:
             expansion-evaluation.json
             plural-proposals.jsonl
             parallel-evaluation.json
+            semantic-embeddings.json
+            semantic-reward-model.json
+            semantic-quality-evaluation.json
           if-no-files-found: error

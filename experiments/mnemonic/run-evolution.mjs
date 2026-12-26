@@ -10,8 +10,8 @@ import { trainQuality } from './quality-model.mjs';
 import { trainPreferences } from './quality-preferences.mjs';
 import { trainDefaultQuality } from './quality-fitness.mjs';
 import { engineFingerprint,loadCheckpoint,saveCheckpoint,atomicWriteJSON } from './evolution-checkpoint.mjs';
-const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--workers 4] [--labels labels.json] [--preferences votes.json] [--report result.json] [--require-construction]';
-const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','workers','labels','preferences','report']),bools=new Set(['resume','require-construction']);
+const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--workers 4] [--labels labels.json] [--preferences votes.json] [--semantic-embeddings embeddings.json] [--report result.json] [--require-construction]';
+const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','workers','labels','preferences','semantic-embeddings','report']),bools=new Set(['resume','require-construction']);
 for(let i=2;i<process.argv.length;i++){
  const token=process.argv[i];if(token==='--help'){console.log(usage);process.exit(0);}
  if(!token.startsWith('--'))throw Error(usage);
@@ -28,11 +28,15 @@ if(!Number.isSafeInteger(target)||target<1||target>10000||!Number.isSafeInteger(
 const workers=Number(opts.workers??Math.max(1,Math.min(8,availableParallelism()-1)));
 if(!Number.isSafeInteger(workers)||workers<1||workers>32)throw Error('Invalid worker count');
 let training;
-if(opts.labels||opts.preferences){
+if(opts.labels||opts.preferences||opts['semantic-embeddings']){
  const raw=readFileSync(opts.labels??new URL('./quality-labels-v0.json',import.meta.url),'utf8'),labels=JSON.parse(raw),digest=createHash('sha256').update(raw);
+ let semantic=null;
+ if(opts['semantic-embeddings']){
+  const raw=readFileSync(opts['semantic-embeddings'],'utf8');semantic=JSON.parse(raw);digest.update('\0semantic\0').update(raw);
+ }
  if(opts.preferences){
-  const pairs=readFileSync(opts.preferences,'utf8');training=trainPreferences(labels,JSON.parse(pairs));digest.update('\0').update(pairs);
- }else training=trainQuality(labels);
+  const pairs=readFileSync(opts.preferences,'utf8');training=trainPreferences(labels,JSON.parse(pairs),{semantic});digest.update('\0').update(pairs);
+ }else training=trainQuality(labels,{semantic});
  training.datasetSha256=digest.digest('hex');
 }else training=trainDefaultQuality();
 const fingerprint=engineFingerprint();

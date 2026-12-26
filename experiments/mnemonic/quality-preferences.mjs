@@ -48,27 +48,27 @@ export function validatePreferences(preferences,labels){
  if(!counts.train)throw Error('Training comparisons required');
  return {counts,sources:{...sources}};
 }
-function pairDifference(row,keys){
- const a=qualityFeatures(row.left),b=qualityFeatures(row.right);
+function pairDifference(row,keys,semantic=null){
+ const a=qualityFeatures(row.left,semantic),b=qualityFeatures(row.right,semantic);
  return keys.map(k=>(a[k]??0)-(b[k]??0));
 }
 function metrics(rows,model){
  let loss=0,brier=0,correct=0,decisive=0,ties=0;
  for(const r of rows){
-  const y=target(r.choice),p=sigmoid(dot(model.weights[r.criterion],pairDifference(r,model.keys)));
+  const y=target(r.choice),p=sigmoid(dot(model.weights[r.criterion],pairDifference(r,model.keys,model.semantic??null)));
   loss-=y*Math.log(Math.max(p,1e-12))+(1-y)*Math.log(Math.max(1-p,1e-12));
   brier+=(p-y)**2;
   if(y===0.5)ties++;else{decisive++;correct+=(p>0.5&&y===1)||(p<0.5&&y===0);}
  }
  return {n:rows.length,decisive,ties,accuracy:decisive?correct/decisive:null,logLoss:rows.length?loss/rows.length:null,brier:rows.length?brier/rows.length:null};
 }
-export function trainPreferences(labels,preferences,{epochs=350,learningRate=0.25,anchor=0.05}={}){
+export function trainPreferences(labels,preferences,{epochs=350,learningRate=0.25,anchor=0.05,semantic=null}={}){
  const info=validatePreferences(preferences,labels);
  if(!Number.isSafeInteger(epochs)||epochs<1||epochs>2000||!Number.isFinite(learningRate)||learningRate<=0||learningRate>1||!Number.isFinite(anchor)||anchor<0||anchor>1)throw Error('Invalid preference training settings');
- const initial=trainQuality(labels),train=preferences.rows.filter(r=>r.split==='train'),holdout=preferences.rows.filter(r=>r.split==='holdout');
+ const initial=trainQuality(labels,{semantic}),train=preferences.rows.filter(r=>r.split==='train'),holdout=preferences.rows.filter(r=>r.split==='holdout');
  // Add word features only from train-side text, with minimum document support.
  const uniqueTexts=[...new Set(train.flatMap(r=>[r.left,r.right]))],freq=new Map();
- for(const text of uniqueTexts)for(const key of Object.keys(qualityFeatures(text)))freq.set(key,(freq.get(key)??0)+1);
+ for(const text of uniqueTexts)for(const key of Object.keys(qualityFeatures(text,initial.model.semantic??null)))freq.set(key,(freq.get(key)??0)+1);
  const keys=[...new Set([...initial.model.keys,...[...freq.keys()].filter(k=>!k.startsWith('word:')||freq.get(k)>=2)])].sort();
  const model={...initial.model,keys,weights:{},training:{...initial.model.training,preferences:{epochs,learningRate,anchor,...info}}};
  const originalIndex=new Map(initial.model.keys.map((k,i)=>[k,i]));
@@ -76,7 +76,7 @@ export function trainPreferences(labels,preferences,{epochs=350,learningRate=0.2
  for(const criterion of CRITERIA){
   const w0=keys.map(k=>originalIndex.has(k)?initial.model.weights[criterion][originalIndex.get(k)]:0),w=[...w0];
   expanded.weights[criterion]=w0;
-  const data=train.filter(r=>r.criterion===criterion).map(r=>({x:pairDifference(r,keys),y:target(r.choice)}));
+  const data=train.filter(r=>r.criterion===criterion).map(r=>({x:pairDifference(r,keys,model.semantic??null),y:target(r.choice)}));
   if(data.length)for(let e=0;e<epochs;e++){
    const grad=Array(w.length).fill(0);
    for(const {x,y} of data){const error=sigmoid(dot(w,x))-y;for(let j=0;j<w.length;j++)grad[j]+=error*x[j];}
