@@ -66,7 +66,7 @@ function summarizeCohorts(deltas,margins,alpha){
 export function simulateExpandedScenario(options={}){
  const cfg={baseRate:0.6,trueDifference:0,margins:[0.10],cohortCounts:DEFAULT_COHORTS,
   itemCount:8,itemsPerParticipant:4,replications:1500,seed:20261228,alpha:0.05,
-  attrition:0.15,itemMissingProbability:0.02,incorrectResponseMissingIncrement:0,compact23MissingIncrement:0,
+  attrition:0.15,itemMissingProbability:0.02,incorrectResponseMissingIncrement:0,incorrectResponseMissingIncrementByCodec:null,compact23MissingIncrement:0,
   participantLogitSd:0.7,itemLogitSd:0.5,
   participantTreatmentSd:0.04,itemTreatmentSd:0.04,cohortTreatmentSd:0.02,
   positionEffectPerStep:-0.01,participantFatigueSd:0.005,studySecondsPerItem:120,...options};
@@ -78,7 +78,14 @@ export function simulateExpandedScenario(options={}){
  assert.ok(cfg.cohortCounts.length>0&&cfg.cohortCounts.every((x,i)=>Number.isInteger(x)&&x>=3&&(i===0||x>cfg.cohortCounts[i-1])));
  assert.ok(Number.isInteger(cfg.replications)&&cfg.replications>=100);
  assert.ok(Number.isInteger(cfg.seed)&&cfg.seed>=0&&cfg.seed<=0xffffffff);
- for(const k of ['attrition','itemMissingProbability','incorrectResponseMissingIncrement','compact23MissingIncrement'])assert.ok(cfg[k]>=0&&cfg[k]<1);
+ for(const k of ['attrition','itemMissingProbability','incorrectResponseMissingIncrement','compact23MissingIncrement'])assert.ok(Number.isFinite(cfg[k])&&cfg[k]>=0&&cfg[k]<1);
+ if(cfg.incorrectResponseMissingIncrementByCodec!==null){
+  assert.ok(cfg.incorrectResponseMissingIncrementByCodec&&typeof cfg.incorrectResponseMissingIncrementByCodec==='object');
+  for(const codec of LABELS){
+   const increment=cfg.incorrectResponseMissingIncrementByCodec[codec]??cfg.incorrectResponseMissingIncrement;
+   assert.ok(Number.isFinite(increment)&&increment>=0&&increment<1);
+  }
+ }
  for(const k of ['participantLogitSd','itemLogitSd','participantTreatmentSd','itemTreatmentSd','cohortTreatmentSd','participantFatigueSd'])assert.ok(cfg[k]>=0);
  assert.ok(Number.isFinite(cfg.positionEffectPerStep));
  assert.ok(Number.isInteger(cfg.studySecondsPerItem)&&cfg.studySecondsPerItem>0);
@@ -114,8 +121,10 @@ export function simulateExpandedScenario(options={}){
      const p1=clamp(p0+cfg.trueDifference+cohortShift+personalShift+itemTreatmentEffects[exposure.item],0.001,0.999);
      const probability=exposure.codec==='compact23'?p1:p0;
      const recalled=rng()<probability?1:0;
+     const failureIncrement=cfg.incorrectResponseMissingIncrementByCodec?.[exposure.codec]
+      ??cfg.incorrectResponseMissingIncrement;
      const missingProbability=clamp(cfg.itemMissingProbability
-      +(recalled===0?cfg.incorrectResponseMissingIncrement:0)
+      +(recalled===0?failureIncrement:0)
       +(exposure.codec==='compact23'?cfg.compact23MissingIncrement:0),0,0.95);
      if(rng()<missingProbability){worstCase[exposure.codec].push(exposure.codec==='compact23'?0:1);continue;}
      outcomes[exposure.codec].push(recalled);worstCase[exposure.codec].push(recalled);observed++;
@@ -160,7 +169,9 @@ export function simulateExpandedScenario(options={}){
    participantLogitSd:cfg.participantLogitSd,itemLogitSd:cfg.itemLogitSd,
    participantTreatmentSd:cfg.participantTreatmentSd,itemTreatmentSd:cfg.itemTreatmentSd,
    cohortTreatmentSd:cfg.cohortTreatmentSd,positionEffectPerStep:cfg.positionEffectPerStep,
-   incorrectResponseMissingIncrement:cfg.incorrectResponseMissingIncrement,compact23MissingIncrement:cfg.compact23MissingIncrement,
+   incorrectResponseMissingIncrement:cfg.incorrectResponseMissingIncrement,
+   incorrectResponseMissingIncrementByCodec:cfg.incorrectResponseMissingIncrementByCodec,
+   compact23MissingIncrement:cfg.compact23MissingIncrement,
    participantFatigueSd:cfg.participantFatigueSd,studySecondsPerItem:cfg.studySecondsPerItem,
    missingness:'Base item-missing probability plus optional extra missingness after an incorrect latent response and/or for Compact23. Missing responses are not scored as failures in the available-item estimator.',
    pairedEstimand:'Within-participant mean exact-word recall difference (Compact23 minus Control24), using observed items in both codecs.',
