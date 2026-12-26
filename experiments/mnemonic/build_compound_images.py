@@ -90,8 +90,10 @@ def build(base,evidence,prior,source,scene,roles,policy,wn,pron,frequency):
         m={w:r for w,r in mods.items() if allowed(w,tier)}
         h={w:r for w,r in heads.items() if allowed(w,tier)}
         groups=[]
-        for stage,label in [(1,"compound"),(2,"theme"),(3,"fusion")]:
-            pid="corpus-absurd-valency-compact-image-"+label+"-"+tier+"-v8"
+        stages=[(1,"compound"),(2,"theme"),(3,"fusion")]
+        if policy.get("expandedDomains") is True:stages=[(1,"compound"),(2,"theme"),(3,"fusion"),(4,"expanded")]
+        for stage,label in stages:
+            pid="corpus-absurd-valency-compact-image-"+label+"-"+tier+("-v9" if stage==4 else "-v8")
             for rule in policy["groups"]:
                 if rule["stage"]!=stage:continue
                 first,second=select_group(rule,m,h,ancestors)
@@ -102,7 +104,8 @@ def build(base,evidence,prior,source,scene,roles,policy,wn,pron,frequency):
                 for w in first:log(pid,rule["id"],"modifier",w,m[w])
                 for w in second:log(pid,rule["id"],"head",w,h[w])
                 groups.append({"id":rule["id"],"first":first,"second":second})
-            p=copy.deepcopy(original);p["id"]=pid;p["syntax"]="compact-v4";p["extraPairs"]=copy.deepcopy(groups);profiles.append(p)
+            p=copy.deepcopy(original);p["id"]=pid;p["syntax"]="compact-v4";p["extraPairs"]=copy.deepcopy(groups);
+            if policy.get("expandedDomains") is not True or stage!=3:profiles.append(p)
     if len(profiles)!=8 or len(table)>50000:raise ValueError("Compound resource budget exceeded")
     return profiles,table,{"counts":dict(counts),"newEvidenceWords":len(table)-len(evidence["words"])},audit
 
