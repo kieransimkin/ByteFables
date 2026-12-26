@@ -76,6 +76,10 @@ larger study that accounts for repeated participants and shared items,
 attrition, and treatment-identifiability. This is neither a security
 audit nor evidence for secret or wallet backup suitability.
 
+## Confirmatory design planning
+
+The four-cohort packet set remains a feasibility pilot, not a powered human study. Before recruiting a larger sample, review the [Monte Carlo design sensitivity and non-inferiority analysis plan](memorable-mnemonic-compact23-recall-power-v1.md). Its 5, 10 and 15 percentage-point margins are scenarios only; the margin and confirmatory estimand must be fixed before recruitment. The simulation uses synthetic assumptions and is not a human result or final sample-size justification.
+
 ## Verification
 
     node --test tests/mnemonic-compact23-recall.test.mjs
