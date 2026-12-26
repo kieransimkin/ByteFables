@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.4 — 26 December 2026**  
+**Working research manuscript, revision 0.5 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -167,11 +167,28 @@ This ablation identifies a density–proxy-quality frontier rather than a single
 
 A prospective blinded dataset draws sixteen exact two-word ranks from each of the eight profiles using a fixed SHA-256 rejection stream. The initial run produced 128 distinct items, with source/rank assignments stored separately. Reviewers can record ordinal naturalness, vividness and perceived distinctiveness judgments, or abstain; local tooling records responses incrementally under nonidentifying pseudonyms. Descriptive summaries weight each rated clause equally and report coverage. No ratings have yet been collected. The sample is balanced by profile rather than clause type, and repeated reviewers or shared texts induce dependence; these judgments would not establish delayed exact recovery.
 
-### 6.1.3 Agreement-aware roles and sense expansion (ongoing)
+### 6.1.3 Agreement-aware roles and sense expansion
 
 The next additive ablation tests independently constrained plural subject groups, non-primary dictionary senses and article-free singular mass readings. Object/location/phenomenon, animal and occupation-root human subjects are admitted only through explicit morphology and semantic-category checks. Inanimate subjects may use deliberate personification; animate groups require a matching-lemma WordNet no-complement frame 2. Non-primary sense expansion preserves the exact sense identifier, index and supporting frame for every proposed verb surface; dictionary sense existence is not evidence that the reader will infer that sense. A separate authored mass-reading list uses only attested finite past or third-person singular verbs supported by primary frame 1 and a scene anchor. It introduces no article or hidden side information. All preceding paths are retained in each additive step.
 
-The protocol uses the unchanged v4 past profiles as controls, compares exact two-word cardinalities and full-frame ceilings at both checksum lengths, and repeats public fixture validation and blind sampling. Two matched constructive-search seeds each compare six generations of four parents and four proposals per parent (96 proposals per arm per seed) under the frozen surface/lexical objectives and minimum 32 checksum bits. Founder counts differ by design; this is an engineering ablation rather than a controlled causal estimate. These new experiments are planned/running at this revision; no numerical findings or human ratings are asserted until completed artifacts are inspected.
+The protocol uses the unchanged v4 past profiles as controls, compares exact two-word cardinalities and full-frame ceilings at both checksum lengths, and repeats public fixture validation and blind sampling. Two matched constructive-search seeds each compare six generations of four parents and four proposals per parent (96 proposals per arm per seed) under the frozen surface/lexical objectives and minimum 32 checksum bits. Founder counts differ by design; this is an engineering ablation rather than a controlled causal estimate. The completed run 51925711150 passed all 16 profile/checksum recovery checks and both matched search seeds. Results for the 32-byte case:
+
+| Wide profile | Two-word clauses | Bits through 24 words | 32-bit ceiling | 8-bit ceiling |
+|---|---:|---:|---:|---:|
+| v4 past | 1,791,106 | 250.424 | 28 | 26 |
+| Independent plural roles | 2,540,838 | 255.821 | 28 | 25 |
+| Additional senses | 4,488,189 | 265.401 | 27 | 24 |
+| Singular mass addition | 4,498,283 | 265.438 | 27 | 24 |
+
+The wide mass profile contains 6,045 distinct grammar tokens and has exact full-checksum ceilings [27,27,188,194] words at [32,33,256,264] bytes. Its 8-bit controls are [24,25,186,192]. The familiar mass profile reaches 29 words with 32 checksum bits and 27 with eight. The 24-word 8-bit result matches BIP-39's word count for 256 bits of entropy with eight checksum bits, under this experiment's canonical punctuation and externally known codebook. It does not establish comparable reliability, ease of recall, error-detection behavior or security. The full-frame 32-bit target remains 22.562 bits short at 24 words. Mass subjects add 98 × 103 = 10,094 two-word clauses in the wide grammar, but do not reduce the short-frame ceiling further. Most of the density gain derives from broader verb-sense selection, which has unresolved ambiguity.
+
+The wide mass profile's frozen coherence proxy was .621 compared with .519 for the v4 control, vividness .414 versus .342, familiarity .479 versus .460, and phonetic .884 versus .887. These are generated-sample comparisons, not human assessments. The wider roles-only profile had coherence .629, so there is no monotone improvement from each added language. Both search seeds qualified all 40 expanded founders versus 10 controls. Across 192 proposals per arm, 142 original and 130 expanded offspring qualified; the best retained full-checksum bound was 27 versus 28 in seed 1380928581 and 28 versus 28 in seed 1095193157. An optimal-capacity founder does not necessarily survive multiobjective selection. The grammar count itself is exact; the search comparison is limited to two short runs. No new human ratings were collected.
+
+### 6.1.4 Visual captions as a distinct mnemonic genre (planned experiment)
+
+We separately investigate two-word noun phrases, e.g. "Crimson lanterns.", as visual labels rather than complete sentences. A caption-only finite language has disjoint descriptor classes and explicit noun-domain inventories; a hybrid accepts both captions and the earlier clauses, with disjoint first-token sets. Descriptor categories constrain colour, shape, material, texture, condition, food, animate characteristics and surreal imagery. Start with authored anchors and primary-sense synonyms; a separate ablation adds one-hop adjective similar-to relations. Noun labels may be singular or plural and must satisfy the existing evidence and domain gates. Noun pools are fixed between the caption ablations, and the hybrid excludes descriptor roots conflicting with existing clauses. The exact two-word caption count is the sum of the descriptor-count × noun-count products. This study deliberately trades complete-sentence syntax for visual labels and must not be used to claim a denser sentence-only codec.
+
+The planned benchmark compares unchanged v5 controls, caption-only anchor/similarity profiles and exact hybrid unions at both checksum lengths, with explicit genre labels. It will report full-frame word bounds, exact 24-word capacity, fresh public recovery fixtures and blind caption/scene review tasks. Existing learned sentence scores may be out of distribution and do not validate caption memorability. No new results are claimed until the completed logs are inspected.
 
 ### 6.2 Contextual generalisation
 
@@ -261,5 +278,6 @@ Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706
 | Expanded physical/tense capacity | [Run 51917239115](https://github.com/kieransimkin/ByteFables/actions/runs/51917239115), PR #22 |
 | Compact clause syntax and 24-word capacity | [Run 51918096918](https://github.com/kieransimkin/ByteFables/actions/runs/51918096918), commit ba969072566d8d198475c222d4b35acc40d5e97d |
 | Scene-conditioned clauses, past morphology and blind review sample | [Run 51920086467](https://github.com/kieransimkin/ByteFables/actions/runs/51920086467), commit e9f92b247407121e3bc31342b9201b350ab28251 |
+| Agreement-aware roles and sense expansion | [Run 51925711150](https://github.com/kieransimkin/ByteFables/actions/runs/51925711150), PR #25 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
