@@ -13,6 +13,8 @@ on:
       - 'docs/specs/memorable-mnemonic-compact23-recall-power-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-expanded-design-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-missingness-tipping-point-v1.md'
+      - 'docs/research-paper/README.md'
+      - 'docs/research-paper/manuscript.md'
       - 'docs/research-paper/compact23-expanded-recall-sensitivity-v1.json'
       - 'docs/research-paper/compact23-recall-missingness-sensitivity-v1.json'
       - '.github/workflows/mnemonic-compact23-recall.yml'
