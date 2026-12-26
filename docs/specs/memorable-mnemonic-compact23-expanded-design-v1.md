@@ -74,6 +74,37 @@ The simulation uses binary exact-word recall outcomes and makes all assumptions 
 
 The fatigue terms are deliberately synthetic sensitivity assumptions. The position schedule balances codecs at every position, so a common order effect does not systematically favour either codec. The participant-specific fatigue slope can still contribute variance.
 
+## First simulation results
+
+The 1,500-replication design comparison is archived in [compact23-expanded-recall-sensitivity-v1.json](../research-paper/compact23-expanded-recall-sensitivity-v1.json). It uses the same eight participants per content cohort for every design, a 10-point non-inferiority margin, baseline Control24 recall of 0.60, and a true Compact23 difference of -0.05.
+
+At 48 independent cohorts (384 planned participants), estimated power from the available-item paired estimator was:
+
+| Design | Stories per participant | Study time | Available-item power | Complete-case power |
+|---|---:|---:|---:|---:|
+| Current 4×4 | 4 | 8 min | 57.4% | 55.8% |
+| 8-story bank, 4 per person | 4 | 8 min | 55.9% | 52.9% |
+| 12-story bank, 6 per person | 6 | 12 min | 74.6% | 69.3% |
+| 8-story bank, 8 per person | 8 | 16 min | 83.7% | 77.5% |
+| 16-story bank, 8 per person | 8 | 16 min | 82.5% | 77.3% |
+
+Monte Carlo standard errors for the two leading eight-story designs are about one percentage point. Their 1.2-point difference is smaller than simulation uncertainty, so neither can be declared superior. The 8-story-bank option is a reasonable leading candidate because it reaches about 84% simulated power at 384 participants while keeping the content bank smaller. The 16-story bank gives broader content coverage at essentially the same estimated power. Both double learning time from eight to sixteen minutes.
+
+The six-story design reaches about 75% at the same participant count and twelve-minute burden. Merely doubling the story bank while keeping four stories per participant does not improve power: the 8-item-bank/4-per-person design is slightly below the existing 4×4 baseline. The gain appears to come from increasing the number of within-participant story observations, not just increasing the number of unique stories in a cohort.
+
+At 32 cohorts (256 participants), the 8×8 available-item estimate is 67.9%, compared with 43.9% for the current 4×4 design. These remain conditional synthetic estimates; actual fatigue, adherence, recruitment and story difficulty have not been measured.
+
+## Missing-data stress test
+
+The 1,000-replication missingness stress results are archived in [compact23-recall-missingness-sensitivity-v1.json](../research-paper/compact23-recall-missingness-sensitivity-v1.json). They test the 10-point non-inferiority boundary (true difference -0.10) and no-loss scenario for the current and 8×8 designs.
+
+- With 2% item missing completely at random, the 8×8 available-item estimator's boundary pass rate was 4.9% at 48 cohorts, close to the nominal 5%.
+- When an incorrect latent response had an additional 25-percentage-point chance of being missing, the 8×8 available-item boundary pass rate rose to 7.2% at 48 cohorts. Its estimated mean difference shifted from -0.10 to about -0.096. This is a warning that outcome-dependent missingness can make non-inferiority look easier to establish.
+- When Compact23 items had eight percentage points more missingness than Control24, but missingness was independent of correctness, the 8×8 boundary pass rate was 3.9% at 48 cohorts and the estimated difference remained close to -0.10.
+- The extreme worst-case bound (every missing Compact23 response is a failure, every missing Control24 response is a success, and all attrited participants are treated adversely) had zero power in these scenarios. It is a valid but uninformative guardrail, not a practical primary analysis.
+
+These stress runs are planning simulations, not empirical estimates of how volunteers will behave. The available-item paired estimator should not be the sole confirmatory analysis. Before preregistration, add a pre-specified pattern-mixture/tipping-point sensitivity analysis and define how attrition and outcome-dependent missingness affect the conclusion. A statistician should review this analysis.
+
 ## Interpretation and safeguards
 
 - Compare designs at the same number of participants per cohort and the same number of independent cohorts.
