@@ -4,6 +4,7 @@ import { canonicalJSON } from './functional-ir.mjs';
 import { validateCandidate, syntheticFixtures } from './functional-genome.mjs';
 import { makeSeed, MODES, FILTERS, MAPPINGS } from './functional-seeds.mjs';
 import { typedCrossover, growAST, growFunction, mutateStructure, crossoverResources } from './functional-genetics.mjs';
+import { verifyConstruction } from './functional-certificate.mjs';
 export function randomSource(seed){
  let state=seed>>>0;
  return n=>{if(!Number.isSafeInteger(n)||n<1)throw Error('Invalid random range');state=(Math.imul(state,1664525)+1013904223)>>>0;return state%n;};
@@ -103,7 +104,9 @@ export function evolve({seed=12345,generations=3,population=6,samples=1,mode='ab
   history.push({generation:g+1,survivors:pop.length,attempts,rejections:{...rejections}});
  }
  const frontier=pop.filter(a=>!pop.some(b=>b!==a&&dominates(b,a)));
- const finalists=frontier.map(x=>({...x,holdout:validateCandidate(x.genome,{fixtures:holdout})}));
- return {schema:'BFL-evolution/0',seed,mode,attempts,unique:archive.size,rejections,history,finalists,
+ const evaluated=frontier.map(x=>({...x,holdout:validateCandidate(x.genome,{fixtures:holdout}),construction:verifyConstruction(x.genome)}));
+ const finalists=evaluated.filter(x=>x.holdout.status==='tested');
+ const holdoutRejections=evaluated.filter(x=>x.holdout.status!=='tested').map(x=>({id:x.report.id,reason:x.holdout}));
+ return {schema:'BFL-evolution/0',seed,mode,attempts,unique:archive.size,rejections,history,finalists,holdoutRejections,
   warning:'Tested, not certified. Sample maxima are not exact capacity bounds. Arbitrary AST operators can change error-detection strength; no promotion to a production standard.'};
 }

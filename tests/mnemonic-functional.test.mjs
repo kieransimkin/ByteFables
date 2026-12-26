@@ -5,6 +5,7 @@ import { compileGenome, validateCandidate, syntheticFixtures } from '../experime
 import { makeSeed, MAPPINGS } from '../experiments/mnemonic/functional-seeds.mjs';
 import { mutateAST, crossoverAST, mutateGrammar, randomSource, evolve } from '../experiments/mnemonic/evolve-functional.mjs';
 import { analyse, typedCrossover, growAST, growFunction, mutateStructure, crossoverResources } from '../experiments/mnemonic/functional-genetics.mjs';
+import { verifyConstruction } from '../experiments/mnemonic/functional-certificate.mjs';
 const n=value=>({op:'nat',value:String(value)}),v=name=>({op:'var',name}),p=(name,...args)=>({op:'prim',name,args}),c=(name,...args)=>({op:'call',name,args});
 const fn=(name,params,returns,body)=>({name,params,returns,body});
 const host={id:'fixture',sha256:()=>{throw Error('unexpected');},story:()=>{throw Error('unexpected');}};
@@ -74,4 +75,18 @@ test('validation fixtures cannot bypass any supported size or boundary case',()=
  const g=makeSeed();
  assert.equal(validateCandidate(g,{fixtures:[]}).code,'contract');
  assert.equal(validateCandidate(g,{fixtures:syntheticFixtures(0).slice(1)}).code,'contract');
+});
+
+test('construction verification is separate from sampled validity',()=>{
+ for(const mapping of MAPPINGS){
+  const g=makeSeed({mapping}),r=verifyConstruction(g);
+  assert.equal(r.status,'construction-verified',JSON.stringify(r));
+  assert.equal(r.checksumBits,32);
+  assert.ok(BigInt(r.capacity)>=BigInt(r.frameCount));
+ }
+ const g=makeSeed();
+ g.program.functions.find(f=>f.name==='decode').body={op:'none',item:'bytes'};
+ assert.equal(verifyConstruction(g).status,'unproved');
+ const invalid=makeSeed();invalid.resources.stories[0].states[0].edges.length=0;
+ assert.equal(verifyConstruction(invalid).status,'unproved');
 });
