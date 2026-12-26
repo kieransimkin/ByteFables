@@ -38,7 +38,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -126,7 +126,7 @@ jobs:
           assert.equal(recall.items.length,8);
           assert.ok(recall.items.every(x=>!('text' in x)&&!('codec' in x)&&!('payload' in x)));
           NODE
-      - run: node experiments/mnemonic/compact23-recall-tipping-calibration.mjs --replications 250 --imputations 20 --cohorts 48 --seed 20261231 --out recall-tipping-calibration.json
+      - run: node experiments/mnemonic/compact23-recall-tipping-calibration.mjs --replications 2000 --imputations 30 --cohorts 48 --seed 20261231 --out recall-tipping-calibration.json
       - uses: actions/upload-artifact@v4
         with:
           name: compact23-recall-tipping-calibration

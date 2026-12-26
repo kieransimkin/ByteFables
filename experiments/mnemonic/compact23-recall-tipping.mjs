@@ -227,8 +227,8 @@ function findTippingPoint(rows,margin){
 
 function analysisConfig(options={}){
  const cfg={margin:0.10,alpha:0.05,imputations:100,seed:20261230,priorStrength:2,
-  commonShifts:[-0.20,-0.10,0],
-  differentialShifts:[-0.40,-0.30,-0.20,-0.10,0,0.10,0.20,0.30,0.40],...options};
+  commonShifts:[-0.30,-0.20,-0.10,0],
+  differentialShifts:[-0.50,-0.40,-0.30,-0.20,-0.10,0,0.10,0.20,0.30,0.40,0.50],...options};
  assert.ok(Number.isFinite(cfg.margin)&&cfg.margin>0&&cfg.margin<0.5);
  assert.ok(Number.isFinite(cfg.alpha)&&cfg.alpha>0&&cfg.alpha<0.2);
  assert.ok(Number.isInteger(cfg.imputations)&&cfg.imputations>=20&&cfg.imputations<=2000);
@@ -267,6 +267,17 @@ export function analyzeRecallTippingPoint(key,summary,options={}){
  const tippingPoints=cfg.commonShifts.map(commonShift=>
   findTippingPoint(grid.filter(x=>x.commonMissingShift===commonShift),cfg.margin));
  const marReference=grid.find(x=>x.commonMissingShift===0&&x.differentialMissingShift===0);
+ const nonPositiveShiftCells=grid.filter(x=>x.commonMissingShift<=0&&x.differentialMissingShift<=0);
+ const failingNonPositive=nonPositiveShiftCells.filter(x=>!x.nonInferiority);
+ const worstNonPositive=nonPositiveShiftCells.reduce((worst,x)=>!worst||x.lowerBound<worst.lowerBound?x:worst,null);
+ const sensitivityDiagnostics={marReferenceSupportsNonInferiority:marReference.nonInferiority,
+  testedCells:grid.length,nonPositiveShiftCells:nonPositiveShiftCells.length,
+  nonPositiveShiftCellsNotSupportingNonInferiority:failingNonPositive.length,
+  anyNonPositiveShiftCellFails:failingNonPositive.length>0,
+  worstNonPositiveShiftCell:worstNonPositive?{commonMissingShift:worstNonPositive.commonMissingShift,
+   differentialMissingShift:worstNonPositive.differentialMissingShift,
+   meanDifference:worstNonPositive.meanDifference,lowerBound:worstNonPositive.lowerBound,
+   nonInferiority:worstNonPositive.nonInferiority}:null};
  return {schema:'BFL-compact23-recall-tipping-point/1',
   estimand:'Participant-level difference in mean exact-word recall proportion (Compact23 minus Control24).',
   independentUnit:'Content cohort; the eight participant-level paired contrasts are averaged within each cohort before inference.',
@@ -290,6 +301,7 @@ export function analyzeRecallTippingPoint(key,summary,options={}){
    inference:'Rubin multiple-imputation combining rules; one-sided Student-t lower bound, with degrees of freedom capped at independent cohorts minus one.'},
   availableItemReference:availableItemReference(data,cfg.alpha,cfg.margin),
   marReference,
+  sensitivityDiagnostics,
   sensitivityGrid:grid,
   tippingPoints,
   warning:'This is a sensitivity analysis, not a correction for unknown missingness. The cohort-pooled empirical-Bayes shrinkage and additive risk-difference shifts are explicit modelling assumptions; report the full grid and tipping points, not only a favourable cell. Blank submitted responses count as observed failures; skipped, ineligible and unsubmitted outcomes are missing. No human observations are created or inferred.'};
@@ -304,8 +316,8 @@ function main(){
  const report=analyzeRecallTippingPoint(JSON.parse(keyBytes),JSON.parse(summaryBytes),{
   margin:value('--margin',0.10),imputations:value('--imputations',100),seed:value('--seed',20261230),
   priorStrength:value('--prior-strength',2),
-  commonShifts:list('--common-shifts',[-0.20,-0.10,0]),
-  differentialShifts:list('--differential-shifts',[-0.40,-0.30,-0.20,-0.10,0,0.10,0.20,0.30,0.40])
+  commonShifts:list('--common-shifts',[-0.30,-0.20,-0.10,0]),
+  differentialShifts:list('--differential-shifts',[-0.50,-0.40,-0.30,-0.20,-0.10,0,0.10,0.20,0.30,0.40,0.50])
  });
  report.inputSha256={studyKey:createHash('sha256').update(keyBytes).digest('hex'),
   scoredSummary:createHash('sha256').update(summaryBytes).digest('hex')};

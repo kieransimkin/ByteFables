@@ -49,3 +49,18 @@ test('small calibration run is deterministic and reports Monte Carlo uncertainty
   }
  }
 });
+
+
+test('full default-range grid exposes differential MNAR hidden by the zero-shift reference',()=>{
+ const scenario={id:'differential-outcome-mnar',mechanism:'MNAR',attrition:0.15,ineligible:0.05,itemMissing:0.02,
+  failureIncrement:{compact23:0.35,control24:0.10},codecIncrement:{compact23:0,control24:0},lowAbilityAttrition:0};
+ const {key,summary}=generateSyntheticReplication({cohorts:48,seed:26361640,trueDifference:-0.1,scenario});
+ const report=analyzeRecallTippingPoint(key,summary,{margin:0.1,alpha:0.05,imputations:20,
+  seed:23361640,priorStrength:2,
+  commonShifts:[-0.30,-0.20,-0.10,0],
+  differentialShifts:[-0.50,-0.40,-0.30,-0.20,-0.10,0,0.10,0.20,0.30,0.40,0.50]});
+ assert.equal(report.marReference.nonInferiority,true);
+ assert.ok(report.sensitivityDiagnostics.anyNonPositiveShiftCellFails);
+ assert.ok(report.sensitivityDiagnostics.nonPositiveShiftCellsNotSupportingNonInferiority>0);
+ assert.ok(report.tippingPoints.some(x=>x.status==='crosses_within_grid'));
+});

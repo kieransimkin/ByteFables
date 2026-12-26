@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {balancedIncompleteAssignments} from './compact23-recall-expanded.mjs';
-import {analyzeRecallTippingPointCell} from './compact23-recall-tipping.mjs';
+import {analyzeRecallTippingPoint,analyzeRecallTippingPointCell} from './compact23-recall-tipping.mjs';
 
 const CODECS=['compact23','control24'];
 const DESIGN={schema:'BFL-compact23-balanced-incomplete-block/1',itemCount:8,itemsPerParticipant:8,
@@ -205,6 +205,33 @@ export function runTippingCalibration(options={}){
   results.push({scenario:scenario.id,label:scenario.label,mechanism:scenario.mechanism,
    missingFractionByCodec,conditions:rows});
  }
+ const differentialScenario=DEFAULT_SCENARIOS.find(x=>x.id==='differential-outcome-mnar');
+ const gridSeed=(cfg.seed+3*2000003)>>>0;
+ const gridData=generateSyntheticReplication({cohorts:cfg.cohorts,seed:gridSeed,
+  trueDifference:-cfg.margin,scenario:differentialScenario,baseRate:cfg.baseRate});
+ const gridAnalysisSeed=(cfg.seed+3*1000003)>>>0;
+ const gridReport=analyzeRecallTippingPoint(gridData.key,gridData.summary,{
+  margin:cfg.margin,alpha:0.05,imputations:cfg.imputations,seed:gridAnalysisSeed,
+  priorStrength:cfg.priorStrength,
+  commonShifts:[-0.30,-0.20,-0.10,0],
+  differentialShifts:[-0.50,-0.40,-0.30,-0.20,-0.10,0,0.10,0.20,0.30,0.40,0.50]});
+ const nearestOracleCell=gridReport.sensitivityGrid.reduce((best,cell)=>{
+  const distance=Math.abs(cell.commonMissingShift-gridData.oracleShift.commonShift)+
+   Math.abs(cell.differentialMissingShift-gridData.oracleShift.differentialShift);
+  return !best||distance<best.distance?{distance,cell}:best;
+ },null);
+ const fullGridDiagnostic={scenario:'differential-outcome-mnar',seed:gridSeed,
+  trueDifference:-cfg.margin,oracleShift:gridData.oracleShift,
+  marReference:{meanDifference:gridReport.marReference.meanDifference,
+   lowerBound:gridReport.marReference.lowerBound,nonInferiority:gridReport.marReference.nonInferiority},
+  nearestOracleGridCell:nearestOracleCell?{commonMissingShift:nearestOracleCell.cell.commonMissingShift,
+   differentialMissingShift:nearestOracleCell.cell.differentialMissingShift,
+   meanDifference:nearestOracleCell.cell.meanDifference,lowerBound:nearestOracleCell.cell.lowerBound,
+   nonInferiority:nearestOracleCell.cell.nonInferiority}:null,
+  sensitivityDiagnostics:gridReport.sensitivityDiagnostics,tippingPoints:gridReport.tippingPoints,
+  sensitivityGrid:gridReport.sensitivityGrid.map(x=>({commonMissingShift:x.commonMissingShift,
+   differentialMissingShift:x.differentialMissingShift,meanDifference:x.meanDifference,
+   lowerBound:x.lowerBound,nonInferiority:x.nonInferiority}))};
  return {schema:'BFL-compact23-recall-tipping-calibration/1',status:'synthetic-exploratory-calibration',
   method:'Repeated synthetic trials call the production analyzeRecallTippingPointCell implementation.',
   design:{cohorts:cfg.cohorts,participantsPerCohort:8,participants:cfg.cohorts*8,
@@ -212,6 +239,7 @@ export function runTippingCalibration(options={}){
   settings:{replications:cfg.replications,imputations:cfg.imputations,seed:cfg.seed,
    margin:cfg.margin,alphaOneSided:0.05,priorStrength:cfg.priorStrength,baseRate:cfg.baseRate},
   scenarios:results,
+  fullGridDiagnostic,
   interpretation:{marExpectation:'For MCAR and codec-dependent MAR, the zero-shift false non-inferiority rate should be compatible with 5% and one-sided lower-bound coverage should be compatible with 95%, allowing for Monte Carlo error.',
    mnarExpectation:'Zero-shift results are deliberately misspecified stress tests. Oracle-shift results use the simulator-known marginal difference between missing and observed outcomes; this is not observable in a real study and tests whether the additive shift parameterisation can recover calibration when supplied the truth.',
    decision:'This run is exploratory calibration, not independent statistical validation, not a final sample-size justification and not evidence from human participants. Report Monte Carlo uncertainty and do not promote the protocol to preregistration on this evidence alone.'},

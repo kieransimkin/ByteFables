@@ -49,10 +49,15 @@ Every rate includes a Monte Carlo standard error and an approximate 95% Monte Ca
 - If oracle-shift calibration fails, the additive shift model or its inferential pooling needs revision.
 - If MAR calibration fails, do not use the current model as a calibrated sensitivity procedure.
 - Finite-cohort coverage and generating-parameter coverage answer related but distinct questions; report both.
-- A 250-replication CI run is exploratory. Increase replications substantially and obtain independent statistical review before relying on calibration claims.
+- A 2,000-replication CI run is still simulation evidence rather than independent statistical validation. Increase replications substantially and obtain independent statistical review before relying on calibration claims.
 - Do not use the simulation to select or justify the 10-point margin. Do not conflate the all-assigned sensitivity estimand with the unresolved eligible-population primary estimand.
 
 ## Reproduction
 
     node --test tests/mnemonic-compact23-recall-tipping-calibration.test.mjs
     node experiments/mnemonic/compact23-recall-tipping-calibration.mjs --replications 250 --imputations 30 --cohorts 48 --seed 20261231 --out recall-tipping-calibration.json
+
+
+## Full-grid differential-MNAR demonstration
+
+The report also includes one fixed-seed full sensitivity-grid demonstration under differential outcome-dependent missingness. It contrasts the zero-shift MAR reference with the nearest oracle-shift cell and reports the tipping intervals and the number of non-positive-shift cells that fail non-inferiority. This checks that the ordinary user-facing grid can expose the failure mode that the zero-shift estimate conceals. The oracle cell remains a simulator-only diagnostic.

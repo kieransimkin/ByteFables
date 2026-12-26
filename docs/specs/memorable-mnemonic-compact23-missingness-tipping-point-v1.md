@@ -45,7 +45,7 @@ p_{miss,24}=\operatorname{clip}(\hat p_{i,24}+\delta_{common}-\delta_{diff}/2,0,
 - Differential shift is the additional Compact23-minus-Control24 risk difference among missing outcomes. A negative value is adverse to Compact23.
 - The zero/zero cell is the missing-at-random reference conditional on this cohort/participant shrinkage model.
 
-The default grid uses common shifts of -20, -10 and 0 percentage points and differential shifts from -40 to +40 points in 10-point steps. Users may provide a wider or finer grid. Probabilities are clipped to [0,1], so the effective shift can be smaller near the boundaries.
+The default grid uses common shifts of -30, -20, -10 and 0 percentage points and differential shifts from -50 to +50 points in 10-point steps. The report also summarises whether any cell with non-positive common and differential shifts fails the non-inferiority criterion, and identifies the lowest lower bound among those cells. This diagnostic is deliberately separate from the MAR reference cell: a passing zero-shift result must not be presented as robust when adverse cells fail. Users may provide a wider or finer grid. Probabilities are clipped to [0,1], so the effective shift can be smaller near the boundaries.
 
 ## Multiple imputation and inference
 
@@ -68,14 +68,14 @@ For each common shift, start at differential shift zero. Move through increasing
 - the last tested differential shift where the lower confidence bound remains above -M; and
 - the first more-adverse tested shift where it is at or below -M.
 
-A linear interpolation between those two bounds is reported as an approximate crossing, not as a precisely identified behavioural threshold. If non-inferiority is already unsupported at zero shift, the result is not_established_at_reference. If the bound never crosses within the tested range, the result is not_tipped_within_tested_range. Always inspect the full grid.
+A linear interpolation between those two bounds is reported as an approximate crossing, not as a precisely identified behavioural threshold. If non-inferiority is already unsupported at zero shift, the result is not_established_at_reference. If the bound never crosses within the tested range, the result is not_tipped_within_tested_range. Always inspect the full grid and the sensitivityDiagnostics summary. A MAR reference pass is not a robustness claim.
 
 ## Reproduction
 
     node --test tests/mnemonic-compact23-recall-tipping.test.mjs
     node experiments/mnemonic/compact23-recall-tipping.mjs PATH/TO/researcher-only/study-key.json PATH/TO/recall-summary.json --out recall-tipping-point.json --margin 0.10 --imputations 100 --seed 20261230
 
-Optional sensitivity controls are --prior-strength, --common-shifts and --differential-shifts; comma-separated numbers are interpreted as risk differences, not percentages (for example -0.20 means -20 percentage points). The differential grid must include zero and at least one negative value; the common grid must include zero.
+Optional sensitivity controls are --prior-strength, --common-shifts and --differential-shifts; comma-separated numbers are interpreted as risk differences, not percentages (for example -0.20 means -20 percentage points). The default common-shift grid is -0.30,-0.20,-0.10,0 and the default differential-shift grid is -0.50 through +0.50 in 0.10 steps. The differential grid must include zero and at least one negative value; the common grid must include zero.
 
 ## Limitations and safeguards
 
