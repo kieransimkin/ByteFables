@@ -1,6 +1,7 @@
 // BFL/0 founding algorithms. All executable mapping/recursion is BFL AST.
 // Public/synthetic research only; no seed is a released mnemonic format.
 import { makeSeed } from './functional-seeds.mjs';
+import { weightedDistinctCapacity } from './weighted-permutation.mjs';
 import { compileGenome, SIZES, EXPANDED_SCHEMA } from './functional-genome.mjs';
 import { denseAbsurdGraph } from './dense-absurd.mjs';
 import { denseDiligentGraph } from './dense-diligent.mjs';
@@ -254,6 +255,78 @@ export function makeDistinctProgram({blockWords,digitSchedule,placement='suffix'
  return {functions:[allowed(),checksum(checkBytes),width,radix,digitsFor,sizeFor,target,splitRanks,joinRanks,
   fn('encode',[['payload','bytes']],opt('text'),encBody),fn('decode',[['sentence','text']],opt('bytes'),decBody)]};
 }
+// Mixed-width distinct scenes. The new primitive operates only on integer
+// sequences; framing, mapping, text assembly and recovery stay in BFL AST.
+function mixedWidths(shortWords,longWords){
+ if(!Number.isSafeInteger(shortWords)||!Number.isSafeInteger(longWords)||shortWords<2||longWords<=shortWords||longWords>6)throw Error('Invalid mixed scene widths');
+}
+export function makeMixedDistinctSeed({source,shortWords=4,longWords=5,multiplier=1,placement='prefix'}={}){
+ mixedWidths(shortWords,longWords);
+ if(!source)throw Error('Mixed construction requires explicit frozen resources');
+ const base=sourceBase(makeSeed(),source);
+ const edges=base.resources.sentences.map(s=>({grammar:s.id,to:1,maxWords:longWords}));
+ base.resources.stories=[{id:'story',states:[{accept:false,edges},{accept:true,edges:[]}]}];
+ const probe=compileGenome(base),A=probe.exactBounds('story',BigInt(shortWords)).capacity,B=probe.exactBounds('story',BigInt(longWords)).capacity;
+ const schedule=[];let words=0;
+ for(const size of SIZES){
+  const T=1n<<BigInt(8*(size+4));
+  do{if(++words>1024)throw Error('No mixed distinct word schedule');}
+  while(weightedDistinctCapacity(A,B,shortWords,longWords,words)<T);
+  schedule.push(words);
+ }
+ return {...base,program:makeMixedDistinctProgram({wordSchedule:schedule,shortWords,longWords,multiplier,placement})};
+}
+export function makeMixedDistinctProgram({wordSchedule,shortWords=4,longWords=5,multiplier=1,placement='prefix'}={}){
+ validateSchedule(wordSchedule);mixedWidths(shortWords,longWords);
+ const program=makeExactLengthProgram({wordSchedule,checkBytes:4,multiplier,placement,spread:true});
+ // Replace only the three exact-story rank primitives with the typed
+ // wrappers below. Their signatures after the story ID are identical.
+ const replacements={storyExactCapacity:'mixCapacity',storyExactRank:'mixRank',storyExactUnrank:'mixUnrank'};
+ function rewrite(e){
+  if(Array.isArray(e))return e.map(rewrite);
+  if(!e||typeof e!=='object')return e;
+  if(e.op==='prim'&&Object.hasOwn(replacements,e.name))return c(replacements[e.name],...e.args.slice(1).map(rewrite));
+  return Object.fromEntries(Object.entries(e).map(([k,v])=>[k,rewrite(v)]));
+ }
+ const a=c('shortWords'),z=c('longWords'),A=c('radixShort'),B=c('radixLong');
+ const args=[A,B,a,z,v('words')],natList=list('nat');
+ const encodeOne=fn('encodeMixedOne',[['r','nat']],opt('text'),iff(p('lt',v('r'),A),
+  p('storyExactUnrank',story,a,v('r')),p('storyExactUnrank',story,z,p('sub',v('r'),A))));
+ const decodeOne=fn('decodeMixedOne',[['clause','text']],opt('nat'),
+  letIn('width',p('textWords',v('clause')),letIn('canonical',p('textConcat',v('clause'),t('.')),
+   iff(p('natEq',v('width'),a),p('storyExactRank',story,a,v('canonical')),
+    iff(p('natEq',v('width'),z),match(p('storyExactRank',story,z,v('canonical')),'r',some(p('add',A,v('r'))),none('nat')),none('nat'))))));
+ const encodeSingle={op:'matchList',value:v('xs'),empty:none('text'),head:'head',tail:'tail',nonempty:c('encodeMixedOne',v('head'))};
+ const encodeRanks=fn('encodeMixedRanks',[['xs',natList]],opt('text'),
+  letIn('len',p('natListLength',v('xs')),iff(p('lt',v('len'),n(1)),none('text'),
+   iff(p('natEq',v('len'),n(1)),encodeSingle,
+    letIn('cut',p('div',v('len'),n(2)),
+     match(c('encodeMixedRanks',p('natListSlice',v('xs'),n(0),v('cut'))),'left',
+      match(c('encodeMixedRanks',p('natListSlice',v('xs'),v('cut'),p('sub',v('len'),v('cut')))),'right',
+       some(p('textConcat',p('textConcat',v('left'),t(' ')),v('right'))),none('text')),none('text')))))));
+ const decodeSingle={op:'matchList',value:v('xs'),empty:none(natList),head:'head',tail:'tail',nonempty:
+  match(c('decodeMixedOne',v('head')),'r',some({op:'cons',head:v('r'),tail:{op:'nil',item:'nat'}}),none(natList))};
+ const decodeRanks=fn('decodeMixedRanks',[['xs',list('text')]],opt(natList),
+  letIn('len',p('textListLength',v('xs')),iff(p('lt',v('len'),n(1)),none(natList),
+   iff(p('natEq',v('len'),n(1)),decodeSingle,
+    letIn('cut',p('div',v('len'),n(2)),
+     match(c('decodeMixedRanks',p('textListSlice',v('xs'),n(0),v('cut'))),'left',
+      match(c('decodeMixedRanks',p('textListSlice',v('xs'),v('cut'),p('sub',v('len'),v('cut')))),'right',
+       some(p('natListConcat',v('left'),v('right'))),none(natList)),none(natList)))))));
+ const rank=fn('mixRank',[['words','nat'],['sentence','text']],opt('nat'),
+  letIn('len',p('textLength',v('sentence')),iff(p('textEq',p('textSlice',v('sentence'),p('sub',v('len'),n(1)),n(1)),t('.')),
+   letIn('xs',p('textSplit',p('textSlice',v('sentence'),n(0),p('sub',v('len'),n(1))),t('. ')),
+    iff(p('lt',v('words'),p('mul',a,p('textListLength',v('xs')))),none('nat'),
+     match(c('decodeMixedRanks',v('xs')),'ranks',p('weightedPermutationRank',...args,v('ranks')),none('nat')))),none('nat'))));
+ return {functions:[...rewrite(program).functions,
+  fn('shortWords',[],'nat',n(shortWords)),fn('longWords',[],'nat',n(longWords)),
+  fn('radixShort',[],'nat',p('storyExactCapacity',story,a)),fn('radixLong',[],'nat',p('storyExactCapacity',story,z)),
+  encodeOne,decodeOne,encodeRanks,decodeRanks,
+  fn('mixCapacity',[['words','nat']],'nat',p('weightedPermutationCapacity',...args)),
+  fn('mixUnrank',[['words','nat'],['rank','nat']],opt('text'),
+   match(p('weightedPermutationUnrank',...args,v('rank')),'ranks',c('encodeMixedRanks',v('ranks')),none('text'))),rank]};
+}
+
 export function makeDenseSeed({triplesOnly=false,mapping='spread'}={}){
  const g=makeSeed({mode:'absurd',mapping});
  g.resources={sentences:[{id:'dense-absurd',graph:denseAbsurdGraph({triplesOnly})}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:'dense-absurd',to:0,maxWords:triplesOnly?3:5}]}]}]};

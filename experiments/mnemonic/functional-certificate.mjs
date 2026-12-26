@@ -3,7 +3,7 @@
 import { canonicalJSON, DEFAULT_LIMITS } from './functional-ir.mjs';
 import { compileGenome, SIZES } from './functional-genome.mjs';
 import { makeSeed, MAPPINGS } from './functional-seeds.mjs';
-import { founderCatalogue,makeExactLengthProgram,makeFullRadixProgram,makeDistinctProgram } from './functional-founders.mjs';
+import { founderCatalogue,makeExactLengthProgram,makeFullRadixProgram,makeDistinctProgram,makeMixedDistinctProgram } from './functional-founders.mjs';
 import { fallingFactorial } from './distinct-permutation.mjs';
 import { BAND_VARIANTS,makeBandProgram } from './prefix-bands.mjs';
 const programKey=p=>canonicalJSON(p);
@@ -53,6 +53,13 @@ function resourcePattern(program,key){
   const has=n=>program.functions.some(f=>f.name===n);
   // The new resource-parametric proof path is deliberately limited to
   // full 32-bit checksums, the existing audited arithmetic families.
+  if(has('mixCapacity')&&has('wordsFor')){
+   const wordSchedule=literalSchedule(program,'wordsFor'),shortWords=literalNat(program.functions.find(f=>f.name==='shortWords').body),longWords=literalNat(program.functions.find(f=>f.name==='longWords').body);
+   for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix']){
+    if(programKey(makeMixedDistinctProgram({wordSchedule,shortWords,longWords,multiplier,placement}))===key)return {family:'mixed-distinct',checkBytes:4,shortWords,longWords};
+   }
+   return null;
+  }
   if(has('wordsFor')&&has('unmapRank')){
    const wordSchedule=literalSchedule(program,'wordsFor');
    for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix'])for(const spread of [false,true]){
@@ -114,6 +121,32 @@ export function verifyConstruction(genome){
    }
    if(previous!==c.storyBounds('story',required).capacity)return unproved('Incomplete final band');
    return verified(pattern,'prefix-optimal-local-spread+affine-bijection',{variant:pattern.variant,sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
+  }
+  if(pattern.family==='mixed-distinct'){
+   if(!oneSentence(genome))return unproved('Mixed permutation requires one-sentence resource');
+   const a=pattern.shortWords,b=pattern.longWords;
+   const left=c.exactBounds('story',BigInt(a)),right=c.exactBounds('story',BigInt(b)),A=left.capacity,B=right.capacity;
+   if(A<1n||B<1n)return unproved('Both mixed scene domains must be nonempty');
+   const rows=[],used=new Set();
+   // Independently sum the count-group formula instead of using the
+   // weighted permutation rank/unrank implementation as its own proof.
+   function count(W){
+    let sum=0n;
+    for(let i=0;i*a<=W;i++){
+     const j=(W-i*a)/b;if(!Number.isSafeInteger(j))continue;
+     let choose=1n;for(let k=1;k<=i;k++)choose=choose*BigInt(j+k)/BigInt(k);
+     sum+=choose*fallingFactorial(A,i)*fallingFactorial(B,j);
+    }
+    return sum;
+   }
+   for(const size of SIZES){
+    const words=c.run('wordsFor',[BigInt(size)]).value,W=Number(words),limit=target(size),capacity=count(W);
+    const maxChars=Math.ceil(W*Math.max(left.maxChars/a,right.maxChars/b));
+    if(W<1||W>1024||used.has(words)||c.run('sizeFor',[words]).value!==BigInt(size)||capacity!==c.run('mixCapacity',[words]).value||
+     capacity<limit||!safe({maxChars},(capacity+limit)**2n))return unproved('Mixed distinct capacity or resource bound failed');
+    used.add(words);rows.push({size,maxWords:W,capacity:capacity.toString(),frameCount:limit.toString()});
+   }
+   return verified(pattern,'mixed-width-distinct-permutation+spread',{shortWords:a,longWords:b,shortRadix:A.toString(),longRadix:B.toString(),sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
   }
   if(pattern.family==='exact-length'){
    const rows=[],used=new Set();
