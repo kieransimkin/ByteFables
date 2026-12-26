@@ -42,6 +42,7 @@ jobs:
           node experiments/mnemonic/benchmark-compact-density.mjs density compound-input/compound-packs.json prior-input
           cp compound-input/source-attribution.md compound-input/wordfreq-upstream-attribution.txt density/
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: mnemonic-compact-density-research
           path: density/

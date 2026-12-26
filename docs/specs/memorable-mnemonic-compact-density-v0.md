@@ -37,3 +37,7 @@ Run 51980486075 confirmed a language-inclusion work budget failure in the minimi
 ## Independent proof budget
 
 Run 51980738741 measured v10 minimization from 243 to 113 nodes, 9,956,693 to 4,628,588 graph JSON characters, and 1,046,906 to 487,400 token occurrences, preserving all 50,935,274 pairs. The minimized genome fits the original expanded schema. Its fixed-pair construction certificate passed, but language qualification failed because the storage downgrade reinstated the smaller proof-work allowance. Decouple the opt-in large proof budget from the serialized schema in research qualification; retain default behavior for all other calls. Record qualification results alongside each candidate. Trigger all three density workflows when shared proof, minimization, transcription, certificate, compiler or archive code changes. No codec promotion; CI pending.
+
+## Qualification evidence retention
+
+The density benchmark now records an atomic per-candidate ledger after each attempted runtime qualification. Completed candidates include construction certificate, language qualification, runtime validation, held-out counts and segmentation results. A candidate failure does not suppress independent remaining attempts or completed evidence; the overall run still exits nonzero if any candidate fails. Research workflows retain artifacts on failure. Partial ledgers are diagnostics only, not complete comparison reports or promotion evidence. Failures before candidate construction may still prevent full evidence collection. Existing codecs remain frozen.

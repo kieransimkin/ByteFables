@@ -38,11 +38,15 @@ const storage={original:grammarSize(originalGraph),minimized:grammarSize(smallGr
 if(storage.minimized.tokens<=EXPANDED_RESOURCE_LIMITS.tokenOccurrences&&canonicalJSON(minimized).length<=EXPANDED_RESOURCE_LIMITS.jsonChars-100000)minimized.schema=EXPANDED_SCHEMA;
 console.log(JSON.stringify({profile,storage,minimizedSchema:minimized.schema}));
 const candidates=[];
+const failures=[];
+const ledger=()=>atomicWriteJSON(join(out,'qualification-ledger.json'),{schema:'BFL-compact-qualification-ledger/0',profile,packSha256:sha(packPath),targets,storage,candidates,failures});
+ledger();
 const proposals=[['baseline',baseline,true],['wide-pairs',makeDistinctSeed({source,blockWords:2,placement:'prefix'}),true],['wide-mixed',makeMixedDistinctSeed({source,shortWords:2,longWords:3,placement:'prefix'}),false]];
 if(storage.minimized.chars<storage.original.chars){
  proposals.push(['minimized-pairs',makeDistinctSeed({source:minimized,blockWords:2,placement:'prefix'}),true],['minimized-mixed',makeMixedDistinctSeed({source:minimized,shortWords:2,longWords:3,placement:'prefix'}),false]);
 }
 for(const [name,g,flat] of proposals){
+ try{
  const c=compileGenome(g),cert=verifyConstruction(g);
  const qualification=qualifyLanguage(g,'valency',name==='baseline'?controlPack:pack,{largeProof:name!=='baseline'&&source.schema===LARGE_SCHEMA});
  if(cert.status!=='construction-verified'||cert.checksumBits!==32||qualification.status!=='reference-qualified')throw Error('Unqualified '+name+': '+JSON.stringify({certificate:cert,qualification}));
@@ -69,6 +73,13 @@ for(const [name,g,flat] of proposals){
  if(cert.sizes.some(s=>counts[s.size]!==48))throw Error('Incomplete holdout');
  atomicWriteJSON(join(out,name+'.genome.json'),g);atomicWriteJSON(join(out,name+'.archive.json'),packGenome(g));
  candidates.push({name,id:c.id,certificate:cert,qualification,validation:v,wordOnly:flat,holdout:counts,segmentation});
+ console.log(JSON.stringify({qualified:name,id:c.id,bounds:cert.sizes.map(s=>s.maxWords),segmentation}));
+ }catch(error){
+  failures.push({name,reason:String(error.message)});
+  console.error(JSON.stringify({failed:name,reason:String(error.message)}));
+ }
+ ledger();
 }
-const report={schema:'BFL-compact-density/0',provenance:{packSha256:sha(packPath),priorSha256:sha(join(prior,'report.json')),profile,controlPackSha256:sha(controlPackPath)},targets,storage,candidates,warning:'Cumulative capacity is an upper bound for unambiguous word-only layouts. Mixed candidate supports conservative recovery only for uniquely segmented input; punctuation remains required for ambiguous stories. No human transcription or quality result; no promotion.'};
+const report={schema:'BFL-compact-density/0',provenance:{packSha256:sha(packPath),priorSha256:sha(join(prior,'report.json')),profile,controlPackSha256:sha(controlPackPath)},targets,storage,candidates,failures,warning:'Cumulative capacity is an upper bound for unambiguous word-only layouts. Mixed candidate supports conservative recovery only for uniquely segmented input; punctuation remains required for ambiguous stories. No human transcription or quality result; no promotion.'};
 atomicWriteJSON(join(out,'report.json'),report);console.log(JSON.stringify(report,null,2));
+if(failures.length)process.exitCode=1;
