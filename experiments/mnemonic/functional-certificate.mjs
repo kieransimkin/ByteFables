@@ -3,7 +3,7 @@
 import { canonicalJSON, DEFAULT_LIMITS } from './functional-ir.mjs';
 import { compileGenome, SIZES } from './functional-genome.mjs';
 import { makeSeed, MAPPINGS } from './functional-seeds.mjs';
-import { founderCatalogue,makeExactLengthProgram,makeFullRadixProgram,makeDistinctProgram,makeMixedDistinctProgram } from './functional-founders.mjs';
+import { founderCatalogue,makeExactLengthProgram,makeFullRadixProgram,makeDistinctProgram,makeMixedDistinctProgram,makeThemedSubsetProgram } from './functional-founders.mjs';
 import { fallingFactorial } from './distinct-permutation.mjs';
 import { BAND_VARIANTS,makeBandProgram } from './prefix-bands.mjs';
 const programKey=p=>canonicalJSON(p);
@@ -53,6 +53,15 @@ function resourcePattern(program,key){
   const has=n=>program.functions.some(f=>f.name===n);
   // The new resource-parametric proof path is deliberately limited to
   // full 32-bit checksums, the existing audited arithmetic families.
+  if(has('orderThemed')&&has('mixCapacity')&&has('wordsFor')){
+   const wordSchedule=literalSchedule(program,'wordsFor'),shortWords=literalNat(program.functions.find(f=>f.name==='shortWords').body),longWords=literalNat(program.functions.find(f=>f.name==='longWords').body);
+   const literalText=name=>{const b=program.functions.find(f=>f.name===name)?.body;if(b?.op!=='text'||typeof b.value!=='string')throw Error('Nonliteral order table');return b.value;};
+   const ordering={selectors:literalText('orderSelectors'),keys:literalText('orderKeys')};
+   for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix']){
+    if(programKey(makeThemedSubsetProgram({wordSchedule,shortWords,longWords,multiplier,placement,ordering}))===key)return {family:'themed-subset',checkBytes:4,shortWords,longWords};
+   }
+   return null;
+  }
   if(has('mixCapacity')&&has('wordsFor')){
    const wordSchedule=literalSchedule(program,'wordsFor'),shortWords=literalNat(program.functions.find(f=>f.name==='shortWords').body),longWords=literalNat(program.functions.find(f=>f.name==='longWords').body);
    for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix']){
@@ -122,7 +131,7 @@ export function verifyConstruction(genome){
    if(previous!==c.storyBounds('story',required).capacity)return unproved('Incomplete final band');
    return verified(pattern,'prefix-optimal-local-spread+affine-bijection',{variant:pattern.variant,sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
   }
-  if(pattern.family==='mixed-distinct'){
+  if(['mixed-distinct','themed-subset'].includes(pattern.family)){
    if(!oneSentence(genome))return unproved('Mixed permutation requires one-sentence resource');
    const a=pattern.shortWords,b=pattern.longWords;
    const left=c.exactBounds('story',BigInt(a)),right=c.exactBounds('story',BigInt(b)),A=left.capacity,B=right.capacity;
@@ -135,7 +144,10 @@ export function verifyConstruction(genome){
     for(let i=0;i*a<=W;i++){
      const j=(W-i*a)/b;if(!Number.isSafeInteger(j))continue;
      let choose=1n;for(let k=1;k<=i;k++)choose=choose*BigInt(j+k)/BigInt(k);
-     sum+=choose*fallingFactorial(A,i)*fallingFactorial(B,j);
+     if(pattern.family==='themed-subset'){
+      let fi=1n,fj=1n;for(let k=2;k<=i;k++)fi*=BigInt(k);for(let k=2;k<=j;k++)fj*=BigInt(k);
+      sum+=fallingFactorial(A,i)/fi*(fallingFactorial(B,j)/fj);
+     }else sum+=choose*fallingFactorial(A,i)*fallingFactorial(B,j);
     }
     return sum;
    }
@@ -146,7 +158,7 @@ export function verifyConstruction(genome){
      capacity<limit||!safe({maxChars},(capacity+limit)**2n))return unproved('Mixed distinct capacity or resource bound failed');
     used.add(words);rows.push({size,maxWords:W,capacity:capacity.toString(),frameCount:limit.toString()});
    }
-   return verified(pattern,'mixed-width-distinct-permutation+spread',{shortWords:a,longWords:b,shortRadix:A.toString(),longRadix:B.toString(),sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
+   return verified(pattern,pattern.family==='themed-subset'?'mixed-width-canonical-subset+spread':'mixed-width-distinct-permutation+spread',{shortWords:a,longWords:b,shortRadix:A.toString(),longRadix:B.toString(),sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
   }
   if(pattern.family==='exact-length'){
    const rows=[],used=new Set();

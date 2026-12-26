@@ -2,6 +2,8 @@
 // Public/synthetic research only; no seed is a released mnemonic format.
 import { makeSeed } from './functional-seeds.mjs';
 import { weightedDistinctCapacity } from './weighted-permutation.mjs';
+import { weightedSubsetCapacity } from './weighted-subset.mjs';
+import { fieldOrder } from './themed-order.mjs';
 import { compileGenome, SIZES, EXPANDED_SCHEMA } from './functional-genome.mjs';
 import { denseAbsurdGraph } from './dense-absurd.mjs';
 import { denseDiligentGraph } from './dense-diligent.mjs';
@@ -325,6 +327,47 @@ export function makeMixedDistinctProgram({wordSchedule,shortWords=4,longWords=5,
   fn('mixCapacity',[['words','nat']],'nat',p('weightedPermutationCapacity',...args)),
   fn('mixUnrank',[['words','nat'],['rank','nat']],opt('text'),
    match(p('weightedPermutationUnrank',...args,v('rank')),'ranks',c('encodeMixedRanks',v('ranks')),none('text'))),rank]};
+}
+
+// Select an unordered subset and present it in one canonical themed
+// order. Losing arbitrary permutations costs capacity but makes adjacent
+// subject categories predictable. The input ordering is frozen data.
+export function makeThemedSubsetSeed({source,ordering,shortWords=4,longWords=5,multiplier=1,placement='suffix'}={}){
+ mixedWidths(shortWords,longWords);
+ if(!source)throw Error('Themed subset requires explicit frozen resources');
+ const base=sourceBase(makeSeed(),source),edges=base.resources.sentences.map(s=>({grammar:s.id,to:1,maxWords:longWords}));
+ base.resources.stories=[{id:'story',states:[{accept:false,edges},{accept:true,edges:[]}]}];
+ const probe=compileGenome(base),A=probe.exactBounds('story',BigInt(shortWords)).capacity,B=probe.exactBounds('story',BigInt(longWords)).capacity;
+ const schedule=[];let words=0;
+ for(const size of SIZES){
+  const T=1n<<BigInt(8*(size+4));
+  do{if(++words>1024)throw Error('No themed subset word schedule');}while(weightedSubsetCapacity(A,B,shortWords,longWords,words)<T);
+  schedule.push(words);
+ }
+ return {...base,program:makeThemedSubsetProgram({wordSchedule:schedule,shortWords,longWords,multiplier,placement,ordering})};
+}
+export function makeThemedSubsetProgram({wordSchedule,shortWords=4,longWords=5,multiplier=1,placement='suffix',ordering}={}){
+ if(!ordering||Object.keys(ordering).length!==2||typeof ordering.selectors!=='string'||typeof ordering.keys!=='string')throw Error('Invalid ordering tables');
+ fieldOrder(ordering.selectors,ordering.keys);
+ const program=makeMixedDistinctProgram({wordSchedule,shortWords,longWords,multiplier,placement});
+ const substitutions={weightedPermutationCapacity:'weightedSubsetCapacity',weightedPermutationRank:'weightedSubsetRank',weightedPermutationUnrank:'weightedSubsetUnrank'};
+ function rewrite(x){
+  if(Array.isArray(x))return x.map(rewrite);
+  if(!x||typeof x!=='object')return x;
+  if(x.op==='prim'&&Object.hasOwn(substitutions,x.name))return {...x,name:substitutions[x.name],args:x.args.map(rewrite)};
+  return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,rewrite(v)]));
+ }
+ const functions=rewrite(program).functions.map(f=>f.name==='mixRank'?{...f,name:'rawMixRank'}:f.name==='mixUnrank'?{...f,name:'rawMixUnrank'}:f);
+ const order=fn('orderThemed',[['text','text']],'text',
+  letIn('len',p('textLength',v('text')),letIn('clauses',p('textSplit',p('textSlice',v('text'),n(0),p('sub',v('len'),n(1))),t('. ')),
+   p('textConcat',p('textListJoin',p('textListFieldSort',v('clauses'),c('orderSelectors'),c('orderKeys')),t('. ')),t('.')))));
+ // Decode only the canonical ordering, not any permutation of a set.
+ // rawMixRank first verifies every clause and exact total cost.
+ return {functions:[...functions,
+  fn('orderSelectors',[],'text',t(ordering.selectors)),fn('orderKeys',[],'text',t(ordering.keys)),order,
+  fn('mixUnrank',[['words','nat'],['rank','nat']],opt('text'),match(c('rawMixUnrank',v('words'),v('rank')),'text',some(c('orderThemed',v('text'))),none('text'))),
+  fn('mixRank',[['words','nat'],['sentence','text']],opt('nat'),match(c('rawMixRank',v('words'),v('sentence')),'r',
+   iff(p('textEq',c('orderThemed',v('sentence')),v('sentence')),some(v('r')),none('nat')),none('nat')))]};
 }
 
 export function makeDenseSeed({triplesOnly=false,mapping='spread'}={}){

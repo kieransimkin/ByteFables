@@ -29,9 +29,11 @@ export function fieldOrder(selectors,keys){
  }
  function order(texts,spend=()=>{}){
   if(!Array.isArray(texts)||texts.length>1024||texts.some(s=>typeof s!=='string'||s.length>65536||!/^[\x00-\x7f]*$/.test(s)))throw new RangeError('Invalid field text list');
-  spend(1+selectors.length+keys.length+texts.reduce((n,s)=>n+s.length,0));
+  // Charge a deterministic conservative comparison budget independent
+  // of the runtime's chosen sorting algorithm.
+  spend(1+selectors.length+keys.length+(texts.length+1)*texts.reduce((n,s)=>n+s.length+1,0));
   const rows=texts.map(text=>({text,...fields(text)}));
-  rows.sort((a,b)=>{spend(1+a.text.length+b.text.length);return cmp(a.group,b.group)||cmp(a.actor,b.actor)||cmp(a.text,b.text);});
+  rows.sort((a,b)=>cmp(a.group,b.group)||cmp(a.actor,b.actor)||cmp(a.text,b.text));
   return rows.map(r=>r.text);
  }
  return {fields,order};
