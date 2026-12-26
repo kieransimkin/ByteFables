@@ -1,0 +1,71 @@
+name: Mnemonic structured flagship codecs
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/functional-founders.mjs'
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'experiments/mnemonic/structured-layout.mjs'
+      - 'experiments/mnemonic/benchmark-structured-codecs.mjs'
+      - 'experiments/mnemonic/check-founder-parity.mjs'
+      - 'tests/mnemonic-structured-layout.test.mjs'
+      - '.github/workflows/mnemonic-structured-codecs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate exact schedules and fixed-block word transcription
+        run: node --test tests/mnemonic-structured-layout.test.mjs
+      - name: Check all historical founder IDs against the pinned prior revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 6cc54f57cda68f6baf6135d5f12ca13614e02ee9
+          git worktree add --detach "$RUNNER_TEMP/bytefables-old" FETCH_HEAD
+          node experiments/mnemonic/check-founder-parity.mjs "$RUNNER_TEMP/bytefables-old" > founder-parity.json
+          cat founder-parity.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-contextual-flagship-research
+          path: prior-input
+          run-id: '51932215389'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-compound-image-research
+          path: compound-input
+          run-id: '51928233179'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-scene-compact-research
+          path: scene-input
+          run-id: '51920458199'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '51912133258'
+          github-token: '${{ github.token }}'
+      - name: Compare fixed-width and distinct-scene constructions
+        run: |
+          node experiments/mnemonic/benchmark-structured-codecs.mjs structured prior-input pretrained-input/specialist-ensemble.json \
+            compound-input/compound-packs.json compound-input/compound-evidence.json \
+            scene-input/scene-packs.json scene-input/scene-evidence.json
+          cp founder-parity.json structured/
+          cp compound-input/source-attribution.md structured/
+          cp compound-input/wordfreq-upstream-attribution.txt structured/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-structured-flagship-research
+          path: structured/
+          if-no-files-found: error
