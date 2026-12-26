@@ -12,13 +12,17 @@ export function scoreGenomeQuality(genome,model,fixtures,objective){
  // Evaluate the 32 and 33 byte profiles separately, then average the story
  // scores. Longer cases still pass the all-size hard validation gate.
  const compiled=compileGenome(genome),inputs=fixtures.filter(x=>[64,66].includes(x.length));
- const totals=Object.fromEntries([...CRITERIA,'repeatFraction'].map(k=>[k,0]));
+ const diagnostics=['repeatFraction','duplicateSentenceFraction','oneWordFraction','repeatedBigramFraction','adjacentRepeatFraction','storyQualityFactor'];
+ const totals=Object.fromEntries([...CRITERIA,...diagnostics].map(k=>[k,0])),rawScores=Object.fromEntries(CRITERIA.map(k=>[k,0]));
+ const worst={duplicateSentenceFraction:0,oneWordFraction:0,repeatedBigramFraction:0};
  for(const x of inputs){
   const out=compiled.run('encode',[x]).value;
   if(out.tag!=='some')throw Error('Validated candidate failed fitness encoding');
   const score=scoreStory(model,out.value);
   for(const k of Object.keys(totals))totals[k]+=score[k]/inputs.length;
+  for(const k of CRITERIA)rawScores[k]+=score.rawScores[k]/inputs.length;
+  for(const k of Object.keys(worst))worst[k]=Math.max(worst[k],score[k]);
  }
  const objectives=Array.isArray(objective)?objective:[objective];
- return {scores:totals,objectives,objectiveValues:Object.fromEntries(objectives.map(k=>[k,objectiveValue(totals,k)])),stories:inputs.length};
+ return {scores:totals,rawScores,worst,objectives,objectiveValues:Object.fromEntries(objectives.map(k=>[k,objectiveValue(totals,k)])),stories:inputs.length};
 }

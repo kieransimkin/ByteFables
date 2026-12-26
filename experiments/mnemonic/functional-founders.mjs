@@ -2,6 +2,7 @@
 // Public/synthetic research only; no seed is a released mnemonic format.
 import { makeSeed } from './functional-seeds.mjs';
 import { compileGenome, SIZES } from './functional-genome.mjs';
+import { denseAbsurdGraph } from './dense-absurd.mjs';
 const n=v=>({op:'nat',value:String(v)}),t=value=>({op:'text',value}),b=value=>({op:'bool',value}),v=name=>({op:'var',name});
 const p=(name,...args)=>({op:'prim',name,args}),c=(name,...args)=>({op:'call',name,args});
 const iff=(test,then,otherwise)=>({op:'if',test,then,else:otherwise});
@@ -156,6 +157,78 @@ export function makeRadixSeed({mode='absurd',filter='conditional',blockWords=4,c
  return {...base,program:{functions:[allowed(),checksum(checkBytes),width,radix,digitsFor,sizeFor,exponent,encodeDigits,decodeDigits,enc,dec]}};
 }
 
+
+// Ordered distinct sentence blocks: sample a partial permutation of C sentence
+// ranks, then rank/unrank each sentence. Every sentence in a story is unique.
+export function makeDistinctSeed({mode='absurd',blockWords=4,placement='suffix',dense=false}={}){
+ if(!['absurd','diligent','mixed'].includes(mode)||![3,4,5].includes(blockWords)||!['prefix','suffix'].includes(placement)||typeof dense!=='boolean'||dense&&mode!=='absurd')throw Error('Invalid distinct genes');
+ const checkBytes=4,base=makeSeed({mode,checkBytes});
+ if(dense)base.resources.sentences=[{id:'dense-absurd',graph:denseAbsurdGraph()}];
+ const edges=base.resources.sentences.map(s=>({grammar:s.id,to:1,maxWords:blockWords}));
+ base.resources.stories=[{id:'story',states:[{accept:false,edges},{accept:true,edges:[]}]}];
+ const C=compileGenome(base).exactBounds('story',BigInt(blockWords)).capacity;
+ let digits=0,capacity=1n;
+ const schedule=SIZES.map(size=>{
+  const T=1n<<BigInt((size+checkBytes)*8);
+  do{
+   if(digits*blockWords>=1024||BigInt(digits)>=C)throw Error('Distinct schedule exceeded');
+   capacity*=C-BigInt(digits++);
+  }while(capacity<T);
+  if(digits*blockWords>1024)throw Error('Distinct word budget exceeded');
+  return {size,digits};
+ });
+ const width=fn('blockWords',[],'nat',n(blockWords));
+ const radix=fn('radix',[],'nat',p('storyExactCapacity',story,c('blockWords')));
+ const digitsFor=fn('digitsFor',[['size','nat']],'nat',table('size',schedule.map(r=>[r.size,n(r.digits)]),n(0)));
+ const sizeFor=fn('sizeFor',[['digits','nat']],'nat',table('digits',schedule.map(r=>[r.digits,n(r.size)]),n(0)));
+ const target=fn('target',[['size','nat']],'nat',p('pow2',p('mul',p('add',v('size'),n(checkBytes)),n(8))));
+ const frame=placement==='suffix'?p('bytesConcat',v('payload'),c('checksum',v('payload'))):p('bytesConcat',c('checksum',v('payload')),v('payload'));
+ // Balanced recursion avoids linear call depth. Exact sentence ranks are
+ // produced by the combinatorial primitive, not a native whole codec.
+ const one={op:'matchList',value:v('xs'),empty:none('text'),head:'head',tail:'tail',nonempty:p('storyExactUnrank',story,c('blockWords'),v('head'))};
+ const splitRanks=fn('encodeRanks',[['xs',list('nat')]],opt('text'),letIn('len',p('natListLength',v('xs')),
+  iff(p('lt',v('len'),n(1)),none('text'),iff(p('natEq',v('len'),n(1)),one,
+   letIn('cut',p('div',v('len'),n(2)),
+    match(c('encodeRanks',p('natListSlice',v('xs'),n(0),v('cut'))),'left',
+     match(c('encodeRanks',p('natListSlice',v('xs'),v('cut'),p('sub',v('len'),v('cut')))),'right',
+      some(p('textConcat',p('textConcat',v('left'),t(' ')),v('right'))),none('text')),none('text')))))));
+ const single={op:'matchList',value:v('xs'),empty:none(list('nat')),head:'head',tail:'tail',nonempty:
+  match(p('storyExactRank',story,c('blockWords'),p('textConcat',v('head'),t('.'))),'r',some({op:'cons',head:v('r'),tail:{op:'nil',item:'nat'}}),none(list('nat')))};
+ const joinRanks=fn('decodeRanks',[['xs',list('text')]],opt(list('nat')),letIn('len',p('textListLength',v('xs')),
+  iff(p('lt',v('len'),n(1)),none(list('nat')),iff(p('natEq',v('len'),n(1)),single,
+   letIn('cut',p('div',v('len'),n(2)),
+    match(c('decodeRanks',p('textListSlice',v('xs'),n(0),v('cut'))),'left',
+     match(c('decodeRanks',p('textListSlice',v('xs'),v('cut'),p('sub',v('len'),v('cut')))),'right',
+      some(p('natListConcat',v('left'),v('right'))),none(list('nat'))),none(list('nat'))))))));
+ const encBody=letIn('size',p('byteLength',v('payload')),iff(c('validSize',v('size')),
+  letIn('base',c('radix'),letIn('digits',c('digitsFor',v('size')),
+   letIn('cap',p('permutationCapacity',v('base'),v('digits')),
+    iff(p('lt',v('cap'),c('target',v('size'))),none('text'),
+     match(p('permutationUnrank',v('base'),v('digits'),p('div',p('mul',p('bytesNat',frame),v('cap')),c('target',v('size')))),'ranks',
+      c('encodeRanks',v('ranks')),none('text')))))),none('text')));
+ const payload=placement==='suffix'?p('bytesSlice',v('frame'),n(0),v('size')):p('bytesSlice',v('frame'),n(checkBytes),v('size'));
+ const check=placement==='suffix'?p('bytesSlice',v('frame'),v('size'),n(checkBytes)):p('bytesSlice',v('frame'),n(0),n(checkBytes));
+ const recover=match(p('natBytes',v('integer'),p('add',v('size'),n(checkBytes))),'frame',
+  letIn('payload',payload,iff(p('bytesEq',check,c('checksum',v('payload'))),
+   match(c('encode',v('payload')),'canonical',iff(p('textEq',v('canonical'),v('sentence')),some(v('payload')),none('bytes')),none('bytes')),none('bytes'))),none('bytes'));
+ const unmap=letIn('cap',p('permutationCapacity',v('base'),v('digits')),
+  iff(p('lt',v('cap'),c('target',v('size'))),none('bytes'),
+   letIn('integer',p('div',p('add',p('mul',v('rank'),c('target',v('size'))),p('sub',v('cap'),n(1))),v('cap')),
+    iff(p('lt',v('integer'),c('target',v('size'))),recover,none('bytes')))));
+ const decodeCore=letIn('digits',p('textListLength',v('xs')),letIn('size',c('sizeFor',v('digits')),
+  iff(c('validSize',v('size')),letIn('base',c('radix'),
+   match(c('decodeRanks',v('xs')),'ranks',match(p('permutationRank',v('base'),v('ranks')),'rank',unmap,none('bytes')),none('bytes'))),none('bytes'))));
+ const decBody=letIn('len',p('textLength',v('sentence')),iff(p('textEq',p('textSlice',v('sentence'),p('sub',v('len'),n(1)),n(1)),t('.')),
+  letIn('xs',p('textSplit',p('textSlice',v('sentence'),n(0),p('sub',v('len'),n(1))),t('. ')),decodeCore),none('bytes')));
+ return {...base,program:{functions:[allowed(),checksum(checkBytes),width,radix,digitsFor,sizeFor,target,splitRanks,joinRanks,
+  fn('encode',[['payload','bytes']],opt('text'),encBody),fn('decode',[['sentence','text']],opt('bytes'),decBody)]}};
+}
+export function makeDenseSeed({triplesOnly=false,mapping='spread'}={}){
+ const g=makeSeed({mode:'absurd',mapping});
+ g.resources={sentences:[{id:'dense-absurd',graph:denseAbsurdGraph({triplesOnly})}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:'dense-absurd',to:0,maxWords:triplesOnly?3:5}]}]}]};
+ return g;
+}
+
 // Deterministic multi-sentence style schedule. A complete cycle is required.
 export function makeCycleSeed({pattern=['absurd','absurd','diligent'],filter='conditional',maxWords=9,mapping='direct'}={}){
  if(!Array.isArray(pattern)||pattern.length<2||pattern.length>8||!pattern.includes('absurd')||!pattern.includes('diligent')||pattern.some(x=>!['absurd','diligent'].includes(x)))throw Error('Invalid style cycle');
@@ -215,7 +288,12 @@ export function founderCatalogue(){
   add(mode+'-chunk-four','chunked',mode,null,()=>makeChunkSeed({mode,blockBytes:4,placement:'prefix'}));
   add(mode+'-radix-four','full-radix',mode,null,()=>makeRadixSeed({mode,blockWords:4}));
   add(mode+'-radix-five','full-radix',mode,null,()=>makeRadixSeed({mode,blockWords:5,placement:'prefix'}));
+  add(mode+'-distinct-four','distinct-blocks',mode,null,()=>makeDistinctSeed({mode,blockWords:4}));
+  add(mode+'-distinct-five','distinct-blocks',mode,null,()=>makeDistinctSeed({mode,blockWords:5,placement:'prefix'}));
  }
+ add('dense-absurd-triples','dense-grammar','absurd',null,()=>makeDenseSeed({triplesOnly:true}));
+ add('dense-absurd-flexible','dense-grammar','absurd',null,()=>makeDenseSeed());
+ add('dense-absurd-distinct','distinct-blocks','absurd',null,()=>makeDistinctSeed({dense:true,blockWords:3}));
  add('absurd-compact-three','global-band','absurd',{mode:'absurd',filter:'conditional',maxWords:3,mapping:'direct',checkBytes:4},()=>makeSeed({mode:'absurd',maxWords:3}));
  add('diligent-compact-four','global-band','diligent',{mode:'diligent',filter:'conditional',maxWords:4,mapping:'direct',checkBytes:4},()=>makeSeed({mode:'diligent',maxWords:4}));
  add('contrast-two-to-one','style-cycle','mixed',null,()=>makeCycleSeed({pattern:['absurd','absurd','diligent']}));

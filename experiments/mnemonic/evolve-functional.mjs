@@ -76,6 +76,8 @@ const scores=row=>[
  row.report.bySize[32].maxWords,
  row.report.bySize[32].totalChars/row.report.bySize[32].n,
  row.report.fuelUsed,
+ row.quality.worst.duplicateSentenceFraction,
+ row.quality.worst.oneWordFraction,
  ...row.quality.objectives.filter(k=>k!=='compact').map(k=>1-row.quality.objectiveValues[k])
 ];
 function dominates(a,b){const x=scores(a),y=scores(b);return x.every((v,i)=>v<=y[i])&&x.some((v,i)=>v<y[i]);}
