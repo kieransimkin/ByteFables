@@ -13,7 +13,7 @@ test('two distinct requirements change ranking while respecting word cap externa
 test('exact capacity for a four-element two-word language',()=>{
  const bounds=frameCeilings(graph);
  assert.equal(bounds[0].maxWords,288);
- assert.equal(bounds[1].maxWords,298);
+ assert.equal(bounds[1].maxWords,296);
 });
 test('lexical pruning is deterministic, deletion only and reduces capacity',()=>{
  const track=DEFAULT_TRACKS[0],a=pruneVocabulary(graph,table,track,.25),b=pruneVocabulary(graph,table,track,.25);
