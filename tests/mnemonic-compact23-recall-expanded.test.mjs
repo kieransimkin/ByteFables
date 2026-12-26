@@ -33,7 +33,7 @@ test('expanded blocks balance participant, item, item-position and position assi
   }
   for(const counts of itemCodec)assert.deepEqual(counts,[q,q]);
   for(const counts of positionCodec)assert.deepEqual(counts,[4,4]);
-  for(const item of itemPosition)for(const counts of item)assert.equal(counts[0],counts[1]);
+  for(const item of itemPosition)for(const counts of item){assert.equal(counts[0],counts[1]);assert.ok(counts[0]===0||counts[0]===1);}
  }
 });
 
