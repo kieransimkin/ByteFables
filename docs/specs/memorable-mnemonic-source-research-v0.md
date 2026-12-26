@@ -1,0 +1,53 @@
+# Evidence-led mnemonic source material research
+
+This is public lexical research. Do not feed real secrets or release a new decoder from this output. The existing frozen wordlists and grammar mappings are unchanged.
+
+## Research sources and redistribution
+
+- WordNet 3.0, Princeton University: https://wordnet.princeton.edu/; WordNet lexicographer classes and generic frames: https://wordnet.princeton.edu/documentation/lexnames5wn and https://wordnet.princeton.edu/documentation/wninput5wn. Use with the WordNet license.
+- VerbNet 2.1, University of Colorado: https://verbs.colorado.edu/verbnet/. Preserve its corpus license and attribution.
+- Carnegie Mellon University CMU Pronouncing Dictionary, cmudict 1.1.3: https://github.com/cmusphinx/cmudict; North American pronunciations, not an en-GB accent guarantee.
+- Robyn Speer, wordfreq 3.1.1: https://github.com/rspeer/wordfreq and https://pypi.org/project/wordfreq/3.1.1/. Apache-2.0 code, included data CC BY-SA 4.0; upstream README gives individual attributions (Google Books Ngrams, SUBTLEX, and others). The frequency analysis is an English multilingual-source aggregate, not exclusively SUBTLEX-UK. Treat exported frequency-derived analysis as research material, with appropriate upstream attribution and applicable share-alike terms. No frequency table is registered in the runtime.
+- Lynott, D., Connell, L., Brysbaert, M., Brand, J., & Carney, J. (2020). The Lancaster Sensorimotor Norms. Behavior Research Methods 52, 1271–1291. DOI https://doi.org/10.3758/s13428-019-01316-z; data https://osf.io/7emr6/, download https://osf.io/download/48wsc/. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Extracted word-level visual, haptic, auditory and maximum perceptual ratings, joined by surface spelling or lemma. Pinned SHA-256 is sourced from the published acquisition record https://github.com/tkgally/ai-semantics/blob/main/wiki/base/resources/lancaster-sensorimotor-norms.md; CI independently checks before parsing. Missing or mismatched source is explicitly reported, never fabricated. No raw sensory CSV is committed.
+- Brysbaert, Warriner & Kuperman (2014), DOI https://doi.org/10.3758/s13428-013-0403-5: concreteness norms. Kuperman et al. (2012), DOI https://doi.org/10.3758/s13428-012-0210-4: age-of-acquisition norms. Scott et al. (2019), DOI https://doi.org/10.3758/s13428-018-1099-3: Glasgow norms. Investigated for later integration; not downloaded into this run. The inspected NoRaRe raw-data v1.1 repository license was CC BY-NC 4.0, even though its CLDF site advertises CC BY 4.0. Do not assume a mirror confers redistribution rights.
+- van Heuven et al. (2014), SUBTLEX-UK, DOI https://doi.org/10.1080/17470218.2013.850521. British-specific frequency and contextual diversity are desirable for a future en-GB qualification. This run uses wordfreq's broader aggregate rather than the original separate UK dataset.
+
+## Expanded explicit lexical evidence
+
+The original fine-grained conditional tags are preserved. A separate research view collapses them into task-specific coarse roles and adds explicit role/domain annotations already authored for the dense absurd and diligent graphs. Multiple senses/roles retain multiple tags, with source provenance. Nothing is inferred from generated output scores. The comparison uses the same original rows as evaluation targets in both arms, withholding all training entries sharing their WordNet lemma fold. Expanded labels are still authored hypotheses, not independent ground truth.
+
+## Proposal run
+
+Examine legacy noun, verb and adjective entries. For nouns, consider exact attested inflected surfaces and conservative regular plurals with WordNet morphology mapping. For verbs, use legacy past-form surfaces that map to a different base lemma, and require a direct-object WordNet frame (8–11). For every candidate require exact CMUdict pronunciation, at most four syllables across variants, and wordfreq Zipf >=2.5. Primary WordNet sense and simple frame tags are heuristic, not sense or countability proof. The semantic centroid provides additional ranked suggestions using WordNet/VerbNet. In particular personification intentionally violates ordinary animate-subject selection. For object compatibility, WordNet's "somebody/something" frames are only shallow constraints; a domain-specific verb-object review is still needed.
+
+Output source-evaluation.json, full review-only source-proposals.jsonl, baseline/expanded seed files, and source attribution. Frequency tiers 2.5, 3, 3.5, 4 count proposals with <=3 syllables; queue previews rank by frequency, syllables, sensory evidence, polysemy, word. This is a deliberately transparent first heuristic, not an optimal mnemonic scorer. Frequency is not a measure of recall; neither sensory norms nor phonetics establish naturalness. Existing seed audit measures rare-word, pronunciation and sensory coverage. Use review decisions to build a separate versioned lexical source after examining actual examples. No automatic promotion.
+
+Run locally with the existing pinned NLTK corpora:
+```sh
+node experiments/mnemonic/audit-lexicons.mjs --jsonl > legacy.jsonl
+node experiments/mnemonic/export-source-annotations.mjs --baseline > baseline-seeds.jsonl
+node experiments/mnemonic/export-source-annotations.mjs > expanded-seeds.jsonl
+python experiments/mnemonic/source_research.py --legacy legacy.jsonl --baseline baseline-seeds.jsonl --seeds expanded-seeds.jsonl --output source-proposals.jsonl > source-evaluation.json
+```
+Add --norms /path/to/checksum-matching/Lancaster.csv to join actual sensory ratings. CI acquires the known sources with digest checks and records whether the optional sensory source was accessible. Human-reviewed semantic domains, actual recall testing and independent source/license review remain necessary before standardisation.
+
+## Contrastive sentence quality source labels v1
+
+Preserves all 72 original records without modification. Adds 104 explicitly assistant-authored examples across 26 new groups (72 train and 32 held-out). Includes complete two-word sentences versus fragments, intentionally coherent absurdity versus word salad, procedural diligence versus vague action, vivid imagery versus obscure words, repeated tokens and alliteration. Separate source IDs preserve provenance; this remains synthetic supervision, not new human ratings. No train/holdout group overlap or duplicate text. Compare ordinal and derived-pair models on the exact original held-out group and the added held-out group separately. The original dataset remains the default until results and real human feedback justify a change. To use the expanded labels explicitly, pass --labels experiments/mnemonic/quality-labels-v1.json to the runner. If using semantic embeddings, regenerate their vocabulary with this label file. No model is needed for mnemonic recovery.
+
+## Measured source research run
+
+GitHub Actions run 51903900032 (https://github.com/kieransimkin/ByteFables/actions/runs/51903900032) completed successfully with the pinned Lancaster source loaded. Exact SHA verified; 36,807 canonical single-word records. Expanded role annotations: 1,782 vs 917. 11,319 review candidates (3,794 noun surfaces, 1,970 verb surfaces, 5,555 adjectives), 10,225 with sensory evidence (surface or lemma). At Zipf >=3 and <=3 syllables: 448 absurd actor, 504 absurd target, 342 absurd action and 1,920 modifier candidates, including unsuitable senses. These are queue sizes, not approved word lists. Of the existing 451 absurd actor annotations, 237 had Zipf below 3; 167 of 349 target annotations did likewise. Broader source training **did not improve** the same original held-out seed test: 602/917 top-one vs 592/917; 849/917 vs 843/917 top-three. It is not a replacement classifier. A frequent word can be unsuitable for a given role: for example, the modifier queue proposed numerals and determiners, and some diligent actor queues proposed unrelated generic social categories. WordNet and frequency are necessary evidence, not sufficient qualification.
+
+## Editorial review v1
+
+The immutable source-review-v1.json records a small explicit role-scoped editorial pass over queue previews from run 51903900032, plus independently authored sensory adjectives and occupational/material additions. Accepted items are experimental hypotheses; rejected items are negative role/tag evidence, not banned words or a claim that all other uses are incorrect. No full-list review or independent human labels. The new reviewed-source.mjs generates separate grammar graphs; previous dense packs remain unchanged. New source-reviewed founders cover flexible and three-word absurdity, plus flexible diligence. The reference-language policy includes those new graphs. The audit checks each queue-derived decision against the full evidence file and reports exact source coverage; the benchmark checks all sizes, language inclusion, construction qualification and exact frame word bounds. The sensory descriptors are explicitly author-created rather than misrepresented as statistically approved. Frequency-derived research artifact fields are distributed with upstream attribution and applicable CC BY-SA 4.0 terms; no raw wordfreq tables are committed.
+
+The quality v1 dataset was also evaluated in real CI (run 51904138545). On the 32 additional held-out examples, mean absolute error decreased for all six heads; on the original 20 held-out examples it decreased only for diligence and worsened for the other five. On added decisive pairs, vividness ranking improved from 80.5% to 85.4%, coherence from 76.7% to 83.3%, rhythm from 76.1% to 87.0%; coolness and absurdity were unchanged and diligence declined. Pairwise log loss decreased for all six on the added groups, but increased on all six original groups. Keep both datasets selectable; do not declare v1 superior or replace the default. These are same-author synthetic labels, not independent preference ratings.
+
+```sh
+node experiments/mnemonic/benchmark-reviewed-source.mjs
+node experiments/mnemonic/run-evolution.mjs --checkpoint reviewed-research.json --generations 1000 --labels experiments/mnemonic/quality-labels-v1.json --objectives cool,coherent,vivid --require-construction
+```
+
+A regression test initially asserted that the new model would rank one authored absurdity contrast correctly ("Cocky cardigans charmed curious crocodiles." versus "Scarves scolded scarf."). The model did not satisfy that assertion. This is a real model limitation, not a byte-codec error. The benchmark now exposes both predictions; the automated test checks deterministic training, bounded scores and dataset invariants instead of promising a specific subjective ranking. No default model promotion.
