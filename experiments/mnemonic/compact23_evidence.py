@@ -98,7 +98,7 @@ def check_evidence(manifest, get):
         for n in range(1, 25):
             compositions[n] = (compositions[n-2] if n >= 2 else 0) + (compositions[n-3] if n >= 3 else 0)
         require(compositions[23] == int(capacity["maxGrammarSegmentations"]) == 265 and
-                compositions[23] - 1 == capacity["maxAlternativeParses"] == 264,
+                compositions[23] - 1 == int(capacity["maxAlternativeParses"]) == 264,
                 "grammar segmentation upper bound mismatch")
 
     with archive("compact23-qualification-summary") as z:
