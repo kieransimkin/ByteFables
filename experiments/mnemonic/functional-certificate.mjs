@@ -48,7 +48,13 @@ export function verifyConstruction(genome){
   if(pattern.family==='global-band'){
    const limit=SIZES.reduce((s,n)=>s+target(n),0n),bound=c.storyBounds('story',limit);
    if(bound.capacity<limit||!safe(bound,limit*bound.capacity+bound.capacity))return unproved('Construction exceeds conservative text or arithmetic bounds');
-   return verified(pattern,'disjoint-frame-bands+exact-story-rank',{mapping:pattern.mapping,maxWords:bound.maxWords,maxCharsBound:bound.maxChars,capacity:bound.capacity.toString(),frameCount:limit.toString()});
+   const sizes=SIZES.map(size=>{
+    const offset=c.run('offset',[BigInt(size)]).value,T=target(size);
+    const end=pattern.mapping.startsWith('reverse')?offset:offset+T-1n;
+    const rank=c.run('mapRank',[end]).value;
+    return {size,maxWords:c.storyBounds('story',rank+1n).maxWords,frameCount:T.toString()};
+   });
+   return verified(pattern,'disjoint-frame-bands+exact-story-rank',{mapping:pattern.mapping,sizes,maxWords:bound.maxWords,maxCharsBound:bound.maxChars,capacity:bound.capacity.toString(),frameCount:limit.toString()});
   }
   if(pattern.family==='prefix-optimal-band'){
    // Check resource-dependent bounds against the exact independent host

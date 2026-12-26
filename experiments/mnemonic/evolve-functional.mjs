@@ -78,7 +78,7 @@ function objectiveList(value){
  return [...xs];
 }
 const scores=row=>[
- row.report.bySize[32].maxWords,
+ ...(row.frameBounds?row.frameBounds.map(r=>r.maxWords):[row.report.bySize[32].maxWords]),
  row.report.bySize[32].totalChars/row.report.bySize[32].n,
  row.report.fuelUsed,
  row.quality.worst.duplicateSentenceFraction,
@@ -146,7 +146,7 @@ export function createEvolutionSession(options={}){
  const resume=options.resume??null;
  const fixtures=syntheticFixtures(samples,seed^0x51f15e),holdout=syntheticFixtures(samples,seed^0x8f1d);
  const rand=randomSource(resume?.randomState??seed),archive=new Set(),rejections=Object.create(null),history=[],founders=[];
- let pop=[],niches=[],attempts=0,generation=0,busy=false,failed=false;
+ let pop=[],niches=[],attempts=0,generation=0,busy=false,failed=false,offspring=null;
  const reject=code=>{rejections[code]=(rejections[code]??0)+1;};
  const context={fixtures,model:training.model,goals,requireConstruction,languagePolicy,minChecksumBits:constructionSearch?32:0};
  function qualify(genome,metadata){
@@ -177,7 +177,7 @@ export function createEvolutionSession(options={}){
   if(result?.report?.status!=='tested'||result.report.id!==key||!result.quality)throw Error('Candidate evaluator returned a mismatched result');
   const entry={genome,...metadata,...result};
   pop.push(entry);
-  if(founderId)founders.push({id:founderId,family,status:'tested',digest:entry.report.id,bySize:entry.report.bySize,language:entry.language,quality:entry.quality});
+  if(founderId)founders.push({id:founderId,family,status:'tested',digest:entry.report.id,bySize:entry.report.bySize,language:entry.language,quality:entry.quality,...(entry.frameBounds?{frameBounds:entry.frameBounds}:{})});
  }
  function assess(...args){
   const job=stage(...args);if(job)accept(job,evaluateGenome(job.genome,context));
@@ -219,7 +219,7 @@ export function createEvolutionSession(options={}){
   if(generation>=MAX_GENERATIONS)throw Error('Maximum generations reached');
   const parents=distinct([...pop,...niches]);
   if(!parents.length)return null;
-  busy=true;pop=[...parents];
+  busy=true;pop=[...parents];offspring={proposals:population*proposalFactor,staged:0,qualified:0};
   const jobs=[];
   const enqueue=(...args)=>{const job=stage(...args);if(job)jobs.push(job);};
   const families=[...new Set(parents.map(p=>p.family))];
@@ -251,14 +251,15 @@ export function createEvolutionSession(options={}){
  }
  function acceptBatch(jobs,results){
   if(!Array.isArray(results)||results.length!==jobs.length)throw Error('Incomplete candidate evaluation batch');
-  jobs.forEach((job,i)=>accept(job,results[i]));
+  offspring.staged=jobs.length;
+  const before=pop.length;jobs.forEach((job,i)=>accept(job,results[i]));offspring.qualified=pop.length-before;
  }
  function completeGeneration(selected,tier=null){
   // Preserve cheap lineage representatives independently. Never mix
   // expensive and cheap scores on the same Pareto front.
   updateNiches(pop);pop=selected;generation++;
-  history.push({generation,survivors:pop.length,families:[...new Set(pop.map(x=>x.family))],nicheFamilies:[...new Set(niches.map(x=>x.family))],attempts,rejections:{...rejections},...(tier?{tier}:{})});
-  busy=false;return true;
+  history.push({generation,survivors:pop.length,families:[...new Set(pop.map(x=>x.family))],nicheFamilies:[...new Set(niches.map(x=>x.family))],attempts,rejections:{...rejections},offspring:{...offspring},...(tier?{tier}:{})});
+  busy=false;offspring=null;return true;
  }
  function commitGeneration(jobs,results){
   acceptBatch(jobs,results);return completeGeneration(select(pop,population));

@@ -30,5 +30,13 @@ test('constructive search is opt-in and checkpoints proposal budget',()=>{
  assert.ok(a.step());assert.equal(a.progress().attempts-before,6);
  const b=restoreEvolutionSession(a.snapshot(),{qualityTraining});
  assert.ok(a.step());assert.ok(b.step());assert.deepEqual(a.snapshot(),b.snapshot());
- for(const f of a.finish().tierSurvivors??a.finish().finalists)assert.equal(f.construction.checksumBits,32);
+ const report=a.finish();
+ assert.equal(report.history[0].offspring.proposals,6);
+ assert.ok(report.history[0].offspring.staged<=6);
+ assert.ok(report.history[0].offspring.qualified<=report.history[0].offspring.staged);
+ for(const f of report.finalists){
+  assert.equal(f.construction.checksumBits,32);
+  assert.deepEqual(f.frameBounds,f.construction.sizes.map(({size,maxWords})=>({size,maxWords})));
+  assert.ok(f.frameBounds.every(r=>r.maxWords>=f.holdout.bySize[r.size].maxWords));
+ }
 });
