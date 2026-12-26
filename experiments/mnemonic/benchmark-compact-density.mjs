@@ -3,11 +3,13 @@ import {readFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {corpusFounders} from './corpus-source-packs.mjs';
+import {minimizeGrammar,grammarSize} from './grammar-minimization.mjs';
+import {canonicalJSON} from './functional-ir.mjs';
 import {compileCountedGrammar} from './counted-grammar.mjs';
-import {compileGenome,syntheticFixtures,validateCandidate,LARGE_SCHEMA} from './functional-genome.mjs';
+import {compileGenome,syntheticFixtures,validateCandidate,LARGE_SCHEMA,EXPANDED_SCHEMA,EXPANDED_RESOURCE_LIMITS} from './functional-genome.mjs';
 import {makeDistinctSeed,makeMixedDistinctSeed} from './functional-founders.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
-import {qualifyLanguage,candidateStoryValidator} from './grammar-language-policy.mjs';
+import {qualifyLanguage,candidateStoryValidator,checkLanguageInclusion} from './grammar-language-policy.mjs';
 import {createFixedWordLayout,storyStructure} from './structured-layout.mjs';
 import {createMixedWordLayout} from './mixed-word-layout.mjs';
 import {compactCapacity,requiredMixedPairs} from './compact-density.mjs';
@@ -28,8 +30,18 @@ const targets=[22,23,24].map(words=>({words,exact:compactCapacity(rows,words).to
 console.log(JSON.stringify({profile,sourceSchema:source.schema,sourceChars:JSON.stringify(source).length,clauseCounts:rows.map(r=>({words:r.words,capacity:r.capacity.toString()})),targets}));
 const fixtures=syntheticFixtures(4,0x43444e56),fixed=new Set(syntheticFixtures(0)),holdout=syntheticFixtures(48,0x43444e48).filter(x=>!fixed.has(x));
 mkdirSync(out,{recursive:true});
+const originalGraph=source.resources.sentences[0].graph,smallGraph=minimizeGrammar(originalGraph);
+if(!checkLanguageInclusion(originalGraph,[smallGraph]).included||!checkLanguageInclusion(smallGraph,[originalGraph]).included)throw Error('Minimized reference differs');
+const minimized=structuredClone(source);minimized.resources.sentences[0].graph=smallGraph;
+const storage={original:grammarSize(originalGraph),minimized:grammarSize(smallGraph)};
+if(storage.minimized.tokens<=EXPANDED_RESOURCE_LIMITS.tokenOccurrences&&canonicalJSON(minimized).length<=EXPANDED_RESOURCE_LIMITS.jsonChars-100000)minimized.schema=EXPANDED_SCHEMA;
+console.log(JSON.stringify({profile,storage,minimizedSchema:minimized.schema}));
 const candidates=[];
-for(const [name,g,flat] of [['baseline',baseline,true],['wide-pairs',makeDistinctSeed({source,blockWords:2,placement:'prefix'}),true],['wide-mixed',makeMixedDistinctSeed({source,shortWords:2,longWords:3,placement:'prefix'}),false]]){
+const proposals=[['baseline',baseline,true],['wide-pairs',makeDistinctSeed({source,blockWords:2,placement:'prefix'}),true],['wide-mixed',makeMixedDistinctSeed({source,shortWords:2,longWords:3,placement:'prefix'}),false]];
+if(storage.minimized.chars<storage.original.chars){
+ proposals.push(['minimized-pairs',makeDistinctSeed({source:minimized,blockWords:2,placement:'prefix'}),true],['minimized-mixed',makeMixedDistinctSeed({source:minimized,shortWords:2,longWords:3,placement:'prefix'}),false]);
+}
+for(const [name,g,flat] of proposals){
  const c=compileGenome(g),cert=verifyConstruction(g);
  if(cert.status!=='construction-verified'||cert.checksumBits!==32||qualifyLanguage(g,'valency',name==='baseline'?controlPack:pack).status!=='reference-qualified')throw Error('Unqualified '+name);
  const validator=candidateStoryValidator(g,name==='baseline'?controlPack:pack,'valency'),v=validateCandidate(g,{fixtures,validateStory:validator});
@@ -56,5 +68,5 @@ for(const [name,g,flat] of [['baseline',baseline,true],['wide-pairs',makeDistinc
  atomicWriteJSON(join(out,name+'.genome.json'),g);atomicWriteJSON(join(out,name+'.archive.json'),packGenome(g));
  candidates.push({name,id:c.id,certificate:cert,validation:v,wordOnly:flat,holdout:counts,segmentation});
 }
-const report={schema:'BFL-compact-density/0',provenance:{packSha256:sha(packPath),priorSha256:sha(join(prior,'report.json')),profile,controlPackSha256:sha(controlPackPath)},targets,candidates,warning:'Cumulative capacity is an upper bound for unambiguous word-only layouts. Mixed candidate supports conservative recovery only for uniquely segmented input; punctuation remains required for ambiguous stories. No human transcription or quality result; no promotion.'};
+const report={schema:'BFL-compact-density/0',provenance:{packSha256:sha(packPath),priorSha256:sha(join(prior,'report.json')),profile,controlPackSha256:sha(controlPackPath)},targets,storage,candidates,warning:'Cumulative capacity is an upper bound for unambiguous word-only layouts. Mixed candidate supports conservative recovery only for uniquely segmented input; punctuation remains required for ambiguous stories. No human transcription or quality result; no promotion.'};
 atomicWriteJSON(join(out,'report.json'),report);console.log(JSON.stringify(report,null,2));
