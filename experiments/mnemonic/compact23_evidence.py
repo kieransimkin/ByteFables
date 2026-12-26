@@ -197,6 +197,14 @@ def check_evidence(manifest, get):
                 v["parseBudget"] == v["zeroPayload"] == v["multiplePayloads"] == 0 and
                 v["maxParses"] == 1 for v in payload["extendedWidths"].values()),
             "extended-width recovery failure")
+    require(payload["maximumGrammarParses"] == observed["maximumGrammarParses"] == {"23": 265, "24": 351},
+            "maximum grammar parse count mismatch")
+    require(payload["extendedWidths"] == observed["extendedWidths"], "extended-width observations mismatch")
+    require(all(v["uniquePayload"] == v["samples"] == 2000 and
+                v["uniqueGrammar"] + v["ambiguousGrammar"] == 2000 and
+                v["parseBudget"] == v["zeroPayload"] == v["multiplePayloads"] == 0 and
+                v["maxParses"] == 1 for v in payload["extendedWidths"].values()),
+            "extended-width recovery failure")
     require(independent["id"] == m["genomeId"] and independent["cases"] == 284 and
             independent["interpretations"] == 568 and independent["outcomes"] == {"valid": 284, "checksum": 220, "off-image": 64} and
             independent["competingPayloads"] == 0, "independent ambiguity classification mismatch")
