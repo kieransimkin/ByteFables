@@ -26,3 +26,7 @@ Next benchmark additionally checks exact held-out decoding and declared-language
 ## Compound-action duet experiment
 
 An opt-in grammar keeps the original full-name introductions and reciprocal actions, then alternates complete two-action clauses sharing one subject (e.g. Carlos chased moths and carried lanterns). Each action independently uses the authored verb/object groups and optional modifiers. This can amortize full-name overhead; the conjunction itself costs one word, so alias-mode improvement is not guaranteed. Existing resource graphs and default seeds are unchanged. Compare both compound variants against the corresponding single-action controls with and without music evidence, using the same all-width validation and 32-bit checksum. Scene counts are clause counts, not action counts. Results pending; no automatic promotion.
+
+## Reciprocal opening experiment
+
+Combine both full-name introductions with the required reciprocal actions instead of spending separate introductory clauses. This changes the exact language and therefore requires a new genome identity. Compare single and compound follow-up actions with alias and full-name subjects, under both frozen and music-informed policies. The shorter opening also removes two independently encoded actions; a lower total word ceiling is a hypothesis, not a guaranteed outcome. The existing four-clause opening and its genomes remain unchanged. All widths must retain exact recovery and 32-bit checksums. Results pending.
