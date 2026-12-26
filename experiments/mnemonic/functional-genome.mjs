@@ -69,6 +69,23 @@ function rankPlan(pack,limit,spend){
  }
  return fault('capacity','Insufficient story capacity');
 }
+// Exact word-length plans use the same canonical rank order as cumulative plans.
+function exactPlan(pack,words,spend){
+ if(typeof words!=='bigint'||words<1n||words>1024n)fault('domain','Invalid exact word count');
+ const W=Number(words),byState=pack.machine.map(s=>[s.accept?1n:0n]);
+ let capacity=0n,work=0;
+ for(let w=1;w<=W;w++){
+  for(let s=0;s<pack.machine.length;s++){
+   let c=0n;
+   for(const {row,to} of pack.machine[s].edges){
+    work++;spend(1);if(row.words<=w)c+=row.capacity*byState[to][w-row.words];
+   }
+   byState[s].push(c);
+  }
+  capacity+=byState[0][w];
+ }
+ const exact=byState[0][W];return {pack,byState,counts:byState[0],maxWords:W,capacity,exact,offset:capacity-exact,work};
+}
 export function compileGenome(input,limits={}){
  const json=canonicalJSON(input);
  if(json.length>1000000)fault('resource','Genome exceeds 1 MB');
@@ -78,11 +95,20 @@ export function compileGenome(input,limits={}){
  const id=hash(json),stories=resources(genome.resources),cache=new Map();
  const host={id,sha256:x=>createHash('sha256').update(Buffer.from(x,'hex')).digest('hex'),story(name,[storyId,limit,arg],spend){
   const pack=stories.get(storyId);if(!pack)fault('domain','Unknown story resource');
-  const key=storyId+':'+limit;let p=cache.get(key);
-  if(!p){p=rankPlan(pack,limit,spend);if(cache.size<8)cache.set(key,p);}
+  const exact=name.startsWith('storyExact'),key=storyId+':'+(exact?'exact:':'cumulative:')+limit;let p=cache.get(key);
+  if(!p){p=exact?exactPlan(pack,limit,spend):rankPlan(pack,limit,spend);if(cache.size<8)cache.set(key,p);}
   else spend(p.work); // cache cannot change the candidate's fuel semantics
   if(name==='storyCapacity')return p.capacity;
+  if(name==='storyExactCapacity')return p.exact;
   spend(p.maxWords*Math.max(...pack.machine.map(s=>s.edges.length)));
+  if(name==='storyExactUnrank'){
+   if(arg<0n||arg>=p.exact)return none();
+   return some(unrankMachineStory(p,p.offset+arg));
+  }
+  if(name==='storyExactRank'){
+   if(!canonicalSentence(arg)||arg.split(' ').length!==p.maxWords)return none();
+   try{const r=rankMachineStory(p,arg);return r>=p.offset&&r<p.capacity?some(r-p.offset):none();}catch{return none();}
+  }
   if(name==='storyUnrank'){
    if(arg<0n||arg>=p.capacity)return none();
    return some(unrankMachineStory(p,arg));
@@ -102,7 +128,23 @@ export function compileGenome(input,limits={}){
   for(const s of genome.resources.sentences)for(const n of Object.values(s.graph.nodes))for(const e of n.edges)for(const w of e.words)longest=Math.max(longest,w.length);
   return {maxWords:p.maxWords,maxChars:p.maxWords*(longest+2),capacity:p.capacity};
  }
- return Object.freeze({id,run:vm.run,nodeCount:vm.nodeCount,storyBounds});
+ // Host-side seed construction only; no candidate can call this helper.
+ function exactSchedule(storyId,targets){
+  const pack=stories.get(storyId);if(!pack||!Array.isArray(targets)||!targets.length||targets.length>16||targets.some(t=>typeof t!=='bigint'||t<1n||t>(1n<<2304n)))fault('domain','Invalid exact schedule');
+  const byState=pack.machine.map(s=>[s.accept?1n:0n]),rows=[];
+  for(let w=1;w<=1024;w++){
+   for(let s=0;s<pack.machine.length;s++){
+    let c=0n;for(const {row,to} of pack.machine[s].edges)if(row.words<=w)c+=row.capacity*byState[to][w-row.words];
+    byState[s].push(c);
+   }
+   if(byState[0][w]>=targets[rows.length]){
+    rows.push({words:w,capacity:byState[0][w]});
+    if(rows.length===targets.length)return rows;
+   }
+  }
+  return fault('capacity','No exact-length schedule');
+ }
+ return Object.freeze({id,run:vm.run,nodeCount:vm.nodeCount,storyBounds,exactSchedule});
 }
 export function syntheticFixtures(samples=4,seed=0x5eed){
  if(!Number.isSafeInteger(samples)||samples<0||samples>64||!Number.isSafeInteger(seed))fault('schema','Invalid fixture configuration');

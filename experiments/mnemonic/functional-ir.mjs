@@ -83,7 +83,11 @@ export const SIGNATURES=Object.freeze({
   bytesNat:[['bytes'],'nat'],natBytes:[['nat','nat'],opt('bytes')],
   sha256:[['bytes'],'bytes'],genomeId:[[],'text'],
   storyCapacity:[['text','nat'],'nat'],storyRank:[['text','nat','text'],opt('nat')],
-  storyUnrank:[['text','nat','nat'],opt('text')]
+  storyUnrank:[['text','nat','nat'],opt('text')],
+  storyExactCapacity:[['text','nat'],'nat'],storyExactRank:[['text','nat','text'],opt('nat')],
+  storyExactUnrank:[['text','nat','nat'],opt('text')],
+  textWords:[['text'],'nat'],textSplit:[['text','text'],list('text')],
+  textListLength:[[list('text')],'nat'],textListSlice:[[list('text'),'nat','nat'],list('text')]
 });
 for(const [args,result] of Object.values(SIGNATURES)){Object.freeze(args);if(Array.isArray(result))Object.freeze(result);}
 function index(n,max){return n>BigInt(max)?max:Number(n);}
@@ -114,7 +118,17 @@ function primValue(name,a,L,host,spend){
     }
     case 'sha256':spend(1+x.length/2);return host.sha256(x);
     case 'genomeId':return host.id;
-    case 'storyCapacity':case 'storyRank':case 'storyUnrank':return host.story(name,a,spend);
+    case 'textWords':return BigInt(x.length?1+x.split(' ').length-1:0);
+    case 'textSplit':{
+      if(!y.length)fail('domain','Empty split delimiter');
+      spend(1+x.length);const parts=x.split(y);
+      if(parts.length>L.items)fail('resource','Split list too long');
+      return Object.freeze(parts);
+    }
+    case 'textListLength':return BigInt(x.length);
+    case 'textListSlice':{spend(x.length);return Object.freeze(x.slice(index(y,x.length),index(y+z,x.length)));}
+    case 'storyCapacity':case 'storyRank':case 'storyUnrank':
+    case 'storyExactCapacity':case 'storyExactRank':case 'storyExactUnrank':return host.story(name,a,spend);
     default:return fail('type','Unknown primitive '+name);
   }
 }
