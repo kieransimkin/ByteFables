@@ -10,6 +10,8 @@ on:
       - 'tests/mnemonic-compact23-recall-expanded.test.mjs'
       - 'docs/specs/memorable-mnemonic-compact23-recall-power-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-expanded-design-v1.md'
+      - 'docs/research-paper/compact23-expanded-recall-sensitivity-v1.json'
+      - 'docs/research-paper/compact23-recall-missingness-sensitivity-v1.json'
       - '.github/workflows/mnemonic-compact23-recall.yml'
   workflow_dispatch:
 permissions:
