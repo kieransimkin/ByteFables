@@ -86,6 +86,6 @@ const provenance={packSha256:sha(packPath),evidenceSha256:sha(evidencePath),samp
 const key={schema:'BFL-scene-review-key/0',provenance,rows:rows.map(({id,assignments})=>({id,assignments}))};
 const tasks={schema:'BFL-scene-blind-review/0',provenance:{packSha256:provenance.packSha256},instructions:'Read each independent two-word clause. Intentional personification is allowed. Rate naturalness of the grammar/word sense, ease of visualising a distinctive scene, and perceived distinctiveness on 0–4 scales (0 very low, 4 very high), or leave null if unsure. Add an optional comment. Do not infer actual memorability from these ratings. Do not consult the separate research key until rating is complete.',
  rows:rows.map(({id,text})=>({id,text,ratings:{naturalness:null,vividness:null,distinctiveness:null},comment:''}))};
-atomicWriteJSON(reviewPath,tasks);atomicWriteJSON(keyPath,key);
+atomicWriteJSON(reviewPath,tasks);key.provenance.tasksSha256=sha(reviewPath);atomicWriteJSON(keyPath,key);
 console.log(JSON.stringify({schema:'BFL-scene-compact-benchmark/0',provenance,results,reviewTasks:rows.length,reviewAssignments:rows.reduce((n,r)=>n+r.assignments.length,0),
  warning:'Full-frame capacities; learned quality proxies on a shifted grammar distribution. Blind tasks have no human labels yet. No recall/security qualification.'},null,2));

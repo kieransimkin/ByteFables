@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {parseRatings,validateTasks,createVotes,validateVotes,summarizeVotes} from '../experiments/mnemonic/scene-review-cli.mjs';
+const hash=x=>createHash('sha256').update(x).digest('hex'),packSha256='a'.repeat(64),tasksSha256='b'.repeat(64);
+const words='cats dogs mice birds hens ducks crows pigs cows goats sheep lions bears foxes frogs horses'.split(' ');
+const rows=words.map(w=>{const text=w[0].toUpperCase()+w.slice(1)+' dance.';return {id:hash('BFL-scene-review-text-v0:'+text).slice(0,24),text,ratings:parseRatings('s'),comment:''};});
+const tasks={schema:'BFL-scene-blind-review/0',provenance:{packSha256},instructions:'Fixture',rows};
+const key={schema:'BFL-scene-review-key/0',provenance:{packSha256,tasksSha256,perProfile:16},rows:rows.map((r,i)=>({id:r.id,assignments:Array.from({length:8},(_,j)=>({profile:'corpus-absurd-valency-compact-fixture-'+j,rank:String(i)}))}))};
+test('ordinal reviewer input and provenance checks',()=>{
+ assert.deepEqual(parseRatings('4 ? 0'),{naturalness:4,vividness:null,distinctiveness:0});
+ assert.equal(parseRatings('q'),null);assert.throws(()=>parseRatings('5 2 1'));
+ assert.equal(validateTasks(tasks),tasks);
+ const a=createVotes(tasks,tasksSha256,'reviewer-1');
+ assert.throws(()=>validateVotes({...a,tasksSha256:'c'.repeat(64)},tasks,tasksSha256),/provenance/);
+ const row={id:rows[0].id,ratings:parseRatings('4 2 1'),comment:''};a.rows.push(row);
+ assert.equal(validateVotes(a,tasks,tasksSha256),a);
+ assert.throws(()=>validateVotes({...a,rows:[row,row]},tasks,tasksSha256),/Invalid scene vote/);
+});
+test('rating aggregation weights clauses equally and rejects duplicate reviewers',()=>{
+ const a=createVotes(tasks,tasksSha256,'a'),b=createVotes(tasks,tasksSha256,'b');
+ a.rows.push({id:rows[0].id,ratings:parseRatings('4 2 ?'),comment:''},{id:rows[1].id,ratings:parseRatings('0 1 ?'),comment:''});
+ b.rows.push({id:rows[0].id,ratings:parseRatings('2 2 ?'),comment:''});
+ const report=summarizeVotes(tasks,tasksSha256,key,[a,b]);assert.equal(report.reviewers,2);
+ assert.equal(report.profiles.length,8);
+ assert.deepEqual(report.profiles[0].criteria.naturalness,{ratedClauses:2,ratings:3,meanOfClauseMeans:1.5});
+ assert.equal(report.profiles[0].criteria.distinctiveness.meanOfClauseMeans,null);
+ assert.throws(()=>summarizeVotes(tasks,tasksSha256,key,[a,a]),/Duplicate reviewer/);
+ assert.throws(()=>summarizeVotes(tasks,tasksSha256,{...key,provenance:{...key.provenance,tasksSha256:'c'.repeat(64)}},[a]),/provenance/);
+});

@@ -22,3 +22,18 @@ The exact two-word-only target is instructive: with twelve two-word clauses, a 2
 Export sixteen uniformly sampled exact two-word ranks per profile using a fixed SHA-256 counter/rejection stream (without replacement inside each profile). Cross-profile duplicate sentences are shown once, with multiple assignments in a separate key. The displayed reviewer file has no source profile, rank, model score or expected rating. Ask reviewers for naturalness, vividness and perceived distinctiveness, each ordinal 0–4 or null, and optional comments. Keep review responses separate from the keyed source and do not fabricate or automatically import votes. These are prospective subjective judgments, not measured recall. Selection is not based on the previous quality scorer. The sample is balanced by profile, not by clause type; report that distinction when analysing votes.
 
 Workflow mnemonic-scene-compact.yml uses the completed pinned v3/source artifacts and uploads research output and a separate blind-review artifact. The living paper records the experiment and adds measured results only when completed. No secret input, production registration, new model training, human study or security claim.
+
+
+Review locally with a pseudonym, without consulting the separate key:
+
+~~~sh
+node experiments/mnemonic/scene-review-cli.mjs label scene-review.json reviewer-votes.json reviewer-01
+~~~
+
+The CLI saves each row atomically and resumes the same pseudonym/task digest. It supports explicit unsure/skip and optional comments. Do not submit actual secrets or private personal information. After independent reviews, summarise with the keyed research artifact:
+
+~~~sh
+node experiments/mnemonic/scene-review-cli.mjs summary scene-review.json scene-review-key.json reviewer-votes.json other-votes.json
+~~~
+
+The summary validates task/key byte digests, balanced assignments and distinct reviewer pseudonyms, and reports rated clause counts, vote counts and equal-clause means (average across reviewers for each clause, then across clauses). Cross-profile duplicates and repeated participants are dependent. This is a descriptive subjective review, not an independent memory outcome or hypothesis test; no automated model training is performed.

@@ -5,6 +5,8 @@ on:
       - 'experiments/mnemonic/build_scene_compact.py'
       - 'experiments/mnemonic/scene-compact-policy-v0.json'
       - 'experiments/mnemonic/benchmark-scene-compact.mjs'
+      - 'experiments/mnemonic/scene-review-cli.mjs'
+      - 'tests/mnemonic-scene-review.test.mjs'
       - 'experiments/mnemonic/corpus-source-packs.mjs'
       - 'tests/mnemonic-scene-compact.test.mjs'
       - 'tests/python/test_scene_compact.py'
@@ -57,7 +59,7 @@ jobs:
           github-token: '${{ github.token }}'
       - name: Test grammar and install pinned lexical dependencies
         run: |
-          node --test tests/mnemonic-compact-clauses.test.mjs tests/mnemonic-scene-compact.test.mjs
+          node --test tests/mnemonic-compact-clauses.test.mjs tests/mnemonic-scene-compact.test.mjs tests/mnemonic-scene-review.test.mjs
           python -m pip install --disable-pip-version-check 'nltk==3.9.2' 'cmudict==1.1.3' 'wordfreq==3.1.1'
           python -m unittest discover -s tests/python -p 'test_scene_compact.py' -v
       - name: Acquire checksum-pinned WordNet
