@@ -61,7 +61,7 @@ test('expanded repeated-measures simulation is deterministic and reports burden 
    const result=method.margins[0];
    assert.ok(result.power>=0&&result.power<=1);
    assert.ok(result.monteCarloSE>=0&&result.monteCarloSE<=0.5);
-   assert.ok(method.meanPairedParticipantsPerCohort>=0&&method.meanPairedParticipantsPerCohort<=8);
+   assert.ok(method.meanParticipantsUsedPerCohort>=0&&method.meanParticipantsUsedPerCohort<=8);
   }
   assert.ok(row.meanAvailablePairsPerCohort>=row.meanCompletePairsPerCohort);
  }
@@ -89,7 +89,7 @@ test('worst-case bound includes attrition and adverse imputations for missing it
   margins:[0.1],cohortCounts:[8],replications:300,seed:811,attrition:0.15,itemMissingProbability:0.1});
  const row=result.results[0],available=row.methods['available-item participant pairs'],
   worst=row.methods['worst-case missing-data bound'];
- assert.equal(worst.meanPairedParticipantsPerCohort,8);
+ assert.equal(worst.meanParticipantsUsedPerCohort,8);
  assert.ok(worst.meanDifference<available.meanDifference);
  assert.ok(worst.margins[0].power<=available.margins[0].power);
 });
