@@ -16,4 +16,10 @@ class CompoundTests(unittest.TestCase):
         self.assertEqual(select_group(theme,mods,heads,roots),(["dragon","garden"],["chairs","lanterns"]))
         fusion={"modifierClasses":["noun.artifact"],"headClasses":["noun.artifact"]}
         self.assertEqual(select_group(fusion,mods,heads,roots),(["lamp"],["chairs","lanterns"]))
+    def test_expanded_design_domains_keep_explicit_noun_classes(self):
+        mods={"lamp":("lamp","lamp.n.01","noun.artifact"),"rain":("rain","rain.n.01","noun.phenomenon"),"hope":("hope","hope.n.01","noun.feeling")}
+        heads={"cats":("cat","cat.n.01","noun.animal"),"trees":("tree","tree.n.01","noun.plant"),"ideas":("idea","idea.n.01","noun.cognition")}
+        rule={"modifierClasses":["noun.artifact","noun.phenomenon"],"headClasses":["noun.animal","noun.plant"]}
+        self.assertEqual(select_group(rule,mods,heads,lambda s:set()),(["lamp","rain"],["cats","trees"]))
 if __name__=="__main__":unittest.main()
+
