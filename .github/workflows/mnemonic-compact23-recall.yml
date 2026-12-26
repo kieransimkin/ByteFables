@@ -23,6 +23,13 @@ jobs:
           node-version: '22'
       - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs
       - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 200 --seed 20261226 --out recall-design-smoke.json
+      - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 3000 --seed 20261226 --out recall-design-sensitivity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-recall-design-sensitivity
+          path: recall-design-sensitivity.json
+          if-no-files-found: error
+          retention-days: 90
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
