@@ -1,0 +1,83 @@
+# Frozen Compact23 qualification v1
+
+**Research only, public synthetic fixtures.** The designated candidate is
+`minimized-mixed` from [completed v10 run 51981473040](https://github.com/kieransimkin/ByteFables/actions/runs/51981473040),
+genome ID `b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117`.
+The source run reported construction verification, reference-language qualification,
+and 192 held-out uniquely segmented recoveries, with zero observed ambiguities.
+It retained a 32-bit genome-bound checksum and certified ceilings of 23, 24,
+163 and 168 words for 32, 33, 256 and 264 **bytes**, respectively.
+No changes to vocabulary, grammar, rank mapping, checksum or decoder are made
+by this milestone. In particular the 23-word ceiling applies to 256 bits,
+not 264 bits. Punctuation-free decoding is conditional on unique segmentation.
+
+## Reproducible qualification
+
+Download the artifact `mnemonic-descriptive-pair-research` from that exact
+source run, unpack into a directory, and keep the original genome/archive,
+report, lexical evidence, provenance and attribution together. This is a
+time-limited GitHub Actions artifact; retain a local archival copy before
+expiry. The runner refuses a different compiled ID, unsuccessful prior
+qualification, unexpected certified ceilings or archive mismatch. It does
+not run a vocabulary builder. Run with Node 20 or 22:
+
+    node experiments/mnemonic/qualify-compact23.mjs shard frozen-input shard-0 0
+
+The dedicated workflow executes 20 disjoint index ranges of 50,000 SHA-256
+counter-derived 32-byte public fixtures (one million total), and 100 additional
+fixtures per shard for each other supported byte width. Shard zero tests
+zero, all ones, alternating bit patterns, and each single-bit modification
+of a deterministic base at every supported width. All these cases require
+exact canonical recovery, the certified word ceiling, and distinct clauses.
+Unpunctuated inputs must recover the identical canonical sentence/payload
+if uniquely segmented, or explicitly reject ambiguity. Any invalid parse of
+an encoded story is a failure. No checksum-guided guessing is permitted.
+
+Every 50th primary fixture receives deterministic word substitution, word
+deletion, insertion and adjacent transposition tests on word-only input,
+plus canonical substitution and clause transposition. Record per-class
+denominators and observed acceptance; unexpected acceptance fails this
+finite experimental gate. These mutations are not uniform random errors,
+do not establish a checksum false-acceptance probability, and cannot establish
+authentication. Zero observed errors or ambiguities is not a universal proof.
+Every shard produces the same 12 public golden vectors (cross-process and
+cross-Node reproducibility, not a separately written decoder implementation).
+Reports retain per-operation elapsed time, peak process RSS, structure
+statistics, progress and the first failing fixture. Timings include the
+instrumented call and reflect the specific CI runner, not an end-user SLA.
+
+The aggregate job requires all 20 successful reports, exact index ranges,
+counts, agreement on vector digest and zero unexpected acceptances. Shard
+reports are uploaded even on failure; incomplete runs never count as passes.
+Locally gather outputs under directories named compact23-shard-0 through
+compact23-shard-19 and run:
+
+    node experiments/mnemonic/qualify-compact23.mjs aggregate qualification-shards summary
+
+## Linguistic qualification (separate gates)
+
+Shard zero exports 128 independently sampled stories and evaluates frozen
+lexical evidence and the repository's existing labelled quality proxy for
+coherence, familiarity and vividness. No trained model is used to decode.
+Scores are proxy values, not human ratings, and are not part of the
+mathematical reversibility proof.
+
+For human review, present randomized anonymous stories without revealing
+payloads or generation method. Include a matched prior Compact control in
+a separately administered experiment; balance order across participants,
+record language background and prior exposure, and ask separately about
+coherence, familiarity and vividness. Measure actual verbatim ordered-word
+recall after a fixed delay (e.g. 24 hours), punctuation recovery, edit
+distance and exact decoded-byte recovery; report participant and item
+denominators, uncertainty and missing follow-ups. A subjective rating is not
+a recall measurement. No participants or measurements are claimed here.
+
+## Status
+
+The reference result above is measured. The million-case run, cross-process
+golden vectors, mutation tests, proxy scores and performance measurements
+are pending successful execution of the new workflow. Independent
+implementation interoperability, human recall and security review remain
+separate, unpassed gates. No secret or wallet-backup promotion.
+
+This supersedes further vocabulary expansion as the active Compact milestone.
