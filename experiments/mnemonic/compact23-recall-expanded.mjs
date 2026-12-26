@@ -97,7 +97,8 @@ function summarizeCohorts(deltas,margins,alpha){
 export function simulateExpandedScenario(options={}){
  const cfg={baseRate:0.6,trueDifference:0,margins:[0.10],cohortCounts:DEFAULT_COHORTS,
   itemCount:8,itemsPerParticipant:4,replications:1500,seed:20261228,alpha:0.05,
-  attrition:0.15,itemMissingProbability:0.02,participantLogitSd:0.7,itemLogitSd:0.5,
+  attrition:0.15,itemMissingProbability:0.02,incorrectResponseMissingIncrement:0,compact23MissingIncrement:0,
+  participantLogitSd:0.7,itemLogitSd:0.5,
   participantTreatmentSd:0.04,itemTreatmentSd:0.04,cohortTreatmentSd:0.02,
   positionEffectPerStep:-0.01,participantFatigueSd:0.005,studySecondsPerItem:120,...options};
  const design={itemCount:cfg.itemCount,itemsPerParticipant:cfg.itemsPerParticipant};
@@ -108,7 +109,7 @@ export function simulateExpandedScenario(options={}){
  assert.ok(cfg.cohortCounts.length>0&&cfg.cohortCounts.every((x,i)=>Number.isInteger(x)&&x>=3&&(i===0||x>cfg.cohortCounts[i-1])));
  assert.ok(Number.isInteger(cfg.replications)&&cfg.replications>=100);
  assert.ok(Number.isInteger(cfg.seed)&&cfg.seed>=0&&cfg.seed<=0xffffffff);
- for(const k of ['attrition','itemMissingProbability'])assert.ok(cfg[k]>=0&&cfg[k]<1);
+ for(const k of ['attrition','itemMissingProbability','incorrectResponseMissingIncrement','compact23MissingIncrement'])assert.ok(cfg[k]>=0&&cfg[k]<1);
  for(const k of ['participantLogitSd','itemLogitSd','participantTreatmentSd','itemTreatmentSd','cohortTreatmentSd','participantFatigueSd'])assert.ok(cfg[k]>=0);
  assert.ok(Number.isFinite(cfg.positionEffectPerStep));
  assert.ok(Number.isInteger(cfg.studySecondsPerItem)&&cfg.studySecondsPerItem>0);
@@ -119,32 +120,38 @@ export function simulateExpandedScenario(options={}){
  const stats=new Map(cfg.cohortCounts.map(n=>[n,{
   complete:{successes:cfg.margins.map(()=>0),sumDifference:0,pairs:0},
   available:{successes:cfg.margins.map(()=>0),sumDifference:0,pairs:0},
+  worstCase:{successes:cfg.margins.map(()=>0),sumDifference:0,pairs:0},
   totalComplete:0,totalAvailable:0
  }]));
  for(let rep=0;rep<cfg.replications;rep++){
-  const completeCohortDeltas=[],availableCohortDeltas=[];
+  const completeCohortDeltas=[],availableCohortDeltas=[],worstCaseCohortDeltas=[];
   let completeTotal=0,availableTotal=0;
   for(let cohort=0;cohort<maxC;cohort++){
    const itemEffects=Array.from({length:cfg.itemCount},()=>normal(rng)*cfg.itemLogitSd);
    const itemTreatmentEffects=Array.from({length:cfg.itemCount},()=>normal(rng)*cfg.itemTreatmentSd);
    const cohortShift=normal(rng)*cfg.cohortTreatmentSd;
-   const completeParticipantDeltas=[],availableParticipantDeltas=[];
+   const completeParticipantDeltas=[],availableParticipantDeltas=[],worstCaseParticipantDeltas=[];
    for(const form of formsByCohort[cohort]){
-    if(rng()<cfg.attrition)continue;
+    if(rng()<cfg.attrition){worstCaseParticipantDeltas.push(-1);continue;}
     const ability=normal(rng)*cfg.participantLogitSd;
     const personalShift=normal(rng)*cfg.participantTreatmentSd;
     const fatigueSlope=normal(rng)*cfg.participantFatigueSd;
-    const outcomes={compact23:[],control24:[]};
+    const outcomes={compact23:[],control24:[]},worstCase={compact23:[],control24:[]};
     let observed=0;
     for(const exposure of form.items){
-     if(rng()<cfg.itemMissingProbability)continue;
      const position=exposure.position;
      const p0=clamp(logistic(logit(cfg.baseRate)+ability+itemEffects[exposure.item]
       +cfg.positionEffectPerStep*position+fatigueSlope*position),0.001,0.999);
      const p1=clamp(p0+cfg.trueDifference+cohortShift+personalShift+itemTreatmentEffects[exposure.item],0.001,0.999);
      const probability=exposure.codec==='compact23'?p1:p0;
-     outcomes[exposure.codec].push(rng()<probability?1:0);observed++;
+     const recalled=rng()<probability?1:0;
+     const missingProbability=clamp(cfg.itemMissingProbability
+      +(recalled===0?cfg.incorrectResponseMissingIncrement:0)
+      +(exposure.codec==='compact23'?cfg.compact23MissingIncrement:0),0,0.95);
+     if(rng()<missingProbability){worstCase[exposure.codec].push(exposure.codec==='compact23'?0:1);continue;}
+     outcomes[exposure.codec].push(recalled);worstCase[exposure.codec].push(recalled);observed++;
     }
+    worstCaseParticipantDeltas.push(mean(worstCase.compact23)-mean(worstCase.control24));
     if(outcomes.compact23.length&&outcomes.control24.length){
      availableParticipantDeltas.push(mean(outcomes.compact23)-mean(outcomes.control24));
     }
@@ -156,17 +163,22 @@ export function simulateExpandedScenario(options={}){
    availableTotal+=availableParticipantDeltas.length;
    completeCohortDeltas.push(mean(completeParticipantDeltas));
    availableCohortDeltas.push(mean(availableParticipantDeltas));
+   worstCaseCohortDeltas.push(mean(worstCaseParticipantDeltas));
    const n=cohort+1;
    if(targets.has(n)){
     const row=stats.get(n);
     const c=summarizeCohorts(completeCohortDeltas,cfg.margins,cfg.alpha);
     const a=summarizeCohorts(availableCohortDeltas,cfg.margins,cfg.alpha);
+    const w=summarizeCohorts(worstCaseCohortDeltas,cfg.margins,cfg.alpha);
     c.forEach((x,i)=>{if(x.nonInferiority)row.complete.successes[i]++;});
     a.forEach((x,i)=>{if(x.nonInferiority)row.available.successes[i]++;});
+    w.forEach((x,i)=>{if(x.nonInferiority)row.worstCase.successes[i]++;});
     row.complete.sumDifference+=mean(completeCohortDeltas.filter(Number.isFinite))??0;
     row.available.sumDifference+=mean(availableCohortDeltas.filter(Number.isFinite))??0;
+    row.worstCase.sumDifference+=mean(worstCaseCohortDeltas.filter(Number.isFinite))??0;
     row.complete.pairs+=completeTotal;
     row.available.pairs+=availableTotal;
+    row.worstCase.pairs+=n*8;
     row.totalComplete+=completeTotal;
     row.totalAvailable+=availableTotal;
    }
@@ -179,13 +191,14 @@ export function simulateExpandedScenario(options={}){
    participantLogitSd:cfg.participantLogitSd,itemLogitSd:cfg.itemLogitSd,
    participantTreatmentSd:cfg.participantTreatmentSd,itemTreatmentSd:cfg.itemTreatmentSd,
    cohortTreatmentSd:cfg.cohortTreatmentSd,positionEffectPerStep:cfg.positionEffectPerStep,
+   incorrectResponseMissingIncrement:cfg.incorrectResponseMissingIncrement,compact23MissingIncrement:cfg.compact23MissingIncrement,
    participantFatigueSd:cfg.participantFatigueSd,studySecondsPerItem:cfg.studySecondsPerItem,
-   missingness:'Independent item-level missing completely at random; missing responses are not scored as failures.',
+   missingness:'Base item-missing probability plus optional extra missingness after an incorrect latent response and/or for Compact23. Missing responses are not scored as failures in the available-item estimator.',
    pairedEstimand:'Within-participant mean exact-word recall difference (Compact23 minus Control24), using observed items in both codecs.',
    independentUnit:'Content cohort; one cohort-level paired estimate enters the one-sided Student-t interval.'},
   results:cfg.cohortCounts.map(n=>{
    const row=stats.get(n),methods={};
-   for(const [key,label] of [['complete','complete-case participant pairs'],['available','available-item participant pairs']]){
+   for(const [key,label] of [['complete','complete-case participant pairs'],['available','available-item participant pairs'],['worstCase','worst-case missing-data bound']]){
     const stat=row[key],power=stat.successes.map(x=>x/cfg.replications);
     methods[label]={margins:cfg.margins.map((margin,i)=>({margin,power:power[i],
      monteCarloSE:Math.sqrt(power[i]*(1-power[i])/cfg.replications)})),
@@ -210,6 +223,8 @@ export function runExpandedSensitivity(options={}){
   scenarios.push(simulateExpandedScenario({...design,baseRate,trueDifference,margins,cohortCounts,replications,
    seed:(seed+index*104729)>>>0,attrition:options.attrition??0.15,
    itemMissingProbability:options.itemMissingProbability??0.02,
+   incorrectResponseMissingIncrement:options.incorrectResponseMissingIncrement??0,
+   compact23MissingIncrement:options.compact23MissingIncrement??0,
    positionEffectPerStep:options.positionEffectPerStep??-0.01,
    participantFatigueSd:options.participantFatigueSd??0.005}));
   index++;
@@ -217,7 +232,7 @@ export function runExpandedSensitivity(options={}){
  return {schema:'BFL-compact23-expanded-recall-sensitivity/1',
   method:'Balanced incomplete-block repeated-measures simulation; participant-paired available-item estimator; content-cohort-level inference.',
   replications,seed,scenarios,
-  warning:'Synthetic assumptions only. No human observations, empirical variance estimates, final sample-size justification or security claim. The available-item estimator assumes item missingness is independent of recall outcome and codec; test departures from this assumption before preregistration.'};
+  warning:'Synthetic assumptions only. No human observations, empirical variance estimates, final sample-size justification or security claim. The available-item estimator is unbiased only under appropriate missing-at-random assumptions. The worst-case bound imputes missing Compact23 items as failures and missing Control24 items as successes, including attrited participants.'};
 }
 
 function main(){
