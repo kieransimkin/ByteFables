@@ -10,6 +10,7 @@ import { founderCatalogue } from './functional-founders.mjs';
 import { trainDefaultQuality, scoreGenomeQuality } from './quality-fitness.mjs';
 import { OBJECTIVES } from './quality-model.mjs';
 import { evaluateGenome } from './candidate-evaluation.mjs';
+import { LANGUAGE_POLICIES, mutateReferenceLanguage } from './grammar-language-policy.mjs';
 export function randomSource(seed){
  let state=seed>>>0;
  const next=n=>{
@@ -117,20 +118,20 @@ const MAX_NICHES=2;
 function distinct(rows){
  const seen=new Set();return rows.filter(r=>{if(seen.has(r.report.id))return false;seen.add(r.report.id);return true;});
 }
-function configFor({seed=12345,population=12,samples=1,mode='all',objectives=['cool','coherent'],requireConstruction=false}={}){
- if(!Number.isSafeInteger(seed)||!Number.isSafeInteger(population)||population<2||population>32||!Number.isSafeInteger(samples)||samples<0||samples>8||!(mode==='all'||MODES.includes(mode))||typeof requireConstruction!=='boolean')throw Error('Invalid evolutionary budget');
- return {seed,population,samples,mode,objectives:objectiveList(objectives),requireConstruction};
+function configFor({seed=12345,population=12,samples=1,mode='all',objectives=['cool','coherent'],requireConstruction=false,languagePolicy='reference'}={}){
+ if(!Number.isSafeInteger(seed)||!Number.isSafeInteger(population)||population<2||population>32||!Number.isSafeInteger(samples)||samples<0||samples>8||!(mode==='all'||MODES.includes(mode))||typeof requireConstruction!=='boolean'||!LANGUAGE_POLICIES.includes(languagePolicy))throw Error('Invalid evolutionary budget');
+ return {seed,population,samples,mode,objectives:objectiveList(objectives),requireConstruction,languagePolicy};
 }
 function compactEntry(x){return {genome:x.genome,genes:x.genes,operator:x.operator,family:x.family,founderId:x.founderId,parents:x.parents,digest:x.report.id};}
 export function createEvolutionSession(options={}){
- const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction}=config;
+ const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction,languagePolicy}=config;
  const training=options.qualityTraining??trainDefaultQuality(),modelDigest=digest(JSON.stringify(training.model));
  const resume=options.resume??null;
  const fixtures=syntheticFixtures(samples,seed^0x51f15e),holdout=syntheticFixtures(samples,seed^0x8f1d);
  const rand=randomSource(resume?.randomState??seed),archive=new Set(),rejections=Object.create(null),history=[],founders=[];
  let pop=[],niches=[],attempts=0,generation=0,busy=false,failed=false;
  const reject=code=>{rejections[code]=(rejections[code]??0)+1;};
- const context={fixtures,model:training.model,goals,requireConstruction};
+ const context={fixtures,model:training.model,goals,requireConstruction,languagePolicy};
  function qualify(genome,metadata){
   const result=evaluateGenome(genome,context);
   return result.failure?result:{entry:{genome,...metadata,...result}};
@@ -159,7 +160,7 @@ export function createEvolutionSession(options={}){
   if(result?.report?.status!=='tested'||result.report.id!==key||!result.quality)throw Error('Candidate evaluator returned a mismatched result');
   const entry={genome,...metadata,...result};
   pop.push(entry);
-  if(founderId)founders.push({id:founderId,family,status:'tested',digest:entry.report.id,bySize:entry.report.bySize,quality:entry.quality});
+  if(founderId)founders.push({id:founderId,family,status:'tested',digest:entry.report.id,bySize:entry.report.bySize,language:entry.language,quality:entry.quality});
  }
  function assess(...args){
   const job=stage(...args);if(job)accept(job,evaluateGenome(job.genome,context));
@@ -217,7 +218,7 @@ export function createEvolutionSession(options={}){
    else if(op===3)enqueue(()=>typedCrossover(a.genome,b.genome,rand),null,'typed-crossover',a.family,null,ids);
    else if(op===4)enqueue(()=>growAST(a.genome,rand),null,'expression-growth',a.family,null,ids);
    else if(op===5)enqueue(()=>growFunction(a.genome,rand),null,'function-growth',a.family,null,ids);
-   else if(op===6)enqueue(()=>mutateStructure(a.genome,rand),null,'structure-mutation',a.family,null,ids);
+   else if(op===6)enqueue(()=>languagePolicy==='reference'?mutateReferenceLanguage(a.genome,rand):mutateStructure(a.genome,rand),null,languagePolicy==='reference'?'reference-language-mutation':'structure-mutation',a.family,null,ids);
    else enqueue(()=>crossoverResources(a.genome,b.genome,rand),null,'resource-crossover',a.family,null,ids);
   }
   return jobs;
@@ -253,15 +254,16 @@ export function createEvolutionSession(options={}){
   requireIdle();const frontier=pop.filter(a=>!pop.some(b=>b!==a&&dominates(b,a))),evaluated=new Map();
   function held(x){
    if(!evaluated.has(x.report.id)){
-    const validation=validateCandidate(x.genome,{fixtures:holdout});
-    evaluated.set(x.report.id,{...x,holdout:validation,heldOutQuality:validation.status==='tested'?scoreGenomeQuality(x.genome,training.model,holdout,goals):null,construction:verifyConstruction(x.genome)});
+    const held=evaluateGenome(x.genome,{...context,fixtures:holdout});
+    const validation=held.failure?{...held.failure,status:'rejected'}:held.report;
+    evaluated.set(x.report.id,{...x,holdout:validation,heldOutLanguage:held.language??null,heldOutQuality:held.quality??null,construction:verifyConstruction(x.genome)});
    }
    return evaluated.get(x.report.id);
   }
   const finalists=frontier.map(held).filter(x=>x.holdout.status==='tested');
   const lineageFinalists=niches.map(held).filter(x=>x.holdout.status==='tested');
   const holdoutRejections=[...evaluated.values()].filter(x=>x.holdout.status!=='tested').map(x=>({id:x.report.id,reason:x.holdout}));
-  return copy({schema:'BFL-evolution/2',seed,mode,objectives:goals,requireConstruction,generation,attempts,unique:archive.size,rejections:{...rejections},founders:copy(founders),history:copy(history),finalists,lineageFinalists,holdoutRejections,
+  return copy({schema:'BFL-evolution/2',seed,mode,objectives:goals,requireConstruction,languagePolicy,generation,attempts,unique:archive.size,rejections:{...rejections},founders:copy(founders),history:copy(history),finalists,lineageFinalists,holdoutRejections,
    qualityTraining:{datasetSha256:training.datasetSha256??null,modelDigest,evaluation:training.evaluation,training:training.model.training},
    warning:'Tested, not certified. Sample maxima are not exact capacity bounds. Quality scores are learned proxies, not human preference/recall. Arbitrary AST operators can change error-detection strength; no promotion to a production standard.'});
  }
