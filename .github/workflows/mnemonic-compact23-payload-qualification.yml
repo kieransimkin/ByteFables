@@ -1,0 +1,47 @@
+name: Frozen Compact23 payload-unique recovery
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/payload-unique-word-layout.mjs'
+      - 'experiments/mnemonic/compact23-payload-qualification.mjs'
+      - 'experiments/mnemonic/compact23_payload_audit.py'
+      - '.github/workflows/mnemonic-compact23-payload-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-ambiguity-audit
+          path: ambiguity
+          run-id: '51985811234'
+          github-token: '${{ github.token }}'
+      - run: |
+          mkdir -p payload-qualification
+          python experiments/mnemonic/compact23_payload_audit.py frozen-input/minimized-mixed.genome.json ambiguity/ambiguity-audit.json payload-qualification/independent.json
+          node experiments/mnemonic/compact23-payload-qualification.mjs frozen-input/minimized-mixed.genome.json ambiguity/ambiguity-audit.json payload-qualification/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact23-payload-qualification
+          path: payload-qualification/
+          if-no-files-found: warn
+          retention-days: 90
