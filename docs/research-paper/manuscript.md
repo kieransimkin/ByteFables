@@ -1,12 +1,12 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.1 — 26 December 2026**  
+**Working research manuscript, revision 0.2 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
 ## Abstract
 
-Mnemonic encoding converts binary data to text that can be transcribed or recalled by people. Conventional word-list encodings maximise uniform lexical capacity but do not deliberately constrain syntactic or semantic relationships. We investigate a complementary approach: finite, exactly countable sentence languages with explicit selectional constraints, reversible rank mappings, and computational search over codec constructions. We separate the deterministic inverse from offline linguistic models: recovery uses a frozen functional program and grammar, while lexical evidence and learned rewards guide research-time selection. Across public synthetic payloads of 32, 33, 256 and 264 bytes, our construction-aware search checks exact frame capacity, samples byte recovery, and rejects candidates outside declared languages. In an initial wide personification language, action-specific valency reduced inappropriate cross-products but increased the 32-byte full-frame ceiling from 29 to 35 words (32-bit checksum). Subsequent tense and physical-action expansion reduced that ceiling to 33 words and increased the number of three-word sentences by a factor of 2.66. Matched single-seed experiments increased qualified offspring from 85/288 to 193/288 under construction-aware search. Pretrained sentence and masked-language rewards yielded mixed results on policy-derived and illustrative holdouts; these are not measured human recall. We formalise simultaneous prefix ceilings and study density, linguistic constraints and error-detection redundancy as distinct objectives. The 24-word goal remains a research target, not a demonstrated result. No genuine secrets were used.
+Mnemonic encoding converts binary data to text that can be transcribed or recalled by people. Conventional word-list encodings maximise uniform lexical capacity but do not deliberately constrain syntactic or semantic relationships. We investigate a complementary approach: finite, exactly countable sentence languages with explicit selectional constraints, reversible rank mappings, and computational search over codec constructions. We separate the deterministic inverse from offline linguistic models: recovery uses a frozen functional program and grammar, while lexical evidence and learned rewards guide research-time selection. Across public synthetic payloads of 32, 33, 256 and 264 bytes, our construction-aware search checks exact frame capacity, samples byte recovery, and rejects candidates outside declared languages. In an initial wide personification language, action-specific valency reduced inappropriate cross-products but increased the 32-byte full-frame ceiling from 29 to 35 words (32-bit checksum). Subsequent tense and physical-action expansion reduced that ceiling to 33 words and increased the number of three-word sentences by a factor of 2.66. Adding two-word intransitive clauses reduced the ceiling further to 29 words (26 with eight checksum bits), with a substantial regression in existing learned quality scores. Matched single-seed experiments increased qualified offspring from 85/288 to 193/288 under construction-aware search. Pretrained sentence and masked-language rewards yielded mixed results on policy-derived and illustrative holdouts; these are not measured human recall. We formalise simultaneous prefix ceilings and study density, linguistic constraints and error-detection redundancy as distinct objectives. The 24-word goal remains a research target, not a demonstrated result. No genuine secrets were used.
 
 **Keywords:** enumerative coding; mnemonic representation; reversible text generation; finite-state grammar; grammatical evolution; constrained optimisation; selectional preferences; memorability.
 
@@ -133,7 +133,20 @@ Table 2 compares the exact per-size bounds in the later matched capacity study.
 
 In the physical-wide profile, distinct tokens increased from 1,654 to 2,056, actor forms from 997 to 1,195, and verb surfaces from 88 to 265. The exact three-word sentence count grew 2.665-fold. On the sampled stories, frozen learned absurdity (.367→.249), coolness (.666→.415) and coherence (.815→.613) regressed despite density improvements; direct familiarity (.463→.468) and phonetic (.831→.858) scores changed modestly. These measurements suggest a genuine tension between capacity and the current proxies; distribution shift may also explain the difference.
 
-The next compact-clause experiment studies imperative roots, two-word intransitives and definite singular subjects with number-compatible verb forms. It reports the exact total capacity at 24 words including sentence boundaries, rather than inferring a word count from average bits per word. Results are pending at this manuscript revision; do not cite them as established.
+### 6.1.1 Compact clauses: an additive syntax ablation
+
+The v3 experiment preserves the physical-wide/familiar v2 graph objects and adds successive imperative, intransitive and definite singular branches. The complete real-corpus run 51918096918 passed all grammar, inclusion and byte-recovery checks. It added 1,899 lexical-evidence records. The wide profile includes 127 imperative verb surfaces, 991 additional intransitive verbs, and, in the final agreement variant, 1,143 article-led subject forms and 244 number-compatible verb forms.
+
+| Variant | Wide: 32-bit | Wide: 8-bit | Familiar: 32-bit | Familiar: 8-bit |
+|---|---:|---:|---:|---:|
+| Physical v2 | 33 | 30 | 38 | 35 |
+| + Imperatives | 33 | 30 | 38 | 35 |
+| + Intransitives | 29 | 26 | 32 | 29 |
+| + Singular agreement | 29 | 26 | 32 | 29 |
+
+The wide intransitive profile has 1,218,701 exact two-word sentences, compared with 34,456 in the imperative-only addition. For the agreement-wide language, exact log2 cumulative capacity through 24 words is 244.40045 bits, versus 212.76049 bits for the physical-wide baseline. The remaining full-frame gap is approximately 43.60 bits (19.60 bits for the separate 8-bit frame), despite 4,152 distinct lexical tokens. Thus raw vocabulary size is not an adequate density predictor: the actual role and path constraints matter. Singular agreement adds many lexical forms but scarcely affects short-frame capacity; its article consumes an information-poor word.
+
+The final wide and familiar full-checksum bounds for [32,33,256,264] bytes are respectively [29,30,204,210] and [32,33,227,234]. All 16 profile/checksum combinations passed 24 byte-recovery fixtures each (384 total). The frozen wide-coherence proxy decreased from .615 to .457 for the intransitive expansion, with absurdity .244 to .114 and coolness .415 to .146. The phonetic proxy rose from .856 to .881. The added clauses are often short and vivid, but some use unexpected or unsuitable senses; examples include “Destroyers float.” and “Matches murmur.” These observations warrant independent lexical review and sentence-level labels, not model promotion. No matched human experiment or new evolutionary pilot was conducted on the compact pack in this run.
 
 ### 6.2 Contextual generalisation
 
@@ -192,7 +205,7 @@ All numeric results are linked to the public research implementation and CI arti
 
 [6] McDaniel, M. A., & Einstein, G. O. (1986). Bizarre imagery as an effective memory aid: The importance of distinctiveness. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 12(1), 54–65. https://doi.org/10.1037/0278-7393.12.1.54
 
-[7] Einstein, G. O., & McDaniel, M. A. (1995). The bizarreness effect: It's not surprising, it's complex. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 21(2), 422–435. https://pubmed.ncbi.nlm.nih.gov/7738508/ (author list and pagination to verify at final bibliography review).
+[7] McDaniel, M. A., Einstein, G. O., DeLosh, E. L., May, C. P., & Brady, P. (1995). The bizarreness effect: It's not surprising, it's complex. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 21(2), 422–435. https://doi.org/10.1037/0278-7393.21.2.422
 
 [8] Miller, G. A. (1995). WordNet: A lexical database for English. *Communications of the ACM*, 38(11), 39–41. https://doi.org/10.1145/219717.219748
 
@@ -221,5 +234,6 @@ Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706
 | Real two-tier checkpoint parity | [Run 51913863987](https://github.com/kieransimkin/ByteFables/actions/runs/51913863987), PR #20 |
 | Prefix-optimal bands and constructive search | [Run 51915474597](https://github.com/kieransimkin/ByteFables/actions/runs/51915474597), PR #21 |
 | Expanded physical/tense capacity | [Run 51917239115](https://github.com/kieransimkin/ByteFables/actions/runs/51917239115), PR #22 |
+| Compact clause syntax and 24-word capacity | [Run 51918096918](https://github.com/kieransimkin/ByteFables/actions/runs/51918096918), commit ba969072566d8d198475c222d4b35acc40d5e97d |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
