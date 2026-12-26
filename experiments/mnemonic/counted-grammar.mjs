@@ -4,8 +4,8 @@
 // then word order, then suffix rank. Acyclic graph gives exact suffix counts.
 export function compileCountedGrammar(id,spec){
   if(typeof id!=="string"||! /^[a-z0-9-]+$/.test(id)||!spec||typeof spec!=="object")throw Error("Invalid grammar ID");
-  const raw=spec.nodes;
-  if(!raw||typeof raw!=="object"||!Object.hasOwn(raw,spec.start))throw Error("Missing start node");
+  const raw=spec.nodes,start=spec.start;
+  if(!raw||typeof raw!=="object"||!Object.hasOwn(raw,start))throw Error("Missing start node");
   const names=Object.keys(raw);
   if(!names.length||names.length>1024||names.some(k=>! /^[a-zA-Z0-9_-]+$/.test(k)))throw Error("Invalid node set");
   const nodes=new Map();
@@ -25,7 +25,7 @@ export function compileCountedGrammar(id,spec){
     });
     nodes.set(name,{accept:n.accept,edges});
   }
-  if(nodes.get(spec.start).accept)throw Error("Empty sentence is not allowed");
+  if(nodes.get(start).accept)throw Error("Empty sentence is not allowed");
   const visiting=new Set(),counts=new Map();
   function visit(name){
     if(visiting.has(name))throw Error("Grammar cycle");
@@ -40,7 +40,7 @@ export function compileCountedGrammar(id,spec){
     if(!c.some(x=>x>0n))throw Error("Dead state "+name);
     visiting.delete(name);counts.set(name,c);return c;
   }
-  const total=visit(spec.start);
+  const total=visit(start);
   if(counts.size!==nodes.size)throw Error("Unreachable node");
   const rows=[];
   for(let words=1;words<total.length;words++){
@@ -48,7 +48,7 @@ export function compileCountedGrammar(id,spec){
     if(!capacity)continue;
     function rankWords(tokens){
       if(!Array.isArray(tokens)||tokens.length!==words)return null;
-      let name=spec.start,r=0n;
+      let name=start,r=0n;
       for(let i=0;i<words;i++){
         const rem=words-i-1;let chosen=false;
         for(const edge of nodes.get(name).edges){
@@ -64,7 +64,7 @@ export function compileCountedGrammar(id,spec){
     }
     function unrankWords(rank){
       if(typeof rank!=="bigint"||rank<0n||rank>=capacity)throw Error("Sentence rank out of bounds");
-      const tokens=[];let name=spec.start;
+      const tokens=[];let name=start;
       for(let i=0;i<words;i++){
         const rem=words-i-1;let chosen=false;
         for(const edge of nodes.get(name).edges){

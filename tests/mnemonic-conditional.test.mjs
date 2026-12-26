@@ -62,3 +62,12 @@ test('annotation tags and graph source are reproducible independent copies',()=>
  const g=graphDefinition(CONDITIONAL_PACK_IDS[0]);g.nodes[g.start].edges.length=0;
  assert.ok(graphDefinition(CONDITIONAL_PACK_IDS[0]).nodes[g.start].edges.length);
 });
+
+test('compiled grammar does not retain mutable graph source',()=>{
+ const spec={start:'a',nodes:{a:N(false,[E(['cats'],'end')]),end:N(true)}};
+ const pack=compileCountedGrammar('copy',spec);const row=pack.rows[0];
+ spec.start='end';spec.nodes.a.edges[0].words[0]='dogs';
+ assert.deepEqual(row.unrankWords(0n),['cats']);
+ assert.equal(row.rankWords(['cats']),0n);
+ assert.equal(row.rankWords(['dogs']),null);
+});
