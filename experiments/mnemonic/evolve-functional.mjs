@@ -8,7 +8,7 @@ import { typedCrossover, growAST, growFunction, mutateStructure, crossoverResour
 import { verifyConstruction } from './functional-certificate.mjs';
 import { founderCatalogue } from './functional-founders.mjs';
 import { trainDefaultQuality, scoreGenomeQuality } from './quality-fitness.mjs';
-import { OBJECTIVES } from './quality-model.mjs';
+import { OBJECTIVES, CRITERIA, objectiveValue } from './quality-model.mjs';
 import { LEXICAL_OBJECTIVES,validateLexicalEvidence } from './lexical-fitness.mjs';
 import { corpusFounders } from './corpus-source-packs.mjs';
 import { validateContextualModel } from './contextual-reward.mjs';
@@ -120,13 +120,17 @@ const MAX_NICHES=2;
 function distinct(rows){
  const seen=new Set();return rows.filter(r=>{if(seen.has(r.report.id))return false;seen.add(r.report.id);return true;});
 }
-function configFor({seed=12345,population=12,samples=1,mode='all',objectives=['cool','coherent'],requireConstruction=false,languagePolicy='reference'}={}){
+function configFor({seed=12345,population=12,samples=1,mode='all',objectives=['cool','coherent'],requireConstruction=false,languagePolicy='reference',tierPolicy=null}={}){
  if(!Number.isSafeInteger(seed)||!Number.isSafeInteger(population)||population<2||population>32||!Number.isSafeInteger(samples)||samples<0||samples>8||!(mode==='all'||MODES.includes(mode))||typeof requireConstruction!=='boolean'||!LANGUAGE_POLICIES.includes(languagePolicy))throw Error('Invalid evolutionary budget');
- return {seed,population,samples,mode,objectives:objectiveList(objectives),requireConstruction,languagePolicy};
+ if(tierPolicy!==null){
+  if(!tierPolicy||Object.keys(tierPolicy).sort().join(',')!=='digest,every,limit,masked'||!isDigest(tierPolicy.digest)||!Number.isSafeInteger(tierPolicy.every)||tierPolicy.every<1||tierPolicy.every>1000||!Number.isSafeInteger(tierPolicy.limit)||tierPolicy.limit<population||tierPolicy.limit>128||typeof tierPolicy.masked!=='boolean'||!requireConstruction||languagePolicy!=='valency')throw Error('Invalid tier policy; construction-qualified valency search required');
+  tierPolicy={...tierPolicy};
+ }
+ return {seed,population,samples,mode,objectives:objectiveList(objectives),requireConstruction,languagePolicy,tierPolicy};
 }
 function compactEntry(x){return {genome:x.genome,genes:x.genes,operator:x.operator,family:x.family,founderId:x.founderId,parents:x.parents,digest:x.report.id};}
 export function createEvolutionSession(options={}){
- const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction,languagePolicy}=config;
+ const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction,languagePolicy,tierPolicy}=config;
  const training=copy(options.qualityTraining??trainDefaultQuality()),modelDigest=digest(JSON.stringify(training.model));
  const table=training.model.lexicalEvidence??null,pack=training.model.corpusPacks??null;
  if(goals.includes('compatibility')&&!training.model.contextual)throw Error('Compatibility objective requires --contextual-model');
@@ -235,28 +239,69 @@ export function createEvolutionSession(options={}){
   }
   return jobs;
  }
- function commitGeneration(jobs,results){
+ function acceptBatch(jobs,results){
   if(!Array.isArray(results)||results.length!==jobs.length)throw Error('Incomplete candidate evaluation batch');
   jobs.forEach((job,i)=>accept(job,results[i]));
-  updateNiches(pop);
-  pop=select(pop,population);
-  generation++;
-  history.push({generation,survivors:pop.length,families:[...new Set(pop.map(x=>x.family))],nicheFamilies:[...new Set(niches.map(x=>x.family))],attempts,rejections:{...rejections}});
+ }
+ function completeGeneration(selected,tier=null){
+  // Preserve cheap lineage representatives independently. Never mix
+  // expensive and cheap scores on the same Pareto front.
+  updateNiches(pop);pop=selected;generation++;
+  history.push({generation,survivors:pop.length,families:[...new Set(pop.map(x=>x.family))],nicheFamilies:[...new Set(niches.map(x=>x.family))],attempts,rejections:{...rejections},...(tier?{tier}:{})});
   busy=false;return true;
  }
+ function commitGeneration(jobs,results){
+  acceptBatch(jobs,results);return completeGeneration(select(pop,population));
+ }
+ async function commitTierGeneration(jobs,results,rescore){
+  acceptBatch(jobs,results);
+  if((generation+1)%tierPolicy.every!==0)return completeGeneration(select(pop,population));
+  const cheap=select(pop,population),shortlist=select(pop,tierPolicy.limit);
+  // Only the trusted host receives these already validated, public-genome
+  // candidates. No candidate AST can call or observe the external scorer.
+  const response=await rescore(copy(shortlist.map(r=>({id:r.report.id,genome:r.genome}))),copy(fixtures));
+  if(!Array.isArray(response)||response.length!==shortlist.length)throw Error('Incomplete tier evaluation batch');
+  const byKey=new Map(),keys=new Set(shortlist.map(r=>r.report.id));
+  const inUnit=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=1;
+  for(const row of response){
+   if(!row||!keys.has(row.id)||byKey.has(row.id)||!row.scores||Object.keys(row.scores).sort().join(',')!==[...CRITERIA].sort().join(',')||CRITERIA.some(k=>!inUnit(row.scores[k]))||tierPolicy.masked&&(!inUnit(row.maskedCompatibility)||!inUnit(row.maskedCoverage)))throw Error('Invalid tier evaluation result');
+   byKey.set(row.id,row);
+  }
+  const reranked=shortlist.map(entry=>{
+   const stage=byKey.get(entry.report.id),q=entry.quality,scores={...q.scores,...stage.scores};
+   const objectives=[...q.objectives],objectiveValues={...q.objectiveValues};
+   for(const k of objectives)if(CRITERIA.includes(k)||k==='balanced')objectiveValues[k]=objectiveValue(scores,k);
+   if(tierPolicy.masked){objectives.push('masked-compatibility');objectiveValues['masked-compatibility']=stage.maskedCompatibility;}
+   return {...entry,quality:{...q,scores,objectives,objectiveValues}};
+  });
+  const selectedKeys=select(reranked,population).map(r=>r.report.id),originals=new Map(shortlist.map(r=>[r.report.id,r]));
+  const selected=selectedKeys.map(k=>originals.get(k));
+  const cheapKeys=new Set(cheap.map(r=>r.report.id));
+  return completeGeneration(selected,{shortlisted:shortlist.length,selected:selectedKeys,changed:selectedKeys.filter(k=>!cheapKeys.has(k)).length,
+   ...(tierPolicy.masked?{meanMaskedCoverage:response.reduce((sum,r)=>sum+r.maskedCoverage,0)/response.length}:{})});
+ }
  function step(){
-  requireIdle();
+  requireIdle();if(tierPolicy)throw Error('Tier policy requires stepTiered');
   try{
    const jobs=prepareGeneration();if(jobs===null)return false;
    return commitGeneration(jobs,jobs.map(j=>evaluateGenome(j.genome,context)));
   }catch(error){if(busy)failed=true;busy=false;throw error;}
  }
  async function stepParallel(evaluateBatch){
-  requireIdle();if(typeof evaluateBatch!=='function')throw Error('Missing parallel evaluator');
+  requireIdle();if(tierPolicy)throw Error('Tier policy requires stepTiered');if(typeof evaluateBatch!=='function')throw Error('Missing parallel evaluator');
   try{
    const jobs=prepareGeneration();if(jobs===null)return false;
    const results=jobs.length?await evaluateBatch(jobs.map(j=>j.genome),copy(context)):[];
    return commitGeneration(jobs,results);
+  }catch(error){if(busy)failed=true;busy=false;throw error;}
+ }
+ async function stepTiered(evaluateBatch,rescore){
+  requireIdle();
+  if(!tierPolicy||typeof rescore!=='function'||!(evaluateBatch===null||typeof evaluateBatch==='function'))throw Error('Missing tier policy or evaluator');
+  try{
+   const jobs=prepareGeneration();if(jobs===null)return false;
+   const results=evaluateBatch&&jobs.length?await evaluateBatch(jobs.map(j=>j.genome),copy(context)):jobs.map(j=>evaluateGenome(j.genome,context));
+   return await commitTierGeneration(jobs,results,rescore);
   }catch(error){if(busy)failed=true;busy=false;throw error;}
  }
  function snapshot(){
@@ -274,13 +319,14 @@ export function createEvolutionSession(options={}){
   }
   const finalists=frontier.map(held).filter(x=>x.holdout.status==='tested');
   const lineageFinalists=niches.map(held).filter(x=>x.holdout.status==='tested');
+  const tierSurvivors=tierPolicy?pop.map(held).filter(x=>x.holdout.status==='tested'):null;
   const holdoutRejections=[...evaluated.values()].filter(x=>x.holdout.status!=='tested').map(x=>({id:x.report.id,reason:x.holdout}));
-  return copy({schema:'BFL-evolution/2',seed,mode,objectives:goals,requireConstruction,languagePolicy,generation,attempts,unique:archive.size,rejections:{...rejections},founders:copy(founders),history:copy(history),finalists,lineageFinalists,holdoutRejections,
+  return copy({schema:'BFL-evolution/2',seed,mode,objectives:goals,requireConstruction,languagePolicy,generation,attempts,unique:archive.size,rejections:{...rejections},founders:copy(founders),history:copy(history),finalists,lineageFinalists,holdoutRejections,...(tierPolicy?{tierPolicy,tierSurvivors}:{}),
    qualityTraining:{datasetSha256:training.datasetSha256??null,modelDigest,evaluation:training.evaluation,training:training.model.training},
    warning:'Tested, not certified. Sample maxima are not exact capacity bounds. Quality scores are learned proxies, not human preference/recall. Arbitrary AST operators can change error-detection strength; no promotion to a production standard.'});
  }
  function progress(){requireIdle();return {generation,attempts,unique:archive.size,population:pop.length,niches:niches.length,families:[...new Set(niches.map(x=>x.family))],rejections:{...rejections}};}
- return Object.freeze({step,stepParallel,snapshot,finish,progress});
+ return Object.freeze({step,stepParallel,stepTiered,snapshot,finish,progress});
 }
 export function restoreEvolutionSession(checkpoint,{qualityTraining=null}={}){
  if(!checkpoint||typeof checkpoint!=='object'||!checkpoint.config)throw Error('Invalid checkpoint');
