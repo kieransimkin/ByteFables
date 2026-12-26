@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.3 — 26 December 2026**  
+**Working research manuscript, revision 0.4 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -166,6 +166,12 @@ The past-expanded wide profile has 1,470 intransitive verb surfaces, versus 991 
 This ablation identifies a density–proxy-quality frontier rather than a single best grammar. Twelve independent two-word sentences require a radix of at least 2^24 (16,777,216) to represent every 288-bit frame at that exact length, or 2^22 for the 264-bit control. The full mixed-length language is counted explicitly; this illustrative radix is not a general lower bound for all possible 24-word grammars. The density variants continue to admit awkward or unwanted senses (e.g. the broad past profile retains verbs such as "burp" and inherited ambiguous subjects). The new scene policy does not certify every cross-product; further subject and sense review remains necessary.
 
 A prospective blinded dataset draws sixteen exact two-word ranks from each of the eight profiles using a fixed SHA-256 rejection stream. The initial run produced 128 distinct items, with source/rank assignments stored separately. Reviewers can record ordinal naturalness, vividness and perceived distinctiveness judgments, or abstain; local tooling records responses incrementally under nonidentifying pseudonyms. Descriptive summaries weight each rated clause equally and report coverage. No ratings have yet been collected. The sample is balanced by profile rather than clause type, and repeated reviewers or shared texts induce dependence; these judgments would not establish delayed exact recovery.
+
+### 6.1.3 Agreement-aware roles and sense expansion (ongoing)
+
+The next additive ablation tests independently constrained plural subject groups, non-primary dictionary senses and article-free singular mass readings. Object/location/phenomenon, animal and occupation-root human subjects are admitted only through explicit morphology and semantic-category checks. Inanimate subjects may use deliberate personification; animate groups require a matching-lemma WordNet no-complement frame 2. Non-primary sense expansion preserves the exact sense identifier, index and supporting frame for every proposed verb surface; dictionary sense existence is not evidence that the reader will infer that sense. A separate authored mass-reading list uses only attested finite past or third-person singular verbs supported by primary frame 1 and a scene anchor. It introduces no article or hidden side information. All preceding paths are retained in each additive step.
+
+The protocol uses the unchanged v4 past profiles as controls, compares exact two-word cardinalities and full-frame ceilings at both checksum lengths, and repeats public fixture validation and blind sampling. Two matched constructive-search seeds each compare six generations of four parents and four proposals per parent (96 proposals per arm per seed) under the frozen surface/lexical objectives and minimum 32 checksum bits. Founder counts differ by design; this is an engineering ablation rather than a controlled causal estimate. These new experiments are planned/running at this revision; no numerical findings or human ratings are asserted until completed artifacts are inspected.
 
 ### 6.2 Contextual generalisation
 

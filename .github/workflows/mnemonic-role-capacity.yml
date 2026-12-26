@@ -5,6 +5,7 @@ on:
       - 'experiments/mnemonic/build_role_capacity.py'
       - 'experiments/mnemonic/role-capacity-policy-v0.json'
       - 'experiments/mnemonic/benchmark-role-capacity.mjs'
+      - 'experiments/mnemonic/pilot-role-capacity.mjs'
       - 'experiments/mnemonic/scene-review-cli.mjs'
       - 'tests/mnemonic-scene-review.test.mjs'
       - 'experiments/mnemonic/corpus-source-packs.mjs'
@@ -28,7 +29,7 @@ permissions:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       SCENE_RUN: "${{ inputs.scene_run || '51920458199' }}"
       SOURCE_RUN: "${{ inputs.source_run || '51912133258' }}"
@@ -86,6 +87,8 @@ jobs:
         run: |
           node experiments/mnemonic/benchmark-role-capacity.mjs scene-input/scene-packs.json role-packs.json role-evidence.json pretrained-input/specialist-ensemble.json role-review.json role-review-key.json > role-benchmark.json
           cat role-benchmark.json
+      - name: Matched two-seed constructive search
+        run: node experiments/mnemonic/pilot-role-capacity.mjs role-packs.json role-evidence.json pretrained-input/specialist-ensemble.json role-pilot.json
       - name: Retain corpus attribution
         run: |
           cp scene-input/source-attribution.md source-attribution.md
@@ -99,6 +102,7 @@ jobs:
             role-audit.json
             role-build.json
             role-benchmark.json
+            role-pilot.json
             role-review-key.json
             source-attribution.md
             wordfreq-upstream-attribution.txt
