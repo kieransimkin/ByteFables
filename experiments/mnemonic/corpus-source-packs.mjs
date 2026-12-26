@@ -41,6 +41,42 @@ function valencyGraph(p){
  }
  return {start:'root',nodes};
 }
+// Compact profiles extend the same explicit valency language, with an
+// opt-in versioned syntax marker. The old valencyGraph is never rewritten.
+function compactGraph(p){
+ const graph=valencyGraph(p),nodes=graph.nodes;
+ const edge=(a,ws,to)=>{if(ws.length)nodes[a].edges.push({words:[...ws],to});};
+ const optional=xs=>Array.isArray(xs)&&!xs.length?[]:words(xs);
+ const newNode=id=>{if(Object.hasOwn(nodes,id))throw Error('Duplicate compact state');nodes[id]={accept:false,edges:[]};return id;};
+ function targets(start,a,label){
+  if(!a||!id.test(a.id))throw Error('Invalid compact action');
+  const o=newNode(label+'-object'),verbs=words(a.verbs),objects=words(a.objects),mods=optional(a.objectMods);
+  edge(start,verbs,o);edge(o,objects,'end');
+  if(mods.length){const t=newNode(label+'-target');edge(o,mods,t);edge(t,objects,'end');}
+ }
+ // All groups share one subjectless imperative root. The deterministic
+ // grammar compiler rejects any collision with other first words.
+ let singular=false;
+ for(const [i,g] of p.groups.entries()){
+  if(!Array.isArray(g.imperatives)||g.imperatives.length>32||!Array.isArray(g.intransitive))throw Error('Invalid compact group');
+  for(const [j,a] of g.imperatives.entries())targets('root',a,'imp'+i+'-'+j);
+  edge('g'+i+'-action',optional(g.intransitive),'end');
+  if(g.singular!==undefined){
+   const x=g.singular;
+   if(!x||!Array.isArray(x.actions)||!x.actions.length||x.actions.length>32)throw Error('Invalid singular group');
+   if(!singular){
+    singular=true;newNode('article');newNode('singular-actor');edge('root',['the'],'article');
+    const mods=optional(p.modifiers);
+    // Avoid unreachable modifier state when no adjectives are available.
+    if(mods.length)edge('article',mods,'singular-actor');else delete nodes['singular-actor'];
+   }
+   const a=newNode('singular-action'+i),actors=words(x.actors);
+   edge('article',actors,a);if(nodes['singular-actor'])edge('singular-actor',actors,a);
+   for(const [j,action] of x.actions.entries())targets(a,action,'sing'+i+'-'+j);
+  }
+ }
+ return graph;
+}
 export function corpusPackReferences(pack){
  if(pack===null||pack===undefined)return [];
  if(typeof pack!=='object'||Array.isArray(pack))throw Error('Invalid corpus pack');
@@ -53,14 +89,15 @@ export function corpusPackReferences(pack){
   for(const g of p.groups){if(!g||!id.test(g.id)||groups.has(g.id))throw Error('Invalid corpus group');groups.add(g.id);}
   const strict=pack.schema==='BFL-corpus-packs/1';
   if(strict!==p.id.startsWith('corpus-'+p.mode+'-valency-'))throw Error('Valency profile id and pack schema mismatch');
-  const g=strict?valencyGraph(p):flatGraph(p);compileCountedGrammar(p.id,g);refs.push({id:p.id,style:p.mode,graph:g});
+  if(p.syntax!==undefined&&(!strict||p.syntax!=='compact-v1'||!p.id.includes('-compact-')))throw Error('Invalid compact syntax marker');
+  const g=strict?(p.syntax==='compact-v1'?compactGraph(p):valencyGraph(p)):flatGraph(p);compileCountedGrammar(p.id,g);refs.push({id:p.id,style:p.mode,graph:g});
  }
  checked.set(pack,refs);return refs;
 }
 export function corpusFounders(pack){
  return corpusPackReferences(pack).map(({id,style,graph})=>({id,family:'corpus-source',mode:style,genes:null,build(){
   const g=makeSeed({mode:style,mapping:'spread'});
-  g.resources={sentences:[{id,graph:JSON.parse(JSON.stringify(graph))}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:id,to:0,maxWords:5}]}]}]};
+  g.resources={sentences:[{id,graph:JSON.parse(JSON.stringify(graph))}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:id,to:0,maxWords:pack.profiles.find(p=>p.id===id)?.syntax==='compact-v1'?6:5}]}]}]};
   return g;
  }}));
 }
