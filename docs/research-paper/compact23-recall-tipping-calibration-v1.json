@@ -1,0 +1,236 @@
+{
+  "schema": "BFL-compact23-recall-tipping-calibration/1",
+  "status": "synthetic-exploratory-calibration",
+  "source": {
+    "workflowRunId": 52005055625,
+    "artifactId": 17934038136,
+    "sourceCommit": "3aa6e8c2a7707d1f6811da28448e69ddce875f06",
+    "seed": 20261231
+  },
+  "design": {
+    "cohorts": 48,
+    "participantsPerCohort": 8,
+    "participants": 384,
+    "storyBank": 8,
+    "storiesPerParticipant": 8,
+    "itemsPerCodecPerParticipant": 4,
+    "minutesPerParticipant": 16
+  },
+  "settings": {
+    "replications": 2000,
+    "imputations": 30,
+    "marginScenario": 0.1,
+    "alphaOneSided": 0.05,
+    "priorStrength": 2,
+    "baseRate": 0.6
+  },
+  "scenarios": [
+    {
+      "id": "mcar",
+      "missingFractionByCodec": {
+        "compact23": 0.20814,
+        "control24": 0.20814
+      },
+      "boundaryZeroShift": {
+        "falseNonInferiorityRate": 0.037,
+        "monteCarlo95": [
+          0.0287,
+          0.0453
+        ],
+        "lowerBoundCoverage": 0.963
+      },
+      "interiorZeroShift": {
+        "nonInferiorityDeclarationRate": 0.748,
+        "lowerBoundCoverage": 0.97
+      }
+    },
+    {
+      "id": "codec-dependent-mar",
+      "missingFractionByCodec": {
+        "compact23": 0.273,
+        "control24": 0.209
+      },
+      "boundaryZeroShift": {
+        "falseNonInferiorityRate": 0.0315,
+        "monteCarlo95": [
+          0.0238,
+          0.0392
+        ],
+        "lowerBoundCoverage": 0.9685
+      },
+      "interiorZeroShift": {
+        "nonInferiorityDeclarationRate": 0.702,
+        "lowerBoundCoverage": 0.974
+      }
+    },
+    {
+      "id": "outcome-dependent-mnar",
+      "missingFractionByCodec": {
+        "compact23": 0.314,
+        "control24": 0.294
+      },
+      "boundaryZeroShift": {
+        "falseNonInferiorityRate": 0.042,
+        "monteCarlo95": [
+          0.0332,
+          0.0508
+        ],
+        "lowerBoundCoverage": 0.958
+      },
+      "boundaryOracleShift": {
+        "falseNonInferiorityRate": 0.0305,
+        "monteCarlo95": [
+          0.023,
+          0.038
+        ],
+        "lowerBoundCoverage": 0.9695
+      },
+      "interiorZeroShift": {
+        "nonInferiorityDeclarationRate": 0.725,
+        "lowerBoundCoverage": 0.968
+      },
+      "interiorOracleShift": {
+        "nonInferiorityDeclarationRate": 0.7015,
+        "lowerBoundCoverage": 0.9725
+      }
+    },
+    {
+      "id": "differential-outcome-mnar",
+      "missingFractionByCodec": {
+        "compact23": 0.356,
+        "control24": 0.243
+      },
+      "boundaryZeroShift": {
+        "falseNonInferiorityRate": 0.968,
+        "monteCarlo95": [
+          0.9603,
+          0.9757
+        ],
+        "lowerBoundCoverage": 0.032
+      },
+      "boundaryOracleShift": {
+        "falseNonInferiorityRate": 0.02,
+        "monteCarlo95": [
+          0.0139,
+          0.0261
+        ],
+        "lowerBoundCoverage": 0.98
+      },
+      "interiorZeroShift": {
+        "nonInferiorityDeclarationRate": 1,
+        "lowerBoundCoverage": 0.0405
+      },
+      "interiorOracleShift": {
+        "nonInferiorityDeclarationRate": 0.6195,
+        "lowerBoundCoverage": 0.9845
+      }
+    },
+    {
+      "id": "low-ability-attrition-mnar",
+      "missingFractionByCodec": {
+        "compact23": 0.16,
+        "control24": 0.16
+      },
+      "boundaryZeroShift": {
+        "falseNonInferiorityRate": 0.0325,
+        "monteCarlo95": [
+          0.0247,
+          0.0403
+        ],
+        "lowerBoundCoverage": 0.9675
+      },
+      "boundaryOracleShift": {
+        "falseNonInferiorityRate": 0.034,
+        "monteCarlo95": [
+          0.0261,
+          0.0419
+        ],
+        "lowerBoundCoverage": 0.966
+      },
+      "interiorZeroShift": {
+        "nonInferiorityDeclarationRate": 0.788,
+        "lowerBoundCoverage": 0.9695
+      },
+      "interiorOracleShift": {
+        "nonInferiorityDeclarationRate": 0.7995,
+        "lowerBoundCoverage": 0.968
+      }
+    }
+  ],
+  "fullGridDifferentialMnarDiagnostic": {
+    "seed": 26261240,
+    "trueDifference": -0.1,
+    "oracleShift": {
+      "common": -0.20083837987635733,
+      "differential": -0.19965880158953742,
+      "compact23": {
+        "missingRate": 0.27911126631680033,
+        "observedRate": 0.5797790469879264,
+        "shift": -0.30066778067112604,
+        "missingFraction": 0.3648013959661388
+      },
+      "control24": {
+        "missingRate": 0.49381874278704524,
+        "observedRate": 0.5948277218686339,
+        "shift": -0.10100897908158862,
+        "missingFraction": 0.25099627415849457
+      }
+    },
+    "marReference": {
+      "meanDifference": 0.0056640625,
+      "lowerBound": -0.03365474004624981,
+      "nonInferiority": true
+    },
+    "nearestOracleGridCell": {
+      "commonShift": -0.2,
+      "differentialShift": -0.2,
+      "meanDifference": -0.07532552083333331,
+      "lowerBound": -0.11389812439913885,
+      "nonInferiority": false
+    },
+    "grid": {
+      "testedCells": 44,
+      "nonPositiveShiftCells": 24,
+      "nonPositiveShiftCellsNotSupportingNonInferiority": 15,
+      "worstNonPositiveShiftCell": {
+        "commonShift": -0.2,
+        "differentialShift": -0.5,
+        "meanDifference": -0.15824652777777773,
+        "lowerBound": -0.19634712506729327,
+        "nonInferiority": false
+      }
+    },
+    "tippingPoints": [
+      {
+        "commonShift": -0.3,
+        "lastPassingDifferentialShift": -0.1,
+        "firstFailingDifferentialShift": -0.2,
+        "interpolated": -0.13947937897861915
+      },
+      {
+        "commonShift": -0.2,
+        "lastPassingDifferentialShift": -0.1,
+        "firstFailingDifferentialShift": -0.2,
+        "interpolated": -0.15568196382361488
+      },
+      {
+        "commonShift": -0.1,
+        "lastPassingDifferentialShift": -0.1,
+        "firstFailingDifferentialShift": -0.2,
+        "interpolated": -0.1825223493630873
+      },
+      {
+        "commonShift": 0,
+        "lastPassingDifferentialShift": -0.2,
+        "firstFailingDifferentialShift": -0.3,
+        "interpolated": -0.21959955439157575
+      }
+    ]
+  },
+  "interpretation": {
+    "mar": "Boundary false-non-inferiority rates were below 5% and lower-bound coverage above 95% in these synthetic scenarios; the estimator was mildly conservative.",
+    "differentialMnar": "The MAR reference declared non-inferiority in 96.8% of boundary trials despite a true -10-point difference. Simulator-known oracle shifts restored coverage, but are unavailable in real studies.",
+    "power": "Interior declaration rates are operating characteristics of the all-assigned sensitivity estimator and must not be conflated with the eligible available-item primary-estimator power calculation.",
+    "limitations": "Synthetic DGP only; not independent statistical validation, not a margin justification, not human data and not authorization to recruit."
+  }
+}

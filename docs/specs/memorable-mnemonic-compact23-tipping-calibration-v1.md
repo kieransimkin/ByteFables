@@ -61,3 +61,25 @@ Every rate includes a Monte Carlo standard error and an approximate 95% Monte Ca
 ## Full-grid differential-MNAR demonstration
 
 The report also includes one fixed-seed full sensitivity-grid demonstration under differential outcome-dependent missingness. It contrasts the zero-shift MAR reference with the nearest oracle-shift cell and reports the tipping intervals and the number of non-positive-shift cells that fail non-inferiority. This checks that the ordinary user-facing grid can expose the failure mode that the zero-shift estimate conceals. The oracle cell remains a simulator-only diagnostic.
+
+
+## Completed 2,000-replication calibration (26 December 2026)
+
+The frozen CI run used 2,000 replications, 30 imputations, 48 cohorts / 384 planned participants, seed 20261231, baseline 0.60, prior strength 2 and margin scenario 0.10. It completed successfully in [workflow run 52005055625](https://github.com/kieransimkin/ByteFables/actions/runs/52005055625); artifact 17934038136 is retained by Actions for 90 days. The committed aggregate summary is compact23-recall-tipping-calibration-v1.json.
+
+| Scenario / condition | False non-inferiority at boundary | Lower-bound coverage |
+|---|---:|---:|
+| MCAR, zero shift | 3.70% | 96.30% |
+| Codec-dependent MAR, zero shift | 3.15% | 96.85% |
+| Equal outcome-dependent MNAR, zero shift | 4.20% | 95.80% |
+| Equal outcome-dependent MNAR, oracle shift | 3.05% | 96.95% |
+| Differential MNAR, zero shift | 96.80% | 3.20% |
+| Differential MNAR, oracle shift | 2.00% | 98.00% |
+| Low-ability attrition MNAR, zero shift | 3.25% | 96.75% |
+| Low-ability attrition MNAR, oracle shift | 3.40% | 96.60% |
+
+The MAR boundary rates are mildly conservative in these simulated conditions. The differential-MNAR zero-shift failure is severe: the model can declare non-inferiority when the true difference is at the margin. The oracle shift restores calibration because it supplies the latent missing-outcome contrast; it is not available to researchers analysing actual missing data.
+
+At the interior -5-point alternative, the all-assigned estimator's non-inferiority declaration rates were 74.8% (MCAR), 70.2% (codec-dependent MAR), 72.5% (equal MNAR zero shift), 70.15% (equal MNAR oracle shift), 100% (differential MNAR zero shift, invalid due severe bias), 61.95% (differential MNAR oracle shift), and 78.8% / 79.95% (low-ability attrition zero/oracle). The 384-participant design is not thereby justified: the margin is not justified, and these power-like rates belong to the all-assigned sensitivity estimator, not the unresolved eligible available-item primary analysis.
+
+The fixed-seed full-grid demonstration had a MAR-reference estimate of +0.57 points with a lower bound of -3.37 points (apparent non-inferiority), while the nearest oracle-shift cell (-0.20 common, -0.20 differential) estimated -7.53 points with a lower bound of -11.39 points (non-inferiority not established). Fifteen of 24 cells with non-positive shifts failed. This demonstrates why the full grid and tipping intervals are mandatory; a MAR-reference pass alone must not be reported as robust.

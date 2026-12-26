@@ -30,6 +30,7 @@ on:
       - 'docs/research-paper/manuscript.md'
       - 'docs/research-paper/compact23-expanded-recall-sensitivity-v1.json'
       - 'docs/research-paper/compact23-recall-missingness-sensitivity-v1.json'
+      - 'docs/research-paper/compact23-recall-tipping-calibration-v1.json'
       - '.github/workflows/mnemonic-compact23-recall.yml'
   workflow_dispatch:
 permissions:

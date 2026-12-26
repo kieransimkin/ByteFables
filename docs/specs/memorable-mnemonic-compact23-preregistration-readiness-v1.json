@@ -12,7 +12,7 @@
     "candidate_content_cohorts": 48,
     "candidate_total_participants": 384,
     "candidate_learning_minutes": 16,
-    "candidate_non_inferiority_margin": 0.10,
+    "candidate_non_inferiority_margin": 0.1,
     "margin_status": "unselected-and-unjustified",
     "sample_size_status": "simulation-candidate-only"
   },
@@ -20,18 +20,76 @@
     "human_observations_collected": false,
     "ethics_approval_reference": null,
     "preregistration_url": null,
-    "statistical_review_completed": false
+    "statistical_review_completed": false,
+    "missingness_calibration": {
+      "workflow_run_id": 52005055625,
+      "artifact_id": 17934038136,
+      "source_commit": "3aa6e8c2a7707d1f6811da28448e69ddce875f06",
+      "replications": 2000,
+      "imputations": 30,
+      "seed": 20261231
+    }
   },
   "blocking_decisions": [
-    {"id":"margin","status":"unresolved","blocking":true,"detail":"Justify and approve the practical non-inferiority margin; 0.10 is only a simulation scenario."},
-    {"id":"primary_estimand","status":"unresolved","blocking":true,"detail":"Approve eligible available-item primary estimand and distinguish it from the all-assigned tipping-point sensitivity estimand."},
-    {"id":"missing_data_validation","status":"unresolved","blocking":true,"detail":"Independently review and simulate type-I error, coverage and power of the pattern-mixture model, including ineligible and non-submitted slots."},
-    {"id":"sample_size","status":"unresolved","blocking":true,"detail":"Re-run power and operating-characteristic simulations using the final margin, estimand and missing-data plan."},
-    {"id":"ethics_and_sponsor","status":"unresolved","blocking":true,"detail":"Identify responsible institution/sponsor and obtain the appropriate written ethics/governance decision."},
-    {"id":"participants_and_recruitment","status":"unresolved","blocking":true,"detail":"Approve age/language eligibility, recruitment route, sample description, compensation and accessibility arrangements."},
-    {"id":"participant_materials","status":"unresolved","blocking":true,"detail":"Complete and approve the participant information sheet, consent method, contact routes and withdrawal cut-off."},
-    {"id":"data_governance","status":"unresolved","blocking":true,"detail":"Identify controller, lawful basis, privacy notice, storage, encryption, access, retention, deletion and incident process."},
-    {"id":"allocation_and_blinding","status":"draft-implemented","blocking":true,"detail":"Review cryptographic allocation utility, participant-code handling, concealment limits and any analyst masking."},
-    {"id":"protocol_registration","status":"unresolved","blocking":true,"detail":"Choose registration platform and lock protocol, codec input, analysis code commit and timestamp before recruitment."}
+    {
+      "id": "margin",
+      "status": "unresolved",
+      "blocking": true,
+      "detail": "Justify and approve the practical non-inferiority margin; 0.10 is only a simulation scenario."
+    },
+    {
+      "id": "primary_estimand",
+      "status": "unresolved",
+      "blocking": true,
+      "detail": "Approve eligible available-item primary estimand and distinguish it from the all-assigned tipping-point sensitivity estimand."
+    },
+    {
+      "id": "missing_data_validation",
+      "status": "exploratory-simulation-complete; independent-review-pending",
+      "blocking": true,
+      "detail": "2,000-replication / 30-imputation synthetic calibration: false non-inferiority rates 3.70% MCAR and 3.15% codec-MAR (mildly conservative), but 96.8% under differential outcome-dependent MNAR at the boundary with zero shift; oracle-shift sensitivity restores coverage but is unavailable in real data. Full-grid reporting is now required. Independent statistical review and further validation remain blocking."
+    },
+    {
+      "id": "sample_size",
+      "status": "unresolved",
+      "blocking": true,
+      "detail": "The 384-participant candidate has 74.8% all-assigned sensitivity-estimator declaration rate at a -5-point alternative under MCAR and 70.2% under codec-dependent MAR; these are not the same estimand as the earlier 83.7% eligible available-item primary-estimator power. Re-run after the margin and primary estimand are approved."
+    },
+    {
+      "id": "ethics_and_sponsor",
+      "status": "unresolved",
+      "blocking": true,
+      "detail": "Identify responsible institution/sponsor and obtain the appropriate written ethics/governance decision."
+    },
+    {
+      "id": "participants_and_recruitment",
+      "status": "unresolved",
+      "blocking": true,
+      "detail": "Approve age/language eligibility, recruitment route, sample description, compensation and accessibility arrangements."
+    },
+    {
+      "id": "participant_materials",
+      "status": "unresolved",
+      "blocking": true,
+      "detail": "Complete and approve the participant information sheet, consent method, contact routes and withdrawal cut-off."
+    },
+    {
+      "id": "data_governance",
+      "status": "unresolved",
+      "blocking": true,
+      "detail": "Identify controller, lawful basis, privacy notice, storage, encryption, access, retention, deletion and incident process."
+    },
+    {
+      "id": "allocation_and_blinding",
+      "status": "draft-implemented",
+      "blocking": true,
+      "detail": "Review cryptographic allocation utility, participant-code handling, concealment limits and any analyst masking."
+    },
+    {
+      "id": "protocol_registration",
+      "status": "unresolved",
+      "blocking": true,
+      "detail": "Choose registration platform and lock protocol, codec input, analysis code commit and timestamp before recruitment."
+    }
   ]
 }
