@@ -171,3 +171,29 @@ test('balanced quartets admit exactly the six subject orders and reject partial 
   }
  }
 });
+
+test('bounded imbalance accepts exactly balanced walks with prefix difference at most two',()=>{
+ const o={reciprocalOpening:true,adaptiveOrder:true,boundedImbalance:true},v=namedCastValidator(policy,o);
+ const opening='Carlos the bat greeted snail. Go faster snail rescued carlos. ';
+ const a='Carlos chased moths.',b='Snail carried lanterns.';
+ for(let len=1;len<=8;len++)for(let n=0;n<2**len;n++){
+  const pattern=n.toString(2).padStart(len,'0');let d=0,valid=true;
+  for(const ch of pattern){d+=ch==='0'?1:-1;if(Math.abs(d)>2)valid=false;}
+  const tail=[...pattern].map(x=>x==='0'?a:b).join(' ');
+  assert.equal(v(opening+tail),valid&&d===0,pattern);
+ }
+ assert.throws(()=>namedResources(policy,{...o,balancedQuartets:true}));
+ assert.throws(()=>namedResources(policy,{reciprocalOpening:true,boundedImbalance:true}));
+ for(const aliases of [true,false])for(const compound of [true,false]){
+  const opts={...o,aliases,compound,flexible:compound};
+  const g=makeNamedCastSeed(policy,opts),c=compileGenome(g),cert=verifyConstruction(g);
+  assert.equal(cert.status,'construction-verified',JSON.stringify(cert));assert.equal(cert.checksumBits,32);
+  assert.ok(exactNamedReference(g,policy,opts));
+  for(const x of syntheticFixtures(0)){
+   const s=c.run('encode',[x]).value;assert.equal(s.tag,'some');
+   assert.ok(namedCastValidator(policy,opts)(s.value));
+   assert.deepEqual(c.run('decode',[s.value]).value,{tag:'some',value:x});
+   assert.equal(restoreNamedCast(displayNamedCast(s.value)),s.value);
+  }
+ }
+});
