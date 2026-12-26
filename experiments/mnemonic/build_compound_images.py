@@ -66,9 +66,20 @@ def build(base,evidence,prior,source,scene,roles,policy,wn,pron,frequency):
         for name in rule.get("headRoots",[]):wn.synset(name)
     noun_classes={c for g in policy["groups"] for c in g.get("modifierClasses",[])+g["headClasses"]}
     explicit={w for g in policy["groups"] for w in g.get("modifierWords",[])}
-    mods={};heads={}
+    mods={};heads={};adjectives={}
+    descriptive=policy.get("descriptiveDomains") is True
+    adjective_anchors={rule["id"]:{s.name() for w in rule.get("adjectiveAnchors",[]) for s in wn.synsets(w,pos="a")[:1]} for rule in policy["groups"] if rule.get("adjectiveAnchors")}
     for w in sorted(pron):
         if not allowed(w,"wide"):continue
+        if descriptive:
+            ss=wn.synsets(w,pos="a")
+            if ss:
+                s=ss[0]
+                related={s.name(),*(x.name() for x in s.similar_tos())}
+                # Include primary adjective senses linked to declared anchors;
+                # never indiscriminately treat all adjectives as visual.
+                for ident,anchors in adjective_anchors.items():
+                    if related&anchors:adjectives.setdefault(ident,{})[w]=(w,s.name(),s.lexname())
         lemma=wn.morphy(w,"n")
         if not lemma or lemma in excluded or flagged(lemma):continue
         s=sense(lemma)
@@ -92,20 +103,25 @@ def build(base,evidence,prior,source,scene,roles,policy,wn,pron,frequency):
         groups=[]
         stages=[(1,"compound"),(2,"theme"),(3,"fusion")]
         if policy.get("expandedDomains") is True:stages=[(1,"compound"),(2,"theme"),(3,"fusion"),(4,"expanded")]
+        if descriptive:stages.append((5,"descriptive"))
         for stage,label in stages:
-            pid="corpus-absurd-valency-compact-image-"+label+"-"+tier+("-v9" if stage==4 else "-v8")
+            pid="corpus-absurd-valency-compact-image-"+label+"-"+tier+("-v10" if stage==5 else "-v9" if stage==4 else "-v8")
             for rule in policy["groups"]:
                 if rule["stage"]!=stage:continue
-                first,second=select_group(rule,m,h,ancestors)
+                pool=m
+                if rule.get("adjectiveAnchors"):
+                    pool={w:r for w,r in adjectives.get(rule["id"],{}).items() if allowed(w,tier)}
+                    rule={**rule,"modifierWords":list(pool)}
+                first,second=select_group(rule,pool,h,ancestors)
                 # Deterministic existing per-list cap. Actual counts audited.
                 def cap(ws):return sorted(sorted(ws,key=lambda w:(-ev(w)["zipf"],w))[:6000])
                 first,second=cap(first),cap(second)
                 if not first or not second:raise ValueError("Empty compound group "+rule["id"]+" "+tier)
-                for w in first:log(pid,rule["id"],"modifier",w,m[w])
+                for w in first:log(pid,rule["id"],"modifier",w,pool[w])
                 for w in second:log(pid,rule["id"],"head",w,h[w])
                 groups.append({"id":rule["id"],"first":first,"second":second})
             p=copy.deepcopy(original);p["id"]=pid;p["syntax"]="compact-v4";p["extraPairs"]=copy.deepcopy(groups);
-            if policy.get("expandedDomains") is not True or stage!=3:profiles.append(p)
+            if (policy.get("expandedDomains") is not True or stage!=3) and (not descriptive or stage!=4):profiles.append(p)
     if len(profiles)!=8 or len(table)>50000:raise ValueError("Compound resource budget exceeded")
     return profiles,table,{"counts":dict(counts),"newEvidenceWords":len(table)-len(evidence["words"])},audit
 
