@@ -29,7 +29,7 @@ For each cohort and codec, estimate the observed recall rate. For each participa
 \hat p_{ic} = \frac{s_{ic}+\kappa\hat p_{cohort,c}}{n_{ic}+\kappa}
 \]
 
-where s is the participant's observed successes, n is their observed item count, and κ is the prior strength (default 2). A participant with no observed items for a codec therefore falls back to the cohort rate. A cohort with no observed outcomes for a codec falls back to the overall observed rate for that codec. At least one eligible observed response per codec is required.
+where s is the participant's observed successes, n is their observed item count, and κ is the prior strength (default 2). In each imputation, the cohort rate is itself drawn from a leave-one-participant-out Beta posterior with a uniform Beta(1,1) prior and the other participants' observed successes and failures. If no other participant in that cohort has observed data for that codec, the posterior uses observations from the other cohorts; if none exist, it remains Beta(1,1). This avoids treating an estimated cohort rate as known and avoids using a participant's own observations twice. A participant with no observed items for a codec therefore falls back to the drawn cohort rate. At least one eligible observed response per codec is required to anchor the overall model.
 
 For each missing item, the imputation probability is:
 
@@ -49,7 +49,7 @@ The default grid uses common shifts of -20, -10 and 0 percentage points and diff
 
 ## Multiple imputation and inference
 
-For each grid cell, the tool creates 100 Bernoulli-imputed complete datasets by default. The same random-number stream is reused across grid cells (common random numbers) to make comparisons less noisy. The participant's imputed codec score is the number of observed plus imputed successes divided by their planned assignments for that codec.
+For each grid cell, the tool creates 100 Bernoulli-imputed complete datasets by default. Each imputation draws the leave-one-participant-out cohort-rate posterior as well as the missing binary outcomes, propagating uncertainty in both the imputation probabilities and the missing outcomes. The same random-number stream is reused across grid cells (common random numbers) to make comparisons less noisy. The participant's imputed codec score is the number of observed plus imputed successes divided by their planned assignments for that codec.
 
 For each imputation:
 
