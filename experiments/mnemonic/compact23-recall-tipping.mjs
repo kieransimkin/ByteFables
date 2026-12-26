@@ -29,6 +29,8 @@ function prepareObservedData(key,summary){
  assert.equal(key?.schema,'BFL-compact23-recall-key/1','Unsupported or invalid researcher study key');
  assert.equal(summary?.schema,'BFL-compact23-recall-summary/1','Unsupported or invalid scored recall summary');
  assert.ok(Array.isArray(key.slots)&&key.slots.length>0);
+ assert.equal(summary.sourceRun,key.sourceRun,'Summary and key source runs differ');
+ assert.deepEqual(summary.ids,key.ids,'Summary and key codec identifiers differ');
  assert.equal(summary.plannedSlots,key.slots.length,'Summary and key planned-slot counts differ');
  assert.ok(Array.isArray(summary.participants)&&Array.isArray(summary.observations));
  assert.equal(summary.submittedSlots,summary.participants.length,'Submitted-slot count does not match participant records');
@@ -39,13 +41,15 @@ function prepareObservedData(key,summary){
   assert.equal(typeof slot.slot,'string');assert.ok(slot.slot.length>0&&!slots.has(slot.slot),'Duplicate study slot');
   assert.ok(Number.isInteger(slot.cohort)&&slot.cohort>=0&&slot.cohort<key.cohorts);
   assert.ok(Array.isArray(slot.items)&&slot.items.length>=2&&slot.items.length%2===0);
-  const assigned={compact23:0,control24:0},itemIds=new Set();
+  const assigned={compact23:0,control24:0},itemIds=new Set(),positions=new Set();
   for(const item of slot.items){
    assert.ok(CODECS.includes(item.codec),'Unknown codec in study key');
    assert.equal(typeof item.id,'string');assert.ok(!itemIds.has(item.id),'Duplicate item ID in slot');
    assert.ok(Number.isInteger(item.position)&&item.position>=1&&item.position<=slot.items.length);
+   assert.ok(!positions.has(item.position),'Duplicate item position in slot');positions.add(item.position);
    itemIds.add(item.id);assigned[item.codec]++;
   }
+  assert.equal(positions.size,slot.items.length,'Every participant position must be assigned exactly once');
   assert.ok(assigned.compact23>0&&assigned.compact23===assigned.control24,
    'Each participant must have equal non-zero assignments for both codecs');
   slots.set(slot.slot,{...slot,assigned});
@@ -198,6 +202,7 @@ export function analyzeRecallTippingPoint(key,summary,options={}){
  assert.ok(Array.isArray(cfg.differentialShifts)&&cfg.differentialShifts.length>1&&cfg.differentialShifts.includes(0));
  assert.ok(cfg.commonShifts.every(x=>Number.isFinite(x)&&x>=-1&&x<=1));
  assert.ok(cfg.differentialShifts.every(x=>Number.isFinite(x)&&x>=-1&&x<=1));
+ assert.ok(cfg.differentialShifts.some(x=>x<0),'Differential-shift grid must include an adverse Compact23 scenario');
  const data=prepareObservedData(key,summary);
  const grid=[];
  for(const commonShift of cfg.commonShifts){
