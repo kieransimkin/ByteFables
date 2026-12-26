@@ -1,0 +1,59 @@
+name: Mnemonic pair and scene diversity research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/pair-scene-refinement.mjs'
+      - 'experiments/mnemonic/search-pair-scenes.mjs'
+      - 'tests/mnemonic-pair-scene-refinement.test.mjs'
+      - '.github/workflows/mnemonic-pair-scenes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-compound-image-research
+          path: compound-input
+          run-id: '51928233179'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-scene-compact-research
+          path: scene-input
+          run-id: '51920458199'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '51912133258'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-flagship-refinement-research
+          path: prior-input
+          run-id: '51930796446'
+          github-token: '${{ github.token }}'
+      - name: Test exact pair deletion and scene diversity
+        run: node --test tests/mnemonic-pair-scene-refinement.test.mjs tests/mnemonic-style-refinement.test.mjs
+      - name: Select pair and scene refinements independently
+        run: node experiments/mnemonic/search-pair-scenes.mjs refined pretrained-input/specialist-ensemble.json prior-input compound-input/compound-packs.json compound-input/compound-evidence.json scene-input/scene-packs.json scene-input/scene-evidence.json
+      - name: Preserve source attribution
+        run: |
+          cp compound-input/source-attribution.md refined/
+          cp compound-input/wordfreq-upstream-attribution.txt refined/
+          cp prior-input/lexical-audit.json refined/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-pair-scene-research
+          path: refined/
+          if-no-files-found: error
