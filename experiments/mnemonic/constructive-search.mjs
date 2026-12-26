@@ -8,7 +8,7 @@ export function constructiveCatalogue(pack){
  const variants=constructionVariants(),rows=[];
  for(const founder of corpusFounders(pack)){
   for(const variant of variants){
-   const compact=pack.profiles.find(p=>p.id===founder.id)?.syntax==='compact-v1',max=compact?6:5;
+   const compact=Boolean(pack.profiles.find(p=>p.id===founder.id)?.syntax),max=compact?6:5;
    for(const cap of (variant.id==='local-spread'?[compact?2:3,max]:[max])){
     rows.push({id:founder.id+'-'+variant.id+'-'+cap,family:variant.family,mode:founder.mode,genes:null,build(){
      const g=founder.build();
