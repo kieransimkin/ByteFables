@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.19 — 26 December 2026**  
+**Working research manuscript, revision 0.20 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -376,6 +376,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
+## Measured named-character and music-informed comparison
+
+The paired completed runs 51943779745 and 51943779964 retained identical prior report, authored roster, policy, scene pack and fixture seeds. At 32 bytes with 32-bit checksums, certified canonical word ceilings changed from 76 to 74 (Carlos/Snail aliases), 112 to 107 (full names), and 107 to 105 (ten-character crew). The unchanged controls remained 24, 48 and 54 words. Music corpus digest: `18f950ebbbe2241a485e73ba82afb2eaedb433c5998bad13e4812bed88b34bf0`. The derived policy admitted 96 object words and 13 modifiers. Across 48 held-out 32-byte stories per candidate, all music-informed samples overlapped the audited object vocabulary; this is lexical overlap rather than a role-level or narrative-quality measurement. The duet variants had zero observed duplicate clauses; mean duplicate-clause fraction rose from zero to 0.0041667 for the music crew. Required mutual interactions were retained. These are synthetic structural comparisons, not evidence of improved recall. The next protocol extends held-out decoding and reference-language checks to every supported width, without modifying existing genomes.
+
 ## Research result ledger
 
 | Experiment | Evidence |
@@ -401,5 +405,8 @@ Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706
 | Mixed-width distinct scenes and conditional pair ambiguity | [Run 51934816629](https://github.com/kieransimkin/ByteFables/actions/runs/51934816629), PR #34 |
 | Canonical themed subset, coarse category ablation | [Run 51938446278](https://github.com/kieransimkin/ByteFables/actions/runs/51938446278), PR #35 |
 | Fine thematic ordering and matched shuffle control | [Run 51938762329](https://github.com/kieransimkin/ByteFables/actions/runs/51938762329), PR #35 |
+
+| Named recurring cast | [Run 51943779745](https://github.com/kieransimkin/ByteFables/actions/runs/51943779745), PR #36 |
+| Music-informed cast comparison | [Run 51943779964](https://github.com/kieransimkin/ByteFables/actions/runs/51943779964), PR #36 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.

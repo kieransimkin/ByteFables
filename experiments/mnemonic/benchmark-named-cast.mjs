@@ -19,7 +19,7 @@ if(old.schema!=='BFL-themed-narratives/1'||old.provenance.packSha256!==sha(scene
 mkdirSync(out,{recursive:true});
 const music=musicPath?musicPolicy(basePolicy,read(musicPath)):null,policy=music?.policy??basePolicy;
 if(music){atomicWriteJSON(join(out,'music-policy.json'),policy);atomicWriteJSON(join(out,'music-motif-audit.json'),music.audit);}
-const fixtures=syntheticFixtures(4,0x43415356),fixed=new Set(syntheticFixtures(0)),holdout=syntheticFixtures(48,0x43415348).filter(x=>x.length===64&&!fixed.has(x));
+const fixtures=syntheticFixtures(4,0x43415356),fixed=new Set(syntheticFixtures(0)),allHoldout=syntheticFixtures(48,0x43415348).filter(x=>!fixed.has(x));
 const baselines=[];
 function save(name,g){atomicWriteJSON(join(out,name+'.genome.json'),g);atomicWriteJSON(join(out,name+'.archive.json'),packGenome(g));}
 for(const [name,id] of [['compact',old.compact.id],['quirky',old.quirky.baselineId],['quirky-themed',old.quirky.themedAlternative.id]]){
@@ -42,14 +42,23 @@ function evaluate(name,g,reference,validator,display,restore,diagnostics){
  if(cert.status!=='construction-verified'||cert.checksumBits!==32||!reference)throw Error('Cast certificate/reference failed '+JSON.stringify(cert));
  const v=validateCandidate(g,{fixtures,validateStory:validator});
  if(v.status!=='tested')throw Error('Cast recovery failed '+JSON.stringify(v));
- const rows=holdout.map(x=>{
+ const allRows=allHoldout.map(x=>{
   const t=c.run('encode',[x]).value.value,d=display(t);
   if(restore(d)!==t)throw Error('Display spelling failed');
-  return {text:d,...diagnostics(t),words:storyStructure(t).words};
+  const back=c.run('decode',[t]).value;
+  if(back.tag!=='some'||back.value!==x||!validator(t))throw Error('Held-out recovery/reference failed');
+  return {size:x.length/2,text:d,...diagnostics(t),words:storyStructure(t).words};
  });
+ const rows=allRows.filter(r=>r.size===32);
+ const bySize=Object.fromEntries(cert.sizes.map(s=>{
+  const rs=allRows.filter(r=>r.size===s.size);
+  if(rs.length!==48||rs.some(r=>r.words>s.maxWords))throw Error('Held-out coverage or certified bound failed');
+  const mean=k=>rs.reduce((a,r)=>a+r[k],0)/rs.length;
+  return [s.size,{stories:rs.length,minWords:Math.min(...rs.map(r=>r.words)),maxWords:Math.max(...rs.map(r=>r.words)),meanWords:mean('words'),meanScenes:mean('scenes'),meanDuplicateClauseFraction:mean('duplicateClauseFraction'),worstDuplicateClauseFraction:Math.max(...rs.map(r=>r.duplicateClauseFraction)),minimumMutualActions:Math.min(...rs.map(r=>r.mandatoryMutualActions??r.mandatoryCrossCharacterActions))}];
+ }));
  save(name,g);
  const musicWords=new Set(music?.audit.objects??[]);
- candidates.push({name,id:c.id,certificate:cert,validation:v,holdout:{stories:rows.length,words:rows[0].words,meanScenes:rows.reduce((a,b)=>a+b.scenes,0)/rows.length,meanDuplicateClauseFraction:rows.reduce((a,b)=>a+b.duplicateClauseFraction,0)/rows.length,distinctActors:rows[0].distinctActors,minimumScenesPerCharacter:Math.min(...rows.map(r=>r.scenesPerCharacter??r.carlosScenes)),minimumMutualActions:Math.min(...rows.map(r=>r.mandatoryMutualActions??r.mandatoryCrossCharacterActions)),storiesWithMusicObject:rows.filter(r=>r.text.toLowerCase().match(/[a-z]+/g).some(w=>musicWords.has(w))).length,examples:rows.slice(0,2).map(r=>r.text)}});
+ candidates.push({name,id:c.id,certificate:cert,validation:v,holdoutBySize:bySize,holdout:{stories:rows.length,words:rows[0].words,meanScenes:rows.reduce((a,b)=>a+b.scenes,0)/rows.length,meanDuplicateClauseFraction:rows.reduce((a,b)=>a+b.duplicateClauseFraction,0)/rows.length,distinctActors:rows[0].distinctActors,minimumScenesPerCharacter:Math.min(...rows.map(r=>r.scenesPerCharacter??r.carlosScenes)),minimumMutualActions:Math.min(...rows.map(r=>r.mandatoryMutualActions??r.mandatoryCrossCharacterActions)),storiesWithMusicObject:rows.filter(r=>r.text.toLowerCase().match(/[a-z]+/g).some(w=>musicWords.has(w))).length,examples:rows.slice(0,2).map(r=>r.text)}});
 }
 const suffix=music?'-music':'';
 for(const aliases of [true,false]){

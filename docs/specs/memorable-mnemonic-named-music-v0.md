@@ -7,4 +7,18 @@ Both public catalogues are discovered afresh from the artist's site; publicly ex
 
 The GitHub Actions workflow mnemonic-music-corpus.yml runs Saturdays 09:17 UTC after merge to the default branch, and supports manual dispatch and push validation. It saves source snapshot, derived policy, audit, reports and new candidate codebooks as run artifacts; no write to existing codebooks, no decoder-time networking. Retain any codebook used for encoding by its exact hash and archive. The scheduled refresh cannot guarantee availability or successful extraction if the website structure changes.
 
-Results pending. Public synthetic test inputs only.
+## First measured results (26 December 2026)
+
+Paired runs [named cast](https://github.com/kieransimkin/ByteFables/actions/runs/51943779745) and [music-informed cast](https://github.com/kieransimkin/ByteFables/actions/runs/51943779964) used identical prior report, policy, roster, scene pack and fixture seeds. The music snapshot SHA-256 was `18f950ebbbe2241a485e73ba82afb2eaedb433c5998bad13e4812bed88b34bf0`. The derived policy admitted 96 object words and 13 modifiers.
+
+Certified maximum canonical words for 32-byte payloads:
+
+| Candidate | Original | Music-informed |
+|---|---:|---:|
+| Carlos/Snail aliases | 76 | 74 |
+| Carlos/Snail full names | 112 | 107 |
+| Full crew | 107 | 105 |
+
+The frozen controls remained 24, 48 and 54 words respectively. Each candidate had 48 held-out 32-byte stories. The two duet variants had zero observed duplicate clauses; the original crew had zero and the music crew had mean duplicate-clause fraction 0.0041667. Every music-informed sample contained at least one audited object vocabulary token (lexical overlap, not proof of object-role use). All candidates retained their required mutual interactions. These are synthetic structural measurements, not human recall or causal coherence evidence.
+
+Next benchmark additionally checks exact held-out decoding and declared-language membership for 48 inputs at every supported width, and records per-width length, scene and repetition statistics against certified bounds. The existing 32-byte report remains available for compatibility. No decoder or frozen genome changes.
