@@ -4,13 +4,13 @@ on:
     paths:
       - 'experiments/mnemonic/**'
       - 'src/grammar/wordlists/large-v1/**'
-      - 'tests/python/test_mnemonic_lexical.py'
+      - 'tests/python/test_mnemonic_*.py'
       - '.github/workflows/mnemonic-lexical-research.yml'
   pull_request:
     paths:
       - 'experiments/mnemonic/**'
       - 'src/grammar/wordlists/large-v1/**'
-      - 'tests/python/test_mnemonic_lexical.py'
+      - 'tests/python/test_mnemonic_*.py'
       - '.github/workflows/mnemonic-lexical-research.yml'
   workflow_dispatch:
 permissions:
@@ -43,9 +43,22 @@ jobs:
           mkdir -p "$data/corpora"
           echo "NLTK_DATA=$data" >> "$GITHUB_ENV"
           cd "$data/corpora"
-          curl -fSL --retry 3 https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/wordnet.zip -o wordnet.zip
-          curl -fSL --retry 3 https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/verbnet.zip -o verbnet.zip
-          printf '%s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59  wordnet.zip' '6bc3620a6dc1c50aec46a97e5ddb51e64c015b9f7d37246805c5f8acfd6d172d  verbnet.zip' | sha256sum --check
+          fetch_corpus() {
+            local name="$1" digest="$2" url
+            local root="https://raw.githubusercontent.com/nltk/nltk_data"
+            for url in "$root/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/$name.zip" "https://github.com/nltk/nltk_data/raw/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/$name.zip" "$root/gh-pages/packages/corpora/$name.zip"; do
+              rm -f "$name.zip.part"
+              if curl -fSL --connect-timeout 15 --max-time 120 --retry 2 "$url" -o "$name.zip.part" && printf '%s  %s\n' "$digest" "$name.zip.part" | sha256sum --check; then
+                mv "$name.zip.part" "$name.zip"
+                return 0
+              fi
+            done
+            rm -f "$name.zip.part"
+            echo "Could not acquire checksum-matching $name corpus" >&2
+            return 1
+          }
+          fetch_corpus wordnet cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59
+          fetch_corpus verbnet 6bc3620a6dc1c50aec46a97e5ddb51e64c015b9f7d37246805c5f8acfd6d172d
       - name: Evaluate real WordNet and VerbNet evidence
         shell: bash
         run: |
@@ -58,8 +71,23 @@ jobs:
             cat semantic-evaluation.json
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Evaluate review-only plural expansion and density
+        shell: bash
+        run: |
+          set -euo pipefail
+          node experiments/mnemonic/audit-lexicons.mjs --jsonl | python experiments/mnemonic/expand_plurals.py --jsonl > plural-proposals.jsonl
+          head -n 1 plural-proposals.jsonl
+          python -m unittest discover -s tests/python -p 'test_mnemonic_expansion.py' -v
+          node experiments/mnemonic/benchmark-expansion.mjs plural-proposals.jsonl > expansion-evaluation.json
+          cat expansion-evaluation.json
+          node experiments/mnemonic/benchmark-density.mjs > density-evaluation.json
+          cat density-evaluation.json
       - uses: actions/upload-artifact@v4
         with:
           name: mnemonic-semantic-evaluation
-          path: semantic-evaluation.json
+          path: |
+            semantic-evaluation.json
+            density-evaluation.json
+            expansion-evaluation.json
+            plural-proposals.jsonl
           if-no-files-found: error

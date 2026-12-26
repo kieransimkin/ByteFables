@@ -140,7 +140,7 @@ function lexicalGroups(style){
   const seen=new Set();
   return style.groups.map(g=>({...g,actors:split(g.actors).filter(w=>{if(seen.has(w))return false;seen.add(w);return true;})}));
 }
-export function graphDefinition(id){
+function buildGraph(id,style){
   if(!["absurd-conditional-en-gb","diligent-conditional-en-gb","balanced-conditional-en-gb"].includes(id))throw Error("Unknown conditional pack");
   const kinds=id.startsWith("absurd")?["absurd"]:id.startsWith("diligent")?["diligent"]:["absurd","diligent"];
   const nodes=Object.create(null);let next=0;
@@ -178,6 +178,7 @@ export function graphDefinition(id){
   }
   return {start:root,nodes};
 }
+export function graphDefinition(id){return buildGraph(id,style);}
 export function lexicalAnnotations(){
   const out=new Map();
   function add(role,word,tag){
@@ -202,3 +203,31 @@ export function lexicalAnnotations(){
   return [...out.entries()].map(([key,tags])=>{const [role,word]=key.split(":");return {role,word,tags:[...tags]};});
 }
 export const CONDITIONAL_PACK_IDS=Object.freeze(["absurd-conditional-en-gb","diligent-conditional-en-gb","balanced-conditional-en-gb"]);
+
+export function researchGraphDefinition(id,proposals,minSimilarity=0.5){
+  // Research-only candidate. Do not register these model-generated mappings.
+  if(!["absurd-conditional-en-gb","diligent-conditional-en-gb"].includes(id)||!Number.isFinite(minSimilarity)||minSimilarity<0||minSimilarity>1)throw Error("Invalid expansion configuration");
+  const kind=id.split("-")[0];
+  const spec=graphDefinition(id);
+  const reserved=new Set(Object.values(spec.nodes).flatMap(n=>n.edges.flatMap(e=>e.words)));
+  const copy=JSON.parse(JSON.stringify(style));
+  const targets=new Map();
+  for(const g of copy[kind].groups){
+    targets.set(kind+":"+g.id+":actor",{object:g,field:"actors"});
+    for(const f of g.frames)targets.set(kind+":"+g.id+":"+f.id+":object",{object:f,field:"objects"});
+  }
+  const added=[],seen=new Set(),excluded={reserved:0,duplicate:0,noEligiblePrediction:0};
+  for(const p of proposals){
+    if(p.status!=="needs-review"||p.role!=="nouns"||p.morphology!=="wordnet-base-match"||p.pronunciation!=="cmudict-exact-spelling"||! /^[a-z]{1,64}$/.test(p.word)||!Array.isArray(p.suggestions))throw Error("Invalid research proposal");
+    if(reserved.has(p.word)){excluded.reserved++;continue;}
+    if(seen.has(p.word)){excluded.duplicate++;continue;}
+    seen.add(p.word);
+    // Use the global first prediction, not the best after selecting a style.
+    const top=p.suggestions[0];
+    const target=top&&targets.get(top.tag);
+    if(!target||!Number.isFinite(top.similarity)||top.similarity<minSimilarity||top.similarity>1){excluded.noEligiblePrediction++;continue;}
+    target.object[target.field]+=" "+p.word;
+    added.push({word:p.word,tag:top.tag,similarity:top.similarity});
+  }
+  return {spec:buildGraph(id,copy),added,excluded};
+}
