@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.24 — 26 December 2026**  
+**Working research manuscript, revision 0.25 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -406,7 +406,7 @@ The [evidence ledger](compact23-evidence-v1.json) pins the source genome, observ
 
 PR #66 merged as commit `0205d00ce94fab5820ec1f9bd622d5131b5549e8`. The independent ambiguity replay [run 51985811234](https://github.com/kieransimkin/ByteFables/actions/runs/51985811234) reproduced 1,010,696 original fixtures. It found 284 ambiguous word-only inputs; every one had exactly two grammatical parses. A separate rank/image/checksum audit examined all 568 interpretations: 284 recovered the original payload, 220 failed the 32-bit checksum, and 64 fell outside the spread image. No competing payload was observed.
 
-The bounded payload-unique adapter passed [run 51990209127](https://github.com/kieransimkin/ByteFables/actions/runs/51990209127). It enumerates every grammar parse within a 1,024-parse budget and returns a payload only if exactly one distinct value survives the unchanged decoder. It recovered all 284 ambiguous fixtures. A 120,000-case deterministic corruption regression (20,000 each of canonical substitution, clause transposition, word-only substitution, omission, insertion and adjacent word transposition) produced zero newly accepted mutations, zero same-payload acceptances and zero wrong-payload acceptances. These are finite synthetic tests, not a measured human transcription-error distribution.
+The bounded payload-unique adapter passed [run 51990209127](https://github.com/kieransimkin/ByteFables/actions/runs/51990209127). It enumerates every grammar parse within a 1,024-parse budget and returns a payload only if exactly one distinct value survives the unchanged decoder. It recovered all 284 ambiguous fixtures. A 120,000-case deterministic corruption regression (20,000 each of canonical substitution, clause transposition, word-only substitution, omission, insertion and adjacent word transposition) produced zero newly accepted mutations, zero same-payload acceptances and zero wrong-payload acceptances. These are finite synthetic tests, not a measured human transcription-error distribution. A subsequent expanded-width run [51990761880](https://github.com/kieransimkin/ByteFables/actions/runs/51990761880) additionally recovered 2,000 independently generated payloads at each of 32, 33, 256 and 264 bytes (8,000 total), with one grammar parse per sample and no budget exhaustion.
 
 This does not prove global injectivity over the complete 256-bit entropy domain. The checksum is the first 32 bits of a domain-separated SHA-256 digest, not an authenticator. A 23-token string has at most 265 segmentations into two- and three-word clauses, by the recurrence for compositions of 23 into 2 and 3; thus at most 264 alternate parses precede grammar restrictions. Under a random-oracle model, a conservative union bound for at least one alternate parse passing a 32-bit checksum is 264/2^32, conditional on a multi-parse input. This is a model-based risk estimate, not a proof or observed probability. The decoder fails closed if multiple distinct payloads survive, so it avoids silently choosing between them, but a rare valid payload could be unrecoverable without boundary marks.
 
@@ -461,5 +461,6 @@ The payload-unique adapter remains experimental. The canonical encoder and conse
 | Structured negative qualification | [Run 51984946271](https://github.com/kieransimkin/ByteFables/actions/runs/51984946271), PR #64 |
 | Full ambiguity replay and minimal boundary analysis | [Run 51985811234](https://github.com/kieransimkin/ByteFables/actions/runs/51985811234), PR #66 |
 | Payload-unique decoding and 120,000 mutation regressions | [Run 51990209127](https://github.com/kieransimkin/ByteFables/actions/runs/51990209127), PR #66 |
+| Expanded payload-width recovery (8,000 cases) | [Run 51990761880](https://github.com/kieransimkin/ByteFables/actions/runs/51990761880), follow-up to PR #66 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
