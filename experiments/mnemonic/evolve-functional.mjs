@@ -4,7 +4,7 @@ import { canonicalJSON } from './functional-ir.mjs';
 import { createHash } from 'node:crypto';
 import { validateCandidate, syntheticFixtures } from './functional-genome.mjs';
 import { makeSeed, MODES, FILTERS, MAPPINGS } from './functional-seeds.mjs';
-import { typedCrossover, growAST, growFunction, mutateStructure, crossoverResources } from './functional-genetics.mjs';
+import { typedCrossover, growAST, growFunction, mutateStructure, crossoverResources, mutateStoryStructure } from './functional-genetics.mjs';
 import { verifyConstruction } from './functional-certificate.mjs';
 import { founderCatalogue } from './functional-founders.mjs';
 import { trainDefaultQuality, scoreGenomeQuality } from './quality-fitness.mjs';
@@ -208,7 +208,7 @@ export function createEvolutionSession(options={}){
   const families=[...new Set(parents.map(p=>p.family))];
   for(let i=0;i<population*2;i++){
    const lineage=families[(i+generation)%families.length],pool=parents.filter(p=>p.family===lineage);
-   const a=pool[rand(pool.length)],b=parents[rand(parents.length)],op=rand(8),ids=[a.report.id,b.report.id];
+   const a=pool[rand(pool.length)],b=parents[rand(parents.length)],op=rand(9),ids=[a.report.id,b.report.id];
    if(op===0&&a.genes){
     const genes=mutateGenes(a.genes,rand);
     if(mode!=='all')genes.mode=mode;
@@ -219,7 +219,8 @@ export function createEvolutionSession(options={}){
    else if(op===4)enqueue(()=>growAST(a.genome,rand),null,'expression-growth',a.family,null,ids);
    else if(op===5)enqueue(()=>growFunction(a.genome,rand),null,'function-growth',a.family,null,ids);
    else if(op===6)enqueue(()=>languagePolicy==='reference'?mutateReferenceLanguage(a.genome,rand):mutateStructure(a.genome,rand),null,languagePolicy==='reference'?'reference-language-mutation':'structure-mutation',a.family,null,ids);
-   else enqueue(()=>crossoverResources(a.genome,b.genome,rand),null,'resource-crossover',a.family,null,ids);
+   else if(op===7)enqueue(()=>crossoverResources(a.genome,b.genome,rand),null,'resource-crossover',a.family,null,ids);
+   else enqueue(()=>mutateStoryStructure(a.genome,rand),null,'story-structure-mutation',a.family,null,ids);
   }
   return jobs;
  }
