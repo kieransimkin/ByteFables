@@ -1,0 +1,10 @@
+# Named cast and music corpus
+
+The 24-word Compact, 48-word Quirky and 54-word themed genomes are retained unchanged. New authored grammars feature the Carlos/Snail duet (introductions, mandatory mutual interactions, alternating actors) and all ten Bass Ben & Friends characters (complete cast cycles and required Carlos/Snail mutual actions). Display adapters restore the official name spellings from canonical ASCII text. Full names count towards word length. These are separate authored reference languages; no proof of human memory, causal narrative or production safety. Repeat-free complete scenes are not guaranteed.
+
+## Music refresh
+Both public catalogues are discovered afresh from the artist's site; publicly exposed upcoming releases are included immediately, even before their release date. Release labels are recorded as listed, not independently confirmed. A Python parser extracts explicit lyric sections and titles, with source page and normalized lyric digests. The snapshot contains lexical counts, not full lyrics. Alternate mixes and duplicated lyrics across pages may affect frequency. Missing or inaccessible pages are reported; incomplete crawls fail closed before producing codebooks. The motif policy only admits source-observed words in a curated visual vocabulary, preserving source evidence for each admitted word. New unreviewed terms are retained as candidates rather than automatically promoted. The authored group uses separate verbs for music-inspired imagery, not arbitrary lyric fragments as additional data.
+
+The GitHub Actions workflow mnemonic-music-corpus.yml runs Saturdays 09:17 UTC after merge to the default branch, and supports manual dispatch and push validation. It saves source snapshot, derived policy, audit, reports and new candidate codebooks as run artifacts; no write to existing codebooks, no decoder-time networking. Retain any codebook used for encoding by its exact hash and archive. The scheduled refresh cannot guarantee availability or successful extraction if the website structure changes.
+
+Results pending. Public synthetic test inputs only.
