@@ -1,0 +1,32 @@
+name: Frozen Compact23 recall study smoke test
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/compact23-recall.mjs'
+      - 'tests/mnemonic-compact23-recall.test.mjs'
+      - '.github/workflows/mnemonic-compact23-recall.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-compact23-recall.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - run: |
+          node experiments/mnemonic/compact23-recall.mjs prepare frozen-input recall-smoke 1
+          node experiments/mnemonic/compact23-recall.mjs score frozen-input recall-summary.json recall-smoke/researcher-only/study-key.json
+          node --input-type=module -e "import assert from 'node:assert/strict'; import {readFileSync} from 'node:fs'; const r=JSON.parse(readFileSync('recall-summary.json')); assert.equal(r.plannedSlots,8); assert.equal(r.submittedSlots,0); assert.equal(r.missingSlots,8); assert.equal(r.completeEligiblePairs,0); assert.equal(r.pairedMeanDelta23Minus24.exactWords,null);"
+      # Do not upload the learning packets or researcher-only key.
