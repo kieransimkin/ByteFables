@@ -39,7 +39,7 @@ function validate(cfg){
  }
 }
 
-function summarize(rows,{role,targetDifference,margin,kind,oracleShifts}){
+function summarize(rows,{role,targetDifference,margin,kind,oracleShifts,alpha}){
  const n=rows.length;
  assert.ok(n>0);
  const declarations=rows.filter(x=>x.nonInferiority).length/n;
@@ -58,8 +58,9 @@ function summarize(rows,{role,targetDifference,margin,kind,oracleShifts}){
    falseNonInferiorityRate:declarations,
    falseNonInferiorityMonteCarloSE:declarationSE,
    falseNonInferiorityMonteCarlo95:interval(declarations,declarationSE),
-   compatibleWithNominalFivePercent:0.05>=declarations-1.96*declarationSE&&
-    0.05<=declarations+1.96*declarationSE
+   nominalAlpha:alpha,
+   compatibleWithNominalAlpha:alpha>=declarations-1.96*declarationSE&&
+    alpha<=declarations+1.96*declarationSE
   }:{power:declarations}),
   lowerBoundCoverageOfGeneratingParameter:generatingCoverage,
   lowerBoundCoverageOfGeneratingParameterMonteCarloSE:generatingCoverageSE,
@@ -117,10 +118,10 @@ function runOperatingCondition({cohorts,margin,targetDifference,scenario,scenari
  const kind=Math.abs(targetDifference+margin)<1e-12?'boundary':'interior';
  return {
   targetDifference,kind,
-  zeroShift:summarize(zeroRows,{role:conditionRole(scenario,'zero'),targetDifference,margin,kind}),
+  zeroShift:summarize(zeroRows,{role:conditionRole(scenario,'zero'),targetDifference,margin,kind,alpha:cfg.alpha}),
   oracleShift:scenario.mechanism==='MNAR'
    ?summarize(oracleRows,{role:conditionRole(scenario,'oracle'),targetDifference,margin,kind,
-     oracleShifts}):null,
+     oracleShifts,alpha:cfg.alpha}):null,
   diagnostics:{meanRealizedGeneratingDifference:mean(zeroRows.map(x=>x.generatingDifference)),
    meanOracleCommonShift:mean(allOracleShifts.map(x=>x.commonShift)),
    meanOracleDifferentialShift:mean(allOracleShifts.map(x=>x.differentialShift)),
