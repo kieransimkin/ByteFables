@@ -43,6 +43,9 @@ function allReferences(pack){
  return [...references(),...externalIndexes.get(pack)];
 }
 function applicable(id,refs=references()){
+ // A strict valency resource can only shrink or reorder its own declared
+ // language. It cannot silently broaden into another same-style reference.
+ if(typeof id==='string'&&/^corpus-(absurd|diligent)-valency-/.test(id))return refs.filter(r=>r.id===id);
  const kind=id==='absurd'||id==='dense-absurd'||id==='reviewed-absurd'||id?.startsWith('corpus-absurd-')?'absurd':id==='diligent'||id==='dense-diligent'||id==='reviewed-diligent'||id?.startsWith('corpus-diligent-')?'diligent':id==='imagery'?'imagery':null;
  return kind?refs.filter(r=>r.style===kind):refs;
 }
@@ -160,7 +163,8 @@ export function mutateReferenceLanguage(genome,rand,pack=null){
  const s=sentences[rand(sentences.length)],mode=rand(3);
  if(mode===0){
   // Add all or a pruned portion of an approved same-style language.
-  const refs=applicable(s.id,allReferences(pack)),donor=clone(refs[rand(refs.length)].graph);
+  const refs=applicable(s.id,allReferences(pack));if(!refs.length)throw Error('No declared reference for resource '+s.id);
+  const donor=clone(refs[rand(refs.length)].graph);
   if(rand(2)){
    const edges=Object.values(donor.nodes).flatMap(n=>n.edges).filter(e=>e.words.length>1);
    if(edges.length){const e=edges[rand(edges.length)];e.words=e.words.filter((_,i)=>i%2===0);}
