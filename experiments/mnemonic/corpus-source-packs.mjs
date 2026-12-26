@@ -3,6 +3,7 @@
 import { compileCountedGrammar } from './counted-grammar.mjs';
 import { makeSeed } from './functional-seeds.mjs';
 import { overlayPairs } from './pair-overlay.mjs';
+import { EXPANDED_SCHEMA } from './functional-genome.mjs';
 const id=/^[a-z][a-z0-9-]{0,63}$/;
 const checked=new WeakMap();
 function words(xs){
@@ -134,6 +135,7 @@ export function corpusPackReferences(pack){
 export function corpusFounders(pack){
  return corpusPackReferences(pack).map(({id,style,graph})=>({id,family:'corpus-source',mode:style,genes:null,build(){
   const g=makeSeed({mode:style,mapping:'spread'});
+  if(pack.profiles.find(p=>p.id===id)?.syntax==='compact-v4')g.schema=EXPANDED_SCHEMA;
   g.resources={sentences:[{id,graph:JSON.parse(JSON.stringify(graph))}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:id,to:0,maxWords:pack.profiles.find(p=>p.id===id)?.syntax==='caption-v1'?2:pack.profiles.find(p=>p.id===id)?.syntax?6:5}]}]}]};
   return g;
  }}));

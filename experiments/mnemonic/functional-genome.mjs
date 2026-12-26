@@ -7,18 +7,27 @@ const fault=(code,message)=>{throw new CandidateFault(code,message);};
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const ID=/^[a-z][a-z0-9-]{0,63}$/;
 export const SIZES=Object.freeze([32,33,256,264]);
+export const EXPANDED_SCHEMA='BFL/0-expanded';
+export const EXPANDED_RESOURCE_LIMITS=Object.freeze({jsonChars:8000000,tokenOccurrences:500000});
 export const canonicalSentence=s=>typeof s==='string'&&/^[A-Z][a-z]*(?: [a-z]+)*\.(?: [A-Z][a-z]*(?: [a-z]+)*\.)*$/.test(s)&&!s.endsWith('\n');
 const none=()=>Object.freeze({tag:'none'}),some=value=>Object.freeze({tag:'some',value});
 function fields(x,keys){
  if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).length!==keys.length||keys.some(k=>!Object.hasOwn(x,k)))fault('schema','Expected '+keys.join(','));
 }
-function resources(spec){
+function resources(spec,expanded=false){
+ let tokenOccurrences=0;
  fields(spec,['sentences','stories']);
  if(!Array.isArray(spec.sentences)||!Array.isArray(spec.stories)||spec.sentences.length>16||spec.stories.length>16)fault('schema','Resource count exceeded');
  const grammars=new Map(),stories=new Map();
  for(const g of spec.sentences){
   fields(g,['id','graph']);
   if(!ID.test(g.id)||grammars.has(g.id))fault('schema','Invalid grammar ID');
+  if(expanded){
+   for(const n of Object.values(g.graph?.nodes??{}))for(const e of Array.isArray(n?.edges)?n.edges:[]){
+    if(Array.isArray(e?.words))tokenOccurrences+=e.words.length;
+    if(tokenOccurrences>EXPANDED_RESOURCE_LIMITS.tokenOccurrences)fault('resource','Expanded grammar token occurrence budget exceeded');
+   }
+  }
   let pack;try{pack=compileCountedGrammar(g.id,g.graph);}catch(e){fault('grammar',e.message);}
   const roots=new Set(g.graph.nodes[g.graph.start].edges.flatMap(e=>e.words));
   grammars.set(g.id,{pack,roots});
@@ -88,11 +97,12 @@ function exactPlan(pack,words,spend){
 }
 export function compileGenome(input,limits={}){
  const json=canonicalJSON(input);
- if(json.length>1000000)fault('resource','Genome exceeds 1 MB');
+ const expanded=input?.schema===EXPANDED_SCHEMA;
+ if(json.length>(expanded?EXPANDED_RESOURCE_LIMITS.jsonChars:1000000))fault('resource',expanded?'Expanded genome exceeds 8 MB':'Genome exceeds 1 MB');
  const genome=JSON.parse(json);
  fields(genome,['schema','resources','program']);
- if(genome.schema!=='BFL/0')fault('schema','Unknown genome version');
- const id=hash(json),stories=resources(genome.resources),cache=new Map();
+ if(!['BFL/0',EXPANDED_SCHEMA].includes(genome.schema))fault('schema','Unknown genome version');
+ const id=hash(json),stories=resources(genome.resources,expanded),cache=new Map();
  const host={id,sha256:x=>createHash('sha256').update(Buffer.from(x,'hex')).digest('hex'),story(name,[storyId,limit,arg],spend){
   const pack=stories.get(storyId);if(!pack)fault('domain','Unknown story resource');
   const exact=name.startsWith('storyExact'),key=storyId+':'+(exact?'exact:':'cumulative:')+limit;let p=cache.get(key);

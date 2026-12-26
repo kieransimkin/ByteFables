@@ -60,7 +60,7 @@ for(const f of corpusFounders(pack)){
  const two=grammar.rows.find(r=>r.words===2);reviewSamples(f.id,two);
  const C24=capacityThrough(grammar.rows,24),bounds=[];
  for(const checkBytes of [4,1]){
-  const g=makeBandSeed(f.build().resources,{checkBytes}),cert=verifyConstruction(g),c=compileGenome(g);
+  const g=makeBandSeed(f.build().resources,{checkBytes,expandedResources:p.syntax==='compact-v4'}),cert=verifyConstruction(g),c=compileGenome(g);
   if(cert.status!=='construction-verified'||qualifyLanguage(g,'valency',pack).status!=='reference-qualified')throw Error(f.id+': '+JSON.stringify(cert));
   const valid=candidateStoryValidator(g,pack,'valency'),report=validateCandidate(g,{fixtures,validateStory:valid});
   if(report.status!=='tested')throw Error(f.id+': '+JSON.stringify(report));
