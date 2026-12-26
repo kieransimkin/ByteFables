@@ -1,0 +1,90 @@
+name: Mnemonic flagship refinement research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/audit_style_lexicon.py'
+      - 'experiments/mnemonic/style-refinement-policy-v0.json'
+      - 'experiments/mnemonic/style-refinement.mjs'
+      - 'experiments/mnemonic/refine-style-codecs.mjs'
+      - 'tests/mnemonic-style-refinement.test.mjs'
+      - 'tests/python/test_style_lexical_audit.py'
+      - '.github/workflows/mnemonic-style-refinement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-compound-image-research
+          path: compound-input
+          run-id: '51928233179'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-scene-compact-research
+          path: scene-input
+          run-id: '51920458199'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '51912133258'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-tailored-style-research
+          path: prior-input
+          run-id: '51929763378'
+          github-token: '${{ github.token }}'
+      - name: Validate refinement and pinned lexical dependencies
+        run: |
+          node --test tests/mnemonic-style-refinement.test.mjs tests/mnemonic-style-tailoring.test.mjs
+          python -m pip install --disable-pip-version-check 'nltk==3.9.2'
+          python -m unittest discover -s tests/python -p 'test_style_lexical_audit.py' -v
+      - name: Acquire checksum-pinned WordNet
+        shell: bash
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/bytefables-nltk"
+          mkdir -p "$data/corpora"
+          echo "NLTK_DATA=$data" >> "$GITHUB_ENV"
+          cd "$data/corpora"
+          root="https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora"
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 120 "$root/wordnet.zip" -o wordnet.zip
+          printf '%s  %s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59' wordnet.zip | sha256sum --check
+      - name: Audit inherited word senses and editorial exclusions
+        run: |
+          mkdir -p refined
+          python experiments/mnemonic/audit_style_lexicon.py \
+            --evidence compound-input/compound-evidence.json scene-input/scene-evidence.json \
+            --scene-policy experiments/mnemonic/scene-compact-policy-v0.json \
+            --role-policy experiments/mnemonic/role-capacity-policy-v0.json \
+            --policy experiments/mnemonic/style-refinement-policy-v0.json \
+            --output refined/lexical-audit.json
+      - name: Refine flagship tracks and evaluate frozen controls
+        run: |
+          node experiments/mnemonic/refine-style-codecs.mjs refined pretrained-input/specialist-ensemble.json \
+            refined/lexical-audit.json prior-input compound-input/compound-packs.json compound-input/compound-evidence.json \
+            scene-input/scene-packs.json scene-input/scene-evidence.json
+      - name: Preserve source attribution
+        run: |
+          cp compound-input/source-attribution.md refined/
+          cp compound-input/wordfreq-upstream-attribution.txt refined/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-flagship-refinement-research
+          path: refined/
+          if-no-files-found: error
