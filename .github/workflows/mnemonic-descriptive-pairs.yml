@@ -100,6 +100,7 @@ jobs:
           cp compound-packs.json compound-evidence.json compound-audit.json compound-build.json density/
           cp caption-input/source-attribution.md caption-input/wordfreq-upstream-attribution.txt density/
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: mnemonic-descriptive-pair-research
           path: density/
