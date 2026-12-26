@@ -57,3 +57,17 @@ test('dense diligent alternatives retain exact byte recovery and grammatical qua
   assert.equal(result.status,'tested',JSON.stringify(result));assert.equal(qualifyLanguage(genome).status,'reference-qualified');
  }
 });
+
+test('large single-reference equivalence ignores rank order and state names without accepting changed languages',()=>{
+ const a=graph(['cats','dogs'],['chased'],['mice','birds']);
+ const b={start:'root',nodes:{root:{accept:false,edges:[{words:['dogs'],to:'v'},{words:['cats'],to:'v2'}]},v:{accept:false,edges:[{words:['chased'],to:'o'}]},v2:{accept:false,edges:[{words:['chased'],to:'o'}]},o:{accept:false,edges:[{words:['birds','mice'],to:'end'}]},end:{accept:true,edges:[]}}};
+ const opts={large:true,maxWork:1000};
+ const equal=checkLanguageInclusion(a,[b],opts);
+ assert.equal(equal.included,true);assert.equal(equal.method,'exact-suffix-equivalence');
+ assert.equal(checkLanguageInclusion(b,[a],opts).included,true);
+ b.nodes.o.edges[0].words=['birds'];
+ const bad=checkLanguageInclusion(a,[b],opts);
+ assert.equal(bad.included,false);assert.equal(bad.witness,'cats chased mice');
+ assert.equal(checkLanguageInclusion(b,[a],opts).included,true);
+ assert.throws(()=>checkLanguageInclusion(a,[b],{large:true,maxWork:1}),/budget/);
+});
