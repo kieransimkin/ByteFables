@@ -131,7 +131,9 @@ export function createEvolutionSession(options={}){
  if(goals.some(k=>LEXICAL_OBJECTIVES.includes(k))&&!table)throw Error('Lexical objectives require --lexical-evidence');
  if(table)validateLexicalEvidence(table);
  if(goals.includes('sensory')&&!Object.values(table.words).some(r=>r.sensory!==null))throw Error('Sensory objective requires actual sensory evidence');
- const catalogue=[...founderCatalogue(),...corpusFounders(pack)],FAMILIES=[...new Set(catalogue.map(r=>r.family))];
+ if(languagePolicy==='valency'&&pack?.schema!=='BFL-corpus-packs/1')throw Error('Valency policy requires --corpus-packs with a v1 manifest');
+ const external=corpusFounders(pack),catalogue=languagePolicy==='valency'?external:[...founderCatalogue(),...external],FAMILIES=[...new Set(catalogue.map(r=>r.family))];
+ if(!catalogue.some(r=>mode==='all'||r.mode===mode))throw Error('No founders for selected mode and language policy');
  const resume=options.resume??null;
  const fixtures=syntheticFixtures(samples,seed^0x51f15e),holdout=syntheticFixtures(samples,seed^0x8f1d);
  const rand=randomSource(resume?.randomState??seed),archive=new Set(),rejections=Object.create(null),history=[],founders=[];
@@ -224,7 +226,7 @@ export function createEvolutionSession(options={}){
    else if(op===3)enqueue(()=>typedCrossover(a.genome,b.genome,rand),null,'typed-crossover',a.family,null,ids);
    else if(op===4)enqueue(()=>growAST(a.genome,rand),null,'expression-growth',a.family,null,ids);
    else if(op===5)enqueue(()=>growFunction(a.genome,rand),null,'function-growth',a.family,null,ids);
-   else if(op===6)enqueue(()=>languagePolicy==='reference'?mutateReferenceLanguage(a.genome,rand,pack):mutateStructure(a.genome,rand),null,languagePolicy==='reference'?'reference-language-mutation':'structure-mutation',a.family,null,ids);
+   else if(op===6)enqueue(()=>languagePolicy!=='open'?mutateReferenceLanguage(a.genome,rand,pack):mutateStructure(a.genome,rand),null,languagePolicy!=='open'?'reference-language-mutation':'structure-mutation',a.family,null,ids);
    else if(op===7)enqueue(()=>crossoverResources(a.genome,b.genome,rand),null,'resource-crossover',a.family,null,ids);
    else enqueue(()=>mutateStoryStructure(a.genome,rand),null,'story-structure-mutation',a.family,null,ids);
   }

@@ -8,7 +8,7 @@ import { reviewedAbsurdGraph,reviewedDiligentGraph } from './reviewed-source.mjs
 import { imageryGraph } from './functional-founders.mjs';
 import { corpusPackReferences } from './corpus-source-packs.mjs';
 
-export const LANGUAGE_POLICIES=Object.freeze(['reference','open']);
+export const LANGUAGE_POLICIES=Object.freeze(['reference','valency','open']);
 const clone=x=>JSON.parse(JSON.stringify(x));
 const MAX_WORK=2000000,MAX_STATES=50000;
 function indexGraph(graph){
@@ -43,6 +43,9 @@ function allReferences(pack){
  return [...references(),...externalIndexes.get(pack)];
 }
 function applicable(id,refs=references()){
+ // A strict valency resource can only shrink or reorder its own declared
+ // language. It cannot silently broaden into another same-style reference.
+ if(typeof id==='string'&&/^corpus-(absurd|diligent)-valency-/.test(id))return refs.filter(r=>r.id===id);
  const kind=id==='absurd'||id==='dense-absurd'||id==='reviewed-absurd'||id?.startsWith('corpus-absurd-')?'absurd':id==='diligent'||id==='dense-diligent'||id==='reviewed-diligent'||id?.startsWith('corpus-diligent-')?'diligent':id==='imagery'?'imagery':null;
  return kind?refs.filter(r=>r.style===kind):refs;
 }
@@ -91,14 +94,26 @@ function accepts(ref,tokens){
  }
  return ref.nodes.get(at).accept;
 }
-export function referenceStoryAccepted(text,pack=null){
+function acceptsStory(text,indexes){
  if(typeof text!=='string'||!text.endsWith('.'))return false;
- const refs=allReferences(pack);
  return text.slice(0,-1).split('. ').every(s=>{
   if(!/^[A-Z][a-z]*(?: [a-z]+)*$/.test(s))return false;
   const tokens=s.toLowerCase().split(' ');
-  return refs.some(r=>accepts(r.index,tokens));
+  return indexes.some(index=>accepts(index,tokens));
  });
+}
+export function referenceStoryAccepted(text,pack=null,policy='reference'){
+ const refs=allReferences(pack).filter(r=>policy!=='valency'||/^corpus-(absurd|diligent)-valency-/.test(r.id));
+ return acceptsStory(text,refs.map(r=>r.index));
+}
+// In valency-only experiments sampled output must use the actual candidate
+// grammar resources, not just an arbitrary broad reference or pack union.
+export function candidateStoryValidator(genome,pack,policy){
+ if(policy==='open')return null;
+ if(policy==='reference')return text=>referenceStoryAccepted(text,pack);
+ if(policy!=='valency')throw Error('Unknown language policy');
+ const indexes=genome.resources.sentences.map(s=>indexGraph(s.graph));
+ return text=>acceptsStory(text,indexes);
 }
 export function qualifyLanguage(genome,policy='reference',pack=null){
  if(!LANGUAGE_POLICIES.includes(policy))throw Error('Unknown language policy');
@@ -106,7 +121,9 @@ export function qualifyLanguage(genome,policy='reference',pack=null){
  const resources=[];
  try{
   if(!Array.isArray(genome?.resources?.sentences)||genome.resources.sentences.length>16)throw Error('Invalid sentence resources');
+  if(policy==='valency'&&(pack?.schema!=='BFL-corpus-packs/1'||!genome.resources.sentences.length))throw Error('Valency policy requires explicit v1 resources');
   for(const s of genome.resources.sentences){
+   if(policy==='valency'&&!/^corpus-(absurd|diligent)-valency-/.test(s.id))throw Error('Non-valency resource in valency-only experiment');
    const refs=applicable(s.id,allReferences(pack)),result=containsIndexed(indexGraph(s.graph),refs.map(r=>r.index));
    if(!result.included)return {status:'rejected',reason:'Sentence outside declared reference language: '+result.witness,resource:s.id,witness:result.witness};
    resources.push({id:s.id,references:refs.map(r=>r.id),states:result.states,work:result.work});
@@ -160,7 +177,8 @@ export function mutateReferenceLanguage(genome,rand,pack=null){
  const s=sentences[rand(sentences.length)],mode=rand(3);
  if(mode===0){
   // Add all or a pruned portion of an approved same-style language.
-  const refs=applicable(s.id,allReferences(pack)),donor=clone(refs[rand(refs.length)].graph);
+  const refs=applicable(s.id,allReferences(pack));if(!refs.length)throw Error('No declared reference for resource '+s.id);
+  const donor=clone(refs[rand(refs.length)].graph);
   if(rand(2)){
    const edges=Object.values(donor.nodes).flatMap(n=>n.edges).filter(e=>e.words.length>1);
    if(edges.length){const e=edges[rand(edges.length)];e.words=e.words.filter((_,i)=>i%2===0);}
