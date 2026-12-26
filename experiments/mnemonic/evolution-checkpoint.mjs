@@ -9,7 +9,9 @@ export function engineFingerprint(){
  const dir=dirname(fileURLToPath(import.meta.url)),h=createHash('sha256');
  // Bind all experiment modules and data; deliberately fail closed after code
  // changes. Training model bytes are additionally bound in session state.
- for(const name of readdirSync(dir).filter(n=>/\.(mjs|json)$/.test(n)).sort()){
+ h.update('node:'+process.versions.node+'\0v8:'+process.versions.v8+'\0arch:'+process.arch+'\0');
+ const data=new Set(['phonetic-v0.json','self-identifying-v1.json','quality-labels-v0.json']);
+ for(const name of readdirSync(dir).filter(n=>n.endsWith('.mjs')||data.has(n)).sort()){
   const b=readFileSync(join(dir,name));h.update(name+'\0'+b.length+'\0').update(b);
  }
  return h.digest('hex');
@@ -32,13 +34,13 @@ export function loadCheckpoint(path){
 export function saveCheckpoint(path,state,fingerprint=engineFingerprint()){
  const raw=JSON.stringify(checkpointEnvelope(state,fingerprint))+'\n';
  if(Buffer.byteLength(raw)>MAX_BYTES)throw Error('Checkpoint exceeds size limit');
- const temp=path+'.tmp-'+process.pid+'-'+Date.now();let fd;
+ const temp=path+'.tmp-'+process.pid+'-'+Date.now();let fd,created=false;
  try{
-  fd=openSync(temp,'wx',0o600);writeFileSync(fd,raw,'utf8');fsyncSync(fd);closeSync(fd);fd=undefined;
+  fd=openSync(temp,'wx',0o600);created=true;writeFileSync(fd,raw,'utf8');fsyncSync(fd);closeSync(fd);fd=undefined;
   renameSync(temp,path);
  }catch(e){
   if(fd!==undefined)closeSync(fd);
-  try{unlinkSync(temp);}catch{}
+  if(created)try{unlinkSync(temp);}catch{}
   throw e;
  }
 }
