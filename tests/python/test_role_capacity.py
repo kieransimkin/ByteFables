@@ -19,7 +19,7 @@ class Sense:
     def hypernym_paths(self):return [[Sense("worker","n"),self]] if self.w=="clerk" else [[self]]
 class WN:
     def morphy(self,w,p):
-        if p=="n":return {"kettles":"kettle","lamps":"lamp","cats":"cat","clerks":"clerk"}.get(w,w)
+        if p=="n":return {"kettles":"kettle","lamps":"lamp","cups":"cup","cats":"cat","clerks":"clerk"}.get(w,w)
         return {"danced":"dance","glowed":"glow","glows":"glow","shimmered":"shimmer","shimmers":"shimmer","skipped":"skip","cleaned":"clean"}.get(w,w)
     def synsets(self,w,pos=None):
         if pos=="v":
