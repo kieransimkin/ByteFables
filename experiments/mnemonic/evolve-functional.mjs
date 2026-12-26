@@ -228,9 +228,9 @@ export function createEvolutionSession(options={}){
   const finalists=frontier.map(held).filter(x=>x.holdout.status==='tested');
   const lineageFinalists=niches.map(held).filter(x=>x.holdout.status==='tested');
   const holdoutRejections=[...evaluated.values()].filter(x=>x.holdout.status!=='tested').map(x=>({id:x.report.id,reason:x.holdout}));
-  return {schema:'BFL-evolution/2',seed,mode,objectives:goals,requireConstruction,generation,attempts,unique:archive.size,rejections:{...rejections},founders:copy(founders),history:copy(history),finalists,lineageFinalists,holdoutRejections,
+  return copy({schema:'BFL-evolution/2',seed,mode,objectives:goals,requireConstruction,generation,attempts,unique:archive.size,rejections:{...rejections},founders:copy(founders),history:copy(history),finalists,lineageFinalists,holdoutRejections,
    qualityTraining:{datasetSha256:training.datasetSha256??null,modelDigest,evaluation:training.evaluation,training:training.model.training},
-   warning:'Tested, not certified. Sample maxima are not exact capacity bounds. Quality scores are learned proxies, not human preference/recall. Arbitrary AST operators can change error-detection strength; no promotion to a production standard.'};
+   warning:'Tested, not certified. Sample maxima are not exact capacity bounds. Quality scores are learned proxies, not human preference/recall. Arbitrary AST operators can change error-detection strength; no promotion to a production standard.'});
  }
  function progress(){return {generation,attempts,unique:archive.size,population:pop.length,niches:niches.length,families:[...new Set(niches.map(x=>x.family))],rejections:{...rejections}};}
  return Object.freeze({step,snapshot,finish,progress});
