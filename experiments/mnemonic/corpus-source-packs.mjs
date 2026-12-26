@@ -75,6 +75,18 @@ function compactGraph(p){
    for(const [j,action] of x.actions.entries())targets(a,action,'sing'+i+'-'+j);
   }
  }
+ // V2 permits independent subject groups for short clauses. They are
+ // deliberately separate from the SVO cross-products and their modifiers.
+ if(p.syntax==='compact-v2'){
+  if(!Array.isArray(p.shortClauses)||p.shortClauses.length>12)throw Error('Invalid independent short clause groups');
+  const used=new Set();
+  for(const [i,g] of p.shortClauses.entries()){
+   if(!g||!id.test(g.id)||used.has(g.id))throw Error('Invalid short clause group ID');
+   used.add(g.id);
+   const a=newNode('short'+i);
+   edge('root',words(g.actors),a);edge(a,words(g.verbs),'end');
+  }
+ }else if(p.shortClauses!==undefined)throw Error('Independent short clauses require compact-v2');
  return graph;
 }
 export function corpusPackReferences(pack){
@@ -89,15 +101,15 @@ export function corpusPackReferences(pack){
   for(const g of p.groups){if(!g||!id.test(g.id)||groups.has(g.id))throw Error('Invalid corpus group');groups.add(g.id);}
   const strict=pack.schema==='BFL-corpus-packs/1';
   if(strict!==p.id.startsWith('corpus-'+p.mode+'-valency-'))throw Error('Valency profile id and pack schema mismatch');
-  if(p.syntax!==undefined&&(!strict||p.syntax!=='compact-v1'||!p.id.includes('-compact-')))throw Error('Invalid compact syntax marker');
-  const g=strict?(p.syntax==='compact-v1'?compactGraph(p):valencyGraph(p)):flatGraph(p);compileCountedGrammar(p.id,g);refs.push({id:p.id,style:p.mode,graph:g});
+  if(p.syntax!==undefined&&(!strict||!['compact-v1','compact-v2'].includes(p.syntax)||!p.id.includes('-compact-')))throw Error('Invalid compact syntax marker');
+  const g=strict?(p.syntax?compactGraph(p):valencyGraph(p)):flatGraph(p);compileCountedGrammar(p.id,g);refs.push({id:p.id,style:p.mode,graph:g});
  }
  checked.set(pack,refs);return refs;
 }
 export function corpusFounders(pack){
  return corpusPackReferences(pack).map(({id,style,graph})=>({id,family:'corpus-source',mode:style,genes:null,build(){
   const g=makeSeed({mode:style,mapping:'spread'});
-  g.resources={sentences:[{id,graph:JSON.parse(JSON.stringify(graph))}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:id,to:0,maxWords:pack.profiles.find(p=>p.id===id)?.syntax==='compact-v1'?6:5}]}]}]};
+  g.resources={sentences:[{id,graph:JSON.parse(JSON.stringify(graph))}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:id,to:0,maxWords:pack.profiles.find(p=>p.id===id)?.syntax?6:5}]}]}]};
   return g;
  }}));
 }
