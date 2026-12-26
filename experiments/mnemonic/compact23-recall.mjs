@@ -74,7 +74,7 @@ export function packets(slot){
  return {
   learning:{schema:'BFL-compact23-learning/1',slot:slot.slot,instructions:'Study each numbered synthetic story in order for 120 seconds, without copying, photographing, or saving it for later review. After each story rate coherence, familiarity and vividness from 0 to 4 or leave null. Do not revisit any story after learning. No real mnemonic or secret data.',studySecondsPerItem:120,items:slot.items.map(({id,position,text})=>({id,position,text,ratings:Object.fromEntries(criteria.map(k=>[k,null]))}))},
   recall:{schema:'BFL-compact23-recall/1',slot:slot.slot,studyEndedAt:null,recallStartedAt:null,recallEndedAt:null,followedProtocol:null,
-   instructions:'At approximately 24 hours after the end of learning, without reviewing any story or using a decoder, enter each remembered story in its original order. Use an empty string if you cannot recall any words, or null if you skip the item. Record UTC times in ISO format with milliseconds and whether you followed the protocol. No identifying details or real secrets.',
+   instructions:'At approximately 24 hours after the end of learning, without reviewing any story or using a decoder, enter each remembered story in its original order. Use an empty string if you cannot recall any words, or null if you skip the item. Record UTC times in ISO format with milliseconds and whether you followed the protocol. Copy only your earlier ratings, without revisiting the story text. No identifying details or real secrets.',
    items:slot.items.map(({id,position})=>({id,position,response:null,ratings:Object.fromEntries(criteria.map(k=>[k,null]))}))}
  };
 }
@@ -150,8 +150,8 @@ function main(){
  const codecs=load(input);
  if(mode==='prepare'){
   assert.equal(rest.length,0);const key=buildStudy(codecs,Number(arg));
-  mkdirSync(join(out,'private-key'),{recursive:true});mkdirSync(join(out,'packets'),{recursive:true});
-  atomicWriteJSON(join(out,'private-key','study-key.json'),key);
+  mkdirSync(join(out,'researcher-only'),{recursive:true});mkdirSync(join(out,'packets'),{recursive:true});
+  atomicWriteJSON(join(out,'researcher-only','study-key.json'),key);
   for(const s of key.slots){
    const p=packets(s),dir=join(out,'packets',s.slot);mkdirSync(dir,{recursive:true});
    atomicWriteJSON(join(dir,'learning.json'),p.learning);atomicWriteJSON(join(dir,'recall.json'),p.recall);
