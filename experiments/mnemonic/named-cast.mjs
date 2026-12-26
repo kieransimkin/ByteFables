@@ -18,7 +18,7 @@ function validatePolicy(p){
  for(const g of p.groups){words(g.objects);for(const v of words(g.verbs)){if(seen.has(v))throw Error('Overlapping action verbs');seen.add(v);}}
  words(p.modifiers);words(p.interactionVerbs);words(p.interactionAdverbs);
 }
-function graph(prefix,p,interaction=null){
+function graph(prefix,p,interaction=null,compound=false){
  const nodes={root:{accept:false,edges:[]},end:{accept:true,edges:[]}};
  function node(id){nodes[id]={accept:false,edges:[]};return id;}
  function edge(from,ws,to){nodes[from].edges.push({words:[...ws],to});}
@@ -29,29 +29,40 @@ function graph(prefix,p,interaction=null){
   edge(at,p.interactionVerbs,action);
   edge(action,[interaction],target);nodes[target].accept=true;
   edge(target,p.interactionAdverbs,'end');
- }else for(const [i,g] of p.groups.entries()){
-  const a=node('action'+i),z=node('target'+i);
-  edge(at,g.verbs,a);edge(a,g.objects,'end');
-  edge(a,p.modifiers,z);edge(z,g.objects,'end');
+ }else {
+  const firstEnd=compound?node('first-action-end'):'end';
+  function actions(start,finish,label,modifiers){
+   for(const [i,g] of p.groups.entries()){
+    const a=node(label+'action'+i);
+    edge(start,g.verbs,a);edge(a,g.objects,finish);
+    if(modifiers){const z=node(label+'target'+i);edge(a,p.modifiers,z);edge(z,g.objects,finish);}
+   }
+  }
+  actions(at,firstEnd,'',true);
+  if(compound){
+   const next=node('second-action-start');
+   edge(firstEnd,['and'],next);
+   actions(next,'end','second-',true);
+  }
  }
  const result={start:'root',nodes};compileCountedGrammar('named-cast',result);return result;
 }
-export function namedResources(policy,{aliases=true}={}){
- validatePolicy(policy);if(typeof aliases!=='boolean')throw Error('Invalid aliases option');
+export function namedResources(policy,{aliases=true,compound=false}={}){
+ validatePolicy(policy);if(typeof aliases!=='boolean'||typeof compound!=='boolean')throw Error('Invalid aliases option');
  const [c,s]=policy.characters,cn=aliases?c.alias:c.name,sn=aliases?s.alias:s.name;
  const sentences=[
   {id:'carlos-intro',graph:graph(c.name,policy)},{id:'snail-intro',graph:graph(s.name,policy)},
   {id:'carlos-interaction',graph:graph(cn,policy,'snail')},{id:'snail-interaction',graph:graph(sn,policy,'carlos')},
-  {id:'carlos-scene',graph:graph(cn,policy)},{id:'snail-scene',graph:graph(sn,policy)}
+  {id:'carlos-scene',graph:graph(cn,policy,null,compound)},{id:'snail-scene',graph:graph(sn,policy,null,compound)}
  ];
  // First both named introductions, then one direct interaction each,
  // followed by alternating character-led action scenes. Only complete
  // pairs are accepted. No hidden metadata or optional free text.
- const states=sentences.map((s,i)=>({accept:i===4,edges:[{grammar:s.id,to:i===5?4:i+1,maxWords:6}]}));
+ const states=sentences.map((s,i)=>({accept:i===4,edges:[{grammar:s.id,to:i===5?4:i+1,maxWords:compound&&i>=4?(aliases?8:10):6}]}));
  return {sentences,stories:[{id:'story',states}]};
 }
-export function makeNamedCastSeed(policy,{aliases=true,placement='suffix',multiplier=1}={}){
- const source={...makeSeed(),resources:namedResources(policy,{aliases})};
+export function makeNamedCastSeed(policy,{aliases=true,compound=false,placement='suffix',multiplier=1}={}){
+ const source={...makeSeed(),resources:namedResources(policy,{aliases,compound})};
  return makeFixedSeed({source,checkBytes:4,placement,multiplier,spread:true});
 }
 export function namedCastValidator(policy,options={}){

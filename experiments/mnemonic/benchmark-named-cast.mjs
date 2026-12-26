@@ -65,6 +65,10 @@ for(const aliases of [true,false]){
  const g=makeNamedCastSeed(policy,{aliases});
  evaluate((aliases?'quirky-carlos-snail':'quirky-carlos-snail-full-names')+suffix,g,exactNamedReference(g,policy,{aliases}),namedCastValidator(policy,{aliases}),displayNamedCast,restoreNamedCast,t=>namedCastDiagnostics(t,policy,{aliases}));
 }
+for(const aliases of [true,false]){
+ const options={aliases,compound:true},g=makeNamedCastSeed(policy,options);
+ evaluate((aliases?'quirky-carlos-snail-compound':'quirky-carlos-snail-full-names-compound')+suffix,g,exactNamedReference(g,policy,options),namedCastValidator(policy,options),displayNamedCast,restoreNamedCast,t=>namedCastDiagnostics(t,policy,options));
+}
 const crewSeed=makeCrewSeed(roster,policy);
 evaluate('quirky-bass-ben-crew'+suffix,crewSeed,exactCrewReference(crewSeed,roster,policy),crewValidator(roster,policy),t=>crewDisplay(roster,t),t=>crewRestore(roster,t),t=>crewDiagnostics(roster,policy,t));
 const report={schema:'BFL-named-cast-research/0',provenance:{priorReportSha256:sha(join(prior,'report.json')),policySha256:sha(policyPath),rosterSha256:sha(rosterPath),scenePackSha256:sha(scenePath),musicCorpusSha256:musicPath?sha(musicPath):null,validationSeed:0x43415356,holdoutSeed:0x43415348},baselines,actorAudit,music:music?{objects:music.audit.objects.length,modifiers:music.audit.modifiers.length}:null,candidates,warning:'Authored cast and deterministic subject cycles are codebook structure, not encoded entropy. Repetition measured, not excluded. Music motifs are curated words, not whole lyrics or causal narrative. No automatic promotion or security qualification.'};

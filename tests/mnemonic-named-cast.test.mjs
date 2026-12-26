@@ -32,3 +32,23 @@ test('authored named-cast exact-length construction certifies and roundtrips all
   assert.equal(c.run('decode',[displayNamedCast(t.value)]).value.tag,'none');
  }
 });
+
+test('compound action scenes retain introductions, mutual actions and alternating actors',()=>{
+ const options={aliases:true,compound:true},v=namedCastValidator(policy,options);
+ const prefix='Carlos the bat chased moths. Go faster snail carried lanterns. Carlos greeted snail. Snail rescued carlos. ';
+ const tail='Carlos chased moths and carried lanterns. Snail tasted apples and played drums.';
+ assert.ok(v(prefix+tail));assert.ok(!v(prefix+tail.replace(' and carried lanterns','')));
+ assert.ok(!v(prefix+tail.replace('Snail tasted','Carlos tasted')));
+ assert.ok(!v(prefix+tail.replace('and played drums','and tasted drums')));
+ for(const aliases of [true,false]){
+  const o={aliases,compound:true},g=makeNamedCastSeed(policy,o),c=compileGenome(g),cert=verifyConstruction(g);
+  assert.equal(cert.status,'construction-verified',JSON.stringify(cert));assert.equal(cert.checksumBits,32);
+  assert.ok(exactNamedReference(g,policy,o));
+  for(const x of syntheticFixtures(0)){
+   const s=c.run('encode',[x]).value;assert.equal(s.tag,'some');
+   assert.ok(namedCastValidator(policy,o)(s.value));
+   assert.deepEqual(c.run('decode',[s.value]).value,{tag:'some',value:x});
+   assert.equal(restoreNamedCast(displayNamedCast(s.value)),s.value);
+  }
+ }
+});
