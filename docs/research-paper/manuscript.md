@@ -1,0 +1,225 @@
+# ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
+
+**Working research manuscript, revision 0.1 — 26 December 2026**  
+**Author list and affiliations:** to be confirmed by the project owner before submission.  
+**Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
+
+## Abstract
+
+Mnemonic encoding converts binary data to text that can be transcribed or recalled by people. Conventional word-list encodings maximise uniform lexical capacity but do not deliberately constrain syntactic or semantic relationships. We investigate a complementary approach: finite, exactly countable sentence languages with explicit selectional constraints, reversible rank mappings, and computational search over codec constructions. We separate the deterministic inverse from offline linguistic models: recovery uses a frozen functional program and grammar, while lexical evidence and learned rewards guide research-time selection. Across public synthetic payloads of 32, 33, 256 and 264 bytes, our construction-aware search checks exact frame capacity, samples byte recovery, and rejects candidates outside declared languages. In an initial wide personification language, action-specific valency reduced inappropriate cross-products but increased the 32-byte full-frame ceiling from 29 to 35 words (32-bit checksum). Subsequent tense and physical-action expansion reduced that ceiling to 33 words and increased the number of three-word sentences by a factor of 2.66. Matched single-seed experiments increased qualified offspring from 85/288 to 193/288 under construction-aware search. Pretrained sentence and masked-language rewards yielded mixed results on policy-derived and illustrative holdouts; these are not measured human recall. We formalise simultaneous prefix ceilings and study density, linguistic constraints and error-detection redundancy as distinct objectives. The 24-word goal remains a research target, not a demonstrated result. No genuine secrets were used.
+
+**Keywords:** enumerative coding; mnemonic representation; reversible text generation; finite-state grammar; grammatical evolution; constrained optimisation; selectional preferences; memorability.
+
+## 1. Motivation and scope
+
+The engineering question is whether semantically organised English can carry an arbitrary binary value with competitive word count while remaining exactly recoverable without an online language model. We are particularly interested in distinct scenes and procedural descriptions. The former can feature intentional personification or incongruity; the latter emphasise ordered actions and plausible domain-specific objects. We do not equate either stylistic preference with actual memorability.
+
+BIP-39 [1] provides an important numerical baseline: for 256 bits of entropy, it appends eight checksum bits and partitions the resulting 264 bits into 24 eleven-bit word indexes. It subsequently derives a seed from the conventional BIP-39 mnemonic and passphrase. ByteFables is not a replacement seed-derivation function. To interoperate with that standard, a separate wrapper would need to recover the original entropy, reconstruct the original BIP-39 mnemonic, and perform standard seed derivation. Feeding our prose directly into the BIP-39 derivation function would produce a different result.
+
+We investigate four fixed byte lengths: 32, 33, 256 and 264. The 33-byte case is arbitrary 264-bit data, not necessarily a valid BIP-39 entropy/checksum pair; the latter two cases are literal byte counts. Leading zero bytes are part of the domain. In most experiments a genome-bound 32-bit truncated checksum is included, with 8-bit controls reported separately. Thus a 24-word target at 32 checksum bits is more demanding than the BIP-39 word-count baseline. The text and grammar framing are canonical and version-specific; published word counts do not include external codebook identification or metadata. No claim of equivalent transcription error detection, backup safety, interoperability, or secrecy follows from matching a length.
+
+## 2. Related research
+
+Enumerative source coding maps elements of a finite set to integer indexes using counts of permitted continuations [2]. We use that general idea in the reverse direction: arbitrary binary frames select text paths. Earlier natural-language steganography uses model-conditioned arithmetic coding to generate text according to distributions [3]. That work motivates considering probability and generation together, but the goals differ: our text is a visible mnemonic representation, not a covert channel, and we seek a frozen exact decoder rather than distributional indistinguishability or secret communication.
+
+Formosa (BIP-450, draft) [4] also encodes wallet entropy using themed sentence structures and conditioned lexical categories. It is a particularly relevant independent comparison. Our investigation emphasises general finite-language enumeration, variable word-length schedules, multiple payload sizes, explicit constructive proof recognition and multi-objective algorithm/grammar search. We do not claim to have invented sentence-based mnemonic encoding or semantic constraints, and a full implementation-to-implementation comparison with Formosa is deferred.
+
+Cognitive research supplies motivation, not validation of our method. Narrative chaining improved recall of word lists in the conditions of Bower and Clark's experiment [5]. Bizarre imagery research emphasises distinctiveness and experimental context [6,7]; one cannot infer that maximizing absurdity improves exact serial recall across every type of list. Human-generated mediating narratives, externally supplied constrained sentences, and error-free decoding of a long binary value are different tasks.
+
+WordNet [8,9] provides lexical categories, sense relations and generic verb frames; we use it alongside VerbNet [10], pronunciation data, lexical frequency, and optional Lancaster Sensorimotor Norms [11]. The latter provide human ratings of sensory and action associations for words, not a measure of exact mnemonic recovery. Sentence embeddings [12] and masked-language-model scoring [13,14] offer complementary semantic signals. A masked model does not directly give a normalized joint probability for a sentence, and a preference classifier trained on constructed labels is not a psychometric instrument.
+
+## 3. Exact language and codec model
+
+### 3.1 Sentence paths
+
+Represent a finite sentence language by a deterministic directed acyclic graph G=(Q,E,q0,F). Each directed edge e=(q,S_e,r) consumes one token from a nonempty finite ordered list S_e. At each q the outgoing token sets are disjoint. A path terminates at an accepting state; the empty sentence is excluded at q0. The grammar uses lowercase ASCII lexical tokens, and sentence capitalization and final periods are rendered canonically.
+
+Define N_q(w) as the count of accepted suffixes of exactly w words starting at q. Set N_q(0)=1 if q is accepting and 0 otherwise. For w>0,
+
+    N_q(w) = sum over e=(q,S_e,r) of |S_e| N_r(w-1).
+
+Acyclicity and a finite vocabulary make all counts finite. For rank/unrank, enumerate the edge groups, then the selected word, then the suffix; each block has size |S_e| N_r(w-1). The disjoint first-token condition makes the path unique and the recursion bijective by induction on remaining word count. Counts, offsets and arithmetic use exact integers, not floating-point probabilities. The compiler rejects cycles, dead/unreachable states, ambiguous token sets and resource-limit violations.
+
+### 3.2 Stories and word budgets
+
+A finite-state story machine has accepting states and transitions labelled by one or more exact sentence-length classes. A transition from s to t through a sentence class of length l with capacity K contributes K D_t(w-l) possible stories to D_s(w). D_s(0) is the accepting indicator, as above. Positive sentence lengths make the dynamic program finite at every word budget even if the story machine has cycles. Outgoing sentence classes must be unambiguous; our implementation uses conservative disjoint first-word sets for distinct grammars. Canonical punctuation records sentence boundaries, so two segmentations of the same word sequence may be different texts. This must be considered in transcription tests and when comparing density against an unpunctuated word list.
+
+Let A(W)=sum_{w=1..W} D_start(w). It counts all nonempty accepted texts up to W words. Ordering by total word count and then deterministic transition/word/suffix order gives an exact global rank. This is a language-dependent capacity, not the product of independent vocabulary sizes.
+
+For one size n bytes with c checksum bits, the implementation reserves T(n)=2^(8n+c) integer frames, including integers with invalid checksums. The cumulative capacity threshold for an ordered size family is
+
+    S_i = sum_{j<=i} T(n_j),   W_i = min {W : A(W) >= S_i}.
+
+These are simultaneous minimum **full-frame prefix ceilings** for disjoint bands of those sizes on the specified language. They are not an unconditional lower bound for every possible checksum-aware code: only 2^(8n) valid payloads exist for size n. A code exploiting validity structure, different error detection or additional side information must be compared using its own domain and redundancy. We deliberately reserve complete frame spaces for simple uniform accounting and auditable inverses.
+
+### 3.3 Size-local prefix allocation
+
+Direct contiguous bands already achieve the simultaneous full-frame prefix ceilings. Spreading every size's ranks across the final global capacity can push an early size beyond its minimal ceiling. We use backward-clipped upper endpoints:
+
+    C_i = A(W_i)
+    U_last = C_last
+    U_i = min(C_i, U_(i+1) - T(n_(i+1)))
+    L_first = 0; L_i = U_(i-1) for later sizes
+    B_i = U_i - L_i.
+
+Induction gives U_i >= S_i and B_i >= T(n_i), so every size retains its required disjoint capacity without exceeding its prefix ceiling. Within the band choose y=(a*x+b) mod T, where a is odd and thus invertible modulo the power of two T. The forward rank is
+
+    r = L + floor(y B / T).
+
+Recover y=ceil((r-L)T/B), reject if y is outside [0,T) or the forward mapping does not reproduce r, and invert the affine transform. For B>=T the forward map is strictly increasing in y, and rounding up recovers the unique value for every image rank. A checksum is appended or prepended before mapping. The implementation verifies the checksum and exact byte width, rejects unsupported sizes and preserves zeros. Affine transforms and spreading are not encryption or side-channel mitigation.
+
+Other explored construction families include globally allocated ranks, exact fixed word-length schedules with affine mapping, power-of-two sentence blocks with canonical padding, full-radix sentence digits, and distinct-sentence partial permutations. Positional blocks can exhibit repeated output under repeated input; variable length exposes size/rank information. None is a secret-sharing scheme.
+
+### 3.4 Programs and qualification
+
+Candidate codecs use BFL/0, a typed pure functional intermediate representation with explicit recursion and deterministic resource primitives for exact language counts/ranking. It supports natural numbers, text, bytes, lists, options and pairs. General recursion makes ideal unbounded computation expressive enough for Turing-complete computation; the actual evaluator enforces finite fuel, recursion, text, integer, node and item limits. Universal termination or invertibility of arbitrary programs is not decidable. The structural certificate recogniser accepts only known inverse constructions with independently checked grammar capacities and conservative arithmetic/text bounds. It is not a general proof assistant or a proof of all interpreter resource bounds.
+
+Compile/type checks, language inclusion, exact construction checks, canonical encoding, deterministic repeat encoding, all-size boundary and pseudo-random roundtrips, and malformed/mutated text checks are separate gates. No quality score may compensate for failure. Tests use only synthetic public inputs; checksum mutation detection is finite sampling, not exhaustive or adversarial error analysis. The genome identifier binds the exact program and resources to checksum derivation. Recovery must retain or identify this exact version. Changing an ordered word list changes the mapping even when its set of texts is unchanged.
+
+## 4. Language construction and reward modelling
+
+### 4.1 Semantic constraints
+
+An early broad subject–verb–object cross-product had comparatively high capacity but admitted inappropriate pairings. Conditional profiles split subject domains and actions by semantic roles. In the valency packs, each action class has an explicit permissible object list and target modifiers. The initial absurdity profiles deliberately allow animate actions applied to inanimate subjects; diligence uses occupation-related subject groups and separate record, inspection and laboratory action/target constraints.
+
+Source research uses verified word forms, primary WordNet senses, matching-lemma verb frames, named subtrees, existing editorial rejection lists, pronunciation, frequency and optional sensory evidence. A missing sense/root is not silently replaced with a broad category. Lexical ambiguity, countability, regional pronunciations, inappropriate senses and imperfect role labels persist. CMUdict pronunciation is chiefly North American; it does not establish UK phonetic usability. The generated packs are unreviewed research hypotheses, not approved lexical resources.
+
+Expanded valency adds present verb forms with plural subjects and physical-action branches: cleaning, carrying, packing, painting, repair, food preparation, planting, music, reading and sorting. Explicit targets and narrower primary-sense classes preserve branch-specific constraints. A new profile has a distinct identifier. Exact finite-language inclusion confirms that earlier accepted paths remain in each additive extension; original graph and rank order are unchanged.
+
+### 4.2 Multi-objective quality
+
+The project uses six illustrative criteria (coolness, absurdity, diligence, vividness, coherence, rhythm) with additional direct lexical objectives for familiarity, phonetic evidence and sensory strength when available. Model training began with 72 assistant-authored example ratings, later expanded to 176 (124 training, 52 held out) across grouped scenarios. Related examples and their derived pair preferences share a split. There are no independent human recall labels. A whole-story penalty discounts exact sentence repetition, one-word fragments and repeated bigrams. Mean sentence scores are not a substitute for narrative coherence over a complete story.
+
+The initial surface-feature models use lexical roles, word-level cues, repetition and rhythm heuristics. Semantic features use WordNet/VerbNet random-indexed vectors; contextual learning uses role-specific primary-sense embeddings and a regularized low-rank interaction. Given actor vector a, verb vector v and target vector t, the contextual ranker estimates
+
+    f([a;v],t) = b^T t + sum_h (u_h^T [a;v])(w_h^T t).
+
+A pairwise logistic loss trains differences between an accepted and excluded target with subject/verb fixed. Reciprocal blocks reverse the preferred target for two verbs in the same split. A target-only ranker cannot satisfy both strict preferences simultaneously. Verb lemmas rather than spellings define the training/holdout boundary. The training targets express the declared policy, not universal English acceptability.
+
+Frozen MiniLM sentence and contextual target embeddings use regularized linear heads; the transformer is never fine-tuned on this small dataset. The specialist ensemble selects mixtures of MiniLM and surface logits per criterion using five training-group folds, fixed candidate weights and group-balanced ordinal/pair losses. The pre-existing final holdout is not used to fit mixture weights, but earlier results informed the design, so it is not fresh independent confirmation.
+
+DistilBERT pseudo-log-likelihood uses within-word rightward masking to reduce subtoken leakage [13,14]. We compare actual target scores, a generic human subject to avoid punishing deliberate personification, neutral noun context, contextual lift and whole-sentence scores. Neutral lift is a heuristic rather than exact mutual information. Pairwise scores are uncalibrated; unsupported parses abstain, and coverage is measured. The models may penalize creative but unfamiliar language or be exploited by search.
+
+## 5. Evolutionary search
+
+The search treats compactness, quality, resource use and lexical evidence as separate objectives. Nondominated sorting and crowding distance preserve a Pareto set; bounded lineage niches retain alternative constructions. General typed mutation and crossover explore programs and grammars. A construction-aware mode instead switches among recognized inverse programs, changes ordered vocabularies and word budgets, prunes languages and crosses grammar resources. It requires a declared reference language, at least 32 checksum bits and a known construction. Candidate exact frame ceilings for all four sizes replace sample-only maximum word counts in this mode.
+
+Search is checkpointed with a deterministic pseudorandom proposal sequence and complete-generation commits. Worker-thread evaluation preserves proposal ordering. Checkpoint restores revalidate the live population and re-evaluate scores; model, corpus and engine fingerprints bind the configuration. Expensive second-tier selection operates at explicit generation intervals: cheap Pareto selection makes a bounded shortlist, all shortlist entries receive the same frozen specialist/masked scoring treatment, and a separate front selects parents. No unqualified genome enters the tournament. A persistent local inference process loads pinned weights; it sees only public synthetic sentences and fails the generation on incomplete responses. Cheap lineage representatives preserve diversity, but the shortlist may omit better transformer-scored candidates. Neither learned scores nor network calls enter decoding.
+
+## 6. Results to date
+
+### 6.1 Density and semantic restrictions
+
+Table 1 reports exact worst-case full-frame word ceilings for three styles and three stages, with 32 checksum bits unless indicated otherwise. These are counts from executed CI benchmarks, not human outcomes. The broad grammar figures come from the valency comparison; later numbers use the best direct/local prefix construction on the indicated finite language. Changes across stages include the mapping as well as the language, so this is a development history rather than a strictly isolated ablation.
+
+| Profile | Broad grammar | Original valency | Expanded v2 | Expanded v2, 8-bit |
+|---|---:|---:|---:|---:|
+| Wide absurdity | 29 | 35 | 33 | 30 |
+| Familiar absurdity | 33 | 40 | 38 | 35 |
+| Wide diligence | 41 | 49 | 46 | 42 |
+
+The earlier global-spread familiar valency result was 41 words; prefix-optimal allocation removes that avoidable one-word cost. The original valency study excluded five specifically targeted unsuitable examples; it did not prove general naturalness.
+
+Table 2 compares the exact per-size bounds in the later matched capacity study.
+
+| Profile | 32 B | 33 B | 256 B | 264 B |
+|---|---:|---:|---:|---:|
+| Original wide absurdity | 35 | 35 | 245 | 252 |
+| Physical-wide absurdity | 33 | 34 | 233 | 240 |
+| Original familiar absurdity | 40 | 42 | 287 | 296 |
+| Physical-familiar absurdity | 38 | 39 | 270 | 278 |
+| Original wide diligence | 49 | 50 | 346 | 356 |
+| Tense-wide diligence | 46 | 47 | 329 | 339 |
+
+In the physical-wide profile, distinct tokens increased from 1,654 to 2,056, actor forms from 997 to 1,195, and verb surfaces from 88 to 265. The exact three-word sentence count grew 2.665-fold. On the sampled stories, frozen learned absurdity (.367→.249), coolness (.666→.415) and coherence (.815→.613) regressed despite density improvements; direct familiarity (.463→.468) and phonetic (.831→.858) scores changed modestly. These measurements suggest a genuine tension between capacity and the current proxies; distribution shift may also explain the difference.
+
+The next compact-clause experiment studies imperative roots, two-word intransitives and definite singular subjects with number-compatible verb forms. It reports the exact total capacity at 24 words including sentence boundaries, rather than inferring a word count from average bits per word. Results are pending at this manuscript revision; do not cite them as established.
+
+### 6.2 Contextual generalisation
+
+The 848 contextual policy pairs include 516 training and 332 held-out pairs, grouped by 41/16 verb lemmas, and reciprocal swaps. Held-out ranking accuracy was 54.2% for target-only WordNet features, 58.4% for verb–target and 56.0% for actor–verb–target; both interaction models fit all training pairs. MiniLM whole-sentence and contextual target heads did not outperform the WordNet verb–target model. DistilBERT's seven-feature masked ranker reached 60.2% (log loss 0.6864). These differences are small, the held-out lemmas are few, and pairs within them are dependent. No independent superiority claim is justified.
+
+Table 3 gives held-out pair ranking accuracy for the expanded illustrative quality dataset. Specialist weights were selected on training-group out-of-fold predictions, not chosen retrospectively from these values.
+
+| Criterion | Surface | MiniLM joint | Cross-fitted mixture |
+|---|---:|---:|---:|
+| Coolness | 88.2% | 79.4% | 86.8% |
+| Absurdity | 92.0% | 98.0% | 94.0% |
+| Diligence | 87.5% | 95.0% | 87.5% |
+| Vividness | 87.5% | 85.9% | 85.9% |
+| Coherence | 88.2% | 68.6% | 88.2% |
+| Rhythm | 87.3% | 77.5% | 87.3% |
+
+The selected MiniLM weight was .25 for coolness, absurdity and vividness, and zero for diligence, coherence and rhythm. A larger encoder is not uniformly better. The measured accuracy is relative to assistant-authored ratings, not objective quality or memorability.
+
+### 6.3 Search efficiency and reproducibility
+
+The initial four-generation real-model pilot reproduced resumed and uninterrupted checkpoint state, but neither tournament changed the parents. A later matched 12-generation cheap comparison (6 parents × 4 proposals × 12 generations) qualified 85/288 offspring in mixed search and 193/288 in constructive search. The separate transformer-guided constructive pilot qualified 199/288 and changed one of four tournament parent sets. The founders and operators differ; these are combined single-seed engineering comparisons, not independent causal estimates of the transformer or genetic method. Expanded v2 grammar experiments qualified 139/192 original and 136/192 expanded offspring, but retained 33 rather than 35 words as best 32-byte full-checksum bound. Additional independent seeds, equal wall-clock budgets and full Pareto fronts should be reported before claiming general optimisation superiority.
+
+The runtime has been tested with real frozen MiniLM and DistilBERT inference. Parallel and resume equivalence have been tested in pinned environments, not universally across floating-point platforms. A prior two-worker miniature benchmark was slower than serial (approximately 493 vs 276 ms), illustrating startup and transfer overhead; long-run scaling remains a separate experiment.
+
+## 7. Discussion and planned evaluation
+
+A 24-word 32-byte frame with 32 check bits needs 288 bits of full-frame capacity, or an average of 12 information bits per word at that ceiling. BIP-39 needs 11 bits per word at 8 check bits. Finite language enumeration can eliminate unused rank gaps and support variable lengths, but cannot compensate for insufficient cardinality. Linguistic constraints and frequency/phonetic filtering reduce capacity. A richer grammar can add distinct paths without extra words, or introduce punctuation/segmentation information that increases transcription burden. We must report all of these costs.
+
+The main empirical question is whether the additional structure helps a person recover the exact sequence, not simply whether they prefer a sentence. Proposed preregistered human evaluation:
+
+1. Recruit consenting adults and determine sample size by a power analysis based on a preliminary study; avoid claims of effect size until data exist. Obtain appropriate independent ethics review, record exclusion criteria and compensate participants fairly.
+2. Use randomly generated public test payloads only. Compare standard BIP-39 word lists with equal-entropy constrained texts, matching checksum strength where possible and explicitly separating natural-length and matched-length conditions. Include wide/familiar, absurd/diligent, compact clauses and structured narrative variants. Never solicit wallet phrases or personal secrets.
+3. Randomize/counterbalance presentation order, control study time, and compare immediate, delayed (e.g. 24-hour and one-week) and transcription tasks. The primary outcome should be exact payload recovery, with a predeclared criterion for assistance or correction. Secondary outcomes include word/order errors, time, perceived ease, pronunciation confusions, punctuation loss and self-rated vividness.
+4. Analyze repeated observations with participant/item clustering; report uncertainty, missing data, multiple comparisons and subgroup analyses only where pre-specified. Separate training and external validation groups at language-family and algorithm-family levels. Collect blind naturalness and preference judgments independently of the policy labels.
+5. Independently evaluate error detection: systematic word substitution, transposition, insertion/deletion, punctuation and case changes, phonetic confusions, and adversarially chosen valid alternatives. Compare checksum strength, size/version identification, offline recovery availability, long-term frozen manifest preservation and side channels. Require external cryptographic/security review before any secret use.
+
+## 8. Limitations, ethics and reproducibility
+
+This work has no human participants to date and no evidence that a generated phrase is easier to remember than a conventional mnemonic. Illustrative AI-assisted labels and lexicon rules can reflect biases, stereotypes or inappropriate senses. Language models may reward training-set shortcuts. No frozen codebook has been independently reviewed for inclusive language or real-world recovery usability. Exact proof recognizers establish particular mathematical constructions under explicit assumptions, while actual execution and error detection remain subject to finite tests. The checksum is not authentication, encryption, or protection against targeted guessing. Length, repeated patterns, externally supplied codebook identity, and the act of writing or recalling a phrase are separate threat-model issues.
+
+All numeric results are linked to the public research implementation and CI artifacts below. Preserve source snapshots, weights/digests, manifests, test fixture seeds, raw results and software versions in a durable release before submission; CI artifacts may expire. All codebooks and datasets remain experimental. No claim of novelty over all prior work has been established; expand the literature review and conduct independent checks.
+
+**AI-assisted work disclosure (draft, for author review):** AI tools contributed to project implementation, literature search, experiment design, illustrative data, analysis and manuscript drafting. These contributions require human author verification, including source citations and the accuracy of mathematical and empirical claims. AI tools are not authors. The final authorship, funding, conflicts of interest and venue-specific disclosure statements must be confirmed by the human authors. No human-labelled memory results are represented as AI-derived data.
+
+## References
+
+[1] Palatinus, M., Rusnak, P., Voisine, A., & Bowe, S. (2013). *BIP 39: Mnemonic code for generating deterministic keys*. Bitcoin Improvement Proposals. https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
+
+[2] Cover, T. M. (1973). Enumerative source encoding. *IEEE Transactions on Information Theory*, 19(1), 73–77. https://ieeexplore.ieee.org/document/1054929
+
+[3] Ziegler, Z. M., Deng, Y., & Rush, A. M. (2019). Neural linguistic steganography. *EMNLP-IJCNLP*, 1210–1215. https://aclanthology.org/D19-1115/
+
+[4] Villas Boas, Y. S., & Gonçalves, A. F. *BIP 450: Formosa—Seed encoding by themed mnemonic stories*. Draft specification. https://github.com/bitcoin/bips/blob/master/bip-0450.mediawiki (status checked 26 December 2026).
+
+[5] Bower, G. H., & Clark, M. C. (1969). Narrative stories as mediators for serial learning. *Psychonomic Science*, 14, 181–182. https://doi.org/10.3758/BF03332778
+
+[6] McDaniel, M. A., & Einstein, G. O. (1986). Bizarre imagery as an effective memory aid: The importance of distinctiveness. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 12(1), 54–65. https://doi.org/10.1037/0278-7393.12.1.54
+
+[7] Einstein, G. O., & McDaniel, M. A. (1995). The bizarreness effect: It's not surprising, it's complex. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 21(2), 422–435. https://pubmed.ncbi.nlm.nih.gov/7738508/ (author list and pagination to verify at final bibliography review).
+
+[8] Miller, G. A. (1995). WordNet: A lexical database for English. *Communications of the ACM*, 38(11), 39–41. https://doi.org/10.1145/219717.219748
+
+[9] Princeton University. *WordNet lexicographer files and verb frames*. https://wordnet.princeton.edu/documentation/wninput5wn
+
+[10] University of Colorado Boulder. *VerbNet lexical resource*. https://verbs.colorado.edu/verbnet/ (resource reference; confirm version and preferred paper citation with frozen corpus provenance).
+
+[11] Lynott, D., Connell, L., Brysbaert, M., Brand, J., & Carney, J. (2020). The Lancaster Sensorimotor Norms: Multidimensional measures of perceptual and action strength for 40,000 English words. *Behavior Research Methods*, 52, 1271–1291. https://doi.org/10.3758/s13428-019-01316-z
+
+[12] Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese BERT-networks. *EMNLP-IJCNLP*. https://aclanthology.org/D19-1410/
+
+[13] Salazar, J., Liang, D., Nguyen, T. Q., & Kirchhoff, K. (2020). Masked language model scoring. *ACL*. https://aclanthology.org/2020.acl-main.240/
+
+[14] Kauf, C., & Ivanova, A. A. (2023). A better way to do masked language model scoring. *ACL (Short Papers)*. https://aclanthology.org/2023.acl-short.80/
+
+Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
+
+## Research result ledger
+
+| Experiment | Evidence |
+|---|---|
+| Valency filtering and exact language counts | [Run 51907160062](https://github.com/kieransimkin/ByteFables/actions/runs/51907160062), PR #16 |
+| Contextual WordNet interaction study | [Run 51910229218](https://github.com/kieransimkin/ByteFables/actions/runs/51910229218), PR #17 |
+| Frozen MiniLM comparison | [Run 51911106275](https://github.com/kieransimkin/ByteFables/actions/runs/51911106275), PR #18 |
+| Specialist ensemble and masked scoring | [Run 51912133258](https://github.com/kieransimkin/ByteFables/actions/runs/51912133258), PR #19 |
+| Real two-tier checkpoint parity | [Run 51913863987](https://github.com/kieransimkin/ByteFables/actions/runs/51913863987), PR #20 |
+| Prefix-optimal bands and constructive search | [Run 51915474597](https://github.com/kieransimkin/ByteFables/actions/runs/51915474597), PR #21 |
+| Expanded physical/tense capacity | [Run 51917239115](https://github.com/kieransimkin/ByteFables/actions/runs/51917239115), PR #22 |
+
+Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
