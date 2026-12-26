@@ -1,0 +1,48 @@
+name: Mnemonic genome archive research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/genome-archive.mjs'
+      - 'experiments/mnemonic/genome-archive-cli.mjs'
+      - 'experiments/mnemonic/benchmark-genome-archives.mjs'
+      - 'experiments/mnemonic/counted-grammar.mjs'
+      - 'tests/mnemonic-genome-archive.test.mjs'
+      - '.github/workflows/mnemonic-genome-archive.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pair-overlay-research
+          path: overlay-input
+          run-id: '51928233015'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-compound-image-research
+          path: compound-input
+          run-id: '51928233179'
+          github-token: '${{ github.token }}'
+      - name: Test ordered grammar interning and lossless archive guards
+        run: node --test tests/mnemonic-genome-archive.test.mjs tests/mnemonic-expanded-resources.test.mjs tests/mnemonic-pair-overlay.test.mjs
+      - name: Benchmark exact archives across completed research packs
+        run: node experiments/mnemonic/benchmark-genome-archives.mjs archives overlay-input/overlay-packs.json compound-input/compound-packs.json
+      - name: Retain source attribution
+        run: |
+          cp compound-input/source-attribution.md archives/
+          cp compound-input/wordfreq-upstream-attribution.txt archives/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-genome-archive-research
+          path: archives/
+          if-no-files-found: error

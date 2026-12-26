@@ -8,7 +8,9 @@ export function compileCountedGrammar(id,spec){
   if(!raw||typeof raw!=="object"||!Object.hasOwn(raw,start))throw Error("Missing start node");
   const names=Object.keys(raw);
   if(!names.length||names.length>1024||names.some(k=>! /^[a-zA-Z0-9_-]+$/.test(k)))throw Error("Invalid node set");
-  const nodes=new Map();
+  const nodes=new Map(),interned=new Map();
+  // Share only identical ORDERED token lists within this compilation.
+  // Never reuse mutable caller arrays or alter the edge/rank ordering.
   for(const name of names){
     const n=raw[name];
     if(typeof n.accept!=="boolean"||!Array.isArray(n.edges)||n.edges.length>256)throw Error("Invalid node "+name);
@@ -21,7 +23,10 @@ export function compileCountedGrammar(id,spec){
         if(seen.has(w))throw Error("Overlapping outgoing token "+w+" at "+name);
         seen.add(w);
       }
-      return {to:e.to,words,index:new Map(words.map((w,i)=>[w,i]))};
+      const key=JSON.stringify(words);
+      let shared=interned.get(key);
+      if(!shared){shared={words,index:new Map(words.map((w,i)=>[w,i]))};interned.set(key,shared);}
+      return {to:e.to,...shared};
     });
     nodes.set(name,{accept:n.accept,edges});
   }
