@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.21 — 26 December 2026**  
+**Working research manuscript, revision 0.22 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -386,6 +386,12 @@ Using 32-bit checksums, the same fixture seeds and frozen prior scene pack, comp
 
 Future reports identify nondominated candidates separately for aliases, full names and crew, using all four certified word ceilings and observed worst duplicate-clause fractions. This is a descriptive structural frontier, not a memorability ranking or automatic promotion.
 
+## Frozen 23-word Compact result and independent interoperability
+
+The completed v10 descriptive-pair experiment [run 51981473040](https://github.com/kieransimkin/ByteFables/actions/runs/51981473040) counted 50,935,274 distinct two-word clauses. Exact suffix-state minimization reduced the graph from 243 to 113 nodes while retaining its finite language; canonical ordering changes were treated as a separately identified candidate. The minimized mixed-width construction has certified ceilings of 23, 24, 163 and 168 words at the four respective payload byte widths 32, 33, 256 and 264, retaining all 32 checksum bits. Its genome identity is b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117. All 192 held-out punctuation-free recoveries in that experiment passed, without observed ambiguity.
+
+Independent Python/TypeScript interoperability [run 51983965970](https://github.com/kieransimkin/ByteFables/actions/runs/51983965970) subsequently passed explicit small-domain combinatorial enumeration and 1,040 fresh vectors (260 per byte width). Every encoded sentence, decoded payload and segmentation decision agreed; all 1,040 segmentations were unique. The exported vector file SHA-256 is f8af9db823926a02d079c521d5b6fa385c66071892bc9502f58b47c5bda46f3c. This does not establish universal unpunctuated recovery, human recall or security. The 23-word candidate is frozen; further vocabulary expansion is not part of the qualification programme. Million-case aggregate runtime evidence, structured negative qualification, actual human recall and independent security review remain separate gates.
+
 ## Research result ledger
 
 | Experiment | Evidence |
@@ -424,5 +430,8 @@ Future reports identify nondominated candidates separately for aliases, full nam
 | Bounded balance | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51957533391), [music](https://github.com/kieransimkin/ByteFables/actions/runs/51957533362), PR #46 |
 | Encoded connectives | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51957728017), PR #47 |
 | Triple actions | [Original](https://github.com/kieransimkin/ByteFables/actions/runs/51958085176), PR #48 |
+
+| Frozen Compact23 reference qualification | [Run 51981473040](https://github.com/kieransimkin/ByteFables/actions/runs/51981473040), PR #60 |
+| Independent Python interoperability | [Run 51983965970](https://github.com/kieransimkin/ByteFables/actions/runs/51983965970), PR #62 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
