@@ -25,6 +25,9 @@ on:
       - 'experiments/mnemonic/contextual-reward.mjs'
       - 'experiments/mnemonic/train-contextual-reward.mjs'
       - 'experiments/mnemonic/pilot-contextual-evolution.mjs'
+      - 'experiments/mnemonic/pretrained_reward.py'
+      - 'experiments/mnemonic/benchmark_pretrained_rewards.py'
+      - 'tests/python/test_pretrained_reward.py'
       - '.github/workflows/mnemonic-source-research.yml'
   workflow_dispatch:
 permissions:
@@ -169,4 +172,61 @@ jobs:
             contextual-evaluation.json
             contextual-source.json
             contextual-pilot.json
+          if-no-files-found: error
+
+  pretrained:
+    needs: research
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-source-research
+          path: research-input
+      - name: Install pinned local inference dependencies
+        run: python -m pip install --disable-pip-version-check 'numpy==2.2.6' 'onnxruntime==1.23.2' 'tokenizers==0.22.1'
+      - name: Test pretrained ranking code on controlled fixtures
+        run: python -m unittest discover -s tests/python -p 'test_pretrained_reward.py' -v
+      - name: Acquire revision and checksum pinned MiniLM
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+          mkdir -p pretrained
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 180 "$root/onnx/model.onnx" -o pretrained/model.onnx
+          printf '%s  %s\n' '6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452' pretrained/model.onnx | sha256sum --check
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 60 "$root/tokenizer.json" -o pretrained/tokenizer.json
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 60 "$root/README.md" -o pretrained-model-card.md
+          sha256sum pretrained/tokenizer.json
+      - name: Evaluate pretrained context and quality ranking on fixed holdouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python experiments/mnemonic/benchmark_pretrained_rewards.py \
+            --dataset research-input/contextual-contrasts.json \
+            --previous-evaluation research-input/contextual-evaluation.json \
+            --previous-model research-input/contextual-model.json \
+            --labels experiments/mnemonic/quality-labels-v1.json \
+            --original-labels experiments/mnemonic/quality-labels-v0.json \
+            --surface-evaluation research-input/source-quality-evaluation.json \
+            --onnx pretrained/model.onnx --tokenizer pretrained/tokenizer.json \
+            --output pretrained-reward-model.json --report pretrained-evaluation.json \
+            --predictions pretrained-context-predictions.json --review pretrained-review-queue.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: |
+            pretrained-reward-model.json
+            pretrained-evaluation.json
+            pretrained-context-predictions.json
+            pretrained-review-queue.json
+            pretrained-model-card.md
           if-no-files-found: error
