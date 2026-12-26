@@ -18,6 +18,9 @@ on:
       - 'experiments/mnemonic/lexical-fitness.mjs'
       - 'experiments/mnemonic/benchmark-corpus-packs.mjs'
       - 'experiments/mnemonic/pilot-corpus-objectives.mjs'
+      - 'experiments/mnemonic/build_valency_packs.py'
+      - 'experiments/mnemonic/valency-policy-v1.json'
+      - 'experiments/mnemonic/compare-valency-packs.mjs'
       - '.github/workflows/mnemonic-source-research.yml'
   workflow_dispatch:
 permissions:
@@ -104,6 +107,18 @@ jobs:
           cat corpus-pack-evaluation.json
       - name: Evolve with direct lexical evidence objectives
         run: node experiments/mnemonic/pilot-corpus-objectives.mjs corpus-packs.json lexical-evidence.json corpus-objective-pilot.json
+      - name: Build and compare sense-conditioned valency packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python experiments/mnemonic/build_valency_packs.py --packs corpus-packs.json --evidence lexical-evidence.json --source corpus-source.json --policy experiments/mnemonic/valency-policy-v1.json --output valency-packs.json --audit valency-audit.json > valency-build.json
+          cat valency-build.json
+          node experiments/mnemonic/compare-valency-packs.mjs corpus-packs.json valency-packs.json valency-contrasts.jsonl > valency-comparison.json
+          cat valency-comparison.json
+          node experiments/mnemonic/benchmark-corpus-packs.mjs valency-packs.json lexical-evidence.json > valency-evaluation.json
+          cat valency-evaluation.json
+      - name: Run valency-only evolutionary experiments
+        run: node experiments/mnemonic/pilot-corpus-objectives.mjs valency-packs.json lexical-evidence.json valency-pilot.json
       - name: Record research source attribution
         run: |
           cp docs/specs/memorable-mnemonic-source-research-v0.md source-attribution.md
@@ -127,4 +142,11 @@ jobs:
             corpus-pack-build.json
             corpus-pack-evaluation.json
             corpus-objective-pilot.json
+            valency-packs.json
+            valency-audit.json
+            valency-build.json
+            valency-comparison.json
+            valency-evaluation.json
+            valency-contrasts.jsonl
+            valency-pilot.json
           if-no-files-found: error
