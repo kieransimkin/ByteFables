@@ -78,7 +78,7 @@ function summarizeCohorts(deltas,margins,alpha){
 export function simulateScenario(options={}){
  const cfg={baseRate:0.6,trueDifference:0,margins:DEFAULT_MARGINS,cohortCounts:DEFAULT_COHORTS,
   replications:3000,seed:20261226,alpha:0.05,attrition:0.15,itemMissingProbability:0.02,
-  participantLogitSd:0.7,itemLogitSd:0.5,participantTreatmentSd:0.04,cohortTreatmentSd:0.02,...options};
+  participantLogitSd:0.7,itemLogitSd:0.5,participantTreatmentSd:0.04,itemTreatmentSd:0.04,cohortTreatmentSd:0.02,...options};
  assert.ok(cfg.baseRate>0&&cfg.baseRate<1);
  assert.ok(Number.isFinite(cfg.trueDifference)&&cfg.trueDifference>=-0.3&&cfg.trueDifference<=0.3);
  assert.ok(cfg.margins.length>0&&cfg.margins.every(x=>x>0&&x<0.5));
@@ -86,7 +86,7 @@ export function simulateScenario(options={}){
  assert.ok(Number.isInteger(cfg.replications)&&cfg.replications>=100);
  assert.ok(Number.isInteger(cfg.seed)&&cfg.seed>=0&&cfg.seed<=0xffffffff);
  for(const k of ['attrition','itemMissingProbability'])assert.ok(cfg[k]>=0&&cfg[k]<1);
- for(const k of ['participantLogitSd','itemLogitSd','participantTreatmentSd','cohortTreatmentSd'])assert.ok(cfg[k]>=0);
+ for(const k of ['participantLogitSd','itemLogitSd','participantTreatmentSd','itemTreatmentSd','cohortTreatmentSd'])assert.ok(cfg[k]>=0);
  assert.ok(cfg.alpha>0&&cfg.alpha<0.2);
  const rng=rngFor(cfg.seed),maxC=Math.max(...cfg.cohortCounts);
  const targets=new Set(cfg.cohortCounts),stats=new Map();
@@ -98,6 +98,7 @@ export function simulateScenario(options={}){
   for(let cohort=0;cohort<maxC;cohort++){
    const itemEffects=Array.from({length:4},()=>normal(rng)*cfg.itemLogitSd);
    const cohortShift=normal(rng)*cfg.cohortTreatmentSd;
+   const itemTreatmentEffects=Array.from({length:4},()=>normal(rng)*cfg.itemTreatmentSd);
    const paired=[];
    for(const form of formsByCohort[cohort]){
     if(rng()<cfg.attrition)continue;
@@ -107,7 +108,7 @@ export function simulateScenario(options={}){
     for(const exposure of form.items){
      if(rng()<cfg.itemMissingProbability){complete=false;continue;}
      const p0=logistic(logit(cfg.baseRate)+ability+itemEffects[exposure.item]);
-     const p1=clamp(p0+cfg.trueDifference+cohortShift+personalShift,0.001,0.999);
+     const p1=clamp(p0+cfg.trueDifference+cohortShift+personalShift+itemTreatmentEffects[exposure.item],0.001,0.999);
      const recalled=rng()<(exposure.codec==='compact23'?p1:p0)?1:0;
      if(exposure.codec==='compact23')compact+=recalled;else control+=recalled;
     }
@@ -128,7 +129,7 @@ export function simulateScenario(options={}){
  return {baseRate:cfg.baseRate,trueDifference:cfg.trueDifference,replications:cfg.replications,seed:cfg.seed,
   assumptions:{alphaOneSided:cfg.alpha,attrition:cfg.attrition,itemMissingProbability:cfg.itemMissingProbability,
    participantLogitSd:cfg.participantLogitSd,itemLogitSd:cfg.itemLogitSd,
-   participantTreatmentSd:cfg.participantTreatmentSd,cohortTreatmentSd:cfg.cohortTreatmentSd,
+   participantTreatmentSd:cfg.participantTreatmentSd,itemTreatmentSd:cfg.itemTreatmentSd,cohortTreatmentSd:cfg.cohortTreatmentSd,
    participantsPerCohort:8,itemsPerCohort:4,itemsPerParticipant:4,storiesPerCodecPerParticipant:2,
    completeCaseRule:'participant must be eligible and attempt all four assigned stories'},
   results:cfg.cohortCounts.map(n=>{
@@ -150,7 +151,7 @@ export function runSensitivity(options={}){
   scenarios.push(simulateScenario({baseRate,trueDifference,margins,cohortCounts,replications,seed:(seed+index*104729)>>>0,
    attrition:options.attrition??0.15,itemMissingProbability:options.itemMissingProbability??0.02,
    participantLogitSd:options.participantLogitSd??0.7,itemLogitSd:options.itemLogitSd??0.5,
-   participantTreatmentSd:options.participantTreatmentSd??0.04,cohortTreatmentSd:options.cohortTreatmentSd??0.02,
+   participantTreatmentSd:options.participantTreatmentSd??0.04,itemTreatmentSd:options.itemTreatmentSd??0.04,cohortTreatmentSd:options.cohortTreatmentSd??0.02,
    alpha:options.alpha??0.05}));
   index++;
  }
