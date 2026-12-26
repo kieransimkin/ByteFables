@@ -9,7 +9,7 @@ function fixture(){
   const forms=balancedIncompleteAssignments(cohort,{itemCount:4,itemsPerParticipant:4});
   for(let index=0;index<forms.length;index++){
    const form=forms[index],slot={slot:form.slot,cohort,items:form.items.map(x=>({
-    id:form.slot+'-item-'+x.position,position:x.position,codec:x.codec,payload:'synthetic-only',text:'synthetic-only'
+    id:form.slot+'-item-'+(x.position+1),position:x.position+1,codec:x.codec,payload:'synthetic-only',text:'synthetic-only'
    }))};
    slots.push(slot);
    if(index===0)continue; // Entirely unsubmitted: all assigned outcomes are missing.
