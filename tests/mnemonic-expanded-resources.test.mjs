@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {compileGenome,EXPANDED_SCHEMA,EXPANDED_RESOURCE_LIMITS,validateCandidate} from '../experiments/mnemonic/functional-genome.mjs';
+import {compileGenome,EXPANDED_SCHEMA,EXPANDED_RESOURCE_LIMITS,LARGE_SCHEMA,LARGE_RESOURCE_LIMITS,validateCandidate} from '../experiments/mnemonic/functional-genome.mjs';
+import {packGenome,unpackGenome} from '../experiments/mnemonic/genome-archive.mjs';
+import {makeDistinctSeed} from '../experiments/mnemonic/functional-founders.mjs';
 import {makeBandSeed} from '../experiments/mnemonic/prefix-bands.mjs';
 import {verifyConstruction} from '../experiments/mnemonic/functional-certificate.mjs';
 import {canonicalJSON} from '../experiments/mnemonic/functional-ir.mjs';
@@ -34,4 +36,20 @@ test('same legacy genome keeps its schema and hash while opt-in is a distinct ge
  const r=resources(2,10),a=makeBandSeed(r),b=makeBandSeed(r,{expandedResources:true});
  assert.notEqual(compileGenome(a).id,compileGenome(b).id);
  assert.equal(compileGenome(a).id,compileGenome(makeBandSeed(r)).id);
+});
+
+test('large research schema is explicit and preserves old expanded resource limits',()=>{
+ const r=resources(101,5000),old=makeBandSeed(r,{expandedResources:true});
+ assert.ok(canonicalJSON(old).length>EXPANDED_RESOURCE_LIMITS.jsonChars||101*5000>EXPANDED_RESOURCE_LIMITS.tokenOccurrences);
+ assert.throws(()=>compileGenome(old),/8 MB|token occurrence budget/);
+ const large={...old,schema:LARGE_SCHEMA};
+ assert.ok(canonicalJSON(large).length<LARGE_RESOURCE_LIMITS.jsonChars);
+ const g=makeDistinctSeed({source:large,blockWords:2});
+ const c=compileGenome(g),cert=verifyConstruction(g);
+ assert.equal(g.schema,LARGE_SCHEMA);assert.equal(cert.status,'construction-verified',JSON.stringify(cert));
+ const x='00'.repeat(32),t=c.run('encode',[x]).value;
+ assert.equal(t.tag,'some');assert.deepEqual(c.run('decode',[t.value]).value,{tag:'some',value:x});
+ const archive=packGenome(g);
+ assert.equal(compileGenome(unpackGenome(archive)).id,c.id);
+ assert.throws(()=>unpackGenome({...archive,genomeSchema:EXPANDED_SCHEMA}),/budget|header|size/);
 });
