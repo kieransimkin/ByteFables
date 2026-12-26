@@ -1,0 +1,112 @@
+name: Mnemonic visual caption capacity research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/build_caption_capacity.py'
+      - 'experiments/mnemonic/role-capacity-policy-v0.json'
+      - 'experiments/mnemonic/benchmark-caption-capacity.mjs'
+      - 'experiments/mnemonic/caption-policy-v0.json'
+      - 'experiments/mnemonic/constructive-search.mjs'
+      - 'experiments/mnemonic/scene-review-cli.mjs'
+      - 'tests/mnemonic-scene-review.test.mjs'
+      - 'experiments/mnemonic/corpus-source-packs.mjs'
+      - 'tests/mnemonic-scene-compact.test.mjs'
+      - 'tests/mnemonic-caption-capacity.test.mjs'
+      - 'tests/python/test_caption_capacity.py'
+      - '.github/workflows/mnemonic-caption-capacity.yml'
+  workflow_dispatch:
+    inputs:
+      role_run:
+        description: Completed v5 agreement-aware role research run
+        default: '51925711150'
+        required: true
+      source_run:
+        description: Completed original source and pretrained research run
+        default: '51912133258'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ROLE_RUN: "${{ inputs.role_run || '51925711150' }}"
+      SOURCE_RUN: "${{ inputs.source_run || '51912133258' }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-role-capacity-research
+          path: role-input
+          run-id: '${{ env.ROLE_RUN }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-source-research
+          path: source-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - name: Test grammar and install pinned lexical dependencies
+        run: |
+          node --test tests/mnemonic-compact-clauses.test.mjs tests/mnemonic-scene-compact.test.mjs tests/mnemonic-scene-review.test.mjs tests/mnemonic-caption-capacity.test.mjs
+          python -m pip install --disable-pip-version-check 'nltk==3.9.2' 'cmudict==1.1.3' 'wordfreq==3.1.1'
+          python -m unittest discover -s tests/python -p 'test_caption_capacity.py' -v
+      - name: Acquire checksum-pinned WordNet
+        shell: bash
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/bytefables-nltk"
+          mkdir -p "$data/corpora"
+          echo "NLTK_DATA=$data" >> "$GITHUB_ENV"
+          cd "$data/corpora"
+          root="https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora"
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 120 "$root/wordnet.zip" -o wordnet.zip
+          printf '%s  %s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59' wordnet.zip | sha256sum --check
+      - name: Build standalone and hybrid visual caption variants
+        run: |
+          python experiments/mnemonic/build_caption_capacity.py \
+            --base role-input/role-packs.json --evidence role-input/role-evidence.json \
+            --prior-policy experiments/mnemonic/valency-policy-v1.json --source source-input/corpus-source.json \
+            --scene-policy experiments/mnemonic/scene-compact-policy-v0.json --role-policy experiments/mnemonic/role-capacity-policy-v0.json --policy experiments/mnemonic/caption-policy-v0.json \
+            --output caption-packs.json --output-evidence caption-evidence.json --audit caption-audit.json > caption-build.json
+          cat caption-build.json
+      - name: Compare exact capacities and export blind scene reviews
+        run: |
+          node experiments/mnemonic/benchmark-caption-capacity.mjs role-input/role-packs.json caption-packs.json caption-evidence.json pretrained-input/specialist-ensemble.json caption-review.json caption-review-key.json > caption-benchmark.json
+          cat caption-benchmark.json
+      - name: Retain corpus attribution
+        run: |
+          cp role-input/source-attribution.md source-attribution.md
+          cp role-input/wordfreq-upstream-attribution.txt wordfreq-upstream-attribution.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-caption-capacity-research
+          path: |
+            caption-packs.json
+            caption-evidence.json
+            caption-audit.json
+            caption-build.json
+            caption-benchmark.json
+            caption-review-key.json
+            source-attribution.md
+            wordfreq-upstream-attribution.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-blind-caption-review
+          path: caption-review.json
+          if-no-files-found: error

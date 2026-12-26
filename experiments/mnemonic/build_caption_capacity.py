@@ -80,7 +80,7 @@ def build(base,evidence,prior,source,scene,roles,policy,wn,pron,frequency):
     counts["AdjectiveCandidates"]=len(adj)
     profiles=[]
     for tier in ("wide","familiar"):
-        original=next(p for p in base["profiles"] if p["id"]=="corpus-absurd-valency-compact-past-"+tier+"-v4")
+        original=next(p for p in base["profiles"] if p["id"]=="corpus-absurd-valency-compact-mass-"+tier+"-v5")
         profiles.append(copy.deepcopy(original))
         blocked=set(original["modifiers"])|{"the"}
         for g in original["groups"]:
@@ -143,10 +143,10 @@ def main():
     wn.ensure_loaded()
     base,evidence,prior,source,scene,roles,policy=map(read_json,(a.base,a.evidence,a.prior_policy,a.source,a.scene_policy,a.role_policy,a.policy))
     if (base["provenance"]!=evidence["provenance"] or base["provenance"]["priorPolicySha256"]!=sha(a.prior_policy)
-        or base["provenance"]["sourceSha256"]!=sha(a.source) or base["provenance"]["scenePolicySha256"]!=sha(a.scene_policy)):
+        or base["provenance"]["sourceSha256"]!=sha(a.source) or base["provenance"]["scenePolicySha256"]!=sha(a.scene_policy) or base["provenance"]["rolePolicySha256"]!=sha(a.role_policy)):
         raise ValueError("Caption source provenance mismatch")
     profiles,table,stats,audit=build(base,evidence,prior,source,scene,roles,policy,wn,cmudict.dict(),lambda w:wordfreq.zipf_frequency(w,"en",wordlist="best"))
-    provenance={"scenePackSha256":sha(a.base),"sceneEvidenceSha256":sha(a.evidence),"sourceSha256":sha(a.source),
+    provenance={"rolePackSha256":sha(a.base),"roleEvidenceSha256":sha(a.evidence),"sourceSha256":sha(a.source),
         "priorPolicySha256":sha(a.prior_policy),"scenePolicySha256":sha(a.scene_policy),"rolePolicySha256":sha(a.role_policy),
         "captionPolicySha256":sha(a.policy),"builderSha256":sha(__file__),"wordnetVersion":wn.get_version(),"wordnet":resource_hash(wn),
         "cmudictVersion":importlib.metadata.version("cmudict"),"wordfreqVersion":importlib.metadata.version("wordfreq"),"baseProvenance":base["provenance"]}
