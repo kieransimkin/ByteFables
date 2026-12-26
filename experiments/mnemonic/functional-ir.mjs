@@ -2,6 +2,8 @@
 // Candidate ASTs are data, never evaluated as JavaScript or shell code.
 import { fallingFactorial, rankDistinct, unrankDistinct } from './distinct-permutation.mjs';
 import {weightedDistinctCapacity,rankWeightedDistinct,unrankWeightedDistinct} from './weighted-permutation.mjs';
+import {weightedSubsetCapacity,rankWeightedSubset,unrankWeightedSubset} from './weighted-subset.mjs';
+import {fieldOrder} from './themed-order.mjs';
 export class CandidateFault extends Error {
   constructor(code,message){super(message);this.name='CandidateFault';this.code=code;}
 }
@@ -96,7 +98,12 @@ export const SIGNATURES=Object.freeze({
   permutationRank:[['nat',list('nat')],opt('nat')],
   weightedPermutationCapacity:[['nat','nat','nat','nat','nat'],'nat'],
   weightedPermutationRank:[['nat','nat','nat','nat','nat',list('nat')],opt('nat')],
-  weightedPermutationUnrank:[['nat','nat','nat','nat','nat','nat'],opt(list('nat'))]
+  weightedPermutationUnrank:[['nat','nat','nat','nat','nat','nat'],opt(list('nat'))],
+  weightedSubsetCapacity:[['nat','nat','nat','nat','nat'],'nat'],
+  weightedSubsetRank:[['nat','nat','nat','nat','nat',list('nat')],opt('nat')],
+  weightedSubsetUnrank:[['nat','nat','nat','nat','nat','nat'],opt(list('nat'))],
+  textListFieldSort:[[list('text'),'text','text'],list('text')],
+  textListJoin:[[list('text'),'text'],'text']
 });
 for(const [args,result] of Object.values(SIGNATURES)){Object.freeze(args);if(Array.isArray(result))Object.freeze(result);}
 function index(n,max){return n>BigInt(max)?max:Number(n);}
@@ -156,6 +163,24 @@ function primValue(name,a,L,host,spend){
         if(name==='weightedPermutationRank'){const r=rankWeightedDistinct(...args,arg,options);return r===null?none():some(r);}
         const r=unrankWeightedDistinct(...args,arg,options);return r===null?none():some(Object.freeze(r));
       }catch(e){if(e instanceof RangeError)fail('resource',e.message);throw e;}
+    }
+    case 'weightedSubsetCapacity':case 'weightedSubsetRank':case 'weightedSubsetUnrank':{
+      const [A,B,wa,wb,W,arg]=a,options={maxBits:L.natBits,maxItems:Math.min(1024,L.items),spend};
+      try{
+        if(wa>6n||wb>6n||W>1024n)fail('domain','Invalid weighted subset widths');
+        const args=[A,B,Number(wa),Number(wb),Number(W)];
+        if(name==='weightedSubsetCapacity')return weightedSubsetCapacity(...args,options);
+        if(name==='weightedSubsetRank'){const r=rankWeightedSubset(...args,arg,options);return r===null?none():some(r);}
+        const r=unrankWeightedSubset(...args,arg,options);return r===null?none():some(Object.freeze(r));
+      }catch(e){if(e instanceof RangeError)fail('resource',e.message);throw e;}
+    }
+    case 'textListFieldSort':{
+      try{return Object.freeze(fieldOrder(y,z).order(x,spend));}
+      catch(e){if(e instanceof RangeError)fail('resource',e.message);throw e;}
+    }
+    case 'textListJoin':{
+      const length=x.reduce((n,s)=>n+s.length,0)+Math.max(0,x.length-1)*y.length;
+      if(length>L.textChars)fail('resource','Joined text too long');spend(1+length);return x.join(y);
     }
     case 'storyCapacity':case 'storyRank':case 'storyUnrank':
     case 'storyExactCapacity':case 'storyExactRank':case 'storyExactUnrank':return host.story(name,a,spend);
