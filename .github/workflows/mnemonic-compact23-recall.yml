@@ -30,6 +30,13 @@ jobs:
           path: recall-design-sensitivity.json
           if-no-files-found: error
           retention-days: 90
+      - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 3000 --seed 20261227 --base-rates 0.6 --true-differences -0.05,0 --margins 0.10 --cohorts 32,48,64,96,128 --out recall-design-extended.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-recall-design-extended
+          path: recall-design-extended.json
+          if-no-files-found: error
+          retention-days: 90
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
