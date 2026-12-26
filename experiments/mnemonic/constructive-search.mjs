@@ -8,8 +8,8 @@ export function constructiveCatalogue(pack){
  const variants=constructionVariants(),rows=[];
  for(const founder of corpusFounders(pack)){
   for(const variant of variants){
-   const compact=Boolean(pack.profiles.find(p=>p.id===founder.id)?.syntax),max=compact?6:5;
-   for(const cap of (variant.id==='local-spread'?[compact?2:3,max]:[max])){
+   const syntax=pack.profiles.find(p=>p.id===founder.id)?.syntax,compact=Boolean(syntax),max=syntax==='caption-v1'?2:compact?6:5;
+   for(const cap of new Set(variant.id==='local-spread'?[compact?2:3,max]:[max])){
     rows.push({id:founder.id+'-'+variant.id+'-'+cap,family:variant.family,mode:founder.mode,genes:null,build(){
      const g=founder.build();
      for(const story of g.resources.stories)for(const state of story.states)for(const edge of state.edges)edge.maxWords=cap;

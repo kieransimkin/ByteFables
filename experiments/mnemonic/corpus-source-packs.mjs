@@ -77,7 +77,7 @@ function compactGraph(p){
  }
  // V2 permits independent subject groups for short clauses. They are
  // deliberately separate from the SVO cross-products and their modifiers.
- if(p.syntax==='compact-v2'){
+ if(['compact-v2','compact-v3'].includes(p.syntax)){
   if(!Array.isArray(p.shortClauses)||p.shortClauses.length>12)throw Error('Invalid independent short clause groups');
   const used=new Set();
   for(const [i,g] of p.shortClauses.entries()){
@@ -87,7 +87,27 @@ function compactGraph(p){
    edge('root',words(g.actors),a);edge(a,words(g.verbs),'end');
   }
  }else if(p.shortClauses!==undefined)throw Error('Independent short clauses require compact-v2');
+ if(p.syntax==='compact-v3')addCaptions(graph,p);
+ else if(p.captionGroups!==undefined)throw Error('Caption groups require explicit caption syntax');
  return graph;
+}
+// Captions are intentional noun phrases, not assertions of complete
+// sentence grammar. A hybrid uses root-disjoint descriptor branches.
+function addCaptions(graph,p){
+ if(!Array.isArray(p.captionGroups)||!p.captionGroups.length||p.captionGroups.length>16)throw Error('Invalid caption groups');
+ const used=new Set();
+ for(const [i,g] of p.captionGroups.entries()){
+  if(!g||!id.test(g.id)||used.has(g.id))throw Error('Invalid caption group ID');
+  used.add(g.id);const state='caption'+i;
+  if(Object.hasOwn(graph.nodes,state))throw Error('Duplicate caption state');
+  graph.nodes[state]={accept:false,edges:[{words:words(g.nouns),to:'end'}]};
+  graph.nodes.root.edges.push({words:words(g.descriptors),to:state});
+ }
+ return graph;
+}
+function captionGraph(p){
+ if(p.groups.length||p.modifiers?.length||p.shortClauses!==undefined)throw Error('Caption-only profile cannot contain clause resources');
+ return addCaptions({start:'root',nodes:{root:{accept:false,edges:[]},end:{accept:true,edges:[]}}},p);
 }
 export function corpusPackReferences(pack){
  if(pack===null||pack===undefined)return [];
@@ -96,20 +116,21 @@ export function corpusPackReferences(pack){
  if(!['BFL-corpus-packs/0','BFL-corpus-packs/1'].includes(pack.schema)||!pack.provenance||typeof pack.provenance!=='object'||!Array.isArray(pack.profiles)||!pack.profiles.length||pack.profiles.length>8)throw Error('Invalid corpus pack manifest');
  const ids=new Set(),refs=[];
  for(const p of pack.profiles){
-  if(!p||!['absurd','diligent'].includes(p.mode)||typeof p.id!=='string'||!id.test(p.id)||!p.id.startsWith('corpus-'+p.mode+'-')||ids.has(p.id)||!Array.isArray(p.groups)||!p.groups.length||p.groups.length>12)throw Error('Invalid corpus profile');
+  if(!p||!['absurd','diligent'].includes(p.mode)||typeof p.id!=='string'||!id.test(p.id)||!p.id.startsWith('corpus-'+p.mode+'-')||ids.has(p.id)||!Array.isArray(p.groups)||(!p.groups.length&&p.syntax!=='caption-v1')||p.groups.length>12)throw Error('Invalid corpus profile');
   ids.add(p.id);const groups=new Set();
   for(const g of p.groups){if(!g||!id.test(g.id)||groups.has(g.id))throw Error('Invalid corpus group');groups.add(g.id);}
   const strict=pack.schema==='BFL-corpus-packs/1';
   if(strict!==p.id.startsWith('corpus-'+p.mode+'-valency-'))throw Error('Valency profile id and pack schema mismatch');
-  if(p.syntax!==undefined&&(!strict||!['compact-v1','compact-v2'].includes(p.syntax)||!p.id.includes('-compact-')))throw Error('Invalid compact syntax marker');
-  const g=strict?(p.syntax?compactGraph(p):valencyGraph(p)):flatGraph(p);compileCountedGrammar(p.id,g);refs.push({id:p.id,style:p.mode,graph:g});
+  if(p.syntax!==undefined&&(!strict||!['compact-v1','compact-v2','compact-v3','caption-v1'].includes(p.syntax)||!p.id.includes('-compact-')))throw Error('Invalid compact syntax marker');
+  if(p.captionGroups!==undefined&&!['compact-v3','caption-v1'].includes(p.syntax))throw Error('Caption groups require explicit caption syntax');
+  const g=strict?(p.syntax==='caption-v1'?captionGraph(p):p.syntax?compactGraph(p):valencyGraph(p)):flatGraph(p);compileCountedGrammar(p.id,g);refs.push({id:p.id,style:p.mode,graph:g});
  }
  checked.set(pack,refs);return refs;
 }
 export function corpusFounders(pack){
  return corpusPackReferences(pack).map(({id,style,graph})=>({id,family:'corpus-source',mode:style,genes:null,build(){
   const g=makeSeed({mode:style,mapping:'spread'});
-  g.resources={sentences:[{id,graph:JSON.parse(JSON.stringify(graph))}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:id,to:0,maxWords:pack.profiles.find(p=>p.id===id)?.syntax?6:5}]}]}]};
+  g.resources={sentences:[{id,graph:JSON.parse(JSON.stringify(graph))}],stories:[{id:'story',states:[{accept:true,edges:[{grammar:id,to:0,maxWords:pack.profiles.find(p=>p.id===id)?.syntax==='caption-v1'?2:pack.profiles.find(p=>p.id===id)?.syntax?6:5}]}]}]};
   return g;
  }}));
 }
