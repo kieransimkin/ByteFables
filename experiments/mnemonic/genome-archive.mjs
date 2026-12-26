@@ -3,9 +3,9 @@
 // The restored object is exactly the original canonical genome.
 import { createHash } from 'node:crypto';
 import { canonicalJSON } from './functional-ir.mjs';
-import { compileGenome,EXPANDED_SCHEMA,EXPANDED_RESOURCE_LIMITS } from './functional-genome.mjs';
+import { compileGenome,EXPANDED_SCHEMA,EXPANDED_RESOURCE_LIMITS,LARGE_SCHEMA,LARGE_RESOURCE_LIMITS } from './functional-genome.mjs';
 export const ARCHIVE_SCHEMA='BFL-genome-archive/1';
-const MAX_ARCHIVE=8000000,MAX_LISTS=500000,MAX_WORDS=500000;
+const MAX_ARCHIVE=32000000,MAX_LISTS=500000,MAX_WORDS=500000;
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const token=w=>typeof w==='string'&&/^[a-z]{1,64}$/.test(w);
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -16,6 +16,7 @@ function fields(x,ks){
 function limit(schema){
  if(schema==='BFL/0')return 1000000;
  if(schema===EXPANDED_SCHEMA)return EXPANDED_RESOURCE_LIMITS.jsonChars;
+ if(schema===LARGE_SCHEMA)return LARGE_RESOURCE_LIMITS.jsonChars;
  return fail('unknown genome schema');
 }
 // A nonnegative integer is a singleton dictionary ID. [start,count]
@@ -61,7 +62,7 @@ export function packGenome(input){
   nodes:Object.entries(s.graph.nodes).map(([id,n])=>({id,accept:n.accept,edges:n.edges.map(e=>({to:e.to,list:intern(e.words)}))}))}));
  const archive={schema:ARCHIVE_SCHEMA,genomeSchema:genome.schema,genomeSha256:hash(raw),genomeChars:raw.length,
   words,lists,sentences,stories:genome.resources.stories,program:genome.program};
- if(canonicalJSON(archive).length>MAX_ARCHIVE)fail('packed size');
+ if(canonicalJSON(archive).length>(genome.schema===LARGE_SCHEMA?MAX_ARCHIVE:8000000))fail('packed size');
  return archive;
 }
 export function unpackGenome(input){
@@ -71,11 +72,13 @@ export function unpackGenome(input){
  if(serialized.length>MAX_ARCHIVE)fail('packed size');
  const a=JSON.parse(serialized);
  fields(a,['schema','genomeSchema','genomeSha256','genomeChars','words','lists','sentences','stories','program']);
+ if(serialized.length>(a.genomeSchema===LARGE_SCHEMA?MAX_ARCHIVE:8000000))fail('packed size');
  if(a.schema!==ARCHIVE_SCHEMA||typeof a.genomeSha256!=='string'||!/^[0-9a-f]{64}$/.test(a.genomeSha256)||!integer(a.genomeChars,1,limit(a.genomeSchema)))fail('header');
  if(!Array.isArray(a.words)||!a.words.length||a.words.length>MAX_WORDS||a.words.some((w,i)=>!token(w)||i>0&&a.words[i-1]>=w))fail('dictionary');
  if(!Array.isArray(a.lists)||!a.lists.length||a.lists.length>MAX_LISTS||!Array.isArray(a.sentences)||!a.sentences.length||a.sentences.length>16)fail('resource count');
  // First validate run bounds and lengths. A short archive may refer to a
  // long list many times: charge the expanded length at EVERY edge.
+ const tokenBudget=a.genomeSchema===LARGE_SCHEMA?LARGE_RESOURCE_LIMITS.tokenOccurrences:EXPANDED_RESOURCE_LIMITS.tokenOccurrences;
  const lengths=[],usedLists=new Set(),usedWords=new Set();
  let distinctTokens=0;
  for(const list of a.lists){
@@ -89,7 +92,7 @@ export function unpackGenome(input){
    if(length>65536)fail('edge size');
   }
   lengths.push(length);distinctTokens+=length;
-  if(distinctTokens>EXPANDED_RESOURCE_LIMITS.tokenOccurrences)fail('stored token budget');
+  if(distinctTokens>tokenBudget)fail('stored token budget');
  }
  let occurrences=0;
  for(const s of a.sentences){
@@ -104,7 +107,7 @@ export function unpackGenome(input){
     fields(e,['to','list']);
     if(typeof e.to!=='string'||!integer(e.list,0,a.lists.length-1))fail('edge reference');
     usedLists.add(e.list);occurrences+=lengths[e.list];
-    if(occurrences>EXPANDED_RESOURCE_LIMITS.tokenOccurrences)fail('expanded token budget');
+    if(occurrences>tokenBudget)fail('expanded token budget');
     // Each occurrence consumes at least a quoted one-letter JSON token.
     if(occurrences*3>a.genomeChars)fail('expanded size lower bound');
    }
