@@ -33,3 +33,29 @@ node experiments/mnemonic/run-evolution.mjs --checkpoint corpus-run.json --gener
 ```
 
 Pass the identical evidence/pack/labels files on resume. Omit --norms if unavailable, and do not request sensory fitness. Each benchmark includes real SHA-256 recovery for all sizes, exact upper frame word bounds (including 32-bit checksum), sampled lexical scores and example public synthetic sentences. Pilots require known inverse constructions and reference qualification, retain lineage finalists, and test resume with the same pack/evidence. They are bounded engineering experiments, not human recall studies or evidence for standardisation.
+
+## Measured corpus run and interpretation
+
+Real SHA-256-backed source workflow [51905979707](https://github.com/kieransimkin/ByteFables/actions/runs/51905979707) passed. The generated pack digest was `0b6cd4959b2f690b6df9bfbe6ddf8ed235103136ab3429cf76fbaa9d8a518089`; evidence digest `720cce4ce748c9f94cbf159f13df9bb6a52ea1a538ded88af76d813d930b8d49`. All named WordNet roots resolved. Of the full proposal queue, 9,753 entries survived the short/frequent surface prefilter; this does not mean they all entered a grammar. Lexical evidence covers 12,398 distinct surfaces, with 11,166 sensory records and 12,190 pronunciations.
+
+| Absurdity profile | Actors | Targets | Actions | Modifiers |
+|---|---:|---:|---:|---:|
+| Reviewed baseline | 478 | 375 | 138 | 237 |
+| Wide | 1,234 | 1,171 | 429 | 934 |
+| Familiar | 434 | 374 | 170 | 392 |
+| Sensory | 971 | 740 | 407 | 600 |
+
+Wide diligence has 78/63/37 actors, 51/48/47 verbs, 276/446/160 targets in the records/inspection/laboratory domains respectively. The 4 source profiles are opt-in founders, giving 57 available founding algorithms when the complete generated pack is supplied.
+
+| Profile | 32 B | 33 B | 256 B | 264 B | Familiarity | Sensory | Phonetic |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Reviewed absurdity | 35 | 36 | 242 | 249 | .449 | .680 | .742 |
+| Wide absurdity | 29 | 30 | 203 | 209 | .437 | .646 | .795 |
+| Familiar absurdity | 33 | 34 | 236 | 243 | .616 | .688 | .900 |
+| Sensory absurdity | 30 | 31 | 212 | 218 | .489 | .716 | .829 |
+| Reviewed diligence | 46 | 47 | 323 | 332 | .535 | .612 | .723 |
+| Wide diligence | 41 | 42 | 290 | 298 | .463 | .637 | .748 |
+
+Word counts are exact upper bounds over full frame-integer intervals, including 32 checksum bits; lexical values are means over sampled 32/33-byte stories, not human recall probabilities. Familiar absurdity used an average 1.657 syllables per pronounced token, versus 2.146 for the reviewed absurdity baseline. All six compared seeds passed the 28-fixture all-size validation. Three eight-generation pilots completed 148, 148 and 144 attempts, respectively; shortest held-out candidates were 29, 29 and 41 words. Each supplied corpus founder passed hard validation, and each arm retained a corpus-source lineage. Resume/revalidation succeeded halfway through each pilot.
+
+**Important limitations exposed by this run.** The larger personification lists contain unsuitable senses, awkward plurals and some potentially derogatory terms. Sample phrases such as "Dainty plies rewarded hustlers" and "Attentive geologists explored bloods" demonstrate that primary-sense morphology, shallow frame IDs and hypernym membership do not ensure familiar, well-formed or idiomatic usage. The wide diligence learned diligence score dropped from .406 to .220 despite shorter outputs. The familiar and sensory profiles show improvements on their direct indices but those are not independent human measurements of recall. No profile is automatically approved for the released standard. The full source evidence and exact generated pack remain workflow artifacts with attribution; next review should record role/sense-specific exclusions, strengthen sense-specific valency and countability, curate an inclusive vocabulary and independently evaluate human preference/recall. Do not treat increased capacity as an unconditional quality improvement. The 24-word target with equivalent framing remains unmet.
