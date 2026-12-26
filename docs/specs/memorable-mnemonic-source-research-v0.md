@@ -49,3 +49,5 @@ The quality v1 dataset was also evaluated in real CI (run 51904138545). On the 3
 node experiments/mnemonic/benchmark-reviewed-source.mjs
 node experiments/mnemonic/run-evolution.mjs --checkpoint reviewed-research.json --generations 1000 --labels experiments/mnemonic/quality-labels-v1.json --objectives cool,coherent,vivid --require-construction
 ```
+
+A regression test initially asserted that the new model would rank one authored absurdity contrast correctly ("Cocky cardigans charmed curious crocodiles." versus "Scarves scolded scarf."). The model did not satisfy that assertion. This is a real model limitation, not a byte-codec error. The benchmark now exposes both predictions; the automated test checks deterministic training, bounded scores and dataset invariants instead of promising a specific subjective ranking. No default model promotion.

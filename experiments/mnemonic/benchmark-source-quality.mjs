@@ -38,4 +38,5 @@ const pairGroups=[['original',oldPairs.rows.filter(r=>r.split==='holdout')],['ad
 console.log(JSON.stringify({schema:'BFL-source-quality-benchmark/0',datasets:{original:{sha256:createHash('sha256').update(a.raw).digest('hex'),counts:oldOrd.model.training.counts},expanded:{sha256:createHash('sha256').update(b.raw).digest('hex'),counts:expandedOrd.model.training.counts}},
  ordinal:Object.fromEntries([['original',oldHeld],['added',newHeld]].map(([k,rs])=>[k,{baseline:metrics(oldOrd.model,rs),expanded:metrics(expandedOrd.model,rs)}])),
  preferences:Object.fromEntries(pairGroups.map(([k,rs])=>[k,{baseline:pairs(oldPref.model,rs),expanded:pairs(expandedPref.model,rs)}])),
+ knownDifficultContrast:['Cocky cardigans charmed curious crocodiles.','Scarves scolded scarf.'].map(text=>({text,expanded:predictQuality(expandedOrd.model,text)})),
  warning:'Same-author illustrative labels; group-separated splits, not human preference or recall. No automatic change to default reward model.'},null,2));
