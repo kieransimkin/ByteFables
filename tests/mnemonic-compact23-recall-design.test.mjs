@@ -48,7 +48,7 @@ test('committed sensitivity result ledgers are typed, reproducible and explicitl
  const extended=JSON.parse(readFileSync(new URL('../docs/research-paper/compact23-recall-design-extended-v1.json',import.meta.url)));
  assert.equal(full.schema,'BFL-compact23-recall-design-sensitivity/1');
  assert.equal(full.replications,3000);assert.equal(full.cohortRows.length,12);
- assert.match(full.sourceArtifactZipSha256,/^[a-f0-9]{64}$/);
+ assert.match(full.sourceArtifactZipSha256,/^[a-f0-9]{64}$/);assert.ok(Number.isInteger(full.sourceArtifactId));
  assert.deepEqual(full.margins,[0.05,0.1,0.15]);
  for(const scenario of full.cohortRows){
   assert.ok([0.4,0.6,0.8].includes(scenario.baseRate));
@@ -62,7 +62,7 @@ test('committed sensitivity result ledgers are typed, reproducible and explicitl
   }
  }
  assert.equal(extended.schema,full.schema);assert.equal(extended.replications,3000);
- assert.match(extended.sourceArtifactZipSha256,/^[a-f0-9]{64}$/);
+ assert.match(extended.sourceArtifactZipSha256,/^[a-f0-9]{64}$/);assert.ok(Number.isInteger(extended.sourceArtifactId));
  assert.equal(extended.scenarios.length,2);
  for(const scenario of extended.scenarios)assert.deepEqual(scenario.rows.map(x=>x.cohorts),[32,48,64,96,128]);
  assert.ok(full.warning.includes('Synthetic assumptions only'));
