@@ -8,20 +8,25 @@ export function compileCountedGrammar(id,spec){
   if(!raw||typeof raw!=="object"||!Object.hasOwn(raw,start))throw Error("Missing start node");
   const names=Object.keys(raw);
   if(!names.length||names.length>1024||names.some(k=>! /^[a-zA-Z0-9_-]+$/.test(k)))throw Error("Invalid node set");
-  const nodes=new Map();
+  const nodes=new Map(),interned=new Map();
+  // Share only identical ORDERED token lists within this compilation.
+  // Never reuse mutable caller arrays or alter the edge/rank ordering.
   for(const name of names){
     const n=raw[name];
     if(typeof n.accept!=="boolean"||!Array.isArray(n.edges)||n.edges.length>256)throw Error("Invalid node "+name);
     const seen=new Set();
     const edges=n.edges.map(e=>{
       if(!Object.hasOwn(raw,e.to)||!Array.isArray(e.words)||!e.words.length||e.words.length>65536)throw Error("Invalid edge at "+name);
-      const words=[...e.words];
-      for(const w of words){
+      const key=JSON.stringify(e.words);
+      let shared=interned.get(key);
+      const words=shared?.words??[...e.words];
+      for(const w of e.words){
         if(typeof w!=="string"||! /^[a-z]{1,64}$/.test(w))throw Error("Invalid token at "+name);
         if(seen.has(w))throw Error("Overlapping outgoing token "+w+" at "+name);
         seen.add(w);
       }
-      return {to:e.to,words,index:new Map(words.map((w,i)=>[w,i]))};
+      if(!shared){shared={words,index:new Map(words.map((w,i)=>[w,i]))};interned.set(key,shared);}
+      return {to:e.to,...shared};
     });
     nodes.set(name,{accept:n.accept,edges});
   }
