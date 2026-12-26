@@ -203,7 +203,7 @@ export function simulateExpandedScenario(options={}){
     methods[label]={margins:cfg.margins.map((margin,i)=>({margin,power:power[i],
      monteCarloSE:Math.sqrt(power[i]*(1-power[i])/cfg.replications)})),
      meanDifference:stat.sumDifference/cfg.replications,
-     meanPairedParticipantsPerCohort:stat.pairs/(cfg.replications*n)};
+     meanParticipantsUsedPerCohort:stat.pairs/(cfg.replications*n)};
    }
    return {cohorts:n,plannedParticipants:n*8,distinctStories:n*cfg.itemCount,
     plannedStoryExposures:n*8*cfg.itemsPerParticipant,
