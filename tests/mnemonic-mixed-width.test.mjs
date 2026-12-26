@@ -7,7 +7,7 @@ import {verifyConstruction} from '../experiments/mnemonic/functional-certificate
 import {compileGenome,syntheticFixtures,validateCandidate} from '../experiments/mnemonic/functional-genome.mjs';
 import {canonicalJSON} from '../experiments/mnemonic/functional-ir.mjs';
 import {storyStructure,createFixedWordLayout} from '../experiments/mnemonic/structured-layout.mjs';
-import {exactPairGroups,pairGraph,auditPairAmbiguity,minimumDistinctPairs,trimHomophones} from '../experiments/mnemonic/compact-precision.mjs';
+import {exactPairGroups,pairGraph,auditPairAmbiguity,minimumDistinctPairs,trimHomophones,compactPairCapacityAudit} from '../experiments/mnemonic/compact-precision.mjs';
 import {fallingFactorial} from '../experiments/mnemonic/distinct-permutation.mjs';
 function brute(A,B,a,b,W){
  const out=[];function go(left,items,used){
@@ -92,4 +92,17 @@ test('conditional pair ambiguity counts equal explicit pair enumeration and trim
  const threshold=minimumDistinctPairs();
  assert.ok(fallingFactorial(threshold,12)>=1n<<288n);
  assert.ok(fallingFactorial(threshold-1n,12)<1n<<288n);
+});
+
+test('compact capacity audit gives exact minimum and shorter layout deficit',()=>{
+ const g=[{first:['a','b'],second:['c','d','e']}];
+ const a=compactPairCapacityAudit(g,4,3);
+ assert.equal(a.available,'6');assert.equal(a.required,'4');
+ assert.equal(a.shorterRequired,'5');assert.equal(a.shorterFeasible,true);
+ const b=compactPairCapacityAudit(g,5,3);
+ assert.equal(b.currentFeasible,true);assert.equal(b.shorterRequired,'7');
+ assert.equal(b.shorterDeficit,'1');assert.equal(b.shorterFeasible,false);
+ const minimum=minimumDistinctPairs(11,288);
+ assert.ok(fallingFactorial(minimum,11)>=2n**288n);
+ assert.ok(fallingFactorial(minimum-1n,11)<2n**288n);
 });
