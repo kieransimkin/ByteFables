@@ -115,8 +115,10 @@ export function summarize(key,files,codecs){
    const got=file.items[i];
    assert.equal(got.id,expected.id);assert.equal(got.position,expected.position);assert.ok(rateValid(got.ratings));
    assert.ok(got.response===null||typeof got.response==='string'&&got.response.length<=4096);
-   const row={slot:file.slot,codec:expected.codec,position:expected.position,eligible,ratings:got.ratings,
-    result:got.response===null?null:scoreResponse(expected,got.response,codecs)};
+   const row={slot:file.slot,cohort:slot.cohort,itemId:expected.id,codec:expected.codec,position:expected.position,
+    eligible,delayHours:delay,followedProtocol:file.followedProtocol,
+    responseStatus:got.response===null?'missing':got.response===''?'blank-attempt':'attempted',
+    ratings:got.ratings,result:got.response===null?null:scoreResponse(expected,got.response,codecs)};
    rows.push(row);scored.push(row);
   }
   participants.push({slot:file.slot,eligible,delayHours:delay,followedProtocol:file.followedProtocol,
@@ -142,7 +144,7 @@ export function summarize(key,files,codecs){
   allSubmitted:Object.fromEntries(labels.map(k=>[k,byCodec(k,rows)])),
   eligible:Object.fromEntries(labels.map(k=>[k,byCodec(k,eligible)])),
   completePaired:Object.fromEntries(labels.map(k=>[k,byCodec(k,eligible.filter(r=>pairedIds.has(r.slot)))])),pairedMeanDelta23Minus24:deltas,
-  participants,warning:'Descriptive public-fixture recall outcomes only. Timing and compliance are self-reported. Missing attempts are not counted as failures or successes; empty submitted responses are failures. Participants may infer treatment from length. No significance, security or generalisation claim.'};
+  participants,observations:rows,warning:'De-identified item-level observations omit free-text responses and payloads. Descriptive public-fixture recall outcomes only. Timing and compliance are self-reported. Missing attempts are not counted as failures or successes; empty submitted responses are failures. Participants may infer treatment from length. No significance, security or generalisation claim.'};
 }
 function main(){
  const [mode,input,out,arg,...rest]=process.argv.slice(2);

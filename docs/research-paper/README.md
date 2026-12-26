@@ -19,7 +19,7 @@ fixtures. The bounded payload-unique adapter recovered all 284 and rejected
 passed 1,040 vectors; the structured negative suite rejected 832 canonical
 negatives. This is not a proof of global injectivity; see the
 [payload-uniqueness risk note](../specs/compact23-payload-uniqueness-risk.md).
-The adapter also recovered 2,000 samples at each of the four supported payload widths (32, 33, 256 and 264 bytes), without budget exhaustion. The recall study smoke test passed; there are no human observations yet.
+The adapter also recovered 2,000 samples at each of the four supported payload widths (32, 33, 256 and 264 bytes), without budget exhaustion. The recall study smoke test passed; there are no human observations yet. A separate [recall design sensitivity plan](../specs/memorable-mnemonic-compact23-recall-power-v1.md) now simulates the counterbalanced design under explicit participant/item heterogeneity, attrition and missingness assumptions. Its outputs are planning simulations only, not empirical recall evidence or a final power justification. The 3,000-replication default and extended sensitivity outputs are committed as [machine-readable results](compact23-recall-design-sensitivity-v1.json) and [larger-cohort results](compact23-recall-design-extended-v1.json), with source workflow/artifact digests recorded in each file.
 
 The [archive workflow](../../.github/workflows/mnemonic-compact23-evidence.yml)
 retrieves original ZIP bytes, checks their committed SHA-256 receipts,

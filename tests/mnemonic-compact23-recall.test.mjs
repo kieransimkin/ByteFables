@@ -57,6 +57,12 @@ test('eligible paired summaries distinguish missing responses from failed attemp
  assert.equal(r.eligible.compact23.missing+r.eligible.control24.missing,1);
  assert.equal(r.eligible.compact23.exactWords.count+r.eligible.control24.exactWords.count,6);
  assert.equal(r.pairedMeanDelta23Minus24.exactWords,0);
+ assert.equal(r.observations.length,12);
+ assert.ok(r.observations.every(x=>Number.isInteger(x.cohort)&&typeof x.itemId==='string'&&x.itemId.length===24));
+ assert.ok(r.observations.every(x=>!('response' in x)&&!('payload' in x)&&!('text' in x)));
+ assert.ok(r.observations.some(x=>x.responseStatus==='missing'));
+ assert.ok(r.observations.some(x=>x.responseStatus==='blank-attempt'));
+ assert.ok(r.observations.every(x=>typeof x.delayHours==='number'&&x.followedProtocol===true));
  assert.throws(()=>summarize(key,[a,a],codecs),/duplicate slot/);
  const bad=structuredClone(key);bad.slots[0].items[0].text='Tampered.';
  assert.throws(()=>summarize(bad,[a],codecs));

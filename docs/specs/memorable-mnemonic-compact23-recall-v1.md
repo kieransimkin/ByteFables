@@ -69,12 +69,21 @@ and still requires exact recovery, without checksum-guided correction.
 
 Report the participant-level mean difference (23 minus 24) only for
 eligible participants who attempted all four items. Keep missing
-participants and skipped items visible in denominators. Timing and
+participants and skipped items visible in denominators. The summary also
+contains de-identified item-level `observations` with cohort, pseudonymous
+slot and item IDs, codec, position, delay, eligibility, ratings and scoring
+outcomes. It deliberately excludes free-text responses and payloads, so the
+rows can support a preregistered participant/item/content-cohort model
+without exporting the submitted stories. Timing and
 adherence are self-reported. No p-value, superiority claim, or formal
 power claim is generated. The pilot can inform a future preregistered,
 larger study that accounts for repeated participants and shared items,
 attrition, and treatment-identifiability. This is neither a security
 audit nor evidence for secret or wallet backup suitability.
+
+## Confirmatory design planning
+
+The four-cohort packet set remains a feasibility pilot, not a powered human study. Before recruiting a larger sample, review the [Monte Carlo design sensitivity and non-inferiority analysis plan](memorable-mnemonic-compact23-recall-power-v1.md). Its 5, 10 and 15 percentage-point margins are scenarios only; the margin and confirmatory estimand must be fixed before recruitment. The simulation uses synthetic assumptions and is not a human result or final sample-size justification.
 
 ## Verification
 
