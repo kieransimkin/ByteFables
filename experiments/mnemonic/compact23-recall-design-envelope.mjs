@@ -94,6 +94,7 @@ export function runDesignEnvelope(options={}){
     const result=simulateExpandedScenario({...design,baseRate:cfg.baseRate,trueDifference,margins,
      cohortCounts:cfg.cohortCounts,replications:cfg.replications,seed:(cfg.seed+seedOffset)>>>0,
      alpha:cfg.alpha,attrition:cfg.attrition,itemMissingProbability:cfg.itemMissingProbability,
+     itemMissingProbability:missingness.itemMissingProbability??cfg.itemMissingProbability,
      incorrectResponseMissingIncrement:missingness.incorrectResponseMissingIncrement,
      incorrectResponseMissingIncrementByCodec:missingness.incorrectResponseMissingIncrementByCodec,
      compact23MissingIncrement:missingness.compact23MissingIncrement});
@@ -126,11 +127,12 @@ export function runDesignEnvelope(options={}){
     marginResults.push({margin,alternativeDifference:cfg.alternativeDifference,
      alternativePosition:Math.abs(cfg.alternativeDifference)<margin?'interior':
       Math.abs(cfg.alternativeDifference)===margin?'boundary':'outside-non-inferiority-region',
-     primaryMinimumCohortsMeetingEstimatedTypeIAndPower:minCohorts(cells,cfg.targetPower,cfg.alpha),
+     primaryMinimumCohortsMeetingEstimatedTypeIAndPower:
+      Math.abs(cfg.alternativeDifference)<margin?minCohorts(cells,cfg.targetPower,cfg.alpha):null,
      cells});
    }
    scenarios.push({design,missingness:{name:missingness.name,interpretation:missingness.interpretation,
-    itemMissingProbability:cfg.itemMissingProbability,attrition:cfg.attrition,
+    itemMissingProbability:missingness.itemMissingProbability??cfg.itemMissingProbability,attrition:cfg.attrition,
     incorrectResponseMissingIncrement:missingness.incorrectResponseMissingIncrement,
     incorrectResponseMissingIncrementByCodec:missingness.incorrectResponseMissingIncrementByCodec,
     compact23MissingIncrement:missingness.compact23MissingIncrement},

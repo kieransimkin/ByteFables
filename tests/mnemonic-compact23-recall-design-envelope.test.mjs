@@ -32,6 +32,7 @@ test('design envelope separates boundary calibration, interior power and no-loss
  assert.equal(a.scenarios[0].marginResults.length,2);
  const atBoundary=a.scenarios[0].marginResults.find(x=>x.margin===0.05);
  assert.equal(atBoundary.alternativePosition,'boundary');
+ assert.equal(atBoundary.primaryMinimumCohortsMeetingEstimatedTypeIAndPower,null);
  const interior=a.scenarios[0].marginResults.find(x=>x.margin===0.10);
  assert.equal(interior.alternativePosition,'interior');
  for(const margin of a.scenarios[0].marginResults){
