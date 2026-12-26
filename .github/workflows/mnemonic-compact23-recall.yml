@@ -34,6 +34,13 @@ jobs:
           path: recall-expanded-sensitivity.json
           if-no-files-found: error
           retention-days: 90
+      - run: node experiments/mnemonic/compact23-recall-expanded.mjs --missingness --replications 1000 --seed 20261229 --out recall-missingness-sensitivity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-recall-missingness-sensitivity
+          path: recall-missingness-sensitivity.json
+          if-no-files-found: error
+          retention-days: 90
       - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 3000 --seed 20261226 --out recall-design-sensitivity.json
       - uses: actions/upload-artifact@v4
         with:
