@@ -28,7 +28,7 @@ mkdirSync(out,{recursive:true});
 for(const [i,id] of ['compact','quirky'].entries()){
  const compact=id==='compact',old=prev.reports.find(r=>r.track.id===id),track=validateTrack(old.track),source=read(join(prior,id+'.genome.json')),compiled=compileGenome(source);
  const input=inputs[i],model={...ensemble.surfaceModel,lexicalEvidence:input.table},exported=data.tracks.find(t=>t.track.id===id),scored=evidence.tracks.find(t=>t.id===id);
- if(compiled.id!==old.selected.id||exported.genomeSha256!==compiled.id||scored.genomeSha256!==compiled.id||exported.evidenceSha256!==input.evidenceSha256||old.selected.packSha256!==input.packSha256||old.selected.evidenceSha256!==input.evidenceSha256||canonicalJSON(exported.track)!==canonicalJSON(track))throw Error('Flagship source mismatch');
+ if(compiled.id!==old.selected.id||exported.genomeSha256!==compiled.id||scored.genomeSha256!==compiled.id||exported.evidenceSha256!==input.evidenceSha256||old.selected.packSha256!==input.packSha256||old.selected.evidenceSha256!==input.evidenceSha256||JSON.stringify(exported.track)!==JSON.stringify(track))throw Error('Flagship source mismatch');
  const s=source.resources.sentences[0],ref={...input.pack,profiles:input.pack.profiles.filter(p=>p.id===s.id)};
  if(ref.profiles.length!==1)throw Error('Missing exact source profile');
  const graph=s.graph,counts=lengthCounts(graph),blocks=pathBlocks(graph,{lengths:compact?[2]:null});
@@ -73,7 +73,7 @@ for(const [i,id] of ['compact','quirky'].entries()){
   const context=retainedContext(removed),surfaceScore=weightedQuality(surface,track);
   // The compact selection explicitly incorporates the new context signal.
   // Quirky intentionally has no masked-fluency objective.
-  const selectionScore=surfaceScore+(compact?.1*context:0);
+  const selectionScore=surfaceScore+(compact ? .1*context : 0);
   const removedCounts=Object.fromEntries([...counts].map(([l,n])=>[l,(n-expected.get(l)).toString()]));
   const record={id:c.id,mode,fraction,removedBlocks:removed.length,removedCounts,bounds:cert.sizes.map(b=>({size:b.size,maxWords:b.maxWords})),maxWords32:bounds[0].maxWords,
     selection:surface,surfaceScore,retainedContext:context,selectionScore};
