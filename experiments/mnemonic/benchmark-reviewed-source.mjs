@@ -4,7 +4,8 @@ import { compileGenome,validateCandidate,syntheticFixtures,SIZES } from './funct
 import { qualifyLanguage,referenceStoryAccepted } from './grammar-language-policy.mjs';
 import { verifyConstruction } from './functional-certificate.mjs';
 import { reviewedAbsurdVocabulary,reviewedDiligentVocabulary,sourceReview } from './reviewed-source.mjs';
-import { denseAbsurdVocabulary,denseDiligentVocabulary } from './dense-absurd.mjs';
+import { denseAbsurdVocabulary } from './dense-absurd.mjs';
+import { denseDiligentVocabulary } from './dense-diligent.mjs';
 import { readFileSync } from 'node:fs';
 import { trainPreferences,preferencePairsFromRatings } from './quality-preferences.mjs';
 import { scoreStory } from './quality-model.mjs';

@@ -10,7 +10,7 @@ export function engineFingerprint(){
  // Bind all experiment modules and data; deliberately fail closed after code
  // changes. Training model bytes are additionally bound in session state.
  h.update('node:'+process.versions.node+'\0v8:'+process.versions.v8+'\0arch:'+process.arch+'\0');
- const data=new Set(['phonetic-v0.json','self-identifying-v1.json','quality-labels-v0.json']);
+ const data=new Set(['phonetic-v0.json','self-identifying-v1.json','quality-labels-v0.json','quality-labels-v1.json','source-review-v1.json']);
  for(const name of readdirSync(dir).filter(n=>n.endsWith('.mjs')||data.has(n)).sort()){
   const b=readFileSync(join(dir,name));h.update(name+'\0'+b.length+'\0').update(b);
  }
