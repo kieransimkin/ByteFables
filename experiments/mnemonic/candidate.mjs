@@ -1,6 +1,7 @@
 // Experimental public/synthetic-data-only research. Not a production secret backup.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { PROFILE_PACK_IDS, profileDefinition } from './profiles.mjs';
 
 export function compile(id, roles, templates) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error("Bad pack id");
@@ -725,7 +726,7 @@ const denseTemplates = [
   "the @adj @noun @verb the @adj @noun near the @noun"
 ];
 export const SIZES=Object.freeze([32,33,256,264]);
-export const PACK_IDS=Object.freeze(['dense-en-gb','pilot-en-gb']);
+export const PACK_IDS=Object.freeze(['dense-en-gb','pilot-en-gb',...PROFILE_PACK_IDS]);
 export function getPack(id){
   let p;
   if(id==='pilot-en-gb')p=compile(id,pilot,pilotTemplates);
@@ -736,6 +737,9 @@ export function getPack(id){
       if(roles[role].length!==count)throw Error('Dense dictionary count changed');
     }
     p=compile(id,roles,denseTemplates);
+  }else if(PROFILE_PACK_IDS.includes(id)){
+    const {roles,templates}=profileDefinition(id);
+    p=compile(id,roles,templates);
   }else throw Error('Unknown research pack');
   // Return a fresh copy rather than expose mutable shared dictionaries. No cache.
   return p;
@@ -750,8 +754,8 @@ export function encodeSyntheticMnemonic(bytes,id='pilot-en-gb'){
 }
 export function decodeSyntheticMnemonic(text){
   if(typeof text!=='string'||text.length>65600)throw Error('Invalid mnemonic');
-  const match=/^BFM0:(dense-en-gb|pilot-en-gb):(32|33|256|264)\n([^\n]+)$/.exec(text);
-  if(!match||match[0]!==text)throw Error('Invalid mnemonic header');
+  const match=/^BFM0:([a-z0-9-]+):(32|33|256|264)\n([^\n]+)$/.exec(text);
+  if(!match||match[0]!==text||!PACK_IDS.includes(match[1]))throw Error('Invalid mnemonic header');
   const id=match[1],size=Number(match[2]),header=label(id,size),p=plan(getPack(id),size*8+32);
   const x=decodeRank(p,match[3]);
   const frame=Buffer.from(x.toString(16).padStart((size+4)*2,'0'),'hex');
