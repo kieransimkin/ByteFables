@@ -27,8 +27,8 @@ function graph(prefix,p,interaction=null){
  if(interaction){
   const action=node('interaction'),target=node('interaction-target');
   edge(at,p.interactionVerbs,action);
-  edge(action,[interaction],'end');
-  edge(action,p.interactionAdverbs,target);edge(target,[interaction],'end');
+  edge(action,[interaction],target);nodes[target].accept=true;
+  edge(target,p.interactionAdverbs,'end');
  }else for(const [i,g] of p.groups.entries()){
   const a=node('action'+i),z=node('target'+i);
   edge(at,g.verbs,a);edge(a,g.objects,'end');

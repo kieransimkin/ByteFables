@@ -1,0 +1,68 @@
+name: Refresh personal music corpus
+on:
+  schedule:
+    - cron: '17 9 * * 6'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/mnemonic/refresh_music_corpus.py'
+      - 'experiments/mnemonic/music-motifs.mjs'
+      - 'experiments/mnemonic/benchmark-named-cast.mjs'
+      - 'tests/python/test_music_corpus.py'
+      - 'tests/mnemonic-music-motifs.test.mjs'
+      - '.github/workflows/mnemonic-music-corpus.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: music-corpus-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate extraction and role gates
+        run: |
+          python -m pip install --disable-pip-version-check 'beautifulsoup4==4.13.4'
+          python -m unittest discover -s tests/python -p 'test_music_corpus.py' -v
+          node --test tests/mnemonic-music-motifs.test.mjs
+      - name: Refresh both public catalogues including forthcoming releases
+        run: |
+          mkdir -p music-results
+          python experiments/mnemonic/refresh_music_corpus.py --output music-results/music-corpus.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mnemonic-music-corpus-snapshot
+          path: music-results/music-corpus.json
+          if-no-files-found: warn
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-themed-narrative-research
+          path: prior-input
+          run-id: '51938762329'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-scene-compact-research
+          path: scene-input
+          run-id: '51920458199'
+          github-token: '${{ github.token }}'
+      - name: Build and verify new music-informed research codebooks
+        run: |
+          node experiments/mnemonic/benchmark-named-cast.mjs music-results prior-input experiments/mnemonic/named-cast-policy-v0.json experiments/mnemonic/bass-ben-crew-v0.json scene-input/scene-packs.json music-results/music-corpus.json
+          cp scene-input/source-attribution.md music-results/
+          cp scene-input/wordfreq-upstream-attribution.txt music-results/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-music-informed-cast-research
+          path: music-results/
+          if-no-files-found: error

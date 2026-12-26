@@ -1,0 +1,63 @@
+// Frozen controls and authored named casts; public synthetic data only.
+import {readFileSync,mkdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {compileGenome,syntheticFixtures,validateCandidate} from './functional-genome.mjs';
+import {verifyConstruction} from './functional-certificate.mjs';
+import {makeNamedCastSeed,namedCastValidator,namedCastDiagnostics,exactNamedReference,displayNamedCast,restoreNamedCast} from './named-cast.mjs';
+import {makeCrewSeed,crewValidator,crewDisplay,crewRestore,crewDiagnostics,exactCrewReference} from './crew-cast.mjs';
+import {createFixedWordLayout,storyStructure} from './structured-layout.mjs';
+import {actorCapacities} from './recurring-cast.mjs';
+import {packGenome} from './genome-archive.mjs';
+import {atomicWriteJSON} from './evolution-checkpoint.mjs';
+import {musicPolicy} from './music-motifs.mjs';
+const [out,prior,policyPath,rosterPath,scenePath,musicPath]=process.argv.slice(2);
+if(!scenePath)throw Error('Usage: benchmark-named-cast.mjs OUT PRIOR POLICY ROSTER SCENE_PACK [MUSIC_CORPUS]');
+const read=p=>JSON.parse(readFileSync(p,'utf8')),sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const old=read(join(prior,'report.json')),basePolicy=read(policyPath),roster=read(rosterPath),pack=read(scenePath);
+if(old.schema!=='BFL-themed-narratives/1'||old.provenance.packSha256!==sha(scenePath))throw Error('Prior research mismatch');
+mkdirSync(out,{recursive:true});
+const music=musicPath?musicPolicy(basePolicy,read(musicPath)):null,policy=music?.policy??basePolicy;
+if(music){atomicWriteJSON(join(out,'music-policy.json'),policy);atomicWriteJSON(join(out,'music-motif-audit.json'),music.audit);}
+const fixtures=syntheticFixtures(4,0x43415356),fixed=new Set(syntheticFixtures(0)),holdout=syntheticFixtures(48,0x43415348).filter(x=>x.length===64&&!fixed.has(x));
+const baselines=[];
+function save(name,g){atomicWriteJSON(join(out,name+'.genome.json'),g);atomicWriteJSON(join(out,name+'.archive.json'),packGenome(g));}
+for(const [name,id] of [['compact',old.compact.id],['quirky',old.quirky.baselineId],['quirky-themed',old.quirky.themedAlternative.id]]){
+ const g=read(join(prior,name+'.genome.json')),c=compileGenome(g),cert=verifyConstruction(g);
+ if(c.id!==id||cert.status!=='construction-verified'||cert.checksumBits!==32)throw Error('Frozen model mismatch '+name);
+ const v=validateCandidate(g,{fixtures});
+ if(v.status!=='tested')throw Error('Frozen model recovery failed '+JSON.stringify(v));
+ if(name==='compact'){
+  const l=createFixedWordLayout(g);for(const x of fixtures){const t=c.run('encode',[x]).value.value;if(l.decode(l.wordsOnly(t)).value!==x)throw Error('Compact layout changed');}
+ }
+ save(name,g);baselines.push({name,id,bounds:cert.sizes.map(s=>s.maxWords),validation:v});
+}
+const source=read(join(prior,'quirky.genome.json')),s=source.resources.sentences[0],profile=pack.profiles.find(p=>p.id===s.id);
+if(!profile)throw Error('Missing frozen source profile');
+const counts=actorCapacities(s.graph,profile);
+const actorAudit={totalActorsWithBothWidths:counts.actors.length,totals:Object.fromEntries(Object.entries(counts.totals).map(([k,v])=>[k,v.toString()]))};
+const candidates=[];
+function evaluate(name,g,reference,validator,display,restore,diagnostics){
+ const c=compileGenome(g),cert=verifyConstruction(g);
+ if(cert.status!=='construction-verified'||cert.checksumBits!==32||!reference)throw Error('Cast certificate/reference failed '+JSON.stringify(cert));
+ const v=validateCandidate(g,{fixtures,validateStory:validator});
+ if(v.status!=='tested')throw Error('Cast recovery failed '+JSON.stringify(v));
+ const rows=holdout.map(x=>{
+  const t=c.run('encode',[x]).value.value,d=display(t);
+  if(restore(d)!==t)throw Error('Display spelling failed');
+  return {text:d,...diagnostics(t),words:storyStructure(t).words};
+ });
+ save(name,g);
+ const musicWords=new Set(music?.audit.objects??[]);
+ candidates.push({name,id:c.id,certificate:cert,validation:v,holdout:{stories:rows.length,words:rows[0].words,meanScenes:rows.reduce((a,b)=>a+b.scenes,0)/rows.length,meanDuplicateClauseFraction:rows.reduce((a,b)=>a+b.duplicateClauseFraction,0)/rows.length,distinctActors:rows[0].distinctActors,minimumScenesPerCharacter:Math.min(...rows.map(r=>r.scenesPerCharacter??r.carlosScenes)),minimumMutualActions:Math.min(...rows.map(r=>r.mandatoryMutualActions??r.mandatoryCrossCharacterActions)),storiesWithMusicObject:rows.filter(r=>r.text.toLowerCase().match(/[a-z]+/g).some(w=>musicWords.has(w))).length,examples:rows.slice(0,2).map(r=>r.text)}});
+}
+const suffix=music?'-music':'';
+for(const aliases of [true,false]){
+ const g=makeNamedCastSeed(policy,{aliases});
+ evaluate((aliases?'quirky-carlos-snail':'quirky-carlos-snail-full-names')+suffix,g,exactNamedReference(g,policy,{aliases}),namedCastValidator(policy,{aliases}),displayNamedCast,restoreNamedCast,t=>namedCastDiagnostics(t,policy,{aliases}));
+}
+const crewSeed=makeCrewSeed(roster,policy);
+evaluate('quirky-bass-ben-crew'+suffix,crewSeed,exactCrewReference(crewSeed,roster,policy),crewValidator(roster,policy),t=>crewDisplay(roster,t),t=>crewRestore(roster,t),t=>crewDiagnostics(roster,policy,t));
+const report={schema:'BFL-named-cast-research/0',provenance:{priorReportSha256:sha(join(prior,'report.json')),policySha256:sha(policyPath),rosterSha256:sha(rosterPath),scenePackSha256:sha(scenePath),musicCorpusSha256:musicPath?sha(musicPath):null,validationSeed:0x43415356,holdoutSeed:0x43415348},baselines,actorAudit,music:music?{objects:music.audit.objects.length,modifiers:music.audit.modifiers.length}:null,candidates,warning:'Authored cast and deterministic subject cycles are codebook structure, not encoded entropy. Repetition measured, not excluded. Music motifs are curated words, not whole lyrics or causal narrative. No automatic promotion or security qualification.'};
+atomicWriteJSON(join(out,'report.json'),report);
+console.log(JSON.stringify(report,null,2));

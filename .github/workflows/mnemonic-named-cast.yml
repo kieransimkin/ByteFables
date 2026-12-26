@@ -1,0 +1,50 @@
+name: Mnemonic named recurring cast research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/recurring-cast.mjs'
+      - 'experiments/mnemonic/named-cast*'
+      - 'experiments/mnemonic/crew-cast.mjs'
+      - 'experiments/mnemonic/bass-ben-crew-v0.json'
+      - 'experiments/mnemonic/music-motifs.mjs'
+      - 'experiments/mnemonic/benchmark-named-cast.mjs'
+      - 'tests/mnemonic-*cast.test.mjs'
+      - 'tests/mnemonic-music-motifs.test.mjs'
+      - '.github/workflows/mnemonic-named-cast.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate cast projection and authored reference grammars
+        run: node --test tests/mnemonic-recurring-cast.test.mjs tests/mnemonic-named-cast.test.mjs tests/mnemonic-crew-cast.test.mjs tests/mnemonic-music-motifs.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-themed-narrative-research
+          path: prior-input
+          run-id: '51938762329'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-scene-compact-research
+          path: scene-input
+          run-id: '51920458199'
+          github-token: '${{ github.token }}'
+      - name: Evaluate duet and full crew against frozen controls
+        run: |
+          node experiments/mnemonic/benchmark-named-cast.mjs cast-results prior-input experiments/mnemonic/named-cast-policy-v0.json experiments/mnemonic/bass-ben-crew-v0.json scene-input/scene-packs.json
+          cp scene-input/source-attribution.md cast-results/
+          cp scene-input/wordfreq-upstream-attribution.txt cast-results/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-named-character-research
+          path: cast-results/
+          if-no-files-found: error

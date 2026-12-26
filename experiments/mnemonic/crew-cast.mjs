@@ -32,7 +32,7 @@ function makeGraph(c,next,policy,mandatory){
  nodes[adverb].accept=true;edge(adverb,policy.interactionAdverbs,'end');
  if(!mandatory)for(const [i,g] of [...policy.groups,...EXTRA].entries()){
   const a=node('action'+i),z=node('target'+i);
-  edge(at,g.verbs,a);edge(a,g.objects,'end');edge(a,[...policy.modifiers,...ADJS],z);edge(z,g.objects,'end');
+  edge(at,g.verbs,a);edge(a,g.objects,'end');const mods=[...new Set([...policy.modifiers,...ADJS])].filter(w=>!g.objects.includes(w));if(mods.length){edge(a,mods,z);edge(z,g.objects,'end');}else delete nodes[z];
  }
  const graph={start:'root',nodes};compileCountedGrammar(c.id,graph);return graph;
 }

@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.18 — 26 December 2026**  
+**Working research manuscript, revision 0.19 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -294,6 +294,12 @@ To address the degenerate coarse categories, define an explicit, priority-ordere
 | Fine actor suffix (selected) | 54 | 308/571 (53.94%) | 89/571 (15.59%) | 113/571 (19.79%) | .666386 |
 
 The selected fine variant increases same-theme adjacency by 38.35 percentage points relative to the shuffled order of identical scenes, and 34.15 points relative to alphabetic order of those scenes. Adjacent identical actor surfaces rose from zero in the matched shuffle to 14/571 (2.45%). This confirms deterministic topical grouping under the declared classification, not causal continuity: the metric is partly optimized by definition, and no independent human evaluation was conducted. The slight held-out weighted proxy increase is also not evidence of a memorability improvement. The 48-word Quirky genome and 24-word Compact genome remain unchanged; the 54-word themed option is exported separately. Compact again passed all 28 word-only recoveries with zero accepted mutations. The themed selected variant has exact schedule [54,55,434,449] and 224 mutation checks with none accepted. No production/security qualification.
+
+### 6.1.14 Named recurring cast and personal music evidence (planned)
+
+The next experimental reference languages are explicitly authored around Carlos the bat and Go-faster Snail, and the full ten-character Bass Ben & Friends crew (including Bass Ben, Kandi Boom, Disco Ginge, Rewind the Cat, Wob Wob the Robot, The Amen Snake, Flava Fish and Granny Boom). Full names are immutable grammar tokens; hyphenation and capitalization are provided by a reversible display adapter, not a change to canonical recovery. The duet starts with both introductions and mandatory mutual actions, then alternates actors. The full crew cycles through all ten characters, including a required mutual interaction between Carlos and Snail in each cycle. These are authored reference languages, not subsets of the earlier corpus-valency languages. Fixed names and required positions carry no additional encoded entropy; the exact story automaton and existing 32-bit checksum exact-length construction account for the cost of every token. Repeated complete scenes are measured, not excluded; recurrence does not establish causal continuity or human recall. Revalidate and retain all prior flagships unchanged. Compare alias and full-name duet plus the ten-character construction across all four supported byte widths.
+
+The artist's personal site supplies a rolling source of musical imagery. Discover local release pages from both the [solo catalogue](https://kieransimkin.co.uk/my-songs/) and [Bass Ben & Friends](https://kieransimkin.co.uk/bass-ben/), including publicly listed future releases. Extract explicitly identified lyrics and title vocabulary, record per-page digests and provenance, and retain aggregate lexical counts rather than raw lyric sequences. Incomplete crawls cannot build derivative genomes; missing lyric sections are reported. The music-informed cast admits only source-observed words matching an authored imagery allowlist and uses separately scoped action verbs. Unreviewed vocabulary remains evidence for later review. The scheduled weekly refresh and manual workflow generate new immutable research artifacts, not silently updated decoders or automatic production codebook promotion. Existing genome IDs and checksum inputs remain frozen. A new snapshot does not guarantee that every song has lyrics or that all words are acceptable. No measured memorability, security or new capacity claim until completed validation. 
 
 ### 6.2 Contextual generalisation
 
