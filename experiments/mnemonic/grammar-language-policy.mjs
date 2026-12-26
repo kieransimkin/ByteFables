@@ -11,6 +11,7 @@ import { corpusPackReferences } from './corpus-source-packs.mjs';
 export const LANGUAGE_POLICIES=Object.freeze(['reference','valency','open']);
 const clone=x=>JSON.parse(JSON.stringify(x));
 const MAX_WORK=2000000,MAX_STATES=50000;
+const LARGE_WORK=8000000;
 function indexGraph(graph){
  compileCountedGrammar('language-check',graph);
  const nodes=new Map();
@@ -52,9 +53,9 @@ function applicable(id,refs=references()){
 export function referenceGraphs(id=null,pack=null){
  return applicable(id,allReferences(pack)).map(({id,style,graph})=>({id,style,graph:clone(graph)}));
 }
-function containsIndexed(candidate,refs,{maxWork=MAX_WORK,maxStates=MAX_STATES}={}){
+function containsIndexed(candidate,refs,{maxWork=MAX_WORK,maxStates=MAX_STATES,large=false}={}){
  if(!refs.length)throw Error('No reference languages');
- if(!Number.isSafeInteger(maxWork)||maxWork<1||maxWork>MAX_WORK||!Number.isSafeInteger(maxStates)||maxStates<1||maxStates>MAX_STATES)throw Error('Invalid language inclusion budget');
+ if(!Number.isSafeInteger(maxWork)||maxWork<1||maxWork>(large?LARGE_WORK:MAX_WORK)||!Number.isSafeInteger(maxStates)||maxStates<1||maxStates>MAX_STATES)throw Error('Invalid language inclusion budget');
  const seen=new Set();let work=0,states=0;
  const charge=n=>{work+=n;if(work>maxWork)throw Error('Language inclusion work budget exceeded');};
  // Candidate nodes and all live reference nodes reached by the same prefix.
@@ -124,7 +125,7 @@ export function qualifyLanguage(genome,policy='reference',pack=null){
   if(policy==='valency'&&(pack?.schema!=='BFL-corpus-packs/1'||!genome.resources.sentences.length))throw Error('Valency policy requires explicit v1 resources');
   for(const s of genome.resources.sentences){
    if(policy==='valency'&&!/^corpus-(absurd|diligent)-valency-/.test(s.id))throw Error('Non-valency resource in valency-only experiment');
-   const refs=applicable(s.id,allReferences(pack)),result=containsIndexed(indexGraph(s.graph),refs.map(r=>r.index));
+   const refs=applicable(s.id,allReferences(pack)),result=containsIndexed(indexGraph(s.graph),refs.map(r=>r.index),genome.schema==='BFL/0-large'?{maxWork:LARGE_WORK,large:true}:{});
    if(!result.included)return {status:'rejected',reason:'Sentence outside declared reference language: '+result.witness,resource:s.id,witness:result.witness};
    resources.push({id:s.id,references:refs.map(r=>r.id),states:result.states,work:result.work});
   }
