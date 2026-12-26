@@ -76,9 +76,8 @@ a recall measurement. No participants or measurements are claimed here.
 
 The reference result above is measured. The million-case run, cross-process
 golden vectors, mutation tests, proxy scores and performance measurements
-are pending successful execution of the new workflow. Independent
-implementation interoperability, human recall and security review remain
-separate, unpassed gates. No secret or wallet-backup promotion.
+are pending successful execution of the new workflow. Human recall and security review remain separate, unpassed gates. Independent
+implementation interoperability passed (see measured result below). No secret or wallet-backup promotion.
 
 This supersedes further vocabulary expansion as the active Compact milestone.
 
@@ -112,3 +111,40 @@ free segmentation for every one of the 1,040 vectors. The workflow retains
 the vectors and report; successful execution is required before claiming
 independent interoperability. The reference is research-only, not a
 general genome loader, security audit or a production wallet tool.
+
+
+## Measured interoperability
+
+Main-branch run [51983965970](https://github.com/kieransimkin/ByteFables/actions/runs/51983965970)
+completed successfully on 26 December 2026. Python's independent combinatorial
+self-tests passed. Both implementations agreed on all 1,040 encoded sentences,
+decoded payloads, and unique punctuation-free segmentations (260 per byte
+width); no ambiguity was observed. The vector file SHA-256 is
+`f8af9db823926a02d079c521d5b6fa385c66071892bc9502f58b47c5bda46f3c`.
+This is finite interoperability evidence, not a universal segmentation proof.
+
+## Structured negative qualification
+
+The independent Python implementation constructs 64 grammatical, in-image
+ranks per width with deliberately incorrect checksum bytes; the exact
+inverse must recover the malformed frame and then reject its checksum.
+It constructs another 64 off-image ranks per width when C>T, explicitly
+verifying that the inverse rounded rank fails forward membership.
+It also tests 16 examples per width of each of five categories: repeated
+clauses, lowercase canonical input, double spaces, missing final periods,
+and unknown initial words. Both canonical decoders must reject every
+negative fixture. The optional words-only adapter is evaluated separately
+against the Python parser; some formatting mutations are intentionally
+recoverable there. Four positive alternate-payload witnesses demonstrate
+that a correctly re-encoded different public payload is accepted, as it
+must be: the checksum is unkeyed and cannot provide authenticity.
+
+The exact canonical codeword count is 2^(8*size), while the image of the
+injective frame map has 2^(8*(size+4)) ranks. Thus exactly 1 in 2^32 of
+uniformly sampled frame values has the correct checksum. Among uniformly
+sampled grammatical distinct-clause ranks, the valid-codeword fraction
+is 2^(8*size)/C. Neither result describes the probability of arbitrary
+natural transcription errors, targeted modification, or accepted
+punctuation-free strings. The suite records C, image size, and off-image
+count explicitly. CI execution of the new negative suite is pending;
+no external audit or production security claim.
