@@ -23,7 +23,7 @@ It detects many accidental changes but is not authentication and cannot prove th
 
 For a 23-word string parsed into clauses of length two or three, the number of possible segmentations is bounded by the number of compositions of 23 using 2 and 3:
 \`f(0)=1; f(1)=0; f(n)=f(n-2)+f(n-3)\`.
-This gives \`f(23)=265\`, hence at most 264 alternative parses for a particular word sequence before grammar restrictions. Under a random-oracle model for the 32-bit checksum, a conservative union bound for at least one alternative candidate passing the checksum is at most \`264 / 2^32 = 6.14672899e-8\` conditional on a sequence with multiple parses. This is a model-based bound, not a measured rate, cryptographic proof, or guarantee about the real SHA-256-derived candidates. Some candidate parses are also rejected by rank-image membership before checksum evaluation.
+This gives \`f(23)=265\`, hence at most 264 alternative parses for a particular word sequence before grammar restrictions. Under a random-oracle model for the 32-bit checksum, a conservative union bound for at least one distinct alternative payload candidate passing the checksum is at most \`264 / 2^32 = 6.14672899e-8\` conditional on a sequence with multiple parses. This is a model-based bound, not a measured rate, cryptographic proof, or guarantee about the real SHA-256-derived candidates. Some candidate parses are also rejected by rank-image membership before checksum evaluation.
 
 The measured ambiguity incidence, 284 / 1,010,696, is only an observation on the specific public synthetic corpus. It must not be multiplied by the model-based bound and presented as a proven per-secret failure probability.
 
