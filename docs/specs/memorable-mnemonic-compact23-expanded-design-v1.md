@@ -23,7 +23,7 @@ This construction guarantees:
 
 1. Every participant studies S distinct stories, with equal allocation to Compact23 and Control24.
 2. Every story appears exactly q times under each codec within its cohort.
-3. Every story-position cell is assigned once to each codec.
+3. Every used story-position cell is assigned once to each codec; unused item-position combinations do not appear in an incomplete block.
 4. Every presentation position has four Compact23 and four Control24 exposures.
 5. There are eight participants per cohort regardless of K and S.
 
