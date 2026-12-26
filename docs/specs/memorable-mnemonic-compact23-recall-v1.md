@@ -69,7 +69,12 @@ and still requires exact recovery, without checksum-guided correction.
 
 Report the participant-level mean difference (23 minus 24) only for
 eligible participants who attempted all four items. Keep missing
-participants and skipped items visible in denominators. Timing and
+participants and skipped items visible in denominators. The summary also
+contains de-identified item-level `observations` with cohort, pseudonymous
+slot and item IDs, codec, position, delay, eligibility, ratings and scoring
+outcomes. It deliberately excludes free-text responses and payloads, so the
+rows can support a preregistered participant/item/content-cohort model
+without exporting the submitted stories. Timing and
 adherence are self-reported. No p-value, superiority claim, or formal
 power claim is generated. The pilot can inform a future preregistered,
 larger study that accounts for repeated participants and shared items,
