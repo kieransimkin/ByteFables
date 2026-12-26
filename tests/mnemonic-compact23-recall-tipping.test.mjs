@@ -58,7 +58,7 @@ test('pattern-mixture tipping-point analysis is deterministic and includes all p
 test('blank submitted responses are observed failures; ineligible and unsubmitted responses are missing',()=>{
  const {key,summary}=fixture();
  const result=analyzeRecallTippingPoint(key,summary,{imputations:20,commonShifts:[0],differentialShifts:[-0.5,0,0.5]});
- const totalAssigned=64*2;
+ const totalAssigned=64*4;
  assert.equal(result.outcomes.compact23.assigned+result.outcomes.control24.assigned,totalAssigned);
  assert.ok(result.outcomes.compact23.observed+result.outcomes.control24.observed>0);
  assert.ok(result.outcomes.compact23.successes+result.outcomes.control24.successes<
