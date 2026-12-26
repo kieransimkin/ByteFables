@@ -4,9 +4,12 @@ on:
     paths:
       - 'experiments/mnemonic/compact23-recall.mjs'
       - 'experiments/mnemonic/compact23-recall-design.mjs'
+      - 'experiments/mnemonic/compact23-recall-expanded.mjs'
       - 'tests/mnemonic-compact23-recall.test.mjs'
       - 'tests/mnemonic-compact23-recall-design.test.mjs'
+      - 'tests/mnemonic-compact23-recall-expanded.test.mjs'
       - 'docs/specs/memorable-mnemonic-compact23-recall-power-v1.md'
+      - 'docs/specs/memorable-mnemonic-compact23-expanded-design-v1.md'
       - '.github/workflows/mnemonic-compact23-recall.yml'
   workflow_dispatch:
 permissions:
@@ -21,8 +24,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs
+      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs
       - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 200 --seed 20261226 --out recall-design-smoke.json
+      - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 100 --seed 20261228 --out recall-expanded-smoke.json
+      - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 1500 --seed 20261228 --out recall-expanded-sensitivity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-expanded-recall-sensitivity
+          path: recall-expanded-sensitivity.json
+          if-no-files-found: error
+          retention-days: 90
       - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 3000 --seed 20261226 --out recall-design-sensitivity.json
       - uses: actions/upload-artifact@v4
         with:
