@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.6 — 26 December 2026**  
+**Working research manuscript, revision 0.7 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -193,6 +193,12 @@ The completed run 51926432837 compared all eight profiles at both checksum lengt
 ### 6.1.5 Overlapping-prefix union (planned)
 
 Earlier hybrid construction excluded descriptor roots already used in clause syntax. Exact union of the previous deterministic language with new two-word products permits these roots to be shared without double-counting a text. Partition first words by existing destination and membership in the new product groups; for each partition, merge the second-word transitions, enabling acceptance at a two-word prefix while preserving its longer continuations. Shared second-token paths are counted once. Compile the resulting graph independently and verify the original language is contained; all longer length counts must remain unchanged. This permits distinct grammatical analyses to share a surface string without creating different ranks for that same string. The new version has its own rank order. The experiment reclaims caption roots, tests non-primary adjective senses with explicit anchor evidence, and adds constrained manner imperatives. It reports incremental exact capacity after removing overlapping proposals and compares density and frozen proxy scores, not human memorability. Results pending.
+
+### 6.1.6 Compound imagery and design labels (planned)
+
+The next independent ablation uses the completed v6 hybrid as its baseline because the v7 real-corpus workflow has not yet run. The exact overlap compiler allows scope-limited productive noun compounds, then broader thematic artifact labels and finally imaginative fused-object labels. These are explicitly different from complete sentences or established dictionary collocations. The experiment tests whether productive semantic relations supply capacity without requiring new lexical surfaces to be treated as arbitrary adjectives or verbs. Primary noun senses and prior lexical gates constrain both positions, with separately audited material, setting, food and nature groups. The broad fusion experiment is a density-oriented imaginative-visual genre, not an independently validated linguistic rule.
+
+In addition to exact cardinalities and recovery tests, solve the minimum two-word class size needed to reach the 24-word target while holding all longer classes constant. This yields an exact capacity budget for future lexical filtering, independent of model scores. The comparison retains separate 32-bit and 8-bit controls. Results pending; no human ratings or new evidence of security.
 
 ### 6.2 Contextual generalisation
 
