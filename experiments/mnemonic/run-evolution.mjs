@@ -3,13 +3,15 @@
 import { readFileSync,existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { setImmediate as yieldTurn } from 'node:timers/promises';
+import { availableParallelism } from 'node:os';
+import { createCandidatePool } from './candidate-pool.mjs';
 import { createEvolutionSession,restoreEvolutionSession } from './evolve-functional.mjs';
 import { trainQuality } from './quality-model.mjs';
 import { trainPreferences } from './quality-preferences.mjs';
 import { trainDefaultQuality } from './quality-fitness.mjs';
 import { engineFingerprint,loadCheckpoint,saveCheckpoint,atomicWriteJSON } from './evolution-checkpoint.mjs';
-const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--labels labels.json] [--preferences votes.json] [--report result.json] [--require-construction]';
-const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','labels','preferences','report']),bools=new Set(['resume','require-construction']);
+const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--workers 4] [--labels labels.json] [--preferences votes.json] [--report result.json] [--require-construction]';
+const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','workers','labels','preferences','report']),bools=new Set(['resume','require-construction']);
 for(let i=2;i<process.argv.length;i++){
  const token=process.argv[i];if(token==='--help'){console.log(usage);process.exit(0);}
  if(!token.startsWith('--'))throw Error(usage);
@@ -23,6 +25,8 @@ if(!opts.checkpoint)throw Error(usage);
 if(opts.report&&opts.report===opts.checkpoint)throw Error('Report cannot overwrite the checkpoint');
 const target=Number(opts.generations??1000),every=Number(opts.every??5);
 if(!Number.isSafeInteger(target)||target<1||target>10000||!Number.isSafeInteger(every)||every<1||every>1000)throw Error('Invalid generation/checkpoint interval');
+const workers=Number(opts.workers??Math.max(1,Math.min(8,availableParallelism()-1)));
+if(!Number.isSafeInteger(workers)||workers<1||workers>32)throw Error('Invalid worker count');
 let training;
 if(opts.labels||opts.preferences){
  const raw=readFileSync(opts.labels??new URL('./quality-labels-v0.json',import.meta.url),'utf8'),labels=JSON.parse(raw),digest=createHash('sha256').update(raw);
@@ -52,15 +56,19 @@ process.on('SIGINT',()=>{stopping=130;});
 process.on('SIGTERM',()=>{stopping=143;});
 const save=()=>saveCheckpoint(opts.checkpoint,session.snapshot(),fingerprint);
 save();
+const pool=workers>1?createCandidatePool({workers}):null;
+console.error(JSON.stringify({event:'workers',workers}));
 let exhausted=false;
+try{
 while(!stopping&&session.progress().generation<target){
- if(!session.step()){exhausted=true;break;}
+ if(!(pool?await session.stepParallel(pool.evaluate):session.step())){exhausted=true;break;}
  const p=session.progress();
  if(p.generation%every===0){save();console.error(JSON.stringify({event:'checkpoint',...p}));}
  // Let Node deliver signals at a generation boundary. A hard kill may lose
  // work since the last periodic save, but not the previous atomic checkpoint.
  await yieldTurn();
 }
+}finally{if(pool)await pool.close();}
 save();
 if(stopping){
  console.log(JSON.stringify({status:'paused',checkpoint:opts.checkpoint,...session.progress()},null,2));process.exitCode=stopping;
