@@ -5,6 +5,7 @@ import { PROFILE_PACK_IDS, profileDefinition } from './profiles.mjs';
 import { compileCountedGrammar } from './counted-grammar.mjs';
 import { CONDITIONAL_PACK_IDS, graphDefinition } from './conditional-profiles.mjs';
 import { makeAlternatingPack, planMachine, unrankMachineStory, rankMachineStory } from './alternating.mjs';
+import { PHONETIC_PACK_IDS, getPronunciationPack } from './phonetic.mjs';
 
 export function compile(id, roles, templates) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error("Bad pack id");
@@ -734,7 +735,7 @@ const denseTemplates = [
   "the @adj @noun @verb the @adj @noun near the @noun"
 ];
 export const SIZES=Object.freeze([32,33,256,264]);
-export const PACK_IDS=Object.freeze(['dense-en-gb','pilot-en-gb',...PROFILE_PACK_IDS,...CONDITIONAL_PACK_IDS,'alternating-conditional-en-gb']);
+export const PACK_IDS=Object.freeze(['dense-en-gb','pilot-en-gb',...PROFILE_PACK_IDS,...CONDITIONAL_PACK_IDS,'alternating-conditional-en-gb',...PHONETIC_PACK_IDS]);
 export function getPack(id){
   let p;
   if(id==='pilot-en-gb')p=compile(id,pilot,pilotTemplates);
@@ -750,6 +751,7 @@ export function getPack(id){
     p=compile(id,roles,templates);
   }else if(CONDITIONAL_PACK_IDS.includes(id))p=compileCountedGrammar(id,graphDefinition(id));
   else if(id==='alternating-conditional-en-gb')p=makeAlternatingPack(id,graphDefinition('absurd-conditional-en-gb'),graphDefinition('diligent-conditional-en-gb'));
+  else if(PHONETIC_PACK_IDS.includes(id))p=getPronunciationPack(id);
   else throw Error('Unknown research pack');
   // Return a fresh copy rather than expose mutable shared dictionaries. No cache.
   return p;
