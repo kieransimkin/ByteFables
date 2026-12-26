@@ -159,9 +159,11 @@ export function runSensitivity(options={}){
 }
 function main(){
  const args=process.argv.slice(2),value=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:Number(args[i+1]);};
+ const list=(name)=>{const i=args.indexOf(name);return i<0?undefined:args[i+1].split(',').map(Number);};
  const replications=value('--replications',3000),seed=value('--seed',20261226),outIndex=args.indexOf('--out');
- const result=runSensitivity({replications,seed});
+ const result=runSensitivity({replications,seed,cohortCounts:list('--cohorts'),baseRates:list('--base-rates'),
+  trueDifferences:list('--true-differences'),margins:list('--margins')});
  const json=JSON.stringify(result,null,2)+'\n';
- if(outIndex>=0)writeFileSync(args[outIndex+1],json);else process.stdout.write(json);
+ if(outIndex>=0){assert.ok(args[outIndex+1],'--out requires a path');writeFileSync(args[outIndex+1],json);}else process.stdout.write(json);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main();
