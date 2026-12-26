@@ -141,8 +141,8 @@ export function candidateStoryValidator(genome,pack,policy){
  const indexes=genome.resources.sentences.map(s=>indexGraph(s.graph));
  return text=>acceptsStory(text,indexes);
 }
-export function qualifyLanguage(genome,policy='reference',pack=null){
- if(!LANGUAGE_POLICIES.includes(policy))throw Error('Unknown language policy');
+export function qualifyLanguage(genome,policy='reference',pack=null,{largeProof=false}={}){
+ if(!LANGUAGE_POLICIES.includes(policy)||typeof largeProof!=='boolean')throw Error('Unknown language policy or proof option');
  if(policy==='open')return {status:'open-research',resources:[]};
  const resources=[];
  try{
@@ -150,7 +150,7 @@ export function qualifyLanguage(genome,policy='reference',pack=null){
   if(policy==='valency'&&(pack?.schema!=='BFL-corpus-packs/1'||!genome.resources.sentences.length))throw Error('Valency policy requires explicit v1 resources');
   for(const s of genome.resources.sentences){
    if(policy==='valency'&&!/^corpus-(absurd|diligent)-valency-/.test(s.id))throw Error('Non-valency resource in valency-only experiment');
-   const refs=applicable(s.id,allReferences(pack)),result=containsIndexed(indexGraph(s.graph),refs.map(r=>r.index),genome.schema==='BFL/0-large'?{maxWork:LARGE_WORK,large:true}:{});
+   const refs=applicable(s.id,allReferences(pack)),result=containsIndexed(indexGraph(s.graph),refs.map(r=>r.index),(largeProof||genome.schema==='BFL/0-large')?{maxWork:LARGE_WORK,large:true}:{});
    if(!result.included)return {status:'rejected',reason:'Sentence outside declared reference language: '+result.witness,resource:s.id,witness:result.witness};
    resources.push({id:s.id,references:refs.map(r=>r.id),states:result.states,work:result.work});
   }
