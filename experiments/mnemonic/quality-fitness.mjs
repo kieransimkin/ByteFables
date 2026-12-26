@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { compileGenome } from './functional-genome.mjs';
 import { trainQuality, scoreStory, CRITERIA, objectiveValue } from './quality-model.mjs';
+import { LEXICAL_OBJECTIVES, validateLexicalEvidence, lexicalConfusions, scoreLexicalStory } from './lexical-fitness.mjs';
 export function trainDefaultQuality(){
  const raw=readFileSync(new URL('./quality-labels-v0.json',import.meta.url),'utf8');
  const {model,evaluation}=trainQuality(JSON.parse(raw));
@@ -12,6 +13,13 @@ export function scoreGenomeQuality(genome,model,fixtures,objective){
  // Evaluate the 32 and 33 byte profiles separately, then average the story
  // scores. Longer cases still pass the all-size hard validation gate.
  const compiled=compileGenome(genome),inputs=fixtures.filter(x=>[64,66].includes(x.length));
+ const objectives=Array.isArray(objective)?objective:[objective];
+ const table=model.lexicalEvidence??null;
+ if(objectives.some(k=>LEXICAL_OBJECTIVES.includes(k))&&!table)throw Error('Lexical objectives require an explicit evidence manifest');
+ if(table)validateLexicalEvidence(table);
+ const confusions=table?lexicalConfusions(table,genome):null;
+ const lexicalKeys=['familiarity','sensory','phonetic','frequencyCoverage','sensoryCoverage','pronunciationCoverage','homophoneFraction','syllablesPerKnownWord'];
+ const lexical=table?Object.fromEntries(lexicalKeys.map(k=>[k,0])):null;
  const diagnostics=['repeatFraction','duplicateSentenceFraction','oneWordFraction','repeatedBigramFraction','adjacentRepeatFraction','storyQualityFactor'];
  const totals=Object.fromEntries([...CRITERIA,...diagnostics].map(k=>[k,0])),rawScores=Object.fromEntries(CRITERIA.map(k=>[k,0]));
  const worst={duplicateSentenceFraction:0,oneWordFraction:0,repeatedBigramFraction:0};
@@ -22,7 +30,9 @@ export function scoreGenomeQuality(genome,model,fixtures,objective){
   for(const k of Object.keys(totals))totals[k]+=score[k]/inputs.length;
   for(const k of CRITERIA)rawScores[k]+=score.rawScores[k]/inputs.length;
   for(const k of Object.keys(worst))worst[k]=Math.max(worst[k],score[k]);
+  if(table){const evidence=scoreLexicalStory(table,out.value,confusions.confusable);for(const k of lexicalKeys)lexical[k]+=evidence[k]/inputs.length;}
  }
- const objectives=Array.isArray(objective)?objective:[objective];
- return {scores:totals,rawScores,worst,objectives,objectiveValues:Object.fromEntries(objectives.map(k=>[k,objectiveValue(totals,k)])),stories:inputs.length};
+ const scores={...totals,...(lexical??{})};
+ return {scores,rawScores,worst,objectives,objectiveValues:Object.fromEntries(objectives.map(k=>[k,objectiveValue(scores,k)])),stories:inputs.length,
+  ...(lexical?{lexical:{...lexical,vocabularyWords:confusions.words,confusableVocabularyWords:confusions.confusable.size}}:{})};
 }

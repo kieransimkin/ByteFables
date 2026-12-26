@@ -3,8 +3,9 @@
 // probability, objective truth, human preference, or a measured recall rate.
 import { lexicalAnnotations } from './conditional-profiles.mjs';
 import { validateSemanticEmbeddings, semanticFeatures } from './semantic-quality-features.mjs';
+import { LEXICAL_OBJECTIVES } from './lexical-fitness.mjs';
 export const CRITERIA=Object.freeze(['cool','absurd','diligent','vivid','coherent','rhythm']);
-export const OBJECTIVES=Object.freeze(['compact',...CRITERIA,'balanced']);
+export const OBJECTIVES=Object.freeze(['compact',...CRITERIA,'balanced',...LEXICAL_OBJECTIVES]);
 const lexical=new Map();
 for(const row of lexicalAnnotations()){
  const tags=lexical.get(row.word)??new Set();for(const tag of row.tags)tags.add(tag);lexical.set(row.word,tags);
@@ -137,6 +138,7 @@ export function scoreStory(model,text){
 export function objectiveValue(scores,objective){
  if(objective==='compact')return 0;
  if(objective==='balanced')return Math.min(1,2*Math.min(scores.absurd,scores.diligent));
- if(!CRITERIA.includes(objective))throw Error('Unknown quality objective');
+ if(!CRITERIA.includes(objective)&&!LEXICAL_OBJECTIVES.includes(objective))throw Error('Unknown quality objective');
+ if(!Number.isFinite(scores[objective]))throw Error('Missing objective evidence: '+objective);
  return scores[objective];
 }

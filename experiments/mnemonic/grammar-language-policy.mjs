@@ -6,6 +6,7 @@ import { denseAbsurdGraph } from './dense-absurd.mjs';
 import { denseDiligentGraph } from './dense-diligent.mjs';
 import { reviewedAbsurdGraph,reviewedDiligentGraph } from './reviewed-source.mjs';
 import { imageryGraph } from './functional-founders.mjs';
+import { corpusPackReferences } from './corpus-source-packs.mjs';
 
 export const LANGUAGE_POLICIES=Object.freeze(['reference','open']);
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -35,12 +36,18 @@ function references(){
  }
  return cached;
 }
+const externalIndexes=new WeakMap();
+function allReferences(pack){
+ if(!pack)return references();
+ if(!externalIndexes.has(pack))externalIndexes.set(pack,corpusPackReferences(pack).map(r=>({...r,index:indexGraph(r.graph)})));
+ return [...references(),...externalIndexes.get(pack)];
+}
 function applicable(id,refs=references()){
- const kind=id==='absurd'||id==='dense-absurd'||id==='reviewed-absurd'?'absurd':id==='diligent'||id==='dense-diligent'||id==='reviewed-diligent'?'diligent':id==='imagery'?'imagery':null;
+ const kind=id==='absurd'||id==='dense-absurd'||id==='reviewed-absurd'||id?.startsWith('corpus-absurd-')?'absurd':id==='diligent'||id==='dense-diligent'||id==='reviewed-diligent'||id?.startsWith('corpus-diligent-')?'diligent':id==='imagery'?'imagery':null;
  return kind?refs.filter(r=>r.style===kind):refs;
 }
-export function referenceGraphs(id=null){
- return applicable(id).map(({id,style,graph})=>({id,style,graph:clone(graph)}));
+export function referenceGraphs(id=null,pack=null){
+ return applicable(id,allReferences(pack)).map(({id,style,graph})=>({id,style,graph:clone(graph)}));
 }
 function containsIndexed(candidate,refs,{maxWork=MAX_WORK,maxStates=MAX_STATES}={}){
  if(!refs.length)throw Error('No reference languages');
@@ -84,23 +91,23 @@ function accepts(ref,tokens){
  }
  return ref.nodes.get(at).accept;
 }
-export function referenceStoryAccepted(text){
+export function referenceStoryAccepted(text,pack=null){
  if(typeof text!=='string'||!text.endsWith('.'))return false;
- const refs=references();
+ const refs=allReferences(pack);
  return text.slice(0,-1).split('. ').every(s=>{
   if(!/^[A-Z][a-z]*(?: [a-z]+)*$/.test(s))return false;
   const tokens=s.toLowerCase().split(' ');
   return refs.some(r=>accepts(r.index,tokens));
  });
 }
-export function qualifyLanguage(genome,policy='reference'){
+export function qualifyLanguage(genome,policy='reference',pack=null){
  if(!LANGUAGE_POLICIES.includes(policy))throw Error('Unknown language policy');
  if(policy==='open')return {status:'open-research',resources:[]};
  const resources=[];
  try{
   if(!Array.isArray(genome?.resources?.sentences)||genome.resources.sentences.length>16)throw Error('Invalid sentence resources');
   for(const s of genome.resources.sentences){
-   const refs=applicable(s.id),result=containsIndexed(indexGraph(s.graph),refs.map(r=>r.index));
+   const refs=applicable(s.id,allReferences(pack)),result=containsIndexed(indexGraph(s.graph),refs.map(r=>r.index));
    if(!result.included)return {status:'rejected',reason:'Sentence outside declared reference language: '+result.witness,resource:s.id,witness:result.witness};
    resources.push({id:s.id,references:refs.map(r=>r.id),states:result.states,work:result.work});
   }
@@ -147,13 +154,13 @@ export function pruneLanguage(graph){
  for(const id of Object.keys(nodes))if(!reachable.has(id))delete nodes[id];
  const out={start:graph.start,nodes};compileCountedGrammar('language-pruned',out);return out;
 }
-export function mutateReferenceLanguage(genome,rand){
+export function mutateReferenceLanguage(genome,rand,pack=null){
  const out=clone(genome),sentences=out.resources.sentences;
  if(!sentences.length)return out;
  const s=sentences[rand(sentences.length)],mode=rand(3);
  if(mode===0){
   // Add all or a pruned portion of an approved same-style language.
-  const refs=applicable(s.id),donor=clone(refs[rand(refs.length)].graph);
+  const refs=applicable(s.id,allReferences(pack)),donor=clone(refs[rand(refs.length)].graph);
   if(rand(2)){
    const edges=Object.values(donor.nodes).flatMap(n=>n.edges).filter(e=>e.words.length>1);
    if(edges.length){const e=edges[rand(edges.length)];e.words=e.words.filter((_,i)=>i%2===0);}

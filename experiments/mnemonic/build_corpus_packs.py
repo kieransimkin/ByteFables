@@ -197,6 +197,8 @@ def main():
     evidence = {}
     for word in words:
         phone = phonetic(pron, word)
+        if phone and phone['maxSyllables'] < 1:
+            phone = None
         norm_word = word if word in norms else None
         if norm_word is None:
             base = lemmas[word] or {m for pos in "nvar" if (m := wn.morphy(word, pos)) and m != word}
