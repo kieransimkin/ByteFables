@@ -52,8 +52,8 @@ function graph(prefix,p,interaction=null,compound=false,sharedObjects=false,flex
  }
  const result={start:'root',nodes};compileCountedGrammar('named-cast',result);return result;
 }
-export function namedResources(policy,{aliases=true,compound=false,reciprocalOpening=false,sharedObjects=false,flexible=false,adaptiveOrder=false}={}){
- validatePolicy(policy);if(typeof aliases!=='boolean'||typeof compound!=='boolean'||typeof reciprocalOpening!=='boolean'||typeof sharedObjects!=='boolean'||(sharedObjects&&compound)||typeof flexible!=='boolean'||(flexible&&!compound&&!sharedObjects)||typeof adaptiveOrder!=='boolean'||(adaptiveOrder&&!reciprocalOpening))throw Error('Invalid aliases option');
+export function namedResources(policy,{aliases=true,compound=false,reciprocalOpening=false,sharedObjects=false,flexible=false,adaptiveOrder=false,balancedQuartets=false}={}){
+ validatePolicy(policy);if(typeof aliases!=='boolean'||typeof compound!=='boolean'||typeof reciprocalOpening!=='boolean'||typeof sharedObjects!=='boolean'||(sharedObjects&&compound)||typeof flexible!=='boolean'||(flexible&&!compound&&!sharedObjects)||typeof adaptiveOrder!=='boolean'||(adaptiveOrder&&!reciprocalOpening)||typeof balancedQuartets!=='boolean'||(balancedQuartets&&!adaptiveOrder))throw Error('Invalid aliases option');
  const [c,s]=policy.characters,cn=aliases?c.alias:c.name,sn=aliases?s.alias:s.name;
  const sentences=[
   {id:'carlos-intro',graph:graph(c.name,policy)},{id:'snail-intro',graph:graph(s.name,policy)},
@@ -72,7 +72,25 @@ export function namedResources(policy,{aliases=true,compound=false,reciprocalOpe
    ...sentences.slice(4)
   ];
   const states=compact.map((s,i)=>({accept:i===2,edges:[{grammar:s.id,to:i===3?2:i+1,maxWords:(compound||sharedObjects)&&i>=2?(aliases?8:10):6}]}));
-  if(adaptiveOrder){
+  if(balancedQuartets){
+   // Count each actor exactly twice per block. Every accepted block has
+   // six possible subject orders instead of four for two independent pairs.
+   const maxWords=(compound||sharedObjects)?(aliases?8:10):6;
+   states.length=2;
+   const index=new Map();
+   for(let a=0;a<=2;a++)for(let b=0;b<=2;b++){
+    if(a===2&&b===2)continue;
+    index.set(a+','+b,states.length);
+    states.push({accept:a===0&&b===0,edges:[]});
+   }
+   const next=(a,b)=>a===2&&b===2?2:index.get(a+','+b);
+   for(let a=0;a<=2;a++)for(let b=0;b<=2;b++){
+    if(a===2&&b===2)continue;
+    const edges=states[index.get(a+','+b)].edges;
+    if(a<2)edges.push({grammar:'carlos-scene',to:next(a+1,b),maxWords});
+    if(b<2)edges.push({grammar:'snail-scene',to:next(a,b+1),maxWords});
+   }
+  }else if(adaptiveOrder){
    // Each complete pair contains both actors, but their order is data.
    // Different first tokens make the two outgoing grammars disjoint.
    const maxWords=(compound||sharedObjects)?(aliases?8:10):6;
@@ -85,8 +103,8 @@ export function namedResources(policy,{aliases=true,compound=false,reciprocalOpe
  const states=sentences.map((s,i)=>({accept:i===4,edges:[{grammar:s.id,to:i===5?4:i+1,maxWords:(compound||sharedObjects)&&i>=4?(aliases?8:10):6}]}));
  return {sentences,stories:[{id:'story',states}]};
 }
-export function makeNamedCastSeed(policy,{aliases=true,compound=false,reciprocalOpening=false,sharedObjects=false,flexible=false,adaptiveOrder=false,placement='suffix',multiplier=1}={}){
- const source={...makeSeed(),resources:namedResources(policy,{aliases,compound,reciprocalOpening,sharedObjects,flexible,adaptiveOrder})};
+export function makeNamedCastSeed(policy,{aliases=true,compound=false,reciprocalOpening=false,sharedObjects=false,flexible=false,adaptiveOrder=false,balancedQuartets=false,placement='suffix',multiplier=1}={}){
+ const source={...makeSeed(),resources:namedResources(policy,{aliases,compound,reciprocalOpening,sharedObjects,flexible,adaptiveOrder,balancedQuartets})};
  return makeFixedSeed({source,checkBytes:4,placement,multiplier,spread:true});
 }
 export function namedCastValidator(policy,options={}){
