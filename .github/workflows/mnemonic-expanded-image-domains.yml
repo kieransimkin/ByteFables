@@ -1,0 +1,100 @@
+name: Mnemonic expanded visual domains research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/compound-image-policy-v1.json'
+      - 'experiments/mnemonic/build_compound_images.py'
+      - 'experiments/mnemonic/benchmark-compact-density.mjs'
+      - '.github/workflows/mnemonic-expanded-image-domains.yml'
+  workflow_dispatch:
+    inputs:
+      caption_run:
+        description: Completed v6 visual caption research run
+        default: '51926432837'
+        required: true
+      source_run:
+        description: Completed original source and pretrained research run
+        default: '51912133258'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CAPTION_RUN: "${{ inputs.caption_run || '51926432837' }}"
+      SOURCE_RUN: "${{ inputs.source_run || '51912133258' }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-caption-capacity-research
+          path: caption-input
+          run-id: '${{ env.CAPTION_RUN }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-source-research
+          path: source-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - name: Test grammar and install pinned lexical dependencies
+        run: |
+          node --test tests/mnemonic-compact-clauses.test.mjs tests/mnemonic-scene-compact.test.mjs tests/mnemonic-scene-review.test.mjs tests/mnemonic-pair-overlay.test.mjs tests/mnemonic-expanded-resources.test.mjs
+          python -m pip install --disable-pip-version-check 'nltk==3.9.2' 'cmudict==1.1.3' 'wordfreq==3.1.1'
+          python -m unittest discover -s tests/python -p 'test_compound_images.py' -v
+      - name: Acquire checksum-pinned WordNet
+        shell: bash
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/bytefables-nltk"
+          mkdir -p "$data/corpora"
+          echo "NLTK_DATA=$data" >> "$GITHUB_ENV"
+          cd "$data/corpora"
+          root="https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora"
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 120 "$root/wordnet.zip" -o wordnet.zip
+          printf '%s  %s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59' wordnet.zip | sha256sum --check
+      - name: Build scoped noun compounds and imaginative design labels
+        run: |
+          python experiments/mnemonic/build_compound_images.py \
+            --base caption-input/caption-packs.json --evidence caption-input/caption-evidence.json \
+            --prior-policy experiments/mnemonic/valency-policy-v1.json --source source-input/corpus-source.json \
+            --scene-policy experiments/mnemonic/scene-compact-policy-v0.json --role-policy experiments/mnemonic/role-capacity-policy-v0.json --caption-policy experiments/mnemonic/caption-policy-v0.json --policy experiments/mnemonic/compound-image-policy-v1.json \
+            --output compound-packs.json --output-evidence compound-evidence.json --audit compound-audit.json > compound-build.json
+          cat compound-build.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-themed-narrative-research
+          path: prior-input
+          run-id: '51938762329'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-compound-image-research
+          path: control-input
+          run-id: '51928233179'
+          github-token: '${{ github.token }}'
+      - name: Compare expanded Compact constructions against frozen control
+        run: |
+          node experiments/mnemonic/benchmark-compact-density.mjs density compound-packs.json prior-input corpus-absurd-valency-compact-image-expanded-wide-v9 control-input/compound-packs.json
+          cp compound-packs.json compound-evidence.json compound-audit.json compound-build.json density/
+          cp caption-input/source-attribution.md caption-input/wordfreq-upstream-attribution.txt density/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-expanded-image-domains-research
+          path: density/
+          if-no-files-found: error
