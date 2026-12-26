@@ -1,0 +1,93 @@
+name: Mnemonic expanded valency research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/expand_valency_capacity.py'
+      - 'experiments/mnemonic/physical-valency-policy-v0.json'
+      - 'experiments/mnemonic/benchmark-expanded-valency.mjs'
+      - 'experiments/mnemonic/pilot-expanded-valency.mjs'
+      - 'tests/python/test_valency_capacity.py'
+      - '.github/workflows/mnemonic-expanded-valency.yml'
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Completed source and pretrained research run with original valency artifacts
+        default: '51912133258'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SOURCE_RUN: "${{ inputs.source_run || '51912133258' }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-source-research
+          path: research-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - name: Install pinned lexical research dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'nltk==3.9.2' 'cmudict==1.1.3' 'wordfreq==3.1.1'
+          python -m unittest discover -s tests/python -p 'test_valency_capacity.py' -v
+      - name: Acquire checksum-pinned WordNet
+        shell: bash
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/bytefables-nltk"
+          mkdir -p "$data/corpora"
+          echo "NLTK_DATA=$data" >> "$GITHUB_ENV"
+          cd "$data/corpora"
+          root="https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora"
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 120 "$root/wordnet.zip" -o wordnet.zip
+          printf '%s  %s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59' wordnet.zip | sha256sum --check
+      - name: Build attested noun and tense expansions
+        run: |
+          python experiments/mnemonic/expand_valency_capacity.py \
+            --base research-input/valency-packs.json --evidence research-input/lexical-evidence.json \
+            --source research-input/corpus-source.json \
+            --prior-policy experiments/mnemonic/valency-policy-v1.json \
+            --physical-policy experiments/mnemonic/physical-valency-policy-v0.json \
+            --output expanded-valency-packs.json --output-evidence expanded-lexical-evidence.json \
+            --audit expanded-valency-audit.json > expanded-valency-build.json
+          cat expanded-valency-build.json
+      - name: Verify original languages and compare exact word ceilings
+        run: |
+          node experiments/mnemonic/benchmark-expanded-valency.mjs research-input/valency-packs.json expanded-valency-packs.json expanded-lexical-evidence.json > expanded-valency-benchmark.json
+          cat expanded-valency-benchmark.json
+      - name: Compare equal-budget original and expanded constructive searches
+        run: node experiments/mnemonic/pilot-expanded-valency.mjs expanded-valency-packs.json expanded-lexical-evidence.json pretrained-input/specialist-ensemble.json expanded-valency-pilot.json
+      - name: Retain source attribution
+        run: |
+          cp research-input/source-attribution.md source-attribution.md
+          cp research-input/wordfreq-upstream-attribution.txt wordfreq-upstream-attribution.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-expanded-valency-research
+          path: |
+            expanded-valency-packs.json
+            expanded-lexical-evidence.json
+            expanded-valency-audit.json
+            expanded-valency-build.json
+            expanded-valency-benchmark.json
+            expanded-valency-pilot.json
+            source-attribution.md
+            wordfreq-upstream-attribution.txt
+          if-no-files-found: error
