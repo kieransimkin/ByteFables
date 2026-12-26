@@ -48,13 +48,13 @@ def fit(rows):
             docs[row["role"]].append(row)
     model = {}
     for role, entries in docs.items():
-        df = Counter(f for row in entries for f in set(row["evidence"]["features"]))
+        df = Counter(f for row in entries for f in sorted(set(row["evidence"]["features"])))
         weights = {f: 1 + math.log((len(entries) + 1) / (n + 1)) for f, n in df.items()}
         sums = defaultdict(Counter)
         supports = Counter()
         for row in entries:
-            fs = set(row["evidence"]["features"])
-            for tag in set(row["tags"]):
+            fs = sorted(set(row["evidence"]["features"]))
+            for tag in sorted(set(row["tags"])):
                 supports[tag] += 1
                 sums[tag].update(fs)
         centroids = {}
@@ -70,7 +70,7 @@ def predict(model, role, evidence, limit=3):
     if role not in model:
         return []
     weights, centroids, supports = model[role]
-    vector = {f: weights[f] for f in set(evidence["features"]) if f in weights}
+    vector = {f: weights[f] for f in sorted(set(evidence["features"])) if f in weights}
     norm = math.sqrt(sum(x*x for x in vector.values()))
     if not norm:
         return []  # Abstain rather than invent a semantic label.

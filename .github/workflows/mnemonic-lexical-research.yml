@@ -1,0 +1,65 @@
+name: Mnemonic lexical research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/**'
+      - 'src/grammar/wordlists/large-v1/**'
+      - 'tests/python/test_mnemonic_lexical.py'
+      - '.github/workflows/mnemonic-lexical-research.yml'
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/**'
+      - 'src/grammar/wordlists/large-v1/**'
+      - 'tests/python/test_mnemonic_lexical.py'
+      - '.github/workflows/mnemonic-lexical-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corpus-qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install research dependencies in isolated CI
+        run: python -m pip install --disable-pip-version-check 'nltk==3.9.2' 'cmudict==1.1.3'
+      - name: Verify frozen pronunciation projection
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests/python -p 'test_mnemonic_lexical.py' -v
+          node experiments/mnemonic/export-vocabulary.mjs | python experiments/mnemonic/pronunciation.py --check experiments/mnemonic/phonetic-v0.json
+      - name: Fetch checksum-pinned public corpora in CI only
+        shell: bash
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/bytefables-nltk"
+          mkdir -p "$data/corpora"
+          echo "NLTK_DATA=$data" >> "$GITHUB_ENV"
+          cd "$data/corpora"
+          curl -fSL --retry 3 https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/wordnet.zip -o wordnet.zip
+          curl -fSL --retry 3 https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/verbnet.zip -o verbnet.zip
+          printf '%s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59  wordnet.zip' '6bc3620a6dc1c50aec46a97e5ddb51e64c015b9f7d37246805c5f8acfd6d172d  verbnet.zip' | sha256sum --check
+      - name: Evaluate real WordNet and VerbNet evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          node experiments/mnemonic/audit-lexicons.mjs --jsonl | python experiments/mnemonic/semantic_lexicon.py > semantic-evaluation.json
+          cat semantic-evaluation.json
+          {
+            echo '### Semantic lexical classifier (review-only)'
+            echo '```json'
+            cat semantic-evaluation.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-semantic-evaluation
+          path: semantic-evaluation.json
+          if-no-files-found: error
