@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.5 — 26 December 2026**  
+**Working research manuscript, revision 0.6 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -184,11 +184,15 @@ The wide mass profile contains 6,045 distinct grammar tokens and has exact full-
 
 The wide mass profile's frozen coherence proxy was .621 compared with .519 for the v4 control, vividness .414 versus .342, familiarity .479 versus .460, and phonetic .884 versus .887. These are generated-sample comparisons, not human assessments. The wider roles-only profile had coherence .629, so there is no monotone improvement from each added language. Both search seeds qualified all 40 expanded founders versus 10 controls. Across 192 proposals per arm, 142 original and 130 expanded offspring qualified; the best retained full-checksum bound was 27 versus 28 in seed 1380928581 and 28 versus 28 in seed 1095193157. An optimal-capacity founder does not necessarily survive multiobjective selection. The grammar count itself is exact; the search comparison is limited to two short runs. No new human ratings were collected.
 
-### 6.1.4 Visual captions as a distinct mnemonic genre (planned experiment)
+### 6.1.4 Visual captions as a distinct mnemonic genre
 
 We separately investigate two-word noun phrases, e.g. "Crimson lanterns.", as visual labels rather than complete sentences. A caption-only finite language has disjoint descriptor classes and explicit noun-domain inventories; a hybrid accepts both captions and the earlier clauses, with disjoint first-token sets. Descriptor categories constrain colour, shape, material, texture, condition, food, animate characteristics and surreal imagery. Start with authored anchors and primary-sense synonyms; a separate ablation adds one-hop adjective similar-to relations. Noun labels may be singular or plural and must satisfy the existing evidence and domain gates. Noun pools are fixed between the caption ablations, and the hybrid excludes descriptor roots conflicting with existing clauses. The exact two-word caption count is the sum of the descriptor-count × noun-count products. This study deliberately trades complete-sentence syntax for visual labels and must not be used to claim a denser sentence-only codec.
 
-The planned benchmark compares unchanged v5 controls, caption-only anchor/similarity profiles and exact hybrid unions at both checksum lengths, with explicit genre labels. It will report full-frame word bounds, exact 24-word capacity, fresh public recovery fixtures and blind caption/scene review tasks. Existing learned sentence scores may be out of distribution and do not validate caption memorability. No new results are claimed until the completed logs are inspected.
+The completed run 51926432837 compared all eight profiles at both checksum lengths, with exact containment, independent capacity counts and synthetic recovery checks. The wide anchor captions provided 2,240,299 distinct two-word phrases, and one-hop expansion increased that to 3,559,682. Neither caption-only variant improved the 32-byte full-checksum ceiling relative to the clause-only control (both required 28 words). Their disjoint hybrid yielded 8,057,965 two-word paths and 275.347053 bits through 24 words. Its full-frame ceilings [26,26,182,187] at [32,33,256,264] bytes improve on the clause-only [27,27,188,194]. Separate 8-bit ceilings are [24,24,180,185]. The familiar hybrid reaches 28 words at 32 checksum bits and 26 at eight. The wide hybrid coherence proxy decreased .621→.578 and vividness .414→.354, whereas familiarity increased .479→.499; these are not human outcomes. The remaining 24-word full-frame deficit is 12.653 bits. The 128 blind review tasks have no collected ratings.
+
+### 6.1.5 Overlapping-prefix union (planned)
+
+Earlier hybrid construction excluded descriptor roots already used in clause syntax. Exact union of the previous deterministic language with new two-word products permits these roots to be shared without double-counting a text. Partition first words by existing destination and membership in the new product groups; for each partition, merge the second-word transitions, enabling acceptance at a two-word prefix while preserving its longer continuations. Shared second-token paths are counted once. Compile the resulting graph independently and verify the original language is contained; all longer length counts must remain unchanged. This permits distinct grammatical analyses to share a surface string without creating different ranks for that same string. The new version has its own rank order. The experiment reclaims caption roots, tests non-primary adjective senses with explicit anchor evidence, and adds constrained manner imperatives. It reports incremental exact capacity after removing overlapping proposals and compares density and frozen proxy scores, not human memorability. Results pending.
 
 ### 6.2 Contextual generalisation
 
@@ -279,5 +283,6 @@ Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706
 | Compact clause syntax and 24-word capacity | [Run 51918096918](https://github.com/kieransimkin/ByteFables/actions/runs/51918096918), commit ba969072566d8d198475c222d4b35acc40d5e97d |
 | Scene-conditioned clauses, past morphology and blind review sample | [Run 51920086467](https://github.com/kieransimkin/ByteFables/actions/runs/51920086467), commit e9f92b247407121e3bc31342b9201b350ab28251 |
 | Agreement-aware roles and sense expansion | [Run 51925711150](https://github.com/kieransimkin/ByteFables/actions/runs/51925711150), PR #25 |
+| Visual caption capacity | [Run 51926432837](https://github.com/kieransimkin/ByteFables/actions/runs/51926432837), PR #26 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.

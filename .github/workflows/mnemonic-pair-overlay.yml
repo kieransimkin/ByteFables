@@ -1,0 +1,113 @@
+name: Mnemonic overlapping-prefix pair research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/build_pair_overlay.py'
+      - 'experiments/mnemonic/role-capacity-policy-v0.json'
+      - 'experiments/mnemonic/benchmark-pair-overlay.mjs'
+      - 'experiments/mnemonic/manner-pair-policy-v0.json'
+      - 'experiments/mnemonic/pair-overlay.mjs'
+      - 'experiments/mnemonic/constructive-search.mjs'
+      - 'experiments/mnemonic/scene-review-cli.mjs'
+      - 'tests/mnemonic-scene-review.test.mjs'
+      - 'experiments/mnemonic/corpus-source-packs.mjs'
+      - 'tests/mnemonic-scene-compact.test.mjs'
+      - 'tests/mnemonic-pair-overlay.test.mjs'
+      - 'tests/python/test_pair_overlay.py'
+      - '.github/workflows/mnemonic-pair-overlay.yml'
+  workflow_dispatch:
+    inputs:
+      caption_run:
+        description: Completed v6 visual caption research run
+        default: '51926432837'
+        required: true
+      source_run:
+        description: Completed original source and pretrained research run
+        default: '51912133258'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CAPTION_RUN: "${{ inputs.caption_run || '51926432837' }}"
+      SOURCE_RUN: "${{ inputs.source_run || '51912133258' }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-caption-capacity-research
+          path: caption-input
+          run-id: '${{ env.CAPTION_RUN }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-source-research
+          path: source-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - name: Test grammar and install pinned lexical dependencies
+        run: |
+          node --test tests/mnemonic-compact-clauses.test.mjs tests/mnemonic-scene-compact.test.mjs tests/mnemonic-scene-review.test.mjs tests/mnemonic-pair-overlay.test.mjs
+          python -m pip install --disable-pip-version-check 'nltk==3.9.2' 'cmudict==1.1.3' 'wordfreq==3.1.1'
+          python -m unittest discover -s tests/python -p 'test_pair_overlay.py' -v
+      - name: Acquire checksum-pinned WordNet
+        shell: bash
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/bytefables-nltk"
+          mkdir -p "$data/corpora"
+          echo "NLTK_DATA=$data" >> "$GITHUB_ENV"
+          cd "$data/corpora"
+          root="https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora"
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 120 "$root/wordnet.zip" -o wordnet.zip
+          printf '%s  %s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59' wordnet.zip | sha256sum --check
+      - name: Build overlapping caption roots and manner pairs
+        run: |
+          python experiments/mnemonic/build_pair_overlay.py \
+            --base caption-input/caption-packs.json --evidence caption-input/caption-evidence.json \
+            --prior-policy experiments/mnemonic/valency-policy-v1.json --source source-input/corpus-source.json \
+            --scene-policy experiments/mnemonic/scene-compact-policy-v0.json --role-policy experiments/mnemonic/role-capacity-policy-v0.json --caption-policy experiments/mnemonic/caption-policy-v0.json --policy experiments/mnemonic/manner-pair-policy-v0.json \
+            --output overlay-packs.json --output-evidence overlay-evidence.json --audit overlay-audit.json > overlay-build.json
+          cat overlay-build.json
+      - name: Compare exact capacities and export blind scene reviews
+        run: |
+          node experiments/mnemonic/benchmark-pair-overlay.mjs caption-input/caption-packs.json overlay-packs.json overlay-evidence.json pretrained-input/specialist-ensemble.json overlay-review.json overlay-review-key.json > overlay-benchmark.json
+          cat overlay-benchmark.json
+      - name: Retain corpus attribution
+        run: |
+          cp caption-input/source-attribution.md source-attribution.md
+          cp caption-input/wordfreq-upstream-attribution.txt wordfreq-upstream-attribution.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-pair-overlay-research
+          path: |
+            overlay-packs.json
+            overlay-evidence.json
+            overlay-audit.json
+            overlay-build.json
+            overlay-benchmark.json
+            overlay-review-key.json
+            source-attribution.md
+            wordfreq-upstream-attribution.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-blind-overlay-review
+          path: overlay-review.json
+          if-no-files-found: error
