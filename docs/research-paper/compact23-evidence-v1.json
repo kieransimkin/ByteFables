@@ -1,0 +1,236 @@
+{
+  "schema": "BFL-compact23-evidence/1",
+  "recordedDate": "2026-12-26",
+  "repository": "kieransimkin/ByteFables",
+  "genomeId": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "payloadBytes": [
+    32,
+    33,
+    256,
+    264
+  ],
+  "canonicalWordCeilings": [
+    23,
+    24,
+    163,
+    168
+  ],
+  "checksumBits": 32,
+  "runs": [
+    {
+      "id": 51981473040,
+      "commit": "156babe75c5042d383a4f167c8669e02e6293e85",
+      "role": "frozen-source",
+      "artifacts": [
+        {
+          "id": 17925775561,
+          "name": "mnemonic-descriptive-pair-research",
+          "sha256": "7bc8e230e013dbe2d7d7dad047360f718fbdab13d152cf82f32c6506142640e4",
+          "bytes": 14353169
+        }
+      ]
+    },
+    {
+      "id": 51983096891,
+      "commit": "ad5e54bb429bc6067c3814d7a4f6dcc78a4bd1cd",
+      "role": "stress",
+      "artifacts": [
+        {
+          "id": 17926158551,
+          "name": "compact23-qualification-summary",
+          "sha256": "d9f9a30bd3c70aa3c55c06748010ecb63305478f176ba23a8752a89ec3a26999",
+          "bytes": 6625
+        },
+        {
+          "id": 17926381275,
+          "name": "compact23-shard-0",
+          "sha256": "5bab5f5e2d5fe52e1d7018eed5c72f730e13588c48f9ac4a53eaeb7eb3386a50",
+          "bytes": 24940
+        },
+        {
+          "id": 17926021353,
+          "name": "compact23-shard-1",
+          "sha256": "3a68ba287106f4750371070824536b25e579019acba080cb5988784a13fc0288",
+          "bytes": 8742
+        },
+        {
+          "id": 17925238834,
+          "name": "compact23-shard-10",
+          "sha256": "772a4e79d39b9b8aa33d5be731c8e8cfb80abc9a8a410ac303dc123c7627e99d",
+          "bytes": 8744
+        },
+        {
+          "id": 17925279604,
+          "name": "compact23-shard-11",
+          "sha256": "e7f4e02ba5b9ddcc7d833ef2812943beca35db72455fcc8fc893c11347cb9294",
+          "bytes": 8752
+        },
+        {
+          "id": 17926226225,
+          "name": "compact23-shard-12",
+          "sha256": "ebbd5c2ec194996b44204dbe400098cf235d237ee3626f613c138297194afebd",
+          "bytes": 8749
+        },
+        {
+          "id": 17926166871,
+          "name": "compact23-shard-13",
+          "sha256": "aed20d2d0096b26a8ae37f65b0b000e0e815e0db39760e88ed1a0bf866bc7bee",
+          "bytes": 8753
+        },
+        {
+          "id": 17926077403,
+          "name": "compact23-shard-14",
+          "sha256": "d0d16fb5b27e25edb52d5ffd0bcb7914eaeb712e9130753517f4cdb19f3161f9",
+          "bytes": 8751
+        },
+        {
+          "id": 17925089170,
+          "name": "compact23-shard-15",
+          "sha256": "0a924672196452ec343a263dbf62314d8b9c6290f2671590c7742a35537b87c6",
+          "bytes": 8747
+        },
+        {
+          "id": 17925642906,
+          "name": "compact23-shard-16",
+          "sha256": "7c0e71ae68441b0c185e94029b0316075ec9d455831e404651731a6f926e7a34",
+          "bytes": 8743
+        },
+        {
+          "id": 17925941964,
+          "name": "compact23-shard-17",
+          "sha256": "5253ecc4d4eeb6cdcb4f2abd7e167ee7efed5c92f45c3c1b373e8759e7ab272a",
+          "bytes": 8753
+        },
+        {
+          "id": 17926491112,
+          "name": "compact23-shard-18",
+          "sha256": "6afdbd9bc8aa29dd35b50ae936e32fde37536e3755dc312a3c8e9b42d2d02a4c",
+          "bytes": 8743
+        },
+        {
+          "id": 17926705600,
+          "name": "compact23-shard-19",
+          "sha256": "f3a751eb5a9b2cb2ccb57b07a23da17ec3a55bff50e8f62bf1ad569673ffbbb7",
+          "bytes": 8747
+        },
+        {
+          "id": 17925961834,
+          "name": "compact23-shard-2",
+          "sha256": "82d4aecd672b0b68dee5729de7d97d0fbcd2e49d4d85212914db814047fb450a",
+          "bytes": 8746
+        },
+        {
+          "id": 17926430742,
+          "name": "compact23-shard-3",
+          "sha256": "26477d56d71bb24bf9b0a0bfc1939db604a355159b44f72a6bbe96df21b21692",
+          "bytes": 8750
+        },
+        {
+          "id": 17925558532,
+          "name": "compact23-shard-4",
+          "sha256": "016a64a5912e0aae80e5eb7ef7e99b9328f5a7f302ae88965052339791e21c22",
+          "bytes": 8751
+        },
+        {
+          "id": 17925582991,
+          "name": "compact23-shard-5",
+          "sha256": "527685eb7fa92c6b1e05755352ab7e08c325e9431a5d30166e912f17e20e3513",
+          "bytes": 8745
+        },
+        {
+          "id": 17925008761,
+          "name": "compact23-shard-6",
+          "sha256": "7018b1fae997969764fc0cad492845ab301ea8c9e6e8e9f0c71d72ff6653bd8a",
+          "bytes": 8749
+        },
+        {
+          "id": 17925791859,
+          "name": "compact23-shard-7",
+          "sha256": "4ddcbc029fd9cea32a675fe99cad0d61bdfed53902df07cd0cd16af33ec11e61",
+          "bytes": 8747
+        },
+        {
+          "id": 17925997803,
+          "name": "compact23-shard-8",
+          "sha256": "100dc502b8e289f30503f8087510fbb075e33583c3139d790ccc6324795c8668",
+          "bytes": 8745
+        },
+        {
+          "id": 17925188658,
+          "name": "compact23-shard-9",
+          "sha256": "4abb2e6b57af9a5e356e4cade2364a78b08cc66b92982ce4bba001b6a17460c3",
+          "bytes": 8751
+        }
+      ]
+    },
+    {
+      "id": 51983965970,
+      "commit": "2759c7a9794a6638e2d8fb71b61a738f96f4b0de",
+      "role": "interoperability",
+      "artifacts": [
+        {
+          "id": 17926770189,
+          "name": "compact23-interoperability",
+          "sha256": "8f9c256cecc08e8c4295c3c4e0ed194c652c3b48f8983dc6316362d1c8ce54be",
+          "bytes": 578624
+        }
+      ]
+    },
+    {
+      "id": 51984946271,
+      "commit": "77bb346b64c7b4e25866cce7c3c704059f483d37",
+      "role": "negative",
+      "artifacts": [
+        {
+          "id": 17926522466,
+          "name": "compact23-negative-qualification",
+          "sha256": "7ec669f686b2e37926dd7300f0f60dcd7b943d86f57836f7dae75c33df97ddbc",
+          "bytes": 363850
+        }
+      ]
+    }
+  ],
+  "observations": {
+    "stress": {
+      "primary": 1000000,
+      "other": 6000,
+      "boundary": 16,
+      "bitFlips": 4680,
+      "unique": 1010412,
+      "ambiguous": 284,
+      "mutations": 120000,
+      "acceptedWrong": 0,
+      "acceptedSame": 0,
+      "goldenSha256": "b32aeb8dfa50f4e7fb60ce5be26ebbd8ab8911eef958114df689c644081c0f86"
+    },
+    "interoperability": {
+      "vectors": 1040,
+      "unique": 1040,
+      "ambiguous": 0,
+      "vectorsSha256": "f8af9db823926a02d079c521d5b6fa385c66071892bc9502f58b47c5bda46f3c"
+    },
+    "negative": {
+      "strictRejected": 832,
+      "flatCounts": {
+        "unique": 768,
+        "ambiguous": 0,
+        "invalid": 64,
+        "accepted": 192
+      },
+      "alternatePayloadWitnesses": 4,
+      "vectorsSha256": "31740f380964630d3c801368b9ca05657aff8497c1f62fe6028915796250c720"
+    },
+    "recallSmoke": {
+      "run": 51984467779,
+      "commit": "a4459f6939ab9ec66920721b71d855225e3498fb",
+      "status": "passed",
+      "humanObservations": 0
+    }
+  },
+  "limits": [
+    "Public synthetic data only",
+    "Human recall and external security review not qualified",
+    "Ambiguous word-only stories require canonical punctuation",
+    "Artifact digests identify original CI ZIP bytes; they are not signatures"
+  ]
+}

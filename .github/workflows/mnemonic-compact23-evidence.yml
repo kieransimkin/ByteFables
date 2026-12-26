@@ -1,0 +1,44 @@
+name: Frozen Compact23 evidence archive
+on:
+  push:
+    paths:
+      - 'docs/research-paper/compact23-evidence-v1.json'
+      - 'experiments/mnemonic/compact23_evidence.py'
+      - '.github/workflows/mnemonic-compact23-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Retrieve pinned original artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p originals evidence
+          manifest=docs/research-paper/compact23-evidence-v1.json
+          python experiments/mnemonic/compact23_evidence.py list "$manifest" > artifact-ids.txt
+          while IFS= read -r id; do
+            curl --fail --silent --show-error --location --retry 3 --max-time 120 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" \
+              -o "originals/$id.zip"
+          done < artifact-ids.txt
+          python experiments/mnemonic/compact23_evidence.py build "$manifest" originals evidence/compact23-evidence-v1.zip
+          python experiments/mnemonic/compact23_evidence.py verify "$manifest" evidence/compact23-evidence-v1.zip | tee evidence/verification.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-evidence-v1
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
