@@ -97,6 +97,7 @@ function prepareObservedData(key,summary){
  const totals=Object.fromEntries(CODECS.map(codec=>[codec,{
   assigned:people.reduce((n,p)=>n+p.assigned[codec],0),
   observed:people.reduce((n,p)=>n+p.observed[codec].length,0),
+  missing:people.reduce((n,p)=>n+p.assigned[codec]-p.observed[codec].length,0),
   successes:people.reduce((n,p)=>n+p.observed[codec].reduce((a,b)=>a+b,0),0)
  }]));
  for(const codec of CODECS)assert.ok(totals[codec].observed>0,
