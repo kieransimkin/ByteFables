@@ -53,6 +53,8 @@ This preserves the within-participant pairing and avoids pseudoreplication from 
 
 A complete-case participant-paired estimator, which excludes a participant if any of their S items is missing, is simulated as a comparator. It is not the preferred analysis because the probability of a fully observed session decreases as S increases.
 
+A second sensitivity estimator computes a conservative worst-case bound: missing Compact23 items are scored as failures, missing Control24 items as successes, and a participant lost to attrition is assigned the same adverse bound. This is not the expected outcome or preferred primary estimator; it shows how much evidence remains if no assumption about missing outcomes can be trusted. The available-item estimator must not be used as confirmatory evidence unless the missingness assumptions are defensible.
+
 ## Simulation assumptions
 
 The simulation uses binary exact-word recall outcomes and makes all assumptions explicit:
@@ -87,4 +89,4 @@ The fatigue terms are deliberately synthetic sensitivity assumptions. The positi
     node --test tests/mnemonic-compact23-recall-expanded.test.mjs
     node experiments/mnemonic/compact23-recall-expanded.mjs --replications 1500 --seed 20261228 --out recall-expanded-sensitivity.json
 
-The output is synthetic design-planning evidence only, not a human result or final sample-size justification.
+The output is synthetic design-planning evidence only, not a human result or final sample-size justification. To stress-test missingness, run `node experiments/mnemonic/compact23-recall-expanded.mjs --missingness --replications 1000 --seed 20261229 --out recall-missingness-sensitivity.json`. This compares MCAR, failure-dependent missingness and Compact23-dependent missingness at the non-inferiority boundary and under no recall loss, reporting the complete-case, available-item and worst-case estimators.
