@@ -68,3 +68,23 @@ That final quantity is an exploratory grid lookup, not a confidence-certified re
 
     node --test tests/mnemonic-compact23-recall-design-envelope.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs
     node experiments/mnemonic/compact23-recall-design-envelope.mjs --replications 1000 --seed 20261231 --out recall-design-envelope.json
+
+
+## Completed available-item envelope (26 December 2026)
+
+The 1,000-replication CI envelope completed successfully in [workflow run 52011684017](https://github.com/kieransimkin/ByteFables/actions/runs/52011684017), from source commit \`5a3363fe2ff8b5189ba634a53ac09d574e14021c\`. The \`compact23-recall-design-envelope\` artifact (17937192208) was downloaded and inspected. The following figures are for 48 content cohorts / 384 planned participants, a 10-point margin and a true -5-point difference.
+
+| Candidate design / missingness | Boundary false non-inferiority | Interior power |
+|---|---:|---:|
+| 12-story bank, 6 per participant; MCAR | 4.4% (95% MC interval 3.1–5.7%) | 74.4% (71.7–77.1%) |
+| 8-story bank, 8 per participant; MCAR | 5.9% (4.4–7.4%) | 80.5% (78.0–83.0%) |
+| 8-story bank, 8 per participant; codec-dependent MAR | 4.2% (3.0–5.4%) | 81.9% (79.5–84.3%) |
+| 8-story bank, 8 per participant; equal failure-dependent MNAR | 6.7% (5.2–8.2%) | 81.5% (79.1–83.9%) |
+| 8-story bank, 8 per participant; differential failure-dependent MNAR | 97.6% (96.7–98.5%) | 100% apparent declaration rate; invalid under severe boundary failure |
+| 16-story bank, 8 per participant; MCAR | 4.5% (3.2–5.8%) | 83.9% (81.6–86.2%) |
+
+The grid's first tested point satisfying the *point-estimate* criteria of boundary false-declaration rate at most 5% and interior power at least 80% was 80 cohorts for the 8×8 MCAR case, 48 cohorts for 8×8 codec-dependent MAR, and 48 cohorts for 16×8 MCAR. These are grid observations, not confidence-certified sample-size recommendations. No tested cohort count met both point criteria under equal or differential failure-dependent MNAR.
+
+Most importantly, increasing sample size did not repair differential-MNAR bias. For the 8×8 design at the 10-point boundary, the available-item estimator's false non-inferiority declaration rate rose from 81.0% at 24 cohorts to 89.4% at 32, 97.6% at 48 and 99.9% at 96. The nominally impressive power under this mechanism is meaningless because the estimator is severely miscalibrated. More data made the biased conclusion more certain.
+
+These results are synthetic and conditional on the stated DGP. They do not establish real-world missingness prevalence or justify the margin. The available-item estimator remains a candidate primary estimand only under defensible missing-at-random assumptions; the all-assigned pattern-mixture analysis is a separate sensitivity estimand and is calibrated separately.
