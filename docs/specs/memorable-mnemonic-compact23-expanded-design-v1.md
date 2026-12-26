@@ -49,7 +49,7 @@ The primary simulated estimator is a participant-paired available-item contrast:
 4. Average participant contrasts within each content cohort.
 5. Treat the content cohort, not each story response, as the independent unit for inference. Across cohorts, calculate a one-sided 95% Student-t lower confidence bound. Non-inferiority at margin M is concluded only when that bound is greater than -M.
 
-This preserves the within-participant pairing and avoids pseudoreplication from treating repeated story responses as independent volunteers. The balanced story/codec/position schedule cancels story and position main effects in the complete data. The paired estimator uses available responses under the simulation's missing-completely-at-random assumption. It is not robust to missingness that depends on recall success or codec; that needs a separate sensitivity analysis before preregistration.
+This preserves the within-participant pairing and avoids pseudoreplication from treating repeated story responses as independent volunteers. The balanced story/codec/position schedule cancels story and position main effects in the complete data. The primary design grid uses missing-completely-at-random item missingness. The separate stress grid also tests codec-dependent missingness that is independent of correctness, and outcome-dependent missingness. The available-item estimator is not robust to missingness that depends on unobserved recall success; that needs a prespecified sensitivity analysis before preregistration.
 
 A complete-case participant-paired estimator, which excludes a participant if any of their S items is missing, is simulated as a comparator. It is not the preferred analysis because the probability of a fully observed session decreases as S increases.
 
