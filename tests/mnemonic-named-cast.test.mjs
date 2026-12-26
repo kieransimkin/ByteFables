@@ -120,3 +120,28 @@ test('flexible arity accepts one or two actions or objects without ambiguous ran
  }
  assert.throws(()=>namedResources(policy,{flexible:true}));
 });
+
+test('adaptive ordering encodes both actors in each pair without a fixed first actor',()=>{
+ const opening='Carlos the bat greeted snail. Go faster snail rescued carlos. ';
+ const a='Carlos chased moths. Snail carried lanterns.';
+ const b='Snail carried lanterns. Carlos chased moths.';
+ const o={reciprocalOpening:true,adaptiveOrder:true};
+ const v=namedCastValidator(policy,o);
+ assert.ok(v(opening+a));assert.ok(v(opening+b));assert.ok(v(opening+a+' '+b));
+ assert.ok(!v(opening+b.replace('Carlos chased','Snail chased')));
+ assert.ok(!v(opening+'Snail carried lanterns.'));
+ assert.ok(!namedCastValidator(policy,{reciprocalOpening:true})(opening+b));
+ assert.throws(()=>namedResources(policy,{adaptiveOrder:true}));
+ for(const aliases of [true,false])for(const compound of [true,false]){
+  const opts={...o,aliases,compound,flexible:compound};
+  const g=makeNamedCastSeed(policy,opts),c=compileGenome(g),cert=verifyConstruction(g);
+  assert.equal(cert.status,'construction-verified',JSON.stringify(cert));assert.equal(cert.checksumBits,32);
+  assert.ok(exactNamedReference(g,policy,opts));
+  for(const x of syntheticFixtures(0)){
+   const s=c.run('encode',[x]).value;assert.equal(s.tag,'some');
+   assert.ok(namedCastValidator(policy,opts)(s.value));
+   assert.deepEqual(c.run('decode',[s.value]).value,{tag:'some',value:x});
+   assert.equal(restoreNamedCast(displayNamedCast(s.value)),s.value);
+  }
+ }
+});
