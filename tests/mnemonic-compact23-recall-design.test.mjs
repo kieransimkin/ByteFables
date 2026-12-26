@@ -66,4 +66,10 @@ test('committed sensitivity result ledgers are typed, reproducible and explicitl
  assert.equal(extended.scenarios.length,2);
  for(const scenario of extended.scenarios)assert.deepEqual(scenario.rows.map(x=>x.cohorts),[32,48,64,96,128]);
  assert.ok(full.warning.includes('Synthetic assumptions only'));
+ const noLoss=full.cohortRows.find(x=>x.baseRate===0.6&&x.trueDifference===0).rows.find(x=>x.cohorts===24);
+ assert.ok(Math.abs(noLoss.power[1]-0.7913)<0.00001);
+ const boundary=full.cohortRows.find(x=>x.baseRate===0.6&&x.trueDifference===-0.1).rows.find(x=>x.cohorts===32);
+ assert.ok(Math.abs(boundary.power[1]-0.045)<0.00001);
+ const extendedRow=extended.scenarios.find(x=>x.trueDifference===-0.05).rows.find(x=>x.cohorts===96);
+ assert.ok(Math.abs(extendedRow.power-0.8243)<0.00001);
 });
