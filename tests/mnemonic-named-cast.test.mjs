@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {makeNamedCastSeed,namedCastValidator,displayNamedCast,restoreNamedCast,namedCastDiagnostics,exactNamedReference,namedResources} from '../experiments/mnemonic/named-cast.mjs';
+import {compileGenome,syntheticFixtures,validateCandidate} from '../experiments/mnemonic/functional-genome.mjs';
+import {verifyConstruction} from '../experiments/mnemonic/functional-certificate.mjs';
+const policy=JSON.parse(readFileSync(new URL('../experiments/mnemonic/named-cast-policy-v0.json',import.meta.url)));
+test('both named characters and mandatory mutual actions occur in every accepted path',()=>{
+ for(const aliases of [true,false]){
+  const v=namedCastValidator(policy,{aliases}),c=aliases?'Carlos':'Carlos the bat',s=aliases?'Snail':'Go faster snail';
+  const story='Carlos the bat chased moths. Go faster snail carried lanterns. '+c+' greeted snail. '+s+' rescued carlos.';
+  assert.ok(v(story));assert.ok(!v(story.replace('greeted snail','greeted carlos')));
+  assert.ok(!v(story.replace('Go faster snail carried lanterns. ','')));
+  assert.ok(!v(story.slice(0,story.lastIndexOf('. ')+1)));
+  assert.deepEqual(namedCastDiagnostics(story,policy,{aliases}),{scenes:4,carlosScenes:2,snailScenes:2,mandatoryCrossCharacterActions:2,distinctActors:2,duplicateClauseFraction:0});
+ }
+});
+test('named display spelling is reversible without changing canonical decoder',()=>{
+ const s='Carlos the bat chased moths. Go faster snail carried lanterns.';
+ const d=displayNamedCast(s);assert.equal(d,'Carlos the bat chased moths. Go-faster Snail carried lanterns.');
+ assert.equal(restoreNamedCast(d),s);assert.equal(restoreNamedCast(s),null);
+ assert.equal(restoreNamedCast(d.replace('Go-faster','Go--faster')),null);
+});
+test('authored named-cast exact-length construction certifies and roundtrips all widths',()=>{
+ const g=makeNamedCastSeed(policy),c=compileGenome(g),cert=verifyConstruction(g);
+ assert.equal(cert.status,'construction-verified',JSON.stringify(cert));
+ assert.equal(cert.checksumBits,32);assert.ok(exactNamedReference(g,policy));
+ for(const x of syntheticFixtures(0)){
+  const t=c.run('encode',[x]).value;assert.equal(t.tag,'some');
+  assert.ok(namedCastValidator(policy)(t.value));assert.equal(restoreNamedCast(displayNamedCast(t.value)),t.value);
+  assert.deepEqual(c.run('decode',[t.value]).value,{tag:'some',value:x});
+  assert.equal(c.run('decode',[displayNamedCast(t.value)]).value.tag,'none');
+ }
+});

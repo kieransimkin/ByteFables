@@ -1,0 +1,90 @@
+// An explicitly authored fictional reference language. Names are fixed
+// world-building, not a claim of corpus-derived valency or encoded entropy.
+import {compileCountedGrammar} from './counted-grammar.mjs';
+import {compileGenome,canonicalSentence} from './functional-genome.mjs';
+import {makeSeed} from './functional-seeds.mjs';
+import {makeFixedSeed} from './functional-founders.mjs';
+import {canonicalJSON} from './functional-ir.mjs';
+const word=w=>typeof w==='string'&&/^[a-z]{1,64}$/.test(w);
+function words(xs){
+ if(!Array.isArray(xs)||!xs.length||xs.length>6000||xs.some(w=>!word(w))||new Set(xs).size!==xs.length)throw Error('Invalid named cast vocabulary');
+ return [...xs];
+}
+function validatePolicy(p){
+ if(p?.schema!=='BFL-named-cast-policy/0'||!Array.isArray(p.characters)||p.characters.length!==2||p.characters[0].id!=='carlos'||p.characters[1].id!=='snail'||!Array.isArray(p.groups)||!p.groups.length||p.groups.length>16)throw Error('Invalid named cast policy');
+ if(p.characters[0].name.join(' ')!=='carlos the bat'||p.characters[1].name.join(' ')!=='go faster snail'||p.characters[0].alias.join(' ')!=='carlos'||p.characters[1].alias.join(' ')!=='snail')throw Error('Named cast identity changed');
+ for(const x of p.characters){words(x.name);words(x.alias);}
+ const seen=new Set();
+ for(const g of p.groups){words(g.objects);for(const v of words(g.verbs)){if(seen.has(v))throw Error('Overlapping action verbs');seen.add(v);}}
+ words(p.modifiers);words(p.interactionVerbs);words(p.interactionAdverbs);
+}
+function graph(prefix,p,interaction=null){
+ const nodes={root:{accept:false,edges:[]},end:{accept:true,edges:[]}};
+ function node(id){nodes[id]={accept:false,edges:[]};return id;}
+ function edge(from,ws,to){nodes[from].edges.push({words:[...ws],to});}
+ let at='root';
+ for(const [i,w] of prefix.entries()){const next=node('name'+i);edge(at,[w],next);at=next;}
+ if(interaction){
+  const action=node('interaction'),target=node('interaction-target');
+  edge(at,p.interactionVerbs,action);
+  edge(action,[interaction],'end');
+  edge(action,p.interactionAdverbs,target);edge(target,[interaction],'end');
+ }else for(const [i,g] of p.groups.entries()){
+  const a=node('action'+i),z=node('target'+i);
+  edge(at,g.verbs,a);edge(a,g.objects,'end');
+  edge(a,p.modifiers,z);edge(z,g.objects,'end');
+ }
+ const result={start:'root',nodes};compileCountedGrammar('named-cast',result);return result;
+}
+export function namedResources(policy,{aliases=true}={}){
+ validatePolicy(policy);if(typeof aliases!=='boolean')throw Error('Invalid aliases option');
+ const [c,s]=policy.characters,cn=aliases?c.alias:c.name,sn=aliases?s.alias:s.name;
+ const sentences=[
+  {id:'carlos-intro',graph:graph(c.name,policy)},{id:'snail-intro',graph:graph(s.name,policy)},
+  {id:'carlos-interaction',graph:graph(cn,policy,'snail')},{id:'snail-interaction',graph:graph(sn,policy,'carlos')},
+  {id:'carlos-scene',graph:graph(cn,policy)},{id:'snail-scene',graph:graph(sn,policy)}
+ ];
+ // First both named introductions, then one direct interaction each,
+ // followed by alternating character-led action scenes. Only complete
+ // pairs are accepted. No hidden metadata or optional free text.
+ const states=sentences.map((s,i)=>({accept:i===4,edges:[{grammar:s.id,to:i===5?4:i+1,maxWords:6}]}));
+ return {sentences,stories:[{id:'story',states}]};
+}
+export function makeNamedCastSeed(policy,{aliases=true,placement='suffix',multiplier=1}={}){
+ const source={...makeSeed(),resources:namedResources(policy,{aliases})};
+ return makeFixedSeed({source,checkBytes:4,placement,multiplier,spread:true});
+}
+export function namedCastValidator(policy,options={}){
+ const resources=namedResources(policy,options),machine=resources.stories[0].states;
+ const grammars=new Map(resources.sentences.map(s=>[s.id,compileCountedGrammar(s.id,s.graph)]));
+ return text=>{
+  if(!canonicalSentence(text))return false;
+  const clauses=text.slice(0,-1).toLowerCase().split('. ');
+  let state=0;
+  for(const clause of clauses){
+   const tokens=clause.split(' '),e=machine[state].edges[0],r=grammars.get(e.grammar).rows.find(r=>r.words===tokens.length);
+   if(!r||tokens.length>e.maxWords||r.rankWords(tokens)===null)return false;
+   state=e.to;
+  }
+  return machine[state].accept;
+ };
+}
+// Separate presentation spelling, reversible and limited to full-name
+// clause prefixes. Canonical text still obeys the original ASCII grammar.
+export function displayNamedCast(text){
+ if(!canonicalSentence(text))throw Error('Invalid canonical named story');
+ return text.split('. ').map(s=>s.startsWith('Go faster snail ')?s.replace('Go faster snail ','Go-faster Snail '):s).join('. ');
+}
+export function restoreNamedCast(text){
+ if(typeof text!=='string'||text.length>65536)return null;
+ const restored=text.split('. ').map(s=>s.startsWith('Go-faster Snail ')?s.replace('Go-faster Snail ','Go faster snail '):s).join('. ');
+ return canonicalSentence(restored)&&displayNamedCast(restored)===text?restored:null;
+}
+export function namedCastDiagnostics(text,policy,options={}){
+ if(!namedCastValidator(policy,options)(text))throw Error('Story outside authored cast language');
+ const clauses=text.slice(0,-1).split('. '),n=clauses.length;
+ return {scenes:n,carlosScenes:n/2,snailScenes:n/2,mandatoryCrossCharacterActions:2,distinctActors:2,duplicateClauseFraction:1-new Set(clauses).size/n};
+}
+export function exactNamedReference(genome,policy,options={}){
+ return canonicalJSON(genome.resources)===canonicalJSON(namedResources(policy,options));
+}
