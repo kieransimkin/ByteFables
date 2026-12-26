@@ -8,6 +8,7 @@ on:
       - 'experiments/mnemonic/compact23-recall-design-envelope.mjs'
       - 'experiments/mnemonic/compact23-recall-tipping.mjs'
       - 'experiments/mnemonic/compact23-recall-tipping-calibration.mjs'
+      - 'experiments/mnemonic/compact23-recall-mi-sample-size-envelope.mjs'
       - 'experiments/mnemonic/compact23-recall-blocks.mjs'
       - 'experiments/mnemonic/compact23-recall-expanded-study.mjs'
       - 'experiments/mnemonic/compact23-recall-allocate.mjs'
@@ -17,6 +18,7 @@ on:
       - 'tests/mnemonic-compact23-recall-design-envelope.test.mjs'
       - 'tests/mnemonic-compact23-recall-tipping.test.mjs'
       - 'tests/mnemonic-compact23-recall-tipping-calibration.test.mjs'
+      - 'tests/mnemonic-compact23-recall-mi-sample-size-envelope.test.mjs'
       - 'tests/mnemonic-compact23-recall-expanded-study.test.mjs'
       - 'tests/mnemonic-compact23-recall-allocate.test.mjs'
       - 'docs/specs/memorable-mnemonic-compact23-recall-power-v1.md'
@@ -24,6 +26,7 @@ on:
       - 'docs/specs/memorable-mnemonic-compact23-sample-size-envelope-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-missingness-tipping-point-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-tipping-calibration-v1.md'
+      - 'docs/specs/memorable-mnemonic-compact23-mi-sample-size-envelope-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-preregistration-draft-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-participant-information-draft-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-consent-draft-v1.md'
@@ -43,13 +46,13 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs tests/mnemonic-compact23-recall-tipping.test.mjs tests/mnemonic-compact23-recall-expanded-study.test.mjs tests/mnemonic-compact23-recall-allocate.test.mjs tests/mnemonic-compact23-recall-tipping-calibration.test.mjs
+      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs tests/mnemonic-compact23-recall-tipping.test.mjs tests/mnemonic-compact23-recall-expanded-study.test.mjs tests/mnemonic-compact23-recall-allocate.test.mjs tests/mnemonic-compact23-recall-tipping-calibration.test.mjs tests/mnemonic-compact23-recall-mi-sample-size-envelope.test.mjs
       - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 200 --seed 20261226 --out recall-design-smoke.json
       - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 100 --seed 20261228 --out recall-expanded-smoke.json
       - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 1500 --seed 20261228 --out recall-expanded-sensitivity.json
@@ -143,6 +146,13 @@ jobs:
         with:
           name: compact23-recall-design-envelope
           path: recall-design-envelope.json
+          if-no-files-found: error
+          retention-days: 90
+      - run: node experiments/mnemonic/compact23-recall-mi-sample-size-envelope.mjs --replications 100 --imputations 20 --seed 20261231 --out recall-mi-sample-size-envelope.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-recall-mi-sample-size-envelope
+          path: recall-mi-sample-size-envelope.json
           if-no-files-found: error
           retention-days: 90
       # Do not upload the learning packets, allocation manifest, or researcher-only key.

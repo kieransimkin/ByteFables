@@ -10,7 +10,7 @@ import {analyzeRecallTippingPoint,analyzeRecallTippingPointCell} from './compact
 const CODECS=['compact23','control24'];
 const DESIGN={schema:'BFL-compact23-balanced-incomplete-block/1',itemCount:8,itemsPerParticipant:8,
  participantsPerCohort:8,appearancesPerItemPerCodec:4,studySecondsPerItem:120,plannedMinutesPerParticipant:16};
-const DEFAULT_SCENARIOS=[
+export const DEFAULT_SCENARIOS=[
  {id:'mcar',label:'MCAR item missingness and random participant attrition',mechanism:'MAR',
   attrition:0.15,ineligible:0.05,itemMissing:0.02,failureIncrement:{compact23:0,control24:0},
   codecIncrement:{compact23:0,control24:0},lowAbilityAttrition:0},
