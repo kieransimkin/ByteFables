@@ -10,8 +10,8 @@ import { trainQuality } from './quality-model.mjs';
 import { trainPreferences } from './quality-preferences.mjs';
 import { trainDefaultQuality } from './quality-fitness.mjs';
 import { engineFingerprint,loadCheckpoint,saveCheckpoint,atomicWriteJSON } from './evolution-checkpoint.mjs';
-const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--workers 4] [--labels labels.json] [--preferences votes.json] [--semantic-embeddings embeddings.json] [--lexical-evidence evidence.json] [--corpus-packs packs.json] [--report result.json] [--require-construction] [--language-policy reference|valency|open]';
-const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','workers','labels','preferences','semantic-embeddings','lexical-evidence','corpus-packs','report','language-policy']),bools=new Set(['resume','require-construction']);
+const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--workers 4] [--labels labels.json] [--preferences votes.json] [--semantic-embeddings embeddings.json] [--contextual-model context.json] [--lexical-evidence evidence.json] [--corpus-packs packs.json] [--report result.json] [--require-construction] [--language-policy reference|valency|open]';
+const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','workers','labels','preferences','semantic-embeddings','contextual-model','lexical-evidence','corpus-packs','report','language-policy']),bools=new Set(['resume','require-construction']);
 for(let i=2;i<process.argv.length;i++){
  const token=process.argv[i];if(token==='--help'){console.log(usage);process.exit(0);}
  if(!token.startsWith('--'))throw Error(usage);
@@ -43,6 +43,7 @@ if(opts.labels||opts.preferences||opts['semantic-embeddings']){
 // They do not participate in ordinal/pairwise training or decoder execution.
 if(opts['lexical-evidence'])training.model.lexicalEvidence=JSON.parse(readFileSync(opts['lexical-evidence'],'utf8'));
 if(opts['corpus-packs'])training.model.corpusPacks=JSON.parse(readFileSync(opts['corpus-packs'],'utf8'));
+if(opts['contextual-model'])training.model.contextual=JSON.parse(readFileSync(opts['contextual-model'],'utf8'));
 const fingerprint=engineFingerprint();
 let session;
 if(opts.resume){

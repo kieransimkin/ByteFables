@@ -21,6 +21,10 @@ on:
       - 'experiments/mnemonic/build_valency_packs.py'
       - 'experiments/mnemonic/valency-policy-v1.json'
       - 'experiments/mnemonic/compare-valency-packs.mjs'
+      - 'experiments/mnemonic/prepare_contextual_data.py'
+      - 'experiments/mnemonic/contextual-reward.mjs'
+      - 'experiments/mnemonic/train-contextual-reward.mjs'
+      - 'experiments/mnemonic/pilot-contextual-evolution.mjs'
       - '.github/workflows/mnemonic-source-research.yml'
   workflow_dispatch:
 permissions:
@@ -119,6 +123,16 @@ jobs:
           cat valency-evaluation.json
       - name: Run valency-only evolutionary experiments
         run: node experiments/mnemonic/pilot-corpus-objectives.mjs valency-packs.json lexical-evidence.json valency-pilot.json
+      - name: Train contextual verb-target reward and evaluate held-out lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          python experiments/mnemonic/prepare_contextual_data.py --packs valency-packs.json --contrasts valency-contrasts.jsonl --dataset contextual-contrasts.json --vectors contextual-vectors.json > contextual-source.json
+          cat contextual-source.json
+          node experiments/mnemonic/train-contextual-reward.mjs contextual-contrasts.json contextual-vectors.json contextual-model.json > contextual-evaluation.json
+          cat contextual-evaluation.json
+      - name: Compare contextual and baseline evolutionary selection
+        run: node experiments/mnemonic/pilot-contextual-evolution.mjs valency-packs.json lexical-evidence.json contextual-model.json contextual-pilot.json
       - name: Record research source attribution
         run: |
           cp docs/specs/memorable-mnemonic-source-research-v0.md source-attribution.md
@@ -149,4 +163,10 @@ jobs:
             valency-evaluation.json
             valency-contrasts.jsonl
             valency-pilot.json
+            contextual-contrasts.json
+            contextual-vectors.json
+            contextual-model.json
+            contextual-evaluation.json
+            contextual-source.json
+            contextual-pilot.json
           if-no-files-found: error

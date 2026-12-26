@@ -11,6 +11,7 @@ import { trainDefaultQuality, scoreGenomeQuality } from './quality-fitness.mjs';
 import { OBJECTIVES } from './quality-model.mjs';
 import { LEXICAL_OBJECTIVES,validateLexicalEvidence } from './lexical-fitness.mjs';
 import { corpusFounders } from './corpus-source-packs.mjs';
+import { validateContextualModel } from './contextual-reward.mjs';
 import { evaluateGenome } from './candidate-evaluation.mjs';
 import { LANGUAGE_POLICIES, mutateReferenceLanguage } from './grammar-language-policy.mjs';
 export function randomSource(seed){
@@ -128,6 +129,8 @@ export function createEvolutionSession(options={}){
  const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction,languagePolicy}=config;
  const training=copy(options.qualityTraining??trainDefaultQuality()),modelDigest=digest(JSON.stringify(training.model));
  const table=training.model.lexicalEvidence??null,pack=training.model.corpusPacks??null;
+ if(goals.includes('compatibility')&&!training.model.contextual)throw Error('Compatibility objective requires --contextual-model');
+ if(training.model.contextual)validateContextualModel(training.model.contextual);
  if(goals.some(k=>LEXICAL_OBJECTIVES.includes(k))&&!table)throw Error('Lexical objectives require --lexical-evidence');
  if(table)validateLexicalEvidence(table);
  if(goals.includes('sensory')&&!Object.values(table.words).some(r=>r.sensory!==null))throw Error('Sensory objective requires actual sensory evidence');
