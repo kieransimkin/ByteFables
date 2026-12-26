@@ -81,7 +81,7 @@ function validateDesign(design){
  }
  for(const counts of byItemCodec)assert.deepEqual(counts,[appearancesPerCodec,appearancesPerCodec]);
  for(const counts of byPositionCodec)assert.deepEqual(counts,[4,4]);
- for(const cells of byItemPosition)for(const counts of cells)assert.ok(counts[0]===counts[1]);
+ for(const cells of byItemPosition)for(const counts of cells){assert.ok(counts[0]===counts[1]);assert.ok(counts[0]===0||counts[0]===1);}
  return {participantsPerCohort:8,appearancesPerItemPerCodec:appearancesPerCodec,
   plannedExposures:8*itemsPerParticipant};
 }
