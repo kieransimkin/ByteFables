@@ -8,7 +8,8 @@ export function constructiveCatalogue(pack){
  const variants=constructionVariants(),rows=[];
  for(const founder of corpusFounders(pack)){
   for(const variant of variants){
-   for(const cap of (variant.id==='local-spread'?[3,5]:[5])){
+   const compact=pack.profiles.find(p=>p.id===founder.id)?.syntax==='compact-v1',max=compact?6:5;
+   for(const cap of (variant.id==='local-spread'?[compact?2:3,max]:[max])){
     rows.push({id:founder.id+'-'+variant.id+'-'+cap,family:variant.family,mode:founder.mode,genes:null,build(){
      const g=founder.build();
      for(const story of g.resources.stories)for(const state of story.states)for(const edge of state.edges)edge.maxWords=cap;
@@ -42,6 +43,6 @@ export function pruneWordRanks(genome,rand){
 }
 export function changeWordBudget(genome,rand){
  const out=copy(genome),edges=out.resources.stories.flatMap(s=>s.states.flatMap(state=>state.edges));
- if(edges.length)edges[rand(edges.length)].maxWords=3+rand(3);
+ if(edges.length){const edge=edges[rand(edges.length)],compact=edge.grammar.includes('-compact-');edge.maxWords=compact?2+rand(5):3+rand(3);}
  return out;
 }

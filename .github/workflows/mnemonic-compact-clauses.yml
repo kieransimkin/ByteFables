@@ -1,0 +1,104 @@
+name: Mnemonic compact clause research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/build_compact_clauses.py'
+      - 'experiments/mnemonic/corpus-source-packs.mjs'
+      - 'experiments/mnemonic/constructive-search.mjs'
+      - 'experiments/mnemonic/benchmark-compact-clauses.mjs'
+      - 'tests/mnemonic-compact-clauses.test.mjs'
+      - 'tests/python/test_compact_clauses.py'
+      - '.github/workflows/mnemonic-compact-clauses.yml'
+  workflow_dispatch:
+    inputs:
+      expanded_run:
+        description: Completed expanded valency research run
+        default: '51917239115'
+        required: true
+      source_run:
+        description: Original source and pretrained research run
+        default: '51912133258'
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      EXPANDED_RUN: "${{ inputs.expanded_run || '51917239115' }}"
+      SOURCE_RUN: "${{ inputs.source_run || '51912133258' }}"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-expanded-valency-research
+          path: expanded-input
+          run-id: '${{ env.EXPANDED_RUN }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-source-research
+          path: source-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-pretrained-research
+          path: pretrained-input
+          run-id: '${{ env.SOURCE_RUN }}'
+          github-token: '${{ github.token }}'
+      - name: Test grammar and install pinned lexical dependencies
+        run: |
+          node --test tests/mnemonic-compact-clauses.test.mjs
+          python -m pip install --disable-pip-version-check 'nltk==3.9.2' 'cmudict==1.1.3' 'wordfreq==3.1.1'
+          python -m unittest discover -s tests/python -p 'test_compact_clauses.py' -v
+      - name: Acquire checksum-pinned WordNet
+        shell: bash
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/bytefables-nltk"
+          mkdir -p "$data/corpora"
+          echo "NLTK_DATA=$data" >> "$GITHUB_ENV"
+          cd "$data/corpora"
+          root="https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora"
+          curl -fSL --retry 2 --connect-timeout 15 --max-time 120 "$root/wordnet.zip" -o wordnet.zip
+          printf '%s  %s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59' wordnet.zip | sha256sum --check
+      - name: Build additive compact grammar variants
+        run: |
+          python experiments/mnemonic/build_compact_clauses.py \
+            --base expanded-input/expanded-valency-packs.json \
+            --evidence expanded-input/expanded-lexical-evidence.json \
+            --audit expanded-input/expanded-valency-audit.json \
+            --prior-policy experiments/mnemonic/valency-policy-v1.json \
+            --source source-input/corpus-source.json \
+            --output compact-packs.json --output-evidence compact-evidence.json \
+            --output-audit compact-audit.json > compact-build.json
+          cat compact-build.json
+      - name: Evaluate exact capacities, old-language containment and byte recovery
+        run: |
+          node experiments/mnemonic/benchmark-compact-clauses.mjs expanded-input/expanded-valency-packs.json compact-packs.json compact-evidence.json pretrained-input/specialist-ensemble.json > compact-benchmark.json
+          cat compact-benchmark.json
+      - name: Retain corpus attribution
+        run: |
+          cp expanded-input/source-attribution.md source-attribution.md
+          cp expanded-input/wordfreq-upstream-attribution.txt wordfreq-upstream-attribution.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-compact-clause-research
+          path: |
+            compact-packs.json
+            compact-evidence.json
+            compact-audit.json
+            compact-build.json
+            compact-benchmark.json
+            source-attribution.md
+            wordfreq-upstream-attribution.txt
+          if-no-files-found: error
