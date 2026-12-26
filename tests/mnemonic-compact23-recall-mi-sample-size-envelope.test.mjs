@@ -21,8 +21,8 @@ test('all-assigned MI envelope calibrates boundary and interior conditions acros
  assert.equal(margin.interiorAlternative,-0.05);
  assert.equal(margin.results.length,2);
  for(const result of margin.results){
-  assert.equal(result.boundary.zeroShift.kind,'boundary');
-  assert.equal(result.interior.zeroShift.kind,'interior');
+  assert.equal(result.boundary.kind,'boundary');
+  assert.equal(result.interior.kind,'interior');
   assert.equal(result.boundary.zeroShift.replications,100);
   assert.ok(result.boundary.zeroShift.falseNonInferiorityRate>=0);
   assert.ok(result.boundary.zeroShift.falseNonInferiorityRate<=1);
