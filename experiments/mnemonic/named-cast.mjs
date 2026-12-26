@@ -47,8 +47,8 @@ function graph(prefix,p,interaction=null,compound=false){
  }
  const result={start:'root',nodes};compileCountedGrammar('named-cast',result);return result;
 }
-export function namedResources(policy,{aliases=true,compound=false}={}){
- validatePolicy(policy);if(typeof aliases!=='boolean'||typeof compound!=='boolean')throw Error('Invalid aliases option');
+export function namedResources(policy,{aliases=true,compound=false,reciprocalOpening=false}={}){
+ validatePolicy(policy);if(typeof aliases!=='boolean'||typeof compound!=='boolean'||typeof reciprocalOpening!=='boolean')throw Error('Invalid aliases option');
  const [c,s]=policy.characters,cn=aliases?c.alias:c.name,sn=aliases?s.alias:s.name;
  const sentences=[
   {id:'carlos-intro',graph:graph(c.name,policy)},{id:'snail-intro',graph:graph(s.name,policy)},
@@ -58,11 +58,22 @@ export function namedResources(policy,{aliases=true,compound=false}={}){
  // First both named introductions, then one direct interaction each,
  // followed by alternating character-led action scenes. Only complete
  // pairs are accepted. No hidden metadata or optional free text.
+ if(reciprocalOpening){
+  // Both full names are introduced as subjects of the two reciprocal
+  // actions. The target aliases are already defined by the fixed cast.
+  const compact=[
+   {id:'carlos-intro-interaction',graph:graph(c.name,policy,'snail')},
+   {id:'snail-intro-interaction',graph:graph(s.name,policy,'carlos')},
+   ...sentences.slice(4)
+  ];
+  const states=compact.map((s,i)=>({accept:i===2,edges:[{grammar:s.id,to:i===3?2:i+1,maxWords:compound&&i>=2?(aliases?8:10):6}]}));
+  return {sentences:compact,stories:[{id:'story',states}]};
+ }
  const states=sentences.map((s,i)=>({accept:i===4,edges:[{grammar:s.id,to:i===5?4:i+1,maxWords:compound&&i>=4?(aliases?8:10):6}]}));
  return {sentences,stories:[{id:'story',states}]};
 }
-export function makeNamedCastSeed(policy,{aliases=true,compound=false,placement='suffix',multiplier=1}={}){
- const source={...makeSeed(),resources:namedResources(policy,{aliases,compound})};
+export function makeNamedCastSeed(policy,{aliases=true,compound=false,reciprocalOpening=false,placement='suffix',multiplier=1}={}){
+ const source={...makeSeed(),resources:namedResources(policy,{aliases,compound,reciprocalOpening})};
  return makeFixedSeed({source,checkBytes:4,placement,multiplier,spread:true});
 }
 export function namedCastValidator(policy,options={}){
