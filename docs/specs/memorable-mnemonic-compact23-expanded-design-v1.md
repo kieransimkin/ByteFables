@@ -129,7 +129,7 @@ The original compact23-recall.mjs prepare command remains the frozen four-story 
 
     node experiments/mnemonic/compact23-recall-expanded-study.mjs prepare FROZEN_INPUT OUT_DIR COHORTS ITEM_COUNT ITEMS_PER_PARTICIPANT
 
-For the leading candidate, use 48 cohorts, an eight-story bank and eight stories per participant (384 planned participants, 16 minutes of learning time per participant). The generator creates eight participant slots per cohort, balances four Compact23 and four Control24 stories per participant, and uses the same validated cyclic assignment schedule as the simulation. It writes a researcher-only study key plus separate learning and delayed-recall JSON packets. The recall packets omit story text, codec labels and payloads.
+For the leading candidate, use 48 cohorts, an eight-story bank and eight stories per participant (384 planned participants, 16 minutes of learning time per participant). The generator creates eight participant slots per cohort, balances four Compact23 and four Control24 stories per participant, and uses the same validated cyclic assignment schedule as the simulation. It writes a researcher-only study key plus separate learning and delayed-recall JSON packets. The recall packets omit story text, codec labels and payloads. The generated slot order is deterministic for reproducibility, not a participant allocation schedule: before issuing packets, independently randomize volunteers to slot IDs within each cohort rather than assigning them in recruitment order, and retain that allocation record with the researcher-only materials.
 
 Score collected packets with:
 

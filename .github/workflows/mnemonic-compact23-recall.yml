@@ -75,4 +75,27 @@ jobs:
           node experiments/mnemonic/compact23-recall.mjs prepare frozen-input recall-smoke 1
           node experiments/mnemonic/compact23-recall.mjs score frozen-input recall-summary.json recall-smoke/researcher-only/study-key.json
           node --input-type=module -e "import assert from 'node:assert/strict'; import {readFileSync} from 'node:fs'; const r=JSON.parse(readFileSync('recall-summary.json')); assert.equal(r.plannedSlots,8); assert.equal(r.submittedSlots,0); assert.equal(r.missingSlots,8); assert.equal(r.completeEligiblePairs,0); assert.equal(r.pairedMeanDelta23Minus24.exactWords,null); assert.deepEqual(r.observations,[]);"
+      - run: node experiments/mnemonic/compact23-recall-expanded-study.mjs prepare frozen-input expanded-recall-smoke 1 8 8
+      - run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const root='expanded-recall-smoke';
+          const key=JSON.parse(readFileSync(root+'/researcher-only/study-key.json','utf8'));
+          assert.equal(key.design.itemCount,8);
+          assert.equal(key.design.itemsPerParticipant,8);
+          assert.equal(key.design.plannedMinutesPerParticipant,16);
+          assert.equal(key.slots.length,8);
+          for(const slot of key.slots){
+            const counts={compact23:0,control24:0};
+            for(const item of slot.items)counts[item.codec]++;
+            assert.deepEqual(counts,{compact23:4,control24:4});
+            const learning=JSON.parse(readFileSync(root+'/packets/'+slot.slot+'/learning.json','utf8'));
+            const recall=JSON.parse(readFileSync(root+'/packets/'+slot.slot+'/recall.json','utf8'));
+            assert.equal(learning.items.length,8);
+            assert.equal(recall.items.length,8);
+            assert.ok(learning.items.every(item=>typeof item.text==='string'));
+            assert.ok(recall.items.every(item=>!('text' in item)&&!('codec' in item)&&!('payload' in item)));
+          }
+          NODE
       # Do not upload the learning packets or researcher-only key.
