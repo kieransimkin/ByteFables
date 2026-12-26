@@ -85,6 +85,10 @@ for(const aliases of [true,false])for(const compound of [false,true]){
  const options={aliases,reciprocalOpening:true,compound,flexible:compound,adaptiveOrder:true},g=makeNamedCastSeed(policy,options);
  evaluate('quirky-carlos-snail-adaptive-order'+(aliases?'':'-full-names')+(compound?'-flexible-actions':'')+suffix,g,exactNamedReference(g,policy,options),namedCastValidator(policy,options),displayNamedCast,restoreNamedCast,t=>namedCastDiagnostics(t,policy,options));
 }
+for(const aliases of [true,false])for(const compound of [false,true]){
+ const options={aliases,reciprocalOpening:true,compound,flexible:compound,adaptiveOrder:true,balancedQuartets:true},g=makeNamedCastSeed(policy,options);
+ evaluate('quirky-carlos-snail-balanced-quartets'+(aliases?'':'-full-names')+(compound?'-flexible-actions':'')+suffix,g,exactNamedReference(g,policy,options),namedCastValidator(policy,options),displayNamedCast,restoreNamedCast,t=>namedCastDiagnostics(t,policy,options));
+}
 const crewSeed=makeCrewSeed(roster,policy);
 evaluate('quirky-bass-ben-crew'+suffix,crewSeed,exactCrewReference(crewSeed,roster,policy),crewValidator(roster,policy),t=>crewDisplay(roster,t),t=>crewRestore(roster,t),t=>crewDiagnostics(roster,policy,t));
 const report={schema:'BFL-named-cast-research/0',provenance:{priorReportSha256:sha(join(prior,'report.json')),policySha256:sha(policyPath),rosterSha256:sha(rosterPath),scenePackSha256:sha(scenePath),musicCorpusSha256:musicPath?sha(musicPath):null,validationSeed:0x43415356,holdoutSeed:0x43415348},baselines,actorAudit,music:music?{objects:music.audit.objects.length,modifiers:music.audit.modifiers.length}:null,candidates,warning:'Authored cast and deterministic subject cycles are codebook structure, not encoded entropy. Repetition measured, not excluded. Music motifs are curated words, not whole lyrics or causal narrative. No automatic promotion or security qualification.'};
