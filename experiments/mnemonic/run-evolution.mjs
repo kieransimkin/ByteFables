@@ -10,8 +10,8 @@ import { trainQuality } from './quality-model.mjs';
 import { trainPreferences } from './quality-preferences.mjs';
 import { trainDefaultQuality } from './quality-fitness.mjs';
 import { engineFingerprint,loadCheckpoint,saveCheckpoint,atomicWriteJSON } from './evolution-checkpoint.mjs';
-const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--workers 4] [--labels labels.json] [--preferences votes.json] [--semantic-embeddings embeddings.json] [--contextual-model context.json] [--lexical-evidence evidence.json] [--corpus-packs packs.json] [--report result.json] [--require-construction] [--language-policy reference|valency|open]';
-const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','workers','labels','preferences','semantic-embeddings','contextual-model','lexical-evidence','corpus-packs','report','language-policy']),bools=new Set(['resume','require-construction']);
+const usage='node experiments/mnemonic/run-evolution.mjs --checkpoint run.json --generations 1000 [--resume] [--population 24] [--seed 12345] [--samples 2] [--mode all] [--objectives cool,coherent] [--every 5] [--workers 4] [--labels labels.json] [--preferences votes.json] [--semantic-embeddings embeddings.json] [--contextual-model context.json] [--lexical-evidence evidence.json] [--corpus-packs packs.json] [--report result.json] [--require-construction] [--construction-search] [--proposal-factor 4] [--language-policy reference|valency|open]';
+const opts={},values=new Set(['checkpoint','generations','population','seed','samples','mode','objectives','every','workers','labels','preferences','semantic-embeddings','contextual-model','lexical-evidence','corpus-packs','report','language-policy','proposal-factor']),bools=new Set(['resume','require-construction','construction-search']);
 for(let i=2;i<process.argv.length;i++){
  const token=process.argv[i];if(token==='--help'){console.log(usage);process.exit(0);}
  if(!token.startsWith('--'))throw Error(usage);
@@ -48,16 +48,16 @@ const fingerprint=engineFingerprint();
 let session;
 if(opts.resume){
  const state=loadCheckpoint(opts.checkpoint);
- const flags=['population','seed','samples','mode','objectives','require-construction','language-policy'];
+ const flags=['population','seed','samples','mode','objectives','require-construction','language-policy','construction-search','proposal-factor'];
  for(const k of flags)if(Object.hasOwn(opts,k)){
-  const key=k==='require-construction'?'requireConstruction':k==='language-policy'?'languagePolicy':k;
-  const value=['population','seed','samples'].includes(k)?Number(opts[k]):k==='objectives'?opts[k].split(','):opts[k];
+  const key=k==='require-construction'?'requireConstruction':k==='language-policy'?'languagePolicy':k==='construction-search'?'constructionSearch':k==='proposal-factor'?'proposalFactor':k;
+  const value=['population','seed','samples','proposal-factor'].includes(k)?Number(opts[k]):k==='objectives'?opts[k].split(','):opts[k];
   if(JSON.stringify(value)!==JSON.stringify(state.config[key]))throw Error('Resume requires matching --'+k);
  }
  session=restoreEvolutionSession(state,{qualityTraining:training});
 }else{
  if(existsSync(opts.checkpoint))throw Error('Checkpoint already exists; use --resume or a new filename');
- session=createEvolutionSession({seed:Number(opts.seed??12345),population:Number(opts.population??24),samples:Number(opts.samples??2),mode:opts.mode??'all',objectives:(opts.objectives??'cool,coherent').split(','),requireConstruction:!!opts['require-construction'],languagePolicy:opts['language-policy']??'reference',qualityTraining:training});
+ session=createEvolutionSession({seed:Number(opts.seed??12345),population:Number(opts.population??24),samples:Number(opts.samples??2),mode:opts.mode??'all',objectives:(opts.objectives??'cool,coherent').split(','),requireConstruction:!!opts['require-construction'],languagePolicy:opts['language-policy']??'reference',constructionSearch:!!opts['construction-search'],proposalFactor:Number(opts['proposal-factor']??2),qualityTraining:training});
 }
 if(session.progress().generation>target)throw Error('Requested total generations precede the checkpoint');
 let stopping=0;

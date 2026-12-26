@@ -11,6 +11,7 @@ import { trainDefaultQuality, scoreGenomeQuality } from './quality-fitness.mjs';
 import { OBJECTIVES, CRITERIA, objectiveValue } from './quality-model.mjs';
 import { LEXICAL_OBJECTIVES,validateLexicalEvidence } from './lexical-fitness.mjs';
 import { corpusFounders } from './corpus-source-packs.mjs';
+import { constructiveCatalogue,switchConstruction,rotateWordRanks,pruneWordRanks,changeWordBudget } from './constructive-search.mjs';
 import { validateContextualModel } from './contextual-reward.mjs';
 import { evaluateGenome } from './candidate-evaluation.mjs';
 import { LANGUAGE_POLICIES, mutateReferenceLanguage } from './grammar-language-policy.mjs';
@@ -120,17 +121,18 @@ const MAX_NICHES=2;
 function distinct(rows){
  const seen=new Set();return rows.filter(r=>{if(seen.has(r.report.id))return false;seen.add(r.report.id);return true;});
 }
-function configFor({seed=12345,population=12,samples=1,mode='all',objectives=['cool','coherent'],requireConstruction=false,languagePolicy='reference',tierPolicy=null}={}){
+function configFor({seed=12345,population=12,samples=1,mode='all',objectives=['cool','coherent'],requireConstruction=false,languagePolicy='reference',tierPolicy=null,constructionSearch=false,proposalFactor=2}={}){
  if(!Number.isSafeInteger(seed)||!Number.isSafeInteger(population)||population<2||population>32||!Number.isSafeInteger(samples)||samples<0||samples>8||!(mode==='all'||MODES.includes(mode))||typeof requireConstruction!=='boolean'||!LANGUAGE_POLICIES.includes(languagePolicy))throw Error('Invalid evolutionary budget');
+ if(typeof constructionSearch!=='boolean'||!Number.isSafeInteger(proposalFactor)||proposalFactor<1||proposalFactor>4||constructionSearch&&(!requireConstruction||languagePolicy!=='valency'))throw Error('Invalid constructive search or proposal factor');
  if(tierPolicy!==null){
   if(!tierPolicy||Object.keys(tierPolicy).sort().join(',')!=='digest,every,limit,masked'||!isDigest(tierPolicy.digest)||!Number.isSafeInteger(tierPolicy.every)||tierPolicy.every<1||tierPolicy.every>1000||!Number.isSafeInteger(tierPolicy.limit)||tierPolicy.limit<population||tierPolicy.limit>128||typeof tierPolicy.masked!=='boolean'||!requireConstruction||languagePolicy!=='valency')throw Error('Invalid tier policy; construction-qualified valency search required');
   tierPolicy={...tierPolicy};
  }
- return {seed,population,samples,mode,objectives:objectiveList(objectives),requireConstruction,languagePolicy,tierPolicy};
+ return {seed,population,samples,mode,objectives:objectiveList(objectives),requireConstruction,languagePolicy,tierPolicy,constructionSearch,proposalFactor};
 }
 function compactEntry(x){return {genome:x.genome,genes:x.genes,operator:x.operator,family:x.family,founderId:x.founderId,parents:x.parents,digest:x.report.id};}
 export function createEvolutionSession(options={}){
- const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction,languagePolicy,tierPolicy}=config;
+ const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction,languagePolicy,tierPolicy,constructionSearch,proposalFactor}=config;
  const training=copy(options.qualityTraining??trainDefaultQuality()),modelDigest=digest(JSON.stringify(training.model));
  const table=training.model.lexicalEvidence??null,pack=training.model.corpusPacks??null;
  if(goals.includes('compatibility')&&!training.model.contextual)throw Error('Compatibility objective requires --contextual-model');
@@ -139,14 +141,14 @@ export function createEvolutionSession(options={}){
  if(table)validateLexicalEvidence(table);
  if(goals.includes('sensory')&&!Object.values(table.words).some(r=>r.sensory!==null))throw Error('Sensory objective requires actual sensory evidence');
  if(languagePolicy==='valency'&&pack?.schema!=='BFL-corpus-packs/1')throw Error('Valency policy requires --corpus-packs with a v1 manifest');
- const external=corpusFounders(pack),catalogue=languagePolicy==='valency'?external:[...founderCatalogue(),...external],FAMILIES=[...new Set(catalogue.map(r=>r.family))];
+ const external=constructionSearch?constructiveCatalogue(pack):corpusFounders(pack),catalogue=languagePolicy==='valency'?external:[...founderCatalogue(),...external],FAMILIES=[...new Set(catalogue.map(r=>r.family))];
  if(!catalogue.some(r=>mode==='all'||r.mode===mode))throw Error('No founders for selected mode and language policy');
  const resume=options.resume??null;
  const fixtures=syntheticFixtures(samples,seed^0x51f15e),holdout=syntheticFixtures(samples,seed^0x8f1d);
  const rand=randomSource(resume?.randomState??seed),archive=new Set(),rejections=Object.create(null),history=[],founders=[];
  let pop=[],niches=[],attempts=0,generation=0,busy=false,failed=false;
  const reject=code=>{rejections[code]=(rejections[code]??0)+1;};
- const context={fixtures,model:training.model,goals,requireConstruction,languagePolicy};
+ const context={fixtures,model:training.model,goals,requireConstruction,languagePolicy,minChecksumBits:constructionSearch?32:0};
  function qualify(genome,metadata){
   const result=evaluateGenome(genome,context);
   return result.failure?result:{entry:{genome,...metadata,...result}};
@@ -221,10 +223,18 @@ export function createEvolutionSession(options={}){
   const jobs=[];
   const enqueue=(...args)=>{const job=stage(...args);if(job)jobs.push(job);};
   const families=[...new Set(parents.map(p=>p.family))];
-  for(let i=0;i<population*2;i++){
+  for(let i=0;i<population*proposalFactor;i++){
    const lineage=families[(i+generation)%families.length],pool=parents.filter(p=>p.family===lineage);
-   const a=pool[rand(pool.length)],b=parents[rand(parents.length)],op=rand(9),ids=[a.report.id,b.report.id];
-   if(op===0&&a.genes){
+   const a=pool[rand(pool.length)],b=parents[rand(parents.length)],op=rand(constructionSearch?7:9),ids=[a.report.id,b.report.id];
+   if(constructionSearch){
+    if(op===0)enqueue(()=>switchConstruction(a.genome,rand),null,'construction-switch',a.family,null,ids);
+    else if(op===1)enqueue(()=>rotateWordRanks(a.genome,rand),null,'rank-rotation',a.family,null,ids);
+    else if(op===2)enqueue(()=>pruneWordRanks(a.genome,rand),null,'rank-pruning',a.family,null,ids);
+    else if(op===3)enqueue(()=>mutateGrammar(a.genome,rand),null,'grammar-mutation',a.family,null,ids);
+    else if(op===4)enqueue(()=>mutateReferenceLanguage(a.genome,rand,pack),null,'reference-language-mutation',a.family,null,ids);
+    else if(op===5)enqueue(()=>changeWordBudget(a.genome,rand),null,'word-budget-mutation',a.family,null,ids);
+    else enqueue(()=>crossoverResources(a.genome,b.genome,rand),null,'resource-crossover',a.family,null,ids);
+   }else if(op===0&&a.genes){
     const genes=mutateGenes(a.genes,rand);
     if(mode!=='all')genes.mode=mode;
     enqueue(()=>makeSeed(genes),genes,'linked-gene-mutation',a.family,null,ids);
@@ -321,7 +331,7 @@ export function createEvolutionSession(options={}){
   const lineageFinalists=niches.map(held).filter(x=>x.holdout.status==='tested');
   const tierSurvivors=tierPolicy?pop.map(held).filter(x=>x.holdout.status==='tested'):null;
   const holdoutRejections=[...evaluated.values()].filter(x=>x.holdout.status!=='tested').map(x=>({id:x.report.id,reason:x.holdout}));
-  return copy({schema:'BFL-evolution/2',seed,mode,objectives:goals,requireConstruction,languagePolicy,generation,attempts,unique:archive.size,rejections:{...rejections},founders:copy(founders),history:copy(history),finalists,lineageFinalists,holdoutRejections,...(tierPolicy?{tierPolicy,tierSurvivors}:{}),
+  return copy({schema:'BFL-evolution/2',seed,mode,objectives:goals,requireConstruction,languagePolicy,constructionSearch,proposalFactor,generation,attempts,unique:archive.size,rejections:{...rejections},founders:copy(founders),history:copy(history),finalists,lineageFinalists,holdoutRejections,...(tierPolicy?{tierPolicy,tierSurvivors}:{}),
    qualityTraining:{datasetSha256:training.datasetSha256??null,modelDigest,evaluation:training.evaluation,training:training.model.training},
    warning:'Tested, not certified. Sample maxima are not exact capacity bounds. Quality scores are learned proxies, not human preference/recall. Arbitrary AST operators can change error-detection strength; no promotion to a production standard.'});
  }
