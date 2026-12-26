@@ -14,6 +14,22 @@ function rngFor(seed){
  let state=seed>>>0;if(state===0)state=0x9e3779b9;
  return ()=>{state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296;};
 }
+function gammaSample(shape,rng){
+ assert.ok(Number.isFinite(shape)&&shape>=1);
+ const d=shape-1/3,c=1/Math.sqrt(9*d);
+ for(let attempt=0;attempt<10000;attempt++){
+  const u=Math.max(Number.MIN_VALUE,rng()),v=Math.max(Number.MIN_VALUE,rng());
+  const z=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v),base=1+c*z;
+  if(base<=0)continue;
+  const cube=base*base*base,accept=Math.max(Number.MIN_VALUE,rng());
+  if(accept<1-0.0331*z**4||Math.log(accept)<0.5*z*z+d*(1-cube+Math.log(cube)))return d*cube;
+ }
+ throw new Error('Beta posterior sampler did not converge');
+}
+function betaSample(alpha,beta,rng){
+ const x=gammaSample(alpha,rng),y=gammaSample(beta,rng);
+ return x/(x+y);
+}
 function variance(xs,center=mean(xs)){
  return xs.length>1?xs.reduce((s,x)=>s+(x-center)**2,0)/(xs.length-1):0;
 }
@@ -105,11 +121,15 @@ function prepareObservedData(key,summary){
  const globalRates=Object.fromEntries(CODECS.map(codec=>[codec,totals[codec].successes/totals[codec].observed]));
  const cohorts=Array.from({length:key.cohorts},(_,cohort)=>{
   const members=people.filter(p=>p.cohort===cohort);
-  const rates=Object.fromEntries(CODECS.map(codec=>{
+  const statistics=Object.fromEntries(CODECS.map(codec=>{
    const outcomes=members.flatMap(p=>p.observed[codec]);
-   return [codec,outcomes.length?mean(outcomes):globalRates[codec]];
+   return [codec,{observed:outcomes.length,successes:outcomes.reduce((a,b)=>a+b,0)}];
   }));
-  return {cohort,members,rates};
+  const rates=Object.fromEntries(CODECS.map(codec=>{
+   const stat=statistics[codec];
+   return [codec,stat.observed?stat.successes/stat.observed:globalRates[codec]];
+  }));
+  return {cohort,members,rates,statistics};
  });
  return {people,cohorts,totals,globalRates,key};
 }
@@ -137,11 +157,23 @@ function imputeGridPoint(data,{commonShift,differentialShift},cfg){
     for(const codec of CODECS){
      const observed=person.observed[codec],assigned=person.assigned[codec];
      const successes=observed.reduce((a,b)=>a+b,0),missing=assigned-observed.length;
-     const priorRate=(successes+cfg.priorStrength*cohort.rates[codec])/(observed.length+cfg.priorStrength);
-     const directional=codec==='compact23'?differentialShift/2:-differentialShift/2;
-     const pMissing=clamp(priorRate+commonShift+directional,0,1);
      let imputed=successes;
-     for(let i=0;i<missing;i++)if(rng()<pMissing)imputed++;
+     if(missing){
+      // Draw a leave-one-participant-out cohort-rate posterior so imputation
+      // uncertainty includes uncertainty in the estimated missingness model.
+      const cohortStats=cohort.statistics[codec];
+      let priorObserved=cohortStats.observed-observed.length;
+      let priorSuccesses=cohortStats.successes-successes;
+      if(priorObserved===0){
+       priorObserved=data.totals[codec].observed-cohortStats.observed;
+       priorSuccesses=data.totals[codec].successes-cohortStats.successes;
+      }
+      const cohortRate=betaSample(1+priorSuccesses,1+priorObserved-priorSuccesses,rng);
+      const priorRate=(successes+cfg.priorStrength*cohortRate)/(observed.length+cfg.priorStrength);
+      const directional=codec==='compact23'?differentialShift/2:-differentialShift/2;
+      const pMissing=clamp(priorRate+commonShift+directional,0,1);
+      for(let i=0;i<missing;i++)if(rng()<pMissing)imputed++;
+     }
      scores[codec]=imputed/assigned;
     }
     participantDeltas.push(scores.compact23-scores.control24);
@@ -234,6 +266,7 @@ export function analyzeRecallTippingPoint(key,summary,options={}){
     1-data.totals[codec].observed/data.totals[codec].assigned]))},
   assumptions:{margin:cfg.margin,alphaOneSided:cfg.alpha,imputations:cfg.imputations,seed:cfg.seed,
    cohortPriorStrengthInItems:cfg.priorStrength,
+   cohortRatePosterior:'Beta(1+other-participant successes, 1+other-participant failures); if the cohort has no other observed responses, use the other-cohort observations, falling back to Beta(1,1).',
    commonMissingShiftMeaning:'Additive risk-difference shift applied equally to the predicted success probability of missing items in both codecs.',
    differentialMissingShiftMeaning:'Additional Compact23-minus-Control24 risk-difference shift among missing items; half is added to Compact23 and half subtracted from Control24.',
    zeroShift:'Missing outcomes are assumed exchangeable with observed outcomes conditional on the participant/cohort shrinkage model (MAR reference).',
