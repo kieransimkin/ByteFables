@@ -136,3 +136,14 @@ export function trimHomophones(groups,table,maxDelete){
  if(sumPairs(groups)-sumPairs(out)!==deleted)throw Error('Precision deletion count mismatch');
  return {groups:out,deleted:deleted.toString(),changes,audit:auditPairAmbiguity(out,table)};
 }
+
+// Exact lower bound for a fixed two-word distinct-pair layout. A shorter
+// layout with an odd word count would require a different grammar family.
+export function compactPairCapacityAudit(groups,bits=288,digits=12){
+ const available=sumPairs(groups),required=minimumDistinctPairs(digits,bits);
+ const shorter=minimumDistinctPairs(digits-1,bits);
+ return {bits,digits,available:available.toString(),required:required.toString(),
+  reserve:(available-required).toString(),shorterDigits:digits-1,
+  shorterRequired:shorter.toString(),shorterDeficit:(shorter>available?shorter-available:0n).toString(),
+  currentFeasible:available>=required,shorterFeasible:available>=shorter};
+}
