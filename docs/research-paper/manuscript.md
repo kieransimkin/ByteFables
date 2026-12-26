@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.25 — 26 December 2026**  
+**Working research manuscript, revision 0.26 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -414,6 +414,16 @@ At 32 payload bytes, the frozen 23-word grammar has rank capacity 66441371067420
 
 The payload-unique adapter remains experimental. The canonical encoder and conservative decoder are unchanged. Human recall, wider adversarial error distributions, and external security review remain outstanding. See [the payload-uniqueness risk note](../specs/compact23-payload-uniqueness-risk.md) and the [evidence ledger](compact23-evidence-v1.json).
 
+## Human delayed-recall study design sensitivity
+
+The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
+
+We added a reproducible Monte Carlo sensitivity analysis for a future non-inferiority study. It simulates the participant-paired difference in exact ordered-word recall, averages those differences within independent content cohorts, and forms a one-sided 95% Student-t lower confidence bound across cohorts. The non-inferiority condition is that this bound exceed the negative predeclared margin. The model includes participant and item baseline heterogeneity, participant-by-codec, item-by-codec and cohort-by-codec heterogeneity, 15% participant attrition/ineligibility and 2% per-item missingness. Each simulated cohort has eight participants and four items; complete-pair analysis requires all four responses.
+
+The default 3,000-replication grid covers baseline control recall probabilities 0.40, 0.60 and 0.80; true Compact23 differences of -15, -10, -5 and 0 percentage points; margins of 5, 10 and 15 points; and 4–32 content cohorts. A focused 3,000-replication extension evaluates 32–128 cohorts at a 10-point margin and baseline 0.60. Under those explicit synthetic assumptions, for a 10-point margin and no true recall loss, 24 cohorts (192 planned participants) gave 79.1% estimated power and 32 cohorts (256 participants) gave 89.1%. If Compact23 were five percentage points worse, 32 cohorts gave 42.4%, 64 cohorts 65.8%, 96 cohorts (768 participants) 82.4%, and 128 cohorts (1,024 participants) 90.4%. At the -10-point non-inferiority boundary, the pass rate was approximately 5%, consistent with the one-sided alpha.
+
+These results show that the present four-story-per-participant design may require a large sample if the shorter codec causes even a modest recall loss. They do not justify a 15-point margin; that choice must be justified by practical consequences before recruitment. The next design decision is whether to increase the number of stories per participant or use a preregistered item-level mixed-effects analysis to improve efficiency while preserving counterbalancing. The current pilot remains a feasibility exercise, not a powered trial. The assumptions are not estimated from humans, and the simulation is neither a final sample-size justification nor security evidence. See the [design sensitivity protocol](../specs/memorable-mnemonic-compact23-recall-power-v1.md), the [full sensitivity results](compact23-recall-design-sensitivity-v1.json), and the [larger-cohort extension](compact23-recall-design-extended-v1.json).
+
 ## Research result ledger
 
 | Experiment | Evidence |
@@ -461,6 +471,8 @@ The payload-unique adapter remains experimental. The canonical encoder and conse
 | Structured negative qualification | [Run 51984946271](https://github.com/kieransimkin/ByteFables/actions/runs/51984946271), PR #64 |
 | Full ambiguity replay and minimal boundary analysis | [Run 51985811234](https://github.com/kieransimkin/ByteFables/actions/runs/51985811234), PR #66 |
 | Payload-unique decoding and 120,000 mutation regressions | [Run 51990209127](https://github.com/kieransimkin/ByteFables/actions/runs/51990209127), PR #66 |
+| Recall design sensitivity (3,000 replications, 12 scenarios) | [Run 51993066822](https://github.com/kieransimkin/ByteFables/actions/runs/51993066822), branch research/compact23-recall-power-sensitivity |
+| Recall design extended cohort grid (3,000 replications) | [Run 51993066822](https://github.com/kieransimkin/ByteFables/actions/runs/51993066822), second committed artifact |
 | Expanded payload-width recovery (8,000 cases) | [Run 51991251481](https://github.com/kieransimkin/ByteFables/actions/runs/51991251481), follow-up to PR #66 |
 
 Maintain this ledger and the manuscript's results together. For each subsequent experiment record the exact commit, configuration, source/model digests, comparison population, data split and checksum strength, execution status, positive and negative results, and limitations. Only add measured results after inspecting completed logs or artifacts; proposed experiments belong in the methods/future-work sections.
