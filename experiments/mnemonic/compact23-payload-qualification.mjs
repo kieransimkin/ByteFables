@@ -34,6 +34,9 @@ for(const row of audit.cases){
  assert.deepEqual(layout.decode(t),{tag:'some',value:row.payload});
  const key=row.kind+':'+row.size+':'+row.index;assert.ok(!witnesses.has(key));witnesses.add(key);
 }
+function compositionCount(n){const d=Array(n+1).fill(0);d[0]=1;for(let i=1;i<=n;i++)d[i]=(i>=2?d[i-2]:0)+(i>=3?d[i-3]:0);return d[n];}
+assert.equal(compositionCount(23),265);
+assert.equal(compositionCount(24),351);
 const extendedWidths={};
 for(const size of [32,33,256,264]){
  const words={32:23,33:24,256:163,264:168}[size];
@@ -94,7 +97,7 @@ const sum=k=>Object.values(counts).reduce((a,r)=>a+r[k],0);
 assert.equal(sum('count'),120000);assert.equal(sum('oldAccepted'),0);
 const result={schema:'BFL-compact23-payload-qualification/1',id:ID,sourceRun:51985811234,auditSha256:hash(auditRaw),
  ambiguousCases:284,recoveredOriginal:284,competingPayloads:0,extendedWidths,mutationCounts:counts,
- mutations:sum('count'),acceptedSame:sum('acceptedSame'),acceptedWrong:sum('acceptedWrong'),newlyAccepted:sum('newlyAccepted'),
+ maximumGrammarParses:{23:265,24:351},mutations:sum('count'),acceptedSame:sum('acceptedSame'),acceptedWrong:sum('acceptedWrong'),newlyAccepted:sum('newlyAccepted'),
  caveat:'Finite public fixture qualification; not global injectivity, arbitrary-error probability, or secret backup approval.'};
 writeFileSync(out,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
 if(result.acceptedWrong||result.acceptedSame)process.exitCode=1;
