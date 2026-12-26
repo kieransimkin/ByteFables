@@ -11,7 +11,14 @@ import { trainDefaultQuality, scoreGenomeQuality } from './quality-fitness.mjs';
 import { OBJECTIVES } from './quality-model.mjs';
 export function randomSource(seed){
  let state=seed>>>0;
- const next=n=>{if(!Number.isSafeInteger(n)||n<1)throw Error('Invalid random range');state=(Math.imul(state,1664525)+1013904223)>>>0;return state%n;};
+ const next=n=>{
+  if(!Number.isSafeInteger(n)||n<1||n>0x100000000)throw Error('Invalid random range');
+  // Use equal-width intervals of the full 32-bit output, with rejection of
+  // the incomplete final interval. Avoid the LCG's correlated low bits.
+  const width=Math.floor(0x100000000/n),limit=width*n;
+  do{state=(Math.imul(state,1664525)+1013904223)>>>0;}while(state>=limit);
+  return Math.floor(state/width);
+ };
  next.snapshot=()=>state;return next;
 }
 const copy=x=>JSON.parse(JSON.stringify(x));

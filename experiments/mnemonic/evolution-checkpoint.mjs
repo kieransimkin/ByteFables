@@ -31,9 +31,9 @@ export function loadCheckpoint(path){
  if(statSync(path).size>MAX_BYTES)throw Error('Checkpoint exceeds size limit');
  return parseCheckpoint(readFileSync(path,'utf8'));
 }
-export function saveCheckpoint(path,state,fingerprint=engineFingerprint()){
- const raw=JSON.stringify(checkpointEnvelope(state,fingerprint))+'\n';
- if(Buffer.byteLength(raw)>MAX_BYTES)throw Error('Checkpoint exceeds size limit');
+export function atomicWriteJSON(path,value){
+ const raw=JSON.stringify(value)+'\n';
+ if(Buffer.byteLength(raw)>MAX_BYTES)throw Error('JSON output exceeds size limit');
  const temp=path+'.tmp-'+process.pid+'-'+Date.now();let fd,created=false;
  try{
   fd=openSync(temp,'wx',0o600);created=true;writeFileSync(fd,raw,'utf8');fsyncSync(fd);closeSync(fd);fd=undefined;
@@ -43,4 +43,8 @@ export function saveCheckpoint(path,state,fingerprint=engineFingerprint()){
   if(created)try{unlinkSync(temp);}catch{}
   throw e;
  }
+}
+
+export function saveCheckpoint(path,state,fingerprint=engineFingerprint()){
+ atomicWriteJSON(path,checkpointEnvelope(state,fingerprint));
 }

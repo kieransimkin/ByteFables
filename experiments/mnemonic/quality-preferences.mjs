@@ -28,7 +28,7 @@ export function validatePreferences(preferences,labels){
  // A text used by the absolute training model cannot enter a held-out pair,
  // even if the pair was collected under a different group identifier.
  const splitByText=new Map(labels.rows.map(r=>[norm(r.text),r.split])),splitByGroup=new Map(labels.rows.map(r=>[r.group,r.split]));
- const seen=new Set(),counts={train:0,holdout:0},sources={};
+ const seen=new Set(),counts={train:0,holdout:0},sources=Object.create(null);
  for(const r of preferences.rows){
   if(!r||typeof r.group!=='string'||!r.group||!['train','holdout'].includes(r.split)||!CRITERIA.includes(r.criterion)||typeof r.source!=='string'||!r.source||typeof r.left!=='string'||typeof r.right!=='string'||r.left.length>2048||r.right.length>2048||!r.left.trim()||!r.right.trim()||!['left','right','tie'].includes(r.choice))throw Error('Invalid preference row');
   if(splitByGroup.has(r.group)&&splitByGroup.get(r.group)!==r.split)throw Error('Preference group leakage');
@@ -46,7 +46,7 @@ export function validatePreferences(preferences,labels){
   seen.add(key);counts[r.split]++;sources[r.source]=(sources[r.source]??0)+1;
  }
  if(!counts.train)throw Error('Training comparisons required');
- return {counts,sources};
+ return {counts,sources:{...sources}};
 }
 function pairDifference(row,keys){
  const a=qualityFeatures(row.left),b=qualityFeatures(row.right);

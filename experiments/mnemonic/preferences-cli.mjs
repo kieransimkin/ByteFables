@@ -5,6 +5,7 @@ import { stdin,stdout } from 'node:process';
 import { trainQuality } from './quality-model.mjs';
 import { trainPreferences } from './quality-preferences.mjs';
 import { createPreferenceTasks } from './preference-tasks.mjs';
+import { atomicWriteJSON } from './evolution-checkpoint.mjs';
 const [action,path,...args]=process.argv.slice(2);
 const labels=JSON.parse(readFileSync(new URL('./quality-labels-v0.json',import.meta.url),'utf8'));
 if(action==='generate'){
@@ -33,7 +34,7 @@ if(action==='generate'){
    if(answer==='s')continue;
    dataset.rows.push({group:t.group,split:t.split,criterion:t.criterion,left:t.left,right:t.right,choice:{a:'left',b:'right',t:'tie'}[answer],source});
    // Save after every choice, so an interrupted session can be resumed.
-   writeFileSync(output,JSON.stringify(dataset,null,2)+'\n');done.add(t.group);
+   atomicWriteJSON(output,dataset);done.add(t.group);
   }
  }finally{rl.close();}
  console.log('Recorded '+dataset.rows.length+' comparisons in '+output);
