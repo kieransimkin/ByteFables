@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { PROFILE_PACK_IDS, profileDefinition } from './profiles.mjs';
 import { compileCountedGrammar } from './counted-grammar.mjs';
 import { CONDITIONAL_PACK_IDS, graphDefinition } from './conditional-profiles.mjs';
+import { makeAlternatingPack, planMachine, unrankMachineStory, rankMachineStory } from './alternating.mjs';
 
 export function compile(id, roles, templates) {
   if (!/^[a-z0-9-]+$/.test(id)) throw Error("Bad pack id");
@@ -29,6 +30,7 @@ export function compile(id, roles, templates) {
 }
 
 export function plan(pack,bits){
+  if(pack.machine)return planMachine(pack,bits);
   if(!Number.isSafeInteger(bits)||bits<1||bits>2144)throw Error("Bad frame size");
   const target=1n<<BigInt(bits), counts=[1n];let capacity=0n;
   for(let w=1;w<=1024;w++){
@@ -41,6 +43,7 @@ export function plan(pack,bits){
 }
 
 export function unrankStory(p,rank){
+  if(p.pack.machine)return unrankMachineStory(p,rank);
   if(typeof rank!=="bigint"||rank<0n||rank>=p.capacity)throw Error("Rank out of bounds");
   let remaining=1;
   while(rank>=p.counts[remaining]){rank-=p.counts[remaining];remaining++;}
@@ -67,6 +70,7 @@ export function unrankStory(p,rank){
 }
 
 export function rankStory(p,story){
+  if(p.pack.machine)return rankMachineStory(p,story);
   if(typeof story!=="string"||story.length>65536||!story.endsWith("."))throw Error("Invalid story");
   const sentences=story.slice(0,-1).split(". ").map(s=>{
     if(!/^[A-Z][a-z]*(?: [a-z]+)*$/.test(s))throw Error("Noncanonical sentence");
@@ -730,7 +734,7 @@ const denseTemplates = [
   "the @adj @noun @verb the @adj @noun near the @noun"
 ];
 export const SIZES=Object.freeze([32,33,256,264]);
-export const PACK_IDS=Object.freeze(['dense-en-gb','pilot-en-gb',...PROFILE_PACK_IDS,...CONDITIONAL_PACK_IDS]);
+export const PACK_IDS=Object.freeze(['dense-en-gb','pilot-en-gb',...PROFILE_PACK_IDS,...CONDITIONAL_PACK_IDS,'alternating-conditional-en-gb']);
 export function getPack(id){
   let p;
   if(id==='pilot-en-gb')p=compile(id,pilot,pilotTemplates);
@@ -745,6 +749,7 @@ export function getPack(id){
     const {roles,templates}=profileDefinition(id);
     p=compile(id,roles,templates);
   }else if(CONDITIONAL_PACK_IDS.includes(id))p=compileCountedGrammar(id,graphDefinition(id));
+  else if(id==='alternating-conditional-en-gb')p=makeAlternatingPack(id,graphDefinition('absurd-conditional-en-gb'),graphDefinition('diligent-conditional-en-gb'));
   else throw Error('Unknown research pack');
   // Return a fresh copy rather than expose mutable shared dictionaries. No cache.
   return p;
