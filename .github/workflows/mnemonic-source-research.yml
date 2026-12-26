@@ -6,6 +6,8 @@ on:
       - 'experiments/mnemonic/export-source-annotations.mjs'
       - 'experiments/mnemonic/source_research.py'
       - 'tests/python/test_mnemonic_sources.py'
+      - 'experiments/mnemonic/quality-labels-v1.json'
+      - 'experiments/mnemonic/benchmark-source-quality.mjs'
       - '.github/workflows/mnemonic-source-research.yml'
   workflow_dispatch:
 permissions:
@@ -72,6 +74,8 @@ jobs:
           if [[ -n "${LANCASTER_FILE:-}" ]]; then args+=(--norms "$LANCASTER_FILE"); fi
           python experiments/mnemonic/source_research.py --legacy legacy.jsonl --baseline baseline-seeds.jsonl --seeds expanded-seeds.jsonl "${args[@]}" --output source-proposals.jsonl > source-evaluation.json
           cat source-evaluation.json
+      - name: Compare expanded contrastive sentence quality labels
+        run: node experiments/mnemonic/benchmark-source-quality.mjs > source-quality-evaluation.json && cat source-quality-evaluation.json
       - name: Record research source attribution
         run: cp docs/specs/memorable-mnemonic-source-research-v0.md source-attribution.md
       - uses: actions/upload-artifact@v4
@@ -83,4 +87,5 @@ jobs:
             baseline-seeds.jsonl
             expanded-seeds.jsonl
             source-attribution.md
+            source-quality-evaluation.json
           if-no-files-found: error
