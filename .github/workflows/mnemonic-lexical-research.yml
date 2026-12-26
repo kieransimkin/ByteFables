@@ -82,6 +82,8 @@ jobs:
           cat expansion-evaluation.json
           node experiments/mnemonic/benchmark-density.mjs > density-evaluation.json
           cat density-evaluation.json
+      - name: Compare deterministic serial and parallel evolution
+        run: node experiments/mnemonic/benchmark-parallel.mjs 2 2 6 > parallel-evaluation.json && cat parallel-evaluation.json
       - uses: actions/upload-artifact@v4
         with:
           name: mnemonic-semantic-evaluation
@@ -90,4 +92,5 @@ jobs:
             density-evaluation.json
             expansion-evaluation.json
             plural-proposals.jsonl
+            parallel-evaluation.json
           if-no-files-found: error

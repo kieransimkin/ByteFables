@@ -1,32 +1,79 @@
-// Structural proof-certificate recogniser for the known rank constructions.
-// Not a proof assistant, and not a security or production-approval gate.
+// Structural proof-certificate recogniser for known reversible constructions.
+// Not a proof assistant or a guarantee of interpreter execution resources.
 import { canonicalJSON, DEFAULT_LIMITS } from './functional-ir.mjs';
 import { compileGenome, SIZES } from './functional-genome.mjs';
 import { makeSeed, MAPPINGS } from './functional-seeds.mjs';
-
+import { founderCatalogue } from './functional-founders.mjs';
 const programKey=p=>canonicalJSON(p);
+const unproved=reason=>({status:'unproved',reason});
+const caveat='Mathematical inverse construction only; not an independent proof of interpreter resources, memory quality or secret-backup security';
 let patterns;
 function knownPatterns(){
  if(!patterns){
-  patterns=new Map();
+  const found=new Map();
   for(const mapping of MAPPINGS)for(const checkBytes of [1,2,4,8]){
    const g=makeSeed({mapping,checkBytes});
-   patterns.set(programKey(g.program),{mapping,checkBytes});
+   found.set(programKey(g.program),{family:'global-band',mapping,checkBytes});
   }
+  for(const row of founderCatalogue().filter(r=>['exact-length','chunked','full-radix'].includes(r.family))){
+   const g=row.build();
+   const blockBytes=row.id.endsWith('-chunk-three')?3:row.id.endsWith('-chunk-four')?4:null;
+   found.set(programKey(g.program),{family:row.family,checkBytes:4,blockBytes});
+  }
+  patterns=found;
  }
  return patterns;
+}
+function oneSentence(genome){
+ const story=genome.resources.stories.find(s=>s.id==='story');
+ return story?.states.length===2&&!story.states[0].accept&&story.states[0].edges.length>0&&story.states[0].edges.every(e=>e.to===1)&&story.states[1].accept&&story.states[1].edges.length===0;
+}
+const bits=x=>x.toString(2).length;
+function safe(bound,arithmetic){
+ return bound.maxChars<=DEFAULT_LIMITS.textChars&&bits(arithmetic)<=DEFAULT_LIMITS.natBits;
+}
+function verified(pattern,scheme,details){
+ return {status:'construction-verified',scheme,checksumBits:pattern.checkBytes*8,payloadSizes:[...SIZES],...details,caveat};
 }
 export function verifyConstruction(genome){
  try{
   const pattern=knownPatterns().get(programKey(genome.program));
-  if(!pattern)return {status:'unproved',reason:'Arbitrary functional program; a checked proof is required'};
-  const compiled=compileGenome(genome);
-  const limit=SIZES.reduce((s,n)=>s+(1n<<BigInt((n+pattern.checkBytes)*8)),0n);
-  const bound=compiled.storyBounds('story',limit);
-  if(bound.capacity<limit||bound.maxChars>DEFAULT_LIMITS.textChars||(limit*bound.capacity+bound.capacity).toString(2).length>DEFAULT_LIMITS.natBits)
-   return {status:'unproved',reason:'Construction exceeds conservative text or arithmetic bounds'};
-  return {status:'construction-verified',scheme:'disjoint-frame-bands+exact-story-rank',mapping:pattern.mapping,checksumBits:pattern.checkBytes*8,
-    payloadSizes:[...SIZES],maxWords:bound.maxWords,maxCharsBound:bound.maxChars,capacity:bound.capacity.toString(),frameCount:limit.toString(),
-    caveat:'Mathematical inverse construction only; not an independent proof of interpreter resources, memory quality or secret-backup security'};
- }catch(e){return {status:'unproved',reason:String(e.message).slice(0,200)};}
+  if(!pattern)return unproved('Arbitrary functional program; a checked proof is required');
+  const c=compileGenome(genome),target=n=>1n<<BigInt((n+pattern.checkBytes)*8);
+  if(pattern.family==='global-band'){
+   const limit=SIZES.reduce((s,n)=>s+target(n),0n),bound=c.storyBounds('story',limit);
+   if(bound.capacity<limit||!safe(bound,limit*bound.capacity+bound.capacity))return unproved('Construction exceeds conservative text or arithmetic bounds');
+   return verified(pattern,'disjoint-frame-bands+exact-story-rank',{mapping:pattern.mapping,maxWords:bound.maxWords,maxCharsBound:bound.maxChars,capacity:bound.capacity.toString(),frameCount:limit.toString()});
+  }
+  if(pattern.family==='exact-length'){
+   const rows=[],used=new Set();
+   for(const size of SIZES){
+    const words=c.run('wordsFor',[BigInt(size)]).value,limit=target(size),bound=c.exactBounds('story',words);
+    if(used.has(words)||c.run('sizeFor',[words]).value!==BigInt(size)||bound.capacity<limit||!safe(bound,(limit+bound.capacity)**2n))return unproved('Exact-length schedule has insufficient or overlapping capacity');
+    used.add(words);rows.push({size,maxWords:Number(words),capacity:bound.capacity.toString(),frameCount:limit.toString()});
+   }
+   return verified(pattern,'exact-length+affine-bijection+optional-spread',{sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
+  }
+  // Independent sentence blocks must remain exactly one sentence per digit.
+  if(!oneSentence(genome))return unproved('Block construction requires one-sentence grammar');
+  if(pattern.family==='chunked'){
+   const k=pattern.blockBytes,limit=1n<<BigInt(k*8),bound=c.storyBounds('story',limit);
+   const sizes=SIZES.map(size=>({size,blocks:Math.ceil((size+pattern.checkBytes+1)/k),maxWords:Math.ceil((size+pattern.checkBytes+1)/k)*bound.maxWords}));
+   if(bound.capacity<limit||sizes.some(s=>s.blocks>DEFAULT_LIMITS.items||s.blocks*bound.maxChars>DEFAULT_LIMITS.textChars))return unproved('Chunk bounds exceeded');
+   return verified(pattern,'power-of-two-sentence-blocks+canonical-padding',{blockBytes:k,sizes,maxWords:Math.max(...sizes.map(s=>s.maxWords))});
+  }
+  if(pattern.family==='full-radix'){
+   const w=c.run('blockWords',[]).value,bound=c.exactBounds('story',w),radix=bound.capacity,used=new Set(),sizes=[];
+   if(radix<2n)return unproved('Sentence radix below two');
+   for(const size of SIZES){
+    const digits=c.run('digitsFor',[BigInt(size)]).value;
+    if(digits<1n||digits>1024n||used.has(digits)||c.run('sizeFor',[digits]).value!==BigInt(size))return unproved('Overlapping or invalid radix widths');
+    const capacity=radix**digits,words=digits*w;
+    if(capacity<target(size)||words>1024n||digits>BigInt(DEFAULT_LIMITS.items)||!safe({maxChars:Number(digits)*bound.maxChars},capacity))return unproved('Radix schedule capacity or resource bound exceeded');
+    used.add(digits);sizes.push({size,digits:Number(digits),maxWords:Number(words),capacity:capacity.toString(),frameCount:target(size).toString()});
+   }
+   return verified(pattern,'full-radix-positional-sentence-blocks',{radix:radix.toString(),blockWords:Number(w),sizes,maxWords:Math.max(...sizes.map(s=>s.maxWords))});
+  }
+  return unproved('Unknown construction');
+ }catch(e){return unproved(String(e.message).slice(0,200));}
 }

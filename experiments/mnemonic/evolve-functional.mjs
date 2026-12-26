@@ -9,6 +9,7 @@ import { verifyConstruction } from './functional-certificate.mjs';
 import { founderCatalogue } from './functional-founders.mjs';
 import { trainDefaultQuality, scoreGenomeQuality } from './quality-fitness.mjs';
 import { OBJECTIVES } from './quality-model.mjs';
+import { evaluateGenome } from './candidate-evaluation.mjs';
 export function randomSource(seed){
  let state=seed>>>0;
  const next=n=>{
@@ -125,35 +126,41 @@ export function createEvolutionSession(options={}){
  const resume=options.resume??null;
  const fixtures=syntheticFixtures(samples,seed^0x51f15e),holdout=syntheticFixtures(samples,seed^0x8f1d);
  const rand=randomSource(resume?.randomState??seed),archive=new Set(),rejections=Object.create(null),history=[],founders=[];
- let pop=[],niches=[],attempts=0,generation=0;
+ let pop=[],niches=[],attempts=0,generation=0,busy=false,failed=false;
  const reject=code=>{rejections[code]=(rejections[code]??0)+1;};
+ const context={fixtures,model:training.model,goals,requireConstruction};
  function qualify(genome,metadata){
-  const report=validateCandidate(genome,{fixtures});
-  if(report.status!=='tested')return {failure:report};
-  if(requireConstruction){
-   const c=verifyConstruction(genome);
-   if(c.status!=='construction-verified')return {failure:{code:'unproved',reason:c.reason}};
-  }
-  const quality=scoreGenomeQuality(genome,training.model,fixtures,goals);
-  return {entry:{genome,...metadata,report,quality}};
+  const result=evaluateGenome(genome,context);
+  return result.failure?result:{entry:{genome,...metadata,...result}};
  }
- function assess(build,genes,operator,family,founderId=null,parents=[]){
+ function stage(build,genes,operator,family,founderId=null,parents=[]){
   attempts++;
   try{
    const genome=build(),key=digest(canonicalJSON(genome));
-   if(archive.has(key)){if(founderId)founders.push({id:founderId,family,status:'duplicate'});return;}
+   if(archive.has(key)){if(founderId)founders.push({id:founderId,family,status:'duplicate'});return null;}
    if(archive.size>=MAX_ARCHIVE)throw Error('Archive budget reached');
    archive.add(key);
-   const {entry,failure}=qualify(genome,{genes,operator,family,founderId,parents});
-   if(failure){
-    reject(failure.code);if(founderId)founders.push({id:founderId,family,status:'rejected',code:failure.code,reason:failure.reason});return;
-   }
-   pop.push(entry);
-   if(founderId)founders.push({id:founderId,family,status:'tested',digest:entry.report.id,bySize:entry.report.bySize,quality:entry.quality});
+   return {genome,key,metadata:{genes,operator,family,founderId,parents}};
   }catch(e){
    const code=typeof e.code==='string'?e.code:'candidate-build-or-fitness';reject(code);
    if(founderId)founders.push({id:founderId,family,status:'rejected',code,reason:String(e.message).slice(0,200)});
+   return null;
   }
+ }
+ function accept(job,result){
+  const {genome,key,metadata}=job,{family,founderId}=metadata;
+  if(result?.failure){
+   const failure=result.failure;
+   if(typeof failure.code!=='string')throw Error('Invalid candidate evaluation failure');
+   reject(failure.code);if(founderId)founders.push({id:founderId,family,status:'rejected',code:failure.code,reason:failure.reason});return;
+  }
+  if(result?.report?.status!=='tested'||result.report.id!==key||!result.quality)throw Error('Candidate evaluator returned a mismatched result');
+  const entry={genome,...metadata,...result};
+  pop.push(entry);
+  if(founderId)founders.push({id:founderId,family,status:'tested',digest:entry.report.id,bySize:entry.report.bySize,quality:entry.quality});
+ }
+ function assess(...args){
+  const job=stage(...args);if(job)accept(job,evaluateGenome(job.genome,context));
  }
  function updateNiches(candidates){
   const pool=distinct([...niches,...candidates]);
@@ -186,11 +193,15 @@ export function createEvolutionSession(options={}){
   for(const row of founderCatalogue())if(mode==='all'||row.mode===mode)assess(row.build,row.genes,'founder',row.family,row.id);
   updateNiches(pop);
  }
- function step(){
+ function requireIdle(){if(failed)throw Error('Session failed; resume from the last committed checkpoint');if(busy)throw Error('Generation evaluation in progress');}
+ function prepareGeneration(){
+  requireIdle();
   if(generation>=MAX_GENERATIONS)throw Error('Maximum generations reached');
   const parents=distinct([...pop,...niches]);
-  if(!parents.length)return false;
-  pop=[...parents];
+  if(!parents.length)return null;
+  busy=true;pop=[...parents];
+  const jobs=[];
+  const enqueue=(...args)=>{const job=stage(...args);if(job)jobs.push(job);};
   const families=[...new Set(parents.map(p=>p.family))];
   for(let i=0;i<population*2;i++){
    const lineage=families[(i+generation)%families.length],pool=parents.filter(p=>p.family===lineage);
@@ -198,26 +209,46 @@ export function createEvolutionSession(options={}){
    if(op===0&&a.genes){
     const genes=mutateGenes(a.genes,rand);
     if(mode!=='all')genes.mode=mode;
-    assess(()=>makeSeed(genes),genes,'linked-gene-mutation',a.family,null,ids);
-   }else if(op===1)assess(()=>mutateGrammar(a.genome,rand),null,'grammar-mutation',a.family,null,ids);
-   else if(op===2)assess(()=>mutateAST(a.genome,rand),null,'ast-mutation',a.family,null,ids);
-   else if(op===3)assess(()=>typedCrossover(a.genome,b.genome,rand),null,'typed-crossover',a.family,null,ids);
-   else if(op===4)assess(()=>growAST(a.genome,rand),null,'expression-growth',a.family,null,ids);
-   else if(op===5)assess(()=>growFunction(a.genome,rand),null,'function-growth',a.family,null,ids);
-   else if(op===6)assess(()=>mutateStructure(a.genome,rand),null,'structure-mutation',a.family,null,ids);
-   else assess(()=>crossoverResources(a.genome,b.genome,rand),null,'resource-crossover',a.family,null,ids);
+    enqueue(()=>makeSeed(genes),genes,'linked-gene-mutation',a.family,null,ids);
+   }else if(op===1)enqueue(()=>mutateGrammar(a.genome,rand),null,'grammar-mutation',a.family,null,ids);
+   else if(op===2)enqueue(()=>mutateAST(a.genome,rand),null,'ast-mutation',a.family,null,ids);
+   else if(op===3)enqueue(()=>typedCrossover(a.genome,b.genome,rand),null,'typed-crossover',a.family,null,ids);
+   else if(op===4)enqueue(()=>growAST(a.genome,rand),null,'expression-growth',a.family,null,ids);
+   else if(op===5)enqueue(()=>growFunction(a.genome,rand),null,'function-growth',a.family,null,ids);
+   else if(op===6)enqueue(()=>mutateStructure(a.genome,rand),null,'structure-mutation',a.family,null,ids);
+   else enqueue(()=>crossoverResources(a.genome,b.genome,rand),null,'resource-crossover',a.family,null,ids);
   }
+  return jobs;
+ }
+ function commitGeneration(jobs,results){
+  if(!Array.isArray(results)||results.length!==jobs.length)throw Error('Incomplete candidate evaluation batch');
+  jobs.forEach((job,i)=>accept(job,results[i]));
   updateNiches(pop);
   pop=select(pop,population);
   generation++;
   history.push({generation,survivors:pop.length,families:[...new Set(pop.map(x=>x.family))],nicheFamilies:[...new Set(niches.map(x=>x.family))],attempts,rejections:{...rejections}});
-  return true;
+  busy=false;return true;
+ }
+ function step(){
+  requireIdle();
+  try{
+   const jobs=prepareGeneration();if(jobs===null)return false;
+   return commitGeneration(jobs,jobs.map(j=>evaluateGenome(j.genome,context)));
+  }catch(error){if(busy)failed=true;busy=false;throw error;}
+ }
+ async function stepParallel(evaluateBatch){
+  requireIdle();if(typeof evaluateBatch!=='function')throw Error('Missing parallel evaluator');
+  try{
+   const jobs=prepareGeneration();if(jobs===null)return false;
+   const results=jobs.length?await evaluateBatch(jobs.map(j=>j.genome),copy(context)):[];
+   return commitGeneration(jobs,results);
+  }catch(error){if(busy)failed=true;busy=false;throw error;}
  }
  function snapshot(){
-  return copy({schema:'BFL-checkpoint/1',config,modelDigest,randomState:rand.snapshot(),generation,attempts,archive:[...archive],rejections,history,founders,population:pop.map(compactEntry),niches:niches.map(compactEntry)});
+  requireIdle();return copy({schema:'BFL-checkpoint/1',config,modelDigest,randomState:rand.snapshot(),generation,attempts,archive:[...archive],rejections,history,founders,population:pop.map(compactEntry),niches:niches.map(compactEntry)});
  }
  function finish(){
-  const frontier=pop.filter(a=>!pop.some(b=>b!==a&&dominates(b,a))),evaluated=new Map();
+  requireIdle();const frontier=pop.filter(a=>!pop.some(b=>b!==a&&dominates(b,a))),evaluated=new Map();
   function held(x){
    if(!evaluated.has(x.report.id)){
     const validation=validateCandidate(x.genome,{fixtures:holdout});
@@ -232,8 +263,8 @@ export function createEvolutionSession(options={}){
    qualityTraining:{datasetSha256:training.datasetSha256??null,modelDigest,evaluation:training.evaluation,training:training.model.training},
    warning:'Tested, not certified. Sample maxima are not exact capacity bounds. Quality scores are learned proxies, not human preference/recall. Arbitrary AST operators can change error-detection strength; no promotion to a production standard.'});
  }
- function progress(){return {generation,attempts,unique:archive.size,population:pop.length,niches:niches.length,families:[...new Set(niches.map(x=>x.family))],rejections:{...rejections}};}
- return Object.freeze({step,snapshot,finish,progress});
+ function progress(){requireIdle();return {generation,attempts,unique:archive.size,population:pop.length,niches:niches.length,families:[...new Set(niches.map(x=>x.family))],rejections:{...rejections}};}
+ return Object.freeze({step,stepParallel,snapshot,finish,progress});
 }
 export function restoreEvolutionSession(checkpoint,{qualityTraining=null}={}){
  if(!checkpoint||typeof checkpoint!=='object'||!checkpoint.config)throw Error('Invalid checkpoint');

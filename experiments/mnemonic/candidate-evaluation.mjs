@@ -1,0 +1,18 @@
+// Shared deterministic evaluation boundary for serial and worker execution.
+// No candidate gets access to host state, quality weights or worker APIs.
+import { validateCandidate } from './functional-genome.mjs';
+import { verifyConstruction } from './functional-certificate.mjs';
+import { scoreGenomeQuality } from './quality-fitness.mjs';
+export function evaluateGenome(genome,{fixtures,model,goals,requireConstruction}){
+ try{
+  const report=validateCandidate(genome,{fixtures});
+  if(report.status!=='tested')return {failure:report};
+  if(requireConstruction){
+   const c=verifyConstruction(genome);
+   if(c.status!=='construction-verified')return {failure:{code:'unproved',reason:c.reason}};
+  }
+  return {report,quality:scoreGenomeQuality(genome,model,fixtures,goals)};
+ }catch(e){
+  return {failure:{code:typeof e.code==='string'?e.code:'candidate-build-or-fitness',reason:String(e.message).slice(0,200)}};
+ }
+}
