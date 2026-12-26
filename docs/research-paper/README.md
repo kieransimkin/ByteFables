@@ -50,3 +50,10 @@ The next research milestone is a **draft-only** human-study preregistration doss
 A local-only allocation utility is available at experiments/mnemonic/compact23-recall-allocate.mjs. Given the frozen codec input and an expanded 8×8 study key, it creates random 128-bit participant codes, uses a cryptographic Fisher–Yates shuffle to map codes to balanced slots, and writes separate participant folders plus a researcher-only allocation manifest. The output directory must be new; the manifest is integrity-digested and must be kept out of source control and CI artifacts. This utility does not recruit, consent, distribute, or contact participants.
 
 See the [preregistration draft](../specs/memorable-mnemonic-compact23-preregistration-draft-v1.md), [participant information draft](../specs/memorable-mnemonic-compact23-participant-information-draft-v1.md), [consent draft](../specs/memorable-mnemonic-compact23-consent-draft-v1.md), [data-management draft](../specs/memorable-mnemonic-compact23-data-management-draft-v1.md), and [machine-readable readiness gates](../specs/memorable-mnemonic-compact23-preregistration-readiness-v1.json).
+
+
+## Missingness-model operating-characteristic calibration
+
+A synthetic calibration harness calls the production pattern-mixture imputation implementation directly. It covers MCAR, codec-dependent MAR, outcome-dependent MNAR, differential MNAR and low-ability attrition. At the non-inferiority boundary it estimates false non-inferiority declaration rates; at an interior alternative it estimates one-sided lower-bound coverage and power. MNAR conditions are tested both at the zero-shift reference and with simulator-known oracle shifts. Oracle shifts are a diagnostic only: they cannot be estimated from real missing outcomes.
+
+The 250-replication CI run is exploratory and uploads an aggregate JSON artifact. It is not independent statistical validation, does not justify the 10-point margin, and does not resolve the distinction between the eligible-population primary estimand and the all-assigned sensitivity estimand. See the calibration protocol at ../specs/memorable-mnemonic-compact23-tipping-calibration-v1.md.
