@@ -1,0 +1,42 @@
+name: Mnemonic Compact density research
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/compact-density.mjs'
+      - 'experiments/mnemonic/benchmark-compact-density.mjs'
+      - 'tests/mnemonic-compact-density.test.mjs'
+      - '.github/workflows/mnemonic-compact-density.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-compact-density.test.mjs tests/mnemonic-mixed-width.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-compound-image-research
+          path: compound-input
+          run-id: '51928233179'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-themed-narrative-research
+          path: prior-input
+          run-id: '51938762329'
+          github-token: '${{ github.token }}'
+      - run: |
+          node experiments/mnemonic/benchmark-compact-density.mjs density compound-input/compound-packs.json prior-input
+          cp compound-input/source-attribution.md compound-input/wordfreq-upstream-attribution.txt density/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mnemonic-compact-density-research
+          path: density/
+          if-no-files-found: error
