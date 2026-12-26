@@ -220,3 +220,27 @@ test('encoded connectives permit and or then while retaining deterministic refer
   }
  }
 });
+
+test('flexible triple action grammar admits one through three complete actions only',()=>{
+ const o={reciprocalOpening:true,compound:true,flexible:true,adaptiveOrder:true,connectives:true,tripleActions:true};
+ const opening='Carlos the bat greeted snail. Go faster snail rescued carlos. ';
+ const a='Carlos chased moths',b='Snail tasted apples.';
+ const v=namedCastValidator(policy,o);
+ for(const tail of ['', ' and carried lanterns',' and carried lanterns then played drums'])assert.ok(v(opening+a+tail+'. '+b));
+ assert.ok(!v(opening+a+' and carried lanterns then played drums and tasted apples. '+b));
+ assert.ok(!v(opening+a+' and carried lanterns then played. '+b));
+ assert.ok(!namedCastValidator(policy,{...o,tripleActions:false})(opening+a+' and carried lanterns then played drums. '+b));
+ assert.throws(()=>namedResources(policy,{tripleActions:true}));
+ for(const aliases of [true,false])for(const boundedImbalance of [true,false]){
+  const opts={...o,aliases,boundedImbalance};
+  const g=makeNamedCastSeed(policy,opts),c=compileGenome(g),cert=verifyConstruction(g);
+  assert.equal(cert.status,'construction-verified',JSON.stringify(cert));assert.equal(cert.checksumBits,32);
+  assert.ok(exactNamedReference(g,policy,opts));
+  for(const x of syntheticFixtures(0)){
+   const s=c.run('encode',[x]).value;assert.equal(s.tag,'some');
+   assert.ok(namedCastValidator(policy,opts)(s.value));
+   assert.deepEqual(c.run('decode',[s.value]).value,{tag:'some',value:x});
+   assert.equal(restoreNamedCast(displayNamedCast(s.value)),s.value);
+  }
+ }
+});
