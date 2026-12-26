@@ -34,6 +34,7 @@ on:
       - 'docs/specs/memorable-mnemonic-compact23-preregistration-readiness-v1.json'
       - 'docs/research-paper/README.md'
       - 'docs/research-paper/manuscript.md'
+      - 'docs/research-paper/manuscript.md'
       - 'docs/research-paper/compact23-expanded-recall-sensitivity-v1.json'
       - 'docs/research-paper/compact23-recall-missingness-sensitivity-v1.json'
       - 'docs/research-paper/compact23-recall-tipping-calibration-v1.json'
