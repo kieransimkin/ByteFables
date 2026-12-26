@@ -31,7 +31,8 @@ console.log(JSON.stringify({profile,sourceSchema:source.schema,sourceChars:JSON.
 const fixtures=syntheticFixtures(4,0x43444e56),fixed=new Set(syntheticFixtures(0)),holdout=syntheticFixtures(48,0x43444e48).filter(x=>!fixed.has(x));
 mkdirSync(out,{recursive:true});
 const originalGraph=source.resources.sentences[0].graph,smallGraph=minimizeGrammar(originalGraph);
-if(!checkLanguageInclusion(originalGraph,[smallGraph]).included||!checkLanguageInclusion(smallGraph,[originalGraph]).included)throw Error('Minimized reference differs');
+const inclusionOptions=source.schema===LARGE_SCHEMA?{maxWork:8000000,large:true}:{};
+if(!checkLanguageInclusion(originalGraph,[smallGraph],inclusionOptions).included||!checkLanguageInclusion(smallGraph,[originalGraph],inclusionOptions).included)throw Error('Minimized reference differs');
 const minimized=structuredClone(source);minimized.resources.sentences[0].graph=smallGraph;
 const storage={original:grammarSize(originalGraph),minimized:grammarSize(smallGraph)};
 if(storage.minimized.tokens<=EXPANDED_RESOURCE_LIMITS.tokenOccurrences&&canonicalJSON(minimized).length<=EXPANDED_RESOURCE_LIMITS.jsonChars-100000)minimized.schema=EXPANDED_SCHEMA;
@@ -43,9 +44,10 @@ if(storage.minimized.chars<storage.original.chars){
 }
 for(const [name,g,flat] of proposals){
  const c=compileGenome(g),cert=verifyConstruction(g);
- if(cert.status!=='construction-verified'||cert.checksumBits!==32||qualifyLanguage(g,'valency',name==='baseline'?controlPack:pack).status!=='reference-qualified')throw Error('Unqualified '+name);
+ const qualification=qualifyLanguage(g,'valency',name==='baseline'?controlPack:pack);
+ if(cert.status!=='construction-verified'||cert.checksumBits!==32||qualification.status!=='reference-qualified')throw Error('Unqualified '+name+': '+JSON.stringify({certificate:cert,qualification}));
  const validator=candidateStoryValidator(g,name==='baseline'?controlPack:pack,'valency'),v=validateCandidate(g,{fixtures,validateStory:validator});
- if(v.status!=='tested')throw Error('Validation failed '+name);
+ if(v.status!=='tested')throw Error('Validation failed '+name+': '+JSON.stringify(v));
  const layout=flat?createFixedWordLayout(g):null,mixed=flat?null:createMixedWordLayout(g),counts={},segmentation={};
  for(const x of holdout){
   const t=c.run('encode',[x]).value.value,sz=x.length/2,s=storyStructure(t);
