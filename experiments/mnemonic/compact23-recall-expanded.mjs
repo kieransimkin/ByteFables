@@ -230,7 +230,7 @@ export function runMissingnessSensitivity(options={}){
   const result=simulateExpandedScenario({...design,baseRate:options.baseRate??0.6,trueDifference,
    margins:options.margins??[0.10],cohortCounts,replications,seed:(seed+index*104729)>>>0,
    attrition:options.attrition??0.15,positionEffectPerStep:options.positionEffectPerStep??-0.01,
-   participantFatigueSd:options.participantFatigueSd??0.005,...missingness});
+   participantFatigueSd:options.participantFatigueSd??0.005,...missingness,name:design.name});
   scenarios.push({design:result.design,missingness,trueDifference,baseRate:result.baseRate,
    assumptions:result.assumptions,results:result.results});
   index++;
