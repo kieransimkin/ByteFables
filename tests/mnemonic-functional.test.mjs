@@ -4,6 +4,7 @@ import { compileProgram, CandidateFault, canonicalJSON } from '../experiments/mn
 import { compileGenome, validateCandidate, syntheticFixtures } from '../experiments/mnemonic/functional-genome.mjs';
 import { makeSeed, MAPPINGS } from '../experiments/mnemonic/functional-seeds.mjs';
 import { mutateAST, crossoverAST, mutateGrammar, randomSource, evolve } from '../experiments/mnemonic/evolve-functional.mjs';
+import { analyse, typedCrossover, growAST, growFunction, mutateStructure, crossoverResources } from '../experiments/mnemonic/functional-genetics.mjs';
 const n=value=>({op:'nat',value:String(value)}),v=name=>({op:'var',name}),p=(name,...args)=>({op:'prim',name,args}),c=(name,...args)=>({op:'call',name,args});
 const fn=(name,params,returns,body)=>({name,params,returns,body});
 const host={id:'fixture',sha256:()=>{throw Error('unexpected');},story:()=>{throw Error('unexpected');}};
@@ -56,4 +57,21 @@ test('small evolutionary run selects only tested genomes and reports holdout',()
  const r=evolve({seed:99,generations:1,population:2,samples:0});
  assert.ok(r.finalists.length);assert.ok(r.finalists.every(f=>f.report.status==='tested'));
  assert.ok(r.finalists.every(f=>f.holdout.status==='tested'||f.holdout.status==='rejected'));
+});
+
+test('typed genetic growth and crossover generate well-typed recursive programs',()=>{
+ const a=makeSeed(),b=makeSeed({mapping:'reverse-spread'}),before=canonicalJSON(a);
+ const sites=analyse(a).sites;
+ assert.ok(sites.some(s=>s.type==='nat'&&s.scope.some(([n,t])=>n==='size'&&t==='nat')));
+ for(let i=0;i<30;i++){
+  for(const g of [typedCrossover(a,b,randomSource(i)),growAST(a,randomSource(i)),growFunction(a,randomSource(i))])compileProgram(g.program,{});
+ }
+ assert.equal(canonicalJSON(a),before);
+ assert.equal(canonicalJSON(mutateStructure(a,randomSource(4))),canonicalJSON(mutateStructure(a,randomSource(4))));
+ assert.equal(canonicalJSON(crossoverResources(a,b,randomSource(4))),canonicalJSON(crossoverResources(a,b,randomSource(4))));
+});
+test('validation fixtures cannot bypass any supported size or boundary case',()=>{
+ const g=makeSeed();
+ assert.equal(validateCandidate(g,{fixtures:[]}).code,'contract');
+ assert.equal(validateCandidate(g,{fixtures:syntheticFixtures(0).slice(1)}).code,'contract');
 });

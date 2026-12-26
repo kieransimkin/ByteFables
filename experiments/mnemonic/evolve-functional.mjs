@@ -3,6 +3,7 @@
 import { canonicalJSON } from './functional-ir.mjs';
 import { validateCandidate, syntheticFixtures } from './functional-genome.mjs';
 import { makeSeed, MODES, FILTERS, MAPPINGS } from './functional-seeds.mjs';
+import { typedCrossover, growAST, growFunction, mutateStructure, crossoverResources } from './functional-genetics.mjs';
 export function randomSource(seed){
  let state=seed>>>0;
  return n=>{if(!Number.isSafeInteger(n)||n<1)throw Error('Invalid random range');state=(Math.imul(state,1664525)+1013904223)>>>0;return state%n;};
@@ -85,14 +86,18 @@ export function evolve({seed=12345,generations=3,population=6,samples=1,mode='ab
   if(!parents.length)break;
   pop=[...parents];
   for(let i=0;i<population*2;i++){
-   const a=parents[rand(parents.length)],b=parents[rand(parents.length)],op=rand(4);
+   const a=parents[rand(parents.length)],b=parents[rand(parents.length)],op=rand(8);
    if(op===0&&a.genes){
     const genes=mutateGenes(a.genes,rand);
     // Mode is fixed by this run's objective. Explicit runs compare modes.
     genes.mode=mode;assess(makeSeed(genes),genes,'linked-gene-mutation');
    }else if(op===1)assess(mutateGrammar(a.genome,rand),null,'grammar-mutation');
    else if(op===2)assess(mutateAST(a.genome,rand),null,'ast-mutation');
-   else assess(crossoverAST(a.genome,b.genome,rand),null,'ast-crossover');
+   else if(op===3)assess(typedCrossover(a.genome,b.genome,rand),null,'typed-crossover');
+   else if(op===4)assess(growAST(a.genome,rand),null,'expression-growth');
+   else if(op===5)assess(growFunction(a.genome,rand),null,'function-growth');
+   else if(op===6)assess(mutateStructure(a.genome,rand),null,'structure-mutation');
+   else assess(crossoverResources(a.genome,b.genome,rand),null,'resource-crossover');
   }
   pop=select(pop,population);
   history.push({generation:g+1,survivors:pop.length,attempts,rejections:{...rejections}});

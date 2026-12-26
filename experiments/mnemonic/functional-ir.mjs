@@ -124,7 +124,7 @@ export function compileProgram(program,host,overrides={}){
   const snapshot=JSON.parse(canonicalJSON(program));
   shape(snapshot,['functions']);
   if(!Array.isArray(snapshot.functions)||!snapshot.functions.length||snapshot.functions.length>128)fail('schema','Invalid function set');
-  const funcs=new Map(),types=new Map();
+  const funcs=new Map(),types=new Map(),scopes=new Map();
   for(const f of snapshot.functions){
     shape(f,['name','params','returns','body']);
     if(!nameOK(f.name)||funcs.has(f.name)||!Array.isArray(f.params)||f.params.length>16)fail('schema','Invalid function');
@@ -179,7 +179,7 @@ export function compileProgram(program,host,overrides={}){
       }
       default:return fail('schema','Unknown expression '+e.op);
     }
-    types.set(e,t);return t;
+    types.set(e,t);scopes.set(e,[...env.entries()]);return t;
   }
   for(const f of funcs.values())requireType(infer(f.body,f.env),f.returns);
   function run(name,args){
@@ -234,6 +234,13 @@ export function compileProgram(program,host,overrides={}){
     const value=validateValue(invoke(f,values,0),f.returns,L);
     return {value,fuelUsed:used};
   }
-  // Return only immutable signature data and an evaluator; never expose AST.
-  return Object.freeze({run,signatures:Object.freeze(Object.fromEntries([...funcs].map(([n,f])=>[n,JSON.stringify([[...f.env.values()],f.returns])]))),nodeCount:nodes});
+  // Export type and lexical-scope metadata, but never expose the compiled AST.
+  const sites=[];
+  function collect(x,path){
+    if(!x||typeof x!=='object')return;
+    if(types.has(x))sites.push({path,type:types.get(x),scope:scopes.get(x)});
+    for(const [k,v] of Object.entries(x))collect(v,[...path,Array.isArray(x)?Number(k):k]);
+  }
+  collect(snapshot,[]);
+  return Object.freeze({run,signatures:Object.freeze(Object.fromEntries([...funcs].map(([n,f])=>[n,JSON.stringify([[...f.env.values()],f.returns])]))),nodeCount:nodes,sites:()=>JSON.parse(JSON.stringify(sites))});
 }

@@ -113,6 +113,8 @@ export function validateCandidate(genome,{samples=4,seed=0x5eed,limits={},fixtur
   const c=compileGenome(genome,limits);
   const call=(name,value)=>{const r=c.run(name,[value]);fuel+=r.fuelUsed;return r.value;};
   const inputs=fixtures??syntheticFixtures(samples,seed);
+  const required=syntheticFixtures(0);
+  if(!Array.isArray(inputs)||inputs.length>268||new Set(inputs).size!==inputs.length||!required.every(x=>inputs.includes(x)))fault('contract','Validation must include every fixed boundary fixture, without duplicates');
   for(const x of inputs){
    if(typeof x!=='string'||!/^(?:[0-9a-f]{2})+$/.test(x)||!SIZES.includes(x.length/2))fault('contract','Invalid synthetic fixture');
    const out=call('encode',x);
@@ -135,8 +137,17 @@ export function validateCandidate(genome,{samples=4,seed=0x5eed,limits={},fixtur
    if(call('encode','00'.repeat(n)).tag!=='none')fault('contract','Unsupported byte length accepted');
   }
   let mutations=0,mutationAccepts=0;
-  for(const s of encoded){
-   for(const changed of [s.slice(0,-1),s+' ',s.replace(/^[A-Z][a-z]*/, 'Unallocatedword')]){
+  for(let i=0;i<encoded.length;i++){
+   const s=encoded[i],sentences=s.slice(0,-1).split('. '),tokens=sentences[0].toLowerCase().split(' ');
+   const donor=encoded[(i+1)%encoded.length].match(/^[A-Z][a-z]*/)[0].toLowerCase();
+   const rebuild=words=>{
+    if(!words.length)return sentences.slice(1).join('. ')+(sentences.length>1?'.':'');
+    const first=words.join(' ');return [first[0].toUpperCase()+first.slice(1),...sentences.slice(1)].join('. ')+'.';
+   };
+   const swapped=[...tokens];if(swapped.length>1)[swapped[0],swapped[1]]=[swapped[1],swapped[0]];
+   const changedSet=new Set([s.slice(0,-1),s+' ',s.replace(/^[A-Z][a-z]*/, 'Unallocatedword'),rebuild([donor,...tokens.slice(1)]),rebuild(tokens.slice(1)),rebuild([donor,...tokens]),rebuild(swapped)]);
+   if(sentences.length>1)changedSet.add([...sentences.slice(1),sentences[0]].join('. ')+'.');
+   for(const changed of changedSet){
     if(changed===s)continue;mutations++;
     const r=call('decode',changed);
     if(r.tag==='some'){

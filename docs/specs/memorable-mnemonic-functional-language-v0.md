@@ -45,3 +45,9 @@ node experiments/mnemonic/evolve-functional-cli.mjs 3 6 12345 absurd > evolution
 npm test
 ```
 Reports retain exact finalist genomes, digest, operators, rejection counts, fitness and held-out results. Never auto-publish a candidate. Next: typed subtree-aware crossover with scope repair, grammar structure mutations, fixed-length and alternative framing seeds, formal proof combinators, adversarial test generation, independent decoder, and objective-specific semantic/human scoring.
+
+### Typed genetic programming extension
+
+The compiler exposes immutable expression site metadata (path, inferred type and lexical scope). Typed crossover selects donor expressions of the same type with compatible free variables and called-function signatures, rather than relying on coincidentally matching AST tags. Expression growth stochastically generates typed subtrees from lexical bindings, literals, constructors, conditionals, let bindings, primitives and arbitrary declared function calls, including recursive calls. Function growth introduces new typed functions and rewires a call site. Structure mutation can change graph destinations, accepting states, edge membership and story transitions/length bounds; resource crossover exchanges entire matching grammar/story resources. These operators broaden the search space but do not guarantee semantic correctness or termination. All outputs still pass the rejection gate. The search implementation uses finite stochastic operators, not an exhaustive enumerator of every BFL program.
+
+The validator requires the fixed boundary fixture suite even when a caller supplies custom fixtures, and tests additional insertion, deletion, substitution and transposition mutations. Accepted valid alternative sentences are measured and not treated as proof of a broken codec; acceptance outside the canonical encoder image is a rejection. Neither grammar validity nor type-correct crossover is a proof of inverse correctness.
