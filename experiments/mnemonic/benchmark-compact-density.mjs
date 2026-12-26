@@ -44,7 +44,7 @@ if(storage.minimized.chars<storage.original.chars){
 }
 for(const [name,g,flat] of proposals){
  const c=compileGenome(g),cert=verifyConstruction(g);
- const qualification=qualifyLanguage(g,'valency',name==='baseline'?controlPack:pack);
+ const qualification=qualifyLanguage(g,'valency',name==='baseline'?controlPack:pack,{largeProof:name!=='baseline'&&source.schema===LARGE_SCHEMA});
  if(cert.status!=='construction-verified'||cert.checksumBits!==32||qualification.status!=='reference-qualified')throw Error('Unqualified '+name+': '+JSON.stringify({certificate:cert,qualification}));
  const validator=candidateStoryValidator(g,name==='baseline'?controlPack:pack,'valency'),v=validateCandidate(g,{fixtures,validateStory:validator});
  if(v.status!=='tested')throw Error('Validation failed '+name+': '+JSON.stringify(v));
@@ -68,7 +68,7 @@ for(const [name,g,flat] of proposals){
  }
  if(cert.sizes.some(s=>counts[s.size]!==48))throw Error('Incomplete holdout');
  atomicWriteJSON(join(out,name+'.genome.json'),g);atomicWriteJSON(join(out,name+'.archive.json'),packGenome(g));
- candidates.push({name,id:c.id,certificate:cert,validation:v,wordOnly:flat,holdout:counts,segmentation});
+ candidates.push({name,id:c.id,certificate:cert,qualification,validation:v,wordOnly:flat,holdout:counts,segmentation});
 }
 const report={schema:'BFL-compact-density/0',provenance:{packSha256:sha(packPath),priorSha256:sha(join(prior,'report.json')),profile,controlPackSha256:sha(controlPackPath)},targets,storage,candidates,warning:'Cumulative capacity is an upper bound for unambiguous word-only layouts. Mixed candidate supports conservative recovery only for uniquely segmented input; punctuation remains required for ambiguous stories. No human transcription or quality result; no promotion.'};
 atomicWriteJSON(join(out,'report.json'),report);console.log(JSON.stringify(report,null,2));

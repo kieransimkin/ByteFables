@@ -4,6 +4,12 @@ on:
     paths:
       - 'experiments/mnemonic/compact-density.mjs'
       - 'experiments/mnemonic/benchmark-compact-density.mjs'
+      - 'experiments/mnemonic/grammar-language-policy.mjs'
+      - 'experiments/mnemonic/grammar-minimization.mjs'
+      - 'experiments/mnemonic/mixed-word-layout.mjs'
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'experiments/mnemonic/functional-genome.mjs'
+      - 'experiments/mnemonic/genome-archive.mjs'
       - 'tests/mnemonic-compact-density.test.mjs'
       - '.github/workflows/mnemonic-compact-density.yml'
   workflow_dispatch:
