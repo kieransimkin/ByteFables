@@ -1,0 +1,37 @@
+{
+  "schema": "BFL-compact23-preregistration-readiness/1",
+  "version": "0.1-draft",
+  "status": "draft-blocked",
+  "human_study_authorized": false,
+  "recruitment_authorized": false,
+  "packet_distribution_authorized": false,
+  "candidate_design": {
+    "story_bank": 8,
+    "stories_per_participant": 8,
+    "participants_per_content_cohort": 8,
+    "candidate_content_cohorts": 48,
+    "candidate_total_participants": 384,
+    "candidate_learning_minutes": 16,
+    "candidate_non_inferiority_margin": 0.10,
+    "margin_status": "unselected-and-unjustified",
+    "sample_size_status": "simulation-candidate-only"
+  },
+  "evidence_status": {
+    "human_observations_collected": false,
+    "ethics_approval_reference": null,
+    "preregistration_url": null,
+    "statistical_review_completed": false
+  },
+  "blocking_decisions": [
+    {"id":"margin","status":"unresolved","blocking":true,"detail":"Justify and approve the practical non-inferiority margin; 0.10 is only a simulation scenario."},
+    {"id":"primary_estimand","status":"unresolved","blocking":true,"detail":"Approve eligible available-item primary estimand and distinguish it from the all-assigned tipping-point sensitivity estimand."},
+    {"id":"missing_data_validation","status":"unresolved","blocking":true,"detail":"Independently review and simulate type-I error, coverage and power of the pattern-mixture model, including ineligible and non-submitted slots."},
+    {"id":"sample_size","status":"unresolved","blocking":true,"detail":"Re-run power and operating-characteristic simulations using the final margin, estimand and missing-data plan."},
+    {"id":"ethics_and_sponsor","status":"unresolved","blocking":true,"detail":"Identify responsible institution/sponsor and obtain the appropriate written ethics/governance decision."},
+    {"id":"participants_and_recruitment","status":"unresolved","blocking":true,"detail":"Approve age/language eligibility, recruitment route, sample description, compensation and accessibility arrangements."},
+    {"id":"participant_materials","status":"unresolved","blocking":true,"detail":"Complete and approve the participant information sheet, consent method, contact routes and withdrawal cut-off."},
+    {"id":"data_governance","status":"unresolved","blocking":true,"detail":"Identify controller, lawful basis, privacy notice, storage, encryption, access, retention, deletion and incident process."},
+    {"id":"allocation_and_blinding","status":"draft-implemented","blocking":true,"detail":"Review cryptographic allocation utility, participant-code handling, concealment limits and any analyst masking."},
+    {"id":"protocol_registration","status":"unresolved","blocking":true,"detail":"Choose registration platform and lock protocol, codec input, analysis code commit and timestamp before recruitment."}
+  ]
+}

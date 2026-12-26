@@ -8,14 +8,21 @@ on:
       - 'experiments/mnemonic/compact23-recall-tipping.mjs'
       - 'experiments/mnemonic/compact23-recall-blocks.mjs'
       - 'experiments/mnemonic/compact23-recall-expanded-study.mjs'
+      - 'experiments/mnemonic/compact23-recall-allocate.mjs'
       - 'tests/mnemonic-compact23-recall.test.mjs'
       - 'tests/mnemonic-compact23-recall-design.test.mjs'
       - 'tests/mnemonic-compact23-recall-expanded.test.mjs'
       - 'tests/mnemonic-compact23-recall-tipping.test.mjs'
       - 'tests/mnemonic-compact23-recall-expanded-study.test.mjs'
+      - 'tests/mnemonic-compact23-recall-allocate.test.mjs'
       - 'docs/specs/memorable-mnemonic-compact23-recall-power-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-expanded-design-v1.md'
       - 'docs/specs/memorable-mnemonic-compact23-missingness-tipping-point-v1.md'
+      - 'docs/specs/memorable-mnemonic-compact23-preregistration-draft-v1.md'
+      - 'docs/specs/memorable-mnemonic-compact23-participant-information-draft-v1.md'
+      - 'docs/specs/memorable-mnemonic-compact23-consent-draft-v1.md'
+      - 'docs/specs/memorable-mnemonic-compact23-data-management-draft-v1.md'
+      - 'docs/specs/memorable-mnemonic-compact23-preregistration-readiness-v1.json'
       - 'docs/research-paper/README.md'
       - 'docs/research-paper/manuscript.md'
       - 'docs/research-paper/compact23-expanded-recall-sensitivity-v1.json'
@@ -34,7 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs tests/mnemonic-compact23-recall-tipping.test.mjs tests/mnemonic-compact23-recall-expanded-study.test.mjs
+      - run: node --test tests/mnemonic-compact23-recall.test.mjs tests/mnemonic-compact23-recall-design.test.mjs tests/mnemonic-compact23-recall-expanded.test.mjs tests/mnemonic-compact23-recall-tipping.test.mjs tests/mnemonic-compact23-recall-expanded-study.test.mjs tests/mnemonic-compact23-recall-allocate.test.mjs
       - run: node experiments/mnemonic/compact23-recall-design.mjs --replications 200 --seed 20261226 --out recall-design-smoke.json
       - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 100 --seed 20261228 --out recall-expanded-smoke.json
       - run: node experiments/mnemonic/compact23-recall-expanded.mjs --replications 1500 --seed 20261228 --out recall-expanded-sensitivity.json
@@ -98,4 +105,22 @@ jobs:
             assert.ok(recall.items.every(item=>!('text' in item)&&!('codec' in item)&&!('payload' in item)));
           }
           NODE
-      # Do not upload the learning packets or researcher-only key.
+      - run: node experiments/mnemonic/compact23-recall-allocate.mjs frozen-input expanded-recall-smoke/researcher-only/study-key.json expanded-recall-allocation-smoke
+      - run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,readdirSync} from 'node:fs';
+          const root='expanded-recall-allocation-smoke';
+          const manifest=JSON.parse(readFileSync(root+'/researcher-only/allocation-manifest.json','utf8'));
+          assert.equal(manifest.participantCount,8);
+          assert.equal(new Set(manifest.assignments.map(x=>x.slot)).size,8);
+          const codes=readdirSync(root+'/participants');
+          assert.equal(codes.length,8);
+          const dir=root+'/participants/'+codes[0];
+          const learning=JSON.parse(readFileSync(dir+'/learning.json','utf8'));
+          const recall=JSON.parse(readFileSync(dir+'/recall.json','utf8'));
+          assert.equal(learning.items.length,8);
+          assert.equal(recall.items.length,8);
+          assert.ok(recall.items.every(x=>!('text' in x)&&!('codec' in x)&&!('payload' in x)));
+          NODE
+      # Do not upload the learning packets, allocation manifest, or researcher-only key.
