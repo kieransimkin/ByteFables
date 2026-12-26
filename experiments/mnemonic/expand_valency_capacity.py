@@ -112,7 +112,7 @@ def build(base, evidence, source, prior, physical, wn, pron, frequency):
             return None
         frames={f for l in s.lemmas() if l.name()==lemma for f in l.frame_ids()}
         return lemma,s.name(),frames
-    def present_forms(profile,group,action,used,tier,forbidden):
+    def present_forms(profile,group,action,used,tier,forbidden,tag="absurd:action"):
         # Keep all old forms. Add a base form only if its exact surface is
         # attested and its original inflected verb identifies its lemma.
         for old in list(action["verbs"]):
@@ -120,14 +120,22 @@ def build(base, evidence, source, prior, physical, wn, pron, frequency):
             if not v:
                 continue
             lemma,synset,_=v
-            if lemma==old or lemma in used or lemma in forbidden or not permitted(lemma,"absurd:action",tier):
+            if lemma==old or lemma in used or lemma in forbidden or not permitted(lemma,tag,tier):
                 continue
             action["verbs"].append(lemma);used.add(lemma)
             record(profile,group,action["id"],"verb",lemma,"plural-present-from-existing-past",lemma,synset)
         action["verbs"]=sorted(set(action["verbs"]))
     output=copy.deepcopy(base["profiles"])
     for original in base["profiles"]:
-        if original["mode"]!="absurd":
+        if original["mode"]=="diligent":
+            tense=copy.deepcopy(original)
+            tense["id"]="corpus-diligent-valency-tense-wide-v2"
+            for g in tense["groups"]:
+                used={w for a in g["actions"] for w in a["verbs"]}
+                blocked=set(g["actors"])|set(tense["modifiers"])|{w for a in g["actions"] for k in ["objects","objectMods"] for w in a[k]}
+                for a in g["actions"]:
+                    present_forms(tense["id"],g["id"],a,used,"wide",blocked,"diligent:"+g["id"]+":action")
+            output.append(tense)
             continue
         tier="familiar" if "familiar" in original["id"] else "wide"
         if len(original["groups"])!=1:
@@ -200,6 +208,9 @@ def main():
     from nltk.corpus import wordnet as wn
     wn.ensure_loaded()
     base,evidence,review,prior,physical=map(read_json,(a.base,a.evidence,a.source,a.prior_policy,a.physical_policy))
+    if (base["provenance"]["sourceSha256"]!=sha(a.source) or
+        base["provenance"]["policySha256"]!=sha(a.prior_policy)):
+        raise ValueError("Source or prior policy digest does not match valency pack")
     profiles,table,diagnostics,decisions=build(base,evidence,{"evidenceDigest":sha(a.evidence),"review":review},prior,physical,wn,cmudict.dict(),
         lambda w:wordfreq.zipf_frequency(w,"en",wordlist="best"))
     provenance={"basePacksSha256":sha(a.base),"baseEvidenceSha256":sha(a.evidence),"sourceSha256":sha(a.source),
