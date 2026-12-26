@@ -209,9 +209,22 @@
       "artifacts": [
         {
           "id": 17928736963,
-          "name": "compact23-payload-qualification",
+          "name": "compact23-payload-qualification-initial",
           "sha256": "6746f5d9cd7b0eaac158c301337900db345f90cb24df9db014064780fb474820",
           "bytes": 891
+        }
+      ]
+    },
+    {
+      "id": 51990761880,
+      "commit": "410e2e9a9d428750d60ebad33bcffd6e4fa1ee0e",
+      "role": "payload-unique-extended-widths",
+      "artifacts": [
+        {
+          "id": 17928493920,
+          "name": "compact23-payload-qualification-extended",
+          "sha256": "c79eebaafd5c2ae839d8802e05508ce217075ac604f27ae34f5b1e30f5129a09",
+          "bytes": 1055
         }
       ]
     }
@@ -283,8 +296,63 @@
         "transpose-word-only"
       ],
       "casesPerType": 20000,
-      "reportSha256": "2d78a5bc2600707c52123a1e5e71b5de801073a0e45cfeaa3e80f1546e94c496",
-      "independentSha256": "8c53a9142b634e343829339103895722237c3ebf95a2c4a439444ee443a8a0b3"
+      "reportSha256": "3c9c4ffa0162e213e3263d3f7e808472d3d054e95ab83da71cd7f30cc442509a",
+      "independentSha256": "8c53a9142b634e343829339103895722237c3ebf95a2c4a439444ee443a8a0b3",
+      "extendedWidths": {
+        "32": {
+          "payloadBytes": 32,
+          "wordCount": 23,
+          "samples": 2000,
+          "uniqueGrammar": 2000,
+          "ambiguousGrammar": 0,
+          "uniquePayload": 2000,
+          "parseBudget": 0,
+          "zeroPayload": 0,
+          "multiplePayloads": 0,
+          "maxParses": 1
+        },
+        "33": {
+          "payloadBytes": 33,
+          "wordCount": 24,
+          "samples": 2000,
+          "uniqueGrammar": 2000,
+          "ambiguousGrammar": 0,
+          "uniquePayload": 2000,
+          "parseBudget": 0,
+          "zeroPayload": 0,
+          "multiplePayloads": 0,
+          "maxParses": 1
+        },
+        "256": {
+          "payloadBytes": 256,
+          "wordCount": 163,
+          "samples": 2000,
+          "uniqueGrammar": 2000,
+          "ambiguousGrammar": 0,
+          "uniquePayload": 2000,
+          "parseBudget": 0,
+          "zeroPayload": 0,
+          "multiplePayloads": 0,
+          "maxParses": 1
+        },
+        "264": {
+          "payloadBytes": 264,
+          "wordCount": 168,
+          "samples": 2000,
+          "uniqueGrammar": 2000,
+          "ambiguousGrammar": 0,
+          "uniquePayload": 2000,
+          "parseBudget": 0,
+          "zeroPayload": 0,
+          "multiplePayloads": 0,
+          "maxParses": 1
+        }
+      },
+      "maximumGrammarParses": {
+        "23": 265,
+        "24": 351
+      },
+      "artifactSha256": "c79eebaafd5c2ae839d8802e05508ce217075ac604f27ae34f5b1e30f5129a09"
     }
   },
   "limits": [
