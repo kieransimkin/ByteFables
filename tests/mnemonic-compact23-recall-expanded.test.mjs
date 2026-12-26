@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {balancedIncompleteAssignments,simulateExpandedScenario,runExpandedSensitivity} from '../experiments/mnemonic/compact23-recall-expanded.mjs';
+import {balancedIncompleteAssignments,simulateExpandedScenario,runExpandedSensitivity,runMissingnessSensitivity} from '../experiments/mnemonic/compact23-recall-expanded.mjs';
 
 const designs=[
  {itemCount:4,itemsPerParticipant:4},
@@ -81,4 +81,30 @@ test('expanded sensitivity grid records multiple designs and treatment scenarios
  assert.deepEqual(r.scenarios.map(x=>[x.design.name,x.trueDifference]),[
   ['short',-0.05],['short',0],['long',-0.05],['long',0]
  ]);
+});
+
+test('worst-case bound includes attrition and adverse imputations for missing items',()=>{
+ const result=simulateExpandedScenario({itemCount:8,itemsPerParticipant:8,baseRate:0.6,trueDifference:-0.1,
+  margins:[0.1],cohortCounts:[8],replications:300,seed:811,attrition:0.15,itemMissingProbability:0.1});
+ const row=result.results[0],available=row.methods['available-item participant pairs'],
+  worst=row.methods['worst-case missing-data bound'];
+ assert.equal(worst.meanPairedParticipantsPerCohort,8);
+ assert.ok(worst.meanDifference<available.meanDifference);
+ assert.ok(worst.margins[0].power<=available.margins[0].power);
+});
+
+test('missingness sensitivity distinguishes MCAR, outcome-dependent and codec-dependent mechanisms',()=>{
+ const r=runMissingnessSensitivity({designs:[{name:'short',itemCount:4,itemsPerParticipant:4}],
+  missingnessCases:[
+   {name:'MCAR',itemMissingProbability:0.02,incorrectResponseMissingIncrement:0,compact23MissingIncrement:0},
+   {name:'MNAR',itemMissingProbability:0.02,incorrectResponseMissingIncrement:0.25,compact23MissingIncrement:0.08}
+  ],trueDifferences:[-0.1],cohortCounts:[4,8],replications:100,seed:27});
+ assert.equal(r.schema,'BFL-compact23-recall-missingness-sensitivity/1');
+ assert.equal(r.scenarios.length,2);
+ assert.equal(r.scenarios[1].assumptions.incorrectResponseMissingIncrement,0.25);
+ assert.equal(r.scenarios[1].assumptions.compact23MissingIncrement,0.08);
+ for(const scenario of r.scenarios){
+  assert.ok(scenario.results[0].methods['worst-case missing-data bound']);
+  assert.ok(scenario.results[0].methods['available-item participant pairs']);
+ }
 });
