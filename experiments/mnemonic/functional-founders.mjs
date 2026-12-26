@@ -1,7 +1,7 @@
 // BFL/0 founding algorithms. All executable mapping/recursion is BFL AST.
 // Public/synthetic research only; no seed is a released mnemonic format.
 import { makeSeed } from './functional-seeds.mjs';
-import { compileGenome, SIZES } from './functional-genome.mjs';
+import { compileGenome, SIZES, EXPANDED_SCHEMA } from './functional-genome.mjs';
 import { denseAbsurdGraph } from './dense-absurd.mjs';
 import { denseDiligentGraph } from './dense-diligent.mjs';
 import { reviewedAbsurdGraph,reviewedDiligentGraph } from './reviewed-source.mjs';
@@ -25,13 +25,30 @@ function inverseOdd(a,m){
  if(r!==1n)throw Error('Multiplier not invertible');
  return (x%m+m)%m;
 }
+// Resource-parametric construction builders use the same BFL program
+// families as the original founders. Prior default ASTs remain identical.
+function sourceBase(base,source){
+ if(source===null)return base;
+ if(!source||!['BFL/0',EXPANDED_SCHEMA].includes(source.schema)||!Array.isArray(source.resources?.sentences)||!Array.isArray(source.resources?.stories))throw Error('Invalid source resources');
+ return {...base,schema:source.schema,resources:JSON.parse(JSON.stringify(source.resources))};
+}
+function validateSchedule(xs){
+ if(!Array.isArray(xs)||xs.length!==SIZES.length||xs.some((x,i)=>!Number.isSafeInteger(x)||x<1||x>1024||i>0&&x<=xs[i-1]))throw Error('Invalid exact size schedule');
+ return xs;
+}
 // Distinct size-specific exact word budgets; affine permutation of the frame
 // interval (not encryption). Optional spread across the exact-length language.
-export function makeFixedSeed({mode='absurd',filter='conditional',maxWords=9,checkBytes=4,multiplier=1,placement='suffix',spread=false}={}){
+export function makeFixedSeed({mode='absurd',filter='conditional',maxWords=9,checkBytes=4,multiplier=1,placement='suffix',spread=false,source=null}={}){
  if(![1,5,17,65537].includes(multiplier)||!['prefix','suffix'].includes(placement)||typeof spread!=='boolean')throw Error('Invalid fixed genes');
- const base=makeSeed({mode,filter,maxWords,checkBytes}),targets=SIZES.map(size=>1n<<BigInt(8*(size+checkBytes)));
+ const base=sourceBase(makeSeed({mode,filter,maxWords,checkBytes}),source),targets=SIZES.map(size=>1n<<BigInt(8*(size+checkBytes)));
  const schedule=compileGenome(base).exactSchedule('story',targets);
- const rows=SIZES.map((size,i)=>({size,words:schedule[i].words,target:targets[i],inv:inverseOdd(BigInt(multiplier),targets[i])}));
+ return {...base,program:makeExactLengthProgram({wordSchedule:schedule.map(r=>r.words),checkBytes,multiplier,placement,spread})};
+}
+export function makeExactLengthProgram({wordSchedule,checkBytes=4,multiplier=1,placement='suffix',spread=false}={}){
+ validateSchedule(wordSchedule);
+ if(![1,2,4,8].includes(checkBytes)||![1,5,17,65537].includes(multiplier)||!['prefix','suffix'].includes(placement)||typeof spread!=='boolean')throw Error('Invalid fixed genes');
+ const targets=SIZES.map(size=>1n<<BigInt(8*(size+checkBytes)));
+ const rows=SIZES.map((size,i)=>({size,words:wordSchedule[i],target:targets[i],inv:inverseOdd(BigInt(multiplier),targets[i])}));
  const wordsFor=fn('wordsFor',[['size','nat']],'nat',table('size',rows.map(r=>[r.size,n(r.words)]),n(0)));
  const sizeFor=fn('sizeFor',[['words','nat']],'nat',table('words',rows.map(r=>[r.words,n(r.size)]),n(0)));
  const target=fn('target',[['size','nat']],'nat',table('size',rows.map(r=>[r.size,n(r.target)]),n(1)));
@@ -52,8 +69,8 @@ export function makeFixedSeed({mode='absurd',filter='conditional',maxWords=9,che
   letIn('payload',payload,iff(p('bytesEq',check,c('checksum',v('payload'))),some(v('payload')),none('bytes'))),none('bytes'));
  const dec=fn('decode',[['sentence','text']],opt('bytes'),letIn('words',p('textWords',v('sentence')),letIn('size',c('sizeFor',v('words')),iff(c('validSize',v('size')),
   match(p('storyExactRank',story,v('words'),v('sentence')),'r',match(c('unmapRank',v('size'),v('r')),'x',recover,none('bytes')),none('bytes')),none('bytes')))));
- return {...base,program:{functions:[allowed(),checksum(checkBytes),wordsFor,sizeFor,target,inv,
-  fn('mapRank',[['size','nat'],['x','nat']],'nat',mapped),fn('unmapRank',[['size','nat'],['r','nat']],opt('nat'),unmap),enc,dec]}};
+ return {functions:[allowed(),checksum(checkBytes),wordsFor,sizeFor,target,inv,
+  fn('mapRank',[['size','nat'],['x','nat']],'nat',mapped),fn('unmapRank',[['size','nat'],['r','nat']],opt('nat'),unmap),enc,dec]};
 }
 // Streamable block family: one sentence per base-2^(8*k) digit. The framed
 // byte sequence includes a size tag, checksum and uniquely zero-filled tail.
@@ -101,9 +118,9 @@ export function makeChunkSeed({mode='absurd',filter='conditional',blockBytes=4,c
 // Full-radix block family: use ALL sentences of an exact length, not just
 // a power-of-two subset. Encode a frame as a fixed-width base-C integer.
 // All arithmetic and balanced recursion are executable BFL AST.
-export function makeRadixSeed({mode='absurd',filter='conditional',blockWords=4,checkBytes=4,placement='suffix'}={}){
- if(!['absurd','diligent','mixed'].includes(mode)||![3,4,5,6].includes(blockWords)||![1,2,4,8].includes(checkBytes)||!['prefix','suffix'].includes(placement))throw Error('Invalid radix genes');
- const base=makeSeed({mode,filter,checkBytes}),w=n(blockWords);
+export function makeRadixSeed({mode='absurd',filter='conditional',blockWords=4,checkBytes=4,placement='suffix',source=null}={}){
+ if(!['absurd','diligent','mixed'].includes(mode)||!(source?[2,3,4,5,6]:[3,4,5,6]).includes(blockWords)||![1,2,4,8].includes(checkBytes)||!['prefix','suffix'].includes(placement))throw Error('Invalid radix genes');
+ const base=sourceBase(makeSeed({mode,filter,checkBytes}),source);
  const edges=base.resources.sentences.map(s=>({grammar:s.id,to:1,maxWords:blockWords}));
  base.resources.stories=[{id:'story',states:[{accept:false,edges},{accept:true,edges:[]}]}];
  const capacity=compileGenome(base).exactBounds('story',BigInt(blockWords)).capacity;
@@ -115,7 +132,13 @@ export function makeRadixSeed({mode='absurd',filter='conditional',blockWords=4,c
   if(digits*blockWords>1024)throw Error('Radix story word budget exceeded');
   return {size,digits};
  });
- const width=fn('blockWords',[],'nat',w);
+ return {...base,program:makeFullRadixProgram({blockWords,digitSchedule:schedule.map(r=>r.digits),checkBytes,placement})};
+}
+export function makeFullRadixProgram({blockWords,digitSchedule,checkBytes=4,placement='suffix'}={}){
+ validateSchedule(digitSchedule);
+ if(![2,3,4,5,6].includes(blockWords)||![1,2,4,8].includes(checkBytes)||!['prefix','suffix'].includes(placement)||digitSchedule.some(d=>d*blockWords>1024))throw Error('Invalid radix genes');
+ const schedule=SIZES.map((size,i)=>({size,digits:digitSchedule[i]}));
+ const width=fn('blockWords',[],'nat',n(blockWords));
  const radix=fn('radix',[],'nat',p('storyExactCapacity',story,c('blockWords')));
  const digitsFor=fn('digitsFor',[['size','nat']],'nat',table('size',schedule.map(r=>[r.size,n(r.digits)]),n(0)));
  const sizeFor=fn('sizeFor',[['digits','nat']],'nat',table('digits',schedule.map(r=>[r.digits,n(r.size)]),n(0)));
@@ -156,15 +179,15 @@ export function makeRadixSeed({mode='absurd',filter='conditional',blockWords=4,c
     letIn('size',c('sizeFor',p('textListLength',v('xs'))),
      iff(c('validSize',v('size')),letIn('base',c('radix'),
       iff(p('lt',n(1),v('base')),match(c('decodeDigits',v('xs'),v('base')),'integer',recovered,none('bytes')),none('bytes'))),none('bytes')))),none('bytes'))));
- return {...base,program:{functions:[allowed(),checksum(checkBytes),width,radix,digitsFor,sizeFor,exponent,encodeDigits,decodeDigits,enc,dec]}};
+ return {functions:[allowed(),checksum(checkBytes),width,radix,digitsFor,sizeFor,exponent,encodeDigits,decodeDigits,enc,dec]};
 }
 
 
 // Ordered distinct sentence blocks: sample a partial permutation of C sentence
 // ranks, then rank/unrank each sentence. Every sentence in a story is unique.
-export function makeDistinctSeed({mode='absurd',blockWords=4,placement='suffix',dense=false}={}){
- if(!['absurd','diligent','mixed'].includes(mode)||![3,4,5].includes(blockWords)||!['prefix','suffix'].includes(placement)||typeof dense!=='boolean'||dense&&mode!=='absurd')throw Error('Invalid distinct genes');
- const checkBytes=4,base=makeSeed({mode,checkBytes});
+export function makeDistinctSeed({mode='absurd',blockWords=4,placement='suffix',dense=false,source=null}={}){
+ if(!['absurd','diligent','mixed'].includes(mode)||!(source?[2,3,4,5,6]:[3,4,5]).includes(blockWords)||!['prefix','suffix'].includes(placement)||typeof dense!=='boolean'||dense&&mode!=='absurd'||dense&&source!==null)throw Error('Invalid distinct genes');
+ const checkBytes=4,base=sourceBase(makeSeed({mode,checkBytes}),source);
  if(dense)base.resources.sentences=[{id:'dense-absurd',graph:denseAbsurdGraph()}];
  const edges=base.resources.sentences.map(s=>({grammar:s.id,to:1,maxWords:blockWords}));
  base.resources.stories=[{id:'story',states:[{accept:false,edges},{accept:true,edges:[]}]}];
@@ -179,6 +202,12 @@ export function makeDistinctSeed({mode='absurd',blockWords=4,placement='suffix',
   if(digits*blockWords>1024)throw Error('Distinct word budget exceeded');
   return {size,digits};
  });
+ return {...base,program:makeDistinctProgram({blockWords,digitSchedule:schedule.map(r=>r.digits),placement})};
+}
+export function makeDistinctProgram({blockWords,digitSchedule,placement='suffix'}={}){
+ validateSchedule(digitSchedule);
+ if(![2,3,4,5,6].includes(blockWords)||!['prefix','suffix'].includes(placement)||digitSchedule.some(d=>d*blockWords>1024))throw Error('Invalid distinct genes');
+ const checkBytes=4,schedule=SIZES.map((size,i)=>({size,digits:digitSchedule[i]}));
  const width=fn('blockWords',[],'nat',n(blockWords));
  const radix=fn('radix',[],'nat',p('storyExactCapacity',story,c('blockWords')));
  const digitsFor=fn('digitsFor',[['size','nat']],'nat',table('size',schedule.map(r=>[r.size,n(r.digits)]),n(0)));
@@ -222,8 +251,8 @@ export function makeDistinctSeed({mode='absurd',blockWords=4,placement='suffix',
    match(c('decodeRanks',v('xs')),'ranks',match(p('permutationRank',v('base'),v('ranks')),'rank',unmap,none('bytes')),none('bytes'))),none('bytes'))));
  const decBody=letIn('len',p('textLength',v('sentence')),iff(p('textEq',p('textSlice',v('sentence'),p('sub',v('len'),n(1)),n(1)),t('.')),
   letIn('xs',p('textSplit',p('textSlice',v('sentence'),n(0),p('sub',v('len'),n(1))),t('. ')),decodeCore),none('bytes')));
- return {...base,program:{functions:[allowed(),checksum(checkBytes),width,radix,digitsFor,sizeFor,target,splitRanks,joinRanks,
-  fn('encode',[['payload','bytes']],opt('text'),encBody),fn('decode',[['sentence','text']],opt('bytes'),decBody)]}};
+ return {functions:[allowed(),checksum(checkBytes),width,radix,digitsFor,sizeFor,target,splitRanks,joinRanks,
+  fn('encode',[['payload','bytes']],opt('text'),encBody),fn('decode',[['sentence','text']],opt('bytes'),decBody)]};
 }
 export function makeDenseSeed({triplesOnly=false,mapping='spread'}={}){
  const g=makeSeed({mode:'absurd',mapping});

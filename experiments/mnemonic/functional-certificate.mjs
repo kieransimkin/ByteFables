@@ -3,7 +3,7 @@
 import { canonicalJSON, DEFAULT_LIMITS } from './functional-ir.mjs';
 import { compileGenome, SIZES } from './functional-genome.mjs';
 import { makeSeed, MAPPINGS } from './functional-seeds.mjs';
-import { founderCatalogue } from './functional-founders.mjs';
+import { founderCatalogue,makeExactLengthProgram,makeFullRadixProgram,makeDistinctProgram } from './functional-founders.mjs';
 import { fallingFactorial } from './distinct-permutation.mjs';
 import { BAND_VARIANTS,makeBandProgram } from './prefix-bands.mjs';
 const programKey=p=>canonicalJSON(p);
@@ -29,6 +29,46 @@ function knownPatterns(){
  }
  return patterns;
 }
+// A resource-dependent schedule is not a fixed catalogue constant.
+// Extract only literal positive integers from the declared table, then
+// regenerate and match the ENTIRE AST. Never execute an unrecognised
+// program to infer its proof pattern. Existing catalogue matches win.
+function literalNat(x){
+ if(x?.op!=='nat'||typeof x.value!=='string'||! /^(?:0|[1-9][0-9]*)$/.test(x.value)||x.value.length>4)throw Error('Nonliteral construction parameter');
+ return Number(x.value);
+}
+function literalSchedule(program,name){
+ let body=program.functions.find(f=>f.name===name)?.body;
+ const values=[];
+ for(const size of SIZES){
+  if(body?.op!=='if'||body.test?.op!=='prim'||body.test.name!=='natEq'||body.test.args?.[0]?.op!=='var'||body.test.args[0].name!=='size'||literalNat(body.test.args[1])!==size)throw Error('Nonliteral schedule');
+  values.push(literalNat(body.then));body=body.else;
+ }
+ if(literalNat(body)!==0)throw Error('Nonliteral schedule default');
+ return values;
+}
+function resourcePattern(program,key){
+ try{
+  if(!Array.isArray(program?.functions))return null;
+  const has=n=>program.functions.some(f=>f.name===n);
+  // The new resource-parametric proof path is deliberately limited to
+  // full 32-bit checksums, the existing audited arithmetic families.
+  if(has('wordsFor')&&has('unmapRank')){
+   const wordSchedule=literalSchedule(program,'wordsFor');
+   for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix'])for(const spread of [false,true]){
+    if(programKey(makeExactLengthProgram({wordSchedule,checkBytes:4,multiplier,placement,spread}))===key)return {family:'exact-length',checkBytes:4};
+   }
+  }
+  if(has('blockWords')&&has('digitsFor')){
+   const blockWords=literalNat(program.functions.find(f=>f.name==='blockWords').body),digitSchedule=literalSchedule(program,'digitsFor');
+   for(const placement of ['suffix','prefix']){
+    if(has('encodeRanks')&&programKey(makeDistinctProgram({blockWords,digitSchedule,placement}))===key)return {family:'distinct-blocks',checkBytes:4};
+    if(has('encodeDigits')&&programKey(makeFullRadixProgram({blockWords,digitSchedule,checkBytes:4,placement}))===key)return {family:'full-radix',checkBytes:4};
+   }
+  }
+ }catch{}
+ return null;
+}
 function oneSentence(genome){
  const story=genome.resources.stories.find(s=>s.id==='story');
  return story?.states.length===2&&!story.states[0].accept&&story.states[0].edges.length>0&&story.states[0].edges.every(e=>e.to===1)&&story.states[1].accept&&story.states[1].edges.length===0;
@@ -42,7 +82,7 @@ function verified(pattern,scheme,details){
 }
 export function verifyConstruction(genome){
  try{
-  const pattern=knownPatterns().get(programKey(genome.program));
+  const key=programKey(genome.program),pattern=knownPatterns().get(key)??resourcePattern(genome.program,key);
   if(!pattern)return unproved('Arbitrary functional program; a checked proof is required');
   const c=compileGenome(genome),target=n=>1n<<BigInt((n+pattern.checkBytes)*8);
   if(pattern.family==='global-band'){
