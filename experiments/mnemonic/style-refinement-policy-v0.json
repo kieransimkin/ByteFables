@@ -1,0 +1,13 @@
+{
+  "schema": "BFL-style-refinement-policy/0",
+  "warning": "Small editorial development list based on previously observed problematic outputs; not a comprehensive name or safety filter.",
+  "exclude": [
+    "nmr",
+    "dover",
+    "roanoke",
+    "dobson",
+    "bangalore",
+    "gallows",
+    "diapers"
+  ]
+}
