@@ -1,0 +1,68 @@
+name: Frozen Compact23 ambiguity replay
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/compact23_ambiguity.py'
+      - 'experiments/mnemonic/compact23_ambiguity_aggregate.py'
+      - '.github/workflows/mnemonic-compact23-ambiguity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        worker: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-qualification-summary
+          path: original-stress
+          run-id: '51983096891'
+          github-token: '${{ github.token }}'
+      - run: |
+          mkdir -p replay
+          python experiments/mnemonic/compact23_ambiguity.py --genome frozen-input/minimized-mixed.genome.json --summary original-stress/summary.json --worker ${{ matrix.worker }} --workers 4 --output replay/ambiguity-worker-${{ matrix.worker }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact23-ambiguity-worker-${{ matrix.worker }}
+          path: replay/
+          if-no-files-found: warn
+          retention-days: 90
+  aggregate:
+    needs: replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: compact23-ambiguity-worker-*
+          path: replay-reports
+      - run: |
+          mkdir -p audit
+          python experiments/mnemonic/compact23_ambiguity_aggregate.py --reports replay-reports --output audit/ambiguity-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-ambiguity-audit
+          path: audit/
+          if-no-files-found: error
+          retention-days: 90
