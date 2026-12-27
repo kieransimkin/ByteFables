@@ -56,3 +56,13 @@ The full output is uploaded by CI as \`compact23-recall-mi-sample-size-envelope\
 
     node --test tests/mnemonic-compact23-recall-mi-sample-size-envelope.test.mjs
     node experiments/mnemonic/compact23-recall-mi-sample-size-envelope.mjs --replications 100 --imputations 20 --seed 20261231 --out recall-mi-sample-size-envelope.json
+
+## Precision follow-up (report schema v2)
+
+The completed v1 exploratory artifact is retained as historical evidence: main commit `b99539c4ece7664fbc783014cb7c93980edaa4b3`, [workflow run 52044843491](https://github.com/kieransimkin/ByteFables/actions/runs/52044843491), [artifact 17950421624](https://github.com/kieransimkin/ByteFables/actions/runs/52044843491/artifacts/17950421624), archive digest `sha256:a93f9057d713adcc9721f78fc9b9487eb98f477b1224089a4c6e80a353e3e61b` (GitHub-reported, not independently recomputed here).
+
+Schema v2 replaces clipped Wald intervals with pointwise 95% Wilson score intervals, including the compatibility flag. At 0/100 declarations the upper limit is about 3.7%, not zero. The plug-in Monte Carlo standard error remains descriptive and may be zero at an endpoint. These are not simultaneous intervals or study confidence bounds.
+
+The default v2 seed schedule assigns disjoint nonzero 32-bit seeds to each replication's data and imputation streams within a grid; fixed matrix-job offsets keep the six precision jobs disjoint. Zero- and oracle-shift estimates intentionally use paired simulations and imputation seeds. The legacy seed schedule is available through `--seed-strategy legacy-v1` for historical comparison; the report format and intervals still use v2.
+
+The separate precision workflow evaluates 48 and 96 content cohorts and all three candidate margins, using 1,000 replications and 30 imputations per condition, with all five missingness scenarios. Each of the six cells runs independently and uploads a complete JSON report. It is a targeted precision check, not the full six-cohort grid or proof of calibration. At a true 5% declaration rate the nominal Monte Carlo standard error at 1,000 replications is about 0.69 percentage points. No margin, sample size or estimand is selected; no recruitment is authorized.
