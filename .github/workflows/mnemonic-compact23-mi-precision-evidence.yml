@@ -1,0 +1,68 @@
+name: Compact23 MI precision evidence collector
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/compact23_mi_precision_evidence.py'
+      - 'tests/python/test_compact23_mi_precision_evidence.py'
+      - '.github/workflows/mnemonic-compact23-mi-precision-evidence.yml'
+  workflow_run:
+    workflows: ['Compact23 recall MI precision calibration']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful precision workflow run ID
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests/python -p test_compact23_mi_precision_evidence.py -v
+  collect:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Do not check out or execute code from the source run.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch and validate source metadata and raw artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.source_run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          mkdir -p originals
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" > source-run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" > source-artifacts.json
+          python experiments/mnemonic/compact23_mi_precision_evidence.py list source-run.json source-artifacts.json > artifact-ids.txt
+          while IFS= read -r id; do
+            curl --fail --silent --show-error --location --retry 3 --max-time 120 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" \
+              -o "originals/$id.zip"
+          done < artifact-ids.txt
+          python experiments/mnemonic/compact23_mi_precision_evidence.py build source-run.json source-artifacts.json originals evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-mi-precision-evidence-${{ github.event.workflow_run.id || inputs.source_run_id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90

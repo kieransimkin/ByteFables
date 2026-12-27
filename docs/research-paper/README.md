@@ -70,3 +70,12 @@ A separate multi-margin, multi-cohort envelope now exercises the production all-
 
 
 The completed 1,000-replication available-item envelope (run [52011684017](https://github.com/kieransimkin/ByteFables/actions/runs/52011684017), artifact 17937192208) found 80.5% interior declaration at 48 cohorts for the 8×8 MCAR design, but 97.6% false non-inferiority at the boundary under differential failure-dependent MNAR. In that MNAR condition, the false declaration rate rose to 99.9% by 96 cohorts: increasing sample size did not repair bias. See the [recorded envelope results](../specs/memorable-mnemonic-compact23-sample-size-envelope-v1.md). These are synthetic assumptions, not human observations or a final design recommendation.
+
+
+## Precision evidence collection
+
+The six-cell precision matrix introduced in PR #75 has a separate [evidence collector](../../.github/workflows/mnemonic-compact23-mi-precision-evidence.yml). After a successful precision run it checks all six expected artifact names, source run identity, ZIP sizes and GitHub-reported SHA-256 receipts, validates the exact simulation settings and scenarios, and cross-checks declaration/coverage rates and Wilson intervals. It produces a compact machine-readable summary and a deterministic ZIP containing original report archives and source metadata. Missing, duplicate, altered or incompatible reports fail closed; no results are inferred from partial runs.
+
+For the first precision run ([52189346555](https://github.com/kieransimkin/ByteFables/actions/runs/52189346555)), use the manual workflow dispatch with that run ID if it completes before the collector is on main. The collector does not execute artifact code. Its output remains time-limited; retain the evidence ZIP outside Actions and commit the verified summary before citing numerical results in the manuscript.
+
+All results remain synthetic, and interval classifications are pointwise diagnostics, not simultaneous hypothesis tests. The all-assigned sensitivity estimand is distinct from the eligible available-item candidate. No margin, sample size, or authorization to recruit is selected by this collector.
