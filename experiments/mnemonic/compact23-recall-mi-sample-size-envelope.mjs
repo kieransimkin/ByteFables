@@ -9,7 +9,25 @@ import {DEFAULT_SCENARIOS,generateSyntheticReplication} from './compact23-recall
 const CODECS=['compact23','control24'];
 const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
 const mcse=p=>Math.sqrt(p*(1-p));
-const interval=(rate,se)=>[Math.max(0,rate-1.96*se),Math.min(1,rate+1.96*se)];
+// Pointwise Monte Carlo intervals, not study confidence bounds.
+export function monteCarloWilsonInterval(rate,n){
+ assert.ok(Number.isFinite(rate)&&rate>=0&&rate<=1);
+ assert.ok(Number.isInteger(n)&&n>0);
+ const z=1.959963984540054,z2=z*z,denom=1+z2/n;
+ const center=(rate+z2/(2*n))/denom;
+ const half=z*Math.sqrt(rate*(1-rate)/n+z2/(4*n*n))/denom;
+ return [rate===0?0:Math.max(0,center-half),rate===1?1:Math.min(1,center+half)];
+}
+// Nonzero disjoint seeds within a grid. The odd-domain mixer is bijective
+// because its multiplier is coprime to 2^32-1.
+export function precisionStreamSeeds({seed,cell,rep}){
+ assert.ok(Number.isInteger(seed)&&seed>=0&&seed<=0xffffffff);
+ assert.ok(Number.isInteger(cell)&&cell>=0&&cell<214748);
+ assert.ok(Number.isInteger(rep)&&rep>=0&&rep<10000);
+ const modulus=0xffffffff,offset=cell*20000+rep*2;
+ const mix=x=>Number((BigInt(x)*2654435761n)%4294967295n)+1;
+ return {dataSeed:mix((seed+offset)%modulus),analysisSeed:mix((seed+offset+1)%modulus)};
+}
 
 function validate(cfg){
  assert.ok(Array.isArray(cfg.cohortCounts)&&cfg.cohortCounts.length>0);
@@ -25,6 +43,9 @@ function validate(cfg){
  assert.ok(Number.isFinite(cfg.baseRate)&&cfg.baseRate>0&&cfg.baseRate<1);
  assert.ok(Number.isFinite(cfg.alpha)&&cfg.alpha>0&&cfg.alpha<0.2);
  assert.ok(Array.isArray(cfg.scenarios)&&cfg.scenarios.length>0);
+ assert.ok(['legacy-v1','disjoint-v2'].includes(cfg.seedStrategy));
+ assert.ok(cfg.cohortCounts.length*cfg.margins.length*cfg.scenarios.length*2<=214748);
+ assert.ok(cfg.margins.every(m=>m<=0.30));
  assert.equal(new Set(cfg.scenarios.map(x=>x.id)).size,cfg.scenarios.length);
  for(const s of cfg.scenarios){
   assert.ok(typeof s.id==='string'&&s.id.length>0);
@@ -53,21 +74,23 @@ function summarize(rows,{role,targetDifference,margin,kind,oracleShifts,alpha}){
   role,targetDifference,margin,replications:n,
   nonInferiorityDeclarationRate:declarations,
   nonInferiorityDeclarationMonteCarloSE:declarationSE,
-  nonInferiorityDeclarationMonteCarlo95:interval(declarations,declarationSE),
+  nonInferiorityDeclarationMonteCarlo95:monteCarloWilsonInterval(declarations,n),
   ...(boundary?{
    falseNonInferiorityRate:declarations,
    falseNonInferiorityMonteCarloSE:declarationSE,
-   falseNonInferiorityMonteCarlo95:interval(declarations,declarationSE),
+   falseNonInferiorityMonteCarlo95:monteCarloWilsonInterval(declarations,n),
    nominalAlpha:alpha,
-   compatibleWithNominalAlpha:alpha>=declarations-1.96*declarationSE&&
-    alpha<=declarations+1.96*declarationSE
+   compatibleWithNominalAlpha:(()=>{
+    const [lo,hi]=monteCarloWilsonInterval(declarations,n);
+    return alpha>=lo&&alpha<=hi;
+   })()
   }:{power:declarations}),
   lowerBoundCoverageOfGeneratingParameter:generatingCoverage,
   lowerBoundCoverageOfGeneratingParameterMonteCarloSE:generatingCoverageSE,
-  lowerBoundCoverageOfGeneratingParameterMonteCarlo95:interval(generatingCoverage,generatingCoverageSE),
+  lowerBoundCoverageOfGeneratingParameterMonteCarlo95:monteCarloWilsonInterval(generatingCoverage,n),
   lowerBoundCoverageOfFiniteCohortExpectedContrast:finiteCoverage,
   lowerBoundCoverageOfFiniteCohortExpectedContrastMonteCarloSE:finiteCoverageSE,
-  lowerBoundCoverageOfFiniteCohortExpectedContrastMonteCarlo95:interval(finiteCoverage,finiteCoverageSE),
+  lowerBoundCoverageOfFiniteCohortExpectedContrastMonteCarlo95:monteCarloWilsonInterval(finiteCoverage,n),
   meanEstimate:mean(rows.map(x=>x.meanDifference)),
   meanBiasAgainstGeneratingParameter:mean(rows.map(x=>x.meanDifference))-targetDifference,
   meanFiniteCohortExpectedContrast:mean(rows.map(x=>x.finiteCohortDelta)),
@@ -93,12 +116,15 @@ function runOperatingCondition({cohorts,margin,targetDifference,scenario,scenari
  cohortIndex,marginIndex,truthIndex,cfg}){
  const zeroRows=[],oracleRows=[],oracleShifts=[],allOracleShifts=[];
  for(let rep=0;rep<cfg.replications;rep++){
-  const seed=(cfg.seed+cohortIndex*10000019+marginIndex*100003+
-   scenarioIndex*1009+truthIndex*131+rep*37)>>>0;
+  const cell=((cohortIndex*cfg.margins.length+marginIndex)*cfg.scenarios.length+scenarioIndex)*2+truthIndex;
+  const streams=cfg.seedStrategy==='disjoint-v2'
+   ?precisionStreamSeeds({seed:cfg.seed,cell,rep}):null;
+  const seed=streams?.dataSeed??((cfg.seed+cohortIndex*10000019+marginIndex*100003+
+   scenarioIndex*1009+truthIndex*131+rep*37)>>>0);
   const generated=generateSyntheticReplication({cohorts,seed,trueDifference:targetDifference,
    scenario,baseRate:cfg.baseRate});
-  const analysisSeed=(cfg.seed+cohortIndex*7000003+marginIndex*70001+
-   scenarioIndex*701+truthIndex*43+rep*17)>>>0;
+  const analysisSeed=streams?.analysisSeed??((cfg.seed+cohortIndex*7000003+marginIndex*70001+
+   scenarioIndex*701+truthIndex*43+rep*17)>>>0);
   const options={margin,alpha:cfg.alpha,imputations:cfg.imputations,
    seed:analysisSeed,priorStrength:cfg.priorStrength};
   const zero=analyzeRecallTippingPointCell(generated.key,generated.summary,
@@ -133,7 +159,7 @@ function runOperatingCondition({cohorts,margin,targetDifference,scenario,scenari
 export function runTippingSampleSizeEnvelope(options={}){
  const cfg={cohortCounts:[24,32,48,64,80,96],margins:[0.05,0.10,0.15],
   replications:100,imputations:20,seed:20261231,priorStrength:2,baseRate:0.60,
-  alpha:0.05,scenarios:DEFAULT_SCENARIOS,...options};
+  alpha:0.05,seedStrategy:'disjoint-v2',scenarios:DEFAULT_SCENARIOS,...options};
  validate(cfg);
  const results=[];
  for(let cohortIndex=0;cohortIndex<cfg.cohortCounts.length;cohortIndex++){
@@ -157,7 +183,7 @@ export function runTippingSampleSizeEnvelope(options={}){
   results.push({cohorts,plannedParticipants:cohorts*8,results:marginResults});
  }
  return {
-  schema:'BFL-compact23-recall-mi-sample-size-envelope/1',
+  schema:'BFL-compact23-recall-mi-sample-size-envelope/2',
   status:'synthetic-exploratory-calibration',
   estimand:{name:'all-assigned pattern-mixture multiple-imputation sensitivity estimand',
    definition:'Mean of eight participant-level Compact23-minus-Control24 exact-word recall proportion differences within each content cohort, with all assigned participants retained. Skipped items, ineligible participants and non-submitted participant packets are imputed under the stated pattern-mixture assumptions.',
@@ -169,7 +195,7 @@ export function runTippingSampleSizeEnvelope(options={}){
    plannedMinutesPerParticipant:16},
   settings:{cohortCounts:cfg.cohortCounts,plannedParticipants:cfg.cohortCounts.map(x=>x*8),
    margins:cfg.margins,replications:cfg.replications,imputations:cfg.imputations,
-   seed:cfg.seed,priorStrength:cfg.priorStrength,baseRate:cfg.baseRate,
+   seed:cfg.seed,seedStrategy:cfg.seedStrategy,monteCarloInterval:'Wilson score (pointwise 95%)',priorStrength:cfg.priorStrength,baseRate:cfg.baseRate,
    alphaOneSided:cfg.alpha},
   results,
   interpretation:{boundary:'For each margin, the boundary simulation uses true Compact23-minus-Control24 difference = -margin. Under MAR, the zero-shift false non-inferiority rate should be compatible with the one-sided alpha. Under MNAR, zero-shift is a deliberately misspecified stress condition; the simulator-only oracle shift tests whether supplying the true marginal missing-outcome shift restores calibration.',
@@ -182,12 +208,13 @@ export function runTippingSampleSizeEnvelope(options={}){
 function main(){
  const args=process.argv.slice(2);
  const value=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:Number(args[i+1]);};
+ const string=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:args[i+1];};
  const list=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:args[i+1].split(',').map(Number);};
  const report=runTippingSampleSizeEnvelope({
   cohortCounts:list('--cohorts',[24,32,48,64,80,96]),
   margins:list('--margins',[0.05,0.10,0.15]),
   replications:value('--replications',100),imputations:value('--imputations',20),
-  seed:value('--seed',20261231),priorStrength:value('--prior-strength',2),
+  seed:value('--seed',20261231),seedStrategy:string('--seed-strategy','disjoint-v2'),priorStrength:value('--prior-strength',2),
   baseRate:value('--base-rate',0.60),alpha:value('--alpha',0.05)});
  const json=JSON.stringify(report,null,2)+'\n';
  const out=args.indexOf('--out');

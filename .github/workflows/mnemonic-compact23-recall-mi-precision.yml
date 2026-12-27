@@ -1,0 +1,44 @@
+name: Compact23 recall MI precision calibration
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/compact23-recall-mi-sample-size-envelope.mjs'
+      - 'experiments/mnemonic/compact23-recall-tipping*.mjs'
+      - 'tests/mnemonic-compact23-recall-mi-sample-size-envelope.test.mjs'
+      - '.github/workflows/mnemonic-compact23-recall-mi-precision.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  precision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {cohorts: 48, margin: '0.05', seed: 20261231}
+          - {cohorts: 48, margin: '0.10', seed: 20461231}
+          - {cohorts: 48, margin: '0.15', seed: 20661231}
+          - {cohorts: 96, margin: '0.05', seed: 20861231}
+          - {cohorts: 96, margin: '0.10', seed: 21061231}
+          - {cohorts: 96, margin: '0.15', seed: 21261231}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-compact23-recall-mi-sample-size-envelope.test.mjs
+      - name: Run precision simulation
+        env:
+          COHORTS: ${{ matrix.cohorts }}
+          MARGIN: ${{ matrix.margin }}
+          SEED: ${{ matrix.seed }}
+        run: node experiments/mnemonic/compact23-recall-mi-sample-size-envelope.mjs --cohorts "$COHORTS" --margins "$MARGIN" --replications 1000 --imputations 30 --seed "$SEED" --out recall-mi-precision.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-mi-precision-${{ matrix.cohorts }}-${{ matrix.margin }}
+          path: recall-mi-precision.json
+          if-no-files-found: error
+          retention-days: 90
