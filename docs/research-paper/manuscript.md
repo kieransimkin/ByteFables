@@ -1,6 +1,6 @@
 # ByteFables: Exact enumeration and evolutionary design of constrained natural-language mnemonic codecs
 
-**Working research manuscript, revision 0.27 — 26 December 2026**  
+**Working research manuscript, revision 0.28 — 26 December 2026**  
 **Author list and affiliations:** to be confirmed by the project owner before submission.  
 **Status:** unpublished, living draft. Not a production cryptographic specification, security review, or report of a human memory experiment.
 
@@ -522,3 +522,25 @@ Low-ability attrition in this DGP produced mainly common-mode missingness and li
 These results concern the all-assigned sensitivity estimator, not the unresolved eligible available-item primary estimand. The earlier 83.7% power estimate was calculated for that different primary-estimator candidate and cannot be transferred to the all-assigned imputation analysis. The new all-assigned interior declaration rates are 74.8% under MCAR and 70.2% under codec-dependent MAR at the same candidate scale and margin scenario. The 384-participant design is therefore not a final sample-size justification.
 
 The full aggregate results and source provenance are recorded in [the machine-readable calibration ledger](compact23-recall-tipping-calibration-v1.json). The source workflow was [run 52005055625](https://github.com/kieransimkin/ByteFables/actions/runs/52005055625), using source commit 3aa6e8c2a7707d1f6811da28448e69ddce875f06. The 2,000-replication simulation remains exploratory: it is not independent statistical review, does not justify the margin, and contains no human observations.
+
+
+## Multi-margin cohort-size calibration of the all-assigned estimator
+
+The earlier operating-characteristic calibration focused on 48 independent content cohorts (384 planned participants) and a 10-percentage-point planning margin. The subsequent available-item design envelope examined multiple margins and cohort counts, but those power estimates belong to a different estimand. We therefore add a separate all-assigned pattern-mixture multiple-imputation envelope rather than extrapolating the 48-cohort calibration or borrowing the available-item power curve.
+
+The new experiment reuses the production single-cell imputation implementation. For every cohort count, margin and missingness mechanism, synthetic trials are generated at the non-inferiority boundary (true Compact23-minus-Control24 difference equal to minus the margin) and at an interior alternative (minus half the margin). The cohort grid is 24, 32, 48, 64, 80 and 96, corresponding to 192–768 planned participants under the existing eight-participant 8×8 balanced incomplete-block design. The margin grid is 5, 10 and 15 percentage points; none is selected or justified by this experiment.
+
+The missingness conditions retain MCAR, codec-dependent MAR, equal outcome-dependent MNAR, differential outcome-dependent MNAR and low-ability attrition MNAR. Each condition is analysed at the zero-shift reference. For the MAR conditions this is the correctly specified reference model; for MNAR it is a deliberately misspecified stress test. MNAR trials also receive a simulator-only oracle-shift analysis, using latent outcomes to calculate the marginal missing-versus-observed shift. This oracle condition tests the imputation model's ability to recover calibration when supplied with the true shift; it is not an estimable procedure for real study data.
+
+The report includes boundary false non-inferiority rates, interior non-inferiority declaration rates, Monte Carlo uncertainty, lower-bound coverage against both the generating parameter and finite-cohort expected contrast, mean bias, standard errors and missingness diagnostics. The initial continuous-integration envelope uses 100 replications and 20 imputations per cell. This is a coarse exploratory screen: small differences between cells are not interpretable without a larger Monte Carlo run.
+
+This all-assigned analysis remains a sensitivity estimand. It is not the unresolved eligible available-item primary candidate, and its operating characteristics must be reported separately. No sample-size recommendation follows from the planned envelope. Results will be added only after the workflow completes and the machine-readable artifact has been inspected; until then this section describes methods, not findings. No human observations have been collected, and the experiment does not authorise recruitment.
+
+
+### Completed available-item multi-margin envelope
+
+The 1,000-replication design-envelope workflow completed successfully (run 52011684017; source commit \`5a3363f\`; artifact 17937192208). At 48 content cohorts / 384 planned participants, an 8-story bank with eight stories per participant had estimated boundary false non-inferiority rates of 5.9% under MCAR, 4.2% under codec-dependent MAR, 6.7% under equal failure-dependent MNAR and 97.6% under differential failure-dependent MNAR. At the fixed -5-point interior alternative and 10-point margin, the corresponding declaration rates were 80.5%, 81.9%, 81.5% and 100%. The last figure is not valid power: the same DGP has catastrophic boundary miscalibration. Its 95% Monte Carlo interval for false non-inferiority was 96.7–98.5%.
+
+For comparison, the 12-story/6-per-person design had 74.4% MCAR interior power and 4.4% boundary false declaration; the 16-story/8-per-person design had 83.9% MCAR power and 4.5% boundary false declaration. These estimates do not choose a design. The first grid point meeting the point-estimate type-I and power targets was 80 cohorts for 8×8 MCAR, 48 for 8×8 codec-MAR, and 48 for 16×8 MCAR; none of the tested sizes met both point criteria under equal or differential failure-dependent MNAR.
+
+The differential-MNAR failure became more pronounced as cohort count increased: for the 8×8 design, false non-inferiority rose from 81.0% at 24 cohorts to 89.4% at 32, 97.6% at 48 and 99.9% at 96. This is the central warning from the envelope: increasing sample size reduces random error but does not correct selection bias, and can make a biased conclusion appear more certain. The full margin/design/mechanism grid and Monte Carlo intervals are in the [sample-size envelope protocol](../specs/memorable-mnemonic-compact23-sample-size-envelope-v1.md) and its workflow artifact. This remains synthetic design evidence, not human recall evidence.
