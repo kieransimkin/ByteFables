@@ -87,6 +87,50 @@ class PrecisionEvidenceTests(unittest.TestCase):
             with zipfile.ZipFile(io.BytesIO(a)) as z:
                 self.assertEqual(z.read("originals/1.zip"), (p/"1.zip").read_bytes())
 
+    def test_offline_verification_and_markdown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            run, listing = fixture(p)
+            original = e.build(run, listing, p, p/"out")
+            bundle = p/"out/compact23-mi-precision-evidence.zip"
+            summary, check = e.verify(bundle, expected_sha256=e.digest(bundle.read_bytes()),
+                                      expected_run_id=42, expected_head_sha="a"*40)
+            self.assertEqual(summary, original)
+            self.assertEqual(check["cellsVerified"], 6)
+            self.assertTrue(check["externalDigestChecked"])
+            markdown = e.render_markdown(summary, check)
+            self.assertIn("MNAR simulator-only oracle diagnostics", markdown)
+            self.assertIn("5.0%", markdown)
+            self.assertIn("80.0%", markdown)
+            self.assertIn("No human observations", markdown)
+            self.assertEqual(markdown.count("| 48 (384) |"), 24)
+            self.assertEqual(markdown.count("| 96 (768) |"), 24)
+            with self.assertRaises(ValueError):
+                e.verify(bundle, expected_run_id=43)
+            with self.assertRaises(ValueError):
+                e.verify(bundle, expected_sha256="sha256:"+"0"*64)
+            with self.assertRaises(ValueError):
+                e.verify(bundle, expected_head_sha="b"*40)
+
+    def test_offline_verification_rejects_changed_summary_and_extra_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            run, listing = fixture(p)
+            e.build(run, listing, p, p/"out")
+            bundle = p/"out/compact23-mi-precision-evidence.zip"
+            with zipfile.ZipFile(bundle) as z:
+                entries = {n: z.read(n) for n in z.namelist()}
+            changed = json.loads(entries["summary.json"])
+            changed["cells"][0]["margin"] = .99
+            for alteration in ({"summary.json": e.canonical(changed)},
+                               {"../unexpected": b"x"}, {"originals/1.zip": b"tampered"}):
+                bad = p/"bad.zip"
+                with zipfile.ZipFile(bad, "w") as z:
+                    for name, data in (entries | alteration).items():
+                        z.writestr(name, data)
+                with self.assertRaises(ValueError):
+                    e.verify(bad)
+
     def test_fail_closed_on_missing_duplicate_and_tampered_artifacts(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)

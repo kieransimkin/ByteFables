@@ -60,6 +60,8 @@ jobs:
               -o "originals/$id.zip"
           done < artifact-ids.txt
           python experiments/mnemonic/compact23_mi_precision_evidence.py build source-run.json source-artifacts.json originals evidence
+          python experiments/mnemonic/compact23_mi_precision_evidence.py verify evidence/compact23-mi-precision-evidence.zip \
+            --expected-run-id "$SOURCE_RUN" --markdown evidence/precision-results.md > evidence/verification.json
       - uses: actions/upload-artifact@v4
         with:
           name: compact23-mi-precision-evidence-${{ github.event.workflow_run.id || inputs.source_run_id }}

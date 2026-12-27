@@ -79,3 +79,10 @@ The six-cell precision matrix introduced in PR #75 has a separate [evidence coll
 For the first precision run ([52189346555](https://github.com/kieransimkin/ByteFables/actions/runs/52189346555)), use the manual workflow dispatch with that run ID if it completes before the collector is on main. The collector does not execute artifact code. Its output remains time-limited; retain the evidence ZIP outside Actions and commit the verified summary before citing numerical results in the manuscript.
 
 All results remain synthetic, and interval classifications are pointwise diagnostics, not simultaneous hypothesis tests. The all-assigned sensitivity estimand is distinct from the eligible available-item candidate. No margin, sample size, or authorization to recruit is selected by this collector.
+
+
+The precision collector also provides a standalone offline verifier. It re-reads each nested original ZIP, recomputes the summary and rejects changed statistics, missing/extra archive entries, duplicate paths and bad digests. Use a digest from independent trusted storage to bind the archive to its original bytes:
+
+    python experiments/mnemonic/compact23_mi_precision_evidence.py verify compact23-mi-precision-evidence.zip --expected-run-id 52189346555 --expected-head-sha 4c686efc390154252b58d2209c618d05e214ac2a --markdown precision-results.md
+
+Add `--expected-sha256 sha256:...` when a trusted external receipt is available. Without that anchor, verification establishes internal consistency only, not authorship. The Markdown report separates MAR reference calibration, misspecified MNAR zero-shift stress tests and simulator-only oracle diagnostics; all rates include pointwise Wilson intervals. It is generated only from verified complete evidence and does not change the frozen codec or make a human-study design decision.

@@ -181,12 +181,13 @@ def canonical(obj):
     return (json.dumps(obj, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
 
-def build(run, listing, originals, output):
+def assemble(run, listing, read_original):
+    """Regenerate evidence from receipts and original bytes, not the stored summary."""
     refs = receipts(run, listing)
     blobs, cells = {}, []
     for name in sorted(refs, key=lambda n: CELLS[n][:2]):
         ref = refs[name]
-        raw = (originals / f"{ref['id']}.zip").read_bytes()
+        raw = read_original(ref)
         cells.append({"artifact": ref, **summarize(name, read_report(raw, ref))})
         blobs[f"originals/{ref['id']}.zip"] = raw
     summary = {
@@ -205,6 +206,16 @@ def build(run, listing, originals, output):
     blobs["summary.json"] = canonical(summary)
     blobs["source-run.json"] = canonical(run)
     blobs["source-artifacts.json"] = canonical(listing)
+    return summary, blobs
+
+
+def build(run, listing, originals, output):
+    def read_original(ref):
+        path = originals / f"{ref['id']}.zip"
+        require(path.stat().st_size == ref["size_in_bytes"], "ZIP receipt size mismatch")
+        return path.read_bytes()
+
+    summary, blobs = assemble(run, listing, read_original)
     output.mkdir(parents=True, exist_ok=True)
     (output / "summary.json").write_bytes(blobs["summary.json"])
     with zipfile.ZipFile(output / "compact23-mi-precision-evidence.zip", "w") as z:
@@ -215,20 +226,146 @@ def build(run, listing, originals, output):
     return summary
 
 
+MAX_METADATA = 4_000_000
+MAX_BUNDLE = len(CELLS)*MAX_ZIP + 3*MAX_METADATA + 65536
+
+
+def verify(bundle, *, expected_sha256=None, expected_run_id=None, expected_head_sha=None):
+    """Offline consistency check; optional external anchors bind it to trusted receipts."""
+    require(bundle.stat().st_size <= MAX_BUNDLE, "bundle exceeds size limit")
+    raw = bundle.read_bytes()
+    archive_digest = digest(raw)
+    if expected_sha256 is not None:
+        require(expected_sha256 == archive_digest, "outer archive digest mismatch")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        entries = z.infolist()
+        names = [e.filename for e in entries]
+        require(len(names) == len(CELLS)+3 and len(names) == len(set(names)),
+                "unexpected or duplicate archive entries")
+        require(all(not e.is_dir() and e.file_size <= MAX_METADATA for e in entries),
+                "invalid archive entry")
+        require({"summary.json", "source-run.json", "source-artifacts.json"} <= set(names),
+                "missing archive metadata")
+        run = json.loads(z.read("source-run.json"))
+        listing = json.loads(z.read("source-artifacts.json"))
+        refs = receipts(run, listing)
+        expected_names = {"summary.json", "source-run.json", "source-artifacts.json"} | {
+            f"originals/{ref['id']}.zip" for ref in refs.values()
+        }
+        require(set(names) == expected_names, "unexpected archive paths")
+        if expected_run_id is not None:
+            require(run["id"] == expected_run_id, "unexpected source run")
+        if expected_head_sha is not None:
+            require(run["head_sha"] == expected_head_sha, "unexpected source commit")
+
+        def read_original(ref):
+            name = f"originals/{ref['id']}.zip"
+            require(z.getinfo(name).file_size == ref["size_in_bytes"], "ZIP receipt size mismatch")
+            return z.read(name)
+
+        summary, blobs = assemble(run, listing, read_original)
+        require(z.read("summary.json") == blobs["summary.json"], "stored summary does not match regenerated results")
+    return summary, {
+        "schema": "BFL-compact23-mi-precision-verification/1",
+        "archiveDigest": archive_digest,
+        "source": summary["source"],
+        "cellsVerified": len(summary["cells"]),
+        "externalDigestChecked": expected_sha256 is not None,
+        "expectedRunChecked": expected_run_id is not None,
+        "expectedCommitChecked": expected_head_sha is not None,
+        "warning": "Internal consistency is not proof of authorship. Anchor the archive digest in trusted external storage."
+    }
+
+
+def render_markdown(summary, verification):
+    """Only call after verify(), so all numbers come from regenerated evidence."""
+    source = summary["source"]
+    run_id = source["runId"]
+    lines = [
+        "# Compact23 recall MI precision calibration",
+        "",
+        "**Synthetic conditional evidence only.** No human observations, selected margin, "
+        "sample-size recommendation, or authorization to recruit.",
+        "",
+        f"Source: [workflow run {run_id}](https://github.com/{REPO}/actions/runs/{run_id}); "
+        f"commit {source['headSha']}. Archive digest: {verification['archiveDigest']}.",
+        "",
+        "Each row uses 1,000 replications per truth condition and 30 imputations. "
+        "Rates are percentages with pointwise 95% Wilson Monte Carlo intervals; these "
+        "are not study confidence intervals or simultaneous tests. Bias is in percentage points.",
+        "",
+        "## MAR reference (zero shift)",
+        "",
+        "The nominal boundary false-declaration rate is 5%. Interval relation "
+        "is descriptive, not a calibration certificate.",
+        "",
+    ]
+    header = ("| Cohorts (participants) | Margin | Scenario | Boundary false NI "
+              "| Relation to 5% | Interior power | Interior coverage | Boundary bias |")
+    separator = "|---|---:|---|---:|---|---:|---:|---:|"
+
+    def formatted(value):
+        lo, hi = value["wilson95"]
+        return f"{100*value['rate']:.1f}% [{100*lo:.1f}, {100*hi:.1f}]"
+
+    def rows(mechanism, shift):
+        yield header
+        yield separator
+        for cell in summary["cells"]:
+            for scenario, result in sorted(cell["scenarios"].items()):
+                if result["mechanism"] != mechanism:
+                    continue
+                b, i = (result[k][shift] for k in ("boundary", "interior"))
+                yield (f"| {cell['cohorts']} ({cell['plannedParticipants']}) | "
+                       f"{100*cell['margin']:g} pp | {scenario} | {formatted(b['declaration'])} | "
+                       f"{b['intervalRelationToNominalAlpha']} | {formatted(i['declaration'])} | "
+                       f"{formatted(i['generatingCoverage'])} | {100*b['meanBias']:+.2f} |")
+
+    lines.extend(rows("MAR", "zeroShift"))
+    lines.extend(["", "## MNAR stress test (deliberately misspecified zero shift)", "",
+                  "Do not interpret these as nominal MAR calibration.", ""])
+    lines.extend(rows("MNAR", "zeroShift"))
+    lines.extend(["", "## MNAR simulator-only oracle diagnostics", "",
+                  "Oracle shifts use latent simulator truth, unavailable from real missing outcomes. "
+                  "They cannot establish identifiability or real-study power.", ""])
+    lines.extend(rows("MNAR", "oracleShift"))
+    lines.extend(["", "The all-assigned MI sensitivity estimand is distinct from the "
+                  "eligible available-item primary-estimator candidate. Interior truth is "
+                  "minus half of the stated margin; boundary truth is minus the margin. "
+                  "Do not pool these distinct alternatives or select a design from these tables alone.", ""])
+    return "\n".join(lines)
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["list", "build"])
-    p.add_argument("run", type=Path)
-    p.add_argument("listing", type=Path)
-    p.add_argument("originals", nargs="?", type=Path)
-    p.add_argument("output", nargs="?", type=Path)
+    sub = p.add_subparsers(dest="command", required=True)
+    for command in ("list", "build"):
+        parser = sub.add_parser(command)
+        parser.add_argument("run", type=Path)
+        parser.add_argument("listing", type=Path)
+        if command == "build":
+            parser.add_argument("originals", type=Path)
+            parser.add_argument("output", type=Path)
+    parser = sub.add_parser("verify")
+    parser.add_argument("bundle", type=Path)
+    parser.add_argument("--expected-sha256")
+    parser.add_argument("--expected-run-id", type=int)
+    parser.add_argument("--expected-head-sha")
+    parser.add_argument("--markdown", type=Path)
     args = p.parse_args()
+    if args.command == "verify":
+        summary, verification = verify(args.bundle, expected_sha256=args.expected_sha256,
+                                       expected_run_id=args.expected_run_id,
+                                       expected_head_sha=args.expected_head_sha)
+        if args.markdown:
+            args.markdown.write_text(render_markdown(summary, verification), encoding="utf-8")
+        print(canonical(verification).decode(), end="")
+        return
     run, listing = (json.loads(f.read_text()) for f in (args.run, args.listing))
     if args.command == "list":
         for ref in receipts(run, listing).values():
             print(ref["id"])
     else:
-        require(args.originals is not None and args.output is not None, "build needs directories")
         build(run, listing, args.originals, args.output)
 
 
