@@ -1,0 +1,226 @@
+{
+  "schema": "BFL-compact23-exact-bounds-results/1",
+  "status": "independently-inspected-synthetic-results",
+  "source": {
+    "runId": 52196736418,
+    "headSha": "aa07789580488a924d4bf984f7db15b9780caa1f",
+    "workflow": ".github/workflows/mnemonic-compact23-recall-bounds-exact.yml"
+  },
+  "settings": {
+    "truthModel": "exact-additive-v1",
+    "cohortCounts": [
+      48,
+      96
+    ],
+    "margin": 0.1,
+    "alpha": 0.05,
+    "replicationsPerCondition": 500,
+    "scenarioIds": [
+      "mcar",
+      "codec-dependent-mar",
+      "outcome-dependent-mnar",
+      "differential-outcome-mnar",
+      "low-ability-attrition-mnar",
+      "low-missingness",
+      "complete-data"
+    ],
+    "truthConditions": [
+      {
+        "kind": "boundary",
+        "populationDifference": -0.1
+      },
+      {
+        "kind": "interior",
+        "populationDifference": -0.05
+      },
+      {
+        "kind": "no-loss",
+        "populationDifference": 0
+      }
+    ]
+  },
+  "checks": {
+    "totalReplications": 21000,
+    "realizedTruthContainment": 21000,
+    "exactBoundaryTrials": 7000,
+    "boundaryDeclarationsByMethod": {
+      "hoeffding": 0,
+      "kl": 0,
+      "mixture": 0
+    },
+    "exactPopulationCoverageByMethod": {
+      "hoeffding": 21000,
+      "kl": 21000,
+      "mixture": 21000
+    },
+    "allDeclarationsByMethod": {
+      "hoeffding": 0,
+      "kl": 0,
+      "mixture": 1511
+    },
+    "originalZipDigestsMatched": true,
+    "reportedEventRatesAndWilsonIntervalsChecked": true,
+    "boundaryCoverageComplementsChecked": true
+  },
+  "selected": [
+    {
+      "cohorts": 48,
+      "artifactId": 18011148083,
+      "sha256": "01c594181cbb4826c8edae22a5a2d9358bb4a60d9cd31a6d311b0295df3ee49f",
+      "size": 5110,
+      "seed": 24070101,
+      "scenarios": [
+        {
+          "scenario": "mcar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.413784,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.087947
+        },
+        {
+          "scenario": "codec-dependent-mar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.48266,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.084454
+        },
+        {
+          "scenario": "outcome-dependent-mnar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.613647,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.078537
+        },
+        {
+          "scenario": "differential-outcome-mnar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.594344,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.084107
+        },
+        {
+          "scenario": "low-ability-attrition-mnar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.320047,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.089576
+        },
+        {
+          "scenario": "low-missingness",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 34
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.060441,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.095336
+        },
+        {
+          "scenario": "complete-data",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 2,
+            "noLoss": 279
+          },
+          "noLossMeanIdentificationWidthRounded6": 0,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.097052
+        }
+      ]
+    },
+    {
+      "cohorts": 96,
+      "artifactId": 18010643842,
+      "sha256": "e2d9cff0fa2ca9778382c39660f7066225c6fc37646ee17497565e3ed0cf81e4",
+      "size": 5143,
+      "seed": 24670101,
+      "scenarios": [
+        {
+          "scenario": "mcar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.416675,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.053777
+        },
+        {
+          "scenario": "codec-dependent-mar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.481627,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.051748
+        },
+        {
+          "scenario": "outcome-dependent-mnar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.612593,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.048429
+        },
+        {
+          "scenario": "differential-outcome-mnar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.591511,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.051541
+        },
+        {
+          "scenario": "low-ability-attrition-mnar",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 0,
+            "noLoss": 0
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.319305,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.05337
+        },
+        {
+          "scenario": "low-missingness",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 5,
+            "noLoss": 454
+          },
+          "noLossMeanIdentificationWidthRounded6": 0.06006,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.052928
+        },
+        {
+          "scenario": "complete-data",
+          "mixtureDeclarationCounts": {
+            "boundary": 0,
+            "interior": 237,
+            "noLoss": 500
+          },
+          "noLossMeanIdentificationWidthRounded6": 0,
+          "noLossMeanMixtureConfidencePenaltyRounded6": 0.053204
+        }
+      ]
+    }
+  ],
+  "limitations": "Exact population contrast under the specified synthetic additive model only. No human observations, selected margin, sample size, estimator or recruitment authorization. Zero observed errors do not establish zero error probability; heterogeneous cells are not pooled for probability inference. Selected aggregates, not complete reports."
+}
