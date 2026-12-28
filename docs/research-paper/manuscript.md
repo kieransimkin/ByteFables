@@ -493,6 +493,12 @@ All numeric results are linked to the public research implementation and CI arti
 
 [64] Antony, J., Lozano, A., Dhoat, P., Chen, J., & Bennion, K. (2024). Causal and Chronological Relationships Predict Memory Organization for Nonlinear Narratives. *Journal of Cognitive Neuroscience*, 36(11), 2368–2385. DOI: 10.1162/jocn_a_02216. https://pubmed.ncbi.nlm.nih.gov/38991132/
 
+[65] Zaromb, F. M., Howard, M. W., Dolan, E. D., Sirotin, Y. B., Tully, M., Wingfield, A., & Kahana, M. J. (2006). Temporal associations and prior-list intrusions in free recall. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 32(4), 792–804. DOI: 10.1037/0278-7393.32.4.792. https://pubmed.ncbi.nlm.nih.gov/16822147/
+
+[66] Wickens, D. D., Born, D. G., & Allen, C. K. (1963). Proactive inhibition and item similarity in short-term memory. *Journal of Verbal Learning and Verbal Behavior*, 2, 440–445. DOI: 10.1016/S0022-5371(63)80045-6. https://www.sciencedirect.com/science/article/pii/S0022537163800456
+
+[67] Bass, W. S., & Oswald, K. M. (2014). Proactive control of proactive interference using the method of loci. *Advances in Cognitive Psychology*, 10(2), 49–58. DOI: 10.5709/acp-0156-3. https://pubmed.ncbi.nlm.nih.gov/25157300/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -596,6 +602,18 @@ Trabasso and van den Broek [62] found causal network properties predictive of se
 **Figure R8.** Exact illustrative linear-extension counts and order-domain losses, not observed human recall. For a fixed set of distinct events, a directed precedence graph defines feasible orders. A bounded subset dynamic program counts and ranks/unranks these orders; cyclic judgements are inconsistent and no score is awarded. Restricting the order domain from n! to L possibilities costs log2(n!/L) bits for that set; global capacity requires a separate construction proof.
 
 The [narrative order review specification](../specs/mnemonic-narrative-order-v1.md) builds shuffled public clause packets, preserves independently judged ambiguity, compares canonical ordering with reversed and shuffled controls, and counts all feasible orders under unanimous directional constraints. This differs from the existing thematic adjacency proxy. No reviewers or models have supplied results yet; the frozen encoders and recall study are unchanged. Missing-word work remains deferred.
+
+### Cross-story interference and possible-source intrusions
+
+Zaromb et al. [65] found that repeated words could improve recall of list items but also cue prior-list intrusions, with associations and recency affecting retrieval. Wickens et al. [66] found interference within material classes but no additional formal-similarity effect in their task; Bass and Oswald [67] found method-of-loci instruction reduced interference in a categorized word-list paradigm. These results motivate distinguishing exact stimulus overlap, contextual retrieval and encoding strategy rather than assuming all repetition is detrimental. See the [dated source register](literature-sources-cross-story-2026-12-28.json). No quantitative transfer to short entropy-bearing phrases is established.
+
+![Figure R9. An earlier story contains opened, the target contains painted, and an illustrative response substitutes opened.](figures/cross-story-intrusion.svg)
+
+**Figure R9.** Illustrative possible earlier-story intrusion, not a full codec phrase or observed response. The recalled word matches an earlier story but that match does not establish its actual memory source. Words already present in the target take precedence.
+
+An independent local Python census of the [verified public bank](cross-story-overlap-results-v1.json) found, among 276 unordered different-payload pairs in each codec's holdout split, 27 Compact23 and 22 Control24 pairs sharing at least one word type; zero pairs in either shared an exact clause; 14 pairs in each contained equal-length clauses differing by one token (14 and 15 clause-pair occurrences, respectively). The mixed-codec holdout comprises 552 comparisons, of which 29 share a word and 15 contain a one-token-different clause; no identical clauses. These pair observations are dependent and do not measure memory errors. The screening split and all exact counts are in the ledger, bound to the previously verified bank archive and file. JS replay is pending in CI.
+
+The [diagnostic method](../specs/mnemonic-cross-story-interference-v1.md) also measures planned pilot-form overlaps by learning lag and codec, and defines an offline possible-source classifier separating earlier-only, later-only, ambiguous and unseen words and segments. It preserves target membership and missingness without claiming correct positions or actual attribution. No participant scoring or protocol changes, no new human observations, no codec tuning on holdout. Future separately approved research should manipulate overlap and source cues before promoting a cross-story fitness objective.
 
 ## Human delayed-recall study design sensitivity
 

@@ -4,6 +4,9 @@ on:
     paths:
       - 'experiments/mnemonic/compact23-paraphrase-bank.mjs'
       - 'experiments/mnemonic/narrative-order-*.mjs'
+      - 'experiments/mnemonic/*cross-story-interference.mjs'
+      - 'tests/mnemonic-cross-story-interference.test.mjs'
+      - 'docs/research-paper/cross-story-overlap-results-v1.json'
       - 'tests/mnemonic-narrative-order.test.mjs'
       - 'experiments/mnemonic/audit-reviewed-paraphrases.mjs'
       - 'tests/mnemonic-reviewed-paraphrase-audit.test.mjs'
@@ -23,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/mnemonic-compact23-paraphrase-bank.test.mjs tests/mnemonic-semantic-distinctiveness.test.mjs tests/mnemonic-reviewed-paraphrase-audit.test.mjs tests/mnemonic-narrative-order.test.mjs
+      - run: node --test tests/mnemonic-compact23-paraphrase-bank.test.mjs tests/mnemonic-semantic-distinctiveness.test.mjs tests/mnemonic-reviewed-paraphrase-audit.test.mjs tests/mnemonic-narrative-order.test.mjs tests/mnemonic-cross-story-interference.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
@@ -34,6 +37,8 @@ jobs:
       - run: echo 'ebdc4d78c1cd2eddc8be15e52eaa581b752437660c3b3b872e2b35601482b13c  paraphrase-bank.json' | sha256sum --check
       - run: node experiments/mnemonic/narrative-order-review.mjs prepare paraphrase-bank.json screen narrative-screen.json narrative-screen-private.json
       - run: node experiments/mnemonic/narrative-order-review.mjs prepare paraphrase-bank.json holdout narrative-holdout.json narrative-holdout-private.json
+      - run: node experiments/mnemonic/benchmark-cross-story-interference.mjs frozen-input paraphrase-bank.json > interference.json
+      - run: cat interference.json
       - uses: actions/upload-artifact@v4
         with:
           name: bytefables-paraphrase-bank
@@ -45,4 +50,9 @@ jobs:
           path: |
             narrative-screen.json
             narrative-holdout.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bytefables-cross-story-interference
+          path: interference.json
           if-no-files-found: error

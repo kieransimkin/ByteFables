@@ -1,0 +1,131 @@
+{
+  "schema": "BFL-cross-story-overlap-results/1",
+  "status": "independently computed local Python census of digest-verified public bank; JS CI replay pending",
+  "source": {
+    "runId": 52210374377,
+    "artifactId": 18016805077,
+    "archiveSha256": "5e280f1fe0a271462b9b3789faa5e261cca8f268fd4b8b8aea5418bbc4c870b3",
+    "bankSha256": "ebdc4d78c1cd2eddc8be15e52eaa581b752437660c3b3b872e2b35601482b13c"
+  },
+  "columns": [
+    "sharedWordTypes",
+    "sharedClauseTypes",
+    "oneWordClausePairs"
+  ],
+  "results": {
+    "screen": {
+      "compact23": {
+        "pairs": 28,
+        "positive": [
+          1,
+          0,
+          0
+        ],
+        "total": [
+          1,
+          0,
+          0
+        ],
+        "max": [
+          1,
+          0,
+          0
+        ]
+      },
+      "control24": {
+        "pairs": 28,
+        "positive": [
+          1,
+          0,
+          1
+        ],
+        "total": [
+          1,
+          0,
+          1
+        ],
+        "max": [
+          1,
+          0,
+          1
+        ]
+      },
+      "mixed": {
+        "pairs": 56,
+        "positive": [
+          3,
+          0,
+          3
+        ],
+        "total": [
+          3,
+          0,
+          3
+        ],
+        "max": [
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "holdout": {
+      "compact23": {
+        "pairs": 276,
+        "positive": [
+          27,
+          0,
+          14
+        ],
+        "total": [
+          27,
+          0,
+          14
+        ],
+        "max": [
+          1,
+          0,
+          1
+        ]
+      },
+      "control24": {
+        "pairs": 276,
+        "positive": [
+          22,
+          0,
+          14
+        ],
+        "total": [
+          23,
+          0,
+          15
+        ],
+        "max": [
+          2,
+          0,
+          2
+        ]
+      },
+      "mixed": {
+        "pairs": 552,
+        "positive": [
+          29,
+          0,
+          15
+        ],
+        "total": [
+          29,
+          0,
+          15
+        ],
+        "max": [
+          1,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "method": "Python itertools.combinations over distinct groups within each split; lowercase period-delimited clause tuples, set intersections for distinct words and clauses, equal-length clause occurrence pairs with exactly one differing token. Mixed pairs include both cross-codec orientations; no same-payload pairs.",
+  "limitations": "Dependent pair observations from finite public stimuli, not actual participant exposures, memory errors, causal effects or model performance. Holdout descriptive census only; no tuning or promotion."
+}
