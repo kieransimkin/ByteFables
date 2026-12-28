@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/audit-matched-selection.mjs'
+      - 'docs/research-paper/semantic-floor-results-v1.json'
       - '.github/workflows/mnemonic-selection-audit.yml'
   workflow_dispatch:
     inputs:
@@ -37,11 +38,11 @@ jobs:
         with:
           name: compact23-matched-fitness-ablation
           path: audit-input
-          run-id: '${{ inputs.run_id || ''52222392595'' }}'
+          run-id: '${{ inputs.run_id || ''52224125213'' }}'
           github-token: '${{ github.token }}'
       - name: Replay original selection
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 || ''eb6fae3a3cc24887dce89fd60e0974ec06814b03b8eed7cb0c348b37736be8d3'' }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''a2757bff0be37fac84eb5bb402af633516e1966944cb58224979c142213049b2'' }}'
         run: node experiments/mnemonic/audit-matched-selection.mjs frozen-input audit-input audit-results "$REPORT_SHA"
       - uses: actions/upload-artifact@v4
         with:
