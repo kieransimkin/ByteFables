@@ -78,3 +78,8 @@ For runs completed before the collector reaches main, dispatch it manually with 
 ## Completed clipped-model experiment
 
 See [the measured results and source receipts](../research-paper/compact23-bounds-selected-results-v1.json) and [manuscript](../research-paper/manuscript.md). The 126,000-trial matrix reported complete realized-truth containment and zero nominal-boundary declarations for all three methods. Hoeffding and KL had zero declarations throughout; the mixture was useful only in the low-missingness or complete-data scenarios. The separate exact-population experiment is outstanding. This result is not a selection of the mixture or a registration decision.
+
+
+### Lightweight frozen-codec integration CI
+
+The historical recall-study workflow previously regenerated all research sensitivity artifacts on pushes, including manuscript edits. Automatic PR and main checks now run only bounded synthetic packet/allocation/scorer integration and focused regression tests. The original full-research settings, workflow name and artifact names are retained in a separate job enabled only by manual dispatch (the `full_research` input defaults to true). No existing run or artifact is cancelled or deleted. A three-cohort real-codec smoke exercises partial, blank, late and absent responses through the scorer, outcome-blind audit, identification bounds, versioned recovery endpoints and minimal MI grid; no raw packets or participant data are uploaded. The focused regression workflow also includes the new missingness feasibility tests. Numerical research outputs remain subject to their separate evidence review.
