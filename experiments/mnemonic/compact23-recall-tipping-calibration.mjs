@@ -47,10 +47,12 @@ function rateSummary(values,target){
 }
 
 export function generateSyntheticReplication({cohorts=8,seed=20261231,trueDifference=-0.10,
- scenario=DEFAULT_SCENARIOS[0],baseRate=0.60}={}){
+ scenario=DEFAULT_SCENARIOS[0],baseRate=0.60,truthModel='clipped-v1'}={}){
  assert.ok(Number.isInteger(cohorts)&&cohorts>=3&&cohorts<=100);
  assert.ok(Number.isFinite(trueDifference)&&trueDifference>=-0.3&&trueDifference<=0.3);
  assert.ok(baseRate>0&&baseRate<1);
+ assert.ok(['clipped-v1','exact-additive-v1'].includes(truthModel));
+ const exact=truthModel==='exact-additive-v1';
  const rng=rngFor(seed),slots=[],participants=[],observations=[];
  const truth={compact23:0,control24:0},truthCounts={compact23:0,control24:0};
  const realized={compact23:0,control24:0};
@@ -77,8 +79,18 @@ export function generateSyntheticReplication({cohorts=8,seed=20261231,trueDiffer
    let complete=true;
    for(const exposure of form.items){
     const codec=exposure.codec,position=exposure.position+1;
-    const p0=clamp(logistic(logit(baseRate)+ability+itemEffects[exposure.item]-0.01*position+fatigue*position),0.001,0.999);
-    const p1=clamp(p0+trueDifference+cohortShift+personalShift+itemTreatmentEffects[exposure.item],0.001,0.999);
+    const latentBaseline=logistic(logit(baseRate)+ability+itemEffects[exposure.item]-0.01*position+fatigue*position);
+    // Exact mode keeps the baseline in [0.4,0.6] and uses bounded,
+    // symmetric, mean-zero treatment heterogeneity. For |delta|<=0.3
+    // the treatment probability is in [0.025,0.975] without clipping.
+    const p0=exact?0.4+0.2*latentBaseline:clamp(latentBaseline,0.001,0.999);
+    const heterogeneity=exact
+     ?0.025*(Math.tanh(cohortShift/0.02)+Math.tanh(personalShift/0.04)+Math.tanh(itemTreatmentEffects[exposure.item]/0.04))
+     :cohortShift+personalShift+itemTreatmentEffects[exposure.item];
+    // Preserve the arithmetic order of the historical model exactly.
+    const p1=exact?p0+trueDifference+heterogeneity
+     :clamp(p0+trueDifference+cohortShift+personalShift+itemTreatmentEffects[exposure.item],0.001,0.999);
+    if(exact)assert.ok(p1>=0&&p1<=1,'Exact DGP probability out of bounds');
     const p=codec==='compact23'?p1:p0;
     truth[codec]+=p;truthCounts[codec]++;
     cohortTruth[cohort][codec]+=p;cohortCounts[cohort][codec]++;
@@ -123,6 +135,7 @@ export function generateSyntheticReplication({cohorts=8,seed=20261231,trueDiffer
   plannedSlots:slots.length,submittedSlots,missingSlots:slots.length-submittedSlots,participants,observations};
  return {key,summary,truthDifference:truth.compact23/truthCounts.compact23-truth.control24/truthCounts.control24,
   generatingDifference:trueDifference,finiteCohortDelta,
+  ...(exact?{truthModel,exactPopulationDifference:trueDifference}:{}),
   realizedDifference:realized.compact23/truthCounts.compact23-realized.control24/truthCounts.control24,oracleShift:{commonShift,differentialShift,byCodec:shiftByCodec},
   missingFractionByCodec:Object.fromEntries(CODECS.map(c=>[c,1-observedParts[c].count/(missingParts[c].count+observedParts[c].count)]))};
 }

@@ -49,3 +49,18 @@ The new calibration workflow tests 48 and 96 cohorts, all three candidate margin
 The report records declaration rates and pointwise Wilson Monte Carlo intervals, mean sharp interval widths, mean confidence penalties and realized truth containment. No numerical results are claimed until CI artifacts are verified; no margin, confidence method, sample size or human-study design is selected.
 
     node experiments/mnemonic/compact23-recall-bounds-calibration.mjs --cohorts 48 --replications 1000 --out bounds-calibration.json
+
+
+## Exact population target calibration (separate synthetic DGP)
+
+The historical clipped model is retained as the default, with its original arithmetic and random draws. The additional `exact-additive-v1` model narrows the Control24 probability to 0.4 + 0.2 times the logistic latent baseline. Its treatment heterogeneity consists of three independent, symmetric, mean-zero bounded effects (0.025 times tanh of the standardized normal cohort, participant and item effects). For shifts between -0.30 and +0.30 the treatment probability is inside [0.025, 0.975], so the treatment shift is never clipped.
+
+Because the assignment balances codec counts within each position, and baseline latent effects have the same distribution across assignments, the expected baseline contribution cancels in the arithmetic cohort contrast. The bounded treatment effects each have expectation zero by symmetry. Hence the expected full-data population contrast is exactly the configured shift under this idealized DGP, even when outcomes are subsequently hidden by any of the seven missingness scenarios. Realized outcomes and finite-cohort conditional expectations remain separate diagnostics. As in any Monte Carlo simulation, pseudorandom draws approximate the specified random laws.
+
+The model intentionally has a narrower baseline recall distribution than the original; the `baseRate` input is a logistic location parameter, not the actual marginal baseline recall rate. This exact-target model is a complementary calibration case, not evidence of real-world recall distributions. Boundary declarations now test the exact synthetic population null; coverage of that target is explicitly reported. No margin or confidence method is selected.
+
+The separate workflow runs 500 replications per truth condition at 48 and 96 cohorts, all seven missingness scenarios, and the 10-point candidate margin (21,000 paired trials). This is an exploratory exact-target check; the other margins remain available through the CLI.
+
+    node experiments/mnemonic/compact23-recall-bounds-calibration.mjs --cohorts 48 --margins 0.10 --replications 500 --truth-model exact-additive-v1 --out exact-bounds-calibration.json
+
+Results must be verified before use in the manuscript.

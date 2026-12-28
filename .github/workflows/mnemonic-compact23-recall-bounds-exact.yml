@@ -1,0 +1,35 @@
+name: Compact23 exact population bounds calibration
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mnemonic-compact23-recall-bounds-exact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {cohorts: 48, seed: 24070101}
+          - {cohorts: 96, seed: 24670101}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-compact23-recall-bounds-calibration.test.mjs
+      - name: Run exact-target calibration
+        env:
+          COHORTS: ${{ matrix.cohorts }}
+          SEED: ${{ matrix.seed }}
+        run: node experiments/mnemonic/compact23-recall-bounds-calibration.mjs --cohorts "$COHORTS" --margins 0.10 --replications 500 --seed "$SEED" --truth-model exact-additive-v1 --out exact-bounds-calibration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-exact-bounds-${{ matrix.cohorts }}
+          path: exact-bounds-calibration.json
+          if-no-files-found: error
+          retention-days: 90

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {klLowerBound,mixtureLowerBound,boundedConfidenceAlternatives} from '../experiments/mnemonic/compact23-recall-bounds-confidence.mjs';
 import {runBoundsCalibration,BOUNDS_SCENARIOS} from '../experiments/mnemonic/compact23-recall-bounds-calibration.mjs';
+import {generateSyntheticReplication} from '../experiments/mnemonic/compact23-recall-tipping-calibration.mjs';
 
 test('bounded confidence inversion handles endpoints and exact Bernoulli all-success KL limit',()=>{
  for(const method of [klLowerBound,mixtureLowerBound]){
@@ -46,4 +47,33 @@ test('paired calibration is reproducible, bounds contain full realized outcomes,
   if(row.scenario==='complete-data')assert.ok(Math.abs(c.identificationInterval.meanWidth)<1e-12);
  }
  assert.throws(()=>runBoundsCalibration({...options,replications:99}));
+});
+
+test('exact additive simulator exposes the population target at both extreme shifts and keeps historical mode as default',()=>{
+ const opts={cohorts:3,seed:5521,trueDifference:-0.3,scenario:BOUNDS_SCENARIOS.at(-1)};
+ assert.deepEqual(generateSyntheticReplication(opts),generateSyntheticReplication({...opts,truthModel:'clipped-v1'}));
+ assert.equal(generateSyntheticReplication(opts).exactPopulationDifference,undefined);
+ for(const target of [-0.3,0,0.3]){
+  const x=generateSyntheticReplication({...opts,trueDifference:target,truthModel:'exact-additive-v1'});
+  assert.equal(x.exactPopulationDifference,target);
+  assert.ok(Number.isFinite(x.finiteCohortDelta));
+ }
+ assert.throws(()=>generateSyntheticReplication({...opts,truthModel:'invalid'}));
+});
+
+test('exact population calibration reports coverage against the exact null separately',()=>{
+ const options={cohortCounts:[3],margins:[0.1],replications:100,seed:82917,
+  scenarios:[BOUNDS_SCENARIOS[3],BOUNDS_SCENARIOS.at(-1)],truthModel:'exact-additive-v1'};
+ const a=runBoundsCalibration(options);
+ assert.deepEqual(a,runBoundsCalibration(options));
+ assert.equal(a.settings.truthModel,'exact-additive-v1');
+ for(const row of a.results)for(const c of row.conditions){
+  assert.equal(c.exactPopulationDifference,c.nominalDifference);
+  assert.equal(c.identificationInterval.realizedTruthContainment.events,100);
+  for(const m of Object.values(c.methods)){
+   assert.deepEqual(m.coverageOfExactPopulationContrast,m.coverageOfNominalGeneratingParameter);
+   if(c.kind==='boundary')assert.equal(m.declaration.events+m.coverageOfExactPopulationContrast.events,100);
+  }
+ }
+ assert.throws(()=>runBoundsCalibration({...options,truthModel:'invalid'}));
 });
