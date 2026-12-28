@@ -1,0 +1,32 @@
+name: GlimmerFable suffix construction qualification
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/suffix-candidate.mjs'
+      - 'experiments/mnemonic/qualify-suffix-candidate.mjs'
+      - '.github/workflows/mnemonic-suffix-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/qualify-suffix-candidate.mjs frozen-input suffix-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          path: suffix-results/
+          if-no-files-found: error
