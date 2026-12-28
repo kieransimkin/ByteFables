@@ -9,6 +9,13 @@ on:
       - 'docs/research-paper/scripts/generate-weighted-fixed-panel-charts.mjs'
       - 'docs/research-paper/scripts/generate-semantic-floor-charts.mjs'
       - 'docs/research-paper/scripts/generate-local-pruning-charts.mjs'
+      - 'docs/research-paper/scripts/generate-stability-chart.mjs'
+      - 'docs/research-paper/scripts/generate-local-stability-chart.mjs'
+      - 'docs/research-paper/semantic-floor-stability-results-v1.json'
+      - 'docs/research-paper/local-pruning-stability-results-v1.json'
+      - 'docs/research-paper/figures/glimmerfable-incumbent-remapping.svg'
+      - 'docs/research-paper/figures/glimmerfable-local-remapping.svg'
+      - 'experiments/mnemonic/verify-stability-ledger.mjs'
       - 'docs/research-paper/local-semantic-results-v1.json'
       - 'docs/research-paper/figures/glimmerfable-local-pruning-targets.svg'
       - 'docs/research-paper/figures/glimmerfable-local-pruning-deltas.svg'
@@ -53,6 +60,22 @@ jobs:
       - run: node docs/research-paper/scripts/generate-weighted-fixed-panel-charts.mjs --check
       - run: node docs/research-paper/scripts/generate-semantic-floor-charts.mjs --check
       - run: node docs/research-paper/scripts/generate-local-pruning-charts.mjs --check
+      - run: node docs/research-paper/scripts/generate-stability-chart.mjs --check
+      - run: node docs/research-paper/scripts/generate-local-stability-chart.mjs --check
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-selection-audit
+          run-id: '52228505784'
+          github-token: '${{ github.token }}'
+          path: floor-stability-artifact
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-selection-audit
+          run-id: '52229160815'
+          github-token: '${{ github.token }}'
+          path: local-stability-artifact
+      - run: node experiments/mnemonic/verify-stability-ledger.mjs docs/research-paper/semantic-floor-stability-results-v1.json floor-stability-artifact/encoding-stability.json
+      - run: node experiments/mnemonic/verify-stability-ledger.mjs docs/research-paper/local-pruning-stability-results-v1.json local-stability-artifact/encoding-stability.json
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-weighted-fixed-panel
@@ -67,7 +90,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('docs/research-paper')
           manuscript = (root / 'manuscript.md').read_text()
-          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg', 'glimmerfable-local-pruning-targets.svg', 'glimmerfable-local-pruning-deltas.svg'):
+          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg', 'glimmerfable-local-pruning-targets.svg', 'glimmerfable-local-pruning-deltas.svg', 'glimmerfable-incumbent-remapping.svg', 'glimmerfable-local-remapping.svg'):
               assert ET.parse(root / 'figures' / name).getroot().tag == '{http://www.w3.org/2000/svg}svg'
               assert '(figures/' + name + ')' in manuscript
           PY

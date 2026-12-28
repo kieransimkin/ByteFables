@@ -1,0 +1,88 @@
+{
+  "schema": "BFL-local-pruning-stability-results/1",
+  "source": {
+    "runId": 52229160815,
+    "artifactId": 18023063256,
+    "archiveSha256": "8a126f8d281a84e71f5c68ece4a77e8e59aa1b9cd666f657cd383bdeb0b50dd4",
+    "auditSha256": "f03426544ee1775a62048a019b7d1d2c80ddf52011bf890ab587bcbbca87f2e7",
+    "selectionAuditSha256": "b71fbb022025d92f37f758775b5f595fb8d1c837f12d161760f2552766da4305",
+    "reportSha256": "ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07"
+  },
+  "incumbent": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "fixturesPerWidth": 64,
+  "uniqueSeedGenomeObservations": 2560,
+  "nonIncumbentObservations": 2176,
+  "nonIncumbentChanged": 2176,
+  "policies": [
+    {
+      "id": "homophone-weighted",
+      "selectedSlots": 7,
+      "incumbentSlots": 2,
+      "nonIncumbentSlots": 5,
+      "seedsWithNonIncumbents": 4,
+      "widths": [
+        {
+          "bits": 256,
+          "allChanged": 0.75,
+          "allDistance": 0.7498301630434783,
+          "novelChanged": 1,
+          "novelDistance": 0.9998301630434783
+        },
+        {
+          "bits": 264,
+          "allChanged": 0.75,
+          "allDistance": 0.7498372395833333,
+          "novelChanged": 1,
+          "novelDistance": 0.9998372395833333
+        }
+      ]
+    },
+    {
+      "id": "local-random",
+      "selectedSlots": 8,
+      "incumbentSlots": 0,
+      "nonIncumbentSlots": 8,
+      "seedsWithNonIncumbents": 4,
+      "widths": [
+        {
+          "bits": 256,
+          "allChanged": 1,
+          "allDistance": 0.9999150815217391,
+          "novelChanged": 1,
+          "novelDistance": 0.9999150815217391
+        },
+        {
+          "bits": 264,
+          "allChanged": 1,
+          "allDistance": 1,
+          "novelChanged": 1,
+          "novelDistance": 1
+        }
+      ]
+    },
+    {
+      "id": "local-semantic",
+      "selectedSlots": 8,
+      "incumbentSlots": 1,
+      "nonIncumbentSlots": 7,
+      "seedsWithNonIncumbents": 4,
+      "widths": [
+        {
+          "bits": 256,
+          "allChanged": 0.875,
+          "allDistance": 0.875,
+          "novelChanged": 1,
+          "novelDistance": 1
+        },
+        {
+          "bits": 264,
+          "allChanged": 0.875,
+          "allDistance": 0.8749186197916667,
+          "novelChanged": 1,
+          "novelDistance": 0.9999186197916667
+        }
+      ]
+    }
+  ],
+  "limitations": "Original local-pruning held-out fixtures; shared policy slots deduplicated by seed and genome for observation counts. Equal seed weighting, descriptive same-payload token change, not compatibility or human memory."
+}

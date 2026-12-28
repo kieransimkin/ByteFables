@@ -1,0 +1,40 @@
+name: GlimmerFable remapping attribution
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/remapping-attribution.mjs'
+      - 'experiments/mnemonic/audit-remapping-attribution.mjs'
+      - 'tests/mnemonic-remapping-attribution.test.mjs'
+      - '.github/workflows/mnemonic-remapping-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-remapping-attribution.test.mjs tests/mnemonic-encoding-stability.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: local-input
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/audit-remapping-attribution.mjs frozen-input local-input attribution-results ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-remapping-attribution
+          path: attribution-results/
+          if-no-files-found: error
