@@ -40,5 +40,5 @@ test('uncovered alternatives and tokens cannot earn unqualified credit',()=>{
 test('opt-in objective is registered and requires evidence before evolution',()=>{
  assert.ok(OBJECTIVES.includes('semanticDistinctiveness'));
  assert.equal(objectiveValue({semanticDistinctiveness:.42},'semanticDistinctiveness'),.42);
- assert.throws(()=>evolve({objectives:['semanticDistinctiveness'],generations:0}),/Semantic distinctiveness requires/);
+ assert.throws(()=>evolve({objectives:['semanticDistinctiveness'],generations:1}),/Semantic distinctiveness requires/);
 });
