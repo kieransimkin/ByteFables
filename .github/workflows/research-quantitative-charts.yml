@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'docs/research-paper/scripts/generate-quantitative-charts.mjs'
+      - 'docs/research-paper/scripts/generate-directed-pruning-chart.mjs'
+      - 'docs/research-paper/directed-pruning-results-v1.json'
+      - 'docs/research-paper/figures/glimmerfable-directed-pruning-results.svg'
       - 'docs/research-paper/figures/glimmerfable-penalty-composition.svg'
       - 'docs/research-paper/figures/glimmerfable-width-balanced-deltas.svg'
       - 'docs/research-paper/fixed-panel-risk-accounting-results-v1.json'
@@ -21,6 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: node docs/research-paper/scripts/generate-quantitative-charts.mjs --check
+      - run: node docs/research-paper/scripts/generate-directed-pruning-chart.mjs --check
       - name: Parse SVGs and verify manuscript embeds
         run: |
           python - <<'PY'
@@ -28,7 +32,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('docs/research-paper')
           manuscript = (root / 'manuscript.md').read_text()
-          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg'):
+          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg'):
               assert ET.parse(root / 'figures' / name).getroot().tag == '{http://www.w3.org/2000/svg}svg'
               assert '(figures/' + name + ')' in manuscript
           PY
