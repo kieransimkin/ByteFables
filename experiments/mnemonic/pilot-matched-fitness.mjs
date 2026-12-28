@@ -18,7 +18,7 @@ import {ARMS,ALL_GOALS,makePublicFixtures,runMatchedArm} from './matched-fitness
 import {widthSelection,widthDeltas} from './width-balanced-fitness.mjs';
 import {proposeGlobalPrune,describeGlobalPrune} from './directed-vocabulary-pruning.mjs';
 const [input,evidenceDir,out,profile='smoke']=process.argv.slice(2);
-assert.ok(input&&evidenceDir&&out&&['smoke','extended','width-balanced','directed-pruning'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended|width-balanced|directed-pruning');
+assert.ok(input&&evidenceDir&&out&&['smoke','extended','width-balanced','directed-pruning','directed-replication'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended|width-balanced|directed-pruning|directed-replication');
 const hash=s=>createHash('sha256').update(s).digest('hex'),read=p=>JSON.parse(readFileSync(p,'utf8'));
 const compact=read(join(input,'minimized-mixed.genome.json')),control=read(join(input,'baseline.genome.json'));
 loadCodecs(input); // Existing source identity and proof gates.
@@ -34,8 +34,10 @@ const labelsPath=new URL('./quality-labels-v0.json',import.meta.url),labels=read
 const {model}=trainQuality(labels); // same surface coherence score in every arm
 const caps=verifyConstruction(compact).sizes.map(({size,maxWords})=>({size,maxWords}));
 assert.equal(caps.find(x=>x.size===32).maxWords,23);
-const directed=profile==='directed-pruning',balanced=profile==='width-balanced'||directed;
-const config=directed?{seeds:[0x4d463401,0x4d463402],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed'],retainIncumbent:true}:
+const replication=profile==='directed-replication';
+const directed=profile==='directed-pruning'||replication,balanced=profile==='width-balanced'||directed;
+const config=replication?{seeds:[0x4d463501,0x4d463502,0x4d463503,0x4d463504,0x4d463505,0x4d463506],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed'],retainIncumbent:true}:
+ directed?{seeds:[0x4d463401,0x4d463402],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed'],retainIncumbent:true}:
  balanced?{seeds:[0x4d463301,0x4d463302],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['pooled','worst-width']}:
  profile==='smoke'?{seeds:[0x4d463101],generations:1,selectionPerSize:2,holdoutPerSize:4}:{seeds:[0x4d463201,0x4d463202],generations:3,selectionPerSize:4,holdoutPerSize:12};
 const proof=g=>{
