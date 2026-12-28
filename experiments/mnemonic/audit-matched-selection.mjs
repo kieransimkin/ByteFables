@@ -16,13 +16,14 @@ import {compareStories} from './cross-story-interference.mjs';
 import {makePublicFixtures,ALL_GOALS,selectFront} from './matched-fitness-search.mjs';
 import {widthSelection,widthDeltas,semanticFloor} from './width-balanced-fitness.mjs';
 import {proposeGlobalPrune,describeGlobalPrune} from './directed-vocabulary-pruning.mjs';
+import {createLocalPruner} from './local-semantic-pruning.mjs';
 import {summarize} from './summarize-directed-pruning.mjs';
 const [frozen,input,out,expectedReportSha]=process.argv.slice(2);
 assert.ok(frozen&&input&&out&&/^[0-9a-f]{64}$/.test(expectedReportSha??''),'Usage: audit-matched-selection.mjs FROZEN ARTIFACT OUT REPORT_SHA256');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const checked=(path,digest)=>{const b=readFileSync(path);assert.equal(hash(b),digest,'Pinned file mismatch: '+path);return b;};
 const root=join(input,'fitness-results'),raw=checked(join(root,'report.json'),expectedReportSha),report=JSON.parse(raw),src=report.source;
-assert.ok(['weighted-pruning','semantic-floor'].includes(report.profile),'unsupported audit profile');
+assert.ok(['weighted-pruning','semantic-floor','local-semantic-pruning'].includes(report.profile),'unsupported audit profile');
 const summary=summarize(report,seed=>readFileSync(join(root,'selection-'+seed+'.json')),id=>readFileSync(join(root,id+'.genome.json')));
 if(report.profile==='semantic-floor'){
  const ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/semantic-floor-results-v1.json',import.meta.url)));
@@ -50,6 +51,7 @@ const compact=JSON.parse(readFileSync(join(frozen,'minimized-mixed.genome.json')
 const lexical=validateLexicalEvidence(JSON.parse(checked(join(input,'fitness-evidence','pronunciation.json'),src.evidenceSha256.pronunciation)));
 const semantic=validateSemanticEmbeddings(JSON.parse(checked(join(input,'fitness-evidence','semantic-embeddings.json'),src.evidenceSha256.embeddings)));
 checked(join(input,'fitness-evidence','vocabulary.txt'),src.evidenceSha256.vocabulary);
+const localPruner=report.profile==='local-semantic-pruning'?createLocalPruner(semantic):null;
 const {model}=trainQuality(JSON.parse(checked(new URL('./quality-labels-v0.json',import.meta.url),src.labelsSha256)));
 function score(genome,fixtures){
  const c=compileGenome(genome),risk=createSemanticDistinctivenessScorer(genome,semantic),confusions=lexicalConfusions(lexical,genome);
@@ -79,6 +81,7 @@ for(const run of report.runs){
  const fixtures=makePublicFixtures(run.seed,'selection',report.config.selectionPerSize,hash);
  assert.equal(hash(JSON.stringify(fixtures)),run.selectionFixtureSha256);
  const baseline=score(compact,fixtures),cache=new Map([[src.compactId,baseline]]);
+ if(localPruner)assert.deepEqual(baseline,run.baselineRawSelection,'raw frozen baseline mismatch');
  const arms=[];
  for(const a of run.arms){
   const rng=randomSource(run.seed),genomes=new Map([[src.compactId,compact]]),seen=new Set([src.compactId]);
@@ -90,9 +93,10 @@ for(const run of report.runs){
     const attempt=a.attempts[(generation-1)*2+(operator==='pruning'?1:0)];
     const parent=front[rng(front.length)];assert.equal(parent.id,attempt.parent,'parent mismatch');
     const before=genomes.get(parent.id);assert.ok(before);
-    const after=operator==='rotation'?rotateWordRanks(before,rng):proposeGlobalPrune(before,lexical,rng,a.mutationPolicy);
+    const described=operator==='pruning'&&localPruner&&a.mutationPolicy.startsWith('local-')?localPruner.propose(before,rng,a.mutationPolicy):null;
+    const after=described?described.genome:operator==='rotation'?rotateWordRanks(before,rng):proposeGlobalPrune(before,lexical,rng,a.mutationPolicy);
     const id=hash(canonicalJSON(after));assert.equal(id,attempt.id,'proposal identity mismatch');
-    assert.deepEqual(attempt.proposal,operator==='rotation'?{status:'rank-rotation'}:describeGlobalPrune(before,after,lexical));
+    assert.deepEqual(attempt.proposal,described?described.proposal:operator==='rotation'?{status:'rank-rotation'}:describeGlobalPrune(before,after,lexical));
     genomes.set(id,after);
     const floorRejected=attempt.reason==='selection semantic floor';
     // Construction/validation failures were not scored by the original search.
