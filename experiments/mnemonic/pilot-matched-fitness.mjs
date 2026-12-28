@@ -16,8 +16,9 @@ import {createSemanticDistinctivenessScorer} from './semantic-distinctiveness.mj
 import {compareStories} from './cross-story-interference.mjs';
 import {ARMS,ALL_GOALS,makePublicFixtures,runMatchedArm} from './matched-fitness-search.mjs';
 import {widthSelection,widthDeltas} from './width-balanced-fitness.mjs';
+import {proposeGlobalPrune,describeGlobalPrune} from './directed-vocabulary-pruning.mjs';
 const [input,evidenceDir,out,profile='smoke']=process.argv.slice(2);
-assert.ok(input&&evidenceDir&&out&&['smoke','extended','width-balanced'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended|width-balanced');
+assert.ok(input&&evidenceDir&&out&&['smoke','extended','width-balanced','directed-pruning'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended|width-balanced|directed-pruning');
 const hash=s=>createHash('sha256').update(s).digest('hex'),read=p=>JSON.parse(readFileSync(p,'utf8'));
 const compact=read(join(input,'minimized-mixed.genome.json')),control=read(join(input,'baseline.genome.json'));
 loadCodecs(input); // Existing source identity and proof gates.
@@ -33,8 +34,9 @@ const labelsPath=new URL('./quality-labels-v0.json',import.meta.url),labels=read
 const {model}=trainQuality(labels); // same surface coherence score in every arm
 const caps=verifyConstruction(compact).sizes.map(({size,maxWords})=>({size,maxWords}));
 assert.equal(caps.find(x=>x.size===32).maxWords,23);
-const balanced=profile==='width-balanced';
-const config=balanced?{seeds:[0x4d463301,0x4d463302],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['pooled','worst-width']}:
+const directed=profile==='directed-pruning',balanced=profile==='width-balanced'||directed;
+const config=directed?{seeds:[0x4d463401,0x4d463402],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed'],retainIncumbent:true}:
+ balanced?{seeds:[0x4d463301,0x4d463302],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['pooled','worst-width']}:
  profile==='smoke'?{seeds:[0x4d463101],generations:1,selectionPerSize:2,holdoutPerSize:4}:{seeds:[0x4d463201,0x4d463202],generations:3,selectionPerSize:4,holdoutPerSize:12};
 const proof=g=>{
  const cert=verifyConstruction(g);
@@ -118,9 +120,11 @@ for(const seed of config.seeds){
   // Both arms have the same combined objectives, starting genome, fixtures,
   // RNG seed and proposal budget. Only the aggregation policy changes.
   arms=config.policies.map(policy=>{
-   const wrap=row=>row.status==='qualified'?{...row,rawSelection:row.selection,selection:widthSelection(row.selection,baseline.selection,policy)}:row;
-   const a=runMatchedArm({arm:ARMS[3],seed,generations:config.generations,baseline:wrap(baseline),random:randomSource,propose,evaluate:g=>wrap(evaluate(g))});
-   return {...a,arm:policy,selectionPolicy:policy};
+   const selectionPolicy=directed?'worst-width':policy;
+   const wrap=row=>row.status==='qualified'?{...row,rawSelection:row.selection,selection:widthSelection(row.selection,baseline.selection,selectionPolicy)}:row;
+   const operator=directed?(g,rng,op)=>op==='rotation'?rotateWordRanks(g,rng):proposeGlobalPrune(g,lexical,rng,policy):propose;
+   const a=runMatchedArm({arm:ARMS[3],seed,generations:config.generations,baseline:wrap(baseline),random:randomSource,propose:operator,evaluate:g=>wrap(evaluate(g)),...(directed?{retainIncumbent:true,describeProposal:(before,after,op)=>op==='pruning'?describeGlobalPrune(before,after,lexical):{status:'rank-rotation'}}:{})});
+   return {...a,arm:policy,selectionPolicy,...(directed?{mutationPolicy:policy}:{})};
   });
  }else arms=ARMS.map(arm=>runMatchedArm({arm,seed,generations:config.generations,baseline,random:randomSource,propose,evaluate}));
  // Freeze selected identifiers before any holdout scores are calculated.

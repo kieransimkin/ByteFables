@@ -1,0 +1,39 @@
+{
+  "schema": "BFL-fixed-panel-risk-accounting-results/1",
+  "source": {
+    "runId": 52219111121,
+    "artifactId": 18019048441,
+    "archiveSha256": "72839ce887378b3bc9e047598135768c043487e080c340317a0ffb1f3ccf89ba",
+    "riskReportSha256": "7321093dd92729e74fd9802df78c8ea2c864b29b6742707277afb8ce95951d50",
+    "originalRunId": 52218196032,
+    "originalReportSha256": "e8b9be9898cae583a80d21e06471dda9220bca7d419f336d3a727449592c4bc6"
+  },
+  "method": "Mean of eight finalist paired allocated deltas, each equal-weighted across 32 stories per width; replay asserted deep equality with original report.",
+  "keys": [
+    "missingPronunciation",
+    "nearPhones",
+    "crossClauseRepeat",
+    "vocabularyHomophone"
+  ],
+  "bySize": {
+    "32": {
+      "allocatedDelta": [
+        0,
+        -0.00399116847826087,
+        -0.002377717391304348,
+        -0.01146399456521742
+      ],
+      "penaltyDelta": -0.01783288043478263
+    },
+    "33": {
+      "allocatedDelta": [
+        0,
+        0.0030924479166666665,
+        0.001953125,
+        0.008626302083333346
+      ],
+      "penaltyDelta": 0.01367187499999998
+    }
+  },
+  "limitations": "Exact accounting of existing heuristic, not causal memory attribution."
+}

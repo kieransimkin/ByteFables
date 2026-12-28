@@ -38,23 +38,25 @@ export function makePublicFixtures(seed,split,count,hash){
   return (hash(key)+hash(key+':extra')).slice(0,bytes*2);
  }));
 }
-export function runMatchedArm({arm,seed,generations,baseline,random,propose,evaluate}){
+export function runMatchedArm({arm,seed,generations,baseline,random,propose,evaluate,retainIncumbent=false,describeProposal=null}){
  assert.ok(ARMS.includes(arm)&&Number.isInteger(generations)&&generations>=1&&generations<=8);
  const rng=random(seed),attempts=[],history=[];
  let front=[baseline];
  const seen=new Set([baseline.id]);
  for(let generation=1;generation<=generations;generation++){
-  const candidates=[...front];
+  const candidates=[...front,...(retainIncumbent?[baseline]:[])];
   // Equal opportunity budgets, not identical descendants after selection diverges.
   for(const operator of ['rotation','pruning']){
    const parent=front[rng(front.length)];
-   const result=evaluate(propose(parent.genome,rng,operator));
+   const proposed=propose(parent.genome,rng,operator);
+   const proposal=describeProposal?describeProposal(parent.genome,proposed,operator):null;
+   const result=evaluate(proposed);
    let status=result.status;
    if(status==='qualified'){
     if(seen.has(result.id))status='duplicate';
     else {seen.add(result.id);candidates.push(result);}
    }
-   attempts.push({generation,operator,parent:parent.id,id:result.id??null,status,reason:result.reason??null});
+   attempts.push({generation,operator,parent:parent.id,id:result.id??null,status,reason:result.reason??null,...(describeProposal?{proposal}:{})});
   }
   front=selectFront(candidates,arm.goals);
   history.push({generation,ids:front.map(x=>x.id)});
