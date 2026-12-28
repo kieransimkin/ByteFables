@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {makePublicFixtures} from '../experiments/mnemonic/matched-fitness-search.mjs';
-import {summarize,renderChart,renderProposalChart,proposalDiagnostics,metrics} from '../experiments/mnemonic/summarize-directed-pruning.mjs';
+import {summarize,renderChart,renderProposalChart,proposalDiagnostics,metrics,passesSemanticFloor,floorDiagnostics,renderFloorChart} from '../experiments/mnemonic/summarize-directed-pruning.mjs';
 const dir='pilot-artifact/fitness-results';
 const available=existsSync(join(dir,'report.json'));
 const load=()=>JSON.parse(readFileSync(join(dir,'report.json')));
@@ -84,4 +84,53 @@ test('synthetic three-arm shape preserves pairwise arithmetic and rejects missin
  assert.ok(renderChart(s,'weightedMinusDirected').includes('Weighted minus directed pruning'));
  assert.ok(renderProposalChart(s).includes('homophone-weighted'));
  r.runs[0].arms.pop();assert.throws(()=>summarize(r,locks,genome));
+});
+
+test('floor requires both widths and reports undefined rates for incumbent-only fronts',()=>{
+ const d=(a,b)=>({32:{semanticDistinctiveness:a},33:{semanticDistinctiveness:b}});
+ const base='b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117';
+ assert.equal(passesSemanticFloor(d(0,0)),true);
+ assert.equal(passesSemanticFloor(d(.3,-.01)),false);
+ assert.equal(passesSemanticFloor(d(-1e-12,0)),true);
+ assert.throws(()=>passesSemanticFloor(d(-2,0)));
+ assert.throws(()=>passesSemanticFloor(d(-.1,NaN)));
+ const incumbent={id:base,delta:d(0,0),selectionDeltaByWidth:d(0,0)};
+ const a={id:'a',delta:d(.01,-.01),selectionDeltaByWidth:d(0,.02)};
+ const b={id:'b',delta:d(.01,.02),selectionDeltaByWidth:d(-.01,.02)};
+ const c={id:'c',delta:d(.01,.02),selectionDeltaByWidth:d(.01,.02)};
+ const empty=floorDiagnostics([], [incumbent]);
+ assert.equal(empty.holdoutPassFraction,null);assert.equal(empty.nonIncumbentSlots,0);
+ const x=floorDiagnostics([{status:'rejected',reason:'selection semantic floor'},{status:'rejected',reason:'construction'}],[incumbent,a,b,c]);
+ assert.deepEqual(x,{floorRejected:1,otherRejected:1,selectedSlots:4,incumbentSlots:1,nonIncumbentSlots:3,selectionPassSlots:2,holdoutPassSlots:2,selectionToHoldoutPassSlots:1,holdoutPassFraction:2/3});
+ assert.ok(renderFloorChart({profile:'semantic-floor',byPolicy:{'weighted-unconstrained':{attempts:32,floorDiagnostics:x},'weighted-semantic-floor':{attempts:32,floorDiagnostics:empty}}}).includes('N/A: no non-incumbents'));
+});
+test('semantic-floor report shape, selection rejection and lock checks',{skip:!available},()=>{
+ // Synthetic software test only: clone the frozen incumbent, never assert measured efficacy.
+ const r=load(),original=structuredClone(r.runs[0]),seeds=Array.from({length:4},(_,i)=>0x4d463701+i);
+ const policies=['weighted-unconstrained','weighted-semantic-floor'],hash=x=>createHash('sha256').update(x).digest('hex');
+ const base=r.source.compactId,zero=Object.fromEntries([32,33].map(w=>[w,Object.fromEntries(metrics.slice(0,3).map(k=>[k,0]))]));
+ const frozen=original.frozen.compact23,fit=structuredClone(frozen);
+ for(const w of [32,33])fit.bySize[w].stories=64;
+ const selection=structuredClone(frozen);for(const w of [32,33])selection.bySize[w].stories=32;
+ const template=structuredClone(original.arms[0].finalists[0]);
+ const incumbent={...template,id:base,holdout:fit,rawSelection:selection,selectionDeltaByWidth:zero,holdoutDeltaByWidth:zero,selection:Object.fromEntries(metrics.slice(0,3).map(k=>[k,.5]))};
+ r.profile='semantic-floor';r.config={seeds,generations:4,selectionPerSize:32,holdoutPerSize:64,policies,retainIncumbent:true};
+ r.runs=seeds.map(seed=>{
+  const run=structuredClone(original);run.seed=seed;run.frozen.compact23=fit;
+  for(const [split,n] of [['selection',32],['holdout',64]])run[split+'FixtureSha256']=hash(JSON.stringify(makePublicFixtures(seed,split,n,hash)));
+  run.arms=policies.map((arm,i)=>{
+   const a=structuredClone(original.arms[0]);Object.assign(a,{arm,seed,mutationPolicy:'homophone-weighted',semanticFloor:!!i,finalists:[structuredClone(incumbent)]});
+   a.attempts=Array.from({length:8},(_,j)=>({...structuredClone(original.arms[0].attempts[j%2]),generation:Math.floor(j/2)+1,status:'duplicate',reason:null}));
+   for(const x of a.attempts.filter(x=>x.operator==='pruning'))x.proposal={status:'proposed',word:'pear',edgeCount:1,homophonePartners:1};
+   if(i){a.attempts[0].status='rejected';a.attempts[0].reason='selection semantic floor';a.attempts[0].selectionDeltaByWidth=structuredClone(zero);a.attempts[0].selectionDeltaByWidth[32].semanticDistinctiveness=-.01;}
+   a.history=Array.from({length:4},(_,j)=>({generation:j+1,ids:[base]}));return a;
+  });run.locked=run.arms.map(a=>({arm:a.arm,seed,ids:[base]}));return run;
+ });
+ const locks=seed=>Buffer.from(JSON.stringify(r.runs.find(x=>x.seed===seed).locked));
+ const s=summarize(r,locks,genome);
+ assert.equal(s.byPolicy[policies[1]].floorDiagnostics.floorRejected,4);
+ assert.equal(s.byPolicy[policies[1]].floorDiagnostics.holdoutPassFraction,null);
+ assert.equal(s.selectedSlots,8);assert.deepEqual(Object.keys(s.meanContrasts),['floorMinusUnconstrained']);
+ assert.ok(renderChart(s).includes('Semantic floor minus unconstrained'));
+ r.runs[0].arms[1].attempts[0].selectionDeltaByWidth=zero;assert.throws(()=>summarize(r,locks,genome));
 });

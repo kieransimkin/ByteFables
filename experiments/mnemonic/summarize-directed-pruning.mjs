@@ -14,8 +14,19 @@ const pins={
 };
 const caps=[{size:32,maxWords:23},{size:33,maxWords:24},{size:256,maxWords:163},{size:264,maxWords:168}];
 const basePolicies=['random-type','homophone-directed'];
-const profiles={'directed-pruning':[0x4d463401,0x4d463402],'directed-replication':Array.from({length:6},(_,i)=>0x4d463501+i),'weighted-pruning':Array.from({length:4},(_,i)=>0x4d463601+i)};
-const policiesFor=profile=>profile==='weighted-pruning'?[...basePolicies,'homophone-weighted']:basePolicies;
+const profiles={'directed-pruning':[0x4d463401,0x4d463402],'directed-replication':Array.from({length:6},(_,i)=>0x4d463501+i),'weighted-pruning':Array.from({length:4},(_,i)=>0x4d463601+i),'semantic-floor':Array.from({length:4},(_,i)=>0x4d463701+i)};
+const policiesFor=profile=>profile==='semantic-floor'?['weighted-unconstrained','weighted-semantic-floor']:profile==='weighted-pruning'?[...basePolicies,'homophone-weighted']:basePolicies;
+const FLOOR_EPSILON=1e-12;
+export function passesSemanticFloor(delta){
+ return [32,33].map(w=>{const v=delta[w]?.semanticDistinctiveness;assert.ok(Number.isFinite(v)&&v>=-1&&v<=1,'invalid semantic delta');return v>=-FLOOR_EPSILON;}).every(Boolean);
+}
+export function floorDiagnostics(attempts,finalists){
+ const nonIncumbent=finalists.filter(f=>f.id!==pins.compactId);
+ const rejected=attempts.filter(a=>a.status==='rejected'),floorRejected=rejected.filter(a=>a.reason==='selection semantic floor');
+ const selectionPass=nonIncumbent.filter(f=>passesSemanticFloor(f.selectionDeltaByWidth));
+ const holdoutPass=nonIncumbent.filter(f=>passesSemanticFloor(f.delta));
+ return {floorRejected:floorRejected.length,otherRejected:rejected.length-floorRejected.length,selectedSlots:finalists.length,incumbentSlots:finalists.length-nonIncumbent.length,nonIncumbentSlots:nonIncumbent.length,selectionPassSlots:selectionPass.length,holdoutPassSlots:holdoutPass.length,selectionToHoldoutPassSlots:selectionPass.filter(f=>passesSemanticFloor(f.delta)).length,holdoutPassFraction:nonIncumbent.length?holdoutPass.length/nonIncumbent.length:null};
+}
 const outcomes=['qualified','duplicate','rejected'];
 const counts=attempts=>Object.fromEntries(outcomes.map(status=>[status,attempts.filter(a=>a.status===status).length]));
 export function proposalDiagnostics(attempts){
@@ -32,20 +43,21 @@ export function proposalDiagnostics(attempts){
 export const metrics=[...ALL_GOALS,'vocabularyHomophoneFraction','withinStoryNearPhoneFraction','crossClauseRepeatFraction','pronunciationCoverage','semanticTokenCoverage','alternativeCoverage','completeSlotCoverage','fixedSlotFraction','unparsedFraction'];
 const widths=[32,33],mean=x=>{assert.ok(x.length);return x.reduce((a,b)=>a+b,0)/x.length;};
 const validId=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
-const score=(r,w,k)=>{const s=r.bySize?.[w];assert.equal(s?.stories,32);assert.ok(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=1,'invalid metric '+k);return s[k];};
+const score=(r,w,k,n)=>{const s=r.bySize?.[w];assert.equal(s?.stories,n);assert.ok(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=1,'invalid metric '+k);return s[k];};
 const widthMap=fn=>Object.fromEntries(widths.map(w=>[w,Object.fromEntries(metrics.map(k=>[k,fn(w,k)]))]));
 export function summarize(report,readLock,readGenome){
  assert.equal(report.schema,'BFL-matched-fitness-ablation/1');
  const seeds=profiles[report.profile];assert.ok(seeds,'unsupported profile');
  const policies=policiesFor(report.profile);
- assert.deepEqual(report.config,{seeds,generations:3,selectionPerSize:16,holdoutPerSize:32,policies,retainIncumbent:true});
+ const floor=report.profile==='semantic-floor',generations=floor?4:3,selectionPerSize=floor?32:16,holdoutPerSize=floor?64:32;
+ assert.deepEqual(report.config,{seeds,generations,selectionPerSize,holdoutPerSize,policies,retainIncumbent:true});
  for(const [k,v] of Object.entries(pins))assert.deepEqual(report.source[k],v,k);
  assert.deepEqual(report.source.caps,caps);
  assert.equal(report.source.sourceRun,51981473040);
  assert.deepEqual(report.runs.map(r=>r.seed),seeds);
  const genomeSha256={},lockSha256={},allFixtures=new Set();
  const rows=report.runs.map(r=>{
-  for(const [split,count] of [['selection',16],['holdout',32]]){
+  for(const [split,count] of [['selection',selectionPerSize],['holdout',holdoutPerSize]]){
    const fixtures=makePublicFixtures(r.seed,split,count,hash);
    assert.equal(hash(JSON.stringify(fixtures)),r[split+'FixtureSha256']);
    for(const x of fixtures){assert.ok(!allFixtures.has(x),'duplicate scoring fixture');allFixtures.add(x);}
@@ -53,9 +65,13 @@ export function summarize(report,readLock,readGenome){
   const rawLock=readLock(r.seed);assert.deepEqual(JSON.parse(rawLock),r.locked);lockSha256[r.seed]=hash(rawLock);
   assert.deepEqual(r.arms.map(a=>a.arm),policies);assert.deepEqual(r.locked.map(a=>a.arm),policies);
   const arms=r.arms.map((a,i)=>{
-   assert.equal(a.seed,r.seed);assert.equal(a.selectionPolicy,'worst-width');assert.equal(a.mutationPolicy,a.arm);assert.deepEqual(a.goals,ALL_GOALS);
-   assert.equal(a.attempts.length,6);
-   a.attempts.forEach((x,j)=>{assert.equal(x.generation,Math.floor(j/2)+1);assert.equal(x.operator,j%2?'pruning':'rotation');assert.ok(['qualified','duplicate','rejected'].includes(x.status));assert.ok(validId(x.id));assert.ok(validId(x.parent));});
+   assert.equal(a.seed,r.seed);assert.equal(a.selectionPolicy,'worst-width');assert.equal(a.mutationPolicy,floor?'homophone-weighted':a.arm);assert.deepEqual(a.goals,ALL_GOALS);
+   const constrained=floor&&a.arm==='weighted-semantic-floor';if(floor)assert.equal(a.semanticFloor,constrained);
+   assert.equal(a.attempts.length,generations*2);
+   a.attempts.forEach((x,j)=>{assert.equal(x.generation,Math.floor(j/2)+1);assert.equal(x.operator,j%2?'pruning':'rotation');assert.ok(['qualified','duplicate','rejected'].includes(x.status));assert.ok(validId(x.id));assert.ok(validId(x.parent));
+    if(x.reason==='selection semantic floor'){assert.ok(constrained&&x.status==='rejected');assert.equal(passesSemanticFloor(x.selectionDeltaByWidth),false);}
+    else if(floor)assert.ok(!Object.hasOwn(x,'selectionDeltaByWidth'),'unexpected rejection deltas');
+   });
    const ids=a.finalists.map(f=>f.id);assert.ok(ids.length>=1&&ids.length<=2&&new Set(ids).size===ids.length);
    assert.deepEqual(r.locked[i],{arm:a.arm,seed:r.seed,ids});assert.deepEqual(a.history.at(-1).ids,ids);
    const finalists=a.finalists.map(f=>{
@@ -64,31 +80,38 @@ export function summarize(report,readLock,readGenome){
     for(const c of caps){const b=f.bounds.find(x=>x.size===c.size);assert.ok(Number.isSafeInteger(b?.maxWords)&&b.maxWords>0&&b.maxWords<=c.maxWords);}
     assert.ok(Number.isSafeInteger(f.validation.tests)&&f.validation.tests>0&&Number.isSafeInteger(f.validation.mutations)&&f.validation.mutations>0);assert.equal(f.validation.mutationAccepts,0);
     const delta=widthMap((w,k)=>{
-     const d=score(f.holdout,w,k)-score(r.frozen.compact23,w,k);
+     const d=score(f.holdout,w,k,holdoutPerSize)-score(r.frozen.compact23,w,k,holdoutPerSize);
      if(ALL_GOALS.includes(k))assert.ok(Math.abs(d-f.holdoutDeltaByWidth[w][k])<1e-12,'reported delta mismatch');
      if(f.id===pins.compactId)assert.equal(d,0,'incumbent differs from frozen score');
      return d;
     });
-    return {id:f.id,bounds:f.bounds,checksumBits:f.checksumBits,validation:f.validation,holdoutByWidth:f.holdout.bySize,delta};
+    let selectionDeltaByWidth;
+    if(floor){
+     selectionDeltaByWidth=f.selectionDeltaByWidth;
+     for(const w of widths)for(const k of ALL_GOALS){const d=selectionDeltaByWidth[w]?.[k];assert.ok(Number.isFinite(d)&&d>=-1&&d<=1);score(f.rawSelection,w,k,selectionPerSize);if(f.id===pins.compactId)assert.equal(d,0);}
+     for(const k of ALL_GOALS)assert.ok(Math.abs(f.selection[k]-(1+Math.min(...widths.map(w=>selectionDeltaByWidth[w][k])))/2)<1e-12,'selection aggregate mismatch');
+     if(constrained)assert.ok(passesSemanticFloor(selectionDeltaByWidth),'locked finalist violates selection floor');
+    }
+    return {id:f.id,bounds:f.bounds,checksumBits:f.checksumBits,validation:f.validation,holdoutByWidth:f.holdout.bySize,delta,...(floor?{selectionDeltaByWidth}: {})};
    });
    for(const x of a.attempts.filter(x=>x.operator==='pruning'&&x.proposal?.status==='proposed'))if(a.arm!=='random-type')assert.ok(x.proposal.homophonePartners>0,'directed proposal without collision');
-   return {policy:a.arm,attempts:a.attempts,history:a.history,finalists,diagnostics:proposalDiagnostics(a.attempts),meanDelta:widthMap((w,k)=>mean(finalists.map(f=>f.delta[w][k])))};
+   return {policy:a.arm,attempts:a.attempts,history:a.history,finalists,diagnostics:proposalDiagnostics(a.attempts),...(floor?{floorDiagnostics:floorDiagnostics(a.attempts,finalists)}:{}),meanDelta:widthMap((w,k)=>mean(finalists.map(f=>f.delta[w][k])))};
 
   });
   const pair=(i,j)=>widthMap((w,k)=>arms[i].meanDelta[w][k]-arms[j].meanDelta[w][k]);
-  const contrasts={directedMinusRandom:pair(1,0),...(arms.length===3?{weightedMinusRandom:pair(2,0),weightedMinusDirected:pair(2,1)}:{})};
-  return {seed:r.seed,selectionFixtureSha256:r.selectionFixtureSha256,holdoutFixtureSha256:r.holdoutFixtureSha256,uniqueEvaluations:r.uniqueEvaluations,frozen:r.frozen,arms,contrasts,directedMinusRandom:contrasts.directedMinusRandom};
+  const contrasts=floor?{floorMinusUnconstrained:pair(1,0)}:{directedMinusRandom:pair(1,0),...(arms.length===3?{weightedMinusRandom:pair(2,0),weightedMinusDirected:pair(2,1)}:{})};
+  return {seed:r.seed,selectionFixtureSha256:r.selectionFixtureSha256,holdoutFixtureSha256:r.holdoutFixtureSha256,uniqueEvaluations:r.uniqueEvaluations,frozen:r.frozen,arms,contrasts,...(floor?{}:{directedMinusRandom:contrasts.directedMinusRandom})};
  });
  const attempts=rows.flatMap(r=>r.arms.flatMap(a=>a.attempts));
  const meanContrasts=Object.fromEntries(Object.keys(rows[0].contrasts).map(name=>[name,widthMap((w,k)=>mean(rows.map(r=>r.contrasts[name][w][k])))]));
  const byPolicy=Object.fromEntries(policies.map(policy=>{
   const arms=rows.map(r=>r.arms.find(a=>a.policy===policy));
-  return [policy,{...proposalDiagnostics(arms.flatMap(a=>a.attempts)),selectedSlots:arms.reduce((n,a)=>n+a.finalists.length,0),incumbentSlots:arms.reduce((n,a)=>n+a.finalists.filter(f=>f.id===pins.compactId).length,0),meanDelta:widthMap((w,k)=>mean(arms.map(a=>a.meanDelta[w][k])))}];
+  return [policy,{...proposalDiagnostics(arms.flatMap(a=>a.attempts)),...(floor?{floorDiagnostics:floorDiagnostics(arms.flatMap(a=>a.attempts),arms.flatMap(a=>a.finalists))}:{}),selectedSlots:arms.reduce((n,a)=>n+a.finalists.length,0),incumbentSlots:arms.reduce((n,a)=>n+a.finalists.filter(f=>f.id===pins.compactId).length,0),meanDelta:widthMap((w,k)=>mean(arms.map(a=>a.meanDelta[w][k])))}];
  }));
- return {schema:'BFL-directed-paired-summary/1',profile:report.profile,config:report.config,source:report.source,lockSha256,genomeSha256,metrics,unit:'raw score difference; multiply by 100 for percentage points',runs:rows,attemptCounts:Object.fromEntries(['qualified','duplicate','rejected'].map(s=>[s,attempts.filter(a=>a.status===s).length])),selectedSlots:rows.reduce((n,r)=>n+r.arms.reduce((s,a)=>s+a.finalists.length,0),0),byPolicy,meanContrasts,meanDirectedMinusRandom:meanContrasts.directedMinusRandom,limitations:'Each seed has equal weight; mean over actual locked slots (one or two), not padded or best-only. Descriptive proxy comparisons; no human outcomes or promotion.'};
+ return {schema:'BFL-directed-paired-summary/1',profile:report.profile,config:report.config,source:report.source,lockSha256,genomeSha256,metrics,unit:'raw score difference; multiply by 100 for percentage points',runs:rows,attemptCounts:Object.fromEntries(['qualified','duplicate','rejected'].map(s=>[s,attempts.filter(a=>a.status===s).length])),selectedSlots:rows.reduce((n,r)=>n+r.arms.reduce((s,a)=>s+a.finalists.length,0),0),byPolicy,meanContrasts,...(floor?{}:{meanDirectedMinusRandom:meanContrasts.directedMinusRandom}),limitations:'Each seed has equal weight; mean over actual locked slots (one or two), not padded or best-only. Descriptive proxy comparisons; no human outcomes or promotion.'};
 }
-const contrastTitles={directedMinusRandom:'Directed minus random pruning',weightedMinusRandom:'Weighted minus random pruning',weightedMinusDirected:'Weighted minus directed pruning'};
-export function renderChart(s,contrast='directedMinusRandom'){
+const contrastTitles={directedMinusRandom:'Directed minus random pruning',weightedMinusRandom:'Weighted minus random pruning',weightedMinusDirected:'Weighted minus directed pruning',floorMinusUnconstrained:'Semantic floor minus unconstrained'};
+export function renderChart(s,contrast=Object.keys(s.meanContrasts)[0]){
  assert.ok(Object.hasOwn(contrastTitles,contrast)&&Object.hasOwn(s.meanContrasts,contrast));const title=contrastTitles[contrast];
  const names=['Coherence','Recall distinctiveness','Semantic distinctiveness','Homophone exposure'],keys=metrics.slice(0,4);
  const rows=[...s.runs.map(r=>({label:String(r.seed),d:r.contrasts[contrast]})),{label:'Seed mean',d:s.meanContrasts[contrast]}];
@@ -118,6 +141,15 @@ export function renderProposalChart(s){
  });
  return svg+txt(24,h-16,'Outcomes partition attempts; word diversity counts are separate, not additional slices.',15)+'</g></svg>\n';
 }
+export function renderFloorChart(s){
+ assert.equal(s.profile,'semantic-floor');
+ const h=350,txt=(x,y,v,z=16,b=false)=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" '+(b?'font-weight="700"':'')+'>'+v+'</text>';
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 '+h+'" width="1040" height="'+h+'" role="img" aria-labelledby="t d"><title id="t">Semantic floor selection and holdout outcomes</title><desc id="d">Proposal rejections and actual non-incumbent finalist counts; empty denominators are not zero percent.</desc><rect width="1040" height="'+h+'" fill="white"/><g font-family="Arial,Helvetica,sans-serif" fill="#172735">';
+ svg+=txt(24,35,'Semantic floor: selection versus unseen fixtures',24,true)+txt(24,62,'Four matched seeds; slots, not independent human-memory outcomes',16);
+ svg+=txt(24,101,'Policy',16,true)+txt(270,101,'Floor rejects',16,true)+txt(420,101,'Other rejects',16,true)+txt(570,101,'Incumbent slots',16,true)+txt(780,101,'Holdout floor passes',16,true);
+ Object.entries(s.byPolicy).forEach(([name,p],i)=>{const d=p.floorDiagnostics,y=120+i*83;svg+='<rect x="16" y="'+y+'" width="1008" height="72" fill="'+(i?'#d5e5e9':'#eeeeee')+'"/>'+txt(24,y+28,name,16,true)+txt(270,y+28,d.floorRejected+' / '+p.attempts,16)+txt(420,y+28,d.otherRejected+' / '+p.attempts,16)+txt(570,y+28,d.incumbentSlots+' / '+d.selectedSlots,16)+txt(780,y+28,d.holdoutPassSlots+' / '+d.nonIncumbentSlots,16,true)+txt(780,y+52,d.holdoutPassFraction===null?'N/A: no non-incumbents':(100*d.holdoutPassFraction).toFixed(1)+'%',15);});
+ return svg+txt(24,314,'Holdout passes require semantic non-regression at both 256 and 264 bits; incumbents excluded.',15)+txt(24,336,'A floor on selection data is not a generalisation guarantee.',15)+'</g></svg>\n';
+}
 if(process.argv[1]&&new URL('file://'+process.argv[1]).href===import.meta.url){
  const [artifact,out]=process.argv.slice(2);assert.ok(artifact&&out,'Usage: summarize-directed-pruning.mjs ARTIFACT_DIR OUTPUT_DIR');
  const raw=readFileSync(join(artifact,'fitness-results','report.json')),report=JSON.parse(raw);
@@ -125,7 +157,8 @@ if(process.argv[1]&&new URL('file://'+process.argv[1]).href===import.meta.url){
  const s=summarize(report,seed=>readFileSync(join(artifact,'fitness-results','selection-'+seed+'.json')),id=>readFileSync(join(artifact,'fitness-results',id+'.genome.json')));
  s.reportSha256=hash(raw);
  mkdirSync(out,{recursive:true});writeFileSync(join(out,'paired-summary.json'),JSON.stringify(s,null,2)+'\n',{flag:'wx'});writeFileSync(join(out,'paired-summary.svg'),renderChart(s),{flag:'wx'});
- for(const name of Object.keys(s.meanContrasts).filter(x=>x!=='directedMinusRandom'))writeFileSync(join(out,name+'.svg'),renderChart(s,name),{flag:'wx'});
+ for(const name of Object.keys(s.meanContrasts).slice(1))writeFileSync(join(out,name+'.svg'),renderChart(s,name),{flag:'wx'});
  writeFileSync(join(out,'proposal-outcomes.svg'),renderProposalChart(s),{flag:'wx'});
+ if(s.profile==='semantic-floor')writeFileSync(join(out,'semantic-floor-outcomes.svg'),renderFloorChart(s),{flag:'wx'});
  console.log(JSON.stringify({profile:s.profile,reportSha256:s.reportSha256,attemptCounts:s.attemptCounts,selectedSlots:s.selectedSlots,meanContrasts:s.meanContrasts,byPolicy:s.byPolicy},null,2));
 }
