@@ -7,6 +7,8 @@ export const ARMS=Object.freeze([
  {id:'combined',goals:Object.freeze(['coherent','recallDistinctiveness','semanticDistinctiveness'])}
 ].map(Object.freeze));
 export const ALL_GOALS=ARMS[3].goals;
+// Separate opt-in arm: preserve the four historical arms and their exact objectives.
+export const STABILITY_ARM=Object.freeze({id:'combined-stability',goals:Object.freeze([...ALL_GOALS,'mappingStability'])});
 const cmp=(a,b)=>a.id.localeCompare(b.id);
 function values(row,goals){
  return goals.map(k=>{const x=row.selection[k];assert.ok(Number.isFinite(x)&&x>=0&&x<=1,'Invalid selection score');return x;});
@@ -39,7 +41,7 @@ export function makePublicFixtures(seed,split,count,hash){
  }));
 }
 export function runMatchedArm({arm,seed,generations,baseline,random,propose,evaluate,retainIncumbent=false,describeProposal=null,proposeDescribed=null}){
- assert.ok(ARMS.includes(arm)&&Number.isInteger(generations)&&generations>=1&&generations<=8);
+ assert.ok((ARMS.includes(arm)||arm===STABILITY_ARM)&&Number.isInteger(generations)&&generations>=1&&generations<=8);
  const rng=random(seed),attempts=[],history=[];
  let front=[baseline];
  const seen=new Set([baseline.id]);
