@@ -1,0 +1,34 @@
+name: Research quantitative charts
+on:
+  pull_request:
+    paths:
+      - 'docs/research-paper/scripts/generate-quantitative-charts.mjs'
+      - 'docs/research-paper/figures/glimmerfable-penalty-composition.svg'
+      - 'docs/research-paper/figures/glimmerfable-width-balanced-deltas.svg'
+      - 'docs/research-paper/fixed-panel-risk-accounting-results-v1.json'
+      - 'docs/research-paper/width-balanced-results-v1.json'
+      - 'docs/research-paper/manuscript.md'
+      - '.github/workflows/research-quantitative-charts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node docs/research-paper/scripts/generate-quantitative-charts.mjs --check
+      - name: Parse SVGs and verify manuscript embeds
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path('docs/research-paper')
+          manuscript = (root / 'manuscript.md').read_text()
+          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg'):
+              assert ET.parse(root / 'figures' / name).getroot().tag == '{http://www.w3.org/2000/svg}svg'
+              assert '(figures/' + name + ')' in manuscript
+          PY
