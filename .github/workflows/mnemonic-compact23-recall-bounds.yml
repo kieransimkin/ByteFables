@@ -1,11 +1,5 @@
 name: Compact23 all-assigned bounds calibration
 on:
-  pull_request:
-    paths:
-      - 'experiments/mnemonic/compact23-recall-bounds-*.mjs'
-      - 'experiments/mnemonic/compact23-recall-tipping*.mjs'
-      - 'tests/mnemonic-compact23-recall-bounds*.test.mjs'
-      - '.github/workflows/mnemonic-compact23-recall-bounds.yml'
   workflow_dispatch:
 permissions:
   contents: read

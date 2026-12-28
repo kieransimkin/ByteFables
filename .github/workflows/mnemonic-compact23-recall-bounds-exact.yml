@@ -1,8 +1,5 @@
 name: Compact23 exact population bounds calibration
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/mnemonic-compact23-recall-bounds-exact.yml'
   workflow_dispatch:
 permissions:
   contents: read

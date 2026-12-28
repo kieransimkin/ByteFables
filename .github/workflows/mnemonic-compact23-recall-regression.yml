@@ -1,0 +1,29 @@
+name: Compact23 calibration regression tests
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/compact23-recall-*.mjs'
+      - 'tests/mnemonic-compact23-recall-*.test.mjs'
+      - '.github/workflows/mnemonic-compact23-recall-*.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/mnemonic/compact23-recall-*.mjs'
+      - 'tests/mnemonic-compact23-recall-*.test.mjs'
+      - '.github/workflows/mnemonic-compact23-recall-*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: compact23-calibration-regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-compact23-recall-bounds-calibration.test.mjs tests/mnemonic-compact23-recall-tipping.test.mjs tests/mnemonic-compact23-recall-tipping-calibration.test.mjs tests/mnemonic-compact23-recall-mi-sample-size-envelope.test.mjs
