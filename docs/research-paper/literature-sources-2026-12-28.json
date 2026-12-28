@@ -1,0 +1,103 @@
+{
+  "schema": "BFL-literature-source-register/1",
+  "date": "2026-12-28",
+  "scope": "new cited references; see Markdown for revisited references and leads",
+  "sources": [
+    {
+      "id": 15,
+      "citation": "McDonald, D. L. (1994). *A Convention for Human-Readable 128-bit Keys*. RFC 1751.",
+      "url": "https://www.rfc-editor.org/info/rfc1751/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "specification",
+      "support": "Reversible 128-bit to twelve English words; historical precedent, not a recall study."
+    },
+    {
+      "id": 16,
+      "citation": "Shay, R., Kelley, P. G., Komanduri, S., Mazurek, M. L., Ur, B., Vidas, T., Bauer, L., Christin, N., & Cranor, L. F. (2012). Correct Horse Battery Staple: Exploring the Usability of System-Assigned Passphrases. *SOUPS 2012*.",
+      "url": "https://pgk.io/papers/2012-correct-horse-battery-staple-exploring-the-usability-of/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "published abstract",
+      "support": "1,476-participant comparison; word-based secrets did not automatically improve recall; entry burden and errors matter."
+    },
+    {
+      "id": 17,
+      "citation": "Bonneau, J., & Schechter, S. (2014). *Towards reliable storage of 56-bit secrets in human memory (extended version)*. MSR-TR-2014-95.",
+      "url": "https://www.microsoft.com/en-us/research/publication/towards-reliable-storage-of-56-bit-secrets-in-human-memory-extended-version/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "technical report abstract",
+      "support": "Spaced learning of assigned 56-bit secrets; not evidence for single-exposure 256-bit recall."
+    },
+    {
+      "id": 18,
+      "citation": "Das, S., Hong, J., & Schechter, S. (2016). Testing Computer-Aided Mnemonics and Feedback for Fast Memorization of High-Value Secrets. *USEC 2016*.",
+      "url": "https://www.microsoft.com/en-us/research/publication/testing-computer-aided-mnemonics-and-feedback-for-fast-memorization-of-high-value-secrets/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "published abstract",
+      "support": "Self-generated narratives linking six secret words, repeated training; distinguish exact recall, minor errors and hinted recovery."
+    },
+    {
+      "id": 19,
+      "citation": "Blocki, J., Komanduri, S., Cranor, L., & Datta, A. (2015). Spaced Repetition and Mnemonics Enable Recall of Multiple Strong Passwords. *NDSS 2015*.",
+      "url": "https://www.ndss-symposium.org/ndss2015/ndss-2015-programme/spaced-repetition-and-mnemonics-enable-recall-multiple-strong-passwords/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "published abstract",
+      "support": "Person-action-object cues and repeated retrieval; interference with four stories relative to one or two. Use published version rather than conflating preliminary arXiv percentages."
+    },
+    {
+      "id": 20,
+      "citation": "Fiorentini, V., Shao, M., & Medero, J. (2017). Generating Memorable Mnemonic Encodings of Numbers. arXiv:1705.02700.",
+      "url": "https://arxiv.org/abs/1705.02700",
+      "accessed": "2026-12-28",
+      "reviewLevel": "preprint text",
+      "support": "Major-system phoneme mappings, POS templates and n-gram models encode numbers as sentences; close prior art for constrained learned generation."
+    },
+    {
+      "id": 21,
+      "citation": "Cheng, Y., Xu, C., Hai, Z., & Li, Y. (2020). DeepMnemonic: Password Mnemonic Generation via Deep Attentive Encoder-Decoder Model. arXiv:2006.13462.",
+      "url": "https://arxiv.org/abs/2006.13462",
+      "accessed": "2026-12-28",
+      "reviewLevel": "preprint text",
+      "support": "Neural password mnemonic generation; differs from a full arbitrary-binary exact rank/unrank codec."
+    },
+    {
+      "id": 22,
+      "citation": "Juang, K., & Greenstein, J. (2018). Integrating Visual Mnemonics and Input Feedback With Passphrases to Improve the Usability and Security of Digital Authentication. *Human Factors*, 60(5), 658–668.",
+      "url": "https://doi.org/10.1177/0018720818767683",
+      "accessed": "2026-12-28",
+      "reviewLevel": "published abstract",
+      "support": "50 participants in two sessions; multiple intervention features bundled, so no isolated causal estimate of syntax."
+    },
+    {
+      "id": 23,
+      "citation": "Karpicke, J. D., & Roediger, H. L., III (2007). Repeated retrieval during learning is the key to long-term retention. *Journal of Memory and Language*.",
+      "url": "https://doi.org/10.1016/j.jml.2006.09.004",
+      "accessed": "2026-12-28",
+      "reviewLevel": "published abstract",
+      "support": "Retrieval tests alter later retention; separate repeated-recall schedule from single delayed test."
+    },
+    {
+      "id": 24,
+      "citation": "Jacobs, C. L., Dell, G. S., & Bannard, C. (2017). Phrase frequency effects in free recall: Evidence for redintegration.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5734641/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "indexed abstract",
+      "support": "Phrase frequency benefited recall in adjective-noun pairs; lexical frequency alone does not capture phrase familiarity."
+    },
+    {
+      "id": 25,
+      "citation": "Yang, W., Li, N., Chowdhury, O., Xiong, A., & Proctor, R. W. (2016). An Empirical Study of Mnemonic Sentence-based Password Generation Strategies. *ACM CCS*, 1216–1229.",
+      "url": "https://doi.org/10.1145/2976749.2978346",
+      "accessed": "2026-12-28",
+      "reviewLevel": "published abstract",
+      "support": "Instructions influence security and perceived workload; human-chosen passwords are not uniform random payloads."
+    },
+    {
+      "id": 26,
+      "citation": "Bonneau, J., & Shutova, E. (2012). Linguistic properties of multi-word passphrases. *USEC 2012*.",
+      "url": "https://www.jbonneau.com/doc/BS12-USEC-passphrase_linguistics.pdf",
+      "accessed": "2026-12-28",
+      "reviewLevel": "author publication abstract",
+      "support": "Human choice is biased toward familiar phrases; do not select the nicest encoding per secret without auditing effective distribution."
+    }
+  ]
+}
