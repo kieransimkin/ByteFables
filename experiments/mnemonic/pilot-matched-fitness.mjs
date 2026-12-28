@@ -17,8 +17,9 @@ import {compareStories} from './cross-story-interference.mjs';
 import {ARMS,ALL_GOALS,makePublicFixtures,runMatchedArm} from './matched-fitness-search.mjs';
 import {widthSelection,widthDeltas,semanticFloor} from './width-balanced-fitness.mjs';
 import {proposeGlobalPrune,describeGlobalPrune} from './directed-vocabulary-pruning.mjs';
+import {createLocalPruner} from './local-semantic-pruning.mjs';
 const [input,evidenceDir,out,profile='smoke']=process.argv.slice(2);
-assert.ok(input&&evidenceDir&&out&&['smoke','extended','width-balanced','directed-pruning','directed-replication','weighted-pruning','semantic-floor'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended|width-balanced|directed-pruning|directed-replication|weighted-pruning|semantic-floor');
+assert.ok(input&&evidenceDir&&out&&['smoke','extended','width-balanced','directed-pruning','directed-replication','weighted-pruning','semantic-floor','local-semantic-pruning'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended|width-balanced|directed-pruning|directed-replication|weighted-pruning|semantic-floor|local-semantic-pruning');
 const hash=s=>createHash('sha256').update(s).digest('hex'),read=p=>JSON.parse(readFileSync(p,'utf8'));
 const compact=read(join(input,'minimized-mixed.genome.json')),control=read(join(input,'baseline.genome.json'));
 loadCodecs(input); // Existing source identity and proof gates.
@@ -37,8 +38,10 @@ assert.equal(caps.find(x=>x.size===32).maxWords,23);
 const replication=profile==='directed-replication';
 const weighted=profile==='weighted-pruning';
 const floor=profile==='semantic-floor';
-const directed=profile==='directed-pruning'||replication||weighted||floor,balanced=profile==='width-balanced'||directed;
-const config=floor?{seeds:[0x4d463701,0x4d463702,0x4d463703,0x4d463704],generations:4,selectionPerSize:32,holdoutPerSize:64,policies:['weighted-unconstrained','weighted-semantic-floor'],retainIncumbent:true}:
+const local=profile==='local-semantic-pruning',localPruner=local?createLocalPruner(semantic):null;
+const directed=profile==='directed-pruning'||replication||weighted||floor||local,balanced=profile==='width-balanced'||directed;
+const config=local?{seeds:[0x4d463801,0x4d463802,0x4d463803,0x4d463804],generations:3,selectionPerSize:32,holdoutPerSize:64,policies:['homophone-weighted','local-random','local-semantic'],retainIncumbent:true}:
+ floor?{seeds:[0x4d463701,0x4d463702,0x4d463703,0x4d463704],generations:4,selectionPerSize:32,holdoutPerSize:64,policies:['weighted-unconstrained','weighted-semantic-floor'],retainIncumbent:true}:
  weighted?{seeds:[0x4d463601,0x4d463602,0x4d463603,0x4d463604],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed','homophone-weighted'],retainIncumbent:true}:
  replication?{seeds:[0x4d463501,0x4d463502,0x4d463503,0x4d463504,0x4d463505,0x4d463506],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed'],retainIncumbent:true}:
  directed?{seeds:[0x4d463401,0x4d463402],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed'],retainIncumbent:true}:
@@ -128,6 +131,7 @@ for(const seed of config.seeds){
   arms=config.policies.map(policy=>{
    const selectionPolicy=directed?'worst-width':policy;
    const mutationPolicy=floor?'homophone-weighted':policy;
+   const localArm=local&&policy.startsWith('local-');
    const enforceFloor=floor&&policy==='weighted-semantic-floor';
    const wrap=row=>{
     if(row.status!=='qualified')return row;
@@ -135,7 +139,7 @@ for(const seed of config.seeds){
     return {...row,rawSelection:row.selection,selection:widthSelection(row.selection,baseline.selection,selectionPolicy)};
    };
    const operator=directed?(g,rng,op)=>op==='rotation'?rotateWordRanks(g,rng):proposeGlobalPrune(g,lexical,rng,mutationPolicy):propose;
-   const a=runMatchedArm({arm:ARMS[3],seed,generations:config.generations,baseline:wrap(baseline),random:randomSource,propose:operator,evaluate:g=>wrap(evaluate(g)),...(directed?{retainIncumbent:true,describeProposal:(before,after,op)=>op==='pruning'?describeGlobalPrune(before,after,lexical):{status:'rank-rotation'}}:{})});
+   const a=runMatchedArm({arm:ARMS[3],seed,generations:config.generations,baseline:wrap(baseline),random:randomSource,propose:operator,evaluate:g=>wrap(evaluate(g)),...(directed?{retainIncumbent:true,...(localArm?{proposeDescribed:(g,rng,op)=>op==='rotation'?{genome:rotateWordRanks(g,rng),proposal:{status:'rank-rotation'}}:localPruner.propose(g,rng,policy)}:{describeProposal:(before,after,op)=>op==='pruning'?describeGlobalPrune(before,after,lexical):{status:'rank-rotation'}})}:{})});
    return {...a,arm:policy,selectionPolicy,...(directed?{mutationPolicy}:{}),...(floor?{semanticFloor:enforceFloor}:{})};
   });
  }else arms=ARMS.map(arm=>runMatchedArm({arm,seed,generations:config.generations,baseline,random:randomSource,propose,evaluate}));
@@ -151,7 +155,7 @@ for(const seed of config.seeds){
    validation:row.validation,selection:row.selection,holdout:q,deltaVsFrozen:Object.fromEntries(ALL_GOALS.map(k=>[k,q[k]-baselineHoldout[k]])),...(balanced?{rawSelection:row.rawSelection,selectionDeltaByWidth:widthDeltas(row.rawSelection,baseline.selection),holdoutDeltaByWidth:widthDeltas(q,baselineHoldout)}:{})};
  }
  runs.push({seed,selectionFixtureSha256:hash(JSON.stringify(selection)),holdoutFixtureSha256:hash(JSON.stringify(holdout)),locked,
-  frozen:{compact23:baselineHoldout,control24:controlHoldout},arms:arms.map(a=>({...a,finalists:a.finalists.map(held)})),
+  frozen:{compact23:baselineHoldout,control24:controlHoldout},...(local?{baselineRawSelection:baseline.selection}:{}),arms:arms.map(a=>({...a,finalists:a.finalists.map(held)})),
   uniqueEvaluations:cache.size});
 }
 const report={schema:'BFL-matched-fitness-ablation/1',profile,config,modelFamilies:{frozen:'NubFable',experimentalDescendants:'GlimmerFable'},source:{compactId,controlId,sourceRun:51981473040,caps,
