@@ -1,0 +1,175 @@
+{
+  "schema": "BFL-fixed-fitness-panel-results/1",
+  "source": {
+    "runId": 52218196032,
+    "headSha": "dd2cc52a39366849b39d28c29931a37c5850667d",
+    "artifactId": 18019950091,
+    "archiveBytes": 37786,
+    "archiveSha256": "4c5a156806e9146ca9f739a0c5f60a628d1e3d4023311a32e257638de5abefef",
+    "reportSha256": "e8b9be9898cae583a80d21e06471dda9220bca7d419f336d3a727449592c4bc6",
+    "lockSha256": "1653d5e3d94a81774719f2a32c84a3c9e9271cca609a33f1c4a148f47877ef97",
+    "fixtureDigest": "940f6818ec1456a41949a50c57fdbf7f0ad5b563a217a88a3203f52dbe770060"
+  },
+  "config": {
+    "models": 10,
+    "finalists": 8,
+    "fixturesPerSize": 32,
+    "encodings": 640,
+    "boundaryTestsPerModel": 12,
+    "mutationsPerModel": 96,
+    "mutationAccepts": 0
+  },
+  "columns": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness"
+  ],
+  "rounding": "Mean paired differences rounded to nine decimal places for this ledger; original report retains per-item data.",
+  "control24Delta": {
+    "32": [
+      0.007869202,
+      0.034986413,
+      0.002198588
+    ],
+    "33": [
+      0.008000233,
+      -0.000701122,
+      0.008533384
+    ]
+  },
+  "candidates": [
+    {
+      "id": "6630de83babbfaa4dbb88ec0dc6edef6a4e4f1a21fbbbdd1aa9a9fb7eaee1785",
+      "deltaVsCompact23": {
+        "32": [
+          0.008504484,
+          0.020380435,
+          -0.007200709
+        ],
+        "33": [
+          -0.00208671,
+          -0.013020833,
+          -0.015073224
+        ]
+      }
+    },
+    {
+      "id": "88a7a70ac8b62d2ecc256d0ff900f22c947a61b15047e6460146f911e1236056",
+      "deltaVsCompact23": {
+        "32": [
+          0.003289518,
+          0.017663043,
+          0.007259237
+        ],
+        "33": [
+          -0.002487252,
+          -0.01171875,
+          -0.010213188
+        ]
+      }
+    },
+    {
+      "id": "d33a810f5bf3f05da6dfaa08f5d7408cec57338c406ce9389b0530324a9aa6b6",
+      "deltaVsCompact23": {
+        "32": [
+          0.001256607,
+          0.023097826,
+          -0.007089951
+        ],
+        "33": [
+          -0.002187785,
+          -0.01171875,
+          -0.023155134
+        ]
+      }
+    },
+    {
+      "id": "e45ed9980229da153a64b3d2d410dbc5fe4673a04881c4a85b5f1ebac1421d12",
+      "deltaVsCompact23": {
+        "32": [
+          0.004590027,
+          0.013586957,
+          -0.007851122
+        ],
+        "33": [
+          -0.002407857,
+          -0.01953125,
+          -0.018269835
+        ]
+      }
+    },
+    {
+      "id": "14ceac31480032b04a2795797070b5e073af43bed306054b6a3531916ef68c6c",
+      "deltaVsCompact23": {
+        "32": [
+          -0.005720033,
+          0.02173913,
+          0.010501145
+        ],
+        "33": [
+          -0.00360501,
+          -0.0078125,
+          -0.026408345
+        ]
+      }
+    },
+    {
+      "id": "7b566cbfadbfcfc5b9637b79cf4eedfe1d8093444e60460deb6fe681528cf362",
+      "deltaVsCompact23": {
+        "32": [
+          0.005302506,
+          0.017663043,
+          -0.006797822
+        ],
+        "33": [
+          -0.005228657,
+          -0.014322917,
+          -0.02075849
+        ]
+      }
+    },
+    {
+      "id": "e5f82494319ec357d1d6710adcfd9be0a212021ff9b816a7c74736eb7954ea12",
+      "deltaVsCompact23": {
+        "32": [
+          0.005608361,
+          0.016304348,
+          0.003250861
+        ],
+        "33": [
+          0.000596004,
+          -0.015625,
+          -0.018002405
+        ]
+      }
+    },
+    {
+      "id": "4150ab7e08697d9caaba0b283e463bc8cbd16f8b86e3041486d1214cf3325cf3",
+      "deltaVsCompact23": {
+        "32": [
+          -0.001176289,
+          0.012228261,
+          -0.01097736
+        ],
+        "33": [
+          -0.004706585,
+          -0.015625,
+          -0.023081275
+        ]
+      }
+    }
+  ],
+  "positiveCounts": {
+    "32": [
+      6,
+      8,
+      3
+    ],
+    "33": [
+      1,
+      0,
+      0
+    ]
+  },
+  "limitations": "Finite public proxy comparisons, no independent human recall evidence. No winner selected. A new experiment is motivated by these descriptive results but uses fresh selection and holdout domains."
+}

@@ -15,8 +15,9 @@ import {validateLexicalEvidence,lexicalConfusions,scoreRecallDistinctiveness} fr
 import {createSemanticDistinctivenessScorer} from './semantic-distinctiveness.mjs';
 import {compareStories} from './cross-story-interference.mjs';
 import {ARMS,ALL_GOALS,makePublicFixtures,runMatchedArm} from './matched-fitness-search.mjs';
+import {widthSelection,widthDeltas} from './width-balanced-fitness.mjs';
 const [input,evidenceDir,out,profile='smoke']=process.argv.slice(2);
-assert.ok(input&&evidenceDir&&out&&['smoke','extended'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended');
+assert.ok(input&&evidenceDir&&out&&['smoke','extended','width-balanced'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended|width-balanced');
 const hash=s=>createHash('sha256').update(s).digest('hex'),read=p=>JSON.parse(readFileSync(p,'utf8'));
 const compact=read(join(input,'minimized-mixed.genome.json')),control=read(join(input,'baseline.genome.json'));
 loadCodecs(input); // Existing source identity and proof gates.
@@ -32,7 +33,9 @@ const labelsPath=new URL('./quality-labels-v0.json',import.meta.url),labels=read
 const {model}=trainQuality(labels); // same surface coherence score in every arm
 const caps=verifyConstruction(compact).sizes.map(({size,maxWords})=>({size,maxWords}));
 assert.equal(caps.find(x=>x.size===32).maxWords,23);
-const config=profile==='smoke'?{seeds:[0x4d463101],generations:1,selectionPerSize:2,holdoutPerSize:4}:{seeds:[0x4d463201,0x4d463202],generations:3,selectionPerSize:4,holdoutPerSize:12};
+const balanced=profile==='width-balanced';
+const config=balanced?{seeds:[0x4d463301,0x4d463302],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['pooled','worst-width']}:
+ profile==='smoke'?{seeds:[0x4d463101],generations:1,selectionPerSize:2,holdoutPerSize:4}:{seeds:[0x4d463201,0x4d463202],generations:3,selectionPerSize:4,holdoutPerSize:12};
 const proof=g=>{
  const cert=verifyConstruction(g);
  if(cert.status!=='construction-verified'||cert.checksumBits!==32)return {reason:'construction or checksum'};
@@ -62,13 +65,14 @@ function isSubset(g){
 function score(genome,fixtures){
  const c=compileGenome(genome),risk=createSemanticDistinctivenessScorer(genome,semantic),confusions=lexicalConfusions(lexical,genome);
  const totals={coherent:0,recallDistinctiveness:0,semanticDistinctiveness:0,pronunciationCoverage:0,withinStoryNearPhoneFraction:0,crossClauseRepeatFraction:0,vocabularyHomophoneFraction:0,semanticTokenCoverage:0,alternativeCoverage:0,completeSlotCoverage:0,fixedSlotFraction:0,unparsedFraction:0};
- const texts=[];
+ const texts=[],bySize=Object.fromEntries([32,33].map(n=>[n,{stories:0,...Object.fromEntries(Object.keys(totals).map(k=>[k,0]))}]));
  for(const x of fixtures){
   const res=c.run('encode',[x]).value;assert.equal(res.tag,'some');
   const back=c.run('decode',[res.value]).value;assert.equal(back.tag,'some');assert.equal(back.value,x);
   const q=scoreStory(model,res.value),p=scoreRecallDistinctiveness(lexical,res.value,confusions.confusable),s=risk.score(res.value);
   const row={coherent:q.coherent,...p,...s};
-  for(const k of Object.keys(totals)){assert.ok(Number.isFinite(row[k])&&row[k]>=0&&row[k]<=1);totals[k]+=row[k]/fixtures.length;}
+  const stratum=bySize[x.length/2];assert.ok(stratum);stratum.stories++;
+  for(const k of Object.keys(totals)){assert.ok(Number.isFinite(row[k])&&row[k]>=0&&row[k]<=1);totals[k]+=row[k]/fixtures.length;stratum[k]+=row[k];}
   if(x.length===64)texts.push(res.value);
  }
  // Purely descriptive cross-story diagnostic; never used for selection.
@@ -77,7 +81,8 @@ function score(genome,fixtures){
   const r=compareStories(texts[i],texts[j]);pairs++;
   wordPairs+=Number(r.sharedWordTypes>0);nearPairs+=Number(r.oneWordClausePairs>0);exactPairs+=Number(r.sharedClauseTypes>0);
  }
- return {...totals,stories:fixtures.length,overlap:{pairs,wordPairs,nearPairs,exactPairs}};
+ for(const s of Object.values(bySize)){assert.ok(s.stories);for(const k of Object.keys(totals))s[k]/=s.stories;}
+ return {...totals,stories:fixtures.length,overlap:{pairs,wordPairs,nearPairs,exactPairs},...(balanced?{bySize}:{})};
 }
 mkdirSync(out,{recursive:true});
 const stored=new Set();
@@ -100,15 +105,24 @@ for(const seed of config.seeds){
    if(p.reason)result={id,status:'rejected',reason:p.reason};
    else{
     const v=validateCandidate(genome,{fixtures:gateFixtures});
-    if(v.status!=='tested')result={id,status:'rejected',reason:'validation: '+(v.reason??v.code??v.status)};
+    if(v.status!=='tested'||(balanced&&v.mutationAccepts!==0))result={id,status:'rejected',reason:'validation: '+(v.reason??v.code??v.status)};
     else result={id,status:'qualified',genome,certificate:p.cert,selection:score(genome,selection),validation:{tests:v.tests,mutations:v.mutations,mutationAccepts:v.mutationAccepts}};
    }
   }catch(e){result={id,status:'rejected',reason:String(e.message).slice(0,240)};}
   cache.set(id,result);return result;
  }
  const baseline=evaluate(compact);assert.equal(baseline.status,'qualified',baseline.reason);
- const arms=ARMS.map(arm=>runMatchedArm({arm,seed,generations:config.generations,baseline,random:randomSource,
-  propose:(g,rng,op)=>op==='rotation'?rotateWordRanks(g,rng):pruneWordRanks(g,rng),evaluate}));
+ const propose=(g,rng,op)=>op==='rotation'?rotateWordRanks(g,rng):pruneWordRanks(g,rng);
+ let arms;
+ if(balanced){
+  // Both arms have the same combined objectives, starting genome, fixtures,
+  // RNG seed and proposal budget. Only the aggregation policy changes.
+  arms=config.policies.map(policy=>{
+   const wrap=row=>row.status==='qualified'?{...row,rawSelection:row.selection,selection:widthSelection(row.selection,baseline.selection,policy)}:row;
+   const a=runMatchedArm({arm:ARMS[3],seed,generations:config.generations,baseline:wrap(baseline),random:randomSource,propose,evaluate:g=>wrap(evaluate(g))});
+   return {...a,arm:policy,selectionPolicy:policy};
+  });
+ }else arms=ARMS.map(arm=>runMatchedArm({arm,seed,generations:config.generations,baseline,random:randomSource,propose,evaluate}));
  // Freeze selected identifiers before any holdout scores are calculated.
  const locked=arms.map(a=>({arm:a.arm,seed,ids:a.finalists.map(x=>x.id)}));
  writeFileSync(join(out,'selection-'+seed+'.json'),JSON.stringify(locked,null,2)+'\n',{flag:'wx'});
@@ -118,7 +132,7 @@ for(const seed of config.seeds){
   if(!holdCache.has(row.id))holdCache.set(row.id,score(row.genome,holdout));
   const q=holdCache.get(row.id);
   return {id:row.id,bounds:row.certificate.sizes.map(({size,maxWords})=>({size,maxWords})),checksumBits:row.certificate.checksumBits,
-   validation:row.validation,selection:row.selection,holdout:q,deltaVsFrozen:Object.fromEntries(ALL_GOALS.map(k=>[k,q[k]-baselineHoldout[k]]))};
+   validation:row.validation,selection:row.selection,holdout:q,deltaVsFrozen:Object.fromEntries(ALL_GOALS.map(k=>[k,q[k]-baselineHoldout[k]])),...(balanced?{rawSelection:row.rawSelection,selectionDeltaByWidth:widthDeltas(row.rawSelection,baseline.selection),holdoutDeltaByWidth:widthDeltas(q,baselineHoldout)}:{})};
  }
  runs.push({seed,selectionFixtureSha256:hash(JSON.stringify(selection)),holdoutFixtureSha256:hash(JSON.stringify(holdout)),locked,
   frozen:{compact23:baselineHoldout,control24:controlHoldout},arms:arms.map(a=>({...a,finalists:a.finalists.map(held)})),
