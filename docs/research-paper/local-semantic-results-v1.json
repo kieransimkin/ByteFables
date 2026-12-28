@@ -1,0 +1,894 @@
+{
+  "schema": "BFL-local-semantic-results/1",
+  "source": {
+    "runId": 52228003128,
+    "artifactId": 18021884215,
+    "archiveSha256": "2fba217f80b2b9bdba291963270e1e838200708a3f361808266c7bf844537115",
+    "reportSha256": "ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07",
+    "genomeSha256": {
+      "0743b6535fdd034aea5639f30d8ee3c10a342bbb8992a0464af46b446604a2bc": "713010b91f3fdce047a5a375b92008d1fc749ea74ba8d2dfee59d4c605f2564b",
+      "088a6e5c1746a0a1065fa982d61a5c61ca39cb626e565693c7376ef6c49ab4cb": "dc7b740fd4ea5c5a05d9c378aca36d8d9fec8fb4f11d0c123769ded801acbc9b",
+      "0ed9018ce8f02a7612d521005a682d90453e1feb34999c54a7af2af69e746196": "4494ccfdd1a3c33962f41899fa10a28a45d62fecf9643947f0e4d61ad916d68d",
+      "0ee408747e84f82848666f23c64523fd99fb3b9925e4073da3baa69ad6ceafac": "312196618157bd5ee1619ca2a27df69820666e1a5efba6b537a227d15b20a2c9",
+      "1916ca4c2cbb95c9fb4337c2efd987c13f43e715c64283b8ae073ae380232516": "24041ebcd1dc7892d1f599038142ca1175885ce78f677e0d6679b538aadecf67",
+      "1b64889186aeb247d67c647d6ca4e5a863cfab50e01783c4dfdce240852433ac": "d4768aaf4655ec2d9e13a45d2fe689c5034a034a67d22b276877d12e0aa1a061",
+      "1bda657adb8ea2d020714284747e16152778da8cb3685eb13f14cb0f23d066de": "f89c76b5fa2d523de3596b6c991370401cbb6d6f3f8492123f840859017f6409",
+      "2697cf404a6b8203dc52a4654feba4f2188bc97267e0d651e4ccd246b4182c6f": "be4a052fa0d1a80f06c7acf7e4878882ac565885b58b9fc3e56a1f4f8c7c46ff",
+      "445bde5066957c28fce7967735859b807a41a79cbe0c54435355cccc92910a97": "e924fde8cd84a3d6ab04fe22dc89350e6490fc1a565e44927e96a1fc3dd1631e",
+      "644828b007f08083d87a47c4b2b0291ce14168fcec2608c512bc256df1250a3b": "a2a31b278a18077fe5b126f4f189c5afd60a5410db04f18cf9526c14bfc5f937",
+      "8023e7032c79c19ed0f9856981df94aaa2408b0fa7c1f855ff05256b84e3b982": "76b981614a480f0d9a20d61bca07632360396e5766c88e33b56f14438fdf5172",
+      "80d394ea83a5722501fdc8786f835accce02fdaa1814cbe3eae233d249680559": "be9abedef7f383a6cdbcfcf8a395418df3ff977e95ec1f6647ae9e9d8f771b3f",
+      "88f799cb86a3a9bdcaa3751c114285905482bd2287b0ee5aa4d28554ce91e10e": "ff8f1f77a627ec94b341c880ffe6f25e4ae02a331a616aadf4c856df6e56592e",
+      "95be8273c811befa630c25db2d3aaebe7ee05646f3f372c5fb10dc35b3439651": "47f6926adf96410310aef65ac2d429040b2732bdd9552d596cd0450c907f656f",
+      "a4d44141828e754becbd625cc51b32bc917c0054c01118db638f5c29176e6cf3": "46bb0a15522d4b5397aa07efc5a86f9c129eb3535576a9ab213cd352839a4867",
+      "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117": "21aec2e8d51d53f53b576bd9dc557e79d851b956aa3d906b838815480f627dc9",
+      "cef4dda3308524a8b2f37953d06e266a99458b2e9635ed3ee30a3690bf795939": "fe0fb6a42eb9033e2c91dbca322885eb1c5957e3a5a82cd33cc07030cbfba501",
+      "e926513eff61ff20a72e8fb4eb022fa539e399885a21f4b49ff5f2f123953949": "ece45e74481848dea288e10863d5d386086f642b01eef8a77b5fae5d09eec349"
+    }
+  },
+  "config": {
+    "generations": 3,
+    "selectionPerSize": 32,
+    "holdoutPerSize": 64,
+    "attempts": 72,
+    "qualified": 72,
+    "duplicate": 0,
+    "rejected": 0,
+    "selectedSlots": 23,
+    "distinctNewGenomes": 17,
+    "checksumBits": 32,
+    "wordCeilings": [
+      23,
+      24,
+      163,
+      168
+    ],
+    "validation": {
+      "tests": 76,
+      "mutations": 608,
+      "mutationAccepts": 0
+    }
+  },
+  "columns": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness",
+    "vocabularyHomophoneFraction"
+  ],
+  "unit": "Raw differences, rounded to 12 decimal places; width order 256 then 264 bits",
+  "incumbent": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "runs": [
+    {
+      "seed": 1296447489,
+      "lockSha256": "4b4aebff86ea410cc89040861777266f84f009c8957b395f7ebc990a8a990709",
+      "selectionFixtureSha256": "29cd42268cd2977baa925d03d2001ba2786640488af31257e2a598292ac1433f",
+      "holdoutFixtureSha256": "216fb044ff86e0a7100af2f5d6343a1ea4044bbc084a7a021f5089a25a8f663a",
+      "arms": [
+        {
+          "policy": "homophone-weighted",
+          "pruning": [
+            {
+              "word": "roux",
+              "edgeCount": 57,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            },
+            {
+              "word": "sacks",
+              "edgeCount": 76,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            },
+            {
+              "word": "cosy",
+              "edgeCount": 65,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            }
+          ],
+          "finalists": [
+            {
+              "id": "088a6e5c1746a0a1065fa982d61a5c61ca39cb626e565693c7376ef6c49ab4cb",
+              "delta": [
+                [
+                  0.008745691385,
+                  -0.006793478261,
+                  0.007147709676,
+                  0.004076086957
+                ],
+                [
+                  -0.001475477046,
+                  0.013020833333,
+                  -0.016282989588,
+                  -0.012369791667
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "local-random",
+          "pruning": [
+            {
+              "word": "ruffles",
+              "edgeCount": 1,
+              "selectedCosine": 0.09948625583344425,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m111",
+              "index": 0
+            },
+            {
+              "word": "suspenders",
+              "edgeCount": 1,
+              "selectedCosine": 0,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m40",
+              "index": 0
+            },
+            {
+              "word": "narcotics",
+              "edgeCount": 1,
+              "selectedCosine": 0.2875796371157893,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m30",
+              "index": 2
+            }
+          ],
+          "finalists": [
+            {
+              "id": "88f799cb86a3a9bdcaa3751c114285905482bd2287b0ee5aa4d28554ce91e10e",
+              "delta": [
+                [
+                  0.010312426496,
+                  0.008152173913,
+                  0.004464831122,
+                  -0.008831521739
+                ],
+                [
+                  -0.001341438708,
+                  0.016276041667,
+                  -0.004938232358,
+                  -0.014973958333
+                ]
+              ]
+            },
+            {
+              "id": "cef4dda3308524a8b2f37953d06e266a99458b2e9635ed3ee30a3690bf795939",
+              "delta": [
+                [
+                  0.006720863032,
+                  -0.006114130435,
+                  0.009434938834,
+                  -0.001358695652
+                ],
+                [
+                  -0.001675987674,
+                  0.016927083333,
+                  -0.00142712207,
+                  -0.014973958333
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "local-semantic",
+          "pruning": [
+            {
+              "word": "short",
+              "edgeCount": 1,
+              "selectedCosine": 0.21819420861473138,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m111",
+              "index": 0
+            },
+            {
+              "word": "suspenders",
+              "edgeCount": 1,
+              "selectedCosine": 0,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m40",
+              "index": 0
+            },
+            {
+              "word": "narcotics",
+              "edgeCount": 1,
+              "selectedCosine": 0.2875796371157893,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m30",
+              "index": 2
+            }
+          ],
+          "finalists": [
+            {
+              "id": "1bda657adb8ea2d020714284747e16152778da8cb3685eb13f14cb0f23d066de",
+              "delta": [
+                [
+                  0.004687732568,
+                  0.002717391304,
+                  0.011176948341,
+                  0
+                ],
+                [
+                  -0.001021929831,
+                  0.006510416667,
+                  -0.001375894665,
+                  -0.002604166667
+                ]
+              ]
+            },
+            {
+              "id": "e926513eff61ff20a72e8fb4eb022fa539e399885a21f4b49ff5f2f123953949",
+              "delta": [
+                [
+                  0.008770009094,
+                  -0.000679347826,
+                  -0.002935594972,
+                  -0.006793478261
+                ],
+                [
+                  0.000324644681,
+                  0.009114583333,
+                  -0.009490535078,
+                  -0.009765625
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1296447490,
+      "lockSha256": "43a414ab0f6f70c150c234e4579e0ed0557d3d62ca691671feb7cc3f429904d6",
+      "selectionFixtureSha256": "2604e797e38c2f5d95d13cb9f1f70f0aac4ef3e84b442162b10b09c245dcf2bc",
+      "holdoutFixtureSha256": "70cc62dc148886d615fbabad6efa322d68008e6c27615e0cad500acb2838cb2e",
+      "arms": [
+        {
+          "policy": "homophone-weighted",
+          "pruning": [
+            {
+              "word": "humerus",
+              "edgeCount": 16,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            },
+            {
+              "word": "spits",
+              "edgeCount": 67,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            },
+            {
+              "word": "kidd",
+              "edgeCount": 4,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            }
+          ],
+          "finalists": [
+            {
+              "id": "1b64889186aeb247d67c647d6ca4e5a863cfab50e01783c4dfdce240852433ac",
+              "delta": [
+                [
+                  0.00105130718,
+                  0.012907608696,
+                  0.011378314189,
+                  -0.009510869565
+                ],
+                [
+                  0.006463184175,
+                  -0.0078125,
+                  0.000770349448,
+                  0.005208333333
+                ]
+              ]
+            },
+            {
+              "id": "644828b007f08083d87a47c4b2b0291ce14168fcec2608c512bc256df1250a3b",
+              "delta": [
+                [
+                  0.001918331942,
+                  0.001358695652,
+                  0.009478723399,
+                  0.001358695652
+                ],
+                [
+                  0.006802868678,
+                  -0.009114583333,
+                  0.000022482428,
+                  0.013020833333
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "local-random",
+          "pruning": [
+            {
+              "word": "heat",
+              "edgeCount": 1,
+              "selectedCosine": 0.0841168508787285,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m46",
+              "index": 13
+            },
+            {
+              "word": "stale",
+              "edgeCount": 1,
+              "selectedCosine": 0.06027065295970983,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m112",
+              "index": 42
+            },
+            {
+              "word": "flasks",
+              "edgeCount": 1,
+              "selectedCosine": 0.04041373935380805,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m5",
+              "index": 0
+            }
+          ],
+          "finalists": [
+            {
+              "id": "0ee408747e84f82848666f23c64523fd99fb3b9925e4073da3baa69ad6ceafac",
+              "delta": [
+                [
+                  0.002579343214,
+                  -0.002717391304,
+                  0.004871318753,
+                  -0.002717391304
+                ],
+                [
+                  0.001650219592,
+                  -0.006510416667,
+                  -0.006415048438,
+                  0.009765625
+                ]
+              ]
+            },
+            {
+              "id": "a4d44141828e754becbd625cc51b32bc917c0054c01118db638f5c29176e6cf3",
+              "delta": [
+                [
+                  0.001268713619,
+                  0.006114130435,
+                  0.015293968382,
+                  -0.008831521739
+                ],
+                [
+                  0.003511128537,
+                  0.000651041667,
+                  0.007392649947,
+                  -0.000651041667
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "local-semantic",
+          "pruning": [
+            {
+              "word": "heat",
+              "edgeCount": 1,
+              "selectedCosine": 0.0841168508787285,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m46",
+              "index": 13
+            },
+            {
+              "word": "stale",
+              "edgeCount": 1,
+              "selectedCosine": 0.06027065295970983,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m112",
+              "index": 42
+            },
+            {
+              "word": "uniforms",
+              "edgeCount": 1,
+              "selectedCosine": 0.0233315872410174,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m5",
+              "index": 0
+            }
+          ],
+          "finalists": [
+            {
+              "id": "a4d44141828e754becbd625cc51b32bc917c0054c01118db638f5c29176e6cf3",
+              "delta": [
+                [
+                  0.001268713619,
+                  0.006114130435,
+                  0.015293968382,
+                  -0.008831521739
+                ],
+                [
+                  0.003511128537,
+                  0.000651041667,
+                  0.007392649947,
+                  -0.000651041667
+                ]
+              ]
+            },
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1296447491,
+      "lockSha256": "c102d50dc20e7cac4a58062d8c4b3d12c283b3dc9c3eb0ebb4ba933e8c5b6c95",
+      "selectionFixtureSha256": "5a7f8c403707a7136bfb35952241a8648252884df5f31e0fe68a0fba086caafd",
+      "holdoutFixtureSha256": "81d39fd1196f5c27c70743c71d4bee69b739a27e1e56777d25394c4d6d2ed217",
+      "arms": [
+        {
+          "policy": "homophone-weighted",
+          "pruning": [
+            {
+              "word": "bolder",
+              "edgeCount": 1,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            },
+            {
+              "word": "ti",
+              "edgeCount": 61,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            },
+            {
+              "word": "patten",
+              "edgeCount": 65,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            }
+          ],
+          "finalists": [
+            {
+              "id": "95be8273c811befa630c25db2d3aaebe7ee05646f3f372c5fb10dc35b3439651",
+              "delta": [
+                [
+                  0.004937942211,
+                  0.01222826087,
+                  0.007655884825,
+                  0.004755434783
+                ],
+                [
+                  0.003347880514,
+                  -0.013020833333,
+                  0.001437353775,
+                  0.007161458333
+                ]
+              ]
+            },
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "local-random",
+          "pruning": [
+            {
+              "word": "guitars",
+              "edgeCount": 1,
+              "selectedCosine": 0.5539230169379946,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m20",
+              "index": 1
+            },
+            {
+              "word": "curious",
+              "edgeCount": 1,
+              "selectedCosine": 0,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m48",
+              "index": 1
+            },
+            {
+              "word": "square",
+              "edgeCount": 1,
+              "selectedCosine": 0,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m112",
+              "index": 3
+            }
+          ],
+          "finalists": [
+            {
+              "id": "0ed9018ce8f02a7612d521005a682d90453e1feb34999c54a7af2af69e746196",
+              "delta": [
+                [
+                  0.003777883088,
+                  0.001358695652,
+                  -0.00160187148,
+                  0.012907608696
+                ],
+                [
+                  -0.000902276292,
+                  0.01171875,
+                  -0.009600906922,
+                  -0.004557291667
+                ]
+              ]
+            },
+            {
+              "id": "1916ca4c2cbb95c9fb4337c2efd987c13f43e715c64283b8ae073ae380232516",
+              "delta": [
+                [
+                  0.002053704154,
+                  0.016983695652,
+                  0.004788560711,
+                  -0.004076086957
+                ],
+                [
+                  -0.001712855404,
+                  -0.0078125,
+                  -0.01289903311,
+                  0.007161458333
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "local-semantic",
+          "pruning": [
+            {
+              "word": "guitars",
+              "edgeCount": 1,
+              "selectedCosine": 0.5539230169379946,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m20",
+              "index": 1
+            },
+            {
+              "word": "curious",
+              "edgeCount": 1,
+              "selectedCosine": 0,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m48",
+              "index": 1
+            },
+            {
+              "word": "matte",
+              "edgeCount": 1,
+              "selectedCosine": 0.23439622299713295,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m112",
+              "index": 3
+            }
+          ],
+          "finalists": [
+            {
+              "id": "0ed9018ce8f02a7612d521005a682d90453e1feb34999c54a7af2af69e746196",
+              "delta": [
+                [
+                  0.003777883088,
+                  0.001358695652,
+                  -0.00160187148,
+                  0.012907608696
+                ],
+                [
+                  -0.000902276292,
+                  0.01171875,
+                  -0.009600906922,
+                  -0.004557291667
+                ]
+              ]
+            },
+            {
+              "id": "2697cf404a6b8203dc52a4654feba4f2188bc97267e0d651e4ccd246b4182c6f",
+              "delta": [
+                [
+                  0.004786186373,
+                  0.010869565217,
+                  0.010789667851,
+                  0.004755434783
+                ],
+                [
+                  0.000947559213,
+                  -0.010416666667,
+                  -0.005764236429,
+                  0.007161458333
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1296447492,
+      "lockSha256": "ea9034ec01db21cd55d227d5ad6d483d458ddc2e0d458a2d6a296132018c0748",
+      "selectionFixtureSha256": "52c846a357594daed59aa16fe764fd8536a731def30228454bbe0112fd3cfd89",
+      "holdoutFixtureSha256": "89665c98edea6a2fd8707d882827cc656876fa83d260b8ebca90f3286fdabf59",
+      "arms": [
+        {
+          "policy": "homophone-weighted",
+          "pruning": [
+            {
+              "word": "roux",
+              "edgeCount": 57,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            },
+            {
+              "word": "weil",
+              "edgeCount": 4,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            },
+            {
+              "word": "tough",
+              "edgeCount": 1,
+              "selectedCosine": null,
+              "knownPairs": null,
+              "sentence": null,
+              "node": null,
+              "index": null
+            }
+          ],
+          "finalists": [
+            {
+              "id": "445bde5066957c28fce7967735859b807a41a79cbe0c54435355cccc92910a97",
+              "delta": [
+                [
+                  0.003847966432,
+                  -0.023777173913,
+                  -0.003691584718,
+                  0.014266304348
+                ],
+                [
+                  -0.00145760827,
+                  -0.002604166667,
+                  0.002532544201,
+                  0.002604166667
+                ]
+              ]
+            },
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "local-random",
+          "pruning": [
+            {
+              "word": "potash",
+              "edgeCount": 1,
+              "selectedCosine": 0.030053167350519223,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m111",
+              "index": 0
+            },
+            {
+              "word": "dressers",
+              "edgeCount": 1,
+              "selectedCosine": 0,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m5",
+              "index": 0
+            },
+            {
+              "word": "synchro",
+              "edgeCount": 1,
+              "selectedCosine": 0.08484176825514099,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m61",
+              "index": 0
+            }
+          ],
+          "finalists": [
+            {
+              "id": "0743b6535fdd034aea5639f30d8ee3c10a342bbb8992a0464af46b446604a2bc",
+              "delta": [
+                [
+                  -0.001308041405,
+                  -0.015625,
+                  -0.007602263903,
+                  0.01222826087
+                ],
+                [
+                  0.001183883016,
+                  -0.017578125,
+                  0.001905592236,
+                  0.009765625
+                ]
+              ]
+            },
+            {
+              "id": "80d394ea83a5722501fdc8786f835accce02fdaa1814cbe3eae233d249680559",
+              "delta": [
+                [
+                  -0.001461583861,
+                  -0.010869565217,
+                  -0.00195722293,
+                  0.006114130435
+                ],
+                [
+                  0.000624716094,
+                  -0.037109375,
+                  0.005839784416,
+                  0.025390625
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "local-semantic",
+          "pruning": [
+            {
+              "word": "rottweiler",
+              "edgeCount": 1,
+              "selectedCosine": 0,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m111",
+              "index": 0
+            },
+            {
+              "word": "trucks",
+              "edgeCount": 1,
+              "selectedCosine": 0.19042975724944958,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m5",
+              "index": 0
+            },
+            {
+              "word": "kimono",
+              "edgeCount": 1,
+              "selectedCosine": 0,
+              "knownPairs": 16,
+              "sentence": 0,
+              "node": "m61",
+              "index": 0
+            }
+          ],
+          "finalists": [
+            {
+              "id": "445bde5066957c28fce7967735859b807a41a79cbe0c54435355cccc92910a97",
+              "delta": [
+                [
+                  0.003847966432,
+                  -0.023777173913,
+                  -0.003691584718,
+                  0.014266304348
+                ],
+                [
+                  -0.00145760827,
+                  -0.002604166667,
+                  0.002532544201,
+                  0.002604166667
+                ]
+              ]
+            },
+            {
+              "id": "8023e7032c79c19ed0f9856981df94aaa2408b0fa7c1f855ff05256b84e3b982",
+              "delta": [
+                [
+                  -0.000604235617,
+                  -0.011548913043,
+                  -0.007830802125,
+                  0.007472826087
+                ],
+                [
+                  -0.000793259685,
+                  0.007161458333,
+                  0.002876037958,
+                  -0.009765625
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "Descriptive paired proxy results; all locked slots retained, seeds equally weighted. Proposal cosine is not human confusion probability. No mapping stability inference yet."
+}
