@@ -1,6 +1,6 @@
 // Direct evidence objectives, distinct from learned ordinal quality.
 // Values are explicit heuristic indices, not measured recall probabilities.
-export const LEXICAL_OBJECTIVES=Object.freeze(['familiarity','sensory','phonetic']);
+export const LEXICAL_OBJECTIVES=Object.freeze(['familiarity','sensory','phonetic','recallDistinctiveness']);
 const validated=new WeakSet(),clamp=x=>Math.max(0,Math.min(1,x));
 const tokens=s=>s.toLowerCase().match(/[a-z]+/g)??[];
 export function validateLexicalEvidence(table){
@@ -44,4 +44,49 @@ export function scoreLexicalStory(table,text,confusable=new Set()){
  }
  return {familiarity:familiarity/n,sensory:sensory/n,phonetic:phonetic/n,frequencyCoverage:known/n,sensoryCoverage:sensoryKnown/n,
   pronunciationCoverage:pronounced/n,homophoneFraction:homophones/n,syllablesPerKnownWord:pronounced?syllables/pronounced:0};
+}
+
+// A deliberately simple, opt-in recall-risk proxy. Compare phone sequences
+// only when evidence exists; no inference of actual human error probabilities.
+function nearPhones(a,b){
+ if(Math.abs(a.length-b.length)>1)return false;
+ if(a.length>b.length)return nearPhones(b,a);
+ if(a.length===b.length){
+  let mismatches=0;
+  for(let i=0;i<a.length;i++)if(a[i]!==b[i]&&++mismatches>1)return false;
+  return true;
+ }
+ let i=0,j=0,skipped=false;
+ while(i<a.length&&j<b.length){
+  if(a[i]===b[j]){i++;j++;}
+  else if(skipped)return false;
+  else{skipped=true;j++;}
+ }
+ return true;
+}
+export function scoreRecallDistinctiveness(table,text,confusable=new Set()){
+ validateLexicalEvidence(table);
+ const rows=text.split('.').flatMap((s,clause)=>tokens(s).map(word=>({word,clause,
+  phones:(get(table,word)?.phones??[]).map(p=>p.split(' '))})));
+ if(!rows.length||rows.length>1024)throw Error('Invalid recall-risk story size');
+ const near=new Set(),repeated=new Set(),global=new Set();
+ let covered=0;
+ for(let i=0;i<rows.length;i++){
+  const a=rows[i];
+  if(a.phones.length)covered++;
+  if(confusable.has(a.word))global.add(i);
+  for(let j=0;j<i;j++){
+   const b=rows[j];
+   if(a.word===b.word){
+    if(a.clause!==b.clause){repeated.add(i);repeated.add(j);}
+   }else if(a.phones.some(p=>b.phones.some(q=>nearPhones(p,q)))){
+    near.add(i);near.add(j);
+   }
+  }
+ }
+ const n=rows.length;
+ const clear=rows.filter((r,i)=>r.phones.length&&!near.has(i)&&!repeated.has(i)&&!global.has(i)).length;
+ return {recallDistinctiveness:clear/n,pronunciationCoverage:covered/n,
+  withinStoryNearPhoneFraction:near.size/n,crossClauseRepeatFraction:repeated.size/n,
+  vocabularyHomophoneFraction:global.size/n};
 }

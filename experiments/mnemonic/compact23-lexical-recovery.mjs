@@ -1,4 +1,4 @@
-// Optional local recovery route for public-fixture qualification; not an authenticated decoder.
+// Local recovery route for public-fixture qualification; repair defaults on only after direct failure.
 import assert from 'node:assert/strict';
 import {compileGenome} from './functional-genome.mjs';
 import {createPayloadUniqueWordLayout,MAX_PARSES} from './payload-unique-word-layout.mjs';
@@ -33,7 +33,7 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
  const vocab=new Set(vocabulary);
  assert.ok(vocab.size>0&&[...vocab].every(w=>typeof w==='string'&&TOKEN.test(w)));
  const validPayload=p=>typeof p==='string'&&p.length===2*payloadBytes&&/^[0-9a-f]+$/.test(p);
- function recover(text,{allowRepair=false}={}){
+ function recover(text,{allowRepair=true}={}){
   assert.equal(typeof allowRepair,'boolean');
   const normalized=normalizeLexicalText(text);
   let parses=0,examined=0;
