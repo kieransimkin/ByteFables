@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {summarize,renderChart,metrics} from '../experiments/mnemonic/summarize-directed-pruning.mjs';
+import {createHash} from 'node:crypto';
+import {makePublicFixtures} from '../experiments/mnemonic/matched-fitness-search.mjs';
+import {summarize,renderChart,renderProposalChart,proposalDiagnostics,metrics} from '../experiments/mnemonic/summarize-directed-pruning.mjs';
 const dir='pilot-artifact/fitness-results';
 const available=existsSync(join(dir,'report.json'));
 const load=()=>JSON.parse(readFileSync(join(dir,'report.json')));
@@ -32,3 +34,54 @@ test('one retained finalist is averaged as one, never padded',{skip:!available},
  assert.equal(s.selectedSlots,7);assert.deepEqual(s.runs[0].arms[0].meanDelta,s.runs[0].arms[0].finalists[0].delta);
 });
 test('rejects unsupported reports without any artifact',()=>assert.throws(()=>summarize({schema:'BFL-matched-fitness-ablation/1',profile:'smoke'},lock,genome)));
+
+test('proposal diagnostics retain duplicates, rejects and no-target cases separately',()=>{
+ const p=(status,word)=>({operator:'pruning',status,proposal:word?{status:'proposed',word,edgeCount:2,homophonePartners:1}:{status:'no-eligible-type'}});
+ const d=proposalDiagnostics([p('qualified','pear'),p('duplicate','pear'),p('rejected','pair'),p('duplicate',null),{operator:'rotation',status:'qualified'}]);
+ assert.deepEqual(d.pruningOutcomes,{qualified:1,duplicate:2,rejected:1});
+ assert.equal(d.distinctTargets,2);assert.equal(d.noTarget,1);assert.equal(d.attempts,5);
+ assert.deepEqual(d.targetCounts,[{word:'pair',count:1},{word:'pear',count:2}]);
+ assert.throws(()=>proposalDiagnostics([{operator:'pruning',status:'qualified',proposal:{status:'proposed',word:'x'}}]));
+});
+test('six-seed historical replay matches committed full finalist and proposal ledger',{skip:!existsSync('replication-artifact/fitness-results/report.json')},()=>{
+ const root='replication-artifact/fitness-results',r=JSON.parse(readFileSync(join(root,'report.json')));
+ const s=summarize(r,seed=>readFileSync(join(root,'selection-'+seed+'.json')),id=>readFileSync(join(root,id+'.genome.json')));
+ const d=JSON.parse(readFileSync('docs/research-paper/directed-replication-results-v1.json'));
+ assert.equal(s.selectedSlots,21);assert.deepEqual(s.attemptCounts,{qualified:61,duplicate:11,rejected:0});
+ assert.deepEqual(s.genomeSha256,d.source.genomeSha256);
+ assert.equal(s.byPolicy['homophone-directed'].distinctTargets,1);
+ assert.deepEqual(s.byPolicy['homophone-directed'].targetCounts,[{word:'or',count:18}]);
+ assert.deepEqual(s.byPolicy['homophone-directed'].pruningOutcomes,{qualified:7,duplicate:11,rejected:0});
+ assert.equal(s.byPolicy['random-type'].distinctTargets,18);
+ for(const [i,r] of s.runs.entries()){
+  assert.equal(s.lockSha256[r.seed],d.runs[i].lockSha256);
+  for(const [j,a] of r.arms.entries())for(const [k,f] of a.finalists.entries()){
+   const expected=d.runs[i].arms[j].finalists[k];assert.equal(f.id,expected.id);
+   for(const [wi,width] of [32,33].entries())for(const [mi,m] of metrics.slice(0,4).entries())assert.ok(Math.abs(f.delta[width][m]*100-expected.delta[wi][mi])<1e-7);
+  }
+ }
+ assert.ok(renderProposalChart(s).includes('18 distinct word types'));
+});
+test('synthetic three-arm shape preserves pairwise arithmetic and rejects missing arm',{skip:!available},()=>{
+ // This fixture clones a historical arm solely to test report structure, never as research evidence.
+ const r=load(),seedList=Array.from({length:4},(_,i)=>0x4d463601+i);
+ r.profile='weighted-pruning';r.config.seeds=seedList;r.config.policies.push('homophone-weighted');
+ const hash=x=>createHash('sha256').update(x).digest('hex');
+ const original=structuredClone(r.runs[0]);
+ r.runs=seedList.map(seed=>{
+  const run=structuredClone(original);run.seed=seed;
+  for(const [split,n] of [['selection',16],['holdout',32]])run[split+'FixtureSha256']=hash(JSON.stringify(makePublicFixtures(seed,split,n,hash)));
+  const weighted=structuredClone(run.arms[1]);weighted.arm=weighted.mutationPolicy='homophone-weighted';run.arms.push(weighted);
+  run.arms.forEach(a=>{a.seed=seed;});run.locked=run.arms.map(a=>({arm:a.arm,seed,ids:a.finalists.map(f=>f.id)}));return run;
+ });
+ const locks=seed=>Buffer.from(JSON.stringify(r.runs.find(x=>x.seed===seed).locked));
+ const s=summarize(r,locks,genome);
+ assert.equal(Object.keys(s.meanContrasts).length,3);
+ for(const w of [32,33])for(const k of metrics){
+  assert.equal(s.meanContrasts.weightedMinusDirected[w][k],0);
+  assert.equal(s.meanContrasts.weightedMinusRandom[w][k],s.meanDirectedMinusRandom[w][k]);
+ }
+ assert.ok(renderChart(s,'weightedMinusDirected').includes('Weighted minus directed pruning'));
+ assert.ok(renderProposalChart(s).includes('homophone-weighted'));
+ r.runs[0].arms.pop();assert.throws(()=>summarize(r,locks,genome));
+});
