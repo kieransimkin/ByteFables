@@ -1,0 +1,18 @@
+# Compact23 matched fitness ablation v1
+
+The search uses the exact frozen Compact23 genome as the identical initial candidate in four arms, and scores frozen Control24 on the same final public payloads. This is a local, limited evolutionary experiment, not a replacement standard. Compactness is a hard constraint: unchanged executable program, identical resource graph topology, words only reordered or removed from their original edges; independent construction verification, exactly 32 checksum bits and no larger certified word ceiling at ANY supported size. Run the existing all-width boundary validation plus public selection payloads before accepting a candidate. Record duplicate and rejected proposals; no refill after a rejection. A language subset does not itself prove a valid codebook: the construction and recovery gates remain mandatory.
+
+| Arm | Selection objectives |
+|---|---|
+| Coherence | Coherent |
+| Phonetic | Coherent, recallDistinctiveness |
+| Semantic | Coherent, semanticDistinctiveness |
+| Combined | Coherent, recallDistinctiveness, semanticDistinctiveness |
+
+The existing ordinal surface-coherence proxy is unchanged. Phonetic risk uses the previously defined pronunciation-based measure. Semantic risk uses the existing exact clause-context alternative measure. Generate a single public vocabulary union from both frozen genomes, CMUdict 1.1.3 (digest checked), and WordNet/VerbNet embeddings with existing corpus pins. All arms and both baselines use the same evidence. The lexical schema requires a zipf field; it is explicitly a zero placeholder, NOT measured frequency; no familiarity, frequency coverage or sensory score is used. Coverage, fixed-slot fraction, repeated and near-phone fractions and descriptive cross-story overlap are reported. North American pronunciation is not a British-accent validation.
+
+For each generation propose exactly one word-rank rotation and one pruning from the surviving front, with identical random seed and opportunity count in each arm; selected parents may diverge. Keep at most two nondominated survivors using normalized crowding distance and deterministic ID ties (a simplified local Pareto search, not a claim of exact NSGA-II). The frozen incumbent may survive, and all proposals may fail. Smoke: one seed, one generation, eight proposals total, two selection and four holdout payloads per size (32/33). Extended: two new seeds, three generations, 48 proposals total, four selection and twelve holdout payloads per size. This small budget is a first engineering screen. Validation boundary fixtures are shared intentionally; scoring selection and holdout SHA-256 domains differ. Lock final IDs in a separate file before calculating holdout scores; report all survivors and paired deltas against frozen Compact23, never pick a winner by holdout. No tuning from prior bank holdout. Preserve both sources, evidence digests, rejection histories, exact certificates/bounds, candidate genomes and scores. Rank changes produce incompatible codebooks even when the vocabulary and word count stay identical.
+
+Methodological motivation: nondominated sorting and diversity [68]; selection criteria on finite samples can be overfit [69]. Neither proves a memory benefit here. Order and semantic-model judgement remain outside the fitness objectives until independently reviewed evidence exists. Missing-word work remains deferred. No human study change or deployment/promotion.
+
+Run CI smoke on the PR or choose extended with workflow dispatch. Results are pending. The first successful report must be inspected and archived with provenance before manuscript results are stated.

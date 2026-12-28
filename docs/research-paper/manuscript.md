@@ -499,6 +499,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [67] Bass, W. S., & Oswald, K. M. (2014). Proactive control of proactive interference using the method of loci. *Advances in Cognitive Psychology*, 10(2), 49–58. DOI: 10.5709/acp-0156-3. https://pubmed.ncbi.nlm.nih.gov/25157300/
 
+[68] Deb, K., Pratap, A., Agarwal, S., & Meyarivan, T. (2002). A fast and elitist multiobjective genetic algorithm: NSGA-II. *IEEE Transactions on Evolutionary Computation*, 6(2), 182–197. DOI: 10.1109/4235.996017. https://ieeexplore.ieee.org/document/996017
+
+[69] Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research*, 11, 2079–2107. https://www.jmlr.org/papers/v11/cawley10a.html
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -614,6 +618,14 @@ Zaromb et al. [65] found that repeated words could improve recall of list items 
 An independent local Python census of the [verified public bank](cross-story-overlap-results-v1.json) found, among 276 unordered different-payload pairs in each codec's holdout split, 27 Compact23 and 22 Control24 pairs sharing at least one word type; zero pairs in either shared an exact clause; 14 pairs in each contained equal-length clauses differing by one token (14 and 15 clause-pair occurrences, respectively). The mixed-codec holdout comprises 552 comparisons, of which 29 share a word and 15 contain a one-token-different clause; no identical clauses. These pair observations are dependent and do not measure memory errors. The screening split and all exact counts are in the ledger, bound to the previously verified bank archive and file. JS replay is pending in CI.
 
 The [diagnostic method](../specs/mnemonic-cross-story-interference-v1.md) also measures planned pilot-form overlaps by learning lag and codec, and defines an offline possible-source classifier separating earlier-only, later-only, ambiguous and unseen words and segments. It preserves target membership and missingness without claiming correct positions or actual attribution. No participant scoring or protocol changes, no new human observations, no codec tuning on holdout. Future separately approved research should manipulate overlap and source cues before promoting a cross-story fitness objective.
+
+### Matched multi-objective evolutionary ablation
+
+The existing nondominated selection approach is related to established multi-objective evolutionary methods [68]. Selection against finite proxy samples can itself overfit [69]; separate held-out evaluation is necessary but does not establish human recall. The [dated source register](literature-sources-matched-fitness-2026-12-28.json) records this targeted methodological review.
+
+![Figure R10. Four matched selection arms start from frozen Compact23, retain hard gates, and lock candidate IDs before held-out comparison.](figures/matched-fitness-ablation.svg)
+
+**Figure R10.** Proposed matched evolutionary ablation, not results. The four arms optimize coherence alone, coherence with phonetic distinctiveness, coherence with semantic distinctiveness, or all three. Compactness is constrained by the exact frozen word ceilings across all supported sizes and the original 32-bit checksum; construction proof and all-width boundary tests precede selection. Candidates preserve the original program and resource topology and may only rotate or remove original edge words. Equal proposal budgets include failed and duplicate proposals. A bounded nondominated front is selected on separate deterministic public payloads, IDs are locked, and every survivor is scored on the holdout with both frozen codecs as comparators. The [method specification](../specs/mnemonic-matched-fitness-v1.md) records budgets, provenance, coverage and selection rules. No results yet, no new human evidence, no promotion or changes to frozen encoders. Model-based semantic and narrative results are pending; missing-word work remains deferred.
 
 ## Human delayed-recall study design sensitivity
 

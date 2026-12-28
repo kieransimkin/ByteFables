@@ -1,0 +1,49 @@
+{
+  "schema": "BFL-literature-source-register/2",
+  "date": "2026-12-28",
+  "status": "targeted methodological scoping; abstracts only",
+  "queries": [
+    "multiobjective optimization NSGA II Deb 2002 fast elitist multiobjective genetic algorithm DOI Pareto",
+    "multiobjective optimization overfitting selection evaluation independent test set Cawley Talbot 2010",
+    "Cawley Talbot 2010 On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation JMLR"
+  ],
+  "sources": [
+    {
+      "n": 68,
+      "citation": "Deb, K., Pratap, A., Agarwal, S., & Meyarivan, T. (2002). A fast and elitist multiobjective genetic algorithm: NSGA-II. *IEEE Transactions on Evolutionary Computation*, 6(2), 182–197. DOI: 10.1109/4235.996017.",
+      "url": "https://ieeexplore.ieee.org/document/996017",
+      "access": "published abstract; bibliographic metadata corroborated by University of Birmingham record",
+      "claim": "Nondominated sorting and diversity-preserving selection; not evidence for mnemonic fitness.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "n": 69,
+      "citation": "Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research*, 11, 2079–2107.",
+      "url": "https://www.jmlr.org/papers/v11/cawley10a.html",
+      "access": "published abstract and metadata",
+      "claim": "Finite-sample selection criteria can be overfit, creating misleading performance estimates; motivation for separated selection and evaluation.",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "otherLeads": [
+    {
+      "title": "A fast and elitist multi-objective genetic algorithm: NSGA-II",
+      "url": "https://research.birmingham.ac.uk/en/publications/a-fast-and-elitist-multi-objective-genetic-algorithm-nsga-ii/",
+      "access": "bibliographic record",
+      "decision": "Metadata corroboration, same publication [68]."
+    },
+    {
+      "title": "A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II",
+      "url": "https://zenodo.org/records/6487417",
+      "access": "indexed abstract",
+      "decision": "Repository mirror, not separate evidence."
+    },
+    {
+      "title": "Multiobjective Optimization",
+      "url": "https://link.springer.com/chapter/10.1007/978-1-4302-5990-9_10",
+      "access": "indexed references",
+      "decision": "General background, not evaluated as evidence."
+    }
+  ],
+  "limitations": "Only two primary abstracts reviewed; not systematic or full-text. Existing corpus and pronunciation source pins are reused, no novel scientific claim."
+}
