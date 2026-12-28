@@ -26,3 +26,12 @@ test('random control uses eligible types, no directed fallback when collision ab
  assert.equal(describeGlobalPrune(clean,clean,table).status,'no-eligible-type');
  assert.throws(()=>proposeGlobalPrune(genome,table,()=>-1,'random-type'));
 });
+
+test('weighted pruning samples positive partner counts exactly and preserves protected words',()=>{
+ const options=vocabularyPruneOptions(genome,table),total=options.reduce((s,x)=>s+x.homophonePartners,0),counts={};
+ for(let i=0;i<total;i++){const result=proposeGlobalPrune(genome,table,n=>{assert.equal(n,total);return i;},'homophone-weighted');const word=describeGlobalPrune(genome,result,table).word;counts[word]=(counts[word]??0)+1;}
+ assert.deepEqual(counts,Object.fromEntries(options.filter(x=>x.homophonePartners>0).map(x=>[x.word,x.homophonePartners])));
+ const clean={resources:{sentences:[{graph:{nodes:{a:{edges:[{words:['fish','moon']}]}}}}]}};
+ assert.deepEqual(proposeGlobalPrune(clean,table,()=>{throw Error('No draw')},'homophone-weighted'),clean);
+ assert.throws(()=>proposeGlobalPrune(genome,table,n=>n,'homophone-weighted'));
+});

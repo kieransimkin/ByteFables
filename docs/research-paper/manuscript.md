@@ -699,6 +699,18 @@ The [completed run 52219653534](https://github.com/kieransimkin/ByteFables/actio
 
 The locked-artifact postprocessor now specifies reproducible seed-level comparisons, with an equal weight per seed and the actual number of locked finalists per arm (one or two, including any incumbent). It emits full-width paired deltas, coverage and attempt histories, and a signed SVG comparison. The original two-seed pilot serves as a replay check, not an additional replication seed. The six-seed experiment remains pending; no new results are presented here. See the [analysis specification](../specs/mnemonic-matched-fitness-v1.md#locked-artifact-analysis).
 
+### Six-seed directed-pruning replication
+
+The [completed replication](https://github.com/kieransimkin/ByteFables/actions/runs/52221391881) (artifact 18021030633) is preserved in the [results ledger](directed-replication-results-v1.json). The downloaded archive matched GitHub's SHA-256 digest; all six selection locks, ten canonical selected genome identities, evidence file digests and regenerated fixture digests were checked. Of 72 proposal attempts, 61 qualified and 11 were duplicates; none were rejected. Twenty-one locked finalist slots include ten incumbent slots and nine distinct non-incumbent genomes. The selected genomes retain the original four word ceilings and 32 checksum bits, with zero accepted validation mutations. Three fronts contained only one finalist; use the actual count per front.
+
+![Figure R19. Directed pruning produced eleven duplicate and seven qualified new proposals across eighteen pruning attempts.](figures/glimmerfable-directed-replication-duplicates.svg)
+
+**Figure R19.** All 18 directed type-removal attempts targeted “or” (six exact-homophone partners, 60 affected edges); 11 were duplicate genomes within their respective arms. Random pruning had 18 qualified attempts and no duplicates. Rotation attempts are excluded from this pie chart. This describes proposal diversity, not memory performance.
+
+![Figure R20. Every seed's mean directed-minus-random proxy difference at both widths, plus the equal-weight seed mean.](figures/glimmerfable-directed-replication-deltas.svg)
+
+**Figure R20.** Six new seeds, each with 32 held-out stories per width and model. Directed minus random mean differences at 256 and 264 bits respectively (percentage points): coherence +0.0751 and −0.0375, recall distinctiveness −0.1472 and approximately zero, semantic distinctiveness +0.1786 and −0.1278, homophone exposure +0.2717 and approximately zero (lower exposure is favorable). The earlier pilot is not pooled. The results do not establish superiority, and the deterministic maximum-partner proposal appears to limit exploration in this finite run. Compare a new degree-weighted proposal policy against both historical policies using fresh fixtures and the same gates; no changes to the fitness proxy or frozen codecs. No model promotion or human-memory inference. Figures regenerate from the ledger with `node docs/research-paper/scripts/generate-directed-replication-charts.mjs --check`.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
