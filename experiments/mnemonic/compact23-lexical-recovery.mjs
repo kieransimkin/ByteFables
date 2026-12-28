@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {compileGenome} from './functional-genome.mjs';
+import {createGrammarRepairIndex} from './compact23-lexical-grammar.mjs';
 import {createPayloadUniqueWordLayout,MAX_PARSES} from './payload-unique-word-layout.mjs';
 const ID='b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117';
 export const MAX_REPAIR_CANDIDATES=256,MAX_REPAIR_PARSES=4096;
-export const REPAIR_PROFILES=Object.freeze(['lexical-v1','lexical-order-v2','lexical-order-homophone-v3']);
+export const REPAIR_PROFILES=Object.freeze(['lexical-v1','lexical-order-v2','lexical-order-homophone-v3','grammar-erasure-v4']);
 const ALPHABET='abcdefghijklmnopqrstuvwxyz',TOKEN=/^[a-z]{1,64}$/;
 export function normalizeLexicalText(text){
  // Explicit allowed characters only. No transliteration, digit removal,
@@ -39,8 +40,8 @@ export function loadHomophoneIndex(manifest,vocabulary){
  return index;
 }
 // All candidates are enumerated before accepting any repair. Exactly one
-// edit operation; no semantic substitutions, dropped whole words or guessing.
-export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes,homophoneManifest=null,maxCandidates=MAX_REPAIR_CANDIDATES,maxTotalParses=MAX_REPAIR_PARSES}){
+// edit operation; no semantic substitutions or combinations of edits.
+export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes,homophoneManifest=null,grammarRepair=null,maxCandidates=MAX_REPAIR_CANDIDATES,maxTotalParses=MAX_REPAIR_PARSES}){
  assert.ok(vocabulary&&typeof vocabulary[Symbol.iterator]==='function');
  assert.equal(typeof inspect,'function');
  assert.ok(Number.isInteger(wordCount)&&wordCount>=2&&wordCount<=24);
@@ -54,7 +55,9 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
  function recover(text,{allowRepair=true,repairProfile='lexical-v1'}={}){
   assert.equal(typeof allowRepair,'boolean');
   assert.ok(REPAIR_PROFILES.includes(repairProfile),'Unknown repair profile');
-  if(repairProfile==='lexical-order-homophone-v3')assert.ok(homophones,'Homophone evidence required');
+  const grammarAware=repairProfile==='grammar-erasure-v4';
+  if(repairProfile==='lexical-order-homophone-v3'||grammarAware)assert.ok(homophones,'Homophone evidence required');
+  if(grammarAware)assert.ok(typeof grammarRepair?.accepts==='function'&&typeof grammarRepair?.insertions==='function','Grammar evidence required');
   const normalized=normalizeLexicalText(text);
   let parses=0,examined=0;
   const result=(status,more={})=>({status,examinedCandidates:examined,examinedParses:parses,...more});
@@ -88,6 +91,9 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
    const seq=ws.join(' ');
    if(seq===normalized)return;
    if(candidates.has(seq)){candidates.get(seq).add(kind);return;}
+   // Proven impossible grammatical sequences cannot contain a valid payload.
+   // Only v4 changes the candidate accounting; older profiles stay identical.
+   if(grammarAware&&!grammarRepair.accepts(ws))return;
    if(candidates.size>=maxCandidates){overflow=true;return;}
    candidates.set(seq,new Set([kind]));
   }
@@ -99,7 +105,7 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
      if(overflow)break;
     }
    }
-   if(repairProfile==='lexical-order-homophone-v3'&&!overflow){
+   if((repairProfile==='lexical-order-homophone-v3'||grammarAware)&&!overflow){
     for(let i=0;i<tokens.length&&!overflow;i++){
      if(tokens.some((w,j)=>j!==i&&!vocab.has(w)))continue;
      for(const w of homophones.get(tokens[i])??[])add([...tokens.slice(0,i),w,...tokens.slice(i+1)],'homophone-substitution');
@@ -120,8 +126,12 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
     const w=tokens[i];
     for(let j=1;j<w.length&&!overflow;j++)add([...tokens.slice(0,i),w.slice(0,j),w.slice(j),...tokens.slice(i+1)],'split-word');
    }
+   if(grammarAware&&!overflow&&tokens.every(w=>vocab.has(w)))for(const ws of grammarRepair.insertions(tokens)){
+    add(ws,'missing-word-insertion');if(overflow)break;
+   }
   }else{
    for(let i=0;i+1<tokens.length&&!overflow;i++)add([...tokens.slice(0,i),tokens[i]+tokens[i+1],...tokens.slice(i+2)],'join-words');
+   if(grammarAware)for(let i=0;i<tokens.length&&!overflow;i++)add([...tokens.slice(0,i),...tokens.slice(i+1)],'extra-word-deletion');
   }
   if(overflow)return result('budget',{reason:'candidate-limit'});
   const valid=new Set(),kinds=new Set();let repairedText=null,validCandidates=0;
@@ -147,5 +157,5 @@ export function createCompact23LexicalRecovery(genome,options={}){
  const graph=genome.resources.sentences[0].graph;
  const vocabulary=new Set(Object.values(graph.nodes).flatMap(n=>n.edges.flatMap(e=>e.words)));
  const adapter=createPayloadUniqueWordLayout(genome);
- return createLexicalRecovery({...options,vocabulary,inspect:adapter.inspect,wordCount:23,payloadBytes:32});
+ return createLexicalRecovery({...options,vocabulary,inspect:adapter.inspect,grammarRepair:createGrammarRepairIndex(graph),wordCount:23,payloadBytes:32});
 }

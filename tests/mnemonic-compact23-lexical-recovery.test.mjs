@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {createGrammarRepairIndex} from '../experiments/mnemonic/compact23-lexical-grammar.mjs';
 import {normalizeLexicalText,createLexicalRecovery} from '../experiments/mnemonic/compact23-lexical-recovery.mjs';
 const vocabulary=['cat','bat','rat','dog','red','blue','bird','catdog','do','g'];
 const mock=(map,options={})=>createLexicalRecovery({vocabulary,wordCount:2,payloadBytes:1,
@@ -114,4 +115,41 @@ test('homophones require a pinned vocabulary index and share the candidate union
  assert.equal(ambiguous.recover('pear dog',opts).status,'normalized-payload');
  assert.throws(()=>mock({}, {vocabulary:v,homophoneManifest:{...manifest,vocabularySha256:'0'.repeat(64)}}),/Wrong homophone vocabulary/);
  assert.throws(()=>mock({}).recover('cat dog',opts),/Homophone evidence required/);
+});
+
+const tinyGraph={start:'s',nodes:{
+ s:{accept:false,edges:[{words:['cat','bat'],to:'a'}]},
+ a:{accept:false,edges:[{words:['dog','bird'],to:'b'}]},
+ b:{accept:true,edges:[{words:['red','blue'],to:'c'}]},
+ c:{accept:true,edges:[]}
+}};
+test('grammar erasure enumeration exactly matches brute force insertion in a small language',()=>{
+ const g=createGrammarRepairIndex(tinyGraph),v=['cat','bat','dog','bird','red','blue'];
+ const sequences=n=>n===0?[[]]:sequences(n-1).flatMap(ws=>v.map(w=>[...ws,w]));
+ for(const n of [1,2,3,4])for(const ws of sequences(n)){
+  const expected=new Set();
+  for(let i=0;i<=n;i++)for(const w of v){
+   const candidate=[...ws.slice(0,i),w,...ws.slice(i)];
+   if(g.accepts(candidate))expected.add(candidate.join(' '));
+  }
+  assert.deepEqual(new Set([...g.insertions(ws)].map(w=>w.join(' '))),expected);
+ }
+});
+test('grammar-aware whole-word repairs preserve uniqueness and fail closed on overflow',()=>{
+ const v=['cat','bat','dog','bird','red','blue'],g=createGrammarRepairIndex(tinyGraph);
+ const manifest={schema:'BFL-homophone-index/1',sourceVersion:'1.1.3',sourceSha256:'81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22',
+ vocabularySha256:createHash('sha256').update([...v].sort().join('\n')+'\n','ascii').digest('hex'),vocabularySize:v.length,pronouncedVocabularySize:v.length,alternatives:{}};
+ const settings={vocabulary:v,wordCount:3,grammarRepair:g,homophoneManifest:manifest};
+ const opts={repairProfile:'grammar-erasure-v4'};
+ const r=mock({'cat dog red':ok('aa')},settings);
+ assert.equal(r.recover('cat red',opts).payload,'aa');
+ assert.ok(r.recover('cat red',opts).repairKinds.includes('missing-word-insertion'));
+ assert.equal(r.recover('cat dog odd red',opts).payload,'aa');
+ assert.ok(r.recover('cat dog odd red',opts).repairKinds.includes('extra-word-deletion'));
+ assert.equal(r.recover('cat red',{...opts,allowRepair:false}).status,'no-valid-payload');
+ const ambiguous=mock({'cat dog red':ok('aa'),'cat bird red':ok('bb')},settings).recover('cat red',opts);
+ assert.equal(ambiguous.status,'payload-ambiguous');assert.ok(!('payload' in ambiguous));
+ const limited=mock({'cat dog red':ok('aa')},{...settings,maxCandidates:1}).recover('cat red',opts);
+ assert.equal(limited.status,'budget');assert.ok(!('payload' in limited));
+ assert.equal(r.recover('cat dog red',opts).status,'normalized-payload');
 });
