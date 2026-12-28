@@ -1,0 +1,85 @@
+// Read-only analysis of a completed matched-search artifact. Never select a model.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {canonicalJSON} from './functional-ir.mjs';
+import {makePublicFixtures,ALL_GOALS} from './matched-fitness-search.mjs';
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const pins={
+ compactId:'b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117',
+ controlId:'d8aea10c8e67c51ca2d93856163b9d1270f8feb7618b03d13b8765cd726d8881',
+ evidenceSha256:{pronunciation:'e266fd49b9ad950ba36190d06ec13a62c607e36890b08b5a700af2facdb53577',embeddings:'c74dee8a22a088143b5ef6b623a688e152b6f9c17c2fc06075266f8fd75ef435',vocabulary:'02f55e5c7a4198bf8d10770102eb1478b5d80690f4c145b82a10b9d9e7d35a4a'},
+ labelsSha256:'80a1fc51b252c3ff3ee3f104ab44418d3e1d4d3a2b76f92f2126dc8851daadd2'
+};
+const caps=[{size:32,maxWords:23},{size:33,maxWords:24},{size:256,maxWords:163},{size:264,maxWords:168}];
+const policies=['random-type','homophone-directed'];
+const profiles={'directed-pruning':[0x4d463401,0x4d463402],'directed-replication':Array.from({length:6},(_,i)=>0x4d463501+i)};
+export const metrics=[...ALL_GOALS,'vocabularyHomophoneFraction','withinStoryNearPhoneFraction','crossClauseRepeatFraction','pronunciationCoverage','semanticTokenCoverage','alternativeCoverage','completeSlotCoverage','fixedSlotFraction','unparsedFraction'];
+const widths=[32,33],mean=x=>{assert.ok(x.length);return x.reduce((a,b)=>a+b,0)/x.length;};
+const validId=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+const score=(r,w,k)=>{const s=r.bySize?.[w];assert.equal(s?.stories,32);assert.ok(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=1,'invalid metric '+k);return s[k];};
+const widthMap=fn=>Object.fromEntries(widths.map(w=>[w,Object.fromEntries(metrics.map(k=>[k,fn(w,k)]))]));
+export function summarize(report,readLock,readGenome){
+ assert.equal(report.schema,'BFL-matched-fitness-ablation/1');
+ const seeds=profiles[report.profile];assert.ok(seeds,'unsupported profile');
+ assert.deepEqual(report.config,{seeds,generations:3,selectionPerSize:16,holdoutPerSize:32,policies,retainIncumbent:true});
+ for(const [k,v] of Object.entries(pins))assert.deepEqual(report.source[k],v,k);
+ assert.deepEqual(report.source.caps,caps);
+ assert.equal(report.source.sourceRun,51981473040);
+ assert.deepEqual(report.runs.map(r=>r.seed),seeds);
+ const genomeSha256={},lockSha256={},allFixtures=new Set();
+ const rows=report.runs.map(r=>{
+  for(const [split,count] of [['selection',16],['holdout',32]]){
+   const fixtures=makePublicFixtures(r.seed,split,count,hash);
+   assert.equal(hash(JSON.stringify(fixtures)),r[split+'FixtureSha256']);
+   for(const x of fixtures){assert.ok(!allFixtures.has(x),'duplicate scoring fixture');allFixtures.add(x);}
+  }
+  const rawLock=readLock(r.seed);assert.deepEqual(JSON.parse(rawLock),r.locked);lockSha256[r.seed]=hash(rawLock);
+  assert.deepEqual(r.arms.map(a=>a.arm),policies);assert.deepEqual(r.locked.map(a=>a.arm),policies);
+  const arms=r.arms.map((a,i)=>{
+   assert.equal(a.seed,r.seed);assert.equal(a.selectionPolicy,'worst-width');assert.equal(a.mutationPolicy,a.arm);assert.deepEqual(a.goals,ALL_GOALS);
+   assert.equal(a.attempts.length,6);
+   a.attempts.forEach((x,j)=>{assert.equal(x.generation,Math.floor(j/2)+1);assert.equal(x.operator,j%2?'pruning':'rotation');assert.ok(['qualified','duplicate','rejected'].includes(x.status));assert.ok(validId(x.id));assert.ok(validId(x.parent));});
+   const ids=a.finalists.map(f=>f.id);assert.ok(ids.length>=1&&ids.length<=2&&new Set(ids).size===ids.length);
+   assert.deepEqual(r.locked[i],{arm:a.arm,seed:r.seed,ids});assert.deepEqual(a.history.at(-1).ids,ids);
+   const finalists=a.finalists.map(f=>{
+    assert.ok(validId(f.id));const raw=readGenome(f.id);assert.equal(hash(canonicalJSON(JSON.parse(raw))),f.id);genomeSha256[f.id]=hash(raw);
+    assert.equal(f.checksumBits,32);assert.equal(f.bounds.length,caps.length);
+    for(const c of caps){const b=f.bounds.find(x=>x.size===c.size);assert.ok(Number.isSafeInteger(b?.maxWords)&&b.maxWords>0&&b.maxWords<=c.maxWords);}
+    assert.ok(Number.isSafeInteger(f.validation.tests)&&f.validation.tests>0&&Number.isSafeInteger(f.validation.mutations)&&f.validation.mutations>0);assert.equal(f.validation.mutationAccepts,0);
+    const delta=widthMap((w,k)=>{
+     const d=score(f.holdout,w,k)-score(r.frozen.compact23,w,k);
+     if(ALL_GOALS.includes(k))assert.ok(Math.abs(d-f.holdoutDeltaByWidth[w][k])<1e-12,'reported delta mismatch');
+     if(f.id===pins.compactId)assert.equal(d,0,'incumbent differs from frozen score');
+     return d;
+    });
+    return {id:f.id,bounds:f.bounds,checksumBits:f.checksumBits,validation:f.validation,holdoutByWidth:f.holdout.bySize,delta};
+   });
+   return {policy:a.arm,attempts:a.attempts,history:a.history,finalists,meanDelta:widthMap((w,k)=>mean(finalists.map(f=>f.delta[w][k])))};
+  });
+  return {seed:r.seed,selectionFixtureSha256:r.selectionFixtureSha256,holdoutFixtureSha256:r.holdoutFixtureSha256,uniqueEvaluations:r.uniqueEvaluations,frozen:r.frozen,arms,directedMinusRandom:widthMap((w,k)=>arms[1].meanDelta[w][k]-arms[0].meanDelta[w][k])};
+ });
+ const attempts=rows.flatMap(r=>r.arms.flatMap(a=>a.attempts));
+ return {schema:'BFL-directed-paired-summary/1',profile:report.profile,config:report.config,source:report.source,lockSha256,genomeSha256,metrics,unit:'raw score difference; multiply by 100 for percentage points',runs:rows,attemptCounts:Object.fromEntries(['qualified','duplicate','rejected'].map(s=>[s,attempts.filter(a=>a.status===s).length])),selectedSlots:rows.reduce((n,r)=>n+r.arms.reduce((s,a)=>s+a.finalists.length,0),0),meanDirectedMinusRandom:widthMap((w,k)=>mean(rows.map(r=>r.directedMinusRandom[w][k]))),limitations:'Each seed has equal weight; mean over actual locked slots (one or two), not padded or best-only. Descriptive proxy comparisons; no human outcomes or promotion.'};
+}
+export function renderChart(s){
+ const names=['Coherence','Recall distinctiveness','Semantic distinctiveness','Homophone exposure'],keys=metrics.slice(0,4);
+ const rows=[...s.runs.map(r=>({label:String(r.seed),d:r.directedMinusRandom})),{label:'Seed mean',d:s.meanDirectedMinusRandom}];
+ const height=167+rows.length*43;
+ const t=(x,y,v,size=15,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+extra+'>'+v+'</text>';
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 '+height+'" width="1040" height="'+height+'" role="img" aria-labelledby="t d"><title id="t">Directed minus random pruning, paired by seed</title><desc id="d">Signed percentage-point differences between mean locked finalist scores. Each seed is shown separately. Lower homophone exposure is favorable.</desc><rect width="1040" height="'+height+'" fill="white"/><g font-family="Arial,Helvetica,sans-serif" fill="#172735">';
+ svg+=t(24,35,'Directed minus random pruning',25,'font-weight="700"')+t(24,61,'Paired seed-level differences in percentage points; '+s.runs.length+' seeds',17);
+ for(let j=0;j<4;j++){let x=174+j*210;svg+=t(x+100,92,names[j],16,'font-weight="700" text-anchor="middle"')+t(x+50,115,'256 bits',14,'text-anchor="middle"')+t(x+150,115,'264 bits',14,'text-anchor="middle"');}
+ for(const [i,r] of rows.entries()){const y=126+i*43;svg+=t(24,y+26,r.label,15,i===rows.length-1?'font-weight="700"':'');for(const [j,k] of keys.entries())for(const [wix,w] of widths.entries()){const v=r.d[w][k]*100,x=174+j*210+wix*100,rounded=Math.abs(v).toFixed(2),signed=rounded==='0.00'?'0.00':(v<0?'−':'+')+rounded,good=(j===3?-v:v)>0;svg+='<rect x="'+x+'" y="'+y+'" width="100" height="39" fill="'+(rounded==='0.00'?'#eeeeee':good?'#d5e5e9':'#f0e2d5')+'" stroke="white"/>'+t(x+50,y+25,signed,16,'font-weight="700" text-anchor="middle"');}}
+ svg+=t(24,height-22,'Lower homophone exposure is favorable; higher other scores are favorable. Proxy data, not human recall.',15)+'</g></svg>\n';return svg;
+}
+if(process.argv[1]&&new URL('file://'+process.argv[1]).href===import.meta.url){
+ const [artifact,out]=process.argv.slice(2);assert.ok(artifact&&out,'Usage: summarize-directed-pruning.mjs ARTIFACT_DIR OUTPUT_DIR');
+ const raw=readFileSync(join(artifact,'fitness-results','report.json')),report=JSON.parse(raw);
+ for(const [key,file] of Object.entries({pronunciation:'pronunciation.json',embeddings:'semantic-embeddings.json',vocabulary:'vocabulary.txt'}))assert.equal(hash(readFileSync(join(artifact,'fitness-evidence',file))),pins.evidenceSha256[key]);
+ const s=summarize(report,seed=>readFileSync(join(artifact,'fitness-results','selection-'+seed+'.json')),id=>readFileSync(join(artifact,'fitness-results',id+'.genome.json')));
+ s.reportSha256=hash(raw);
+ mkdirSync(out,{recursive:true});writeFileSync(join(out,'paired-summary.json'),JSON.stringify(s,null,2)+'\n',{flag:'wx'});writeFileSync(join(out,'paired-summary.svg'),renderChart(s),{flag:'wx'});
+ console.log(JSON.stringify({profile:s.profile,reportSha256:s.reportSha256,attemptCounts:s.attemptCounts,selectedSlots:s.selectedSlots,meanDirectedMinusRandom:s.meanDirectedMinusRandom},null,2));
+}
