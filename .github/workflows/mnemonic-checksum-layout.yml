@@ -32,7 +32,13 @@ jobs:
           path: local-input
           run-id: '52228003128'
           github-token: '${{ github.token }}'
-      - run: node experiments/mnemonic/audit-checksum-layout.mjs frozen-input local-input attribution-results ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-remapping-attribution
+          run-id: '52229921074'
+          github-token: '${{ github.token }}'
+          path: original-attribution
+      - run: node experiments/mnemonic/audit-checksum-layout.mjs frozen-input local-input attribution-results ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07 original-attribution/remapping-attribution.json
       - uses: actions/upload-artifact@v4
         with:
           name: glimmerfable-checksum-layout
