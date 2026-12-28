@@ -31,3 +31,21 @@ The ordinary tipping-point report also includes the benchmark. No raw response t
     node --test tests/mnemonic-compact23-recall-tipping.test.mjs
 
 The next step is operating-characteristic calibration under the existing MCAR/MAR/MNAR scenarios, alongside the model-based sensitivity estimator. No new simulation results are claimed here.
+
+
+## Additional fixed-sample confidence bounds
+
+The analysis retains Hoeffding as the existing benchmark and reports two alternatives separately. Let X be the cohort lower endpoint transformed from [-1,1] to [0,1], p its sample mean, q a hypothesised upper bound on the arithmetic mean of the expectations. Independent cohorts need not be identically distributed.
+
+- **Chernoff KL inversion:** for p > q, the bounded-variable upper-tail probability is at most exp(-C KL(p || q)). This follows by bounding each exponential moment by the chord joining 0 and 1, then using concavity of the logarithm of the resulting affine moment bound across cohorts. Invert at alpha and transform back to [-1,1].
+- **Fixed affine-bet mixture:** use eight predeclared fractions f, each in (0,1), and equally average the products of factors (1-f+f X/q). Under the null, independence and the arithmetic-geometric mean inequality bound the expectation of every product by 1, since the average expected X is at most q. Markov's inequality bounds the mixture rejection probability at alpha; inversion gives a monotone lower confidence limit. This method can exploit low between-cohort variation without fitting a missingness model.
+
+All three limits target the expected lower endpoint, hence conservatively bound the expected full-data contrast. They are individually valid under independent bounded cohorts; selecting the largest observed limit at nominal alpha is not justified without multiplicity control. There is no automatic method selection.
+
+## Paired calibration
+
+The new calibration workflow tests 48 and 96 cohorts, all three candidate margins, five existing missingness scenarios plus low missingness and complete data, at boundary, half-margin interior and zero-loss generating shifts. Each cell uses 1,000 synthetic replications; all three methods use identical trial data. The generator also returns a realized aggregate contrast from already-generated binary outcomes (no RNG changes), which is used only to assert exact containment in the sharp interval. Confidence-limit coverage is separately reported against the nominal generating parameter and finite-cohort expected contrast; clipping can make the former differ from the actual expected contrast. Neither finite-sample expected-contrast coverage nor the nominal boundary is an exact formal calibration target in this simulator.
+
+The report records declaration rates and pointwise Wilson Monte Carlo intervals, mean sharp interval widths, mean confidence penalties and realized truth containment. No numerical results are claimed until CI artifacts are verified; no margin, confidence method, sample size or human-study design is selected.
+
+    node experiments/mnemonic/compact23-recall-bounds-calibration.mjs --cohorts 48 --replications 1000 --out bounds-calibration.json
