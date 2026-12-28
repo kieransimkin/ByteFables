@@ -12,6 +12,10 @@ on:
       - 'docs/research-paper/scripts/generate-stability-chart.mjs'
       - 'docs/research-paper/scripts/generate-local-stability-chart.mjs'
       - 'docs/research-paper/scripts/generate-remapping-attribution-chart.mjs'
+      - 'docs/research-paper/scripts/generate-checksum-layout-chart.mjs'
+      - 'docs/research-paper/checksum-layout-results-v1.json'
+      - 'docs/research-paper/figures/glimmerfable-checksum-layout.svg'
+      - 'experiments/mnemonic/verify-checksum-layout-ledger.mjs'
       - 'docs/research-paper/remapping-attribution-results-v1.json'
       - 'docs/research-paper/figures/glimmerfable-remapping-attribution.svg'
       - 'experiments/mnemonic/verify-remapping-attribution-ledger.mjs'
@@ -74,6 +78,14 @@ jobs:
           github-token: '${{ github.token }}'
           path: remapping-attribution-artifact
       - run: node experiments/mnemonic/verify-remapping-attribution-ledger.mjs docs/research-paper/remapping-attribution-results-v1.json remapping-attribution-artifact/remapping-attribution.json
+      - run: node docs/research-paper/scripts/generate-checksum-layout-chart.mjs --check
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-checksum-layout
+          run-id: '52230548994'
+          github-token: '${{ github.token }}'
+          path: checksum-layout-artifact
+      - run: node experiments/mnemonic/verify-checksum-layout-ledger.mjs docs/research-paper/checksum-layout-results-v1.json checksum-layout-artifact/checksum-layout.json remapping-attribution-artifact/remapping-attribution.json
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-selection-audit
@@ -102,7 +114,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('docs/research-paper')
           manuscript = (root / 'manuscript.md').read_text()
-          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg', 'glimmerfable-local-pruning-targets.svg', 'glimmerfable-local-pruning-deltas.svg', 'glimmerfable-incumbent-remapping.svg', 'glimmerfable-local-remapping.svg', 'glimmerfable-remapping-attribution.svg'):
+          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg', 'glimmerfable-local-pruning-targets.svg', 'glimmerfable-local-pruning-deltas.svg', 'glimmerfable-incumbent-remapping.svg', 'glimmerfable-local-remapping.svg', 'glimmerfable-remapping-attribution.svg', 'glimmerfable-checksum-layout.svg'):
               assert ET.parse(root / 'figures' / name).getroot().tag == '{http://www.w3.org/2000/svg}svg'
               assert '(figures/' + name + ')' in manuscript
           PY
