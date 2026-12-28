@@ -1,0 +1,64 @@
+{
+  "schema": "BFL-suffix-qualification-results/1",
+  "source": {
+    "runId": 52231182686,
+    "artifactId": 18023652884,
+    "archiveSha256": "bf2f23af2886de69ea8a7686f03ec0ad615c3a7c110da06aeb31fa8265b8a608",
+    "reportSha256": "5fd31cc1639dc0216fa187cf07ae9b27c56748198c9c853f34dfe2eb8d09a59b",
+    "lockSha256": "8b4cbadb34464140fddbb8578c264e43b55409c24b82c09584216408b067fbdb",
+    "candidateFileSha256": "04b9ab5dd89d8597243b81ae12b8ceb93d440a57262e04a7bd862355321ea728"
+  },
+  "referenceId": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "candidateId": "0b7ada11c8f2439b89e4594644123bbee26e5f1ceab2058a708c4e8b6a8bd0b1",
+  "fixtureSha256": "8583f606b22fbc7a09a2505c73aabd216d22a8bff9a239ee11ad414a5b19ac4b",
+  "widths": [
+    32,
+    33,
+    256,
+    264
+  ],
+  "wordCeilings": [
+    23,
+    24,
+    163,
+    168
+  ],
+  "checksumBits": 32,
+  "shortRadix": 50935274,
+  "longRadix": 513866552,
+  "models": [
+    {
+      "placement": "prefix",
+      "tests": 76,
+      "storyMutations": 608,
+      "checksumBitRejections": 2432,
+      "payloadBitRejections": 304,
+      "crossDecodeRejections": 76
+    },
+    {
+      "placement": "suffix",
+      "tests": 76,
+      "storyMutations": 606,
+      "checksumBitRejections": 2432,
+      "payloadBitRejections": 304,
+      "crossDecodeRejections": 76
+    }
+  ],
+  "acceptedCorruptions": 0,
+  "nativeLayoutChange": {
+    "n": 19,
+    "changedPerWidth": [
+      19,
+      19,
+      19,
+      19
+    ],
+    "meanNormalizedDistance": [
+      1,
+      1,
+      0.999354213755247,
+      1
+    ]
+  },
+  "limitations": "Report-based finite tests, not universal detection, cross-version compatibility, security authentication, human recall or promotion."
+}
