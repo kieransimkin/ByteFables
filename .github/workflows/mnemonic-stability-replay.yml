@@ -1,0 +1,75 @@
+name: GlimmerFable stability fitness replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-stability-fitness.mjs'
+      - 'experiments/mnemonic/stability-front-diagnostics.mjs'
+      - 'tests/mnemonic-stability-front-diagnostics.test.mjs'
+      - '.github/workflows/mnemonic-stability-replay.yml'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed stability fitness workflow run ID
+        required: true
+        default: '52388600023'
+      report_sha256:
+        description: Independently verified report.json SHA-256
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/audit-stability-fitness.mjs
+      - run: node --test tests/mnemonic-stability-front-diagnostics.test.mjs tests/mnemonic-stability-contrasts.test.mjs tests/mnemonic-mapping-fitness.test.mjs
+  replay:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: local-input
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          path: qualification-input
+          run-id: '52231182686'
+          github-token: '${{ github.token }}'
+      - run: node --test tests/mnemonic-mapping-fitness.test.mjs tests/mnemonic-stability-contrasts.test.mjs
+      - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-stability-fitness
+          path: evolution-input
+          run-id: '${{ inputs.run_id }}'
+          github-token: '${{ github.token }}'
+      - name: Replay digest-pinned experiment
+        env:
+          REPORT_SHA: '${{ inputs.report_sha256 }}'
+        run: node experiments/mnemonic/audit-stability-fitness.mjs frozen-input local-input qualification-input replay-results evolution-input "$REPORT_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-stability-replay
+          path: replay-results/
+          if-no-files-found: error
