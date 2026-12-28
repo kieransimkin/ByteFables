@@ -13,8 +13,22 @@ const pins={
  labelsSha256:'80a1fc51b252c3ff3ee3f104ab44418d3e1d4d3a2b76f92f2126dc8851daadd2'
 };
 const caps=[{size:32,maxWords:23},{size:33,maxWords:24},{size:256,maxWords:163},{size:264,maxWords:168}];
-const policies=['random-type','homophone-directed'];
-const profiles={'directed-pruning':[0x4d463401,0x4d463402],'directed-replication':Array.from({length:6},(_,i)=>0x4d463501+i)};
+const basePolicies=['random-type','homophone-directed'];
+const profiles={'directed-pruning':[0x4d463401,0x4d463402],'directed-replication':Array.from({length:6},(_,i)=>0x4d463501+i),'weighted-pruning':Array.from({length:4},(_,i)=>0x4d463601+i)};
+const policiesFor=profile=>profile==='weighted-pruning'?[...basePolicies,'homophone-weighted']:basePolicies;
+const outcomes=['qualified','duplicate','rejected'];
+const counts=attempts=>Object.fromEntries(outcomes.map(status=>[status,attempts.filter(a=>a.status===status).length]));
+export function proposalDiagnostics(attempts){
+ const pruning=attempts.filter(x=>x.operator==='pruning'),targets=new Map();let noTarget=0;
+ for(const x of pruning){
+  const p=x.proposal;
+  assert.ok(p&&['proposed','no-eligible-type'].includes(p.status),'invalid pruning descriptor');
+  if(p.status==='no-eligible-type'){noTarget++;continue;}
+  assert.ok(typeof p.word==='string'&&p.word.length>0&&Number.isSafeInteger(p.edgeCount)&&p.edgeCount>0&&Number.isSafeInteger(p.homophonePartners)&&p.homophonePartners>=0);
+  targets.set(p.word,(targets.get(p.word)??0)+1);
+ }
+ return {attempts:attempts.length,allOutcomes:counts(attempts),pruningAttempts:pruning.length,pruningOutcomes:counts(pruning),noTarget,distinctTargets:targets.size,targetCounts:[...targets].sort(([a],[b])=>a.localeCompare(b)).map(([word,count])=>({word,count}))};
+}
 export const metrics=[...ALL_GOALS,'vocabularyHomophoneFraction','withinStoryNearPhoneFraction','crossClauseRepeatFraction','pronunciationCoverage','semanticTokenCoverage','alternativeCoverage','completeSlotCoverage','fixedSlotFraction','unparsedFraction'];
 const widths=[32,33],mean=x=>{assert.ok(x.length);return x.reduce((a,b)=>a+b,0)/x.length;};
 const validId=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -23,6 +37,7 @@ const widthMap=fn=>Object.fromEntries(widths.map(w=>[w,Object.fromEntries(metric
 export function summarize(report,readLock,readGenome){
  assert.equal(report.schema,'BFL-matched-fitness-ablation/1');
  const seeds=profiles[report.profile];assert.ok(seeds,'unsupported profile');
+ const policies=policiesFor(report.profile);
  assert.deepEqual(report.config,{seeds,generations:3,selectionPerSize:16,holdoutPerSize:32,policies,retainIncumbent:true});
  for(const [k,v] of Object.entries(pins))assert.deepEqual(report.source[k],v,k);
  assert.deepEqual(report.source.caps,caps);
@@ -56,23 +71,52 @@ export function summarize(report,readLock,readGenome){
     });
     return {id:f.id,bounds:f.bounds,checksumBits:f.checksumBits,validation:f.validation,holdoutByWidth:f.holdout.bySize,delta};
    });
-   return {policy:a.arm,attempts:a.attempts,history:a.history,finalists,meanDelta:widthMap((w,k)=>mean(finalists.map(f=>f.delta[w][k])))};
+   for(const x of a.attempts.filter(x=>x.operator==='pruning'&&x.proposal?.status==='proposed'))if(a.arm!=='random-type')assert.ok(x.proposal.homophonePartners>0,'directed proposal without collision');
+   return {policy:a.arm,attempts:a.attempts,history:a.history,finalists,diagnostics:proposalDiagnostics(a.attempts),meanDelta:widthMap((w,k)=>mean(finalists.map(f=>f.delta[w][k])))};
+
   });
-  return {seed:r.seed,selectionFixtureSha256:r.selectionFixtureSha256,holdoutFixtureSha256:r.holdoutFixtureSha256,uniqueEvaluations:r.uniqueEvaluations,frozen:r.frozen,arms,directedMinusRandom:widthMap((w,k)=>arms[1].meanDelta[w][k]-arms[0].meanDelta[w][k])};
+  const pair=(i,j)=>widthMap((w,k)=>arms[i].meanDelta[w][k]-arms[j].meanDelta[w][k]);
+  const contrasts={directedMinusRandom:pair(1,0),...(arms.length===3?{weightedMinusRandom:pair(2,0),weightedMinusDirected:pair(2,1)}:{})};
+  return {seed:r.seed,selectionFixtureSha256:r.selectionFixtureSha256,holdoutFixtureSha256:r.holdoutFixtureSha256,uniqueEvaluations:r.uniqueEvaluations,frozen:r.frozen,arms,contrasts,directedMinusRandom:contrasts.directedMinusRandom};
  });
  const attempts=rows.flatMap(r=>r.arms.flatMap(a=>a.attempts));
- return {schema:'BFL-directed-paired-summary/1',profile:report.profile,config:report.config,source:report.source,lockSha256,genomeSha256,metrics,unit:'raw score difference; multiply by 100 for percentage points',runs:rows,attemptCounts:Object.fromEntries(['qualified','duplicate','rejected'].map(s=>[s,attempts.filter(a=>a.status===s).length])),selectedSlots:rows.reduce((n,r)=>n+r.arms.reduce((s,a)=>s+a.finalists.length,0),0),meanDirectedMinusRandom:widthMap((w,k)=>mean(rows.map(r=>r.directedMinusRandom[w][k]))),limitations:'Each seed has equal weight; mean over actual locked slots (one or two), not padded or best-only. Descriptive proxy comparisons; no human outcomes or promotion.'};
+ const meanContrasts=Object.fromEntries(Object.keys(rows[0].contrasts).map(name=>[name,widthMap((w,k)=>mean(rows.map(r=>r.contrasts[name][w][k])))]));
+ const byPolicy=Object.fromEntries(policies.map(policy=>{
+  const arms=rows.map(r=>r.arms.find(a=>a.policy===policy));
+  return [policy,{...proposalDiagnostics(arms.flatMap(a=>a.attempts)),selectedSlots:arms.reduce((n,a)=>n+a.finalists.length,0),incumbentSlots:arms.reduce((n,a)=>n+a.finalists.filter(f=>f.id===pins.compactId).length,0),meanDelta:widthMap((w,k)=>mean(arms.map(a=>a.meanDelta[w][k])))}];
+ }));
+ return {schema:'BFL-directed-paired-summary/1',profile:report.profile,config:report.config,source:report.source,lockSha256,genomeSha256,metrics,unit:'raw score difference; multiply by 100 for percentage points',runs:rows,attemptCounts:Object.fromEntries(['qualified','duplicate','rejected'].map(s=>[s,attempts.filter(a=>a.status===s).length])),selectedSlots:rows.reduce((n,r)=>n+r.arms.reduce((s,a)=>s+a.finalists.length,0),0),byPolicy,meanContrasts,meanDirectedMinusRandom:meanContrasts.directedMinusRandom,limitations:'Each seed has equal weight; mean over actual locked slots (one or two), not padded or best-only. Descriptive proxy comparisons; no human outcomes or promotion.'};
 }
-export function renderChart(s){
+const contrastTitles={directedMinusRandom:'Directed minus random pruning',weightedMinusRandom:'Weighted minus random pruning',weightedMinusDirected:'Weighted minus directed pruning'};
+export function renderChart(s,contrast='directedMinusRandom'){
+ assert.ok(Object.hasOwn(contrastTitles,contrast)&&Object.hasOwn(s.meanContrasts,contrast));const title=contrastTitles[contrast];
  const names=['Coherence','Recall distinctiveness','Semantic distinctiveness','Homophone exposure'],keys=metrics.slice(0,4);
- const rows=[...s.runs.map(r=>({label:String(r.seed),d:r.directedMinusRandom})),{label:'Seed mean',d:s.meanDirectedMinusRandom}];
+ const rows=[...s.runs.map(r=>({label:String(r.seed),d:r.contrasts[contrast]})),{label:'Seed mean',d:s.meanContrasts[contrast]}];
  const height=167+rows.length*43;
  const t=(x,y,v,size=15,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+extra+'>'+v+'</text>';
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 '+height+'" width="1040" height="'+height+'" role="img" aria-labelledby="t d"><title id="t">Directed minus random pruning, paired by seed</title><desc id="d">Signed percentage-point differences between mean locked finalist scores. Each seed is shown separately. Lower homophone exposure is favorable.</desc><rect width="1040" height="'+height+'" fill="white"/><g font-family="Arial,Helvetica,sans-serif" fill="#172735">';
- svg+=t(24,35,'Directed minus random pruning',25,'font-weight="700"')+t(24,61,'Paired seed-level differences in percentage points; '+s.runs.length+' seeds',17);
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 '+height+'" width="1040" height="'+height+'" role="img" aria-labelledby="t d"><title id="t">'+title+', paired by seed</title><desc id="d">Signed percentage-point differences between mean locked finalist scores. Each seed is shown separately. Lower homophone exposure is favorable.</desc><rect width="1040" height="'+height+'" fill="white"/><g font-family="Arial,Helvetica,sans-serif" fill="#172735">';
+ svg+=t(24,35,title,25,'font-weight="700"')+t(24,61,'Paired seed-level differences in percentage points; '+s.runs.length+' seeds',17);
  for(let j=0;j<4;j++){let x=174+j*210;svg+=t(x+100,92,names[j],16,'font-weight="700" text-anchor="middle"')+t(x+50,115,'256 bits',14,'text-anchor="middle"')+t(x+150,115,'264 bits',14,'text-anchor="middle"');}
  for(const [i,r] of rows.entries()){const y=126+i*43;svg+=t(24,y+26,r.label,15,i===rows.length-1?'font-weight="700"':'');for(const [j,k] of keys.entries())for(const [wix,w] of widths.entries()){const v=r.d[w][k]*100,x=174+j*210+wix*100,rounded=Math.abs(v).toFixed(2),signed=rounded==='0.00'?'0.00':(v<0?'−':'+')+rounded,good=(j===3?-v:v)>0;svg+='<rect x="'+x+'" y="'+y+'" width="100" height="39" fill="'+(rounded==='0.00'?'#eeeeee':good?'#d5e5e9':'#f0e2d5')+'" stroke="white"/>'+t(x+50,y+25,signed,16,'font-weight="700" text-anchor="middle"');}}
  svg+=t(24,height-22,'Lower homophone exposure is favorable; higher other scores are favorable. Proxy data, not human recall.',15)+'</g></svg>\n';return svg;
+}
+// A stacked count chart is a part-to-whole view of each policy's pruning budget.
+// Keep no-target and distinct-target counts separate: they overlap outcome categories.
+export function renderProposalChart(s){
+ const names=Object.keys(s.byPolicy),colors=['#325b70','#a7bec9','#ddd1bf'];
+ const h=153+names.length*68;
+ const txt=(x,y,v,size=15,bold=false,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+(bold?'font-weight="700" ':'')+extra+'>'+v+'</text>';
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 '+h+'" width="1040" height="'+h+'" role="img" aria-labelledby="t d"><title id="t">Pruning proposal outcomes by policy</title><desc id="d">Qualified, duplicate and rejected pruning attempts; distinct proposed words and no-target attempts reported separately.</desc><rect width="1040" height="'+h+'" fill="white"/><g font-family="Arial,Helvetica,sans-serif" fill="#172735">';
+ svg+=txt(24,35,'Pruning proposal diversity and outcomes',25,true)+txt(24,60,s.runs.length+' matched seeds; rotation attempts excluded',17);
+ outcomes.forEach((status,i)=>{svg+='<rect x="'+(24+i*200)+'" y="77" width="20" height="20" fill="'+colors[i]+'" stroke="#325b70"/>'+txt(51+i*200,93,status,16,true);});
+ const max=Math.max(...names.map(name=>s.byPolicy[name].pruningAttempts));
+ names.forEach((name,i)=>{
+  const p=s.byPolicy[name],y=115+i*68;let x=245;
+  svg+=txt(24,y+23,name,16,true);
+  for(const [j,status] of outcomes.entries()){const count=p.pruningOutcomes[status],w=510*count/max;if(w){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="32" fill="'+colors[j]+'" stroke="white"/>'+txt(x+w/2,y+22,String(count),15,true,'text-anchor="middle" fill="'+(j===0?'white':'#172735')+'"');x+=w;}}
+  svg+=txt(245,y+51,'Q '+p.pruningOutcomes.qualified+'  /  D '+p.pruningOutcomes.duplicate+'  /  R '+p.pruningOutcomes.rejected+'  (n='+p.pruningAttempts+')',14)+txt(780,y+19,p.distinctTargets+' distinct word types',15,true)+txt(780,y+40,p.noTarget+' no-target attempts',14);
+ });
+ return svg+txt(24,h-16,'Outcomes partition attempts; word diversity counts are separate, not additional slices.',15)+'</g></svg>\n';
 }
 if(process.argv[1]&&new URL('file://'+process.argv[1]).href===import.meta.url){
  const [artifact,out]=process.argv.slice(2);assert.ok(artifact&&out,'Usage: summarize-directed-pruning.mjs ARTIFACT_DIR OUTPUT_DIR');
@@ -81,5 +125,7 @@ if(process.argv[1]&&new URL('file://'+process.argv[1]).href===import.meta.url){
  const s=summarize(report,seed=>readFileSync(join(artifact,'fitness-results','selection-'+seed+'.json')),id=>readFileSync(join(artifact,'fitness-results',id+'.genome.json')));
  s.reportSha256=hash(raw);
  mkdirSync(out,{recursive:true});writeFileSync(join(out,'paired-summary.json'),JSON.stringify(s,null,2)+'\n',{flag:'wx'});writeFileSync(join(out,'paired-summary.svg'),renderChart(s),{flag:'wx'});
- console.log(JSON.stringify({profile:s.profile,reportSha256:s.reportSha256,attemptCounts:s.attemptCounts,selectedSlots:s.selectedSlots,meanDirectedMinusRandom:s.meanDirectedMinusRandom},null,2));
+ for(const name of Object.keys(s.meanContrasts).filter(x=>x!=='directedMinusRandom'))writeFileSync(join(out,name+'.svg'),renderChart(s,name),{flag:'wx'});
+ writeFileSync(join(out,'proposal-outcomes.svg'),renderProposalChart(s),{flag:'wx'});
+ console.log(JSON.stringify({profile:s.profile,reportSha256:s.reportSha256,attemptCounts:s.attemptCounts,selectedSlots:s.selectedSlots,meanContrasts:s.meanContrasts,byPolicy:s.byPolicy},null,2));
 }

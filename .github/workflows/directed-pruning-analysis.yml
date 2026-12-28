@@ -6,12 +6,13 @@ on:
       - 'tests/mnemonic-directed-summary.test.mjs'
       - '.github/workflows/directed-pruning-analysis.yml'
       - 'docs/research-paper/directed-pruning-results-v1.json'
+      - 'docs/research-paper/directed-replication-results-v1.json'
   workflow_dispatch:
     inputs:
       run_id:
-        description: Completed directed-replication workflow run ID
+        description: Completed directed-replication or weighted-pruning workflow run ID
         required: true
-        default: '52221391881'
+        default: '52222392595'
         type: string
 permissions:
   contents: read
@@ -34,6 +35,16 @@ jobs:
         run: |
           echo '569ff6a5f60378dc18724481a246342200f851a4838b4cbc594549dbf30bbdbb  pilot-artifact/fitness-results/report.json' | sha256sum --check
           node experiments/mnemonic/summarize-directed-pruning.mjs pilot-artifact pilot-summary
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52221391881'
+          github-token: '${{ github.token }}'
+          path: replication-artifact
+      - name: Replay six-seed historical report and regression tests
+        run: |
+          echo 'ce23aa843f18a98e524d39084b39256796cd91dbf9e4447e16f410b19422b575  replication-artifact/fitness-results/report.json' | sha256sum --check
+          node experiments/mnemonic/summarize-directed-pruning.mjs replication-artifact replication-summary
           node --test tests/mnemonic-directed-summary.test.mjs
       - uses: actions/download-artifact@v4
         if: github.event_name == 'workflow_dispatch'
@@ -41,16 +52,17 @@ jobs:
           name: compact23-matched-fitness-ablation
           run-id: '${{ inputs.run_id }}'
           github-token: '${{ github.token }}'
-          path: replication-artifact
-      - name: Analyse completed replication
+          path: requested-artifact
+      - name: Analyse requested completed experiment
         if: github.event_name == 'workflow_dispatch'
         run: |
-          node experiments/mnemonic/summarize-directed-pruning.mjs replication-artifact replication-summary
-          node -e "if(require('./replication-summary/paired-summary.json').profile!=='directed-replication')process.exit(1)"
+          node experiments/mnemonic/summarize-directed-pruning.mjs requested-artifact requested-summary
+          node -e "if(!['directed-replication','weighted-pruning'].includes(require('./requested-summary/paired-summary.json').profile))process.exit(1)"
       - uses: actions/upload-artifact@v4
         with:
           name: directed-pruning-paired-summary
           path: |
             pilot-summary/
             replication-summary/
+            requested-summary/
           if-no-files-found: error
