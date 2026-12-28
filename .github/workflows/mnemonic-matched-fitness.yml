@@ -20,7 +20,7 @@ on:
       profile:
         description: Research budget
         type: choice
-        options: [smoke, extended, width-balanced, directed-pruning, directed-replication, weighted-pruning]
+        options: [smoke, extended, width-balanced, directed-pruning, directed-replication, weighted-pruning, semantic-floor]
         default: smoke
 permissions:
   contents: read
@@ -76,7 +76,7 @@ jobs:
           printf '%s\n' 'e266fd49b9ad950ba36190d06ec13a62c607e36890b08b5a700af2facdb53577  fitness-evidence/pronunciation.json' 'c74dee8a22a088143b5ef6b623a688e152b6f9c17c2fc06075266f8fd75ef435  fitness-evidence/semantic-embeddings.json' '02f55e5c7a4198bf8d10770102eb1478b5d80690f4c145b82a10b9d9e7d35a4a  fitness-evidence/vocabulary.txt' | sha256sum --check
       - name: Run fixed-budget matched search
         env:
-          PROFILE: ${{ inputs.profile || 'weighted-pruning' }}
+          PROFILE: ${{ inputs.profile || 'semantic-floor' }}
         run: node experiments/mnemonic/pilot-matched-fitness.mjs frozen-input fitness-evidence fitness-results "$PROFILE"
       - uses: actions/upload-artifact@v4
         if: always()
