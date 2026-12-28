@@ -110,3 +110,8 @@ The completed 126,000-trial clipped-model bounds calibration is documented in [t
 
 
 Research provenance is mandatory under [AGENTS.md](../../AGENTS.md). The [28 December prior-art search register](literature-review-2026-12-28.md) records the new related-work references, access limitations, excluded leads and proposed study improvements. The manuscript contains inline citations and corresponding numbered references.
+
+
+### Expanded prior-art search
+
+See [expanded literature review](literature-review-expanded-2026-12-28.md) and [machine-readable source register](literature-sources-expanded-2026-12-28.json). The new citations [27]–[58] cover direct historic patent and formal coding precedents, 2026 language encoders, negative recall findings, and study design. Native database exports were inaccessible; complete screening and formal patent clearance remain outstanding. Use the search completion protocol rather than declaring novelty or exhaustive coverage.

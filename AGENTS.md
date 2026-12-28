@@ -11,3 +11,8 @@
 ## Study safeguards
 
 Use only synthetic public fixtures; do not collect real secrets or commit participant data. Preserve frozen codec identities and historical results. Do not change preregistered outcomes, comparator arms, eligibility, exposure, allocation or stopping based on observed outcomes. Human research requires the study owner's approved protocol, consent and data-governance process.
+
+
+## Systematic prior-art review completion gate
+
+- For an exhaustive review request, use the [expanded search completion protocol](docs/research-paper/literature-review-expanded-2026-12-28.md). Preserve native database exports, exact query strings, date coverage, screening/exclusion decisions, deduplication, backward/forward citation trails, full-text access status and unresolved database/patent coverage. Rank-limited web search is only scoping; never describe it as exhaustive or invent PRISMA counts. Independent screening and primary-source review must be documented before asserting completeness. Separate technical overlap from legal patent claim scope and freedom to operate.
