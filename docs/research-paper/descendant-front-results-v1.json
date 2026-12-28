@@ -1,0 +1,122 @@
+{
+  "schema": "BFL-descendant-front-results/1",
+  "source": {
+    "runId": 52402673277,
+    "artifactId": 18095296403,
+    "archiveSha256": "915753f84710d268c793077d63114169a267ea4095f0da0b570bdf6af1babb16",
+    "reportSha256": "c44a771260541d5a1f06f27d3ee54b7ab50a625d15a96763e98e1e03cc274dd5"
+  },
+  "lockSha256": {
+    "1296448257": "ba291ad9dfc334034fa5e3848031f6b6ca6842fb7e88c61797bb9df58acf5b40",
+    "1296448258": "b050f9601269a582522cecf0d09c57feebd2815ec2fc10f5141be94132a94c37",
+    "1296448259": "7974e2a73dba18a4afb82d0986fa2ce4571fc407a1b4c12a9bc84b3cf25712b2",
+    "1296448260": "f5f1fac131fa4123fed05731667a466b29c8db3a63fbc0f88029f350d5074f8d"
+  },
+  "counts": {
+    "qualified": 96,
+    "duplicate": 0,
+    "rejected": 0,
+    "slots": 32,
+    "uniqueFinalists": 17,
+    "uniqueSeedEvaluations": 39,
+    "uniqueHeldoutObservations": 2176
+  },
+  "columns": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness"
+  ],
+  "policies": [
+    {
+      "id": "local-random",
+      "widths": [
+        {
+          "bits": 256,
+          "distance": [
+            0.5554517663043479,
+            0.5473845108695652
+          ],
+          "paired": [
+            0,
+            0,
+            -0.03226902173913093,
+            0
+          ],
+          "qualityDelta": [
+            -0.00025980741605420576,
+            0.000764266304347852,
+            0.0001678861519151878
+          ]
+        },
+        {
+          "bits": 264,
+          "distance": [
+            0.5559895833333335,
+            0.5479329427083333
+          ],
+          "paired": [
+            0,
+            0,
+            -0.03222656250000078,
+            0
+          ],
+          "qualityDelta": [
+            -0.0002531788332630902,
+            0.0005696614583333426,
+            0.00017844399347615586
+          ]
+        }
+      ],
+      "transfer": [
+        0.0008987205615940547,
+        -0.0006404268568839383
+      ]
+    },
+    {
+      "id": "local-semantic",
+      "widths": [
+        {
+          "bits": 256,
+          "distance": [
+            0.7410835597826088,
+            0.5473845108695652
+          ],
+          "paired": [
+            0,
+            -0.3862092391304349,
+            -0.38858695652173936,
+            0
+          ],
+          "qualityDelta": [
+            0.00034123757461078374,
+            -0.001358695652173808,
+            0.0011382515501573917
+          ]
+        },
+        {
+          "bits": 264,
+          "distance": [
+            0.7444661458333333,
+            0.5479329427083333
+          ],
+          "paired": [
+            0,
+            -0.3919270833333335,
+            -0.39420572916666696,
+            0
+          ],
+          "qualityDelta": [
+            -0.0003642082954166126,
+            0.00048828125,
+            -0.0008116740001257935
+          ]
+        }
+      ],
+      "transfer": [
+        -0.0008810292119565549,
+        -0.0003502887228259838
+      ]
+    }
+  ],
+  "limitations": "Four fresh public seeds; every front full, no incumbent slots. Distinct observations all change. Equal-seed means and paired quality proxy differences, no human-memory or compatibility inference."
+}
