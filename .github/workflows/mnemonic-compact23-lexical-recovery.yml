@@ -1,0 +1,35 @@
+name: Compact23 lexical recovery smoke
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/compact23-lexical-*.mjs'
+      - 'experiments/mnemonic/payload-unique-word-layout.mjs'
+      - 'tests/mnemonic-compact23-lexical-recovery.test.mjs'
+      - '.github/workflows/mnemonic-compact23-lexical-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-compact23-lexical-recovery.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/compact23-lexical-smoke.mjs frozen-input > lexical-smoke.json
+      - run: cat lexical-smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compact23-lexical-smoke
+          path: lexical-smoke.json
+          if-no-files-found: error
