@@ -27,6 +27,7 @@ on:
       - 'docs/research-paper/figures/glimmerfable-width-balanced-deltas.svg'
       - 'docs/research-paper/fixed-panel-risk-accounting-results-v1.json'
       - 'docs/research-paper/width-balanced-results-v1.json'
+      - 'docs/research-paper/figures/glimmerfable-local-semantic-pruning.svg'
       - 'docs/research-paper/manuscript.md'
       - '.github/workflows/research-quantitative-charts.yml'
   workflow_dispatch:
@@ -61,7 +62,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('docs/research-paper')
           manuscript = (root / 'manuscript.md').read_text()
-          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg'):
+          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg'):
               assert ET.parse(root / 'figures' / name).getroot().tag == '{http://www.w3.org/2000/svg}svg'
               assert '(figures/' + name + ')' in manuscript
           PY
