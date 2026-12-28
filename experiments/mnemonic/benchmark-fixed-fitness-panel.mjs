@@ -11,7 +11,8 @@ import {validateLexicalEvidence,lexicalConfusions,scoreRecallDistinctiveness} fr
 import {validateSemanticEmbeddings} from './semantic-quality-features.mjs';
 import {createSemanticDistinctivenessScorer} from './semantic-distinctiveness.mjs';
 import {panelFixtures,pairedSummary,METRICS} from './fixed-fitness-panel.mjs';
-const [frozen,extended,out]=process.argv.slice(2);assert.ok(frozen&&extended&&out,'Usage: benchmark-fixed-fitness-panel.mjs FROZEN EXTENDED OUT');
+import {pairedRiskDifferences,RISK_KEYS} from './recall-risk-attribution.mjs';
+const [frozen,extended,out,originalPanel]=process.argv.slice(2);assert.ok(frozen&&extended&&out,'Usage: benchmark-fixed-fitness-panel.mjs FROZEN EXTENDED OUT [ORIGINAL_PANEL_DIR]');
 const sha=b=>createHash('sha256').update(b).digest('hex');
 function checked(path,digest){const b=readFileSync(path);assert.equal(sha(b),digest,'Pinned file mismatch: '+path);return b;}
 const ledgerBytes=readFileSync(new URL('../../docs/research-paper/matched-fitness-extended-results-v1.json',import.meta.url));
@@ -56,7 +57,9 @@ assert.equal(new Set(panel.map(x=>x.id)).size,10);
 mkdirSync(out,{recursive:true});
 const lock={schema:'BFL-fixed-panel-lock/1',ledgerSha256:sha(ledgerBytes),fixtureDigest,fixturesPerSize:32,models:panel.map(({id,family,role})=>({id,family,role}))};
 writeFileSync(join(out,'panel-lock.json'),JSON.stringify(lock,null,2)+'\n',{flag:'wx'});
-const results=[];
+const results=[],riskRows=[];
+const original=originalPanel?JSON.parse(checked(join(originalPanel,'report.json'),'e8b9be9898cae583a80d21e06471dda9220bca7d419f336d3a727449592c4bc6')):null;
+if(original){assert.deepEqual(JSON.parse(checked(join(originalPanel,'panel-lock.json'),'1653d5e3d94a81774719f2a32c84a3c9e9271cca609a33f1c4a148f47877ef97')),lock);assert.deepEqual(original.lock,lock);}
 for(const row of panel){
  const c=compileGenome(row.genome);assert.equal(c.id,row.id);
  const cert=verifyConstruction(row.genome);assert.equal(cert.status,'construction-verified');assert.equal(cert.checksumBits,32);
@@ -64,16 +67,29 @@ for(const row of panel){
  const gate=validateCandidate(row.genome,{fixtures:syntheticFixtures(0)});
  assert.equal(gate.status,'tested');assert.equal(gate.mutationAccepts,0);
  const confusions=lexicalConfusions(lexical,row.genome),semanticScorer=createSemanticDistinctivenessScorer(row.genome,semantic);
+ const risks=[];
  const scores=fixtures.map(({bytes,index,payload})=>{
   const encoded=c.run('encode',[payload]).value;assert.equal(encoded.tag,'some');
   const back=c.run('decode',[encoded.value]).value;assert.equal(back.tag,'some');assert.equal(back.value,payload);
-  const p=scoreRecallDistinctiveness(lexical,encoded.value,confusions.confusable),s=semanticScorer.score(encoded.value);
+  const {riskAttribution,...p}=scoreRecallDistinctiveness(lexical,encoded.value,confusions.confusable,{includeRiskAttribution:Boolean(original)}),s=semanticScorer.score(encoded.value);
+  if(original)risks.push({bytes,fixture:bytes+':'+index,tokens:riskAttribution.tokens,masks:riskAttribution.masks});
   const words=encoded.value.trim().split(/\s+/).length;
   assert.ok(words<=cert.sizes.find(x=>x.size===bytes).maxWords);
   return {bytes,fixture:bytes+':'+index,words,coherent:scoreStory(model,encoded.value).coherent,...p,...s};
  });
  results.push({id:row.id,family:row.family,role:row.role,bounds:cert.sizes.map(({size,maxWords})=>({size,maxWords})),checksumBits:32,validation:{tests:gate.tests,mutations:gate.mutations,mutationAccepts:gate.mutationAccepts},scores});
+ if(original)riskRows.push({id:row.id,family:row.family,role:row.role,risks});
  console.log('Scored '+row.id+' ('+scores.length+' public fixtures)');
 }
 const report={schema:'BFL-fixed-fitness-panel/1',lock,models:results.map(row=>({...row,vsCompact23:pairedSummary(results[0].scores,row.scores),vsControl24:pairedSummary(results[1].scores,row.scores)})),limitations:'Fixed public panel, descriptive paired proxy differences only. No winner selection, human recall measurement, model promotion or private test set.'};
+if(original){
+ assert.deepEqual(report,original,'Existing fixed-panel scores changed during diagnostic replay');
+ const diagnostic={schema:'BFL-fixed-panel-recall-risk-attribution/1',source:{runId:52218196032,artifactId:18019950091,reportSha256:'e8b9be9898cae583a80d21e06471dda9220bca7d419f336d3a727449592c4bc6',lock},riskKeys:RISK_KEYS,models:riskRows.map(row=>{
+  const byWidth=pairedRiskDifferences(riskRows[0].risks,row.risks);
+  const originalRow=original.models.find(m=>m.id===row.id);
+  for(const bytes of [32,33])assert.ok(Math.abs(byWidth[bytes].deltaRecallDistinctiveness-originalRow.vsCompact23[bytes].recallDistinctiveness.meanDelta)<1e-10);
+  return {...row,vsCompact23:byWidth};
+ }),limitations:'Equal allocation of overlapping flags is exact accounting of the existing proxy only, not causal memory-error attribution. No candidate selection or changed scoring.'};
+ writeFileSync(join(out,'risk-attribution.json'),JSON.stringify(diagnostic,null,2)+'\n',{flag:'wx'});
+}
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});

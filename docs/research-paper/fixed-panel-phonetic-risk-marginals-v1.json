@@ -1,0 +1,52 @@
+{
+  "schema": "BFL-fixed-panel-phonetic-risk-marginals/1",
+  "source": {
+    "runId": 52218196032,
+    "artifactId": 18019950091,
+    "archiveSha256": "4c5a156806e9146ca9f739a0c5f60a628d1e3d4023311a32e257638de5abefef",
+    "reportSha256": "e8b9be9898cae583a80d21e06471dda9220bca7d419f336d3a727449592c4bc6"
+  },
+  "method": "Local Python statistics.mean over existing per-story rows, 32 per width for Compact23, 256 per width for eight equally weighted finalists. No independent model replication implied.",
+  "columns": [
+    "recallDistinctiveness",
+    "withinStoryNearPhoneFraction",
+    "crossClauseRepeatFraction",
+    "vocabularyHomophoneFraction",
+    "pronunciationCoverage"
+  ],
+  "bySize": {
+    "32": {
+      "compact23": [
+        0.9103260869565217,
+        0.01358695652173913,
+        0.005434782608695652,
+        0.07608695652173914,
+        1
+      ],
+      "finalists": [
+        0.9281589673913043,
+        0.009510869565217392,
+        0.0016983695652173913,
+        0.06317934782608696,
+        1
+      ]
+    },
+    "33": {
+      "compact23": [
+        0.9466145833333334,
+        0.005208333333333333,
+        0,
+        0.049479166666666664,
+        1
+      ],
+      "finalists": [
+        0.9329427083333334,
+        0.0087890625,
+        0.001953125,
+        0.05859375,
+        1
+      ]
+    }
+  },
+  "limitations": "Overlapping marginal flags cannot be summed or used to infer exact intersection counts. Reused public stimuli and related codebooks; no causal or human error interpretation."
+}
