@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/compact23-paraphrase-bank.mjs'
+      - 'experiments/mnemonic/audit-reviewed-paraphrases.mjs'
+      - 'tests/mnemonic-reviewed-paraphrase-audit.test.mjs'
       - 'tests/mnemonic-compact23-paraphrase-bank.test.mjs'
       - 'experiments/mnemonic/compact23-recall.mjs'
       - '.github/workflows/mnemonic-paraphrase-bank.yml'
@@ -19,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/mnemonic-compact23-paraphrase-bank.test.mjs tests/mnemonic-semantic-distinctiveness.test.mjs
+      - run: node --test tests/mnemonic-compact23-paraphrase-bank.test.mjs tests/mnemonic-semantic-distinctiveness.test.mjs tests/mnemonic-reviewed-paraphrase-audit.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
@@ -27,6 +29,7 @@ jobs:
           run-id: '51981473040'
           github-token: '${{ github.token }}'
       - run: node experiments/mnemonic/compact23-paraphrase-bank.mjs frozen-input > paraphrase-bank.json
+      - run: echo 'ebdc4d78c1cd2eddc8be15e52eaa581b752437660c3b3b872e2b35601482b13c  paraphrase-bank.json' | sha256sum --check
       - uses: actions/upload-artifact@v4
         with:
           name: bytefables-paraphrase-bank

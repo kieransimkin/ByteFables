@@ -1,0 +1,86 @@
+{
+  "schema": "BFL-semantic-distinctiveness-selected-results/1",
+  "status": "digest-verified finite synthetic screen",
+  "source": {
+    "runId": 52210374210,
+    "head": "28f4ca820dbb6266a7b779740276691523e6fa33",
+    "artifactId": 18016550723,
+    "archiveSha256": "eb19572128a7172fd406b38db33a1e0298ccf7fede6d46807c520bd63c618eb4",
+    "reportSha256": "3fd7eda3e49ce97116cee6e811e0b8afb7263359224fe6265348cb896acbaa17",
+    "embeddingSha256": "c4b5d0a316fcad4a8bf973e8d929ecfd21c31b20636ad5affedd7ddcac0ca1fb"
+  },
+  "fixtureSeed": 1396984147,
+  "fixturesPerFounder": 16,
+  "qualityStoriesPerFounder": 8,
+  "rows": [
+    {
+      "id": "absurd-global-direct",
+      "genomeId": "00800c1d9e40d78ce0a43e05c607ed77c08134bfd4b18fc588e8482da94aaa0a",
+      "construction": "construction-verified",
+      "words32": 41,
+      "words33": 42,
+      "coherent": 0.8814306958492446,
+      "semanticDistinctiveness": 0.5704887923700603,
+      "semanticTokenCoverage": 1,
+      "completeSlotCoverage": 1,
+      "alternativeCoverage": 1,
+      "meanNearestSimilarity": 0.4295112076299397,
+      "highSimilarityFraction": 0.012195121951219513,
+      "fixedSlotFraction": 0,
+      "unparsedFraction": 0
+    },
+    {
+      "id": "dense-absurd-triples",
+      "genomeId": "78e84be51f6f57da2ace9bad854b12561810ad62550c9c13529375d111424da6",
+      "construction": "construction-verified",
+      "words32": 39,
+      "words33": 39,
+      "coherent": 0.8385700059766121,
+      "semanticDistinctiveness": 0.4858645453989654,
+      "semanticTokenCoverage": 0.9676816239316239,
+      "completeSlotCoverage": 0.3333333333333333,
+      "alternativeCoverage": 0.977254575765185,
+      "meanNearestSimilarity": 0.4899327621242247,
+      "highSimilarityFraction": 0.025641025641025637,
+      "fixedSlotFraction": 0,
+      "unparsedFraction": 0
+    },
+    {
+      "id": "reviewed-absurd-flexible",
+      "genomeId": "9bf6805547c8695a0bcc071095d48f29a2c64b115be5621e7055b9417802a79b",
+      "construction": "construction-verified",
+      "words32": 35,
+      "words33": 36,
+      "coherent": 0.845626461902254,
+      "semanticDistinctiveness": 0.5119658703871828,
+      "semanticTokenCoverage": 0.981926406926407,
+      "completeSlotCoverage": 0.2758567821067821,
+      "alternativeCoverage": 0.979932528421416,
+      "meanNearestSimilarity": 0.4709623142132704,
+      "highSimilarityFraction": 0.021861471861471863,
+      "fixedSlotFraction": 0,
+      "unparsedFraction": 0
+    }
+  ],
+  "bank": {
+    "runId": 52210374377,
+    "artifactId": 18016805077,
+    "archiveSha256": "5e280f1fe0a271462b9b3789faa5e261cca8f268fd4b8b8aea5418bbc4c870b3",
+    "fileSha256": "ebdc4d78c1cd2eddc8be15e52eaa581b752437660c3b3b872e2b35601482b13c",
+    "groups": 32,
+    "screen": 8,
+    "holdout": 24,
+    "duplicateAttempts": 0,
+    "sourceTexts": 128,
+    "sampledClauseWidths": {
+      "compact23": {
+        "2": 28,
+        "3": 4
+      },
+      "control24": {
+        "2": 32
+      }
+    }
+  },
+  "limitations": "Measured synthetic founder screen and bank census only; no causal fitness effect, human recall, or model performance claim."
+}
