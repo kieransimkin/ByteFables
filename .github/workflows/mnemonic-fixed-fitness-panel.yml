@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/fixed-fitness-panel.mjs'
+      - 'experiments/mnemonic/lexical-fitness.mjs'
+      - 'experiments/mnemonic/recall-risk-attribution.mjs'
+      - 'tests/mnemonic-recall-risk-attribution.test.mjs'
       - 'experiments/mnemonic/benchmark-fixed-fitness-panel.mjs'
       - 'tests/mnemonic-fixed-fitness-panel.test.mjs'
       - 'docs/research-paper/matched-fitness-extended-results-v1.json'
@@ -20,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/mnemonic-fixed-fitness-panel.test.mjs
+      - run: node --test tests/mnemonic-fixed-fitness-panel.test.mjs tests/mnemonic-recall-distinctiveness.test.mjs tests/mnemonic-recall-risk-attribution.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
@@ -33,7 +36,13 @@ jobs:
           path: extended-input
           run-id: '52217309784'
           github-token: '${{ github.token }}'
-      - run: node experiments/mnemonic/benchmark-fixed-fitness-panel.mjs frozen-input extended-input panel-results
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-fixed-candidate-panel
+          path: original-panel
+          run-id: '52218196032'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/benchmark-fixed-fitness-panel.mjs frozen-input extended-input panel-results original-panel
       - uses: actions/upload-artifact@v4
         if: always()
         with:

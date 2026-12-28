@@ -651,6 +651,16 @@ The [fixed-panel results ledger](fixed-fitness-panel-results-v1.json) records th
 
 **Figure R13.** Verified fixed-panel results, source and denominators above. The new width-balanced experiment compares identical combined-objective searches using either the mean or minimum of two baseline-relative width-specific deltas as each objective. Both arms start from NubFable Compact23 and retain the same construction, checksum and exact word-ceiling gates. Use two fresh seeds, three generations, two proposals per generation per arm, 16 selection and 32 held-out public payloads per width. Lock candidate identities before holdout scoring. Retain raw and transformed selection scores and report every survivor by width. Minimum-delta optimization discourages sacrificing one width but does not guarantee nonnegative held-out deltas or improved human recall. The fixed-panel results motivate the method; they do not enter the new selection or evaluation fixtures [69]. See the [updated specification](../specs/mnemonic-matched-fitness-v1.md). Results pending.
 
+### Accounting for GlimmerFable's width-specific phonetic penalty
+
+A local replay of the [original fixed-panel report](fixed-panel-phonetic-risk-marginals-v1.json) (archive and report SHA-256 verified) shows vocabulary-homophone exposure averaging 7.61% in frozen NubFable Compact23 and 6.32% across the eight finalists at 256 bits; at 264 bits it is 4.95% and 5.86%, respectively. Within-story near-phone exposure at 264 bits rises from 0.52% to 0.88%, and cross-clause repeat exposure from zero to 0.20%. Pronunciation coverage is complete in these finite stimuli. The flags can overlap, so these marginal rates do not add to the recall-distinctiveness penalty.
+
+![Figure R14. One flagged word occurrence with two overlapping flags contributes one penalty unit, divided equally for accounting.](figures/recall-risk-accounting.svg)
+
+**Figure R14.** Illustrative accounting, not measured memory errors.
+
+The existing predicate (see [recall-distinctiveness specification](../specs/mnemonic-recall-distinctiveness-v1.md), sources [16,31]) rejects credit for any occurrence with at least one of four flags. An optional diagnostic now counts all sixteen mutually exclusive bitmasks, preserving the exact union and all intersections. For accounting only, split each flagged occurrence equally among its active flags; the allocated fractions sum to the original penalty. Average fractions per story, not per token across stories, consistent with the existing objective. Replay the locked panel, demand exact agreement with the original report, and publish size-specific paired allocations and mask counts separately. This is arithmetic over an existing proxy, not a new psychological model, causal attribution or a new objective. No selection or tuning on the fixed panel. Diagnostic CI results pending.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

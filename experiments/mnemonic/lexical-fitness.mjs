@@ -1,4 +1,5 @@
 // Direct evidence objectives, distinct from learned ordinal quality.
+import {summarizeRiskMasks} from './recall-risk-attribution.mjs';
 // Values are explicit heuristic indices, not measured recall probabilities.
 export const LEXICAL_OBJECTIVES=Object.freeze(['familiarity','sensory','phonetic','recallDistinctiveness']);
 const validated=new WeakSet(),clamp=x=>Math.max(0,Math.min(1,x));
@@ -64,7 +65,7 @@ function nearPhones(a,b){
  }
  return true;
 }
-export function scoreRecallDistinctiveness(table,text,confusable=new Set()){
+export function scoreRecallDistinctiveness(table,text,confusable=new Set(),{includeRiskAttribution=false}={}){
  validateLexicalEvidence(table);
  const rows=text.split('.').flatMap((s,clause)=>tokens(s).map(word=>({word,clause,
   phones:(get(table,word)?.phones??[]).map(p=>p.split(' '))})));
@@ -86,7 +87,14 @@ export function scoreRecallDistinctiveness(table,text,confusable=new Set()){
  }
  const n=rows.length;
  const clear=rows.filter((r,i)=>r.phones.length&&!near.has(i)&&!repeated.has(i)&&!global.has(i)).length;
- return {recallDistinctiveness:clear/n,pronunciationCoverage:covered/n,
+ const result={recallDistinctiveness:clear/n,pronunciationCoverage:covered/n,
   withinStoryNearPhoneFraction:near.size/n,crossClauseRepeatFraction:repeated.size/n,
   vocabularyHomophoneFraction:global.size/n};
+ if(includeRiskAttribution){
+  const masks=Array(16).fill(0);
+  rows.forEach((r,i)=>{masks[Number(!r.phones.length)|Number(near.has(i))*2|Number(repeated.has(i))*4|Number(global.has(i))*8]++;});
+  result.riskAttribution=summarizeRiskMasks(masks);
+  if(masks[0]!==clear)throw Error('Risk mask disagrees with existing clear-token predicate');
+ }
+ return result;
 }
