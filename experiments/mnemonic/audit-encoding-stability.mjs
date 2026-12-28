@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {compileGenome} from './functional-genome.mjs';
 import {makePublicFixtures} from './matched-fitness-search.mjs';
 import {summarize} from './summarize-directed-pruning.mjs';
-import {compareEncodings,summarizeMapping} from './encoding-stability.mjs';
+import {compareEncodings,summarizeMapping,decomposeMapping,aggregateMapping} from './encoding-stability.mjs';
 const [frozen,input,out,expectedReportSha]=process.argv.slice(2);
 assert.ok(frozen&&input&&out&&/^[0-9a-f]{64}$/.test(expectedReportSha??''),'Usage: audit-encoding-stability.mjs FROZEN ARTIFACT OUT REPORT_SHA256');
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -36,11 +36,12 @@ const runs=report.runs.map(run=>{
    }
    return cache.get(f.id);
   });
-  return {policy:arm.arm,finalists:finalists.map(f=>f.id),meanByWidth:Object.fromEntries(widths.map(w=>[w,Object.fromEntries(keys.map(k=>[k,mean(finalists.map(f=>f.byWidth[w][k]))]))]))};
+  return {policy:arm.arm,finalists:finalists.map(f=>f.id),decomposition:Object.fromEntries(widths.map(w=>[w,decomposeMapping(finalists,baseline.id,w)])),meanByWidth:Object.fromEntries(widths.map(w=>[w,Object.fromEntries(keys.map(k=>[k,mean(finalists.map(f=>f.byWidth[w][k]))]))]))};
  });
  return {seed:run.seed,holdoutFixtureSha256:run.holdoutFixtureSha256,arms,genomes:[...cache.values()]};
 });
 const byPolicy=Object.fromEntries(report.config.policies.map(policy=>[policy,Object.fromEntries(widths.map(w=>[w,Object.fromEntries(keys.map(k=>[k,mean(runs.map(r=>r.arms.find(a=>a.policy===policy).meanByWidth[w][k]))]))]))]));
-const result={schema:'BFL-encoding-stability-audit/1',profile:report.profile,reportSha256:hash(raw),lockSha256:summary.lockSha256,genomeSha256:summary.genomeSha256,fixturesPerWidth:report.config.holdoutPerSize,runs,byPolicy,limitations:'Same-payload frozen-versus-finalist output comparison. Exact string change and whitespace-token edit distance, not cross-codec decoding compatibility or semantic equivalence. Mean actual locked slots per seed then equally weighted seeds. Incumbent slots contribute zero change. No new fixtures, ranking or model promotion.'};
+const decompositionByPolicy=Object.fromEntries(report.config.policies.map(policy=>[policy,Object.fromEntries(widths.map(w=>[w,aggregateMapping(runs.map(r=>r.arms.find(a=>a.policy===policy).decomposition[w]))]))]));
+const result={schema:'BFL-encoding-stability-audit/1',profile:report.profile,reportSha256:hash(raw),lockSha256:summary.lockSha256,genomeSha256:summary.genomeSha256,fixturesPerWidth:report.config.holdoutPerSize,runs,byPolicy,decompositionByPolicy,limitations:'Same-payload frozen-versus-finalist output comparison. Exact string change and whitespace-token edit distance, not cross-codec decoding compatibility or semantic equivalence. Mean actual locked slots per seed then equally weighted seeds. Incumbent slots contribute zero change; conditional summaries exclude incumbents and omit seeds with empty denominators, which are counted explicitly. No new fixtures, ranking or model promotion.'};
 mkdirSync(out,{recursive:true});writeFileSync(join(out,'encoding-stability.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({profile:result.profile,byPolicy},null,2));
