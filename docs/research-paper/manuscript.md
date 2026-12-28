@@ -544,3 +544,21 @@ The 1,000-replication design-envelope workflow completed successfully (run 52011
 For comparison, the 12-story/6-per-person design had 74.4% MCAR interior power and 4.4% boundary false declaration; the 16-story/8-per-person design had 83.9% MCAR power and 4.5% boundary false declaration. These estimates do not choose a design. The first grid point meeting the point-estimate type-I and power targets was 80 cohorts for 8×8 MCAR, 48 for 8×8 codec-MAR, and 48 for 16×8 MCAR; none of the tested sizes met both point criteria under equal or differential failure-dependent MNAR.
 
 The differential-MNAR failure became more pronounced as cohort count increased: for the 8×8 design, false non-inferiority rose from 81.0% at 24 cohorts to 89.4% at 32, 97.6% at 48 and 99.9% at 96. This is the central warning from the envelope: increasing sample size reduces random error but does not correct selection bias, and can make a biased conclusion appear more certain. The full margin/design/mechanism grid and Monte Carlo intervals are in the [sample-size envelope protocol](../specs/memorable-mnemonic-compact23-sample-size-envelope-v1.md) and its workflow artifact. This remains synthetic design evidence, not human recall evidence.
+
+
+### Completed high-precision all-assigned MI calibration
+
+All six cells completed in [run 52189346555](https://github.com/kieransimkin/ByteFables/actions/runs/52189346555) at commit `4c686efc390154252b58d2209c618d05e214ac2a`. The [collector run 52190103886](https://github.com/kieransimkin/ByteFables/actions/runs/52190103886) verified all six original ZIPs and regenerated the summary. The compact [result ledger](compact23-mi-precision-results-v1.json) records selected event counts and original receipts. Each rate has denominator 1,000; there are 60,000 generated datasets across six cells, five missingness mechanisms and two truth conditions. Oracle and zero-shift estimates share datasets.
+
+| Cohorts | Margin (pp) | MCAR boundary false NI | Codec-MAR boundary false NI | MCAR interior declaration | Codec-MAR interior declaration | Differential MNAR boundary zero-shift | Differential MNAR boundary oracle |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 48 | 5 | 2.9% | 2.5% | 27.2% | 23.7% | 94.8% | 1.4% |
+| 48 | 10 | 3.7% | 3.2% | 74% | 70.9% | 96.7% | 2.2% |
+| 48 | 15 | 3.8% | 3.4% | 97.4% | 97.7% | 97.9% | 3% |
+| 96 | 5 | 2.4% | 2.3% | 49.4% | 45.2% | 100% | 1.3% |
+| 96 | 10 | 3.5% | 3.3% | 96.4% | 95.1% | 100% | 1.3% |
+| 96 | 15 | 4.6% | 3% | 99.9% | 100% | 99.8% | 2.9% |
+
+The zero-shift differential-MNAR model produces 94.8–100% false non-inferiority at the boundary, worsening with cohort count in every tested margin. Its oracle diagnostic reduces false declarations to 1.3–3.0%, but requires latent simulator information, not a real-world correction. Equal failure-dependent MNAR at 96 cohorts and a 15-point margin has 7.2% boundary false declarations (pointwise Wilson interval excludes 5%), so even equal selection warrants scrutiny. MCAR and codec-dependent MAR show conservative point estimates in all cells (2.3–4.6% combined). At 10 points, the all-assigned interior declaration rises from 74.0% to 96.4% under MCAR and 70.9% to 95.1% under codec-MAR as planned participants rise from 384 to 768. Interior truth varies by margin, so comparisons across margins are not fixed-alternative power comparisons.
+
+These results support evaluating predeclared missing-outcome sensitivity regions and assumption-free worst-case bounds rather than simply adding participants. Do not call the misspecified MNAR interior declaration rate valid power. No empirical recall claim, selected margin, sample-size recommendation, or recruitment authorization follows. Preserve the original archive durably; the collector artifact is time-limited.

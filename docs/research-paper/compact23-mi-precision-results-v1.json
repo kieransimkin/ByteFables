@@ -1,0 +1,290 @@
+{
+  "schema": "BFL-compact23-mi-precision-result-ledger/1",
+  "status": "completed-synthetic-conditional-evidence",
+  "source": {
+    "runId": 52189346555,
+    "headSha": "4c686efc390154252b58d2209c618d05e214ac2a",
+    "collectorRunId": 52190103886,
+    "collectorArtifactId": 18007917561,
+    "collectorArtifactDigest": "sha256:d6012a17c6595caf30c3d4cf6c1354df8f62fbeaeaa89823def6a4862a6f370a",
+    "innerArchiveDigest": "sha256:d35d6bf699e2f00c07b51b57722e7fbec764cc454bcec51210b0740c9f424581"
+  },
+  "settings": {
+    "replicationsPerTruthCondition": 1000,
+    "imputations": 30,
+    "alpha": 0.05,
+    "interiorTruth": "-margin/2",
+    "boundaryTruth": "-margin",
+    "estimand": "all-assigned MI sensitivity"
+  },
+  "cells": [
+    {
+      "cohorts": 48,
+      "participants": 384,
+      "margin": 0.05,
+      "artifactId": 18007448808,
+      "artifactDigest": "sha256:c4bf64294b17069c001a9e98c3eb01b2b170a7263c8ce3373b019bcec8d7d875",
+      "scenarios": {
+        "codec-dependent-mar": {
+          "boundaryZeroShiftDeclarations": 25,
+          "interiorZeroShiftDeclarations": 237,
+          "interiorZeroShiftGeneratingCoverage": 978,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "differential-outcome-mnar": {
+          "boundaryZeroShiftDeclarations": 948,
+          "interiorZeroShiftDeclarations": 998,
+          "interiorZeroShiftGeneratingCoverage": 50,
+          "boundaryOracleDeclarations": 14,
+          "interiorOracleDeclarations": 174
+        },
+        "low-ability-attrition-mnar": {
+          "boundaryZeroShiftDeclarations": 38,
+          "interiorZeroShiftDeclarations": 318,
+          "interiorZeroShiftGeneratingCoverage": 961,
+          "boundaryOracleDeclarations": 38,
+          "interiorOracleDeclarations": 312
+        },
+        "mcar": {
+          "boundaryZeroShiftDeclarations": 29,
+          "interiorZeroShiftDeclarations": 272,
+          "interiorZeroShiftGeneratingCoverage": 977,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "outcome-dependent-mnar": {
+          "boundaryZeroShiftDeclarations": 42,
+          "interiorZeroShiftDeclarations": 239,
+          "interiorZeroShiftGeneratingCoverage": 976,
+          "boundaryOracleDeclarations": 37,
+          "interiorOracleDeclarations": 218
+        }
+      }
+    },
+    {
+      "cohorts": 48,
+      "participants": 384,
+      "margin": 0.1,
+      "artifactId": 18007367943,
+      "artifactDigest": "sha256:20f6c86fb5a268beb8e9c8e2bc2fc65b9d6d1a0f87ac08c1962b830a96c5d2cb",
+      "scenarios": {
+        "codec-dependent-mar": {
+          "boundaryZeroShiftDeclarations": 32,
+          "interiorZeroShiftDeclarations": 709,
+          "interiorZeroShiftGeneratingCoverage": 977,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "differential-outcome-mnar": {
+          "boundaryZeroShiftDeclarations": 967,
+          "interiorZeroShiftDeclarations": 1000,
+          "interiorZeroShiftGeneratingCoverage": 45,
+          "boundaryOracleDeclarations": 22,
+          "interiorOracleDeclarations": 629
+        },
+        "low-ability-attrition-mnar": {
+          "boundaryZeroShiftDeclarations": 25,
+          "interiorZeroShiftDeclarations": 794,
+          "interiorZeroShiftGeneratingCoverage": 965,
+          "boundaryOracleDeclarations": 29,
+          "interiorOracleDeclarations": 790
+        },
+        "mcar": {
+          "boundaryZeroShiftDeclarations": 37,
+          "interiorZeroShiftDeclarations": 740,
+          "interiorZeroShiftGeneratingCoverage": 968,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "outcome-dependent-mnar": {
+          "boundaryZeroShiftDeclarations": 40,
+          "interiorZeroShiftDeclarations": 721,
+          "interiorZeroShiftGeneratingCoverage": 975,
+          "boundaryOracleDeclarations": 29,
+          "interiorOracleDeclarations": 686
+        }
+      }
+    },
+    {
+      "cohorts": 48,
+      "participants": 384,
+      "margin": 0.15,
+      "artifactId": 18007094523,
+      "artifactDigest": "sha256:5a55f190605459e8b60551542bb4e776dddc53bd15d82124b6ba5034b076009c",
+      "scenarios": {
+        "codec-dependent-mar": {
+          "boundaryZeroShiftDeclarations": 34,
+          "interiorZeroShiftDeclarations": 977,
+          "interiorZeroShiftGeneratingCoverage": 974,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "differential-outcome-mnar": {
+          "boundaryZeroShiftDeclarations": 979,
+          "interiorZeroShiftDeclarations": 1000,
+          "interiorZeroShiftGeneratingCoverage": 32,
+          "boundaryOracleDeclarations": 30,
+          "interiorOracleDeclarations": 947
+        },
+        "low-ability-attrition-mnar": {
+          "boundaryZeroShiftDeclarations": 44,
+          "interiorZeroShiftDeclarations": 989,
+          "interiorZeroShiftGeneratingCoverage": 965,
+          "boundaryOracleDeclarations": 39,
+          "interiorOracleDeclarations": 988
+        },
+        "mcar": {
+          "boundaryZeroShiftDeclarations": 38,
+          "interiorZeroShiftDeclarations": 974,
+          "interiorZeroShiftGeneratingCoverage": 972,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "outcome-dependent-mnar": {
+          "boundaryZeroShiftDeclarations": 41,
+          "interiorZeroShiftDeclarations": 975,
+          "interiorZeroShiftGeneratingCoverage": 944,
+          "boundaryOracleDeclarations": 35,
+          "interiorOracleDeclarations": 962
+        }
+      }
+    },
+    {
+      "cohorts": 96,
+      "participants": 768,
+      "margin": 0.05,
+      "artifactId": 18008331041,
+      "artifactDigest": "sha256:a856a37325c36469f282a082071498470f686e88a778d51ff778ae1032540875",
+      "scenarios": {
+        "codec-dependent-mar": {
+          "boundaryZeroShiftDeclarations": 23,
+          "interiorZeroShiftDeclarations": 452,
+          "interiorZeroShiftGeneratingCoverage": 969,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "differential-outcome-mnar": {
+          "boundaryZeroShiftDeclarations": 1000,
+          "interiorZeroShiftDeclarations": 1000,
+          "interiorZeroShiftGeneratingCoverage": 2,
+          "boundaryOracleDeclarations": 13,
+          "interiorOracleDeclarations": 307
+        },
+        "low-ability-attrition-mnar": {
+          "boundaryZeroShiftDeclarations": 34,
+          "interiorZeroShiftDeclarations": 496,
+          "interiorZeroShiftGeneratingCoverage": 965,
+          "boundaryOracleDeclarations": 34,
+          "interiorOracleDeclarations": 500
+        },
+        "mcar": {
+          "boundaryZeroShiftDeclarations": 24,
+          "interiorZeroShiftDeclarations": 494,
+          "interiorZeroShiftGeneratingCoverage": 975,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "outcome-dependent-mnar": {
+          "boundaryZeroShiftDeclarations": 40,
+          "interiorZeroShiftDeclarations": 466,
+          "interiorZeroShiftGeneratingCoverage": 969,
+          "boundaryOracleDeclarations": 29,
+          "interiorOracleDeclarations": 420
+        }
+      }
+    },
+    {
+      "cohorts": 96,
+      "participants": 768,
+      "margin": 0.1,
+      "artifactId": 18007252908,
+      "artifactDigest": "sha256:2df94ea07df3834f78736110503a23d370c5e2942bcabe551621769e9b246c9e",
+      "scenarios": {
+        "codec-dependent-mar": {
+          "boundaryZeroShiftDeclarations": 33,
+          "interiorZeroShiftDeclarations": 951,
+          "interiorZeroShiftGeneratingCoverage": 969,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "differential-outcome-mnar": {
+          "boundaryZeroShiftDeclarations": 1000,
+          "interiorZeroShiftDeclarations": 1000,
+          "interiorZeroShiftGeneratingCoverage": 1,
+          "boundaryOracleDeclarations": 13,
+          "interiorOracleDeclarations": 893
+        },
+        "low-ability-attrition-mnar": {
+          "boundaryZeroShiftDeclarations": 36,
+          "interiorZeroShiftDeclarations": 977,
+          "interiorZeroShiftGeneratingCoverage": 972,
+          "boundaryOracleDeclarations": 34,
+          "interiorOracleDeclarations": 977
+        },
+        "mcar": {
+          "boundaryZeroShiftDeclarations": 35,
+          "interiorZeroShiftDeclarations": 964,
+          "interiorZeroShiftGeneratingCoverage": 973,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "outcome-dependent-mnar": {
+          "boundaryZeroShiftDeclarations": 61,
+          "interiorZeroShiftDeclarations": 957,
+          "interiorZeroShiftGeneratingCoverage": 975,
+          "boundaryOracleDeclarations": 42,
+          "interiorOracleDeclarations": 944
+        }
+      }
+    },
+    {
+      "cohorts": 96,
+      "participants": 768,
+      "margin": 0.15,
+      "artifactId": 18006689165,
+      "artifactDigest": "sha256:fec00c38cf4598a1869652abb35d5312a7b44e68cde3fc6d98459d69172caa7b",
+      "scenarios": {
+        "codec-dependent-mar": {
+          "boundaryZeroShiftDeclarations": 30,
+          "interiorZeroShiftDeclarations": 1000,
+          "interiorZeroShiftGeneratingCoverage": 967,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "differential-outcome-mnar": {
+          "boundaryZeroShiftDeclarations": 998,
+          "interiorZeroShiftDeclarations": 1000,
+          "interiorZeroShiftGeneratingCoverage": 0,
+          "boundaryOracleDeclarations": 29,
+          "interiorOracleDeclarations": 999
+        },
+        "low-ability-attrition-mnar": {
+          "boundaryZeroShiftDeclarations": 44,
+          "interiorZeroShiftDeclarations": 1000,
+          "interiorZeroShiftGeneratingCoverage": 966,
+          "boundaryOracleDeclarations": 43,
+          "interiorOracleDeclarations": 1000
+        },
+        "mcar": {
+          "boundaryZeroShiftDeclarations": 46,
+          "interiorZeroShiftDeclarations": 999,
+          "interiorZeroShiftGeneratingCoverage": 971,
+          "boundaryOracleDeclarations": null,
+          "interiorOracleDeclarations": null
+        },
+        "outcome-dependent-mnar": {
+          "boundaryZeroShiftDeclarations": 72,
+          "interiorZeroShiftDeclarations": 1000,
+          "interiorZeroShiftGeneratingCoverage": 945,
+          "boundaryOracleDeclarations": 53,
+          "interiorOracleDeclarations": 1000
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Selected event counts transcribed from verified collector summary; complete intervals, bias and coverage diagnostics remain in original reports.",
+    "Oracle shifts are unavailable in real studies. No human data or design selection."
+  ]
+}
