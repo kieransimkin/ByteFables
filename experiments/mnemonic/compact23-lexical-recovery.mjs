@@ -4,6 +4,7 @@ import {compileGenome} from './functional-genome.mjs';
 import {createPayloadUniqueWordLayout,MAX_PARSES} from './payload-unique-word-layout.mjs';
 const ID='b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117';
 export const MAX_REPAIR_CANDIDATES=256,MAX_REPAIR_PARSES=4096;
+export const REPAIR_PROFILES=Object.freeze(['lexical-v1','lexical-order-v2']);
 const ALPHABET='abcdefghijklmnopqrstuvwxyz',TOKEN=/^[a-z]{1,64}$/;
 export function normalizeLexicalText(text){
  // Explicit allowed characters only. No transliteration, digit removal,
@@ -33,8 +34,9 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
  const vocab=new Set(vocabulary);
  assert.ok(vocab.size>0&&[...vocab].every(w=>typeof w==='string'&&TOKEN.test(w)));
  const validPayload=p=>typeof p==='string'&&p.length===2*payloadBytes&&/^[0-9a-f]+$/.test(p);
- function recover(text,{allowRepair=true}={}){
+ function recover(text,{allowRepair=true,repairProfile='lexical-v1'}={}){
   assert.equal(typeof allowRepair,'boolean');
+  assert.ok(REPAIR_PROFILES.includes(repairProfile),'Unknown repair profile');
   const normalized=normalizeLexicalText(text);
   let parses=0,examined=0;
   const result=(status,more={})=>({status,examinedCandidates:examined,examinedParses:parses,...more});
@@ -67,9 +69,9 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
    if(overflow||ws.length!==wordCount||!ws.every(w=>vocab.has(w)))return;
    const seq=ws.join(' ');
    if(seq===normalized)return;
-   if(candidates.has(seq))return;
+   if(candidates.has(seq)){candidates.get(seq).add(kind);return;}
    if(candidates.size>=maxCandidates){overflow=true;return;}
-   candidates.set(seq,kind);
+   candidates.set(seq,new Set([kind]));
   }
   if(tokens.length===wordCount){
    for(let i=0;i<tokens.length&&!overflow;i++){
@@ -77,6 +79,16 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
     for(const w of singleLetterEdits(tokens[i])){
      if(vocab.has(w))add([...tokens.slice(0,i),w,...tokens.slice(i+1)],'single-letter-edit');
      if(overflow)break;
+    }
+   }
+   if(repairProfile==='lexical-order-v2'&&!overflow&&tokens.every(w=>vocab.has(w))){
+    // Enumerate every adjacent pair of words or possible adjacent 2/3-word
+    // clauses. Do not trust punctuation or guess a single segmentation.
+    // The union is checked with the same limits as letter repairs.
+    for(let i=0;i+1<tokens.length&&!overflow;i++)add([...tokens.slice(0,i),tokens[i+1],tokens[i],...tokens.slice(i+2)],'adjacent-word-swap');
+    for(let i=0;i+3<tokens.length&&!overflow;i++)for(const left of [2,3])for(const right of [2,3]){
+     if(i+left+right>tokens.length)continue;
+     add([...tokens.slice(0,i),...tokens.slice(i+left,i+left+right),...tokens.slice(i,i+left),...tokens.slice(i+left+right)],'adjacent-clause-swap');
     }
    }
   }else if(tokens.length===wordCount-1){
@@ -89,12 +101,12 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
   }
   if(overflow)return result('budget',{reason:'candidate-limit'});
   const valid=new Set(),kinds=new Set();let repairedText=null,validCandidates=0;
-  for(const [candidate,kind] of candidates){
+  for(const [candidate,repairKinds] of candidates){
    const r=check(candidate);
    if(r.status==='budget')return result('budget',{reason:'parse-limit'});
    if(r.status==='payload-ambiguous')return result('payload-ambiguous');
    if(r.status==='unique-payload'){
-    valid.add(r.payload);kinds.add(kind);validCandidates++;repairedText=candidate;
+    valid.add(r.payload);for(const kind of repairKinds)kinds.add(kind);validCandidates++;repairedText=candidate;
     if(valid.size>1)return result('payload-ambiguous');
    }
   }
