@@ -1,0 +1,40 @@
+name: GlimmerFable weighted-search fixed panel
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/benchmark-weighted-fixed-panel.mjs'
+      - 'experiments/mnemonic/summarize-directed-pruning.mjs'
+      - 'docs/research-paper/weighted-pruning-results-v1.json'
+      - '.github/workflows/mnemonic-weighted-fixed-panel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: weighted-input
+          run-id: '52222392595'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/benchmark-weighted-fixed-panel.mjs frozen-input weighted-input weighted-panel-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-weighted-fixed-panel
+          path: weighted-panel-results/
+          if-no-files-found: error
