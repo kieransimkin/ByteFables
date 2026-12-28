@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {balancedIncompleteAssignments} from '../experiments/mnemonic/compact23-recall-expanded.mjs';
-import {analyzeRecallTippingPoint,analyzeRecallAllAssignedBounds,auditRecallMissingness} from '../experiments/mnemonic/compact23-recall-tipping.mjs';
+import {analyzeRecallTippingPoint,analyzeRecallAllAssignedBounds,auditRecallMissingness,analyzeRecallRecoveryEndpoints} from '../experiments/mnemonic/compact23-recall-tipping.mjs';
 
 function fixture(){
  const cohorts=8,slots=[],participants=[],observations=[];
@@ -170,4 +170,55 @@ test('missingness audit is outcome blind, classifies documented reasons and hand
  assert.equal(b.differentialMissingFraction,0);
  summary.observations.push({...summary.observations[0]});
  assert.throws(()=>auditRecallMissingness(key,summary));
+});
+
+function recoveryFixture(){
+ const {key,summary}=fixture();
+ for(const r of summary.observations)if(r.result!==null)
+  Object.assign(r.result,{strictRecovery:false,wordOnlyRecovery:false,wrongPayloadAccepted:false});
+ const candidates=summary.observations.filter(r=>r.eligible&&r.responseStatus==='attempted'&&r.codec==='compact23');
+ Object.assign(candidates[0].result,{strictRecovery:true,wordOnlyRecovery:true});
+ Object.assign(candidates[1].result,{strictRecovery:true,wrongPayloadAccepted:true});
+ Object.assign(candidates[2].result,{wordOnlyRecovery:true});
+ candidates[2].result.exactWords=false;
+ return {key,summary};
+}
+test('recovery endpoints distinguish exact words, recovery routes and wrong acceptance',()=>{
+ const {key,summary}=recoveryFixture();
+ const r=analyzeRecallRecoveryEndpoints(key,summary);
+ const j=r.eligibleObservedJointOutcomes.compact23;
+ assert.equal(j.bothRecover,1);
+ assert.equal(j.strictOnly,1);
+ assert.equal(j.normalizedOnly,1);
+ assert.equal(j.nonExactWordsAnyRecovery,1);
+ assert.equal(j.wrongPayloadAccepted,1);
+ assert.equal(j.wrongPayloadAndAnyCorrectRecovery,1);
+ assert.ok(j.exactWordsNeitherRecover>0);
+ assert.equal(r.endpoints.strictRecovery.byCodec.compact23.successes,2);
+ assert.equal(r.endpoints.wordOnlyRecovery.byCodec.compact23.successes,2);
+ assert.equal(r.endpoints.wrongPayloadAccepted.byCodec.compact23.successes,1);
+ const original=analyzeRecallAllAssignedBounds(key,summary).identificationInterval;
+ for(const k of ['lower','upper','width'])assert.ok(Math.abs(r.endpoints.exactWords.allAssignedContrast.identificationInterval[k]-original[k])<1e-12);
+ for(const endpoint of Object.values(r.endpoints)){
+  const {identificationInterval:i,populationConfidenceInterval:c}=endpoint.allAssignedContrast;
+  assert.ok(c.lower<=i.lower+1e-12&&c.upper>=i.upper-1e-12);
+  assert.ok(!('nonInferiority' in endpoint));
+ }
+ assert.ok(!JSON.stringify(r).includes('synthetic-only'));
+});
+test('recovery report fails closed for absent endpoint scores or blank recovery and allows empty data',()=>{
+ const {key,summary}=recoveryFixture();
+ const missing={...summary,submittedSlots:0,missingSlots:key.slots.length,participants:[],observations:[]};
+ const r=analyzeRecallRecoveryEndpoints(key,missing);
+ for(const endpoint of Object.values(r.endpoints)){
+  assert.equal(endpoint.eligibleAvailablePairs.meanDifference,null);
+  assert.deepEqual(endpoint.allAssignedContrast.identificationInterval,{lower:-1,upper:1,width:2});
+  assert.equal(endpoint.byCodec.compact23.observedRate,null);
+ }
+ const blank=summary.observations.find(r=>r.responseStatus==='blank-attempt');
+ blank.result.strictRecovery=true;
+ assert.throws(()=>analyzeRecallRecoveryEndpoints(key,summary),/Blank response/);
+ blank.result.strictRecovery=false;
+ delete blank.result.wordOnlyRecovery;
+ assert.throws(()=>analyzeRecallRecoveryEndpoints(key,summary),/invalid scored binary endpoint/);
 });
