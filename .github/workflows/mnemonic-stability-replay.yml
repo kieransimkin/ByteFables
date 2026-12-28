@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/audit-stability-fitness.mjs'
+      - 'docs/research-paper/stability-fitness-results-v1.json'
       - 'experiments/mnemonic/stability-front-diagnostics.mjs'
       - 'tests/mnemonic-stability-front-diagnostics.test.mjs'
       - '.github/workflows/mnemonic-stability-replay.yml'
@@ -15,6 +16,7 @@ on:
       report_sha256:
         description: Independently verified report.json SHA-256
         required: true
+        default: 'd9ca6934f614b4a991a9c632f40cab5ebb1b8ac65b9b34599e4a759391eae149'
 permissions:
   contents: read
   actions: read
@@ -29,7 +31,6 @@ jobs:
       - run: node --check experiments/mnemonic/audit-stability-fitness.mjs
       - run: node --test tests/mnemonic-stability-front-diagnostics.test.mjs tests/mnemonic-stability-contrasts.test.mjs tests/mnemonic-mapping-fitness.test.mjs
   replay:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -62,11 +63,11 @@ jobs:
         with:
           name: glimmerfable-stability-fitness
           path: evolution-input
-          run-id: '${{ inputs.run_id }}'
+          run-id: '${{ inputs.run_id || ''52388600023'' }}'
           github-token: '${{ github.token }}'
       - name: Replay digest-pinned experiment
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''d9ca6934f614b4a991a9c632f40cab5ebb1b8ac65b9b34599e4a759391eae149'' }}'
         run: node experiments/mnemonic/audit-stability-fitness.mjs frozen-input local-input qualification-input replay-results evolution-input "$REPORT_SHA"
       - uses: actions/upload-artifact@v4
         with:
