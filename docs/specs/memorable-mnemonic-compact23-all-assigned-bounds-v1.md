@@ -64,3 +64,12 @@ The separate workflow runs 500 replications per truth condition at 48 and 96 coh
     node experiments/mnemonic/compact23-recall-bounds-calibration.mjs --cohorts 48 --margins 0.10 --replications 500 --truth-model exact-additive-v1 --out exact-bounds-calibration.json
 
 Results must be verified before use in the manuscript.
+
+
+## Research-run orchestration and evidence validation
+
+Routine pull requests and changes on main now run a focused calibration regression workflow. The three full MI precision, clipped bounds and exact bounds workflows remain available through manual dispatch, rather than repeatedly launching expensive research matrices on every related edit. Existing queued or running experiments are unaffected; no run is cancelled by this change. Workflow names, full-run settings and artifact formats are preserved.
+
+The bounds evidence collector triggers on successful full clipped or exact bounds runs and also supports manual dispatch with a completed run ID. It checks source metadata, both expected original ZIPs and their SHA-256 receipts, validates the complete cohort/margin/scenario/truth grid, recomputes pointwise Wilson intervals, checks realized-truth containment and complete-data interval collapse, and distinguishes exact population coverage from nominal clipped-model coverage. It emits a deterministic archive with original ZIPs, full validated JSON and generated Markdown declaration tables. It never executes artifact code. Archive output is time-limited and requires independent durable storage.
+
+For runs completed before the collector reaches main, dispatch it manually with the existing run IDs (clipped: 52196048369 or 52196736364; exact: 52196736418). These are source-run references, not claims that results are complete. No research results or human-study decisions are inferred from partial artifacts.

@@ -1,11 +1,5 @@
 name: Compact23 recall MI precision calibration
 on:
-  pull_request:
-    paths:
-      - 'experiments/mnemonic/compact23-recall-mi-sample-size-envelope.mjs'
-      - 'experiments/mnemonic/compact23-recall-tipping*.mjs'
-      - 'tests/mnemonic-compact23-recall-mi-sample-size-envelope.test.mjs'
-      - '.github/workflows/mnemonic-compact23-recall-mi-precision.yml'
   workflow_dispatch:
 permissions:
   contents: read
