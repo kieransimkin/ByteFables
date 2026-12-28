@@ -8,6 +8,7 @@ import {compileGenome} from './functional-genome.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
 import {createFixedWordLayout} from './structured-layout.mjs';
 import {createMixedWordLayout} from './mixed-word-layout.mjs';
+import {createPayloadUniqueWordLayout} from './payload-unique-word-layout.mjs';
 import {atomicWriteJSON} from './evolution-checkpoint.mjs';
 import {balancedIncompleteAssignments} from './compact23-recall-blocks.mjs';
 const SOURCE=51981473040;
@@ -50,8 +51,15 @@ export function loadCodecs(input){
   assert.equal(c.id,IDS[label]);assert.equal(cert.status,'construction-verified');assert.equal(cert.checksumBits,32);
   assert.equal(cert.sizes.find(r=>r.size===32).maxWords,bound);
   const layout=label==='compact23'?createMixedWordLayout(g):createFixedWordLayout(g);
+  const unique=label==='compact23'?createPayloadUniqueWordLayout(g):null;
   result[label]={encode(x){const r=c.run('encode',[x]).value;assert.equal(r.tag,'some');return r.value;},
-   decode(t){return c.run('decode',[t]).value;},decodeFlat(t){return layout.decode(t);}};
+   decode(t){return c.run('decode',[t]).value;},decodeFlat(t){return layout.decode(t);},
+   inspectPayloadUnique(t){
+    if(unique)return unique.inspect(t);
+    // Control24 has a fixed layout; use its original decoder unchanged.
+    const r=layout.decode(t);
+    return r.tag==='some'?{status:'unique-payload',payload:r.value}:{status:'no-valid-payload'};
+   }};
  }
  return result;
 }
@@ -117,9 +125,22 @@ export function scoreResponse(expected,response,codecs){
  // No guessing or correction, and never reward a different recovered payload.
  const strict=valid?c.decode(response):{tag:'none'};
  const loose=valid?c.decodeFlat(flat(response)):{tag:'none'};
- return {exactCanonical,exactWords:editDistance===0,editDistance,wordErrorRate:editDistance/a.length,
+ const score={exactCanonical,exactWords:editDistance===0,editDistance,wordErrorRate:editDistance/a.length,
   strictRecovery:matchedDecode(strict,expected.payload),wordOnlyRecovery:matchedDecode(loose,expected.payload),
   wrongPayloadAccepted:(strict.tag==='some'&&!matchedDecode(strict,expected.payload))||(loose.tag==='some'&&!matchedDecode(loose,expected.payload))};
+ if(typeof c.inspectPayloadUnique==='function'){
+  const r=valid?c.inspectPayloadUnique(flat(response)):{status:'invalid'};
+  assert.ok(['invalid','no-valid-payload','unique-payload','payload-ambiguous','budget'].includes(r.status),'Unknown recovery status');
+  if(r.status==='unique-payload')assert.equal(typeof r.payload,'string');
+  // Preserve the old endpoint and wrong-acceptance definition. Never pass
+  // the expected payload to the decoder or emit the candidate payload.
+  score.payloadUniqueRecovery=r.status==='unique-payload'&&r.payload===expected.payload;
+  score.payloadUniqueWrongAccepted=r.status==='unique-payload'&&r.payload!==expected.payload;
+  score.payloadUniqueStatus=r.status;
+  if(loose.tag==='some')assert.ok(r.status==='unique-payload'&&r.payload===loose.value,
+   'Payload-unique route disagrees with accepted legacy route');
+ }
+ return score;
 }
 export function summarize(key,files,codecs){
  assert.equal(key.schema,'BFL-compact23-recall-key/1');assert.equal(key.sourceRun,SOURCE);assert.deepEqual(key.ids,IDS);
@@ -155,6 +176,10 @@ export function summarize(key,files,codecs){
  const paired=participants.filter(p=>p.eligible&&p.complete);
  const pairedIds=new Set(paired.map(p=>p.slot));
  const metrics=['exactCanonical','exactWords','strictRecovery','wordOnlyRecovery','wordErrorRate','wrongPayloadAccepted'];
+ const routes=labels.map(k=>typeof codecs[k].inspectPayloadUnique==='function');
+ assert.ok(routes.every(Boolean)||routes.every(x=>!x),'Both codecs must expose the additional route or neither');
+ const extraRoute=routes.every(Boolean);
+ if(extraRoute)metrics.push('payloadUniqueRecovery','payloadUniqueWrongAccepted');
  function byCodec(k,subset){
   const selected=subset.filter(r=>r.codec===k),attempted=selected.filter(r=>r.result!==null);
   const m={assigned:selected.length,attempted:attempted.length,missing:selected.length-attempted.length};
@@ -167,7 +192,8 @@ export function summarize(key,files,codecs){
  const deltas=Object.fromEntries(metrics.map(metric=>[metric,mean(paired.map(p=>{
   const r=rows.filter(x=>x.slot===p.slot);return mean(r.filter(x=>x.codec==='compact23').map(x=>Number(x.result[metric])))-mean(r.filter(x=>x.codec==='control24').map(x=>Number(x.result[metric])));
  }))]));
- return {schema:'BFL-compact23-recall-summary/1',sourceRun:SOURCE,ids:IDS,...(key.design?{design:key.design}:{}),plannedSlots:key.slots.length,submittedSlots:seen.size,
+ return {schema:'BFL-compact23-recall-summary/1',sourceRun:SOURCE,ids:IDS,...(key.design?{design:key.design}:{}),
+  ...(extraRoute?{decoderRoutes:'legacy-and-payload-unique-v1'}:{}),plannedSlots:key.slots.length,submittedSlots:seen.size,
   missingSlots:key.slots.length-seen.size,eligibleSlots:participants.filter(p=>p.eligible).length,completeEligiblePairs:paired.length,
   allSubmitted:Object.fromEntries(labels.map(k=>[k,byCodec(k,rows)])),
   eligible:Object.fromEntries(labels.map(k=>[k,byCodec(k,eligible)])),

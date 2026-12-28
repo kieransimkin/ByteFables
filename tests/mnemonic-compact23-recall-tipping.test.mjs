@@ -222,3 +222,26 @@ test('recovery report fails closed for absent endpoint scores or blank recovery 
  delete blank.result.wordOnlyRecovery;
  assert.throws(()=>analyzeRecallRecoveryEndpoints(key,summary),/invalid scored binary endpoint/);
 });
+
+test('versioned payload-unique scores remain distinct from legacy recovery endpoints',()=>{
+ const {key,summary}=recoveryFixture();
+ summary.decoderRoutes='legacy-and-payload-unique-v1';
+ for(const row of summary.observations)if(row.result){
+  const r=row.result;
+  Object.assign(r,{payloadUniqueRecovery:r.wordOnlyRecovery,payloadUniqueWrongAccepted:false,
+   payloadUniqueStatus:r.wordOnlyRecovery?'unique-payload':'no-valid-payload'});
+ }
+ const row=summary.observations.find(r=>r.eligible&&r.codec==='compact23'&&r.responseStatus==='attempted'&&!r.result.wordOnlyRecovery);
+ Object.assign(row.result,{payloadUniqueRecovery:true,payloadUniqueStatus:'unique-payload'});
+ const report=analyzeRecallRecoveryEndpoints(key,summary);
+ assert.equal(report.payloadUniqueRouteComparison.compact23.additionalCorrect,1);
+ assert.equal(report.payloadUniqueRouteComparison.control24.additionalCorrect,0);
+ assert.equal(report.endpoints.payloadUniqueRecovery.byCodec.compact23.successes,
+  report.endpoints.wordOnlyRecovery.byCodec.compact23.successes+1);
+ assert.equal(report.endpoints.payloadUniqueWrongAccepted.byCodec.compact23.successes,0);
+ const version=summary.decoderRoutes;delete summary.decoderRoutes;
+ assert.throws(()=>analyzeRecallRecoveryEndpoints(key,summary),/declared route/);
+ summary.decoderRoutes=version;
+ row.result.payloadUniqueStatus='budget';
+ assert.throws(()=>analyzeRecallRecoveryEndpoints(key,summary),/status and scores/);
+});

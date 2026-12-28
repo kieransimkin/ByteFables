@@ -19,3 +19,12 @@ Joint observed outcomes distinguish both decoder routes recovering, strict only,
     node experiments/mnemonic/compact23-recall-tipping.mjs KEY.json SUMMARY.json --recovery-endpoints --alpha 0.05 --out recovery-endpoints.json
 
 No participant identifiers, raw responses, payloads, item-level results or exact timestamps are emitted. Keep outputs restricted until disclosure review. No actual human data are created. The report is secondary and exploratory pending approved analysis plan and independent review. Regression fixtures test route disagreement, wrong acceptance overlap, empty data and invalid score rejection.
+
+
+## Separate payload-unique recovery route
+
+The original normalized words-only endpoint uses the conservative grammar-unique mixed layout for Compact23. The newly qualified payload-unique adapter was not previously exercised by the recall scorer. Real frozen-codec loading now exposes a second, explicitly versioned route using that adapter for Compact23 and the unchanged fixed-layout decoder for Control24. Both receive identical normalized input; the expected payload is never supplied to the decoder. No word substitutions or correction search are performed. The canonical encoder and all historical endpoint fields retain their meaning.
+
+New summaries declare `decoderRoutes: legacy-and-payload-unique-v1` and score `payloadUniqueRecovery`, `payloadUniqueWrongAccepted` and `payloadUniqueStatus` separately. The new route must preserve any accepted legacy result. It fails closed on ambiguous payloads or exhausted parse budgets; decoded candidate bytes are not emitted. Control24 is unchanged and its rejection status is generic, not a grammar diagnosis. Existing summaries without these fields remain readable; the new report never retrospectively imputes the extra scores. Rescore the original restricted input to compare routes.
+
+The secondary report adds independent missing-outcome intervals for these two binary endpoints and counts incremental correct recovery, no-valid-payload, ambiguous, invalid and budget outcomes. Legacy wrong acceptance combines strict and legacy normalized routes; it is not directly comparable to a route-specific wrong acceptance flag and incremental wrong acceptance is not inferred. No margin or new primary endpoint is selected. All comparisons remain synthetic or draft until human data are properly collected and reviewed.
