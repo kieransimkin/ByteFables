@@ -1,0 +1,61 @@
+{
+  "schema": "BFL-literature-source-register/2",
+  "date": "2026-12-28",
+  "status": "targeted scoping; abstracts verified, not exhaustive",
+  "queries": [
+    "narrative causal coherence memory temporal order recall causal connections story memory Trabasso van den Broek 1985",
+    "narrative event order memory causal relationships temporal order memory scrambled stories recall negative findings",
+    "\"Causal and Chronological Relationships Predict Memory Organization for Nonlinear Narratives\" PubMed",
+    "\"Causal thinking and the representation of narrative events\" Trabasso van den Broek 1985 sciencedirect abstract"
+  ],
+  "sources": [
+    {
+      "n": 62,
+      "citation": "Trabasso, T., & van den Broek, P. (1985). Causal thinking and the representation of narrative events. *Journal of Memory and Language*, 24(5), 612–630. DOI: 10.1016/0749-596X(85)90049-X.",
+      "url": "https://www.sciencedirect.com/science/article/pii/0749596X8590049X",
+      "access": "published abstract",
+      "claim": "Reanalysis of prior story experiments: causal chain membership and connectivity predicted recall, summarization and importance; argument overlap and serial position did not uniquely explain data.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "n": 63,
+      "citation": "Brownstein, A. L., & Read, S. J. (2007). Situation models and memory: The effects of temporal and causal information on recall sequence. *Memory*, 15(7), 730–745. DOI: 10.1080/09658210701539596.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17852724/",
+      "access": "published abstract",
+      "claim": "Television narrative free recall followed temporal and especially causal links at short and one-week delays.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "n": 64,
+      "citation": "Antony, J., Lozano, A., Dhoat, P., Chen, J., & Bennion, K. (2024). Causal and Chronological Relationships Predict Memory Organization for Nonlinear Narratives. *Journal of Cognitive Neuroscience*, 36(11), 2368–2385. DOI: 10.1162/jocn_a_02216.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38991132/",
+      "access": "published abstract; indexed discussion excerpts; full PMC page blocked on opening",
+      "claim": "Causal and chronological organization exceeded presentation-order strategy even when participants were instructed to recall in presentation order; cautions that narrative reconstruction can override exact learned ordering.",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "otherLeads": [
+    {
+      "title": "Causal relatedness and importance of story events",
+      "authors": "Tom Trabasso and Linda L. Sperry",
+      "year": 1985,
+      "doi": "10.1016/0749-596X(85)90048-8",
+      "url": "https://www.sciencedirect.com/science/article/pii/0749596X85900488",
+      "access": "ranked abstract",
+      "decision": "Related importance judgement; not directly used for sequence claim."
+    },
+    {
+      "title": "Large-scale study of human memory for meaningful narratives",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11852912/",
+      "access": "indexed excerpts only",
+      "decision": "Follow-up for full text and bibliographic verification; not cited."
+    },
+    {
+      "title": "Ordering the components of autobiographical events",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0001691806001582",
+      "access": "indexed abstract/excerpt",
+      "decision": "Different autobiographical task; no direct inference to coded stories."
+    }
+  ],
+  "limitations": "No full-text systematic screening or human recall experiment; algorithm is a finite order-domain measurement, not a novelty claim."
+}
