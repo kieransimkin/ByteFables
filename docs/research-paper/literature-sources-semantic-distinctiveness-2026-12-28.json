@@ -1,0 +1,36 @@
+{
+  "schema": "BFL-literature-source-register/2",
+  "date": "2026-12-28",
+  "status": "targeted abstract review, not exhaustive",
+  "queries": [
+    "Brewer 1975 memory for ideas synonym substitutions 6 27.7 recall sentences",
+    "semantic similarity association serial recall memory semantic similarity association distinct effects verbal short term memory"
+  ],
+  "sources": [
+    {
+      "id": 59,
+      "citation": "Brewer, W. F. (1975). Memory for ideas: Synonym substitution. *Memory & Cognition*, 3(4), 458–464. DOI: 10.3758/BF03212941.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21287103/",
+      "support": "Sentence recall included synonym substitutions (6.0%–27.7% across experiments), often directional; task-specific rates, not ByteFables data.",
+      "accessLevel": "primary published abstract and bibliographic record via PubMed",
+      "accessed": "2026-12-28"
+    },
+    {
+      "id": 60,
+      "citation": "Ishiguro, S., & Saito, S. (2021). The detrimental effect of semantic similarity in short-term memory tasks: A meta-regression approach. *Psychonomic Bulletin & Review*, 28(2), 384–408. DOI: 10.3758/s13423-020-01815-7.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33006122/",
+      "support": "Review and meta-regression distinguish semantic similarity from associative strength and item from order memory; immediate memory tasks.",
+      "accessLevel": "primary published abstract and bibliographic record via PubMed",
+      "accessed": "2026-12-28"
+    },
+    {
+      "id": 61,
+      "citation": "Ishiguro, S., & Saito, S. (2024). The Semantic Similarity Effect on Short-Term Memory: Null Effects of Affectively Defined Semantic Similarity. *Journal of Cognition*, 7(1), 24. DOI: 10.5334/joc.349.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38370868/",
+      "support": "Two experiments found null effects for affectively defined similarity, falsifying the authors' predicted impairment; important contrary evidence.",
+      "accessLevel": "primary published abstract and bibliographic record via PubMed",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "limitations": "No full text or cross-study extraction in this pass. Other ranked hits were not evaluated as evidence."
+}

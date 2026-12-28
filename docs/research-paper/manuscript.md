@@ -481,6 +481,12 @@ All numeric results are linked to the public research implementation and CI arti
 
 [58] Brysbaert, M., Warriner, A. B., & Kuperman, V. (2014). Concreteness ratings for 40 thousand generally known English word lemmas. *Behavior Research Methods*. DOI: 10.3758/s13428-013-0403-5. https://pubmed.ncbi.nlm.nih.gov/24142837/
 
+[59] Brewer, W. F. (1975). Memory for ideas: Synonym substitution. *Memory & Cognition*, 3(4), 458–464. DOI: 10.3758/BF03212941. https://pubmed.ncbi.nlm.nih.gov/21287103/
+
+[60] Ishiguro, S., & Saito, S. (2021). The detrimental effect of semantic similarity in short-term memory tasks: A meta-regression approach. *Psychonomic Bulletin & Review*, 28(2), 384–408. DOI: 10.3758/s13423-020-01815-7. https://pubmed.ncbi.nlm.nih.gov/33006122/
+
+[61] Ishiguro, S., & Saito, S. (2024). The Semantic Similarity Effect on Short-Term Memory: Null Effects of Affectively Defined Semantic Similarity. *Journal of Cognition*, 7(1), 24. DOI: 10.5334/joc.349. https://pubmed.ncbi.nlm.nih.gov/38370868/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -550,6 +556,16 @@ The first real-fixture integration [run 52208252518](https://github.com/kieransi
 ![Figure R5. Twenty-four exact grammar-feasible insertion counts on a logarithmic scale, all above the 256-candidate limit.](figures/recovery-erasure-census.svg)
 
 **Figure R5.** Exact distinct grammatical completions for one omitted word at position i mod 23 of each of 24 deterministic public payloads; [locally measured census ledger](compact23-erasure-grammar-census-v1.json), original frozen artifact 17925775561 (SHA-256 matched). Independent Python enumeration found the original sequence among each candidate set. The minimum was 278, median 19,721.5 and maximum 94,534. None fit the 256-candidate cap. These are counts before rank-image, distinct-clause and checksum validation, not numbers of checksum trials or human outcomes. JS and independent reference replay are pending in CI. The current budget remains unchanged, so this particular omitted-word neighborhood cannot be exhausted by the experimental profile. More remembered context or additional independently verified redundancy may be needed; no correction guarantee follows.
+
+### Semantic distinctiveness: reducing lexical reconstruction risk
+
+Brewer [59] reported synonym substitutions during sentence recall, varying from 6.0% to 27.7% across his experiments and often directional. The meta-regression of Ishiguro and Saito [60] distinguishes potentially beneficial association from detrimental similarity in immediate serial-memory tasks. Their subsequent experiments [61] found no effect for affectively defined similarity, contradicting their prediction for that measure. These studies motivate, but do not validate, a mnemonic lexical-substitution proxy; they are not equivalent to 24-hour recall of high-entropy phrases. See [dated source register](literature-sources-semantic-distinctiveness-2026-12-28.json).
+
+![Figure R6. The illustrative fragment Carlos repaired clocks is recalled as Carlos fixed clocks, with the changed verb highlighted.](figures/semantic-substitution.svg)
+
+**Figure R6.** Illustrative reconstruction of a semantically similar phrase, not a complete legal Compact23 encoding or an observed response. We propose scoring competition between words in the same grammar-permitted context while separately rewarding coherence.
+
+The opt-in semanticDistinctiveness objective enumerates single-token alternatives accepted by the same clause grammar, computes the maximum nonnegative cosine similarity using the existing pooled WordNet/VerbNet embeddings, and discounts missing coverage. It does not assert synonymy, human recall probabilities, or whole-story reachability. Fixed slots and lower lexical capacity can artificially improve the score; report density, coverage and fixed-slot fraction alongside it. The [method specification](../specs/mnemonic-semantic-distinctiveness-v1.md) defines the score and the paired public-fixture screen. The three-founder audit is pending CI; no human or model-ranking result has been inferred. Missing-word work is deferred, with the existing recovery evidence retained. The frozen codec and human-study design are unchanged.
 
 ## Human delayed-recall study design sensitivity
 

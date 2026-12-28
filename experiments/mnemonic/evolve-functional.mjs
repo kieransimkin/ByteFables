@@ -135,6 +135,7 @@ export function createEvolutionSession(options={}){
  const config=configFor(options),{seed,population,samples,mode,objectives:goals,requireConstruction,languagePolicy,tierPolicy,constructionSearch,proposalFactor}=config;
  const training=copy(options.qualityTraining??trainDefaultQuality()),modelDigest=digest(JSON.stringify(training.model));
  const table=training.model.lexicalEvidence??null,pack=training.model.corpusPacks??null;
+ if(goals.includes('semanticDistinctiveness')&&!training.model.semantic)throw Error('Semantic distinctiveness requires --semantic-embeddings');
  if(goals.includes('compatibility')&&!training.model.contextual)throw Error('Compatibility objective requires --contextual-model');
  if(training.model.contextual)validateContextualModel(training.model.contextual);
  if(goals.some(k=>LEXICAL_OBJECTIVES.includes(k))&&!table)throw Error('Lexical objectives require --lexical-evidence');
