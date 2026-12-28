@@ -35,11 +35,18 @@
       "human_observations_collected": false
     },
     "bounds_calibration": {
-      "status": "clipped-model-complete; exact-population-review-pending",
+      "status": "clipped-model-and-exact-population-complete; independent-review-pending",
       "workflow_run_id": 52196048369,
       "source_commit": "d95fb646d19cf5db186ee9d99151e0893cbcdbad",
       "replications": 126000,
       "selected_results": "../research-paper/compact23-bounds-selected-results-v1.json"
+    },
+    "exact_population_bounds_calibration": {
+      "status": "synthetic-complete; independent-review-pending",
+      "workflow_run_id": 52196736418,
+      "source_commit": "aa07789580488a924d4bf984f7db15b9780caa1f",
+      "replications": 21000,
+      "selected_results": "../research-paper/compact23-exact-bounds-results-v1.json"
     }
   },
   "blocking_decisions": [
@@ -59,7 +66,7 @@
       "id": "missing_data_validation",
       "status": "exploratory-simulation-complete; independent-review-pending",
       "blocking": true,
-      "detail": "2,000-replication / 30-imputation synthetic calibration: false non-inferiority rates 3.70% MCAR and 3.15% codec-MAR (mildly conservative), but 96.8% under differential outcome-dependent MNAR at the boundary with zero shift; oracle-shift sensitivity restores coverage but is unavailable in real data. Full-grid reporting is now required. Independent statistical review and further validation remain blocking. The all-assigned sharp bounds and outcome-blind missingness audit are implemented; prospective missingness mitigation and analysis choices still require approval. The 126,000-trial clipped-model bounds calibration found no nominal-boundary declarations but little power except under low missingness or complete data; exact-population calibration and independent review remain pending."
+      "detail": "2,000-replication / 30-imputation synthetic calibration: false non-inferiority rates 3.70% MCAR and 3.15% codec-MAR (mildly conservative), but 96.8% under differential outcome-dependent MNAR at the boundary with zero shift; oracle-shift sensitivity restores coverage but is unavailable in real data. Full-grid reporting is now required. Independent statistical review and further validation remain blocking. The all-assigned sharp bounds and outcome-blind missingness audit are implemented; prospective missingness mitigation and analysis choices still require approval. The 126,000-trial clipped-model bounds calibration found no nominal-boundary declarations but little power except under low missingness or complete data; the exact-population calibration now corroborates these findings with zero boundary declarations in 7,000 trials per method and all 21,000 realized contrasts contained. Independent statistical review, a defensible prospective missingness plan and protocol approval remain blocking."
     },
     {
       "id": "sample_size",

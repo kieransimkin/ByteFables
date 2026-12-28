@@ -580,4 +580,23 @@ At the 10-point margin, the mixture had the following observed declaration count
 
 The sharp interval and the confidence penalty are distinct. At the zero-loss shift and 10-point margin, standard MCAR produced a mean identification width of 41.62 and 41.82 percentage points at 48 and 96 cohorts, respectively. Differential outcome-dependent MNAR produced widths of 57.05 and 57.21 points. Low missingness produced widths of 5.89 and 5.86 points; complete data had zero width. The corresponding mixture mean confidence penalties at 96 cohorts were 5.30, 5.12, 5.21 and 5.24 points. Increasing cohorts reduces sampling uncertainty but cannot remove the missing-outcome identification width.
 
-These findings distinguish statistical efficiency from identifiability. The mixture is more useful in this particular simulation but is not selected as the registered method. Reducing missingness prospectively is a priority because even the tighter confidence bound cannot overcome the large identification widths in the five original missingness scenarios. A separate exact-population calibration remains outstanding; no claim of calibrated human recall, approved margin, sample size, estimator, or recruitment follows.
+These findings distinguish statistical efficiency from identifiability. The mixture is more useful in this particular simulation but is not selected as the registered method. Reducing missingness prospectively is a priority because even the tighter confidence bound cannot overcome the large identification widths in the five original missingness scenarios. The separate exact-population calibration is reported below; no claim of calibrated human recall, approved margin, sample size, estimator, or recruitment follows.
+
+## Exact-population bounds calibration
+
+The separate [exact-population run 52196736418](https://github.com/kieransimkin/ByteFables/actions/runs/52196736418) completed at source commit `aa07789580488a924d4bf984f7db15b9780caa1f`. Both original ZIPs (18011148083 and 18010643842) were downloaded and independently matched to their SHA-256 receipts. Inspection covered both cohort counts, all seven scenarios and three exact truth conditions (42 cells of 500 trials), verified reported event rates and Wilson intervals, boundary declaration/coverage complements, and reported realized-truth containment. The [exact-target results ledger](compact23-exact-bounds-results-v1.json) records the selected aggregates and source receipts.
+
+The exact-additive model avoids clipping treatment probabilities. All 21,000 reported realized-data intervals contained the complete-data contrast. All three methods covered the exact population contrast in every reported replication and made zero non-inferiority declarations across the 7,000 exact-boundary trials per method. For each individual 500-trial boundary cell, zero declarations gives a pointwise 95% Wilson interval of 0–0.7624%; it does not imply zero error probability. The heterogeneous cells are not pooled to estimate a single error rate.
+
+Neither Hoeffding nor Chernoff KL declared non-inferiority anywhere in the exact-model matrix. The mixture declared only in low-missingness or complete-data conditions:
+
+| Cohorts | Missingness | Interior (-5 pp) declarations / 500 | Zero-loss declarations / 500 |
+|---:|---|---:|---:|
+| 48 | Low missingness | 0 | 34 |
+| 48 | Complete data | 2 | 279 |
+| 96 | Low missingness | 5 | 454 |
+| 96 | Complete data | 237 | 500 |
+
+At the zero-loss shift, mean identification widths at 96 cohorts were 41.67 pp (MCAR), 59.15 pp (differential outcome-dependent MNAR), 6.01 pp (low missingness) and zero (complete data). The corresponding mean mixture confidence penalties were 5.38, 5.15, 5.29 and 5.32 pp. Results corroborate the earlier clipped-model experiment under a separate exact-target model. The narrower latent baseline distribution makes this a complementary synthetic model, not a validation of real-world recall distributions.
+
+The deterministic feasibility envelope also shows that, for a realized observed contrast of zero and a hypothetical 10-point margin, the optimistic symmetric missingness ceiling under the mixture is 0.997% at 48 cohorts and 5.590% at 96 cohorts. For a realized observed contrast of -5 points it is infeasible at 48 cohorts and 0.621% at 96 cohorts. These are necessary best-case thresholds under equal cohort lower endpoints, not recommended targets or simulated power. Together the results motivate prospective response-completion measures and independent statistical review rather than additional unselected simulation grids. No method, margin, sample size or human-study design is approved.
