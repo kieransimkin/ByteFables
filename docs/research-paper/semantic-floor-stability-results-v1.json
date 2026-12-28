@@ -1,0 +1,64 @@
+{
+  "schema": "BFL-semantic-floor-stability-results/1",
+  "source": {
+    "runId": 52228505784,
+    "artifactId": 18022564393,
+    "archiveSha256": "75029c0de067d23f56a194b89920e4c813371f82de088652ef092c638a315f4b",
+    "auditSha256": "d162b320e53ce621b079b7754f735611ae831215a621286e12c74c7de8c98d72",
+    "reportSha256": "a2757bff0be37fac84eb5bb402af633516e1966944cb58224979c142213049b2"
+  },
+  "incumbent": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "fixturesPerWidth": 64,
+  "uniqueSeedGenomeObservations": 1280,
+  "nonIncumbentObservations": 896,
+  "nonIncumbentChanged": 896,
+  "policies": [
+    {
+      "id": "weighted-unconstrained",
+      "selectedSlots": 8,
+      "incumbentSlots": 2,
+      "nonIncumbentSlots": 6,
+      "seedsWithNonIncumbents": 4,
+      "widths": [
+        {
+          "bits": 256,
+          "allChanged": 0.75,
+          "allDistance": 0.7498301630434783,
+          "novelChanged": 1,
+          "novelDistance": 0.9998301630434783
+        },
+        {
+          "bits": 264,
+          "allChanged": 0.75,
+          "allDistance": 0.7499186197916666,
+          "novelChanged": 1,
+          "novelDistance": 0.9999186197916666
+        }
+      ]
+    },
+    {
+      "id": "weighted-semantic-floor",
+      "selectedSlots": 8,
+      "incumbentSlots": 3,
+      "nonIncumbentSlots": 5,
+      "seedsWithNonIncumbents": 4,
+      "widths": [
+        {
+          "bits": 256,
+          "allChanged": 0.625,
+          "allDistance": 0.6248301630434783,
+          "novelChanged": 1,
+          "novelDistance": 0.9998301630434783
+        },
+        {
+          "bits": 264,
+          "allChanged": 0.625,
+          "allDistance": 0.6248372395833334,
+          "novelChanged": 1,
+          "novelDistance": 0.9996744791666666
+        }
+      ]
+    }
+  ],
+  "limitations": "Historical semantic-floor experiment only. Observations shared across policy arms are counted once per seed/genome. Equal seed weighting, descriptive same-payload token change, not a human study or compatibility test."
+}
