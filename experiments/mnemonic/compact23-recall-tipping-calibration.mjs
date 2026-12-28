@@ -53,6 +53,7 @@ export function generateSyntheticReplication({cohorts=8,seed=20261231,trueDiffer
  assert.ok(baseRate>0&&baseRate<1);
  const rng=rngFor(seed),slots=[],participants=[],observations=[];
  const truth={compact23:0,control24:0},truthCounts={compact23:0,control24:0};
+ const realized={compact23:0,control24:0};
  const missingParts=Object.fromEntries(CODECS.map(c=>[c,{success:0,failure:0,count:0}]));
  const observedParts=Object.fromEntries(CODECS.map(c=>[c,{success:0,failure:0,count:0}]));
  const cohortTruth=Array.from({length:cohorts},()=>({compact23:0,control24:0}));
@@ -84,6 +85,7 @@ export function generateSyntheticReplication({cohorts=8,seed=20261231,trueDiffer
     const baseMissing=clamp(scenario.itemMissing+scenario.codecIncrement[codec],0,0.95);
     const qSuccess=baseMissing,qFailure=clamp(baseMissing+scenario.failureIncrement[codec],0,0.95);
     const y=rng()<p?1:0;
+    realized[codec]+=y;
     const itemMissing=rng()<(y===1?qSuccess:qFailure);
     const forcedMissing=dropped||!eligible;
     const q1=forcedMissing?1:qSuccess,q0=forcedMissing?1:qFailure;
@@ -120,7 +122,8 @@ export function generateSyntheticReplication({cohorts=8,seed=20261231,trueDiffer
  const summary={schema:'BFL-compact23-recall-summary/1',sourceRun:key.sourceRun,ids:key.ids,
   plannedSlots:slots.length,submittedSlots,missingSlots:slots.length-submittedSlots,participants,observations};
  return {key,summary,truthDifference:truth.compact23/truthCounts.compact23-truth.control24/truthCounts.control24,
-  generatingDifference:trueDifference,finiteCohortDelta,oracleShift:{commonShift,differentialShift,byCodec:shiftByCodec},
+  generatingDifference:trueDifference,finiteCohortDelta,
+  realizedDifference:realized.compact23/truthCounts.compact23-realized.control24/truthCounts.control24,oracleShift:{commonShift,differentialShift,byCodec:shiftByCodec},
   missingFractionByCodec:Object.fromEntries(CODECS.map(c=>[c,1-observedParts[c].count/(missingParts[c].count+observedParts[c].count)]))};
 }
 

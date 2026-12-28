@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {studentTQuantile} from './compact23-recall-design.mjs';
+import {boundedConfidenceAlternatives} from './compact23-recall-bounds-confidence.mjs';
 
 const CODECS=['compact23','control24'];
 const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
@@ -158,6 +159,7 @@ function allAssignedBounds(data,{margin,alpha}){
   cohortBounds:bounds,
   confidence:{method:'One-sided Hoeffding bound for independent bounded cohort contrasts',
    radius,lowerConfidenceBound,nonInferiority:lowerConfidenceBound>-margin},
+  confidenceAlternatives:boundedConfidenceAlternatives(bounds.map(x=>x.lower),{alpha,margin}),
   assumptions:'Binary outcomes; no assumptions about missing outcome values. Population inference assumes independent content cohorts and targets the mean of their expected full-data contrasts. Within-cohort dependence is unrestricted.',
   warning:'The identification interval bounds the realised complete-data contrast, not a population confidence interval. The Hoeffding lower bound is conservative and cannot repair non-independent cohorts or generalize an unrepresentative sample. No margin is selected.'};
 }
