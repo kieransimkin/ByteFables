@@ -1,0 +1,522 @@
+{
+  "schema": "BFL-directed-replication-results/1",
+  "source": {
+    "runId": 52221391881,
+    "artifactId": 18021030633,
+    "archiveSha256": "dbc71841bb640e61f299b4ec22eec8599bca3b210e69c3fb53c54e9ee31fd6d6",
+    "reportSha256": "ce23aa843f18a98e524d39084b39256796cd91dbf9e4447e16f410b19422b575",
+    "genomeSha256": {
+      "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117": "21aec2e8d51d53f53b576bd9dc557e79d851b956aa3d906b838815480f627dc9",
+      "4fddbe96524d78135ee8e87f7360aa56eab1f66a189f5e2a8e1b07cc5dcfefdc": "82aaea953e115f28070ad5b79e291327f451cee3bc027fb9489dd31db12a77f0",
+      "d4f1f7fa0288363ab618b81c22672b1892003271ff71fe84a6d6aeecf2e14098": "7db9e57cd77f1565e555baf0dde04bcfe2ae6588c2a8a53d37cdd5c2c7c1b13d",
+      "39878cd6dc635d1c7514438a53a1f0695e656bbedc901fbbebfdf6fde6b7cefd": "dfa1578786b6bbd3023520805da6f056d2c8cf280fe2d1873567c09dccceeb27",
+      "079e41f057e9a4389a5a18b4dcd47da6cc2a13a28c747f5eec4eb48bfcb1dfba": "850fa6136cafe3b5aa7fca49d35c579b7054694ae6143e99a6270d0d2891f1cc",
+      "1600df26e136b963aafb9f40f41db16f9f8c278764324a7947f97836ba0209df": "932db95a80e76be46f904a7d7df266bc8ca5dff0bc28e6e84bb213a39fd67409",
+      "5b9bca40ce23e3978a4511836c8e6614f77d5d66a3ae2772ca0517912b11f7ff": "542dcc1148fc8b6c2d3ada379b7f43f1c8a0da3a8f5002f686a506229d3707b9",
+      "d5662fa069fe1f4411cb3ed88e224efc90c128d3e74cc4ccb6b927fbed46c9c1": "2e4e045ef67bf40850679ea128a0c653820bedee93c7253f19d7ddcd4582be0b",
+      "711397abd94f9688508f8be5cf6f71b07da6a92b62cd4efdd12fd8bc99bba4bf": "b469a9873bf2a5dbd95175e2ed8933c684c0e37ed432b1715670cd2b81a2e5b5",
+      "90aa4a1c50e1bb9d993e3a9a5af92e37289470dcce957f155fb122a2359ac3fb": "61a945917bdabdbb188e6c6563f7301923441f65bd5a7a27275008617a242c2f"
+    },
+    "evidenceSha256": {
+      "pronunciation": "e266fd49b9ad950ba36190d06ec13a62c607e36890b08b5a700af2facdb53577",
+      "embeddings": "c74dee8a22a088143b5ef6b623a688e152b6f9c17c2fc06075266f8fd75ef435",
+      "vocabulary": "02f55e5c7a4198bf8d10770102eb1478b5d80690f4c145b82a10b9d9e7d35a4a"
+    }
+  },
+  "config": {
+    "generations": 3,
+    "selectionPerSize": 16,
+    "holdoutPerSize": 32,
+    "attempts": 72,
+    "qualified": 61,
+    "duplicate": 11,
+    "rejected": 0,
+    "selectedSlots": 21,
+    "incumbentSlots": 10,
+    "distinctNewGenomes": 9,
+    "checksumBits": 32,
+    "wordCeilings": [
+      23,
+      24,
+      163,
+      168
+    ]
+  },
+  "columns": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness",
+    "vocabularyHomophoneFraction"
+  ],
+  "unit": "percentage points, rounded to eight decimals; width order 256,264 bits",
+  "incumbent": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "pruning": {
+    "random": {
+      "qualified": 18,
+      "duplicate": 0
+    },
+    "directed": {
+      "qualified": 7,
+      "duplicate": 11,
+      "targetCounts": {
+        "or": 18
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 1296446721,
+      "lockSha256": "7532b586f97ea7f8bf751bb3bd95a3d525f107cd521e7719032d5def8256eba5",
+      "arms": [
+        {
+          "policy": "random-type",
+          "finalists": [
+            {
+              "id": "4fddbe96524d78135ee8e87f7360aa56eab1f66a189f5e2a8e1b07cc5dcfefdc",
+              "delta": [
+                [
+                  0.40673135,
+                  0.67934783,
+                  0.23073078,
+                  -0.67934783
+                ],
+                [
+                  0.79852569,
+                  1.171875,
+                  0.50515399,
+                  -0.390625
+                ]
+              ]
+            },
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "homophone-directed",
+          "finalists": [
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "id": "d4f1f7fa0288363ab618b81c22672b1892003271ff71fe84a6d6aeecf2e14098",
+              "delta": [
+                [
+                  0.36580738,
+                  0.95108696,
+                  1.12235125,
+                  0.4076087
+                ],
+                [
+                  0.33431077,
+                  1.171875,
+                  -0.5428684,
+                  -0.52083333
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1296446722,
+      "lockSha256": "ea58d55614100379f5936971ec795b47d52accd19fd7e9553fad80f60c6bca60",
+      "arms": [
+        {
+          "policy": "random-type",
+          "finalists": [
+            {
+              "id": "39878cd6dc635d1c7514438a53a1f0695e656bbedc901fbbebfdf6fde6b7cefd",
+              "delta": [
+                [
+                  -0.67768712,
+                  0,
+                  -0.13595841,
+                  -0.67934783
+                ],
+                [
+                  0.33207789,
+                  0.91145833,
+                  -0.08285727,
+                  -0.65104167
+                ]
+              ]
+            },
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "homophone-directed",
+          "finalists": [
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1296446723,
+      "lockSha256": "b253368f7640819c55c688ba661ff5ff6a5722812ca156d44c596e99e644ea9f",
+      "arms": [
+        {
+          "policy": "random-type",
+          "finalists": [
+            {
+              "id": "079e41f057e9a4389a5a18b4dcd47da6cc2a13a28c747f5eec4eb48bfcb1dfba",
+              "delta": [
+                [
+                  0.61081056,
+                  0.27173913,
+                  -1.35846706,
+                  -0.13586957
+                ],
+                [
+                  0.31097599,
+                  -0.65104167,
+                  0.54374333,
+                  0.52083333
+                ]
+              ]
+            },
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "homophone-directed",
+          "finalists": [
+            {
+              "id": "079e41f057e9a4389a5a18b4dcd47da6cc2a13a28c747f5eec4eb48bfcb1dfba",
+              "delta": [
+                [
+                  0.61081056,
+                  0.27173913,
+                  -1.35846706,
+                  -0.13586957
+                ],
+                [
+                  0.31097599,
+                  -0.65104167,
+                  0.54374333,
+                  0.52083333
+                ]
+              ]
+            },
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1296446724,
+      "lockSha256": "997dc56e2c95fb8284465534f64d8608f19c267ed73efc886111aaa6cd6d4127",
+      "arms": [
+        {
+          "policy": "random-type",
+          "finalists": [
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "homophone-directed",
+          "finalists": [
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1296446725,
+      "lockSha256": "602a27f23e9af0aeea5aa25fe033a203d08723f5abf1eb0925e125f6840a678b",
+      "arms": [
+        {
+          "policy": "random-type",
+          "finalists": [
+            {
+              "id": "1600df26e136b963aafb9f40f41db16f9f8c278764324a7947f97836ba0209df",
+              "delta": [
+                [
+                  -0.02398456,
+                  -0.4076087,
+                  0.21176896,
+                  0.67934783
+                ],
+                [
+                  0.23495439,
+                  0.13020833,
+                  0.87872827,
+                  -0.65104167
+                ]
+              ]
+            },
+            {
+              "id": "5b9bca40ce23e3978a4511836c8e6614f77d5d66a3ae2772ca0517912b11f7ff",
+              "delta": [
+                [
+                  0.1306653,
+                  0.4076087,
+                  0.50787693,
+                  -0.13586957
+                ],
+                [
+                  -0.26448828,
+                  0.26041667,
+                  -1.13081067,
+                  -0.52083333
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "homophone-directed",
+          "finalists": [
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "id": "d5662fa069fe1f4411cb3ed88e224efc90c128d3e74cc4ccb6b927fbed46c9c1",
+              "delta": [
+                [
+                  0.41077374,
+                  -0.13586957,
+                  1.47656874,
+                  0.27173913
+                ],
+                [
+                  0.7406212,
+                  0,
+                  -0.93253022,
+                  0.13020833
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1296446726,
+      "lockSha256": "a860c4ffd2c139fc6099e5b89010cbb3bc1884f04aa512e9c8b202b3ac7a0388",
+      "arms": [
+        {
+          "policy": "random-type",
+          "finalists": [
+            {
+              "id": "711397abd94f9688508f8be5cf6f71b07da6a92b62cd4efdd12fd8bc99bba4bf",
+              "delta": [
+                [
+                  -0.38059204,
+                  -0.4076087,
+                  -1.75711908,
+                  -0.27173913
+                ],
+                [
+                  0.37187274,
+                  -2.60416667,
+                  0.48393512,
+                  2.86458333
+                ]
+              ]
+            },
+            {
+              "id": "90aa4a1c50e1bb9d993e3a9a5af92e37289470dcce957f155fb122a2359ac3fb",
+              "delta": [
+                [
+                  0.03979381,
+                  1.90217391,
+                  -0.35818283,
+                  -1.76630435
+                ],
+                [
+                  0.42327695,
+                  -1.30208333,
+                  -0.11172721,
+                  1.82291667
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "homophone-directed",
+          "finalists": [
+            {
+              "id": "711397abd94f9688508f8be5cf6f71b07da6a92b62cd4efdd12fd8bc99bba4bf",
+              "delta": [
+                [
+                  -0.38059204,
+                  -0.4076087,
+                  -1.75711908,
+                  -0.27173913
+                ],
+                [
+                  0.37187274,
+                  -2.60416667,
+                  0.48393512,
+                  2.86458333
+                ]
+              ]
+            },
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "All selected slots, not all attempted genomes; exact full report and coverage in source artifact. Paired descriptive seed means, no human recall or policy superiority."
+}
