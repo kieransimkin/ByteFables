@@ -167,5 +167,25 @@ const byArm=Object.fromEntries(armIds.map(id=>[id,Object.fromEntries([32,33].map
 const contrasts=stabilityContrasts(report.runs,config.policies,incumbent);assert.deepEqual(byArm,report.byArm);assert.deepEqual(contrasts,report.contrasts);
 const diagnostics=frontDiagnostics(report.runs,config.policies,incumbent);
 const audit={schema:'BFL-stability-fitness-audit/1',reportSha256:hash(raw),lockSha256,genomeSha256,counts,slots,uniqueFinalists:unique.size,uniqueSeedEvaluations:uniqueEvaluations,uniqueHeldoutObservations:observationKeys.size,verified,byArm,contrasts,diagnostics,limitations:'Reproduces the finite gates, proposal draws, scores, fronts and original held-out encodings. Shared scoring implementation, not independent scientific validation. Conditional contrasts exclude empty novel fronts; transfer is descriptive. No new selection or promotion.'};
+const measured=JSON.parse(readFileSync(new URL('../../docs/research-paper/stability-fitness-results-v1.json',import.meta.url)));
+if(measured.source.reportSha256===audit.reportSha256){
+ assert.deepEqual(audit.lockSha256,measured.lockSha256);assert.deepEqual(audit.genomeSha256,measured.genomeSha256);
+ const novelKeys=new Set();
+ for(const r of report.runs)for(const arm of r.arms)for(const f of arm.finalists)if(f.id!==incumbent)for(const o of f.mapping.observations){assert.equal(o.exact,false);novelKeys.add(r.seed+':'+f.id+':'+o.bytes+':'+o.index);}
+ assert.deepEqual({...audit.counts,slots:audit.slots,uniqueFinalists:audit.uniqueFinalists,uniqueSeedEvaluations:audit.uniqueSeedEvaluations,uniqueHeldoutObservations:audit.uniqueHeldoutObservations,novelObservations:novelKeys.size},measured.counts);
+ const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-12);
+ for(const p of measured.policies){
+  const d=audit.diagnostics[p.id];
+  for(const k of ['divergentSeeds','identicalFinalFrontSeeds','commonNovelSeedCount'])assert.equal(d[k],p[k]);
+  assert.deepEqual(d.pairs.map(x=>x.firstDivergenceGeneration),p.firstDivergence);close(d.pairedNovelTransferDifference,p.pairedNovelTransferDifference);
+  for(const row of p.widths){
+   const width=row.bits/8;
+   for(const [i,objective] of ['quality','quality-stability'].entries()){
+    const v=audit.byArm[p.id+'-'+objective][width];assert.equal(v.nonIncumbentSlots,p.slots[i]);close(v.all.meanNormalizedDistance,row.all[i]);close(v.nonIncumbent.meanNormalizedDistance,row.novel[i]);
+   }
+   for(const [i,k] of measured.columns.entries())close(audit.contrasts[p.id][width].qualityDelta[k],row.qualityDelta[i]);
+  }
+ }
+}
 mkdirSync(out,{recursive:true});writeFileSync(join(out,'audit.json'),JSON.stringify(audit,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({counts,slots,uniqueFinalists:unique.size,diagnostics,contrasts},null,2));
