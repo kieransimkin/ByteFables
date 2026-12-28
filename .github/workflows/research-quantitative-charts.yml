@@ -14,6 +14,10 @@ on:
       - 'docs/research-paper/scripts/generate-remapping-attribution-chart.mjs'
       - 'docs/research-paper/scripts/generate-checksum-layout-chart.mjs'
       - 'docs/research-paper/scripts/generate-native-layout-charts.mjs'
+      - 'docs/research-paper/scripts/generate-native-evolution-charts.mjs'
+      - 'docs/research-paper/native-layout-evolution-results-v1.json'
+      - 'docs/research-paper/figures/glimmerfable-native-evolution-remapping.svg'
+      - 'docs/research-paper/figures/glimmerfable-native-evolution-quality.svg'
       - 'docs/research-paper/native-suffix-panel-results-v1.json'
       - 'docs/research-paper/figures/glimmerfable-native-layout-stability.svg'
       - 'docs/research-paper/figures/glimmerfable-native-layout-quality.svg'
@@ -85,6 +89,7 @@ jobs:
       - run: node experiments/mnemonic/verify-remapping-attribution-ledger.mjs docs/research-paper/remapping-attribution-results-v1.json remapping-attribution-artifact/remapping-attribution.json
       - run: node docs/research-paper/scripts/generate-checksum-layout-chart.mjs --check
       - run: node docs/research-paper/scripts/generate-native-layout-charts.mjs --check
+      - run: node docs/research-paper/scripts/generate-native-evolution-charts.mjs --check
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-native-suffix-panel
@@ -127,7 +132,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('docs/research-paper')
           manuscript = (root / 'manuscript.md').read_text()
-          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg', 'glimmerfable-local-pruning-targets.svg', 'glimmerfable-local-pruning-deltas.svg', 'glimmerfable-incumbent-remapping.svg', 'glimmerfable-local-remapping.svg', 'glimmerfable-remapping-attribution.svg', 'glimmerfable-checksum-layout.svg', 'glimmerfable-native-layout-stability.svg', 'glimmerfable-native-layout-quality.svg'):
+          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg', 'glimmerfable-local-pruning-targets.svg', 'glimmerfable-local-pruning-deltas.svg', 'glimmerfable-incumbent-remapping.svg', 'glimmerfable-local-remapping.svg', 'glimmerfable-remapping-attribution.svg', 'glimmerfable-checksum-layout.svg', 'glimmerfable-native-layout-stability.svg', 'glimmerfable-native-layout-quality.svg', 'glimmerfable-native-evolution-remapping.svg', 'glimmerfable-native-evolution-quality.svg'):
               assert ET.parse(root / 'figures' / name).getroot().tag == '{http://www.w3.org/2000/svg}svg'
               assert '(figures/' + name + ')' in manuscript
           PY
