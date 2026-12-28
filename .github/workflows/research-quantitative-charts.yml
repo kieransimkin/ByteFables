@@ -8,6 +8,10 @@ on:
       - 'docs/research-paper/scripts/generate-weighted-pruning-charts.mjs'
       - 'docs/research-paper/scripts/generate-weighted-fixed-panel-charts.mjs'
       - 'docs/research-paper/scripts/generate-semantic-floor-charts.mjs'
+      - 'docs/research-paper/scripts/generate-local-pruning-charts.mjs'
+      - 'docs/research-paper/local-semantic-results-v1.json'
+      - 'docs/research-paper/figures/glimmerfable-local-pruning-targets.svg'
+      - 'docs/research-paper/figures/glimmerfable-local-pruning-deltas.svg'
       - 'docs/research-paper/semantic-floor-results-v1.json'
       - 'docs/research-paper/figures/glimmerfable-semantic-floor-transfer.svg'
       - 'docs/research-paper/figures/glimmerfable-semantic-floor-deltas.svg'
@@ -48,6 +52,7 @@ jobs:
       - run: node docs/research-paper/scripts/generate-weighted-pruning-charts.mjs --check
       - run: node docs/research-paper/scripts/generate-weighted-fixed-panel-charts.mjs --check
       - run: node docs/research-paper/scripts/generate-semantic-floor-charts.mjs --check
+      - run: node docs/research-paper/scripts/generate-local-pruning-charts.mjs --check
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-weighted-fixed-panel
@@ -62,7 +67,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('docs/research-paper')
           manuscript = (root / 'manuscript.md').read_text()
-          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg'):
+          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg', 'glimmerfable-local-pruning-targets.svg', 'glimmerfable-local-pruning-deltas.svg'):
               assert ET.parse(root / 'figures' / name).getroot().tag == '{http://www.w3.org/2000/svg}svg'
               assert '(figures/' + name + ')' in manuscript
           PY

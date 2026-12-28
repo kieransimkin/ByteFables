@@ -45,6 +45,24 @@ if(report.profile==='semantic-floor'){
   }
  }
 }
+if(report.profile==='local-semantic-pruning'){
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/local-semantic-results-v1.json',import.meta.url)));
+ if(ledger.source.reportSha256===expectedReportSha){
+  assert.deepEqual(summary.genomeSha256,ledger.source.genomeSha256);
+  assert.equal(summary.selectedSlots,ledger.config.selectedSlots);
+  assert.deepEqual(summary.attemptCounts,{qualified:72,duplicate:0,rejected:0});
+  for(const [i,r] of summary.runs.entries()){
+   const l=ledger.runs[i];assert.equal(r.seed,l.seed);assert.equal(summary.lockSha256[r.seed],l.lockSha256);
+   assert.equal(r.selectionFixtureSha256,l.selectionFixtureSha256);assert.equal(r.holdoutFixtureSha256,l.holdoutFixtureSha256);
+   for(const [j,a] of r.arms.entries()){
+    const b=l.arms[j];assert.equal(a.policy,b.policy);
+    assert.deepEqual(a.attempts.filter(x=>x.operator==='pruning').map(({proposal:q})=>({word:q.word,edgeCount:q.edgeCount,selectedCosine:q.selectedCosine??null,knownPairs:q.knownPairs??null,sentence:q.sentence??null,node:q.node??null,index:q.index??null})),b.pruning);
+    assert.deepEqual(a.finalists.map(f=>f.id),b.finalists.map(f=>f.id));
+    for(const [k,f] of a.finalists.entries())for(const [wi,w] of [32,33].entries())for(const [mi,m] of ledger.columns.entries())assert.ok(Math.abs(f.delta[w][m]-b.finalists[k].delta[wi][mi])<1e-12);
+   }
+  }
+ }
+}
 for(const [name,digest] of Object.entries(src.frozenFileSha256))checked(join(frozen,name),digest);
 loadCodecs(frozen);
 const compact=JSON.parse(readFileSync(join(frozen,'minimized-mixed.genome.json')));assert.equal(compileGenome(compact).id,src.compactId);

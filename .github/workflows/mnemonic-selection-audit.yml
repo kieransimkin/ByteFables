@@ -7,6 +7,7 @@ on:
       - 'experiments/mnemonic/encoding-stability.mjs'
       - 'tests/mnemonic-encoding-stability.test.mjs'
       - 'docs/research-paper/semantic-floor-results-v1.json'
+      - 'docs/research-paper/local-semantic-results-v1.json'
       - '.github/workflows/mnemonic-selection-audit.yml'
   workflow_dispatch:
     inputs:
@@ -41,16 +42,16 @@ jobs:
         with:
           name: compact23-matched-fitness-ablation
           path: audit-input
-          run-id: '${{ inputs.run_id || ''52224125213'' }}'
+          run-id: '${{ inputs.run_id || ''52228003128'' }}'
           github-token: '${{ github.token }}'
       - run: node --test tests/mnemonic-encoding-stability.test.mjs
       - name: Replay original selection
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 || ''a2757bff0be37fac84eb5bb402af633516e1966944cb58224979c142213049b2'' }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07'' }}'
         run: node experiments/mnemonic/audit-matched-selection.mjs frozen-input audit-input audit-results "$REPORT_SHA"
       - name: Compare held-out encodings against frozen baseline
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 || ''a2757bff0be37fac84eb5bb402af633516e1966944cb58224979c142213049b2'' }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07'' }}'
         run: node experiments/mnemonic/audit-encoding-stability.mjs frozen-input audit-input audit-results "$REPORT_SHA"
       - uses: actions/upload-artifact@v4
         with:
