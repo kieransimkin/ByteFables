@@ -487,6 +487,12 @@ All numeric results are linked to the public research implementation and CI arti
 
 [61] Ishiguro, S., & Saito, S. (2024). The Semantic Similarity Effect on Short-Term Memory: Null Effects of Affectively Defined Semantic Similarity. *Journal of Cognition*, 7(1), 24. DOI: 10.5334/joc.349. https://pubmed.ncbi.nlm.nih.gov/38370868/
 
+[62] Trabasso, T., & van den Broek, P. (1985). Causal thinking and the representation of narrative events. *Journal of Memory and Language*, 24(5), 612–630. DOI: 10.1016/0749-596X(85)90049-X. https://www.sciencedirect.com/science/article/pii/0749596X8590049X
+
+[63] Brownstein, A. L., & Read, S. J. (2007). Situation models and memory: The effects of temporal and causal information on recall sequence. *Memory*, 15(7), 730–745. DOI: 10.1080/09658210701539596. https://pubmed.ncbi.nlm.nih.gov/17852724/
+
+[64] Antony, J., Lozano, A., Dhoat, P., Chen, J., & Bennion, K. (2024). Causal and Chronological Relationships Predict Memory Organization for Nonlinear Narratives. *Journal of Cognitive Neuroscience*, 36(11), 2368–2385. DOI: 10.1162/jocn_a_02216. https://pubmed.ncbi.nlm.nih.gov/38991132/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -580,6 +586,16 @@ To investigate semantic reconstruction [59–61] with separately qualified gener
 The [fixture bank run 52210374377](https://github.com/kieransimkin/ByteFables/actions/runs/52210374377) also passed. The downloaded ZIP and JSON were independently digest-verified: eight screening and 24 holdout groups, zero duplicate attempts, 128 source texts. All Control24 sampled clauses are two-word fragments; Compact23 sampled 28 two-word and four three-word clauses. This distribution limits generalization. The bank is public synthetic material, not an independent natural-language holdout.
 
 The [review import specification](../specs/mnemonic-reviewed-paraphrase-audit-v1.md) defines a bounded offline bridge for independently judged Potbot diversity outputs. Preserve all planned attempts, separate disagreement and absent ratings, bind outputs to exact fixture identities, and classify accepted one-word replacements by same-clause grammar feasibility. This is not whole-story reachability or human recall. There are no imported model outcomes yet; qualification and independent review must precede interpretation. Missing-word work remains deferred.
+
+### Narrative ordering: causal constraints versus encoded order
+
+Trabasso and van den Broek [62] found causal network properties predictive of several narrative recall measures; Brownstein and Read [63] reported that recall transitions followed causal and temporal links. Antony et al. [64] found causal and chronological strategies could dominate presentation order even under instructions to reproduce that order. This is a warning as well as motivation: a compelling but differently ordered narrative may increase reconstruction errors in a mnemonic requiring exact order. These studies use substantially richer narratives than our short clauses; no quantitative transfer is assumed. See the [dated source register](literature-sources-narrative-order-2026-12-28.json).
+
+![Figure R8. Three distinct labelled events have six unconstrained orders, two orders under a fork, or one under a chain.](figures/narrative-order-constraints.svg)
+
+**Figure R8.** Exact illustrative linear-extension counts and order-domain losses, not observed human recall. For a fixed set of distinct events, a directed precedence graph defines feasible orders. A bounded subset dynamic program counts and ranks/unranks these orders; cyclic judgements are inconsistent and no score is awarded. Restricting the order domain from n! to L possibilities costs log2(n!/L) bits for that set; global capacity requires a separate construction proof.
+
+The [narrative order review specification](../specs/mnemonic-narrative-order-v1.md) builds shuffled public clause packets, preserves independently judged ambiguity, compares canonical ordering with reversed and shuffled controls, and counts all feasible orders under unanimous directional constraints. This differs from the existing thematic adjacency proxy. No reviewers or models have supplied results yet; the frozen encoders and recall study are unchanged. Missing-word work remains deferred.
 
 ## Human delayed-recall study design sensitivity
 
