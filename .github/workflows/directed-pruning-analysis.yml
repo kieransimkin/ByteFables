@@ -1,0 +1,56 @@
+name: Directed pruning paired analysis
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/summarize-directed-pruning.mjs'
+      - 'tests/mnemonic-directed-summary.test.mjs'
+      - '.github/workflows/directed-pruning-analysis.yml'
+      - 'docs/research-paper/directed-pruning-results-v1.json'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed directed-replication workflow run ID
+        required: true
+        default: '52221391881'
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52219653534'
+          github-token: '${{ github.token }}'
+          path: pilot-artifact
+      - name: Verify historical report bytes and reproduce paired analysis
+        run: |
+          echo '569ff6a5f60378dc18724481a246342200f851a4838b4cbc594549dbf30bbdbb  pilot-artifact/fitness-results/report.json' | sha256sum --check
+          node experiments/mnemonic/summarize-directed-pruning.mjs pilot-artifact pilot-summary
+          node --test tests/mnemonic-directed-summary.test.mjs
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '${{ inputs.run_id }}'
+          github-token: '${{ github.token }}'
+          path: replication-artifact
+      - name: Analyse completed replication
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          node experiments/mnemonic/summarize-directed-pruning.mjs replication-artifact replication-summary
+          node -e "if(require('./replication-summary/paired-summary.json').profile!=='directed-replication')process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: directed-pruning-paired-summary
+          path: |
+            pilot-summary/
+            replication-summary/
+          if-no-files-found: error
