@@ -51,6 +51,10 @@ barcodes, animation, public 2D/3D avatars, WebGL/Unity sprites, print/metal,
 audio/LED/NFC, accessibility and speculative storage media. **Those formats are
 planned/researched, not implemented** by the first TypeScript foundation.
 
+## Named mnemonic research models
+
+**DenseFable** is the compact-encoding family (frozen Compact23 and Control24 research versions). **RecallFable** is the experimental memory-optimisation family. See the [model catalogue](docs/research-paper/model-catalogue-v1.json) and [first matched fitness results](docs/research-paper/matched-fitness-smoke-results-v1.json). Names are display metadata, not interoperable format IDs; no candidate is promoted for secret archival.
+
 ## Stage 3 — standards interoperability (public-only)
 
 The canonical codec registry now exposes reversible Base45, Base64,
