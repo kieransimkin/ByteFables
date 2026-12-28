@@ -1,0 +1,117 @@
+{
+  "schema": "BFL-width-balanced-results/1",
+  "source": {
+    "runId": 52218695221,
+    "artifactId": 18020105624,
+    "archiveSha256": "ab1c6779d2a7fb2c1c5a8d9441d9c1c5e613499dc6353a7a864b355dfa5a8fa7",
+    "reportSha256": "abb3dd4f04b874e81a84080e96f9d877a72ed0078139b3eec743552f71f5d3b7"
+  },
+  "config": {
+    "seeds": [
+      1296446209,
+      1296446210
+    ],
+    "generations": 3,
+    "selectionPerSize": 16,
+    "holdoutPerSize": 32,
+    "attempts": 24,
+    "uniqueEvaluationsPerSeed": [
+      7,
+      7
+    ]
+  },
+  "columns": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness"
+  ],
+  "candidates": [
+    {
+      "id": "134819fa821a24873ade16ae9e1e4d59d049c0dbd28df37b295d9fd221852e8f",
+      "seed": 1296446209,
+      "deltaByWidth": {
+        "32": [
+          -0.0006318505587529222,
+          -0.005434782608695454,
+          0.011422098693582017
+        ],
+        "33": [
+          -0.00015079427152997482,
+          0.01041666666666663,
+          0.004269715656695483
+        ]
+      }
+    },
+    {
+      "id": "42c0dcadc9b0f30c247ea18486912a024b063cfbed41164e55d8c462a62b7426",
+      "seed": 1296446209,
+      "deltaByWidth": {
+        "32": [
+          -0.0044049595608343095,
+          -0.016304347826086918,
+          0.015040579261119014
+        ],
+        "33": [
+          -0.00529500379511616,
+          0.00911458333333337,
+          0.008892942762284417
+        ]
+      }
+    },
+    {
+      "id": "46bbff4d48c7be81c2ff8c32b9f2302c2a26e16ebbce63f6c6b99e4b1aeb454f",
+      "seed": 1296446210,
+      "deltaByWidth": {
+        "32": [
+          -0.008120070657409828,
+          0.01902173913043459,
+          0.008598310904542883
+        ],
+        "33": [
+          0.0025792144919781768,
+          0.009114583333333592,
+          0.011742039554429595
+        ]
+      }
+    },
+    {
+      "id": "5d147ed8b4a85919b193ea4548bfb3db7479b72d2ac3164261631d330ebb9c6d",
+      "seed": 1296446210,
+      "deltaByWidth": {
+        "32": [
+          -0.000554138842743801,
+          0.028532608695651662,
+          0.008004705162420411
+        ],
+        "33": [
+          0.0026559732277408044,
+          -0.00911458333333337,
+          0.009728854188241098
+        ]
+      }
+    }
+  ],
+  "locked": {
+    "1296446209": {
+      "pooled": [
+        "134819fa821a24873ade16ae9e1e4d59d049c0dbd28df37b295d9fd221852e8f",
+        "42c0dcadc9b0f30c247ea18486912a024b063cfbed41164e55d8c462a62b7426"
+      ],
+      "worst-width": [
+        "134819fa821a24873ade16ae9e1e4d59d049c0dbd28df37b295d9fd221852e8f",
+        "42c0dcadc9b0f30c247ea18486912a024b063cfbed41164e55d8c462a62b7426"
+      ]
+    },
+    "1296446210": {
+      "pooled": [
+        "46bbff4d48c7be81c2ff8c32b9f2302c2a26e16ebbce63f6c6b99e4b1aeb454f",
+        "5d147ed8b4a85919b193ea4548bfb3db7479b72d2ac3164261631d330ebb9c6d"
+      ],
+      "worst-width": [
+        "46bbff4d48c7be81c2ff8c32b9f2302c2a26e16ebbce63f6c6b99e4b1aeb454f",
+        "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117"
+      ]
+    }
+  },
+  "limitations": "Highly overlapping selections; two seeds insufficient to infer policy superiority. No human outcomes or model promotion."
+}

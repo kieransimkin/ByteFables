@@ -503,6 +503,12 @@ All numeric results are linked to the public research implementation and CI arti
 
 [69] Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research*, 11, 2079–2107. https://www.jmlr.org/papers/v11/cawley10a.html
 
+[70] Farrell, S., & Lewandowsky, S. (2003). Dissimilar items benefit from phonological similarity in serial recall. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 29(5), 838–849. DOI: 10.1037/0278-7393.29.5.838. https://pubmed.ncbi.nlm.nih.gov/14516217/
+
+[71] Lian, A., Karlsen, P. J., & Eriksen, T. B. (2004). Opposing effects of phonological similarity on item and order memory of words and nonwords in the serial recall task. *Memory*, 12(3), 314–337. DOI: 10.1080/096582103440000426. https://pubmed.ncbi.nlm.nih.gov/15279435/
+
+[72] Nimmo, L. M., & Roodenrys, S. (2004). Investigating the phonological similarity effect: Syllable structure and the position of common phonemes. *Journal of Memory and Language*, 50(3), 245–258. DOI: 10.1016/j.jml.2003.11.001. https://www.sciencedirect.com/science/article/abs/pii/S0749596X03001475
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -660,6 +666,18 @@ A local replay of the [original fixed-panel report](fixed-panel-phonetic-risk-ma
 **Figure R14.** Illustrative accounting, not measured memory errors.
 
 The existing predicate (see [recall-distinctiveness specification](../specs/mnemonic-recall-distinctiveness-v1.md), sources [16,31]) rejects credit for any occurrence with at least one of four flags. An optional diagnostic now counts all sixteen mutually exclusive bitmasks, preserving the exact union and all intersections. For accounting only, split each flagged occurrence equally among its active flags; the allocated fractions sum to the original penalty. Average fractions per story, not per token across stories, consistent with the existing objective. Replay the locked panel, demand exact agreement with the original report, and publish size-specific paired allocations and mask counts separately. This is arithmetic over an existing proxy, not a new psychological model, causal attribution or a new objective. No selection or tuning on the fixed panel. Diagnostic CI results pending.
+
+### Width-balanced results and targeted vocabulary pruning
+
+The [verified width-balanced results ledger](width-balanced-results-v1.json) records [run 52218695221](https://github.com/kieransimkin/ByteFables/actions/runs/52218695221), artifact 18020105624. Four distinct non-incumbent finalists emerged from two seeds, 24 attempts and 32 holdout stories per width. Both policies selected the same two finalists on the first seed; on the second they shared one finalist, while worst-width also retained the incumbent. One shared candidate (46bbff4d…) improved recall distinctiveness by 0.01902 and 0.00911 and semantic distinctiveness by 0.00860 and 0.01174 at 32 and 33 bytes, respectively; coherence changed by −0.00812 and +0.00258. No demonstrated superiority of the selection policy or human recall. No model promoted.
+
+The [risk-accounting replay](fixed-panel-risk-accounting-results-v1.json) passed exact report parity ([run 52219111121](https://github.com/kieransimkin/ByteFables/actions/runs/52219111121), artifact 18019048441). The average 264-bit penalty increase across eight prior finalists is 0.013671875; allocated homophone exposure accounts for 0.00862630 (63.1%), near phones 0.00309245 and repetition 0.00195313. At 256 bits the corresponding total decreases by 0.01783288. These are equal-split accounting values, not causal memory mechanisms.
+
+Farrell and Lewandowsky [70], Lian et al. [71] and Nimmo and Roodenrys [72] show that item and order recall can respond differently to phonological similarity, including benefits under some conditions. The [dated source register](literature-sources-directed-pruning-2026-12-28.json) records the targeted literature check. Rather than assuming all sound similarity is detrimental, test whether directed proposals can improve our *existing* proxy under fixed capacity. No change to the proxy or human-study endpoint.
+
+![Figure R15. Matched random-type and directed homophone pruning of an illustrative vocabulary.](figures/directed-vocabulary-pruning.svg)
+
+**Figure R15.** Illustrative proposals, not actual candidate outcomes. Both arms remove a single eligible word type from every occurrence in its parent grammar, never empty an edge; a type occurring in a singleton edge is protected. The directed arm chooses among eligible types with maximal distinct exact-homophone partner count in the parent vocabulary; ties use the seeded RNG. Random control selects uniformly among all eligible types. If no directed collision exists, consume a no-op attempt. Both arms also use rank rotation, worst-width selection, reintroduce the frozen incumbent to each selection pool, identical capacity/checksum/proof gates and fresh fixture domains. Preserve all attempted word removals and edge counts. This controls the type-level mutation budget, not the number of changed edges or capacity impact. The bounded experiment uses two new seeds, 24 attempts, 16 selection and 32 holdout fixtures per width, with IDs locked before evaluation. No automatic promotion; results pending. See [specification](../specs/mnemonic-matched-fitness-v1.md).
 
 ## Human delayed-recall study design sensitivity
 

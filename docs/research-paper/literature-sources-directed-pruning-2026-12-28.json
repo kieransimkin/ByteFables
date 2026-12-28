@@ -1,0 +1,71 @@
+{
+  "schema": "BFL-literature-source-register/2",
+  "date": "2026-12-28",
+  "status": "targeted scoping; abstracts, not systematic",
+  "queries": [
+    "phonological similarity effect serial recall word lists phonological confusability Baddeley 1966 acoustic semantic similarity",
+    "phonological similarity effect serial recall recall order item memory dissimilar phonological similarity mixed lists"
+  ],
+  "sources": [
+    {
+      "n": 70,
+      "citation": "Farrell, S., & Lewandowsky, S. (2003). Dissimilar items benefit from phonological similarity in serial recall. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 29(5), 838–849. DOI: 10.1037/0278-7393.29.5.838.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14516217/",
+      "access": "published abstract",
+      "claim": "Dissimilar items in mixed lists could benefit when order and intrusion errors were separated or controlled.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "n": 71,
+      "citation": "Lian, A., Karlsen, P. J., & Eriksen, T. B. (2004). Opposing effects of phonological similarity on item and order memory of words and nonwords in the serial recall task. *Memory*, 12(3), 314–337. DOI: 10.1080/096582103440000426.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15279435/",
+      "access": "published abstract",
+      "claim": "Effects depended on lexicality, phonological similarity type and scoring procedure.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "n": 72,
+      "citation": "Nimmo, L. M., & Roodenrys, S. (2004). Investigating the phonological similarity effect: Syllable structure and the position of common phonemes. *Journal of Memory and Language*, 50(3), 245–258. DOI: 10.1016/j.jml.2003.11.001.",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0749596X03001475",
+      "access": "publisher abstract",
+      "claim": "Rhyming lists facilitated item recall but harmed order memory; other shared phoneme positions harmed order without item benefit.",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "otherLeads": [
+    {
+      "title": "Short-term memory for word sequences as a function of acoustic, semantic and formal similarity",
+      "authors": "A. D. Baddeley",
+      "year": 1966,
+      "doi": "10.1080/14640746608400055",
+      "url": "https://journals.sagepub.com/doi/10.1080/14640746608400055",
+      "access": "publisher abstract",
+      "decision": "Classic short-term similarity effect; different task, no new quantitative claim."
+    },
+    {
+      "title": "The influence of acoustic and semantic similarity on long-term memory for word sequences",
+      "authors": "A. D. Baddeley",
+      "year": 1966,
+      "doi": "10.1080/14640746608400047",
+      "url": "https://journals.sagepub.com/doi/10.1080/14640746608400047",
+      "access": "publisher abstract",
+      "decision": "Long-term task nuance; not used as a direct estimate."
+    },
+    {
+      "title": "Dissociable lexical and phonological influences on serial recognition and serial recall",
+      "authors": "S. E. Gathercole, S. J. Pickering, M. Hall, S. M. Peaker",
+      "year": 2001,
+      "doi": "10.1080/02724980042000002",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11216312/",
+      "access": "published abstract",
+      "decision": "Distinct item/order errors; follow-up."
+    },
+    {
+      "title": "Verbal Working Memory and Language Production: Common Approaches to the Serial Ordering of Verbal Information",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3000524/",
+      "access": "indexed excerpt",
+      "decision": "Review lead; not primary evidence."
+    }
+  ],
+  "limitations": "No claim that exact global homophones necessarily harm delayed human recall. Reuse existing pronunciation evidence and proxy; actual independent validation remains pending."
+}
