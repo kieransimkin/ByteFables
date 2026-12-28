@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {makePublicFixtures} from '../experiments/mnemonic/matched-fitness-search.mjs';
-import {summarize,renderChart,renderProposalChart,proposalDiagnostics,metrics,passesSemanticFloor,floorDiagnostics,renderFloorChart} from '../experiments/mnemonic/summarize-directed-pruning.mjs';
+import {summarize,renderChart,renderProposalChart,proposalDiagnostics,metrics,passesSemanticFloor,floorDiagnostics,renderFloorChart,validateLocalDescriptor,localProposalDiagnostics} from '../experiments/mnemonic/summarize-directed-pruning.mjs';
 const dir='pilot-artifact/fitness-results';
 const available=existsSync(join(dir,'report.json'));
 const load=()=>JSON.parse(readFileSync(join(dir,'report.json')));
@@ -133,4 +133,42 @@ test('semantic-floor report shape, selection rejection and lock checks',{skip:!a
  assert.equal(s.selectedSlots,8);assert.deepEqual(Object.keys(s.meanContrasts),['floorMinusUnconstrained']);
  assert.ok(renderChart(s).includes('Semantic floor minus unconstrained'));
  r.runs[0].arms[1].attempts[0].selectionDeltaByWidth=zero;assert.throws(()=>summarize(r,locks,genome));
+});
+
+test('local proposal diagnostics preserve the edge, missing evidence and policy weight',()=>{
+ const p={status:'proposed',scope:'local-edge',sentence:1,node:'a',index:2,word:'cat',partner:'kitten',edgeCount:1,wordsBefore:10,wordsAfter:9,sampledPairs:16,knownPairs:12,selectedCosine:.5,selectedWeight:26};
+ validateLocalDescriptor(p,'local-semantic');assert.throws(()=>validateLocalDescriptor(p,'local-random'));
+ const d=localProposalDiagnostics([{operator:'pruning',proposal:p},{operator:'pruning',proposal:{...p,node:'b',selectedCosine:null,selectedWeight:1}},{operator:'pruning',proposal:{status:'no-eligible-type',scope:'local-edge'}}],'local-semantic');
+ assert.deepEqual(d,{proposed:2,distinctEdges:2,distinctEdgeWords:2,knownSelectedPairs:1,unknownSelectedPairs:1,meanSelectedCosine:.5,totalSampledPairs:32,totalKnownPairs:24});
+ assert.throws(()=>validateLocalDescriptor({...p,wordsAfter:8},'local-semantic'));
+ assert.throws(()=>validateLocalDescriptor({...p,knownPairs:0},'local-semantic'));
+ assert.equal(localProposalDiagnostics([],'local-random').meanSelectedCosine,null);
+});
+test('local profile checks baseline-relative selection and all three contrasts',{skip:!available},()=>{
+ // Historical incumbent cloned solely to exercise the new report schema.
+ const r=load(),original=structuredClone(r.runs[0]),seeds=Array.from({length:4},(_,i)=>0x4d463801+i);
+ const policies=['homophone-weighted','local-random','local-semantic'],hash=x=>createHash('sha256').update(x).digest('hex');
+ const base=r.source.compactId,zero=Object.fromEntries([32,33].map(w=>[w,Object.fromEntries(metrics.slice(0,3).map(k=>[k,0]))]));
+ const fit=structuredClone(original.frozen.compact23),selection=structuredClone(fit);
+ for(const w of [32,33]){fit.bySize[w].stories=64;selection.bySize[w].stories=32;}
+ const incumbent={...structuredClone(original.arms[0].finalists[0]),id:base,holdout:fit,rawSelection:selection,selectionDeltaByWidth:zero,holdoutDeltaByWidth:zero,selection:Object.fromEntries(metrics.slice(0,3).map(k=>[k,.5]))};
+ r.profile='local-semantic-pruning';r.config={seeds,generations:3,selectionPerSize:32,holdoutPerSize:64,policies,retainIncumbent:true};
+ r.runs=seeds.map(seed=>{
+  const run=structuredClone(original);run.seed=seed;run.frozen.compact23=fit;run.baselineRawSelection=structuredClone(selection);
+  for(const [split,n] of [['selection',32],['holdout',64]])run[split+'FixtureSha256']=hash(JSON.stringify(makePublicFixtures(seed,split,n,hash)));
+  run.arms=policies.map((arm,i)=>{
+   const a=structuredClone(original.arms[0]);Object.assign(a,{arm,seed,mutationPolicy:arm,finalists:[structuredClone(incumbent)]});
+   for(const x of a.attempts){x.status='duplicate';x.reason=null;
+    if(x.operator==='pruning')x.proposal=i?{status:'proposed',scope:'local-edge',sentence:0,node:'a',index:0,word:'cat',partner:'kitten',edgeCount:1,wordsBefore:2,wordsAfter:1,sampledPairs:16,knownPairs:16,selectedCosine:.5,selectedWeight:i===2?26:1}:{status:'proposed',word:'cat',edgeCount:1,homophonePartners:1};
+   }
+   a.history=Array.from({length:3},(_,j)=>({generation:j+1,ids:[base]}));return a;
+  });run.locked=run.arms.map(a=>({arm:a.arm,seed,ids:[base]}));return run;
+ });
+ const locks=seed=>Buffer.from(JSON.stringify(r.runs.find(x=>x.seed===seed).locked));
+ const result=summarize(r,locks,genome);
+ assert.deepEqual(Object.keys(result.meanContrasts),['localSemanticMinusLocalRandom','localRandomMinusGlobal','localSemanticMinusGlobal']);
+ assert.equal(result.selectedSlots,12);assert.equal(result.byPolicy['local-semantic'].localDiagnostics.knownSelectedPairs,12);
+ assert.ok(renderChart(result).includes('Local semantic minus local random'));
+ r.runs[0].baselineRawSelection.bySize[32].coherent=.99;
+ assert.throws(()=>summarize(r,locks,genome),/baseline-relative selection mismatch/);
 });
