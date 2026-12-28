@@ -26,3 +26,9 @@ test('public fixture domains are deterministic, disjoint and correctly sized',()
  assert.equal(new Set([...a,...b]).size,16);assert.deepEqual(a.map(x=>x.length),[64,64,64,64,66,66,66,66]);
  assert.notDeepEqual(a,makePublicFixtures(2,'selection',4,hash));
 });
+
+test('described mutation keeps proposal metadata even for a rejected candidate',()=>{
+ const base=row('base',.5,.5,.5);
+ const result=runMatchedArm({arm:ARMS[3],seed:1,generations:1,baseline:base,random:()=>()=>0,propose:()=>{throw Error('legacy callback must not run')},proposeDescribed:(g,r,op)=>({genome:{op},proposal:{status:'sampled',operator:op}}),evaluate:g=>g.op==='rotation'?base:{id:'bad',status:'rejected',reason:'capacity'}});
+ assert.deepEqual(result.attempts.map(a=>a.proposal),[{status:'sampled',operator:'rotation'},{status:'sampled',operator:'pruning'}]);assert.deepEqual(result.attempts.map(a=>a.status),['duplicate','rejected']);assert.deepEqual(result.finalists,[base]);
+});
