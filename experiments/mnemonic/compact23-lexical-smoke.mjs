@@ -22,10 +22,18 @@ for(let i=0;i<12;i++){
  assert.ok(p>=0);
  const changed=w=>words.map((x,j)=>j===p?w:x).join(' ');
  const typo=changed(words[p].slice(0,1)+words[p].slice(2));
+ const insertion=changed(words[p].slice(0,1)+'z'+words[p].slice(1));
+ const substitution=changed((words[p][0]==='z'?'q':'z')+words[p].slice(1));
+ const k=words[p].split('').findIndex((ch,j)=>j+1<words[p].length&&ch!==words[p][j+1]);
+ assert.ok(k>=0);
+ const transposition=changed(words[p].slice(0,k)+words[p][k+1]+words[p][k]+words[p].slice(k+2));
  const split=changed(words[p].slice(0,2)+' '+words[p].slice(2));
  const merged=[words[0]+words[1],...words.slice(2)].join(' ');
- for(const [kind,text] of Object.entries({typo,split,merged})){
-  const x=route.recover(text,{allowRepair:true});
+ for(const [kind,text] of Object.entries({typo,insertion,substitution,transposition,split,merged})){
+  const direct=route.recover(text,{allowRepair:false});
+  const x=route.recover(text);
+  if(direct.status==='normalized-payload')assert.deepEqual(x,direct);
+  if(direct.status==='payload-ambiguous'||direct.status==='budget')assert.equal(x.status,direct.status);
   const bucket=results[kind]??={correct:0,wrong:0,rejected:0,budget:0};
   if('payload' in x)bucket[x.payload===payload?'correct':'wrong']++;
   else bucket[x.status==='budget'?'budget':'rejected']++;

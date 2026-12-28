@@ -13,11 +13,11 @@ test('format normalization is explicit and non-lossy for tokens',()=>{
  assert.deepEqual(r.recover('CAT. DOG.'),{status:'normalized-payload',examinedCandidates:1,examinedParses:1,payload:'aa'});
  assert.equal(r.recover('cat dog',{allowRepair:true}).payload,'aa');
 });
-test('letter edits and boundary repair are opt-in and report unique recovered payload',()=>{
+test('letter edits and boundary repair run automatically and can be explicitly disabled',()=>{
  const r=mock({'cat dog':ok('aa')});
  for(const typo of ['ct dog','caat dog','cot dog','cta dog','bat dog','catdog','ca t dog','cat do g']){
-  assert.equal(r.recover(typo).status,'no-valid-payload');
-  const x=r.recover(typo,{allowRepair:true});
+  assert.equal(r.recover(typo,{allowRepair:false}).status,'no-valid-payload');
+  const x=r.recover(typo);
   assert.equal(x.status,'repaired-payload',typo);
   assert.equal(x.payload,'aa');assert.equal(x.correctedText,'cat dog');
  }
@@ -41,4 +41,22 @@ test('candidate or aggregate parse budget exhaustion never returns a partial suc
  assert.equal(y.status,'budget');assert.ok(!('payload' in y));
  const z=mock({}, {inspect:()=>({status:'budget'})}).recover('cat dog',{allowRepair:true});
  assert.equal(z.status,'budget');assert.ok(!('payload' in z));
+});
+
+test('default fallback never searches after valid, ambiguous, budget-exhausted or malformed direct input',()=>{
+ for(const direct of [ok('aa'),{status:'payload-ambiguous',parseCount:2},{status:'budget'}]){
+  const calls=[];
+  const r=mock({}, {inspect(s){calls.push(s);return direct;}});
+  const got=r.recover('cat dog');
+  assert.deepEqual(calls,['cat dog']);
+  assert.equal(got.status,direct.status==='unique-payload'?'normalized-payload':direct.status);
+ }
+ const calls=[];
+ const r=mock({}, {inspect(s){calls.push(s);return {status:'no-valid-payload',parseCount:1};}});
+ assert.equal(r.recover('cat 2 dog').status,'invalid');
+ assert.deepEqual(calls,[]);
+ assert.equal(r.recover('cot dog',{allowRepair:false}).status,'no-valid-payload');
+ assert.deepEqual(calls,['cot dog']);
+ r.recover('cot dog');
+ assert.ok(calls.includes('cat dog'));
 });
