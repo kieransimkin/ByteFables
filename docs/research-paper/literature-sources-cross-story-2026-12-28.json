@@ -1,0 +1,101 @@
+{
+  "schema": "BFL-literature-source-register/2",
+  "date": "2026-12-28",
+  "status": "targeted abstract scoping, not exhaustive",
+  "queries": [
+    "proactive interference serial recall prior list intrusions word lists semantic similarity release proactive interference Wickens 1970",
+    "memory source monitoring intrusion errors prior list free recall semantic similarity prior list intrusions experimental Kahana",
+    "semantic similarity prior list intrusions free recall source memory negative results interference word lists",
+    "\"Proactive inhibition and item similarity in short-term memory\" author 1963",
+    "\"Proactive control of proactive interference using the method of loci\" authors DOI"
+  ],
+  "sources": [
+    {
+      "n": 65,
+      "citation": "Zaromb, F. M., Howard, M. W., Dolan, E. D., Sirotin, Y. B., Tully, M., Wingfield, A., & Kahana, M. J. (2006). Temporal associations and prior-list intrusions in free recall. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 32(4), 792–804. DOI: 10.1037/0278-7393.32.4.792.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16822147/",
+      "access": "published abstract",
+      "claim": "Semantic association and prior-list recency affect intrusions; repeated items improved item recall but increased subsequent prior-list intrusions.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "n": 66,
+      "citation": "Wickens, D. D., Born, D. G., & Allen, C. K. (1963). Proactive inhibition and item similarity in short-term memory. *Journal of Verbal Learning and Verbal Behavior*, 2, 440–445. DOI: 10.1016/S0022-5371(63)80045-6.",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0022537163800456",
+      "access": "publisher abstract; authors/DOI corroborated by OpenAlex and published bibliography",
+      "claim": "Interference differed by material class; no additional formal-similarity effect was detected within class, potentially due to already large interference.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "n": 67,
+      "citation": "Bass, W. S., & Oswald, K. M. (2014). Proactive control of proactive interference using the method of loci. *Advances in Cognitive Psychology*, 10(2), 49–58. DOI: 10.5709/acp-0156-3.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25157300/",
+      "access": "published abstract and journal bibliographic record",
+      "claim": "Method-of-loci instruction reduced proactive interference in a categorized word-list task; context and encoding strategy are distinct from word overlap.",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "leads": [
+    {
+      "title": "Semantic Cuing and the Scale Insensitivity of Recency and Contiguity",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3277445/",
+      "access": "indexed excerpt; full page browser challenge",
+      "decision": "Deferred, not cited."
+    },
+    {
+      "title": "Hippocampal activity predicts contextual misattribution of false memories",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10556612/",
+      "access": "indexed excerpt only",
+      "decision": "Mechanism follow-up, not cited."
+    },
+    {
+      "title": "An embedded computational framework of memory: The critical role of representations in veridical and false recall predictions",
+      "url": "https://link.springer.com/article/10.3758/s13423-025-02669-7",
+      "access": "indexed excerpt only",
+      "decision": "Model-based intrusion predictions; future review, not cited."
+    },
+    {
+      "title": "Specialized recall procedures",
+      "url": "https://link.springer.com/article/10.3758/s13423-025-02744-z",
+      "access": "indexed excerpt only",
+      "decision": "Review lead; no primary claims used."
+    },
+    {
+      "title": "Computational Models of Memory Search",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8389167/",
+      "access": "indexed excerpt only",
+      "decision": "Context and association model lead; not cited."
+    },
+    {
+      "title": "Proactive inhibition of initial items in short-term recall",
+      "url": "https://paperity.org/p/59794145/proactive-inhibition-of-initial-items-in-short-term-recall",
+      "access": "indexed abstract",
+      "decision": "Different task, not cited."
+    },
+    {
+      "title": "Interference effects in short-term memory as a function of input modality and the linguistic relationship between learned lists",
+      "url": "https://paperity.org/p/59863628/interference-effects-in-short-term-memory-as-a-function-of-input-modality-and-the-linguistic-relationship-between-learned-lists",
+      "access": "indexed abstract",
+      "decision": "Follow-up on modality, not cited."
+    },
+    {
+      "title": "Some effects of cognitive similarity on proactive and retroactive interference in short-term memory",
+      "url": "https://www.sciencedirect.com/science/article/pii/0001691872900030",
+      "access": "indexed abstract",
+      "decision": "Different task, not cited."
+    },
+    {
+      "title": "Recall termination in free recall",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3351547/",
+      "access": "indexed abstract",
+      "decision": "Different endpoint, not cited."
+    },
+    {
+      "title": "Components of short-term proactive interference",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0022537175800119",
+      "access": "indexed abstract",
+      "decision": "Different mechanism task, not cited."
+    }
+  ],
+  "limitations": "Abstract-level support, no systematic full-text review. Other incidental ranked snippets not evaluated. No direct quantitative transfer to encoded narratives."
+}
