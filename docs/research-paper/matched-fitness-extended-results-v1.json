@@ -1,0 +1,349 @@
+{
+  "schema": "BFL-matched-fitness-extended-results/1",
+  "source": {
+    "runId": 52217309784,
+    "headSha": "1fe68b1d6d9cce7f529fd44ddb3022b04f490f83",
+    "artifactId": 18018752794,
+    "archiveBytes": 17095360,
+    "archiveSha256": "c739a2f0d643b4ccee34bb2683a2681b5f8b26faad4af410f20de7d929ca214e",
+    "reportSha256": "711fee21995f988c156fa2c17fcb712385f173ed5d1c5458684c964eede1e71c",
+    "lockSha256": {
+      "1296445953": "f4da5a39bade58336f0428e8e6b7fdc6e5ebbaa5a42159d6dc59c2955eb82fba",
+      "1296445954": "487147f75e0dd729206e844181f218c8634777a81a2fd2c67d91b0e4354bfb4a"
+    },
+    "evidenceSha256": {
+      "pronunciation": "e266fd49b9ad950ba36190d06ec13a62c607e36890b08b5a700af2facdb53577",
+      "embeddings": "c74dee8a22a088143b5ef6b623a688e152b6f9c17c2fc06075266f8fd75ef435",
+      "vocabulary": "02f55e5c7a4198bf8d10770102eb1478b5d80690f4c145b82a10b9d9e7d35a4a"
+    },
+    "labelsSha256": "80a1fc51b252c3ff3ee3f104ab44418d3e1d4d3a2b76f92f2126dc8851daadd2",
+    "frozenFileSha256": {
+      "minimized-mixed.genome.json": "2bbdaeda614f2b9757aee12c733b5cb3144416656393677e510aae94205cc77f",
+      "baseline.genome.json": "a78f5a163bfa63c8f63dd4fd62a1e6d39ed4bbc98e286dd91e0ba66c50c375e6",
+      "report.json": "2c97db4917248048cf9405c5db5d032ae58be3c9809ca925ea34ffc13111bf37"
+    }
+  },
+  "config": {
+    "seeds": [
+      1296445953,
+      1296445954
+    ],
+    "generations": 3,
+    "selectionPerSize": 4,
+    "holdoutPerSize": 12,
+    "proposalAttempts": 48,
+    "rejectedAttempts": 4,
+    "uniqueEvaluationsPerSeed": [
+      12,
+      11
+    ]
+  },
+  "compactId": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "controlId": "d8aea10c8e67c51ca2d93856163b9d1270f8feb7618b03d13b8765cd726d8881",
+  "columns": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness"
+  ],
+  "baseline": {
+    "1296445953": {
+      "compact23": [
+        0.6522071504401926,
+        0.9205917874396136,
+        0.3147737955289442
+      ],
+      "control24": [
+        0.6639570312460469,
+        0.9599358974358971,
+        0.316423268904637
+      ]
+    },
+    "1296445954": {
+      "compact23": [
+        0.6518808542639926,
+        0.8991545893719809,
+        0.30998450825047247
+      ],
+      "control24": [
+        0.6599089823268193,
+        0.974893162393162,
+        0.32817348940913066
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "id": "6630de83babbfaa4dbb88ec0dc6edef6a4e4f1a21fbbbdd1aa9a9fb7eaee1785",
+      "fileSha256": "6e29cef1d0d2ccaede57d270b809ea02fd8954e8263803a0157146e2091c32f3",
+      "seed": 1296445953,
+      "holdout": [
+        0.6511086507436733,
+        0.9535778985507246,
+        0.3269957757517997
+      ],
+      "bounds": [
+        {
+          "size": 32,
+          "maxWords": 23
+        },
+        {
+          "size": 33,
+          "maxWords": 24
+        },
+        {
+          "size": 256,
+          "maxWords": 163
+        },
+        {
+          "size": 264,
+          "maxWords": 168
+        }
+      ],
+      "checksumBits": 32,
+      "validation": {
+        "tests": 20,
+        "mutations": 160,
+        "mutationAccepts": 0
+      }
+    },
+    {
+      "id": "88a7a70ac8b62d2ecc256d0ff900f22c947a61b15047e6460146f911e1236056",
+      "fileSha256": "1a511f4fbc30a9db9752015b5fd886ae7d67351daee603d74f95718d49629d69",
+      "seed": 1296445953,
+      "holdout": [
+        0.6537217485708146,
+        0.9364432367149759,
+        0.32336207619637836
+      ],
+      "bounds": [
+        {
+          "size": 32,
+          "maxWords": 23
+        },
+        {
+          "size": 33,
+          "maxWords": 24
+        },
+        {
+          "size": 256,
+          "maxWords": 163
+        },
+        {
+          "size": 264,
+          "maxWords": 168
+        }
+      ],
+      "checksumBits": 32,
+      "validation": {
+        "tests": 20,
+        "mutations": 160,
+        "mutationAccepts": 0
+      }
+    },
+    {
+      "id": "d33a810f5bf3f05da6dfaa08f5d7408cec57338c406ce9389b0530324a9aa6b6",
+      "fileSha256": "eb75e83ba60f9fdbcc3a5deb95b26ce6256ef1d7edb7524bde9017cc4e35a892",
+      "seed": 1296445953,
+      "holdout": [
+        0.6477573697722894,
+        0.9343297101449277,
+        0.3185488254155794
+      ],
+      "bounds": [
+        {
+          "size": 32,
+          "maxWords": 23
+        },
+        {
+          "size": 33,
+          "maxWords": 24
+        },
+        {
+          "size": 256,
+          "maxWords": 163
+        },
+        {
+          "size": 264,
+          "maxWords": 168
+        }
+      ],
+      "checksumBits": 32,
+      "validation": {
+        "tests": 20,
+        "mutations": 160,
+        "mutationAccepts": 0
+      }
+    },
+    {
+      "id": "e45ed9980229da153a64b3d2d410dbc5fe4673a04881c4a85b5f1ebac1421d12",
+      "fileSha256": "f002f5764d12c254067f07972ef4ade498d52fb7083ee6742a10954501732df5",
+      "seed": 1296445953,
+      "holdout": [
+        0.6498612571845536,
+        0.9187801932367151,
+        0.31227112101309246
+      ],
+      "bounds": [
+        {
+          "size": 32,
+          "maxWords": 23
+        },
+        {
+          "size": 33,
+          "maxWords": 24
+        },
+        {
+          "size": 256,
+          "maxWords": 163
+        },
+        {
+          "size": 264,
+          "maxWords": 168
+        }
+      ],
+      "checksumBits": 32,
+      "validation": {
+        "tests": 20,
+        "mutations": 160,
+        "mutationAccepts": 0
+      }
+    },
+    {
+      "id": "14ceac31480032b04a2795797070b5e073af43bed306054b6a3531916ef68c6c",
+      "fileSha256": "b58398118ea7f9dde15055eb62e1a2f81f5e8590aeb1c89c46299ac6fba20b31",
+      "seed": 1296445953,
+      "holdout": [
+        0.6464644269437338,
+        0.9270833333333333,
+        0.3218271017745773
+      ],
+      "bounds": [
+        {
+          "size": 32,
+          "maxWords": 23
+        },
+        {
+          "size": 33,
+          "maxWords": 24
+        },
+        {
+          "size": 256,
+          "maxWords": 163
+        },
+        {
+          "size": 264,
+          "maxWords": 168
+        }
+      ],
+      "checksumBits": 32,
+      "validation": {
+        "tests": 20,
+        "mutations": 160,
+        "mutationAccepts": 0
+      }
+    },
+    {
+      "id": "7b566cbfadbfcfc5b9637b79cf4eedfe1d8093444e60460deb6fe681528cf362",
+      "fileSha256": "ce7e2db31060146c31abbbb7326669aaadf72790fd0d46dd113a2c31fbecfa43",
+      "seed": 1296445954,
+      "holdout": [
+        0.6470911281805392,
+        0.9064009661835748,
+        0.32020106335033305
+      ],
+      "bounds": [
+        {
+          "size": 32,
+          "maxWords": 23
+        },
+        {
+          "size": 33,
+          "maxWords": 24
+        },
+        {
+          "size": 256,
+          "maxWords": 163
+        },
+        {
+          "size": 264,
+          "maxWords": 168
+        }
+      ],
+      "checksumBits": 32,
+      "validation": {
+        "tests": 20,
+        "mutations": 160,
+        "mutationAccepts": 0
+      }
+    },
+    {
+      "id": "e5f82494319ec357d1d6710adcfd9be0a212021ff9b816a7c74736eb7954ea12",
+      "fileSha256": "7bc00ad08944f2e2dd37f6941b2c76c4b11b0e6ecbc62236c1d0da65de3104a3",
+      "seed": 1296445954,
+      "holdout": [
+        0.6517053361907698,
+        0.9470863526570049,
+        0.32207080280217465
+      ],
+      "bounds": [
+        {
+          "size": 32,
+          "maxWords": 23
+        },
+        {
+          "size": 33,
+          "maxWords": 24
+        },
+        {
+          "size": 256,
+          "maxWords": 163
+        },
+        {
+          "size": 264,
+          "maxWords": 168
+        }
+      ],
+      "checksumBits": 32,
+      "validation": {
+        "tests": 20,
+        "mutations": 160,
+        "mutationAccepts": 0
+      }
+    },
+    {
+      "id": "4150ab7e08697d9caaba0b283e463bc8cbd16f8b86e3041486d1214cf3325cf3",
+      "fileSha256": "c79b54a9f2a3725f617032959a6a0c4811c5ce07755b2828f1844361ea44c8c8",
+      "seed": 1296445954,
+      "holdout": [
+        0.6484042260103469,
+        0.9219504830917875,
+        0.32671375733497726
+      ],
+      "bounds": [
+        {
+          "size": 32,
+          "maxWords": 23
+        },
+        {
+          "size": 33,
+          "maxWords": 24
+        },
+        {
+          "size": 256,
+          "maxWords": 163
+        },
+        {
+          "size": 264,
+          "maxWords": 168
+        }
+      ],
+      "checksumBits": 32,
+      "validation": {
+        "tests": 20,
+        "mutations": 160,
+        "mutationAccepts": 0
+      }
+    }
+  ],
+  "limitations": "Eight distinct non-incumbent finalists; shared proposals and finalists across arms are not independent successes. Two separate seed-specific 24-story public holdouts. No human outcomes or production qualification."
+}
