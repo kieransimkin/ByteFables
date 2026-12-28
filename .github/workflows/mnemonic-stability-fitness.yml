@@ -4,6 +4,9 @@ on:
     paths:
       - 'experiments/mnemonic/pilot-stability-fitness.mjs'
       - 'experiments/mnemonic/mapping-fitness.mjs'
+      - 'experiments/mnemonic/stability-contrasts.mjs'
+      - 'experiments/mnemonic/matched-fitness-search.mjs'
+      - 'tests/mnemonic-stability-contrasts.test.mjs'
       - 'tests/mnemonic-mapping-fitness.test.mjs'
       - '.github/workflows/mnemonic-stability-fitness.yml'
   workflow_dispatch:
@@ -37,7 +40,7 @@ jobs:
           path: qualification-input
           run-id: '52231182686'
           github-token: '${{ github.token }}'
-      - run: node --test tests/mnemonic-mapping-fitness.test.mjs
+      - run: node --test tests/mnemonic-mapping-fitness.test.mjs tests/mnemonic-stability-contrasts.test.mjs
       - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
       - run: node experiments/mnemonic/pilot-stability-fitness.mjs frozen-input local-input qualification-input evolution-results
       - uses: actions/upload-artifact@v4
