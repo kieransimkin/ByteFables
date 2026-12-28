@@ -41,7 +41,7 @@ function summarizeCohorts(deltas,alpha){
  return {cohorts:usable.length,meanDifference:estimate,standardError:se,lowerBound,nonInferiority:null};
 }
 
-function prepareObservedData(key,summary){
+function prepareObservedData(key,summary,{requireObservedAnchor=true}={}){
  assert.equal(key?.schema,'BFL-compact23-recall-key/1','Unsupported or invalid researcher study key');
  assert.equal(summary?.schema,'BFL-compact23-recall-summary/1','Unsupported or invalid scored recall summary');
  assert.ok(Array.isArray(key.slots)&&key.slots.length>0);
@@ -116,9 +116,9 @@ function prepareObservedData(key,summary){
   missing:people.reduce((n,p)=>n+p.assigned[codec]-p.observed[codec].length,0),
   successes:people.reduce((n,p)=>n+p.observed[codec].reduce((a,b)=>a+b,0),0)
  }]));
- for(const codec of CODECS)assert.ok(totals[codec].observed>0,
+ if(requireObservedAnchor)for(const codec of CODECS)assert.ok(totals[codec].observed>0,
   'At least one eligible observed response per codec is required to anchor the pattern-mixture model');
- const globalRates=Object.fromEntries(CODECS.map(codec=>[codec,totals[codec].successes/totals[codec].observed]));
+ const globalRates=Object.fromEntries(CODECS.map(codec=>[codec,totals[codec].observed?totals[codec].successes/totals[codec].observed:null]));
  const cohorts=Array.from({length:key.cohorts},(_,cohort)=>{
   const members=people.filter(p=>p.cohort===cohort);
   const statistics=Object.fromEntries(CODECS.map(codec=>{
@@ -132,6 +132,39 @@ function prepareObservedData(key,summary){
   return {cohort,members,rates,statistics};
  });
  return {people,cohorts,totals,globalRates,key};
+}
+
+// Sharp finite-sample bounds with arbitrary binary missing outcomes.
+// The independent-cohort Hoeffding lower bound is conservative and does not
+// rely on a missingness model, a normal approximation or Rubin pooling.
+function allAssignedBounds(data,{margin,alpha}){
+ const bounds=data.cohorts.map(({members})=>{
+  const participantBounds=members.map(person=>{
+   const a=person.observed.compact23,b=person.observed.control24;
+   const n=person.assigned.compact23,m=person.assigned.control24;
+   const sa=a.reduce((x,y)=>x+y,0),sb=b.reduce((x,y)=>x+y,0);
+   return {lower:sa/n-(sb+m-b.length)/m,upper:(sa+n-a.length)/n-sb/m};
+  });
+  return {lower:mean(participantBounds.map(x=>x.lower)),upper:mean(participantBounds.map(x=>x.upper))};
+ });
+ const lower=mean(bounds.map(x=>x.lower)),upper=mean(bounds.map(x=>x.upper));
+ const radius=Math.sqrt(2*Math.log(1/alpha)/bounds.length);
+ const lowerConfidenceBound=Math.max(-1,lower-radius);
+ return {schema:'BFL-compact23-all-assigned-bounds/1',
+  estimand:'All-assigned participant-paired exact-word recall contrast; each content cohort has equal weight.',
+  cohorts:bounds.length,plannedParticipants:data.people.length,margin,alphaOneSided:alpha,
+  observedCounts:data.totals,
+  identificationInterval:{lower,upper,width:upper-lower},
+  cohortBounds:bounds,
+  confidence:{method:'One-sided Hoeffding bound for independent bounded cohort contrasts',
+   radius,lowerConfidenceBound,nonInferiority:lowerConfidenceBound>-margin},
+  assumptions:'Binary outcomes; no assumptions about missing outcome values. Population inference assumes independent content cohorts and targets the mean of their expected full-data contrasts. Within-cohort dependence is unrestricted.',
+  warning:'The identification interval bounds the realised complete-data contrast, not a population confidence interval. The Hoeffding lower bound is conservative and cannot repair non-independent cohorts or generalize an unrepresentative sample. No margin is selected.'};
+}
+export function analyzeRecallAllAssignedBounds(key,summary,{margin=0.10,alpha=0.05}={}){
+ assert.ok(Number.isFinite(margin)&&margin>0&&margin<0.5);
+ assert.ok(Number.isFinite(alpha)&&alpha>0&&alpha<0.2);
+ return allAssignedBounds(prepareObservedData(key,summary,{requireObservedAnchor:false}),{margin,alpha});
 }
 
 function availableItemReference(data,alpha,margin){
@@ -299,6 +332,7 @@ export function analyzeRecallTippingPoint(key,summary,options={}){
    zeroShift:'Missing outcomes are assumed exchangeable with observed outcomes conditional on this cohort/participant shrinkage model (MAR reference).',
    ineligibleAndUnsubmitted:'All assigned outcomes for ineligible or unsubmitted participants are treated as missing and imputed under the same sensitivity assumptions.',
    inference:'Rubin multiple-imputation combining rules; one-sided Student-t lower bound, with degrees of freedom capped at independent cohorts minus one.'},
+  allAssignedBounds:allAssignedBounds(data,cfg),
   availableItemReference:availableItemReference(data,cfg.alpha,cfg.margin),
   marReference,
   sensitivityDiagnostics,
@@ -313,7 +347,9 @@ function main(){
  const value=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:Number(args[i+1]);};
  const list=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:args[i+1].split(',').map(Number);};
  const keyBytes=readFileSync(keyPath),summaryBytes=readFileSync(summaryPath);
- const report=analyzeRecallTippingPoint(JSON.parse(keyBytes),JSON.parse(summaryBytes),{
+ const report=args.includes('--bounds-only')
+  ?analyzeRecallAllAssignedBounds(JSON.parse(keyBytes),JSON.parse(summaryBytes),{margin:value('--margin',0.10),alpha:value('--alpha',0.05)})
+  :analyzeRecallTippingPoint(JSON.parse(keyBytes),JSON.parse(summaryBytes),{
   margin:value('--margin',0.10),imputations:value('--imputations',100),seed:value('--seed',20261230),
   priorStrength:value('--prior-strength',2),
   commonShifts:list('--common-shifts',[-0.30,-0.20,-0.10,0]),
