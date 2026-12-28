@@ -3,9 +3,9 @@
   "scope": "Active Compact23 research lineage and its frozen control; not a runtime format registry.",
   "families": [
     {
-      "name": "DenseFable",
+      "name": "NubFable",
       "purpose": "Minimize word count for reversible high-entropy encodings under certified capacity and checksum constraints.",
-      "rationale": "Dense identifies information density; Fable follows the Synsphere purpose-led compound convention.",
+      "rationale": "Nub denotes the essential core of something: maximum information concentrated into the fewest words. User-selected name, fitting the Synsphere purpose-led compound convention.",
       "versions": [
         {
           "label": "Compact23",
@@ -22,10 +22,10 @@
       ]
     },
     {
-      "name": "RecallFable",
-      "purpose": "Explore phonetic, semantic and narrative memorability without weakening DenseFable's certified capacity constraints.",
-      "rationale": "Recall identifies the memory-reconstruction goal, not a demonstrated improvement.",
-      "parentFamily": "DenseFable",
+      "name": "GlimmerFable",
+      "purpose": "Explore phonetic, semantic and narrative memorability without weakening NubFable's certified capacity constraints.",
+      "rationale": "Glimmer evokes a vivid mental image and a spark of recollection, expressing the memorability and associative-cue research goal, not a demonstrated human-memory improvement. User-selected name.",
+      "parentFamily": "NubFable",
       "versions": [
         {
           "label": "Matched fitness smoke candidate",
@@ -39,6 +39,6 @@
   ],
   "namingCheck": {
     "date": "2026-12-28",
-    "scope": "GitHub repository-name searches in Synsphere and kieransimkin, plus ByteFables code search; no matching results returned. Existing AGENTS.md illustrative names adopted; not global trademark clearance."
+    "scope": "GitHub repository-name searches in Synsphere and kieransimkin, plus ByteFables code search for NubFable and GlimmerFable; no matching results returned. User approved both names; not global trademark clearance."
   }
 }

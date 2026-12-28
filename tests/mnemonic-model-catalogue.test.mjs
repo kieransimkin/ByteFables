@@ -11,9 +11,9 @@ test('named families are purpose-led and versions retain immutable identities',(
   assert.ok(f.purpose&&f.rationale&&!families.has(f.name));families.add(f.name);
   for(const v of f.versions){assert.match(v.genomeId,/^[a-f0-9]{64}$/);assert.ok(!ids.has(v.genomeId));ids.add(v.genomeId);}
  }
- const dense=catalogue.families.find(f=>f.name==='DenseFable');
+ const dense=catalogue.families.find(f=>f.name==='NubFable');
  assert.deepEqual(dense.versions.map(v=>v.genomeId),[evidence.compactId,evidence.controlId]);
- const recall=catalogue.families.find(f=>f.name==='RecallFable');
+ const recall=catalogue.families.find(f=>f.name==='GlimmerFable');
  assert.equal(recall.parentFamily,dense.name);
  assert.equal(recall.versions[0].genomeId,evidence.candidate.id);
  assert.equal(recall.versions[0].parentGenomeId,evidence.compactId);
