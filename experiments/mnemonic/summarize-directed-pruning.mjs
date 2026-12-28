@@ -90,6 +90,7 @@ export function summarize(report,readLock,readGenome){
    assert.equal(a.seed,r.seed);assert.equal(a.selectionPolicy,'worst-width');assert.equal(a.mutationPolicy,floor?'homophone-weighted':a.arm);assert.deepEqual(a.goals,ALL_GOALS);
    const constrained=floor&&a.arm==='weighted-semantic-floor';if(floor)assert.equal(a.semanticFloor,constrained);
    const localArm=local&&a.arm.startsWith('local-');
+   if(!localArm)for(const x of a.attempts.filter(x=>x.operator==='pruning'))assert.notEqual(x.proposal?.scope,'local-edge');
    assert.equal(a.attempts.length,generations*2);
    a.attempts.forEach((x,j)=>{assert.equal(x.generation,Math.floor(j/2)+1);assert.equal(x.operator,j%2?'pruning':'rotation');assert.ok(['qualified','duplicate','rejected'].includes(x.status));assert.ok(validId(x.id));assert.ok(validId(x.parent));
     if(x.reason==='selection semantic floor'){assert.ok(constrained&&x.status==='rejected');assert.equal(passesSemanticFloor(x.selectionDeltaByWidth),false);}
@@ -123,7 +124,7 @@ export function summarize(report,readLock,readGenome){
   });
   const pair=(i,j)=>widthMap((w,k)=>arms[i].meanDelta[w][k]-arms[j].meanDelta[w][k]);
   const contrasts=local?{localSemanticMinusLocalRandom:pair(2,1),localRandomMinusGlobal:pair(1,0),localSemanticMinusGlobal:pair(2,0)}:floor?{floorMinusUnconstrained:pair(1,0)}:{directedMinusRandom:pair(1,0),...(arms.length===3?{weightedMinusRandom:pair(2,0),weightedMinusDirected:pair(2,1)}:{})};
-  return {seed:r.seed,selectionFixtureSha256:r.selectionFixtureSha256,holdoutFixtureSha256:r.holdoutFixtureSha256,uniqueEvaluations:r.uniqueEvaluations,frozen:r.frozen,arms,contrasts,...((floor||local)?{}:{directedMinusRandom:contrasts.directedMinusRandom})};
+  return {seed:r.seed,selectionFixtureSha256:r.selectionFixtureSha256,holdoutFixtureSha256:r.holdoutFixtureSha256,uniqueEvaluations:r.uniqueEvaluations,frozen:r.frozen,...(local?{baselineRawSelection:r.baselineRawSelection}:{}),arms,contrasts,...((floor||local)?{}:{directedMinusRandom:contrasts.directedMinusRandom})};
  });
  const attempts=rows.flatMap(r=>r.arms.flatMap(a=>a.attempts));
  const meanContrasts=Object.fromEntries(Object.keys(rows[0].contrasts).map(name=>[name,widthMap((w,k)=>mean(rows.map(r=>r.contrasts[name][w][k])))]));
