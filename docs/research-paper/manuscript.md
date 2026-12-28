@@ -825,6 +825,20 @@ The [completed qualification](https://github.com/kieransimkin/ByteFables/actions
 
 Next, evaluate all 18 distinct locked local-pruning grammars in both native placements, including the newly qualified suffix reference, using 64 fresh public fixtures per width at 256 and 264 bits (4,608 evaluations). Lock both genome IDs per grammar, verify construction and recovery for every model, and retain individual coherence, phonetic recall and semantic distinctiveness scores. Compare each descendant against its own native-placement reference and each suffix program against its identical-grammar prefix counterpart. Reconstruct the original policy and seed memberships, reporting conditional non-incumbent summaries separately from incumbent retention. This [common-panel protocol](../specs/mnemonic-matched-fitness-v1.md#native-suffix-common-panel) tests whether the earlier remapping advantage transfers to native codecs while checking quality proxies. No selection or promotion is performed. Results pending.
 
+### Native layout common panel: completed results
+
+The [completed common-panel run](https://github.com/kieransimkin/ByteFables/actions/runs/52231847609) (artifact 18023409095) is preserved in the [results ledger](native-suffix-panel-results-v1.json). All 36 native programs passed their recorded construction and recovery gates and encoded and recovered all 4,608 common-fixture observations; none of the 3,420 ordinary mutation trials was accepted. The downloaded archive digest, report and lock digests, original seed locks and fixture digest were checked, and per-item distance ratios, width summaries, paired quality means and non-incumbent mapping aggregates independently recalculated. All 18 original grammar pairs are retained.
+
+![Figure R34. Native within-layout remapping among non-incumbent genomes.](figures/glimmerfable-native-layout-stability.svg)
+
+**Figure R34.** Native suffix mean normalized token distances are 56.94%/56.81% (global weighted), 85.30%/85.63% (local random), and 46.31%/46.17% (local semantic), at 256/264 bits respectively; the prefix counterparts are approximately 100%. All non-incumbent outputs still change. This confirms reduced remapping magnitude on a fresh common public panel, not compatibility between codec identities.
+
+![Figure R35. Paired quality proxy changes across 17 distinct descendant grammar pairs.](figures/glimmerfable-native-layout-quality.svg)
+
+**Figure R35.** Mean suffix-minus-prefix proxy changes in percentage points among the 17 descendant pairs: coherence −0.1080/−0.0457, recall distinctiveness +0.1359/−0.0153, semantic distinctiveness +0.3864/−0.2744 at 256/264 bits respectively. Semantic distinctiveness improves in 14 of 17 pairs at 256 bits and six at 264 bits. These mixed descriptive results do not establish a human-memory advantage or justify a winner selection. The frozen-grammar pair is retained separately in the ledger. The recorded finite validation is not a universal error-detection guarantee.
+
+Next, test a fresh native-layout evolutionary factorial (prefix/suffix × local-random/local-semantic) with four new seeds, 96 proposals, identical local edit budgets and unchanged three worst-width quality objectives. Each arm starts from the corresponding native reference; lock all arms before held-out scoring and measure mapping stability descriptively. This avoids selecting suffix candidates based on prefix fitness. See the [protocol](../specs/mnemonic-matched-fitness-v1.md#native-layout-evolutionary-factorial). Results and the new analysis/replay extension are pending; no frozen codec change or promotion.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

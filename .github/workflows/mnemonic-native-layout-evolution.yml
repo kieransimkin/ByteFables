@@ -1,0 +1,44 @@
+name: GlimmerFable native layout evolution
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/pilot-native-layout-evolution.mjs'
+      - '.github/workflows/mnemonic-native-layout-evolution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: local-input
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          path: qualification-input
+          run-id: '52231182686'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - run: node experiments/mnemonic/pilot-native-layout-evolution.mjs frozen-input local-input qualification-input evolution-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-layout-evolution
+          path: evolution-results/
+          if-no-files-found: error
