@@ -14,8 +14,8 @@ const pins={
 };
 const caps=[{size:32,maxWords:23},{size:33,maxWords:24},{size:256,maxWords:163},{size:264,maxWords:168}];
 const basePolicies=['random-type','homophone-directed'];
-const profiles={'directed-pruning':[0x4d463401,0x4d463402],'directed-replication':Array.from({length:6},(_,i)=>0x4d463501+i),'weighted-pruning':Array.from({length:4},(_,i)=>0x4d463601+i),'semantic-floor':Array.from({length:4},(_,i)=>0x4d463701+i)};
-const policiesFor=profile=>profile==='semantic-floor'?['weighted-unconstrained','weighted-semantic-floor']:profile==='weighted-pruning'?[...basePolicies,'homophone-weighted']:basePolicies;
+const profiles={'directed-pruning':[0x4d463401,0x4d463402],'directed-replication':Array.from({length:6},(_,i)=>0x4d463501+i),'weighted-pruning':Array.from({length:4},(_,i)=>0x4d463601+i),'semantic-floor':Array.from({length:4},(_,i)=>0x4d463701+i),'local-semantic-pruning':Array.from({length:4},(_,i)=>0x4d463801+i)};
+const policiesFor=profile=>profile==='local-semantic-pruning'?['homophone-weighted','local-random','local-semantic']:profile==='semantic-floor'?['weighted-unconstrained','weighted-semantic-floor']:profile==='weighted-pruning'?[...basePolicies,'homophone-weighted']:basePolicies;
 const FLOOR_EPSILON=1e-12;
 export function passesSemanticFloor(delta){
  return [32,33].map(w=>{const v=delta[w]?.semanticDistinctiveness;assert.ok(Number.isFinite(v)&&v>=-1&&v<=1,'invalid semantic delta');return v>=-FLOOR_EPSILON;}).every(Boolean);
@@ -29,13 +29,35 @@ export function floorDiagnostics(attempts,finalists){
 }
 const outcomes=['qualified','duplicate','rejected'];
 const counts=attempts=>Object.fromEntries(outcomes.map(status=>[status,attempts.filter(a=>a.status===status).length]));
+// Local proposal records describe one edited edge, not globally removed types.
+export function validateLocalDescriptor(p,policy){
+ assert.ok(['local-random','local-semantic'].includes(policy));
+ assert.equal(p.scope,'local-edge');
+ if(p.status==='no-eligible-type')return;
+ assert.equal(p.status,'proposed');
+ assert.ok(typeof p.word==='string'&&p.word.length&&typeof p.partner==='string'&&p.partner.length&&p.word!==p.partner);
+ assert.ok(Number.isSafeInteger(p.sentence)&&p.sentence>=0&&typeof p.node==='string'&&p.node.length&&Number.isSafeInteger(p.index)&&p.index>=0);
+ assert.equal(p.edgeCount,1);assert.ok(Number.isSafeInteger(p.wordsBefore)&&p.wordsBefore>=2);assert.equal(p.wordsAfter,p.wordsBefore-1);
+ assert.equal(p.sampledPairs,16);assert.ok(Number.isInteger(p.knownPairs)&&p.knownPairs>=0&&p.knownPairs<=16);
+ assert.ok(p.selectedCosine===null||(Number.isFinite(p.selectedCosine)&&p.selectedCosine>=0&&p.selectedCosine<=1));
+ if(p.selectedCosine!==null)assert.ok(p.knownPairs>0);
+ if(p.knownPairs===16)assert.notEqual(p.selectedCosine,null);
+ assert.equal(p.selectedWeight,policy==='local-semantic'?1+Math.floor(100*(p.selectedCosine??0)**2):1);
+}
+export function localProposalDiagnostics(attempts,policy){
+ const pruning=attempts.filter(x=>x.operator==='pruning');
+ for(const x of pruning)validateLocalDescriptor(x.proposal,policy);
+ const proposed=pruning.map(x=>x.proposal).filter(p=>p.status==='proposed'),known=proposed.filter(p=>p.selectedCosine!==null);
+ const cosine=known.map(p=>p.selectedCosine);
+ return {proposed:proposed.length,distinctEdges:new Set(proposed.map(p=>JSON.stringify([p.sentence,p.node,p.index]))).size,distinctEdgeWords:new Set(proposed.map(p=>JSON.stringify([p.sentence,p.node,p.index,p.word]))).size,knownSelectedPairs:known.length,unknownSelectedPairs:proposed.length-known.length,meanSelectedCosine:cosine.length?mean(cosine):null,totalSampledPairs:proposed.reduce((n,p)=>n+p.sampledPairs,0),totalKnownPairs:proposed.reduce((n,p)=>n+p.knownPairs,0)};
+}
 export function proposalDiagnostics(attempts){
  const pruning=attempts.filter(x=>x.operator==='pruning'),targets=new Map();let noTarget=0;
  for(const x of pruning){
   const p=x.proposal;
   assert.ok(p&&['proposed','no-eligible-type'].includes(p.status),'invalid pruning descriptor');
   if(p.status==='no-eligible-type'){noTarget++;continue;}
-  assert.ok(typeof p.word==='string'&&p.word.length>0&&Number.isSafeInteger(p.edgeCount)&&p.edgeCount>0&&Number.isSafeInteger(p.homophonePartners)&&p.homophonePartners>=0);
+  assert.ok(typeof p.word==='string'&&p.word.length>0&&Number.isSafeInteger(p.edgeCount)&&p.edgeCount>0&&(p.scope==='local-edge'||(Number.isSafeInteger(p.homophonePartners)&&p.homophonePartners>=0)));
   targets.set(p.word,(targets.get(p.word)??0)+1);
  }
  return {attempts:attempts.length,allOutcomes:counts(attempts),pruningAttempts:pruning.length,pruningOutcomes:counts(pruning),noTarget,distinctTargets:targets.size,targetCounts:[...targets].sort(([a],[b])=>a.localeCompare(b)).map(([word,count])=>({word,count}))};
@@ -49,7 +71,7 @@ export function summarize(report,readLock,readGenome){
  assert.equal(report.schema,'BFL-matched-fitness-ablation/1');
  const seeds=profiles[report.profile];assert.ok(seeds,'unsupported profile');
  const policies=policiesFor(report.profile);
- const floor=report.profile==='semantic-floor',generations=floor?4:3,selectionPerSize=floor?32:16,holdoutPerSize=floor?64:32;
+ const floor=report.profile==='semantic-floor',local=report.profile==='local-semantic-pruning',generations=floor?4:3,selectionPerSize=(floor||local)?32:16,holdoutPerSize=(floor||local)?64:32;
  assert.deepEqual(report.config,{seeds,generations,selectionPerSize,holdoutPerSize,policies,retainIncumbent:true});
  for(const [k,v] of Object.entries(pins))assert.deepEqual(report.source[k],v,k);
  assert.deepEqual(report.source.caps,caps);
@@ -67,6 +89,8 @@ export function summarize(report,readLock,readGenome){
   const arms=r.arms.map((a,i)=>{
    assert.equal(a.seed,r.seed);assert.equal(a.selectionPolicy,'worst-width');assert.equal(a.mutationPolicy,floor?'homophone-weighted':a.arm);assert.deepEqual(a.goals,ALL_GOALS);
    const constrained=floor&&a.arm==='weighted-semantic-floor';if(floor)assert.equal(a.semanticFloor,constrained);
+   const localArm=local&&a.arm.startsWith('local-');
+   if(!localArm)for(const x of a.attempts.filter(x=>x.operator==='pruning'))assert.notEqual(x.proposal?.scope,'local-edge');
    assert.equal(a.attempts.length,generations*2);
    a.attempts.forEach((x,j)=>{assert.equal(x.generation,Math.floor(j/2)+1);assert.equal(x.operator,j%2?'pruning':'rotation');assert.ok(['qualified','duplicate','rejected'].includes(x.status));assert.ok(validId(x.id));assert.ok(validId(x.parent));
     if(x.reason==='selection semantic floor'){assert.ok(constrained&&x.status==='rejected');assert.equal(passesSemanticFloor(x.selectionDeltaByWidth),false);}
@@ -86,31 +110,31 @@ export function summarize(report,readLock,readGenome){
      return d;
     });
     let selectionDeltaByWidth;
-    if(floor){
+    if(floor||local){
      selectionDeltaByWidth=f.selectionDeltaByWidth;
-     for(const w of widths)for(const k of ALL_GOALS){const d=selectionDeltaByWidth[w]?.[k];assert.ok(Number.isFinite(d)&&d>=-1&&d<=1);score(f.rawSelection,w,k,selectionPerSize);if(f.id===pins.compactId)assert.equal(d,0);}
+     for(const w of widths)for(const k of ALL_GOALS){const d=selectionDeltaByWidth[w]?.[k];assert.ok(Number.isFinite(d)&&d>=-1&&d<=1);const rawScore=score(f.rawSelection,w,k,selectionPerSize);if(local)assert.ok(Math.abs(d-(rawScore-score(r.baselineRawSelection,w,k,selectionPerSize)))<1e-12,'baseline-relative selection mismatch');if(f.id===pins.compactId)assert.equal(d,0);}
      for(const k of ALL_GOALS)assert.ok(Math.abs(f.selection[k]-(1+Math.min(...widths.map(w=>selectionDeltaByWidth[w][k])))/2)<1e-12,'selection aggregate mismatch');
      if(constrained)assert.ok(passesSemanticFloor(selectionDeltaByWidth),'locked finalist violates selection floor');
     }
-    return {id:f.id,bounds:f.bounds,checksumBits:f.checksumBits,validation:f.validation,holdoutByWidth:f.holdout.bySize,delta,...(floor?{selectionDeltaByWidth}: {})};
+    return {id:f.id,bounds:f.bounds,checksumBits:f.checksumBits,validation:f.validation,holdoutByWidth:f.holdout.bySize,delta,...((floor||local)?{selectionDeltaByWidth}: {})};
    });
-   for(const x of a.attempts.filter(x=>x.operator==='pruning'&&x.proposal?.status==='proposed'))if(a.arm!=='random-type')assert.ok(x.proposal.homophonePartners>0,'directed proposal without collision');
-   return {policy:a.arm,attempts:a.attempts,history:a.history,finalists,diagnostics:proposalDiagnostics(a.attempts),...(floor?{floorDiagnostics:floorDiagnostics(a.attempts,finalists)}:{}),meanDelta:widthMap((w,k)=>mean(finalists.map(f=>f.delta[w][k])))};
+   for(const x of a.attempts.filter(x=>x.operator==='pruning'&&x.proposal?.status==='proposed'))if(!localArm&&a.arm!=='random-type')assert.ok(x.proposal.homophonePartners>0,'directed proposal without collision');
+   return {policy:a.arm,attempts:a.attempts,history:a.history,finalists,diagnostics:proposalDiagnostics(a.attempts),...(localArm?{localDiagnostics:localProposalDiagnostics(a.attempts,a.arm)}:{}),...(floor?{floorDiagnostics:floorDiagnostics(a.attempts,finalists)}:{}),meanDelta:widthMap((w,k)=>mean(finalists.map(f=>f.delta[w][k])))};
 
   });
   const pair=(i,j)=>widthMap((w,k)=>arms[i].meanDelta[w][k]-arms[j].meanDelta[w][k]);
-  const contrasts=floor?{floorMinusUnconstrained:pair(1,0)}:{directedMinusRandom:pair(1,0),...(arms.length===3?{weightedMinusRandom:pair(2,0),weightedMinusDirected:pair(2,1)}:{})};
-  return {seed:r.seed,selectionFixtureSha256:r.selectionFixtureSha256,holdoutFixtureSha256:r.holdoutFixtureSha256,uniqueEvaluations:r.uniqueEvaluations,frozen:r.frozen,arms,contrasts,...(floor?{}:{directedMinusRandom:contrasts.directedMinusRandom})};
+  const contrasts=local?{localSemanticMinusLocalRandom:pair(2,1),localRandomMinusGlobal:pair(1,0),localSemanticMinusGlobal:pair(2,0)}:floor?{floorMinusUnconstrained:pair(1,0)}:{directedMinusRandom:pair(1,0),...(arms.length===3?{weightedMinusRandom:pair(2,0),weightedMinusDirected:pair(2,1)}:{})};
+  return {seed:r.seed,selectionFixtureSha256:r.selectionFixtureSha256,holdoutFixtureSha256:r.holdoutFixtureSha256,uniqueEvaluations:r.uniqueEvaluations,frozen:r.frozen,...(local?{baselineRawSelection:r.baselineRawSelection}:{}),arms,contrasts,...((floor||local)?{}:{directedMinusRandom:contrasts.directedMinusRandom})};
  });
  const attempts=rows.flatMap(r=>r.arms.flatMap(a=>a.attempts));
  const meanContrasts=Object.fromEntries(Object.keys(rows[0].contrasts).map(name=>[name,widthMap((w,k)=>mean(rows.map(r=>r.contrasts[name][w][k])))]));
  const byPolicy=Object.fromEntries(policies.map(policy=>{
   const arms=rows.map(r=>r.arms.find(a=>a.policy===policy));
-  return [policy,{...proposalDiagnostics(arms.flatMap(a=>a.attempts)),...(floor?{floorDiagnostics:floorDiagnostics(arms.flatMap(a=>a.attempts),arms.flatMap(a=>a.finalists))}:{}),selectedSlots:arms.reduce((n,a)=>n+a.finalists.length,0),incumbentSlots:arms.reduce((n,a)=>n+a.finalists.filter(f=>f.id===pins.compactId).length,0),meanDelta:widthMap((w,k)=>mean(arms.map(a=>a.meanDelta[w][k])))}];
+  return [policy,{...proposalDiagnostics(arms.flatMap(a=>a.attempts)),...(local&&policy.startsWith('local-')?{localDiagnostics:localProposalDiagnostics(arms.flatMap(a=>a.attempts),policy)}:{}),...(floor?{floorDiagnostics:floorDiagnostics(arms.flatMap(a=>a.attempts),arms.flatMap(a=>a.finalists))}:{}),selectedSlots:arms.reduce((n,a)=>n+a.finalists.length,0),incumbentSlots:arms.reduce((n,a)=>n+a.finalists.filter(f=>f.id===pins.compactId).length,0),meanDelta:widthMap((w,k)=>mean(arms.map(a=>a.meanDelta[w][k])))}];
  }));
- return {schema:'BFL-directed-paired-summary/1',profile:report.profile,config:report.config,source:report.source,lockSha256,genomeSha256,metrics,unit:'raw score difference; multiply by 100 for percentage points',runs:rows,attemptCounts:Object.fromEntries(['qualified','duplicate','rejected'].map(s=>[s,attempts.filter(a=>a.status===s).length])),selectedSlots:rows.reduce((n,r)=>n+r.arms.reduce((s,a)=>s+a.finalists.length,0),0),byPolicy,meanContrasts,...(floor?{}:{meanDirectedMinusRandom:meanContrasts.directedMinusRandom}),limitations:'Each seed has equal weight; mean over actual locked slots (one or two), not padded or best-only. Descriptive proxy comparisons; no human outcomes or promotion.'};
+ return {schema:'BFL-directed-paired-summary/1',profile:report.profile,config:report.config,source:report.source,lockSha256,genomeSha256,metrics,unit:'raw score difference; multiply by 100 for percentage points',runs:rows,attemptCounts:Object.fromEntries(['qualified','duplicate','rejected'].map(s=>[s,attempts.filter(a=>a.status===s).length])),selectedSlots:rows.reduce((n,r)=>n+r.arms.reduce((s,a)=>s+a.finalists.length,0),0),byPolicy,meanContrasts,...((floor||local)?{}:{meanDirectedMinusRandom:meanContrasts.directedMinusRandom}),limitations:'Each seed has equal weight; mean over actual locked slots (one or two), not padded or best-only. Descriptive proxy comparisons; no human outcomes or promotion.'};
 }
-const contrastTitles={directedMinusRandom:'Directed minus random pruning',weightedMinusRandom:'Weighted minus random pruning',weightedMinusDirected:'Weighted minus directed pruning',floorMinusUnconstrained:'Semantic floor minus unconstrained'};
+const contrastTitles={directedMinusRandom:'Directed minus random pruning',weightedMinusRandom:'Weighted minus random pruning',weightedMinusDirected:'Weighted minus directed pruning',floorMinusUnconstrained:'Semantic floor minus unconstrained',localSemanticMinusLocalRandom:'Local semantic minus local random',localRandomMinusGlobal:'Local random minus global weighted',localSemanticMinusGlobal:'Local semantic minus global weighted'};
 export function renderChart(s,contrast=Object.keys(s.meanContrasts)[0]){
  assert.ok(Object.hasOwn(contrastTitles,contrast)&&Object.hasOwn(s.meanContrasts,contrast));const title=contrastTitles[contrast];
  const names=['Coherence','Recall distinctiveness','Semantic distinctiveness','Homophone exposure'],keys=metrics.slice(0,4);

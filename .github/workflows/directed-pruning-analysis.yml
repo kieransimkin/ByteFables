@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: Completed directed-replication, weighted-pruning or semantic-floor workflow run ID
+        description: Completed directed-replication, weighted-pruning, semantic-floor or local-semantic-pruning workflow run ID
         required: true
-        default: '52224125213'
+        default: '52228003128'
         type: string
 permissions:
   contents: read
@@ -57,7 +57,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: |
           node experiments/mnemonic/summarize-directed-pruning.mjs requested-artifact requested-summary
-          node -e "if(!['directed-replication','weighted-pruning','semantic-floor'].includes(require('./requested-summary/paired-summary.json').profile))process.exit(1)"
+          node -e "if(!['directed-replication','weighted-pruning','semantic-floor','local-semantic-pruning'].includes(require('./requested-summary/paired-summary.json').profile))process.exit(1)"
       - uses: actions/upload-artifact@v4
         with:
           name: directed-pruning-paired-summary
