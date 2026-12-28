@@ -37,6 +37,16 @@ The human study should be redesigned only through an approved, versioned protoco
 
 A direct comparison against standard English BIP-39 (same 256-bit input; eight checksum bits) and a pinned Formosa theme (same entropy; report word count and checksum/seed compatibility) would test the external value of our approach; Control24 is an internal matched-codec control, not BIP-39. Use separately versioned comparator arms and freeze exact codebook versions, exposure times, outcomes, and allocation before collection. Report exact payload recovery as an important distinct endpoint, wrong acceptance, exact ordered words, edit-distance components, completion/attrition and learning effort; retain blinded labels and cohort-level inference. Evaluate potentially offensive or unfamiliar generated words in a predeclared stimulus policy before exposing participants; do not silently edit encoded text. These are proposed design improvements, not selected estimands, sample sizes or recruitment approvals. Full-text review of the most relevant papers, a forward/backward citation search and a versioned implementation comparison remain necessary. See [the dated search register](literature-review-2026-12-28.md).
 
+
+### Expanded interdisciplinary prior art and study-design implications (28 December 2026)
+
+The earlier narrow review is supplemented by the [expanded scoping search and completion protocol](literature-review-expanded-2026-12-28.md) and [source register](literature-sources-expanded-2026-12-28.json). Its central priority finding is Diffie and Woods [27], whose 2006-filed patent describes reversing grammatical and other mnemonic word structures into binary passcodes. Counted-language generation [28], grammar-based reversible text [29,30] and genetic phonetic-alphabet optimization [31] are independently established precedents. The Formosa draft [4] also recommends checksum-assisted theme detection; its within-theme fixed-width conditioned lists differ from our finite-language rank mapping, but the general use of checksum information to resolve text interpretations is not new. Any originality claim must be limited to precisely demonstrated constructions and measured tradeoffs. A separate qualified review of patent claims, family and official legal status is required; no patent-clearance conclusion follows.
+
+Other representation baselines include six-word OTPs [32], Bytewords [33], SLIP39 [34], Electrum versioned seeds [35], Polyseed [36], Proquint [37] and Diceware [38]. Their payload, framing, check and recovery goals differ. At 256 bits Formosa's six-category theme example uses 48 entries with the BIP39 eight-bit checksum, while the frozen Compact23 uses 23 words with 32 check bits; the shorter format is not shown more memorable. Model-based entropy coding [53,54] and finite-precision counterevidence [55] motivate explicit numeric and reproducibility checks, not covert-channel or security claims.
+
+Earlier corpus-derived mnemonic generation [39], user-chosen password studies [40,42] and negative assigned-password results [41,43] prevent extrapolating from plausible text or choice to reliable recall. Wallet user research [44] reinforces synthetic-only instructions. Sentence advantage, syntactic reconstruction bias, semantics and response-mode effects [45–49] motivate reporting order, intrusions and exact payload recovery separately. Spacing evidence [50] motivates distinct training and delayed-recall schedules. Participant/stimulus sampling and online data quality [51,52] motivate a predeclared blocked design and completion audit; lexical concreteness norms [58] are a candidate independent covariate, not proof of memorability. The current internal comparison does not establish superiority over BIP39 or Formosa. Search reporting follows the principles of [56,57]; complete native exports, independent screening, full-text extraction and patent review remain outstanding. No human-study or margin decision is made.
+
+
 ## 3. Exact language and codec model
 
 ### 3.1 Sentence paths
@@ -406,6 +416,70 @@ All numeric results are linked to the public research implementation and CI arti
 [25] Yang, W., Li, N., Chowdhury, O., Xiong, A., & Proctor, R. W. (2016). An Empirical Study of Mnemonic Sentence-based Password Generation Strategies. *ACM CCS*, 1216–1229. https://doi.org/10.1145/2976749.2978346
 
 [26] Bonneau, J., & Shutova, E. (2012). Linguistic properties of multi-word passphrases. *USEC 2012*. https://www.jbonneau.com/doc/BS12-USEC-passphrase_linguistics.pdf
+
+[27] Diffie, W., & Woods, W. A. (2009). *Method for generating mnemonic random passcodes*. US7552469B2; application US20070300076A1, filed 22 June 2006. https://patents.google.com/patent/US7552469B2/en
+
+[28] Hickey, T., & Cohen, J. (1983). Uniform Random Generation of Strings in a Context-Free Language. *SIAM Journal on Computing*. DOI: 10.1137/0212044. https://epubs.siam.org/doi/10.1137/0212044
+
+[29] Wayner, P. (1992). Mimic Functions. *Cryptologia*, 16(3), 193–214. DOI: 10.1080/0161-119291866883. https://www.tandfonline.com/doi/abs/10.1080/0161-119291866883
+
+[30] Chapman, M., & Davida, G. I. (1997). Hiding the Hidden: A Software System for Concealing Ciphertext as Innocuous Text. *ICICS 1997*, 335–345. https://link.springer.com/book/10.1007/BFb0028456?page=2
+
+[31] Juola, P. (1996). Isolated-Word Confusion Metrics and the PGPfone Alphabet. arXiv:cmp-lg/9608021. https://arxiv.org/abs/cmp-lg/9608021
+
+[32] Haller, N., Metz, C., Nesser, P., & Straw, M. (1998). *A One-Time Password System*. RFC 2289. https://www.rfc-editor.org/rfc/rfc2289.html
+
+[33] Blockchain Commons (2020). *Bytewords: Encoding binary data as English words*. BCR-2020-012. https://github.com/BlockchainCommons/Research/blob/master/papers/bcr-2020-012-bytewords.md
+
+[34] SatoshiLabs. *SLIP-0039: Shamir's Secret-Sharing for Mnemonic Codes*. Living specification. https://github.com/satoshilabs/slips/blob/master/slip-0039.md
+
+[35] Electrum project. *Seed Version System*. Living documentation. https://github.com/spesmilo/electrum-docs/blob/master/seedphrase.rst
+
+[36] tevador / Polyseed project. *Polyseed mnemonic seed library*. Living specification and implementation. https://github.com/tevador/polyseed
+
+[37] Rayner (draft editor). (2025). *Proquints: Readable, Spellable, and Pronounceable Identifiers*. draft-rayner-proquint-01; credits D. S. Wilkerson (2009). https://www.ietf.org/archive/id/draft-rayner-proquint-01.html
+
+[38] Reinhold, A. G. *Diceware Passphrase Home*. Original project documentation (1995 onward). https://theworld.com/~reinhold/diceware.html
+
+[39] Jeyaraman, S., & Topkara, U. (2005). Have the cake and eat it too – Infusing usability into text-password based authentication systems. *ACSAC 2005*. https://www.acsac.org/2005/abstracts/198.html
+
+[40] Yan, J., Blackwell, A., Anderson, R., & Grant, A. (2000). The memorability and security of passwords – some empirical results. University of Cambridge Technical Report UCAM-CL-TR-500. https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-500.html
+
+[41] Brumen, B. (2020). System-Assigned Passwords: The Disadvantages of the Strict Password Management Policies. *Informatica*, 31(3), 459–479. DOI: 10.15388/20-INFOR408. https://www.informatica.vu.lt/journal/INFORMATICA/article/1169/info
+
+[42] Kiesel, J., Stein, B., & Lucks, S. (2017). A Large-scale Analysis of the Mnemonic Password Advice. *NDSS 2017*. https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/large-scale-analysis-mnemonic-password-advice/
+
+[43] Clark, M., Snow, G. L., & Seamons, K. (2025). Choose From a List. *CHI 2025*. DOI: 10.1145/3706598.3714043. https://doi.org/10.1145/3706598.3714043
+
+[44] Eleshin, F., Sun, Q., Ye, M., Das, S., & Hong, J. I. (2025). Of Secrets and Seedphrases: Conceptual Misunderstandings and Security Challenges for Seed Phrase Management among Cryptocurrency Users. *CHI 2025*. DOI: 10.1145/3706598.3713209. https://doi.org/10.1145/3706598.3713209
+
+[45] Baddeley, A., Hitch, G. J., & Allen, R. J. (2009). Working memory and binding in sentence recall. *Journal of Memory and Language*, 61(3), 438–456. DOI: 10.1016/j.jml.2009.05.004. https://pure.york.ac.uk/portal/en/publications/working-memory-and-binding-in-sentence-recall/
+
+[46] Jones, T., & Farrell, S. (2018). Does syntax bias serial order reconstruction of verbal short-term memory? *Journal of Memory and Language*, 100, 98–122. DOI: 10.1016/j.jml.2018.02.001. https://www.sciencedirect.com/science/article/abs/pii/S0749596X18300172
+
+[47] Allen, R. J., Hitch, G. J., & Baddeley, A. D. (2018). Exploring the sentence advantage in working memory: Insights from serial recall and recognition. *Quarterly Journal of Experimental Psychology*, 71(12). DOI: 10.1177/1747021817746929. https://journals.sagepub.com/doi/10.1177/1747021817746929
+
+[48] Massol, S., Mirault, J., & Grainger, J. (2021). The contribution of semantics to the sentence superiority effect. *Scientific Reports*, 11, 20148. DOI: 10.1038/s41598-021-99565-6. https://pubmed.ncbi.nlm.nih.gov/34635695/
+
+[49] Roverud, E., Bradlow, A., & Kidd, G., Jr. (2020). Examining the sentence superiority effect for sentences presented and reported in forwards or backwards order. *Applied Psycholinguistics*, 41(2), 381–400. https://pmc.ncbi.nlm.nih.gov/articles/PMC8191368/
+
+[50] Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380. DOI: 10.1037/0033-2909.132.3.354. https://pubmed.ncbi.nlm.nih.gov/16719566/
+
+[51] Westfall, J., Kenny, D. A., & Judd, C. M. (2014). Statistical power and optimal design in experiments in which samples of participants respond to samples of stimuli. *Journal of Experimental Psychology: General*, 143(5), 2020–2045. DOI: 10.1037/xge0000014. https://pubmed.ncbi.nlm.nih.gov/25111580/
+
+[52] Douglas, B. D., Ewell, P. J., & Brauer, M. (2023). Data quality in online human-subjects research: Comparisons between MTurk, Prolific, CloudResearch, Qualtrics, and SONA. *PLOS ONE*, 18(3), e0279720. DOI: 10.1371/journal.pone.0279720. https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279720
+
+[53] Liu, Y., Xu, C., Yang, F., Zhang, P., & Wang, L. (2026). Linguistic Steganography via Self-Adjusting Asymmetric Number System. *Computational Linguistics*, 52(1), 113–149. DOI: 10.1162/coli.a.22. https://aclanthology.org/2026.cl-1.4/
+
+[54] Yan, R., & Murawaki, Y. (2026). Efficient Provably Secure Linguistic Steganography via Range Coding. *ACL 2026*, 890–907. https://aclanthology.org/2026.acl-long.39/
+
+[55] Cao, W., Wang, Y., & Hu, D. (2026). Breaking the ‘Provable Security’: Detecting Finite-Precision Artifacts in LLM-based Steganography via Low-Probability Vanishing. *Findings of ACL 2026*, 20262–20274. DOI: 10.18653/v1/2026.findings-acl.1013. https://aclanthology.org/2026.findings-acl.1013/
+
+[56] Rethlefsen, M. L., Kirtley, S., Waffenschmidt, S., et al. (2021). PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews. *Systematic Reviews*, 10, 39. DOI: 10.1186/s13643-020-01542-z. https://link.springer.com/article/10.1186/s13643-020-01542-z
+
+[57] Page, M. J., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. *Systematic Reviews*, 10, 89. DOI: 10.1186/s13643-021-01626-4. https://pubmed.ncbi.nlm.nih.gov/33781348/
+
+[58] Brysbaert, M., Warriner, A. B., & Kuperman, V. (2014). Concreteness ratings for 40 thousand generally known English word lemmas. *Behavior Research Methods*. DOI: 10.3758/s13428-013-0403-5. https://pubmed.ncbi.nlm.nih.gov/24142837/
 
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 

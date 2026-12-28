@@ -1,0 +1,625 @@
+{
+  "schema": "BFL-literature-source-register/2",
+  "date": "2026-12-28",
+  "status": "expanded-scoping-search-not-exhaustive-systematic-review",
+  "previous": "literature-sources-2026-12-28.json",
+  "search": {
+    "interface": "ranked web search with domain-targeted queries; primary publication records, technical specifications, public patent text, GitHub metadata",
+    "queries": [
+      "reversible encoding binary data mnemonic sentences cryptographic keys grammar enumerative encoding mnemonic phrases prior art RFC 1751 PGP word list S/KEY",
+      "cryptocurrency seed phrase memorability user study recovery BIP39 mnemonic seed backup empirical study",
+      "password memorability assigned passphrases grammatical sentences random passwords empirical study recall negative results",
+      "linguistic steganography grammar based generative encoding binary data context free grammar enumerative coding natural language",
+      "patent encode binary data mnemonic sentence grammatical phrase cryptographic keys mnemonic password",
+      "serial recall sentence superiority effect syntax semantic coherence word lists memory experimental study sentence recall",
+      "grammatical password generator random cryptographic keys sentences mnemonic \"grammar\" password generation prior art 1980 1990 2000",
+      "linguistic steganography context free grammar binary encoding Wayner mimic functions 1992 Chapman Davida 1997",
+      "enumerative coding Cover 1973 ranking unranking regular languages context free grammar random generation uniform",
+      "cryptocurrency wallet seed phrase backup user study mnemonic recovery phrase usability empirical BIP39",
+      "mnemonic binary encoding human readable sentence PGP word list proquint bubble babble bytewords SLIP39 standards",
+      "random passwords grammatical sentences memorable password generator \"sentence\" \"random\" Jeyaraman Topkara 2005",
+      "passwords mnemonic sentences random bits \"grammatical\" password generator 1980 1990 2000",
+      "random memorable passwords grammatical sentence generator \"password\" \"grammar\" 1990 2001 2005",
+      "reversible mnemonic encoding text sentences binary data \"mnemonic\" \"grammar\" patent password IBM",
+      "Cover enumerative source encoding 1973 DOI",
+      "Chapman Davida hiding the hidden software system concealing ciphertext innocuous text 1997",
+      "BIP 450 Formosa mnemonic sentence entropy grammar 2026",
+      "site:springer.com \"Hiding the hidden\" Chapman Davida 1997",
+      "Jeyaraman Topkara automatic generation memorable passwords mnemonic sentences ACSAC 2005 title DOI",
+      "Curtis Copley grammar based random passphrase generator 2009 paper SANS",
+      "site:rfc-editor.org RFC 2289 one time password six words",
+      "site:github.com slip-0039 shamir mnemonic specification 256 bits",
+      "site:gnupg.org PGP word list biometric words Juola Zimmermann",
+      "site:proquint.org proquint identifiers readable pronounceable",
+      "site:github.com electrum mnemonic seed version system documentation",
+      "password memorability mnemonic study \"Choose From a List\" 2025 CHI authors",
+      "cryptocurrency seed phrase memorability recall experiment 2025 2026 BIP39 mnemonic user research",
+      "mnemonic sentence encoding binary keys 2026 Formosa alternative mnemonic encoding seed words grammar",
+      "natural language steganography provably secure distribution preserving arithmetic coding 2023 minimum entropy coupling 2024",
+      "online experiment memory retention study attrition data quality Prolific MTurk peer reviewed 2023",
+      "statistical power participants stimuli crossed random effects Westfall Kenny Judd 2014",
+      "systematic reviews PRISMA 2020 PRISMA S search reporting guideline",
+      "repetition spacing effect Cepeda 2006 distributed practice verbal recall meta analysis",
+      "site:aclanthology.org linguistic steganography arithmetic coding minimum entropy coupling 2023 2024 2025",
+      "site:arxiv.org steganography minimum entropy coupling Schroeder de Witt 2023",
+      "site:link.springer.com Chapman Davida \"Hiding the Hidden\" 1997",
+      "site:pubmed.ncbi.nlm.nih.gov \"contribution of semantics to the sentence superiority effect\"",
+      "site:pubmed.ncbi.nlm.nih.gov \"Does syntax bias serial order\"",
+      "site:pubmed.ncbi.nlm.nih.gov \"Syntax, morphosyntax, and serial recall\"",
+      "site:usenix.org password recall study \"memorability\" randomly assigned 2014 2015 2020",
+      "site:ndss-symposium.org \"A Large-scale Analysis of the Mnemonic Password Advice\"",
+      "cryptographic mnemonic encoding sentences entropy arbitrary binary key \"mnemonic\" \"sentence\" reversible encoder prior art github mnemonicode",
+      "patent \"mnemonic\" \"sentence\" encode binary entropy recovery phrase word sequence seed grammar",
+      "PGP word list biometric word list Juola 1996 paper phonetic distance genetic algorithms",
+      "pronounceable identifiers proquint RFC bubble babble encoding mnemonic code Oren Tirosh",
+      "mnemonic seed phrases monero polyseed checksum birthday specification",
+      "NIST password mnemonic guidance SP 800-63B-4 memorized secrets passwords",
+      "PRISMA-S Rethlefsen 2021 extension reporting literature searches systematic reviews DOI",
+      "site:pages.nist.gov 800-63B-4 passwords appendix A",
+      "site:link.springer.com/chapter \"Hiding the hidden\" \"Chapman\" \"Davida\"",
+      "site:pubmed.ncbi.nlm.nih.gov \"The usability of passphrases for authentication\" Keith",
+      "site:cl.cam.ac.uk \"The memorability and security of passwords\" Yan Blackwell Anderson Grant",
+      "site:dl.acm.org \"Don't Lose Your Coin\" Froehlich",
+      "site:pubmed.ncbi.nlm.nih.gov \"Exploring the sentence advantage in working memory\" Allen",
+      "site:pubmed.ncbi.nlm.nih.gov \"Working memory and binding in sentence recall\" Baddeley",
+      "mnemonic encoding binary data wordlist \"mnemonic encoding\" Oren Tirosh mnemonicode",
+      "Bubble Babble encoding specification Antti Huima SSH fingerprint",
+      "Diceware official Arnold Reinhold word list random passphrase",
+      "BIP 450 Formosa mnemonic reference implementation tests github mooncake",
+      "site:patents.google.com \"mnemonic\" \"passcode\" \"grammar\" \"Diffie\" patent citations",
+      "site:pubmed.ncbi.nlm.nih.gov \"word length effect\" Baddeley Thomson Buchanan 1975",
+      "site:pubmed.ncbi.nlm.nih.gov \"word frequency\" \"serial recall\" \"imageability\"",
+      "site:pubmed.ncbi.nlm.nih.gov \"Concreteness ratings for 40 thousand\" Brysbaert",
+      "site:pubmed.ncbi.nlm.nih.gov \"PRISMA 2020 statement\" Page 2021",
+      "site:pubmed.ncbi.nlm.nih.gov \"Concreteness ratings for 40 thousand\" Brysbaert Warriner Kuperman DOI"
+    ],
+    "unrestrictedDateRange": true,
+    "language": "English query terms; non-English publications not systematically searched",
+    "nativeExportAttempts": [
+      {
+        "database": "PubMed ESearch",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28passphrase%5BTitle%2FAbstract%5D%20OR%20password%5BTitle%2FAbstract%5D%29%20AND%20%28memorability%5BTitle%2FAbstract%5D%20OR%20mnemonic%5BTitle%2FAbstract%5D%29&retmode=json&retmax=100",
+        "status": "unavailable"
+      },
+      {
+        "database": "Crossref",
+        "url": "https://api.crossref.org/works?query.bibliographic=mnemonic%20encoding%20binary%20grammar&rows=20",
+        "status": "unavailable"
+      },
+      {
+        "database": "Semantic Scholar",
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=mnemonic%20sentence%20password%20memorability&limit=20&fields=title,year,authors,externalIds",
+        "status": "unavailable"
+      }
+    ],
+    "limitations": "Search engines provided ranked results rather than complete database exports. No reliable total records retrieved, deduplicated corpus count, independent screening or saturation determination. Not an exhaustive systematic search or patent freedom-to-operate opinion."
+  },
+  "sources": [
+    {
+      "id": 27,
+      "citation": "Diffie, W., & Woods, W. A. (2009). *Method for generating mnemonic random passcodes*. US7552469B2; application US20070300076A1, filed 22 June 2006.",
+      "url": "https://patents.google.com/patent/US7552469B2/en",
+      "accessed": "2026-12-28",
+      "reviewLevel": "patent text and claims; bibliographic metadata",
+      "category": "direct-prior-art",
+      "support": "Reversible binary passcode to grammatical templates, role-specific bit-indexed lists, selectable schemas, poems and rhymes. Includes all-open-category variants and the tradeoff between semantic restriction and length. Patent scope/status requires separate qualified review."
+    },
+    {
+      "id": 28,
+      "citation": "Hickey, T., & Cohen, J. (1983). Uniform Random Generation of Strings in a Context-Free Language. *SIAM Journal on Computing*. DOI: 10.1137/0212044.",
+      "url": "https://epubs.siam.org/doi/10.1137/0212044",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher abstract",
+      "category": "formal-foundation",
+      "support": "Uniform generation of fixed-length strings in unambiguous CFGs, using counts; specialized finite-state algorithms. No novelty claim for counted-language generation itself."
+    },
+    {
+      "id": 29,
+      "citation": "Wayner, P. (1992). Mimic Functions. *Cryptologia*, 16(3), 193–214. DOI: 10.1080/0161-119291866883.",
+      "url": "https://www.tandfonline.com/doi/abs/10.1080/0161-119291866883",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher abstract",
+      "category": "reversible-language",
+      "support": "Inverse-Huffman-related recoding and generalized grammar-based mimic functions; prior art for reversible text-shaped encodings, different objective."
+    },
+    {
+      "id": 30,
+      "citation": "Chapman, M., & Davida, G. I. (1997). Hiding the Hidden: A Software System for Concealing Ciphertext as Innocuous Text. *ICICS 1997*, 335–345.",
+      "url": "https://link.springer.com/book/10.1007/BFb0028456?page=2",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher proceedings metadata; author abstract via indexed mirror",
+      "category": "reversible-language",
+      "support": "NICETEXT-style reversible grammar-controlled cover text; no human recall conclusion. Chapter DOI not verified."
+    },
+    {
+      "id": 31,
+      "citation": "Juola, P. (1996). Isolated-Word Confusion Metrics and the PGPfone Alphabet. arXiv:cmp-lg/9608021.",
+      "url": "https://arxiv.org/abs/cmp-lg/9608021",
+      "accessed": "2026-12-28",
+      "reviewLevel": "preprint text",
+      "category": "direct-prior-art",
+      "support": "Word-level phonetic confusion metric and genetic selection of a word alphabet. No broad originality claim for genetic vocabulary optimization."
+    },
+    {
+      "id": 32,
+      "citation": "Haller, N., Metz, C., Nesser, P., & Straw, M. (1998). *A One-Time Password System*. RFC 2289.",
+      "url": "https://www.rfc-editor.org/rfc/rfc2289.html",
+      "accessed": "2026-12-28",
+      "reviewLevel": "specification",
+      "category": "encoding-baseline",
+      "support": "64-bit OTP plus two check bits in six 11-bit words; historical interoperability precedent, not a 256-bit memory study."
+    },
+    {
+      "id": 33,
+      "citation": "Blockchain Commons (2020). *Bytewords: Encoding binary data as English words*. BCR-2020-012.",
+      "url": "https://github.com/BlockchainCommons/Research/blob/master/papers/bcr-2020-012-bytewords.md",
+      "accessed": "2026-12-28",
+      "reviewLevel": "specification",
+      "category": "encoding-baseline",
+      "support": "One four-letter word per byte, CRC32 and two-letter abbreviation; separates compact character entry from memorability."
+    },
+    {
+      "id": 34,
+      "citation": "SatoshiLabs. *SLIP-0039: Shamir's Secret-Sharing for Mnemonic Codes*. Living specification.",
+      "url": "https://github.com/satoshilabs/slips/blob/master/slip-0039.md",
+      "accessed": "2026-12-28",
+      "reviewLevel": "specification",
+      "category": "encoding-baseline",
+      "support": "1024-word share encoding with Reed–Solomon checksum and specified guarantees; compare error detection and recovery goals, not direct equal-payload word counts."
+    },
+    {
+      "id": 35,
+      "citation": "Electrum project. *Seed Version System*. Living documentation.",
+      "url": "https://github.com/spesmilo/electrum-docs/blob/master/seedphrase.rst",
+      "accessed": "2026-12-28",
+      "reviewLevel": "documentation",
+      "category": "encoding-baseline",
+      "support": "Versioned hash-based seed scheme; distinction between recovery of original binary entropy and mnemonic-to-seed derivation."
+    },
+    {
+      "id": 36,
+      "citation": "tevador / Polyseed project. *Polyseed mnemonic seed library*. Living specification and implementation.",
+      "url": "https://github.com/tevador/polyseed",
+      "accessed": "2026-12-28",
+      "reviewLevel": "implementation README",
+      "category": "encoding-baseline",
+      "support": "16 words encode 150 secret bits, feature/birthday metadata and 11-bit check; polynomial check detects single-word errors and corrects a single erasure according to its specification. Not equal to 256-bit data."
+    },
+    {
+      "id": 37,
+      "citation": "Rayner (draft editor). (2025). *Proquints: Readable, Spellable, and Pronounceable Identifiers*. draft-rayner-proquint-01; credits D. S. Wilkerson (2009).",
+      "url": "https://www.ietf.org/archive/id/draft-rayner-proquint-01.html",
+      "accessed": "2026-12-28",
+      "reviewLevel": "Internet-Draft text",
+      "category": "encoding-baseline",
+      "support": "16-bit blocks mapped to CVCVC letter groups. Pronounceability/character density baseline, no integrity guarantee; draft is not an adopted RFC."
+    },
+    {
+      "id": 38,
+      "citation": "Reinhold, A. G. *Diceware Passphrase Home*. Original project documentation (1995 onward).",
+      "url": "https://theworld.com/~reinhold/diceware.html",
+      "accessed": "2026-12-28",
+      "reviewLevel": "author documentation",
+      "category": "encoding-baseline",
+      "support": "Random indices into 7776-word list; distinguish independent uniform choices from selecting a pleasant phrase. No exact 256-bit frame standard or direct human result."
+    },
+    {
+      "id": 39,
+      "citation": "Jeyaraman, S., & Topkara, U. (2005). Have the cake and eat it too – Infusing usability into text-password based authentication systems. *ACSAC 2005*.",
+      "url": "https://www.acsac.org/2005/abstracts/198.html",
+      "accessed": "2026-12-28",
+      "reviewLevel": "conference abstract",
+      "category": "direct-prior-art",
+      "support": "Corpus-based automated mnemonics for supplied passwords. Reported coverage of short random inputs is not a human recall success rate; total-domain coverage matters."
+    },
+    {
+      "id": 40,
+      "citation": "Yan, J., Blackwell, A., Anderson, R., & Grant, A. (2000). The memorability and security of passwords – some empirical results. University of Cambridge Technical Report UCAM-CL-TR-500.",
+      "url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-500.html",
+      "accessed": "2026-12-28",
+      "reviewLevel": "institutional abstract",
+      "category": "human-password",
+      "support": "Controlled student study with password advice, resets and guessing evaluation. User-generated mnemonics differ from supplied uniform entropy."
+    },
+    {
+      "id": 41,
+      "citation": "Brumen, B. (2020). System-Assigned Passwords: The Disadvantages of the Strict Password Management Policies. *Informatica*, 31(3), 459–479. DOI: 10.15388/20-INFOR408.",
+      "url": "https://www.informatica.vu.lt/journal/INFORMATICA/article/1169/info",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher abstract",
+      "category": "negative-human-result",
+      "support": "Reports no successful recall of assigned random strings or passphrases in its experiment; do not extrapolate across workloads or retention conditions."
+    },
+    {
+      "id": 42,
+      "citation": "Kiesel, J., Stein, B., & Lucks, S. (2017). A Large-scale Analysis of the Mnemonic Password Advice. *NDSS 2017*.",
+      "url": "https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/large-scale-analysis-mnemonic-password-advice/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "conference abstract",
+      "category": "security-distribution",
+      "support": "Models guessing distributions for initial-letter passwords from human and web sentences. Human preference is not equivalent to uniform entropy."
+    },
+    {
+      "id": 43,
+      "citation": "Clark, M., Snow, G. L., & Seamons, K. (2025). Choose From a List. *CHI 2025*. DOI: 10.1145/3706598.3714043.",
+      "url": "https://doi.org/10.1145/3706598.3714043",
+      "accessed": "2026-12-28",
+      "reviewLevel": "indexed publication abstract and HCIrXiv bibliographic record; DOI opening unavailable",
+      "category": "negative-human-result",
+      "support": "861 at initial follow-up; selection from 1/8/32/128 random alternatives, repeated entry and 7/28-day follow-up; no evidence of better recall from choice. Not a test of ByteFables or 256-bit seeds."
+    },
+    {
+      "id": 44,
+      "citation": "Eleshin, F., Sun, Q., Ye, M., Das, S., & Hong, J. I. (2025). Of Secrets and Seedphrases: Conceptual Misunderstandings and Security Challenges for Seed Phrase Management among Cryptocurrency Users. *CHI 2025*. DOI: 10.1145/3706598.3713209.",
+      "url": "https://doi.org/10.1145/3706598.3713209",
+      "accessed": "2026-12-28",
+      "reviewLevel": "HCIrXiv published abstract and bibliographic record",
+      "category": "wallet-usability",
+      "support": "20 interviews and 643 survey respondents; misconceptions about recovery and seed security. Avoid asking for real secrets and test understanding of synthetic-task instructions."
+    },
+    {
+      "id": 45,
+      "citation": "Baddeley, A., Hitch, G. J., & Allen, R. J. (2009). Working memory and binding in sentence recall. *Journal of Memory and Language*, 61(3), 438–456. DOI: 10.1016/j.jml.2009.05.004.",
+      "url": "https://pure.york.ac.uk/portal/en/publications/working-memory-and-binding-in-sentence-recall/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "institutional abstract",
+      "category": "cognitive-mechanism",
+      "support": "Immediate sentence advantage with constrained materials and concurrent tasks; not long-delay exact entropy evidence."
+    },
+    {
+      "id": 46,
+      "citation": "Jones, T., & Farrell, S. (2018). Does syntax bias serial order reconstruction of verbal short-term memory? *Journal of Memory and Language*, 100, 98–122. DOI: 10.1016/j.jml.2018.02.001.",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0749596X18300172",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher preview and abstract",
+      "category": "cognitive-mechanism",
+      "support": "Four experiments: syntax aids ordering but errors tend toward more syntactic outputs. Score plausible wrong words, not just fluency."
+    },
+    {
+      "id": 47,
+      "citation": "Allen, R. J., Hitch, G. J., & Baddeley, A. D. (2018). Exploring the sentence advantage in working memory: Insights from serial recall and recognition. *Quarterly Journal of Experimental Psychology*, 71(12). DOI: 10.1177/1747021817746929.",
+      "url": "https://journals.sagepub.com/doi/10.1177/1747021817746929",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher abstract and references; restricted full text",
+      "category": "cognitive-mechanism",
+      "support": "Immediate recall advantage and order, intrusion, omission and transposition errors; recognition effects weaker and measurement-dependent."
+    },
+    {
+      "id": 48,
+      "citation": "Massol, S., Mirault, J., & Grainger, J. (2021). The contribution of semantics to the sentence superiority effect. *Scientific Reports*, 11, 20148. DOI: 10.1038/s41598-021-99565-6.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34635695/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "indexed published abstract; publisher opening unavailable",
+      "category": "cognitive-mechanism",
+      "support": "Four-word post-cued visual word identification; grammatical anomalous and coherent sentences differ. Do not infer delayed full-sequence recovery."
+    },
+    {
+      "id": 49,
+      "citation": "Roverud, E., Bradlow, A., & Kidd, G., Jr. (2020). Examining the sentence superiority effect for sentences presented and reported in forwards or backwards order. *Applied Psycholinguistics*, 41(2), 381–400.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191368/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "indexed full-text excerpt and abstract",
+      "category": "cognitive-mechanism",
+      "support": "Speech recall with low semantic predictability; distinguish syntactic organization and response-order effects from long-term memory."
+    },
+    {
+      "id": 50,
+      "citation": "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380. DOI: 10.1037/0033-2909.132.3.354.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "indexed published abstract",
+      "category": "study-design",
+      "support": "184 articles, 317 experiments, 839 assessments; spacing and retention intervals interact. Keep single-exposure and training studies distinct."
+    },
+    {
+      "id": 51,
+      "citation": "Westfall, J., Kenny, D. A., & Judd, C. M. (2014). Statistical power and optimal design in experiments in which samples of participants respond to samples of stimuli. *Journal of Experimental Psychology: General*, 143(5), 2020–2045. DOI: 10.1037/xge0000014.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25111580/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "indexed published abstract",
+      "category": "study-design",
+      "support": "Power can plateau with limited stimuli; crossed participant/item sampling and blocking must inform generalization and design simulation."
+    },
+    {
+      "id": 52,
+      "citation": "Douglas, B. D., Ewell, P. J., & Brauer, M. (2023). Data quality in online human-subjects research: Comparisons between MTurk, Prolific, CloudResearch, Qualtrics, and SONA. *PLOS ONE*, 18(3), e0279720. DOI: 10.1371/journal.pone.0279720.",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0279720",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher HTML abstract",
+      "category": "study-design",
+      "support": "Recruitment channels differ in instruction-following and data quality. Prespecify screening and completion rules; do not automatically collect IP or geolocation."
+    },
+    {
+      "id": 53,
+      "citation": "Liu, Y., Xu, C., Yang, F., Zhang, P., & Wang, L. (2026). Linguistic Steganography via Self-Adjusting Asymmetric Number System. *Computational Linguistics*, 52(1), 113–149. DOI: 10.1162/coli.a.22.",
+      "url": "https://aclanthology.org/2026.cl-1.4/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher anthology abstract and metadata",
+      "category": "modern-language-coding",
+      "support": "Adaptive token pool and coding efficiency/linguistic quality evaluation. Model-dependent steganography is not offline mnemonic recall."
+    },
+    {
+      "id": 54,
+      "citation": "Yan, R., & Murawaki, Y. (2026). Efficient Provably Secure Linguistic Steganography via Range Coding. *ACL 2026*, 890–907.",
+      "url": "https://aclanthology.org/2026.acl-long.39/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher anthology abstract and metadata",
+      "category": "modern-language-coding",
+      "support": "Range coding with rotation and capacity/utilization metrics. Useful comparator for reversible LM coding; reported security pertains to covertext indistinguishability."
+    },
+    {
+      "id": 55,
+      "citation": "Cao, W., Wang, Y., & Hu, D. (2026). Breaking the ‘Provable Security’: Detecting Finite-Precision Artifacts in LLM-based Steganography via Low-Probability Vanishing. *Findings of ACL 2026*, 20262–20274. DOI: 10.18653/v1/2026.findings-acl.1013.",
+      "url": "https://aclanthology.org/2026.findings-acl.1013/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher anthology abstract and metadata",
+      "category": "negative-coding-result",
+      "support": "Finite-precision implementation can violate theoretical distribution guarantees. Specific steganalysis result, not an attack on ByteFables; motivate integer arithmetic and cross-implementation checks."
+    },
+    {
+      "id": 56,
+      "citation": "Rethlefsen, M. L., Kirtley, S., Waffenschmidt, S., et al. (2021). PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews. *Systematic Reviews*, 10, 39. DOI: 10.1186/s13643-020-01542-z.",
+      "url": "https://link.springer.com/article/10.1186/s13643-020-01542-z",
+      "accessed": "2026-12-28",
+      "reviewLevel": "publisher abstract and guidance",
+      "category": "review-method",
+      "support": "Search-reporting checklist; motivates exact queries, source coverage, deduplication and documented limits. This search is not yet a compliant systematic review."
+    },
+    {
+      "id": 57,
+      "citation": "Page, M. J., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. *Systematic Reviews*, 10, 89. DOI: 10.1186/s13643-021-01626-4.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33781348/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "indexed publication record",
+      "category": "review-method",
+      "support": "Eligibility, screening and reporting; no invented corpus size or flow diagram."
+    },
+    {
+      "id": 58,
+      "citation": "Brysbaert, M., Warriner, A. B., & Kuperman, V. (2014). Concreteness ratings for 40 thousand generally known English word lemmas. *Behavior Research Methods*. DOI: 10.3758/s13428-013-0403-5.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24142837/",
+      "accessed": "2026-12-28",
+      "reviewLevel": "indexed published abstract",
+      "category": "lexical-norms",
+      "support": "37,058 words and 2,896 two-word expressions; candidate independent lexical feature, not direct sentence memorability. Dataset license and version must be verified before use."
+    }
+  ],
+  "leads": [
+    {
+      "title": "Ranking and unranking left Szilard languages (1998)",
+      "url": "https://doi.org/10.1080/00207169808804677",
+      "reviewLevel": "publisher indexed abstract, reopening unavailable; bibliographic authors pending",
+      "disposition": "Formal rank/unrank priority; obtain full theorem and authors.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "The usability of passphrases for authentication: An empirical field study (2006/2007)",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1071581906001236",
+      "reviewLevel": "indexed abstract, opening failed",
+      "disposition": "Field typo and reset outcomes; verify full citation, allocation and entropy.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Syntax, morphosyntax, and serial recall",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34195934/",
+      "reviewLevel": "indexed abstract and publisher text excerpt; PubMed opening challenged",
+      "disposition": "Morphosyntactic congruence limits ordering benefit; authors/full extraction pending.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "The role of syntax in maintaining the integrity of streams of speech",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3986016/",
+      "reviewLevel": "indexed excerpt",
+      "disposition": "Auditory speech task; not delayed exact free recall; inspect full study.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Automatic and controlled processing in sentence recall",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0749596X04000853",
+      "reviewLevel": "indexed excerpt",
+      "disposition": "Immediate sentence and story span; check full study.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Memory for Sentences: The Subject Superiority Effect",
+      "url": "https://doi.org/10.1080/14640748108400794",
+      "reviewLevel": "indexed abstract",
+      "disposition": "Cued memory, not exact free serial recall; secondary lead.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Verbal working memory in schizophrenia: The role of syntax in facilitating serial recall",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28392209/",
+      "reviewLevel": "indexed abstract",
+      "disposition": "Clinical cohort; exclude as direct general-population comparator, retain as generalization caution.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Curtis Copley grammar-based random passphrase generator (2009)",
+      "url": "https://www.petefinnigan.com/weblog/archives/archive-092009.html",
+      "reviewLevel": "secondary report; original paper and code not obtained",
+      "disposition": "Potential equally likely grammatical password generator; retrieve original work before claims.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Making Random Letter Passwords Memorable",
+      "url": "https://diceware.blogspot.com/2013/12/making-random-letter-passwords-memorable.html",
+      "reviewLevel": "author blog",
+      "disposition": "Acrostic mapping of random letters; no direct 256-bit capacity/recall study.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Method and system for generating passwords (2006)",
+      "url": "https://patents.google.com/patent/US20060026439A1/en",
+      "reviewLevel": "published patent application excerpt",
+      "disposition": "Search-derived initial-letter passwords, distinct from total-domain arbitrary payload codec; patent family and claims review pending.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Mnemonikey",
+      "url": "https://github.com/kklash/mnemonikey",
+      "reviewLevel": "indexed implementation README",
+      "disposition": "4096 words and version/timestamp metadata; pin version and test before quantitative comparison.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Don't Lose Your Coin! Investigating Security Practices of Cryptocurrency Users (2020)",
+      "url": "https://www.mmi.ifi.lmu.de/pubdb/publications/pub/froehlich2020dis/froehlich2020dis.pdf",
+      "reviewLevel": "search-indexed excerpt only; PDF not fully opened or extracted",
+      "disposition": "Backup practices, not controlled recall; bibliography and full text pending.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Improving Recall and Security of Passphrases Through Use of Mnemonics",
+      "url": "https://www.isi.edu/results/publications/16322/improving-recall-and-security-of-passphrases-through-use-of-mnemonics/",
+      "reviewLevel": "prior register abstract; indexed PDF excerpt this pass",
+      "disposition": "Guided phrase creation vs assigned entropy; full extraction pending.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Data quality of platforms and panels for online behavioral research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8480459/",
+      "reviewLevel": "indexed abstract/text, opening challenged",
+      "disposition": "Additional recruitment-quality evidence, full metadata pending.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "From Lab-Testing to Web-Testing in Cognitive Research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9854315/",
+      "reviewLevel": "indexed excerpt, opening challenged",
+      "disposition": "Testing modality versus recruitment pool, not direct recall-codec study.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Perfectly Secure Steganography Using Minimum Entropy Coupling",
+      "url": "https://arxiv.org/abs/2210.14889",
+      "reviewLevel": "preprint excerpt",
+      "disposition": "Coupling theory and comparison to model-based encoders; verify published version and complete metadata.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Near-imperceptible Neural Linguistic Steganography via Self-Adjusting Arithmetic Coding",
+      "url": "https://aclanthology.org/2020.emnlp-main.22/",
+      "reviewLevel": "indexed abstract",
+      "disposition": "Arithmetic-coding efficiency; additional comparator lead.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "OD-Stega: LLM-Based Relatively Secure Steganography via Optimized Distributions",
+      "url": "https://aclanthology.org/2026.eacl-long.36/",
+      "reviewLevel": "indexed abstract",
+      "disposition": "Entropy/divergence tradeoff and tokenizer mismatch; no human recall.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Towards Near-imperceptible Steganographic Text",
+      "url": "https://aclanthology.org/P19-1422/",
+      "reviewLevel": "indexed abstract",
+      "disposition": "Patient-Huffman comparator; retrieve paper before formal claims.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Zero-shot Generative Linguistic Steganography",
+      "url": "https://aclanthology.org/2024.naacl-long.289/",
+      "reviewLevel": "indexed abstract",
+      "disposition": "Human perception of cover text, not long-delay recovery.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Look Who’s Talking Now: Covert Channels From Biased LLMs",
+      "url": "https://aclanthology.org/2024.findings-emnlp.971/",
+      "reviewLevel": "indexed abstract",
+      "disposition": "Watermark-related covert channels; different threat model.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "The Impact of Cues and User Interaction on the Memorability of System-Assigned Recognition-Based Graphical Passwords",
+      "url": "https://www.usenix.org/conference/soups2015/proceedings/presentation/al-ameen",
+      "reviewLevel": "conference abstract",
+      "disposition": "Graphical recognition plus cues; exclude from equal-entropy unaided free-recall comparison.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Towards Improving the Memorability of System-assigned Random Passwords",
+      "url": "https://www.usenix.org/conference/soups2016/workshop-program/way2016/presentation/al-ameen",
+      "reviewLevel": "workshop abstract",
+      "disposition": "Related survey/position lead; no independent quantitative synthesis.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Wallet Cryptography and Encoding",
+      "url": "https://github.com/input-output-hk/chain-wallet-libs/blob/master/doc/CRYPTO.md",
+      "reviewLevel": "indexed project document; status in progress",
+      "disposition": "Arbitrary binary mnemonic extensions; examine EME and pin code.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "NIST SP 800-63B-4 (July 2025)",
+      "url": "https://doi.org/10.6028/NIST.SP.800-63B-4",
+      "reviewLevel": "indexed appendix excerpt; not full-text review",
+      "disposition": "Authentication policy is not a wallet backup or exact binary encoding specification.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "An MTurk Crisis? Shifts in Data Quality and the Impact on Study Results",
+      "url": "https://doi.org/10.1177/1948550619875149",
+      "reviewLevel": "indexed publisher abstract",
+      "disposition": "Relevant sampling caution; full appraisal pending.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "FIPS 181 automated password generator",
+      "url": "https://csrc.nist.gov/pubs/fips/181/final",
+      "reviewLevel": "indexed historical PDF excerpt; verify withdrawal and actual implementation",
+      "disposition": "Pronounceable passwords, not arbitrary-length reversible grammar encoding.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Formosa reference implementation",
+      "url": "https://github.com/Yuri-SVB/formosa/tree/8ef4d16f69d833c268443af212c21206da2de7e8",
+      "reviewLevel": "GitHub metadata: MIT license, pinned commit; not executed",
+      "disposition": "Direct comparison target for BIP-450 [4]. Source vectors: repository vectors.json; implementation benchmark pending.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "SLIP39 mirrors, BIP39 mirrors, BIP450 mirrors, duplicated abstracts, duplicate PRISMA publications",
+      "url": "https://github.com/bitcoin/bips",
+      "reviewLevel": "duplicate sources",
+      "disposition": "Deduplicate by spec identity, DOI and version; cite canonical record.",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Oren Tirosh mnemonicode, Bubble Babble, Copley original, other patent-family jurisdictions",
+      "url": null,
+      "reviewLevel": "search leads not resolved in this pass",
+      "disposition": "No conclusions; exact publication and implementation details require further direct retrieval.",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "revisited": [
+    {
+      "id": 1,
+      "reason": "canonical entropy/checksum/word count and seed derivation"
+    },
+    {
+      "id": 2,
+      "reason": "formal indexing precedent"
+    },
+    {
+      "id": 3,
+      "reason": "arithmetic coding with language models"
+    },
+    {
+      "id": 4,
+      "reason": "theme dependent bit lists, checksum-assisted theme detection, explicit reference implementation"
+    },
+    {
+      "id": 15,
+      "reason": "RFC1751 historical baseline"
+    },
+    {
+      "id": 16,
+      "reason": "negative memorability result for assigned passphrases"
+    }
+  ]
+}
