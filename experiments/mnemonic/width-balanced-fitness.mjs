@@ -20,3 +20,9 @@ export function widthDeltas(candidate,reference){
  widthSelection(candidate,reference,'worst-width'); // validate both inputs
  return Object.fromEntries([32,33].map(bytes=>[bytes,Object.fromEntries(ALL_GOALS.map(k=>[k,candidate.bySize[bytes][k]-reference.bySize[bytes][k]]))]));
 }
+
+// A finite selection-only semantic floor, not a certificate or holdout claim.
+export function semanticFloor(candidate,reference){
+ const delta=widthDeltas(candidate,reference);
+ return [32,33].every(bytes=>delta[bytes].semanticDistinctiveness>=-1e-12);
+}
