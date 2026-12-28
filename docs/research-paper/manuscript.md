@@ -544,3 +544,24 @@ The 1,000-replication design-envelope workflow completed successfully (run 52011
 For comparison, the 12-story/6-per-person design had 74.4% MCAR interior power and 4.4% boundary false declaration; the 16-story/8-per-person design had 83.9% MCAR power and 4.5% boundary false declaration. These estimates do not choose a design. The first grid point meeting the point-estimate type-I and power targets was 80 cohorts for 8×8 MCAR, 48 for 8×8 codec-MAR, and 48 for 16×8 MCAR; none of the tested sizes met both point criteria under equal or differential failure-dependent MNAR.
 
 The differential-MNAR failure became more pronounced as cohort count increased: for the 8×8 design, false non-inferiority rose from 81.0% at 24 cohorts to 89.4% at 32, 97.6% at 48 and 99.9% at 96. This is the central warning from the envelope: increasing sample size reduces random error but does not correct selection bias, and can make a biased conclusion appear more certain. The full margin/design/mechanism grid and Monte Carlo intervals are in the [sample-size envelope protocol](../specs/memorable-mnemonic-compact23-sample-size-envelope-v1.md) and its workflow artifact. This remains synthetic design evidence, not human recall evidence.
+
+## Completed high-precision all-assigned calibration
+
+The six-cell precision matrix completed successfully (run [52189346555](https://github.com/kieransimkin/ByteFables/actions/runs/52189346555); commit `4c686ef`). The [collector run 52190103886](https://github.com/kieransimkin/ByteFables/actions/runs/52190103886) validated six original report ZIPs and produced an offline-verifiable archive. All six original downloaded ZIP digests and the collector ZIP digest were independently matched to GitHub receipts, and the nested ZIPs were byte-identical. Selected observed counts and receipts are in [the precision ledger](compact23-mi-precision-selected-results-v1.json); full tables remain in the collector artifact. Each cell uses 1,000 replications per mechanism and truth condition, 30 imputations, and Wilson Monte Carlo intervals.
+
+| Margin | Cohorts | MCAR boundary false NI | MCAR interior declaration | Differential MNAR zero-shift false NI | Differential MNAR oracle false NI |
+|---:|---:|---:|---:|---:|---:|
+| 5 pp | 48 | 2.9% | 27.2% | 94.8% | 1.4% |
+| 10 pp | 48 | 3.7% | 74.0% | 96.7% | 2.2% |
+| 15 pp | 48 | 3.8% | 97.4% | 97.9% | 3.0% |
+| 5 pp | 96 | 2.4% | 49.4% | 100.0% | 1.3% |
+| 10 pp | 96 | 3.5% | 96.4% | 100.0% | 1.3% |
+| 15 pp | 96 | 4.6% | 99.9% | 99.8% | 2.9% |
+
+At 48 cohorts, the 10-point margin scenario under MCAR had a 3.7% boundary rate (95% Wilson interval 2.7–5.1%) and 74.0% interior declaration (71.2–76.6%). At 96 cohorts these were 3.5% (2.5–4.8%) and 96.4% (95.1–97.4%). Codec-dependent MAR boundary rates were 3.2% and 3.3%; interior declaration rates were 70.9% and 95.1%. Across all six differential-MNAR cells, zero-shift boundary bias was +7.57 to +8.17 percentage points. The oracle condition substantially reduced false declarations, but cannot identify real missing outcomes. Equal outcome-dependent MNAR also produced 7.2% boundary false declarations at 96 cohorts and a 15-point margin (5.8–9.0% Wilson interval). All intervals are pointwise, not simultaneous. No margin, sample size or primary estimand is selected. These are not human data.
+
+### All-assigned partial-identification benchmark
+
+We add a separate conservative benchmark that does not require an imputation model. For each participant and codec, let S denote observed successes, M missing assigned outcomes, and N assigned outcomes. The full-data success proportion lies in [S/N, (S+M)/N]. Subtracting the control upper endpoint from the Compact23 lower endpoint yields the sharp lower contrast; reversing endpoints yields the sharp upper contrast. Averaging participants within each cohort and then cohorts gives sharp finite-sample bounds for the realised all-assigned contrast. Ineligible or unsubmitted outcomes remain missing, and submitted blank attempts remain observed failures. No observed anchor is necessary; entirely missing data yield [-1,1].
+
+For population inference under independent content cohorts, the lower-endpoint cohort values lie in [-1,1]. Hoeffding's inequality gives a conservative one-sided lower confidence bound of max(-1, mean(lower) - sqrt(2 log(1/alpha)/C)), where C is the number of independent cohorts. This bounds the mean expected full-data contrast because each realised lower endpoint is at most the corresponding full-data contrast. It allows arbitrary within-cohort dependence and missing-outcome values, but assumes independent cohorts, bounded outcomes and a meaningful target population. It is not a claim that the study's missing outcomes are identifiable. The bound can be uninformative, especially at substantial attrition, and is a robustness benchmark rather than a replacement primary estimator. No simulation results for this new benchmark are claimed here.

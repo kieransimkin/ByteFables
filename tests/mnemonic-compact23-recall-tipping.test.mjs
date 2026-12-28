@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {balancedIncompleteAssignments} from '../experiments/mnemonic/compact23-recall-expanded.mjs';
-import {analyzeRecallTippingPoint} from '../experiments/mnemonic/compact23-recall-tipping.mjs';
+import {analyzeRecallTippingPoint,analyzeRecallAllAssignedBounds} from '../experiments/mnemonic/compact23-recall-tipping.mjs';
 
 function fixture(){
  const cohorts=8,slots=[],participants=[],observations=[];
@@ -80,4 +80,42 @@ test('tipping-point grid requires zero reference and at least one adverse differ
  const {key,summary}=fixture();
  assert.throws(()=>analyzeRecallTippingPoint(key,summary,{imputations:20,differentialShifts:[0,0.2]}));
  assert.throws(()=>analyzeRecallTippingPoint(key,summary,{imputations:20,commonShifts:[-0.1],differentialShifts:[-0.2,0]}));
+});
+
+test('all-assigned bounds contain every feasible completion and handle no observed responses',()=>{
+ const {key,summary}=fixture();
+ const result=analyzeRecallAllAssignedBounds(key,summary);
+ const totals=result.observedCounts;
+ const expectedLower=totals.compact23.successes/totals.compact23.assigned-
+  (totals.control24.successes+totals.control24.missing)/totals.control24.assigned;
+ const expectedUpper=(totals.compact23.successes+totals.compact23.missing)/totals.compact23.assigned-
+  totals.control24.successes/totals.control24.assigned;
+ assert.ok(Math.abs(result.identificationInterval.lower-expectedLower)<1e-12);
+ assert.ok(Math.abs(result.identificationInterval.upper-expectedUpper)<1e-12);
+ assert.ok(Math.abs(result.identificationInterval.width-
+  totals.compact23.missing/totals.compact23.assigned-totals.control24.missing/totals.control24.assigned)<1e-12);
+ assert.ok(result.confidence.lowerConfidenceBound<=result.identificationInterval.lower);
+ const absent={...summary,submittedSlots:0,missingSlots:key.slots.length,participants:[],observations:[]};
+ const noData=analyzeRecallAllAssignedBounds(key,absent);
+ assert.deepEqual(noData.identificationInterval,{lower:-1,upper:1,width:2});
+ assert.equal(noData.confidence.lowerConfidenceBound,-1);
+ assert.equal(noData.confidence.nonInferiority,false);
+ assert.throws(()=>analyzeRecallTippingPoint(key,absent,{imputations:20}));
+});
+
+test('complete data collapse identification bounds and respect the independent-cohort confidence penalty',()=>{
+ const {key,summary}=fixture();
+ summary.participants=key.slots.map(s=>({slot:s.slot,eligible:true,complete:true}));
+ summary.submittedSlots=key.slots.length;
+ summary.missingSlots=0;
+ summary.observations=key.slots.flatMap(s=>s.items.map(i=>({slot:s.slot,cohort:s.cohort,
+  itemId:i.id,codec:i.codec,position:i.position,eligible:true,responseStatus:'attempted',
+  result:{exactWords:i.codec==='compact23'}})));
+ const r=analyzeRecallAllAssignedBounds(key,summary,{margin:0.1,alpha:0.05});
+ assert.deepEqual(r.identificationInterval,{lower:1,upper:1,width:0});
+ assert.ok(Math.abs(r.confidence.lowerConfidenceBound-(1-Math.sqrt(2*Math.log(20)/8)))<1e-12);
+ assert.equal(r.confidence.nonInferiority,true);
+ assert.throws(()=>analyzeRecallAllAssignedBounds(key,summary,{alpha:0}));
+ summary.observations.push({...summary.observations[0]});
+ assert.throws(()=>analyzeRecallAllAssignedBounds(key,summary));
 });

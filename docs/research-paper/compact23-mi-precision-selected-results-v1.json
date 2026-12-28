@@ -1,0 +1,173 @@
+{
+  "schema": "BFL-compact23-mi-precision-selected-results/1",
+  "status": "verified-synthetic-selected-results",
+  "source": {
+    "runId": 52189346555,
+    "headSha": "4c686efc390154252b58d2209c618d05e214ac2a",
+    "collectorRunId": 52190103886,
+    "collectorArtifactId": 18007917561,
+    "collectorArtifactSha256": "d6012a17c6595caf30c3d4cf6c1354df8f62fbeaeaa89823def6a4862a6f370a",
+    "nestedArchiveSha256": "d35d6bf699e2f00c07b51b57722e7fbec764cc454bcec51210b0740c9f424581",
+    "originals": [
+      {
+        "cell": "48-0.05",
+        "artifactId": 18007448808,
+        "sha256": "c4bf64294b17069c001a9e98c3eb01b2b170a7263c8ce3373b019bcec8d7d875"
+      },
+      {
+        "cell": "48-0.10",
+        "artifactId": 18007367943,
+        "sha256": "20f6c86fb5a268beb8e9c8e2bc2fc65b9d6d1a0f87ac08c1962b830a96c5d2cb"
+      },
+      {
+        "cell": "48-0.15",
+        "artifactId": 18007094523,
+        "sha256": "5a55f190605459e8b60551542bb4e776dddc53bd15d82124b6ba5034b076009c"
+      },
+      {
+        "cell": "96-0.05",
+        "artifactId": 18008331041,
+        "sha256": "a856a37325c36469f282a082071498470f686e88a778d51ff778ae1032540875"
+      },
+      {
+        "cell": "96-0.10",
+        "artifactId": 18007252908,
+        "sha256": "2df94ea07df3834f78736110503a23d370c5e2942bcabe551621769e9b246c9e"
+      },
+      {
+        "cell": "96-0.15",
+        "artifactId": 18006689165,
+        "sha256": "fec00c38cf4598a1869652abb35d5312a7b44e68cde3fc6d98459d69172caa7b"
+      }
+    ]
+  },
+  "settings": {
+    "imputations": 30,
+    "alpha": 0.05,
+    "boundary": "-margin",
+    "interior": "-margin/2"
+  },
+  "cells": [
+    {
+      "cohorts": 48,
+      "margin": 0.05,
+      "replications": 1000,
+      "mcar": {
+        "boundaryEvents": 29,
+        "interiorEvents": 272
+      },
+      "codecDependentMar": {
+        "boundaryEvents": 25,
+        "interiorEvents": 237
+      },
+      "differentialMnar": {
+        "zeroShiftBoundaryEvents": 948,
+        "zeroShiftInteriorEvents": 998,
+        "oracleBoundaryEvents": 14,
+        "oracleInteriorEvents": 174,
+        "zeroShiftBoundaryBiasPercentagePoints": 7.57
+      }
+    },
+    {
+      "cohorts": 48,
+      "margin": 0.1,
+      "replications": 1000,
+      "mcar": {
+        "boundaryEvents": 37,
+        "interiorEvents": 740
+      },
+      "codecDependentMar": {
+        "boundaryEvents": 32,
+        "interiorEvents": 709
+      },
+      "differentialMnar": {
+        "zeroShiftBoundaryEvents": 967,
+        "zeroShiftInteriorEvents": 1000,
+        "oracleBoundaryEvents": 22,
+        "oracleInteriorEvents": 629,
+        "zeroShiftBoundaryBiasPercentagePoints": 7.97
+      }
+    },
+    {
+      "cohorts": 48,
+      "margin": 0.15,
+      "replications": 1000,
+      "mcar": {
+        "boundaryEvents": 38,
+        "interiorEvents": 974
+      },
+      "codecDependentMar": {
+        "boundaryEvents": 34,
+        "interiorEvents": 977
+      },
+      "differentialMnar": {
+        "zeroShiftBoundaryEvents": 979,
+        "zeroShiftInteriorEvents": 1000,
+        "oracleBoundaryEvents": 30,
+        "oracleInteriorEvents": 947,
+        "zeroShiftBoundaryBiasPercentagePoints": 8.17
+      }
+    },
+    {
+      "cohorts": 96,
+      "margin": 0.05,
+      "replications": 1000,
+      "mcar": {
+        "boundaryEvents": 24,
+        "interiorEvents": 494
+      },
+      "codecDependentMar": {
+        "boundaryEvents": 23,
+        "interiorEvents": 452
+      },
+      "differentialMnar": {
+        "zeroShiftBoundaryEvents": 1000,
+        "zeroShiftInteriorEvents": 1000,
+        "oracleBoundaryEvents": 13,
+        "oracleInteriorEvents": 307,
+        "zeroShiftBoundaryBiasPercentagePoints": 7.65
+      }
+    },
+    {
+      "cohorts": 96,
+      "margin": 0.1,
+      "replications": 1000,
+      "mcar": {
+        "boundaryEvents": 35,
+        "interiorEvents": 964
+      },
+      "codecDependentMar": {
+        "boundaryEvents": 33,
+        "interiorEvents": 951
+      },
+      "differentialMnar": {
+        "zeroShiftBoundaryEvents": 1000,
+        "zeroShiftInteriorEvents": 1000,
+        "oracleBoundaryEvents": 13,
+        "oracleInteriorEvents": 893,
+        "zeroShiftBoundaryBiasPercentagePoints": 7.93
+      }
+    },
+    {
+      "cohorts": 96,
+      "margin": 0.15,
+      "replications": 1000,
+      "mcar": {
+        "boundaryEvents": 46,
+        "interiorEvents": 999
+      },
+      "codecDependentMar": {
+        "boundaryEvents": 30,
+        "interiorEvents": 1000
+      },
+      "differentialMnar": {
+        "zeroShiftBoundaryEvents": 998,
+        "zeroShiftInteriorEvents": 1000,
+        "oracleBoundaryEvents": 29,
+        "oracleInteriorEvents": 999,
+        "zeroShiftBoundaryBiasPercentagePoints": 8.13
+      }
+    }
+  ],
+  "limitations": "Selected results transcribed from completed verified report, not full archive. No human evidence; oracle shifts unavailable in real data; no selected margin, sample size or primary estimand."
+}
