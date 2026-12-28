@@ -1,0 +1,36 @@
+name: WordPress recall plugin checks
+on:
+  pull_request:
+    paths:
+      - 'integrations/wordpress/**'
+      - 'tests/wordpress/**'
+      - 'experiments/mnemonic/compact23-recall-lab.html'
+      - '.github/workflows/wordpress-recall.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'integrations/wordpress/**'
+      - 'tests/wordpress/**'
+      - 'experiments/mnemonic/compact23-recall-lab.html'
+      - '.github/workflows/wordpress-recall.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: php -l integrations/wordpress/bytefables-recall/bytefables-recall.php
+      - run: php tests/wordpress/recall-test.php
+      - run: node tests/wordpress/recall-bank.test.mjs
+      - run: cd integrations/wordpress && zip -r ../../bytefables-recall.zip bytefables-recall
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bytefables-recall-wordpress
+          path: bytefables-recall.zip
+          if-no-files-found: error

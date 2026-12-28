@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=readFileSync('experiments/mnemonic/compact23-recall-lab.html','utf8');
+const hosted=readFileSync('integrations/wordpress/bytefables-recall/recall-lab.html','utf8');
+const bank=s=>JSON.parse(s.match(/^const BANK=(.+);$/m)[1]);
+assert.deepEqual(bank(hosted),bank(source),'Hosted phrase bank diverged from frozen offline bank');
+assert.equal(hosted.split('/*BFL_HOST_CONFIG*/null').length,2);
+const code=hosted.match(/<script>([\s\S]*?)<\/script>/)[1];
+new vm.Script(code);
+assert.ok(hosted.includes("connect-src 'none'"));
+assert.ok(code.includes("credentials:'omit'"));
+assert.ok(code.includes("state.invite&&!state.demo"));
+console.log('Frozen phrase parity and hosted JavaScript syntax passed.');
