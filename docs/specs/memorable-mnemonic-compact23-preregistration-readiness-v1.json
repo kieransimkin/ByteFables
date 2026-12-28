@@ -28,6 +28,11 @@
       "replications": 2000,
       "imputations": 30,
       "seed": 20261231
+    },
+    "missingness_audit": {
+      "status": "implemented-draft; review-and-validation-pending",
+      "protocol": "memorable-mnemonic-compact23-missingness-audit-v1.md",
+      "human_observations_collected": false
     }
   },
   "blocking_decisions": [
@@ -47,7 +52,7 @@
       "id": "missing_data_validation",
       "status": "exploratory-simulation-complete; independent-review-pending",
       "blocking": true,
-      "detail": "2,000-replication / 30-imputation synthetic calibration: false non-inferiority rates 3.70% MCAR and 3.15% codec-MAR (mildly conservative), but 96.8% under differential outcome-dependent MNAR at the boundary with zero shift; oracle-shift sensitivity restores coverage but is unavailable in real data. Full-grid reporting is now required. Independent statistical review and further validation remain blocking."
+      "detail": "2,000-replication / 30-imputation synthetic calibration: false non-inferiority rates 3.70% MCAR and 3.15% codec-MAR (mildly conservative), but 96.8% under differential outcome-dependent MNAR at the boundary with zero shift; oracle-shift sensitivity restores coverage but is unavailable in real data. Full-grid reporting is now required. Independent statistical review and further validation remain blocking. The all-assigned sharp bounds and outcome-blind missingness audit are implemented; prospective missingness mitigation and analysis choices still require approval."
     },
     {
       "id": "sample_size",
