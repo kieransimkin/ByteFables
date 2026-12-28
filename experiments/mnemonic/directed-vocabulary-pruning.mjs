@@ -25,7 +25,7 @@ export function vocabularyPruneOptions(genome,table){
  })).sort((a,b)=>a.word<b.word?-1:a.word>b.word?1:0);
 }
 export function proposeGlobalPrune(genome,table,rng,policy){
- assert.ok(['random-type','homophone-directed'].includes(policy));
+ assert.ok(['random-type','homophone-directed','homophone-weighted'].includes(policy));
  let options=vocabularyPruneOptions(genome,table);
  if(policy==='homophone-directed'){
   const max=options.reduce((n,x)=>Math.max(n,x.homophonePartners),0);
@@ -33,8 +33,15 @@ export function proposeGlobalPrune(genome,table,rng,policy){
  }
  // No opportunistic fallback or retries. A no-op consumes the proposal.
  if(!options.length)return structuredClone(genome);
- const i=rng(options.length);assert.ok(Number.isInteger(i)&&i>=0&&i<options.length);
- const target=options[i],next=structuredClone(genome);
+ // Weighted sampling gives every positive-degree eligible type a chance,
+ // without altering the historical policies or making additional proposals.
+ const weights=options.map(x=>policy==='homophone-weighted'?x.homophonePartners:1);
+ const total=weights.reduce((a,b)=>a+b,0);
+ if(!total)return structuredClone(genome);
+ let ticket=rng(total);assert.ok(Number.isInteger(ticket)&&ticket>=0&&ticket<total);
+ const target=options.find((_,i)=>{ticket-=weights[i];return ticket<0;});
+ assert.ok(target);
+ const next=structuredClone(genome);
  for(const e of edges(next)){
   e.words=e.words.filter(w=>w!==target.word);assert.ok(e.words.length);
  }
