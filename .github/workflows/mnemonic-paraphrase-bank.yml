@@ -1,0 +1,34 @@
+name: ByteFables public paraphrase bank
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/compact23-paraphrase-bank.mjs'
+      - 'tests/mnemonic-compact23-paraphrase-bank.test.mjs'
+      - 'experiments/mnemonic/compact23-recall.mjs'
+      - '.github/workflows/mnemonic-paraphrase-bank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-compact23-paraphrase-bank.test.mjs tests/mnemonic-semantic-distinctiveness.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/compact23-paraphrase-bank.mjs frozen-input > paraphrase-bank.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bytefables-paraphrase-bank
+          path: paraphrase-bank.json
+          if-no-files-found: error
