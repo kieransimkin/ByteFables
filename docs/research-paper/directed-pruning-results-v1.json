@@ -1,0 +1,315 @@
+{
+  "schema": "BFL-directed-pruning-results/1",
+  "source": {
+    "runId": 52219653534,
+    "artifactId": 18018569136,
+    "archiveSha256": "7b577d8470b1ea05061ec805cfaa6f5cadcaadc1f2e315b88e4eedcc54d3f8d2",
+    "reportSha256": "569ff6a5f60378dc18724481a246342200f851a4838b4cbc594549dbf30bbdbb",
+    "selectionSha256": {
+      "1296446465": "4252d4f18bdb7def063b818dd002731fb4582c20cf47a047cca761f5e787926a",
+      "1296446466": "819b72331e5892d86501704914a118f08d6b34e196e4ce5cabae5e4e6b35e4c3"
+    },
+    "evidenceSha256": {
+      "pronunciation": "e266fd49b9ad950ba36190d06ec13a62c607e36890b08b5a700af2facdb53577",
+      "embeddings": "c74dee8a22a088143b5ef6b623a688e152b6f9c17c2fc06075266f8fd75ef435",
+      "vocabulary": "02f55e5c7a4198bf8d10770102eb1478b5d80690f4c145b82a10b9d9e7d35a4a"
+    }
+  },
+  "config": {
+    "seeds": [
+      1296446465,
+      1296446466
+    ],
+    "generations": 3,
+    "selectionPerSize": 16,
+    "holdoutPerSize": 32,
+    "attempts": 24,
+    "qualifiedAttempts": 24,
+    "uniqueEvaluations": [
+      11,
+      12
+    ],
+    "validationPerFinalist": {
+      "tests": 44,
+      "mutations": 352,
+      "mutationAccepts": 0
+    },
+    "caps": [
+      {
+        "size": 32,
+        "maxWords": 23
+      },
+      {
+        "size": 33,
+        "maxWords": 24
+      },
+      {
+        "size": 256,
+        "maxWords": 163
+      },
+      {
+        "size": 264,
+        "maxWords": 168
+      }
+    ],
+    "checksumBits": 32
+  },
+  "columns": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness",
+    "vocabularyHomophoneFraction"
+  ],
+  "unit": "percentage points (rounded to eight decimals)",
+  "incumbent": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "runs": [
+    {
+      "seed": 1296446465,
+      "selectionFixtureSha256": "92c1296d647a64c13374214004e079c455b9bcb32975d2d0ef52f25eb1d9a724",
+      "holdoutFixtureSha256": "95e7611b32d7f2150725ceb877441eb0826041a02599ecddb94ff02cb1c6567b",
+      "arms": [
+        {
+          "policy": "random-type",
+          "pruning": [
+            [
+              "facials",
+              15,
+              0
+            ],
+            [
+              "warhol",
+              4,
+              0
+            ],
+            [
+              "hostel",
+              67,
+              0
+            ]
+          ],
+          "finalists": [
+            {
+              "id": "1dcbd8a5e67c7be06b861b64f249907a9e1f57f256ed4178fdb57ecb1297ba0f",
+              "delta": [
+                [
+                  0.17939056,
+                  0.95108696,
+                  0.20079518,
+                  -1.08695652
+                ],
+                [
+                  -0.24959224,
+                  1.69270833,
+                  1.42290551,
+                  -1.5625
+                ]
+              ]
+            },
+            {
+              "id": "25202b8719755236459a494bfa3176cd3a896615c841a3d65fc3cac99693ec7d",
+              "delta": [
+                [
+                  -0.41119479,
+                  1.22282609,
+                  0.95073206,
+                  -1.49456522
+                ],
+                [
+                  -0.19905639,
+                  -0.78125,
+                  0.80494452,
+                  -0.13020833
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "homophone-directed",
+          "pruning": [
+            [
+              "or",
+              60,
+              6
+            ],
+            [
+              "or",
+              60,
+              6
+            ],
+            [
+              "err",
+              7,
+              4
+            ]
+          ],
+          "finalists": [
+            {
+              "id": "1be2e041254c2b02b30692d293e884562ea913029540748b8f951341e905acef",
+              "delta": [
+                [
+                  0.21970308,
+                  0,
+                  -0.19594236,
+                  -1.08695652
+                ],
+                [
+                  0.36484984,
+                  0,
+                  0.47572286,
+                  0.26041667
+                ]
+              ]
+            },
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1296446466,
+      "selectionFixtureSha256": "8c6bef77ba6ddfc9734bc32ebdcc6ad7007b812c7d44235ad47b21ea897ea76d",
+      "holdoutFixtureSha256": "f4287f1429116c554411ead5a770340ce0886b085774d47de1f4b4d86d5c47cd",
+      "arms": [
+        {
+          "policy": "random-type",
+          "pruning": [
+            [
+              "wheels",
+              70,
+              0
+            ],
+            [
+              "andes",
+              65,
+              0
+            ],
+            [
+              "poets",
+              12,
+              0
+            ]
+          ],
+          "finalists": [
+            {
+              "id": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+              "delta": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            {
+              "id": "e5fd6b806ab6930c73fec044e30c443b7c8b6273df7a618ea1ac456424b70a13",
+              "delta": [
+                [
+                  0.55008861,
+                  -0.54347826,
+                  -1.41647272,
+                  0
+                ],
+                [
+                  0.10997,
+                  3.515625,
+                  1.31135857,
+                  -2.734375
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "policy": "homophone-directed",
+          "pruning": [
+            [
+              "or",
+              60,
+              6
+            ],
+            [
+              "err",
+              7,
+              4
+            ],
+            [
+              "tea",
+              57,
+              3
+            ]
+          ],
+          "finalists": [
+            {
+              "id": "8c4ff38460d22c3478ecead384299de6d1702176f63c20b8662690ede9e8ead7",
+              "delta": [
+                [
+                  0.73254928,
+                  -0.95108696,
+                  -2.99418422,
+                  0.4076087
+                ],
+                [
+                  0.0818166,
+                  2.21354167,
+                  1.27781948,
+                  -2.08333333
+                ]
+              ]
+            },
+            {
+              "id": "8fcc4b95fd33d13269ae4838f477d78bfc0f8a9fef974cb6bb61632038ebf583",
+              "delta": [
+                [
+                  0.38873993,
+                  1.08695652,
+                  -1.67890303,
+                  -0.4076087
+                ],
+                [
+                  0.94526291,
+                  0.91145833,
+                  2.0338848,
+                  -1.171875
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "genomeSha256": {
+    "1be2e041254c2b02b30692d293e884562ea913029540748b8f951341e905acef": "1b7f4109ef420b7c6f7783a9ea38645d743c3af0c58a8097121da646e961e445",
+    "1dcbd8a5e67c7be06b861b64f249907a9e1f57f256ed4178fdb57ecb1297ba0f": "829fde6b7c743d80f2ce75d87a86b5e229e3ccc26354a80ba93d5097d33b7b4d",
+    "25202b8719755236459a494bfa3176cd3a896615c841a3d65fc3cac99693ec7d": "beab96afdf747a378a918dcf82f23f5e329caa19d3e2888855379508aac59ec2",
+    "8c4ff38460d22c3478ecead384299de6d1702176f63c20b8662690ede9e8ead7": "4a7f5104501921376e5d13e2241c5be8b8249ebf8c8c1ec2bb78dcd340a82738",
+    "8fcc4b95fd33d13269ae4838f477d78bfc0f8a9fef974cb6bb61632038ebf583": "f08c9911052b4fc33b905cd76a11d84b33eacc5cfbe5c7932c6ec2b82f765f69",
+    "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117": "21aec2e8d51d53f53b576bd9dc557e79d851b956aa3d906b838815480f627dc9",
+    "e5fd6b806ab6930c73fec044e30c443b7c8b6273df7a618ea1ac456424b70a13": "0e354b0dd26ccc9e075c684d571bedb83f0dff0c49cc97252376ae1416d2d864"
+  },
+  "limitations": "Two seeds, two selected slots per arm per seed including incumbent, dependent proxy outcomes. Pruning triples are word, edge count, distinct exact-homophone partners. No human evidence or model promotion."
+}
