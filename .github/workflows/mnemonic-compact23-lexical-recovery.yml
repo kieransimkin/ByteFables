@@ -1,7 +1,22 @@
 name: Compact23 lexical recovery smoke
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/mnemonic/compact23-lexical-*.mjs'
+      - 'experiments/mnemonic/compact23-homophone-index.py'
+      - 'experiments/mnemonic/compact23-erasure-census.py'
+      - 'experiments/mnemonic/compact23_reference.py'
+      - 'experiments/mnemonic/counted-grammar.mjs'
+      - 'experiments/mnemonic/payload-unique-word-layout.mjs'
+      - 'tests/mnemonic-compact23-lexical-recovery.test.mjs'
+      - 'docs/research-paper/compact23-erasure-grammar-census-v1.json'
+      - '.github/workflows/mnemonic-compact23-lexical-recovery.yml'
   pull_request:
     paths:
+      - 'experiments/mnemonic/compact23-erasure-census.py'
+      - 'experiments/mnemonic/compact23_reference.py'
+      - 'docs/research-paper/compact23-erasure-grammar-census-v1.json'
       - 'experiments/mnemonic/compact23-lexical-*.mjs'
       - 'experiments/mnemonic/payload-unique-word-layout.mjs'
       - 'experiments/mnemonic/compact23-homophone-index.py'
@@ -41,6 +56,8 @@ jobs:
       - run: cat homophone-smoke.json
       - run: node experiments/mnemonic/compact23-lexical-erasure-smoke.mjs frozen-input homophone-index.json > erasure-smoke.json
       - run: cat erasure-smoke.json
+      - run: python experiments/mnemonic/compact23-erasure-census.py frozen-input/minimized-mixed.genome.json --ledger docs/research-paper/compact23-erasure-grammar-census-v1.json > independent-erasure-census.json
+      - run: cat independent-erasure-census.json
       - uses: actions/upload-artifact@v4
         with:
           name: compact23-lexical-smoke
@@ -50,4 +67,5 @@ jobs:
             homophone-smoke.json
             homophone-index.json
             erasure-smoke.json
+            independent-erasure-census.json
           if-no-files-found: error

@@ -543,6 +543,14 @@ The [homophone results ledger](compact23-homophone-results-v1.json) records the 
 
 **Figure R4.** Illustrative single-word erasure recovery, not a legal full codec phrase. Exact grammar feasibility limits candidate enumeration, not the checksum's residual risk. The new experimental v4 profile enumerates all possible insertion positions and compatible grammar edges, or removes a single extra word, then validates the union of candidates. If the shared search budget cannot exhaust the union it rejects. Results for this profile are pending; no claim of reliable missing-word correction, human memorability or production readiness follows.
 
+### Why a forgotten word is difficult to recover
+
+The first real-fixture integration [run 52208252518](https://github.com/kieransimkin/ByteFables/actions/runs/52208252518) failed at repair-index construction despite passing ten unit tests: the underlying grammar has 2–6-word rows, but the frozen story format uses only 2 and 3. The repair index is corrected to select exactly those two rows, consistent with the existing parser. No rank or genome changes.
+
+![Figure R5. Twenty-four exact grammar-feasible insertion counts on a logarithmic scale, all above the 256-candidate limit.](figures/recovery-erasure-census.svg)
+
+**Figure R5.** Exact distinct grammatical completions for one omitted word at position i mod 23 of each of 24 deterministic public payloads; [locally measured census ledger](compact23-erasure-grammar-census-v1.json), original frozen artifact 17925775561 (SHA-256 matched). Independent Python enumeration found the original sequence among each candidate set. The minimum was 278, median 19,721.5 and maximum 94,534. None fit the 256-candidate cap. These are counts before rank-image, distinct-clause and checksum validation, not numbers of checksum trials or human outcomes. JS and independent reference replay are pending in CI. The current budget remains unchanged, so this particular omitted-word neighborhood cannot be exhausted by the experimental profile. More remembered context or additional independently verified redundancy may be needed; no correction guarantee follows.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
