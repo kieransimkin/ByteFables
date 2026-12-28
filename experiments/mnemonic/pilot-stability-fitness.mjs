@@ -19,6 +19,7 @@ import {widthSelection,widthDeltas} from './width-balanced-fitness.mjs';
 import {createLocalPruner} from './local-semantic-pruning.mjs';
 import {decomposeMapping,aggregateMapping} from './encoding-stability.mjs';
 import {mappingObservations,mappingFitness} from './mapping-fitness.mjs';
+import {stabilityContrasts} from './stability-contrasts.mjs';
 const [input,local,qualified,out]=process.argv.slice(2);
 assert.ok(input&&local&&qualified&&out,'Usage: pilot-stability-fitness.mjs FROZEN LOCAL QUALIFIED OUT');
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -135,12 +136,12 @@ for(const seed of config.seeds){
   const h=heldCache.get(row.id);
   return {id:row.id,checksumBits:row.certificate.checksumBits,bounds:row.certificate.sizes.map(({size,maxWords})=>({size,maxWords})),validation:row.validation,rawSelection:row.rawSelection,selection:row.selection,selectionMapping:row.selectionMapping,selectionMappingFitness:mappingFitness(row.selectionMapping),holdoutMappingFitness:mappingFitness(h.mapping),selectionDeltaByWidth:widthDeltas(row.rawSelection,baselineRawSelection[a.layout]),...h,holdoutDeltaByWidth:widthDeltas(h.holdout,baselineHoldout[a.layout])};
  }
- runs.push({seed,selectionFixtureSha256:hash(JSON.stringify(selection)),holdoutFixtureSha256:hash(JSON.stringify(holdout)),locked,baselineRawSelection,baselineHoldout,arms:arms.map(a=>({...a,finalists:a.finalists.map(row=>held(a,row))}))});
+ runs.push({seed,selectionFixtureSha256:hash(JSON.stringify(selection)),holdoutFixtureSha256:hash(JSON.stringify(holdout)),locked,baselineRawSelection,baselineHoldout,selectionEvaluations:[...holdoutContext.suffix.cache.values()].map(row=>row.status==='qualified'?{id:row.id,status:row.status,rawSelection:row.selection,selectionMapping:row.selectionMapping,selectionMappingFitness:mappingFitness(row.selectionMapping),validation:row.validation}:{id:row.id,status:row.status,reason:row.reason}),arms:arms.map(a=>({...a,finalists:a.finalists.map(row=>held(a,row))}))});
 }
 const byArm=Object.fromEntries(config.policies.flatMap(policy=>config.objectives.map(objective=>{
  const id=policy+'-'+objective;
  return [id,Object.fromEntries([32,33].map(w=>[w,aggregateMapping(runs.map(r=>decomposeMapping(r.arms.find(a=>a.arm===id).finalists.map(f=>({id:f.id,...f.mapping})),ledger.candidateId,w)))]))];
 })));
-const report={schema:'BFL-stability-fitness/1',config,source:{prefixId:ledger.referenceId,suffixId:ledger.candidateId,localReportSha256:'ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07',qualificationReportSha256:ledger.source.reportSha256,evidenceSha256:old.source.evidenceSha256,labelsSha256:old.source.labelsSha256,caps},runs,byArm,limitations:'Native suffix only. Matched quality-only versus quality-plus-stability selection crossed with local random/semantic targeting. All arms measure mapping on selection and holdout; only the four-objective arm uses it for ranking. Incumbents may dominate stability; conditional summaries report explicit denominators. No holdout selection, human recall claim, compatibility or promotion.'};
+const report={schema:'BFL-stability-fitness/1',config,source:{prefixId:ledger.referenceId,suffixId:ledger.candidateId,localReportSha256:'ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07',qualificationReportSha256:ledger.source.reportSha256,evidenceSha256:old.source.evidenceSha256,labelsSha256:old.source.labelsSha256,caps},runs,byArm,contrasts:stabilityContrasts(runs,config.policies,ledger.candidateId),limitations:'Native suffix only. Matched quality-only versus quality-plus-stability selection crossed with local random/semantic targeting. All arms measure mapping on selection and holdout; only the four-objective arm uses it for ranking. Incumbents may dominate stability; conditional summaries report explicit denominators. No holdout selection, human recall claim, compatibility or promotion.'};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({schema:report.schema,attempts:runs.flatMap(r=>r.arms.flatMap(a=>a.attempts)).length,locks:runs.map(r=>r.locked)},null,2));
