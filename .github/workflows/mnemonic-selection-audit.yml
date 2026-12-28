@@ -1,0 +1,51 @@
+name: GlimmerFable selection replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-matched-selection.mjs'
+      - 'docs/research-paper/semantic-floor-results-v1.json'
+      - '.github/workflows/mnemonic-selection-audit.yml'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed weighted-pruning or semantic-floor workflow run ID
+        required: true
+        type: string
+        default: '52224125213'
+      report_sha256:
+        description: Independently verified SHA-256 of the original report.json
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: audit-input
+          run-id: '${{ inputs.run_id || ''52224125213'' }}'
+          github-token: '${{ github.token }}'
+      - name: Replay original selection
+        env:
+          REPORT_SHA: '${{ inputs.report_sha256 || ''a2757bff0be37fac84eb5bb402af633516e1966944cb58224979c142213049b2'' }}'
+        run: node experiments/mnemonic/audit-matched-selection.mjs frozen-input audit-input audit-results "$REPORT_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-selection-audit
+          path: audit-results/
+          if-no-files-found: error
