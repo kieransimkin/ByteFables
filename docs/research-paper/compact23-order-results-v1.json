@@ -1,0 +1,102 @@
+{
+  "schema": "BFL-compact23-order-results/1",
+  "status": "synthetic-fixture-results",
+  "runId": 52207000309,
+  "sourceCommit": "f9d0b431daf6616542f3e4efe9c6895c2ec3805c",
+  "artifactId": 18012884723,
+  "sha256": "1a3072b9b270b52adb249a6eda0a747cd37dc6a9796254ca2072fde06f17639c",
+  "size": 904,
+  "publicSamples": 24,
+  "results": {
+    "clean": {
+      "baseline": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        24,
+        24
+      ],
+      "expanded": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        24,
+        24
+      ]
+    },
+    "letterDeletion": {
+      "baseline": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        164,
+        60
+      ],
+      "expanded": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        262,
+        60
+      ]
+    },
+    "wordSwap": {
+      "baseline": [
+        0,
+        0,
+        24,
+        0,
+        0,
+        1390,
+        262
+      ],
+      "expanded": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        3742,
+        646
+      ]
+    },
+    "clauseSwap": {
+      "baseline": [
+        0,
+        0,
+        24,
+        0,
+        0,
+        1390,
+        821
+      ],
+      "expanded": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        3742,
+        1892
+      ]
+    }
+  },
+  "columns": [
+    "correct",
+    "wrong",
+    "rejected",
+    "ambiguous",
+    "budget",
+    "examinedCandidates",
+    "examinedParses"
+  ],
+  "limitations": "24 matched public fixtures per condition; no general false acceptance rate or human recall inference."
+}

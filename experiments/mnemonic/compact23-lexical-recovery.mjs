@@ -1,10 +1,11 @@
 // Local recovery route for public-fixture qualification; repair defaults on only after direct failure.
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {compileGenome} from './functional-genome.mjs';
 import {createPayloadUniqueWordLayout,MAX_PARSES} from './payload-unique-word-layout.mjs';
 const ID='b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117';
 export const MAX_REPAIR_CANDIDATES=256,MAX_REPAIR_PARSES=4096;
-export const REPAIR_PROFILES=Object.freeze(['lexical-v1','lexical-order-v2']);
+export const REPAIR_PROFILES=Object.freeze(['lexical-v1','lexical-order-v2','lexical-order-homophone-v3']);
 const ALPHABET='abcdefghijklmnopqrstuvwxyz',TOKEN=/^[a-z]{1,64}$/;
 export function normalizeLexicalText(text){
  // Explicit allowed characters only. No transliteration, digit removal,
@@ -22,9 +23,24 @@ function* singleLetterEdits(w){
  }
  if(w.length<64)for(let i=0;i<=w.length;i++)for(const c of ALPHABET)yield w.slice(0,i)+c+w.slice(i);
 }
+export function loadHomophoneIndex(manifest,vocabulary){
+ const vocab=new Set(vocabulary),words=[...vocab].sort();
+ assert.ok(manifest?.schema==='BFL-homophone-index/1'&&manifest.sourceVersion==='1.1.3'&&manifest.sourceSha256==='81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22','Invalid pronunciation source');
+ assert.equal(manifest.vocabularySha256,createHash('sha256').update(words.join('\n')+'\n','ascii').digest('hex'),'Wrong homophone vocabulary');
+ assert.equal(manifest.vocabularySize,words.length);
+ assert.ok(Number.isInteger(manifest.pronouncedVocabularySize)&&manifest.pronouncedVocabularySize>=0&&manifest.pronouncedVocabularySize<=words.length);
+ const entries=Object.entries(manifest.alternatives??{});assert.ok(entries.length<=200000);
+ const index=new Map();
+ for(const [word,alternatives] of entries){
+  assert.ok(TOKEN.test(word)&&Array.isArray(alternatives)&&alternatives.length>0&&alternatives.length<=64&&new Set(alternatives).size===alternatives.length);
+  assert.ok(alternatives.every(w=>typeof w==='string'&&w!==word&&vocab.has(w)));
+  index.set(word,Object.freeze([...alternatives]));
+ }
+ return index;
+}
 // All candidates are enumerated before accepting any repair. Exactly one
 // edit operation; no semantic substitutions, dropped whole words or guessing.
-export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes,maxCandidates=MAX_REPAIR_CANDIDATES,maxTotalParses=MAX_REPAIR_PARSES}){
+export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes,homophoneManifest=null,maxCandidates=MAX_REPAIR_CANDIDATES,maxTotalParses=MAX_REPAIR_PARSES}){
  assert.ok(vocabulary&&typeof vocabulary[Symbol.iterator]==='function');
  assert.equal(typeof inspect,'function');
  assert.ok(Number.isInteger(wordCount)&&wordCount>=2&&wordCount<=24);
@@ -33,10 +49,12 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
  assert.ok(Number.isInteger(maxTotalParses)&&maxTotalParses>=1&&maxTotalParses<=MAX_REPAIR_PARSES);
  const vocab=new Set(vocabulary);
  assert.ok(vocab.size>0&&[...vocab].every(w=>typeof w==='string'&&TOKEN.test(w)));
+ const homophones=homophoneManifest===null?null:loadHomophoneIndex(homophoneManifest,vocab);
  const validPayload=p=>typeof p==='string'&&p.length===2*payloadBytes&&/^[0-9a-f]+$/.test(p);
  function recover(text,{allowRepair=true,repairProfile='lexical-v1'}={}){
   assert.equal(typeof allowRepair,'boolean');
   assert.ok(REPAIR_PROFILES.includes(repairProfile),'Unknown repair profile');
+  if(repairProfile==='lexical-order-homophone-v3')assert.ok(homophones,'Homophone evidence required');
   const normalized=normalizeLexicalText(text);
   let parses=0,examined=0;
   const result=(status,more={})=>({status,examinedCandidates:examined,examinedParses:parses,...more});
@@ -81,7 +99,13 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
      if(overflow)break;
     }
    }
-   if(repairProfile==='lexical-order-v2'&&!overflow&&tokens.every(w=>vocab.has(w))){
+   if(repairProfile==='lexical-order-homophone-v3'&&!overflow){
+    for(let i=0;i<tokens.length&&!overflow;i++){
+     if(tokens.some((w,j)=>j!==i&&!vocab.has(w)))continue;
+     for(const w of homophones.get(tokens[i])??[])add([...tokens.slice(0,i),w,...tokens.slice(i+1)],'homophone-substitution');
+    }
+   }
+   if(repairProfile!=='lexical-v1'&&!overflow&&tokens.every(w=>vocab.has(w))){
     // Enumerate every adjacent pair of words or possible adjacent 2/3-word
     // clauses. Do not trust punctuation or guess a single segmentation.
     // The union is checked with the same limits as letter repairs.
