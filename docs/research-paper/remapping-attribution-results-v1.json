@@ -1,0 +1,201 @@
+{
+  "schema": "BFL-remapping-attribution-results/1",
+  "source": {
+    "runId": 52229921074,
+    "artifactId": 18024515207,
+    "archiveSha256": "49326afe3bd38e00ac0c198cb67ae35d4f64d3880ae64e68d0f76f6d773271d9",
+    "auditSha256": "e77510771c2fe6b485f4cc787c2b16856fcf5000a781998bc948843beb6738c9",
+    "reportSha256": "ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07"
+  },
+  "incumbent": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "counts": {
+    "total": 2560,
+    "nonIncumbent": 2176,
+    "checksumChanged": 2176,
+    "changed": {
+      "checksumOnly": 2176,
+      "grammarOnly": 1543,
+      "both": 2176,
+      "checksumGivenGrammar": 2176,
+      "grammarGivenChecksum": 1560
+    }
+  },
+  "factors": [
+    "checksumOnly",
+    "grammarOnly",
+    "both",
+    "checksumGivenGrammar",
+    "grammarGivenChecksum"
+  ],
+  "rows": [
+    {
+      "policy": "homophone-weighted",
+      "width": 32,
+      "slots": 5,
+      "seeds": 4,
+      "metrics": {
+        "checksumOnly": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9998301630434783
+        },
+        "grammarOnly": {
+          "changedFraction": 0.50390625,
+          "meanNormalizedDistance": 0.4847995923913046
+        },
+        "both": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9998301630434783
+        },
+        "checksumGivenGrammar": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9998301630434783
+        },
+        "grammarGivenChecksum": {
+          "changedFraction": 0.50390625,
+          "meanNormalizedDistance": 0.4837805706521743
+        }
+      }
+    },
+    {
+      "policy": "homophone-weighted",
+      "width": 33,
+      "slots": 5,
+      "seeds": 4,
+      "metrics": {
+        "checksumOnly": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9999186197916667
+        },
+        "grammarOnly": {
+          "changedFraction": 0.5,
+          "meanNormalizedDistance": 0.48527018229166696
+        },
+        "both": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9998372395833333
+        },
+        "checksumGivenGrammar": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9999186197916667
+        },
+        "grammarGivenChecksum": {
+          "changedFraction": 0.5,
+          "meanNormalizedDistance": 0.4847819010416671
+        }
+      }
+    },
+    {
+      "policy": "local-random",
+      "width": 32,
+      "slots": 8,
+      "seeds": 4,
+      "metrics": {
+        "checksumOnly": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9997452445652174
+        },
+        "grammarOnly": {
+          "changedFraction": 0.875,
+          "meanNormalizedDistance": 0.8332201086956527
+        },
+        "both": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9999150815217391
+        },
+        "checksumGivenGrammar": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 1
+        },
+        "grammarGivenChecksum": {
+          "changedFraction": 0.876953125,
+          "meanNormalizedDistance": 0.8321161684782614
+        }
+      }
+    },
+    {
+      "policy": "local-random",
+      "width": 33,
+      "slots": 8,
+      "seeds": 4,
+      "metrics": {
+        "checksumOnly": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9999186197916666
+        },
+        "grammarOnly": {
+          "changedFraction": 0.875,
+          "meanNormalizedDistance": 0.8339843750000004
+        },
+        "both": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 1
+        },
+        "checksumGivenGrammar": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.999755859375
+        },
+        "grammarGivenChecksum": {
+          "changedFraction": 0.875,
+          "meanNormalizedDistance": 0.8340657552083339
+        }
+      }
+    },
+    {
+      "policy": "local-semantic",
+      "width": 32,
+      "slots": 7,
+      "seeds": 4,
+      "metrics": {
+        "checksumOnly": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 1
+        },
+        "grammarOnly": {
+          "changedFraction": 0.380859375,
+          "meanNormalizedDistance": 0.35682744565217417
+        },
+        "both": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 1
+        },
+        "checksumGivenGrammar": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 1
+        },
+        "grammarGivenChecksum": {
+          "changedFraction": 0.3984375,
+          "meanNormalizedDistance": 0.35784646739130455
+        }
+      }
+    },
+    {
+      "policy": "local-semantic",
+      "width": 33,
+      "slots": 7,
+      "seeds": 4,
+      "metrics": {
+        "checksumOnly": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9998372395833333
+        },
+        "grammarOnly": {
+          "changedFraction": 0.380859375,
+          "meanNormalizedDistance": 0.3577473958333336
+        },
+        "both": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9999186197916667
+        },
+        "checksumGivenGrammar": {
+          "changedFraction": 1,
+          "meanNormalizedDistance": 0.9999186197916666
+        },
+        "grammarGivenChecksum": {
+          "changedFraction": 0.3984375,
+          "meanNormalizedDistance": 0.3584798177083336
+        }
+      }
+    }
+  ],
+  "limitations": "Non-incumbent equal-seed means; crossed rank probes are diagnostic, not codec outputs, additive effects or human-memory results."
+}
