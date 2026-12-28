@@ -115,3 +115,8 @@ Research provenance is mandatory under [AGENTS.md](../../AGENTS.md). The [28 Dec
 ### Expanded prior-art search
 
 See [expanded literature review](literature-review-expanded-2026-12-28.md) and [machine-readable source register](literature-sources-expanded-2026-12-28.json). The new citations [27]–[58] cover direct historic patent and formal coding precedents, 2026 language encoders, negative recall findings, and study design. Native database exports were inaccessible; complete screening and formal patent clearance remain outstanding. Use the search completion protocol rather than declaring novelty or exhaustive coverage.
+
+
+## Scientific figures
+
+The [recovery section](manuscript.md#bounded-lexical-and-word-order-repair) embeds editable, self-contained SVG diagrams and a measured comparison. Sources live in [figures/](figures/). Figure R1 contains illustrative fragments, R2 describes the algorithm, and R3 uses the [verified order-recovery evidence ledger](compact23-order-results-v1.json). The agent rules require clear, accessible figures for concepts or results that benefit from visual explanation, with explicit source and status.

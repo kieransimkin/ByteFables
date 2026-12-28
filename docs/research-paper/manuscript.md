@@ -521,6 +521,20 @@ At 32 payload bytes, the frozen 23-word grammar has rank capacity 66441371067420
 
 The payload-unique adapter remains experimental. The canonical encoder and conservative decoder are unchanged. Human recall, wider adversarial error distributions, and external security review remain outstanding. See [the payload-uniqueness risk note](../specs/compact23-payload-uniqueness-risk.md) and the [evidence ledger](compact23-evidence-v1.json).
 
+### Bounded lexical and word-order repair
+
+![Figure R1. Illustrative before and after word and clause swaps, with changed words highlighted.](figures/recovery-order.svg)
+
+**Figure R1.** Illustrative correction of order errors. These examples are explanatory fragments, not complete legal Compact23 encodings. Order errors in passphrase recall [16] and syntactic reconstruction [46] motivate the candidate operations.
+
+![Figure R2. Formatting normalization, direct validation, bounded repair and rejection decision flow.](figures/recovery-decision.svg)
+
+**Figure R2.** Recovery first checks the unedited normalized input. The optional repair search returns only a unique checksum-valid payload after all candidates within the declared profile are resolved. A checksum is not authentication of the original intent. Ambiguity and incomplete search fail closed.
+
+![Figure R3. Correct recoveries for 24 fixtures each with both recovery profiles.](figures/recovery-results.svg)
+
+**Figure R3.** Matched synthetic results from [run 52207000309](https://github.com/kieransimkin/ByteFables/actions/runs/52207000309), [selected evidence ledger](compact23-order-results-v1.json), artifact 18012884723 (SHA-256 verified against the original downloaded archive). Both profiles recovered 24/24 unmodified and deleted-letter cases; the order profile additionally recovered 24/24 word swaps and 24/24 clause swaps. No wrong payloads, ambiguity or budget exhaustion was reported. The extra search increased candidate checks; this small screen does not establish a general error rate or justify automatic promotion.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

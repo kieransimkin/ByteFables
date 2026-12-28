@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {normalizeLexicalText,createLexicalRecovery} from '../experiments/mnemonic/compact23-lexical-recovery.mjs';
 const vocabulary=['cat','bat','rat','dog','red','blue','bird','catdog','do','g'];
 const mock=(map,options={})=>createLexicalRecovery({vocabulary,wordCount:2,payloadBytes:1,
@@ -96,4 +97,21 @@ test('order profile shares the lexical budget and cannot return an early lexical
  const direct=mock({'cat dog':ok('aa'),'dog cat':ok('bb')}).recover('cat dog',opts);
  assert.equal(direct.status,'normalized-payload');
  assert.equal(direct.payload,'aa');
+});
+
+test('homophones require a pinned vocabulary index and share the candidate union',()=>{
+ const v=['pear','pair','dog','bear','bare'];
+ const manifest={schema:'BFL-homophone-index/1',sourceVersion:'1.1.3',sourceSha256:'81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22',
+ vocabularySha256:createHash('sha256').update([...v].sort().join('\n')+'\n','ascii').digest('hex'),vocabularySize:v.length,pronouncedVocabularySize:v.length,
+ alternatives:{pare:['pear','pair'],pear:['pair'],pair:['pear'],bear:['bare'],bare:['bear']}};
+ const opts={repairProfile:'lexical-order-homophone-v3'};
+ const r=mock({'pear dog':ok('aa')},{vocabulary:v,homophoneManifest:manifest});
+ assert.equal(r.recover('pare dog').status,'no-valid-payload');
+ assert.equal(r.recover('pare dog',opts).payload,'aa');
+ assert.ok(r.recover('pare dog',opts).repairKinds.includes('homophone-substitution'));
+ const ambiguous=mock({'pear dog':ok('aa'),'pair dog':ok('bb')},{vocabulary:v,homophoneManifest:manifest});
+ assert.equal(ambiguous.recover('pare dog',opts).status,'payload-ambiguous');
+ assert.equal(ambiguous.recover('pear dog',opts).status,'normalized-payload');
+ assert.throws(()=>mock({}, {vocabulary:v,homophoneManifest:{...manifest,vocabularySha256:'0'.repeat(64)}}),/Wrong homophone vocabulary/);
+ assert.throws(()=>mock({}).recover('cat dog',opts),/Homophone evidence required/);
 });
