@@ -56,7 +56,7 @@ export function runMatchedArm({arm,seed,generations,baseline,random,propose,eval
     if(seen.has(result.id))status='duplicate';
     else {seen.add(result.id);candidates.push(result);}
    }
-   attempts.push({generation,operator,parent:parent.id,id:result.id??null,status,reason:result.reason??null,...(describeProposal?{proposal}:{})});
+   attempts.push({generation,operator,parent:parent.id,id:result.id??null,status,reason:result.reason??null,...(describeProposal?{proposal}:{}),...(result.selectionDeltaByWidth?{selectionDeltaByWidth:result.selectionDeltaByWidth}:{})});
   }
   front=selectFront(candidates,arm.goals);
   history.push({generation,ids:front.map(x=>x.id)});
