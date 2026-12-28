@@ -38,7 +38,7 @@ export function makePublicFixtures(seed,split,count,hash){
   return (hash(key)+hash(key+':extra')).slice(0,bytes*2);
  }));
 }
-export function runMatchedArm({arm,seed,generations,baseline,random,propose,evaluate,retainIncumbent=false,describeProposal=null}){
+export function runMatchedArm({arm,seed,generations,baseline,random,propose,evaluate,retainIncumbent=false,describeProposal=null,proposeDescribed=null}){
  assert.ok(ARMS.includes(arm)&&Number.isInteger(generations)&&generations>=1&&generations<=8);
  const rng=random(seed),attempts=[],history=[];
  let front=[baseline];
@@ -48,15 +48,16 @@ export function runMatchedArm({arm,seed,generations,baseline,random,propose,eval
   // Equal opportunity budgets, not identical descendants after selection diverges.
   for(const operator of ['rotation','pruning']){
    const parent=front[rng(front.length)];
-   const proposed=propose(parent.genome,rng,operator);
-   const proposal=describeProposal?describeProposal(parent.genome,proposed,operator):null;
+   const described=proposeDescribed?proposeDescribed(parent.genome,rng,operator):null;
+   const proposed=described?described.genome:propose(parent.genome,rng,operator);
+   const proposal=described?described.proposal:describeProposal?describeProposal(parent.genome,proposed,operator):null;
    const result=evaluate(proposed);
    let status=result.status;
    if(status==='qualified'){
     if(seen.has(result.id))status='duplicate';
     else {seen.add(result.id);candidates.push(result);}
    }
-   attempts.push({generation,operator,parent:parent.id,id:result.id??null,status,reason:result.reason??null,...(describeProposal?{proposal}:{}),...(result.selectionDeltaByWidth?{selectionDeltaByWidth:result.selectionDeltaByWidth}:{})});
+   attempts.push({generation,operator,parent:parent.id,id:result.id??null,status,reason:result.reason??null,...((describeProposal||proposeDescribed)?{proposal}:{}),...(result.selectionDeltaByWidth?{selectionDeltaByWidth:result.selectionDeltaByWidth}:{})});
   }
   front=selectFront(candidates,arm.goals);
   history.push({generation,ids:front.map(x=>x.id)});

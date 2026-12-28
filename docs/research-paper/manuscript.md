@@ -509,6 +509,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [72] Nimmo, L. M., & Roodenrys, S. (2004). Investigating the phonological similarity effect: Syllable structure and the position of common phonemes. *Journal of Memory and Language*, 50(3), 245–258. DOI: 10.1016/j.jml.2003.11.001. https://www.sciencedirect.com/science/article/abs/pii/S0749596X03001475
 
+[73] Saint-Aubin, J., & Poirier, M. (1999). Semantic similarity and immediate serial recall: Is there a detrimental effect on order information? *Quarterly Journal of Experimental Psychology A*, 52(2), 367–394. DOI: 10.1080/713755814. https://pubmed.ncbi.nlm.nih.gov/10428684/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -756,6 +758,18 @@ The [successful run](https://github.com/kieransimkin/ByteFables/actions/runs/522
 **Figure R26.** All four seed pairs with equal weight and all locked slots (including incumbents). Constrained minus unconstrained mean differences, in percentage points at 256 and 264 bits respectively: coherence −0.0179 and +0.0387, recall distinctiveness −0.0764 and −0.1953, semantic distinctiveness −0.0135 and +0.1508, homophone exposure +0.0679 and +0.2116 (lower is favorable). These small descriptive differences, driven by one changed front, do not demonstrate superiority or human recall. No candidate is promoted. Regenerate the figures using `node docs/research-paper/scripts/generate-semantic-floor-charts.mjs --check`.
 
 The next milestone is independent reconstruction of all recorded proposal identities and selection fronts using the original seed, frozen inputs and selection fixtures. Recompute baseline raw selection scores and every admitted, duplicate and floor-rejected proposal's scores, checking the recorded deltas without changing any selection or scoring holdout. The audit cannot independently re-prove other gate failures. The [selection replay workflow](https://github.com/kieransimkin/ByteFables/actions/workflows/mnemonic-selection-audit.yml) will validate the completed semantic-floor report; its output and CI are pending. No new experimental outcome is claimed for this replay.
+
+### Local semantic mutation: a matched comparison
+
+Independent selection replay succeeded ([workflow](https://github.com/kieransimkin/ByteFables/actions/runs/52225225995)). The downloaded audit archive (18021612358) matched its published SHA-256 digest; all 64 attempt identities, operators and statuses matched the original report, with all 18 floor-rejection deltas reproduced and all four seed locks checked. The replay contains 45 seed-local distinct scored genomes including incumbents. This verifies the original selection computation, not new generalisation or human-memory results. See the [source and audit register](local-semantic-pruning-sources-2026-12-28.md).
+
+Sentence-level synonym substitutions [59] motivate the investigation of confusable alternatives, but semantic effects on human serial recall are not uniform: Saint-Aubin and Poirier [73] observed better item recall without the predicted order disadvantage, while existing [60] distinguishes association from similarity. The current pooled-sense embedding and grammar-edge proxy do not measure human substitution probabilities. The strict floor did not establish improved held-out performance; test a proposal mechanism that alters one edge instead of deleting a type globally. A local random control isolates targeting at the same mutation scope; global degree-weighted homophone pruning is a contextual comparator, not an isolated comparison of semantic versus phonetic targeting.
+
+![Figure R27. Illustration of deleting a single word alternative from one grammar edge, preserving other edges and remaining order.](figures/glimmerfable-local-semantic-pruning.svg)
+
+**Figure R27.** Illustrative word lists, not a measured result or verified frozen grammar clause. Sample one eligible edge, sample 16 ordered pairs of distinct word positions within it, and draw one pair with either uniform weight or positive cosine-based integer weight. Delete its first endpoint from that edge only. Do not empty any edge or change the program. The existing construction, recovery and combined fitness gates still apply. Smaller edit scope need not imply smaller changes in encoded outputs; the certified capacity and fresh held-out proxy comparisons are required.
+
+Four fresh seeds, three generations, three arms, 72 proposals, 32 selection and 64 holdout fixtures per width are specified in the [protocol](../specs/mnemonic-matched-fitness-v1.md#local-semantic-pruning). Preserve the raw baseline selection scores in the new report. No semantic floor, no new metric, no model promotion, no human-memory or novelty claim. Results pending.
 
 ## Human delayed-recall study design sensitivity
 
