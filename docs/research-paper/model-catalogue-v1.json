@@ -1,0 +1,44 @@
+{
+  "schema": "BFL-research-model-catalogue/1",
+  "scope": "Active Compact23 research lineage and its frozen control; not a runtime format registry.",
+  "families": [
+    {
+      "name": "DenseFable",
+      "purpose": "Minimize word count for reversible high-entropy encodings under certified capacity and checksum constraints.",
+      "rationale": "Dense identifies information density; Fable follows the Synsphere purpose-led compound convention.",
+      "versions": [
+        {
+          "label": "Compact23",
+          "genomeId": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+          "status": "frozen-research-baseline",
+          "sourceRun": 51981473040
+        },
+        {
+          "label": "Control24",
+          "genomeId": "d8aea10c8e67c51ca2d93856163b9d1270f8feb7618b03d13b8765cd726d8881",
+          "status": "frozen-research-comparator",
+          "sourceRun": 51981473040
+        }
+      ]
+    },
+    {
+      "name": "RecallFable",
+      "purpose": "Explore phonetic, semantic and narrative memorability without weakening DenseFable's certified capacity constraints.",
+      "rationale": "Recall identifies the memory-reconstruction goal, not a demonstrated improvement.",
+      "parentFamily": "DenseFable",
+      "versions": [
+        {
+          "label": "Matched fitness smoke candidate",
+          "genomeId": "5f34247a26a16f3fa75e7d694d130d41917b7c3369151c1206a370b0b1748939",
+          "parentGenomeId": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+          "status": "experimental-candidate",
+          "sourceRun": 52216331664
+        }
+      ]
+    }
+  ],
+  "namingCheck": {
+    "date": "2026-12-28",
+    "scope": "GitHub repository-name searches in Synsphere and kieransimkin, plus ByteFables code search; no matching results returned. Existing AGENTS.md illustrative names adopted; not global trademark clearance."
+  }
+}

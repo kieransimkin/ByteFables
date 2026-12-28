@@ -124,7 +124,7 @@ for(const seed of config.seeds){
   frozen:{compact23:baselineHoldout,control24:controlHoldout},arms:arms.map(a=>({...a,finalists:a.finalists.map(held)})),
   uniqueEvaluations:cache.size});
 }
-const report={schema:'BFL-matched-fitness-ablation/1',profile,config,source:{compactId,controlId,sourceRun:51981473040,caps,
+const report={schema:'BFL-matched-fitness-ablation/1',profile,config,modelFamilies:{frozen:'DenseFable',experimentalDescendants:'RecallFable'},source:{compactId,controlId,sourceRun:51981473040,caps,
  frozenFileSha256:Object.fromEntries(['minimized-mixed.genome.json','baseline.genome.json','report.json'].map(f=>[f,hash(readFileSync(join(input,f)))])),
  evidenceSha256:Object.fromEntries(Object.entries(paths).map(([k,p])=>[k,hash(readFileSync(p))])),labelsSha256:hash(readFileSync(labelsPath))},runs,
  warning:'Bounded proxy-driven evolutionary ablation, not a human recall result or production promotion. New public fixture splits, not a private holdout; no model-generated judgements. Report all selected candidates, including frozen incumbent or no improvement.'};
