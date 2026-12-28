@@ -5,6 +5,10 @@ on:
       - 'docs/research-paper/scripts/generate-quantitative-charts.mjs'
       - 'docs/research-paper/scripts/generate-directed-pruning-chart.mjs'
       - 'docs/research-paper/scripts/generate-directed-replication-charts.mjs'
+      - 'docs/research-paper/scripts/generate-weighted-pruning-charts.mjs'
+      - 'docs/research-paper/weighted-pruning-results-v1.json'
+      - 'docs/research-paper/figures/glimmerfable-weighted-diversity.svg'
+      - 'docs/research-paper/figures/glimmerfable-weighted-deltas.svg'
       - 'docs/research-paper/directed-replication-results-v1.json'
       - 'docs/research-paper/figures/glimmerfable-directed-replication-duplicates.svg'
       - 'docs/research-paper/figures/glimmerfable-directed-replication-deltas.svg'
@@ -30,6 +34,7 @@ jobs:
       - run: node docs/research-paper/scripts/generate-quantitative-charts.mjs --check
       - run: node docs/research-paper/scripts/generate-directed-pruning-chart.mjs --check
       - run: node docs/research-paper/scripts/generate-directed-replication-charts.mjs --check
+      - run: node docs/research-paper/scripts/generate-weighted-pruning-charts.mjs --check
       - name: Parse SVGs and verify manuscript embeds
         run: |
           python - <<'PY'
@@ -37,7 +42,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('docs/research-paper')
           manuscript = (root / 'manuscript.md').read_text()
-          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg'):
+          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg'):
               assert ET.parse(root / 'figures' / name).getroot().tag == '{http://www.w3.org/2000/svg}svg'
               assert '(figures/' + name + ')' in manuscript
           PY
