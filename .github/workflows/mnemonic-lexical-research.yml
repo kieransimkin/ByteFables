@@ -90,6 +90,11 @@ jobs:
           node experiments/mnemonic/export-quality-vocabulary.mjs | python experiments/mnemonic/semantic_embeddings.py > semantic-embeddings.json
           node experiments/mnemonic/benchmark-semantic-quality.mjs semantic-embeddings.json semantic-reward-model.json > semantic-quality-evaluation.json
           cat semantic-quality-evaluation.json
+      - name: Screen grammar-constrained semantic distinctiveness
+        run: |
+          node --test tests/mnemonic-semantic-distinctiveness.test.mjs
+          node experiments/mnemonic/benchmark-semantic-distinctiveness.mjs semantic-embeddings.json > semantic-distinctiveness.json
+          cat semantic-distinctiveness.json
       - name: Compare distinct-sentence and dense-grammar founders
         run: node experiments/mnemonic/benchmark-distinct-density.mjs semantic-embeddings.json > distinct-density-evaluation.json && cat distinct-density-evaluation.json
       - name: Qualify reference languages and compare exact frame bounds
@@ -110,6 +115,7 @@ jobs:
             semantic-embeddings.json
             semantic-reward-model.json
             semantic-quality-evaluation.json
+            semantic-distinctiveness.json
             semantic-evolution-pilot.json
             distinct-density-evaluation.json
             language-qualification.json
