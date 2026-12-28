@@ -28,6 +28,15 @@ Cognitive research supplies motivation, not validation of our method. Narrative 
 
 WordNet [8,9] provides lexical categories, sense relations and generic verb frames; we use it alongside VerbNet [10], pronunciation data, lexical frequency, and optional Lancaster Sensorimotor Norms [11]. The latter provide human ratings of sensory and action associations for words, not a measure of exact mnemonic recovery. Sentence embeddings [12] and masked-language-model scoring [13,14] offer complementary semantic signals. A masked model does not directly give a normalized joint probability for a sentence, and a preference classifier trained on constructed labels is not a psychometric instrument.
 
+
+### Additional prior-art and experimental design review (28 December 2026)
+
+Reversible human-readable key encoding predates BIP-39: RFC 1751 [15] represents 128-bit values as twelve words. The closest recent specification remains draft BIP-450 [4], assigned 15 May 2026, which maps each 33-bit block to a themed sentence using typed and sometimes conditioned word lists; it re-encodes through BIP-39 for seed derivation. Its stated memory advantage is a motivation, not a controlled result established by the specification. Fiorentini et al. [20] already investigated automatic number-to-sentence mnemonic generation under phonetic constraints with POS templates and n-gram scoring. DeepMnemonic [21] generates textual cues for assigned passwords. Neither general reversible text generation, story mnemonics, semantic selection nor learned generation can be claimed as novel in isolation. ByteFables' candidate contribution is the specific construction and qualification of exactly enumerable variable-length finite languages, compact full-frame capacity at specified redundancy, reproducible functional codec search, and explicit payload-unique decoding. No priority or patent-clearance claim follows from this preliminary review.
+
+The human study should be redesigned only through an approved, versioned protocol. Prior work on system-assigned passphrases [16] found no automatic memorability advantage over comparable random passwords. Repeated learning of much shorter secrets [17,18] and cued PAO recall [19] cannot establish single-exposure recall of our 256-bit strings. The published PAO study reports interference across stories, motivating a small usability pilot comparing one or two phrases with the current eight-phrase workload. Repeated retrieval itself changes retention [23]; a single delayed recall cohort must not be conflated with a spaced-retrieval cohort. Phrase frequency [24] motivates measuring phrase-level familiarity and intrusion/substitution patterns; multi-component interventions [22] should be decomposed to identify the actual contribution of syntax, cueing and feedback. Human choice and instruction-dependent effects [25,26] motivate frozen assignment, fixed instructions and no optional selection of preferred outputs from a secret.
+
+A direct comparison against standard English BIP-39 (same 256-bit input; eight checksum bits) and a pinned Formosa theme (same entropy; report word count and checksum/seed compatibility) would test the external value of our approach; Control24 is an internal matched-codec control, not BIP-39. Use separately versioned comparator arms and freeze exact codebook versions, exposure times, outcomes, and allocation before collection. Report exact payload recovery as an important distinct endpoint, wrong acceptance, exact ordered words, edit-distance components, completion/attrition and learning effort; retain blinded labels and cohort-level inference. Evaluate potentially offensive or unfamiliar generated words in a predeclared stimulus policy before exposing participants; do not silently edit encoded text. These are proposed design improvements, not selected estimands, sample sizes or recruitment approvals. Full-text review of the most relevant papers, a forward/backward citation search and a versioned implementation comparison remain necessary. See [the dated search register](literature-review-2026-12-28.md).
+
 ## 3. Exact language and codec model
 
 ### 3.1 Sentence paths
@@ -373,6 +382,30 @@ All numeric results are linked to the public research implementation and CI arti
 [13] Salazar, J., Liang, D., Nguyen, T. Q., & Kirchhoff, K. (2020). Masked language model scoring. *ACL*. https://aclanthology.org/2020.acl-main.240/
 
 [14] Kauf, C., & Ivanova, A. A. (2023). A better way to do masked language model scoring. *ACL (Short Papers)*. https://aclanthology.org/2023.acl-short.80/
+
+[15] McDonald, D. L. (1994). *A Convention for Human-Readable 128-bit Keys*. RFC 1751. https://www.rfc-editor.org/info/rfc1751/
+
+[16] Shay, R., Kelley, P. G., Komanduri, S., Mazurek, M. L., Ur, B., Vidas, T., Bauer, L., Christin, N., & Cranor, L. F. (2012). Correct Horse Battery Staple: Exploring the Usability of System-Assigned Passphrases. *SOUPS 2012*. https://pgk.io/papers/2012-correct-horse-battery-staple-exploring-the-usability-of/
+
+[17] Bonneau, J., & Schechter, S. (2014). *Towards reliable storage of 56-bit secrets in human memory (extended version)*. MSR-TR-2014-95. https://www.microsoft.com/en-us/research/publication/towards-reliable-storage-of-56-bit-secrets-in-human-memory-extended-version/
+
+[18] Das, S., Hong, J., & Schechter, S. (2016). Testing Computer-Aided Mnemonics and Feedback for Fast Memorization of High-Value Secrets. *USEC 2016*. https://www.microsoft.com/en-us/research/publication/testing-computer-aided-mnemonics-and-feedback-for-fast-memorization-of-high-value-secrets/
+
+[19] Blocki, J., Komanduri, S., Cranor, L., & Datta, A. (2015). Spaced Repetition and Mnemonics Enable Recall of Multiple Strong Passwords. *NDSS 2015*. https://www.ndss-symposium.org/ndss2015/ndss-2015-programme/spaced-repetition-and-mnemonics-enable-recall-multiple-strong-passwords/
+
+[20] Fiorentini, V., Shao, M., & Medero, J. (2017). Generating Memorable Mnemonic Encodings of Numbers. arXiv:1705.02700. https://arxiv.org/abs/1705.02700
+
+[21] Cheng, Y., Xu, C., Hai, Z., & Li, Y. (2020). DeepMnemonic: Password Mnemonic Generation via Deep Attentive Encoder-Decoder Model. arXiv:2006.13462. https://arxiv.org/abs/2006.13462
+
+[22] Juang, K., & Greenstein, J. (2018). Integrating Visual Mnemonics and Input Feedback With Passphrases to Improve the Usability and Security of Digital Authentication. *Human Factors*, 60(5), 658–668. https://doi.org/10.1177/0018720818767683
+
+[23] Karpicke, J. D., & Roediger, H. L., III (2007). Repeated retrieval during learning is the key to long-term retention. *Journal of Memory and Language*. https://doi.org/10.1016/j.jml.2006.09.004
+
+[24] Jacobs, C. L., Dell, G. S., & Bannard, C. (2017). Phrase frequency effects in free recall: Evidence for redintegration. https://pmc.ncbi.nlm.nih.gov/articles/PMC5734641/
+
+[25] Yang, W., Li, N., Chowdhury, O., Xiong, A., & Proctor, R. W. (2016). An Empirical Study of Mnemonic Sentence-based Password Generation Strategies. *ACM CCS*, 1216–1229. https://doi.org/10.1145/2976749.2978346
+
+[26] Bonneau, J., & Shutova, E. (2012). Linguistic properties of multi-word passphrases. *USEC 2012*. https://www.jbonneau.com/doc/BS12-USEC-passphrase_linguistics.pdf
 
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 

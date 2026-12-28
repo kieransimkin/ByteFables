@@ -1,0 +1,13 @@
+# ByteFables agent rules
+
+## Research provenance and citations (mandatory)
+
+- Before proposing a new research contribution, algorithm, benchmark or human-study design, check relevant scientific literature, standards, preprints and existing implementations. Search for closest prior art and contrary/negative results; distinguish prior methods from our particular contribution. Do not claim novelty, patent clearance or superiority on the basis of an incomplete search.
+- Every research task must leave a durable dated source register under `docs/research-paper/`, including all materially consulted sources (even negative results, excluded papers and inaccessible leads), exact search queries/databases, date, title, authors, publication year/venue, DOI/arXiv/specification/version or stable URL, access level (full text, abstract, metadata, inaccessible), and the specific claim supported or reason for exclusion. Never invent bibliographic fields; explicitly mark unknowns and unverifiable claims. Deduplicate mirrors and distinguish preprints from final published versions.
+- Add every cited research source to the manuscript's **References** section in the same PR as the research, and cite it inline where its claim is used. Keep existing numbering stable, append new entries and cross-check each new citation. Record uncited search leads in the register rather than pretending they support a result. For datasets/software record version, license and checksum/commit where available.
+- Preserve contrary results, uncertainty and methodological differences (entropy, checksum, learning time, populations, retention delay, free versus cued recall, missingness). Distinguish synthetic, empirical, theoretical, and speculative claims; a peer-reviewed abstract is not equivalent to a full-text review. Do not confuse memorability proxies with human evidence or finite recovery tests with a universal security proof.
+- Before opening a research PR, verify every new reference and link against its primary source, check the manuscript citation and register, and state what could not be checked. Never fabricate research results, citations, authors, identifiers, or access. If research cannot be verified, record the blocker and do not present it as established evidence.
+
+## Study safeguards
+
+Use only synthetic public fixtures; do not collect real secrets or commit participant data. Preserve frozen codec identities and historical results. Do not change preregistered outcomes, comparator arms, eligibility, exposure, allocation or stopping based on observed outcomes. Human research requires the study owner's approved protocol, consent and data-governance process.

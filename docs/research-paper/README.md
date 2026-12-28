@@ -107,3 +107,6 @@ These results support evaluating predeclared missing-outcome sensitivity regions
 
 
 The completed 126,000-trial clipped-model bounds calibration is documented in [the selected-results ledger](compact23-bounds-selected-results-v1.json) and the manuscript. Both original ZIP receipts and the complete reported event-rate/interval grid were independently checked. The affine-bet mixture was more informative than the two other conservative methods in low-missingness and complete-data scenarios; substantial missingness made all three uninformative for non-inferiority. No method or margin has been selected. The separate exact-target experiment is now documented in [the exact-population results ledger](compact23-exact-bounds-results-v1.json). Its 21,000 trials corroborate the low-missingness findings; independent statistical review remains outstanding.
+
+
+Research provenance is mandatory under [AGENTS.md](../../AGENTS.md). The [28 December prior-art search register](literature-review-2026-12-28.md) records the new related-work references, access limitations, excluded leads and proposed study improvements. The manuscript contains inline citations and corresponding numbered references.
