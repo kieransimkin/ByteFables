@@ -42,7 +42,8 @@ function summarizeCohorts(deltas,alpha){
  return {cohorts:usable.length,meanDifference:estimate,standardError:se,lowerBound,nonInferiority:null};
 }
 
-function prepareObservedData(key,summary,{requireObservedAnchor=true}={}){
+function prepareObservedData(key,summary,{requireObservedAnchor=true,metric='exactWords'}={}){
+ assert.ok(['exactWords','strictRecovery','wordOnlyRecovery','wrongPayloadAccepted'].includes(metric),'Unsupported binary recall endpoint');
  assert.equal(key?.schema,'BFL-compact23-recall-key/1','Unsupported or invalid researcher study key');
  assert.equal(summary?.schema,'BFL-compact23-recall-summary/1','Unsupported or invalid scored recall summary');
  assert.ok(Array.isArray(key.slots)&&key.slots.length>0);
@@ -92,6 +93,10 @@ function prepareObservedData(key,summary,{requireObservedAnchor=true}={}){
   assert.ok(row.result===null||typeof row.result==='object'&&typeof row.result.exactWords==='boolean');
   assert.equal(row.responseStatus==='missing',row.result===null,'Missing status and scored outcome disagree');
   if(row.responseStatus==='blank-attempt')assert.equal(row.result.exactWords,false,'A submitted blank response must score as an observed failure');
+  if(row.result!==null){
+   assert.equal(typeof row.result[metric],'boolean','Missing or invalid scored binary endpoint: '+metric);
+   if(row.responseStatus==='blank-attempt')assert.equal(row.result[metric],false,'Blank response cannot recover or accept a payload');
+  }
   const id=row.slot+'\\0'+row.itemId;assert.ok(!observations.has(id),'Duplicate item observation');
   observations.set(id,row);
  }
@@ -107,7 +112,7 @@ function prepareObservedData(key,summary,{requireObservedAnchor=true}={}){
   const observed={compact23:[],control24:[]},assigned={...slot.assigned};
   for(const item of slot.items){
    const row=observations.get(slot.slot+'\\0'+item.id);
-   if(eligible&&row?.result!==null&&row?.result!==undefined)observed[item.codec].push(row.result.exactWords?1:0);
+   if(eligible&&row?.result!==null&&row?.result!==undefined)observed[item.codec].push(row.result[metric]?1:0);
   }
   people.push({slot:slot.slot,cohort:slot.cohort,eligible,submitted:Boolean(participant),assigned,observed});
  }
@@ -251,6 +256,68 @@ export function auditRecallMissingness(key,summary){
   identificationWidth:{width,byReason,byCodecAndReason:participantCounts,
    meaning:'Width of sharp all-assigned contrast interval due solely to missing binary outcomes; equal participant/cohort weighting, not a confidence interval.'},
   warning:'Descriptive aggregate diagnostics only. Differences in missingness do not identify MNAR or establish a codec effect. Reasons reflect scored protocol metadata, not verified causes. Keep local and restricted; small groups can still disclose information. No recruitment, contact or protocol change is authorized.'};
+}
+
+// Secondary recovery endpoints: no inferential margin or success declaration.
+// Each interval is descriptive or pointwise, not simultaneous across endpoints.
+export function analyzeRecallRecoveryEndpoints(key,summary,{alpha=0.05}={}){
+ assert.ok(Number.isFinite(alpha)&&alpha>0&&alpha<0.2);
+ const metrics=['exactWords','strictRecovery','wordOnlyRecovery','wrongPayloadAccepted'];
+ const endpoints={};
+ for(const metric of metrics){
+  const data=prepareObservedData(key,summary,{requireObservedAnchor:false,metric});
+  const byCodec=Object.fromEntries(CODECS.map(c=>{
+   const t=data.totals[c];
+   const low=mean(data.cohorts.map(({members})=>mean(members.map(p=>
+    p.observed[c].reduce((a,b)=>a+b,0)/p.assigned[c]))));
+   const high=mean(data.cohorts.map(({members})=>mean(members.map(p=>
+    (p.observed[c].reduce((a,b)=>a+b,0)+p.assigned[c]-p.observed[c].length)/p.assigned[c]))));
+   return [c,{...t,observedRate:t.observed?t.successes/t.observed:null,
+    allAssignedIdentificationInterval:{lower:low,upper:high}}];
+  }));
+  const lo=byCodec.compact23.allAssignedIdentificationInterval.lower-byCodec.control24.allAssignedIdentificationInterval.upper;
+  const hi=byCodec.compact23.allAssignedIdentificationInterval.upper-byCodec.control24.allAssignedIdentificationInterval.lower;
+  // Two tails, each alpha/2. Independent bounded cohorts, arbitrary within-cohort dependence.
+  const radius=Math.sqrt(2*Math.log(2/alpha)/data.cohorts.length);
+  const paired=data.cohorts.map(({members})=>members.filter(p=>p.observed.compact23.length&&p.observed.control24.length)
+   .map(p=>mean(p.observed.compact23)-mean(p.observed.control24)));
+  const usable=paired.filter(xs=>xs.length).map(mean);
+  endpoints[metric]={byCodec,
+   eligibleAvailablePairs:{participants:paired.reduce((n,x)=>n+x.length,0),cohorts:usable.length,
+    meanDifference:mean(usable)},
+   allAssignedContrast:{identificationInterval:{lower:lo,upper:hi,width:hi-lo},
+    populationConfidenceInterval:{lower:Math.max(-1,lo-radius),upper:Math.min(1,hi+radius),
+     alphaTwoSided:alpha,method:'Two-sided independent-cohort Hoeffding with alpha/2 per tail',
+     radius}}};
+ }
+ const joint=Object.fromEntries(CODECS.map(c=>[c,{observed:0,bothRecover:0,strictOnly:0,normalizedOnly:0,
+  neitherRecover:0,exactWordsNeitherRecover:0,nonExactWordsAnyRecovery:0,wrongPayloadAccepted:0,
+  wrongPayloadAndAnyCorrectRecovery:0}]));
+ for(const row of summary.observations){
+  if(!row.eligible||row.result===null)continue;
+  const j=joint[row.codec],r=row.result,any=r.strictRecovery||r.wordOnlyRecovery;
+  j.observed++;
+  j[r.strictRecovery?(r.wordOnlyRecovery?'bothRecover':'strictOnly'):(r.wordOnlyRecovery?'normalizedOnly':'neitherRecover')]++;
+  if(r.exactWords&&!any)j.exactWordsNeitherRecover++;
+  if(!r.exactWords&&any)j.nonExactWordsAnyRecovery++;
+  if(r.wrongPayloadAccepted)j.wrongPayloadAccepted++;
+  if(r.wrongPayloadAccepted&&any)j.wrongPayloadAndAnyCorrectRecovery++;
+ }
+ for(const c of CODECS){
+  const j=joint[c];
+  assert.equal(j.observed,j.bothRecover+j.strictOnly+j.normalizedOnly+j.neitherRecover);
+  assert.equal(j.observed,endpoints.exactWords.byCodec[c].observed);
+  assert.equal(j.bothRecover+j.strictOnly,endpoints.strictRecovery.byCodec[c].successes);
+  assert.equal(j.bothRecover+j.normalizedOnly,endpoints.wordOnlyRecovery.byCodec[c].successes);
+  assert.equal(j.wrongPayloadAccepted,endpoints.wrongPayloadAccepted.byCodec[c].successes);
+ }
+ return {schema:'BFL-compact23-recall-recovery-endpoints/1',status:'secondary-endpoint-descriptive-analysis',
+  plannedCohorts:key.cohorts,plannedParticipants:key.slots.length,endpoints,eligibleObservedJointOutcomes:joint,
+  interpretation:{contrast:'Compact23 minus Control24 for every endpoint. Positive wrong-payload acceptance is adverse, not beneficial.',
+   missing:'Unsubmitted, ineligible and skipped outcomes are missing, never silently recoded as failure. Submitted blanks are observed false outcomes.',
+   inference:'Sharp intervals bound the realized all-assigned contrast. Population confidence intervals are pointwise per endpoint under independent content cohorts, not simultaneous across endpoints. Available pairs are descriptive and target a different population.',
+   recovery:'Strict and normalized words-only recovery are separate routes. A wrong payload accepted by either route can coexist with correct recovery by the other. These counts do not estimate cryptographic false-acceptance probabilities.',
+   decision:'No non-inferiority margin, combined decision, endpoint selection, security claim or human-study authorization.'}};
 }
 
 function availableItemReference(data,alpha,margin){
@@ -433,8 +500,10 @@ function main(){
  const value=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:Number(args[i+1]);};
  const list=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:args[i+1].split(',').map(Number);};
  const keyBytes=readFileSync(keyPath),summaryBytes=readFileSync(summaryPath);
- assert.ok(!(args.includes('--bounds-only')&&args.includes('--missingness-audit')),'Choose one report mode');
- const report=args.includes('--missingness-audit')
+ assert.ok(['--bounds-only','--missingness-audit','--recovery-endpoints'].filter(x=>args.includes(x)).length<=1,'Choose one report mode');
+ const report=args.includes('--recovery-endpoints')
+  ?analyzeRecallRecoveryEndpoints(JSON.parse(keyBytes),JSON.parse(summaryBytes),{alpha:value('--alpha',0.05)})
+  :args.includes('--missingness-audit')
   ?auditRecallMissingness(JSON.parse(keyBytes),JSON.parse(summaryBytes))
   :args.includes('--bounds-only')
   ?analyzeRecallAllAssignedBounds(JSON.parse(keyBytes),JSON.parse(summaryBytes),{margin:value('--margin',0.10),alpha:value('--alpha',0.05)})
