@@ -1,0 +1,57 @@
+name: Compact23 payload-unique recall route smoke
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/compact23-recall.mjs'
+      - 'experiments/mnemonic/payload-unique-word-layout.mjs'
+      - '.github/workflows/mnemonic-compact23-recall-payload-unique.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-ambiguity-audit
+          path: ambiguity
+          run-id: '51985811234'
+          github-token: '${{ github.token }}'
+      - run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {loadCodecs,scoreResponse} from './experiments/mnemonic/compact23-recall.mjs';
+          const codecs=loadCodecs('frozen-input');
+          const audit=JSON.parse(readFileSync('ambiguity/ambiguity-audit.json','utf8'));
+          assert.equal(audit.cases.length,284);
+          for(const row of audit.cases){
+            const score=scoreResponse({codec:'compact23',payload:row.payload,text:row.canonical},
+              row.canonical.toLowerCase().replaceAll('.',''),codecs);
+            assert.equal(score.exactWords,true);
+            assert.equal(score.wordOnlyRecovery,false);
+            assert.equal(score.payloadUniqueRecovery,true);
+            assert.equal(score.payloadUniqueWrongAccepted,false);
+            assert.equal(score.payloadUniqueStatus,'unique-payload');
+          }
+          const payload='00'.repeat(32);
+          const text=codecs.control24.encode(payload);
+          const control=scoreResponse({codec:'control24',payload,text},text.toLowerCase().replaceAll('.',''),codecs);
+          assert.equal(control.wordOnlyRecovery,true);
+          assert.equal(control.payloadUniqueRecovery,true);
+          assert.equal(control.payloadUniqueWrongAccepted,false);
+          console.log('284 known ambiguity witnesses and fixed-control route verified');
+          NODE

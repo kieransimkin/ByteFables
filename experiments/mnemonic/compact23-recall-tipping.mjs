@@ -43,7 +43,7 @@ function summarizeCohorts(deltas,alpha){
 }
 
 function prepareObservedData(key,summary,{requireObservedAnchor=true,metric='exactWords'}={}){
- assert.ok(['exactWords','strictRecovery','wordOnlyRecovery','wrongPayloadAccepted'].includes(metric),'Unsupported binary recall endpoint');
+ assert.ok(['exactWords','strictRecovery','wordOnlyRecovery','wrongPayloadAccepted','payloadUniqueRecovery','payloadUniqueWrongAccepted'].includes(metric),'Unsupported binary recall endpoint');
  assert.equal(key?.schema,'BFL-compact23-recall-key/1','Unsupported or invalid researcher study key');
  assert.equal(summary?.schema,'BFL-compact23-recall-summary/1','Unsupported or invalid scored recall summary');
  assert.ok(Array.isArray(key.slots)&&key.slots.length>0);
@@ -263,6 +263,11 @@ export function auditRecallMissingness(key,summary){
 export function analyzeRecallRecoveryEndpoints(key,summary,{alpha=0.05}={}){
  assert.ok(Number.isFinite(alpha)&&alpha>0&&alpha<0.2);
  const metrics=['exactWords','strictRecovery','wordOnlyRecovery','wrongPayloadAccepted'];
+ const extra=summary.decoderRoutes==='legacy-and-payload-unique-v1';
+ assert.ok(extra||summary.decoderRoutes===undefined,'Unknown decoder route version');
+ if(extra)metrics.push('payloadUniqueRecovery','payloadUniqueWrongAccepted');
+ else assert.ok(summary.observations.every(r=>!r.result||!['payloadUniqueRecovery','payloadUniqueWrongAccepted','payloadUniqueStatus'].some(k=>k in r.result)),
+  'Additional route scores require a declared route version');
  const endpoints={};
  for(const metric of metrics){
   const data=prepareObservedData(key,summary,{requireObservedAnchor:false,metric});
@@ -311,9 +316,41 @@ export function analyzeRecallRecoveryEndpoints(key,summary,{alpha=0.05}={}){
   assert.equal(j.bothRecover+j.normalizedOnly,endpoints.wordOnlyRecovery.byCodec[c].successes);
   assert.equal(j.wrongPayloadAccepted,endpoints.wrongPayloadAccepted.byCodec[c].successes);
  }
+ const routeComparison=extra?Object.fromEntries(CODECS.map(c=>[c,{
+  observed:0,legacyCorrect:0,payloadUniqueCorrect:0,additionalCorrect:0,
+  statuses:{invalid:0,'no-valid-payload':0,'unique-payload':0,'payload-ambiguous':0,budget:0}
+ }])):null;
+ if(extra)for(const row of summary.observations){
+  if(row.result===null)continue;
+  const r=row.result;
+  assert.ok(Object.hasOwn(routeComparison[row.codec].statuses,r.payloadUniqueStatus),'Invalid payload-unique status');
+  assert.equal(Number(r.payloadUniqueRecovery)+Number(r.payloadUniqueWrongAccepted),Number(r.payloadUniqueStatus==='unique-payload'),
+   'Payload-unique status and scores disagree');
+  assert.ok(!r.wordOnlyRecovery||r.payloadUniqueRecovery,'Legacy correct recovery must be preserved');
+  if(row.codec==='control24'){
+   assert.equal(r.wordOnlyRecovery,r.payloadUniqueRecovery,'Control route must remain unchanged');
+   assert.ok(!['payload-ambiguous','budget'].includes(r.payloadUniqueStatus),'Fixed control cannot have mixed-layout ambiguity');
+  }
+  if(!row.eligible)continue;
+  const j=routeComparison[row.codec];
+  j.observed++;j.statuses[r.payloadUniqueStatus]++;
+  j.legacyCorrect+=Number(r.wordOnlyRecovery);
+  j.payloadUniqueCorrect+=Number(r.payloadUniqueRecovery);
+  j.additionalCorrect+=Number(r.payloadUniqueRecovery&&!r.wordOnlyRecovery);
+  // No legacy route-specific wrong flag in old scores: report new-route
+  // wrong acceptance in the endpoint, without inferring incremental errors.
+ }
+ if(extra)for(const c of CODECS){
+  const j=routeComparison[c];
+  assert.equal(j.observed,endpoints.payloadUniqueRecovery.byCodec[c].observed);
+  assert.equal(j.payloadUniqueCorrect,endpoints.payloadUniqueRecovery.byCodec[c].successes);
+  assert.equal(j.payloadUniqueCorrect-j.legacyCorrect,j.additionalCorrect);
+  assert.equal(j.observed,Object.values(j.statuses).reduce((a,b)=>a+b,0));
+ }
  return {schema:'BFL-compact23-recall-recovery-endpoints/1',status:'secondary-endpoint-descriptive-analysis',
   plannedCohorts:key.cohorts,plannedParticipants:key.slots.length,endpoints,eligibleObservedJointOutcomes:joint,
-  interpretation:{contrast:'Compact23 minus Control24 for every endpoint. Positive wrong-payload acceptance is adverse, not beneficial.',
+  ...(extra?{decoderRoutes:summary.decoderRoutes,payloadUniqueRouteComparison:routeComparison}:{}),
+  interpretation:{contrast:'Compact23 minus Control24 for every endpoint. Positive wrong-payload acceptance is adverse, not beneficial; legacy and payload-unique wrong-acceptance endpoints are separate.',
    missing:'Unsubmitted, ineligible and skipped outcomes are missing, never silently recoded as failure. Submitted blanks are observed false outcomes.',
    inference:'Sharp intervals bound the realized all-assigned contrast. Population confidence intervals are pointwise per endpoint under independent content cohorts, not simultaneous across endpoints. Available pairs are descriptive and target a different population.',
    recovery:'Strict and normalized words-only recovery are separate routes. A wrong payload accepted by either route can coexist with correct recovery by the other. These counts do not estimate cryptographic false-acceptance probabilities.',

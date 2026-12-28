@@ -67,3 +67,24 @@ test('eligible paired summaries distinguish missing responses from failed attemp
  const bad=structuredClone(key);bad.slots[0].items[0].text='Tampered.';
  assert.throws(()=>summarize(bad,[a],codecs));
 });
+
+test('payload-unique route adds recovery without overwriting legacy scores or leaking decoded bytes',()=>{
+ const expected={codec:'compact23',payload:'aa',text:'A b. C d e.'};
+ const codec={decode:()=>none,decodeFlat:()=>none,
+  inspectPayloadUnique(t){assert.equal(t,'a b c d e');return {status:'unique-payload',payload:'aa'};}};
+ const old=scoreResponse(expected,'a b c d e',{compact23:{decode:()=>none,decodeFlat:()=>none}});
+ const fresh=scoreResponse(expected,'a b c d e',{compact23:codec});
+ assert.deepEqual(Object.fromEntries(Object.keys(old).map(k=>[k,fresh[k]])),old);
+ assert.equal(fresh.payloadUniqueRecovery,true);
+ assert.equal(fresh.payloadUniqueWrongAccepted,false);
+ assert.equal(fresh.payloadUniqueStatus,'unique-payload');
+ assert.ok(!('payload' in fresh));
+ for(const status of ['payload-ambiguous','budget','no-valid-payload','invalid']){
+  const x=scoreResponse(expected,'a b c d e',{compact23:{...codec,inspectPayloadUnique:()=>({status})}});
+  assert.equal(x.payloadUniqueRecovery,false);assert.equal(x.payloadUniqueWrongAccepted,false);
+ }
+ const wrong=scoreResponse(expected,'a b c d e',{compact23:{...codec,inspectPayloadUnique:()=>({status:'unique-payload',payload:'bb'})}});
+ assert.equal(wrong.payloadUniqueWrongAccepted,true);
+ assert.equal(wrong.wrongPayloadAccepted,false);
+ assert.throws(()=>scoreResponse(expected,'a b c d e',{compact23:{...codec,decodeFlat:()=>some('bb')}}),/disagrees/);
+});
