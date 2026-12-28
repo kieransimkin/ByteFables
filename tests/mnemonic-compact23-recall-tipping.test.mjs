@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {balancedIncompleteAssignments} from '../experiments/mnemonic/compact23-recall-expanded.mjs';
-import {analyzeRecallTippingPoint,analyzeRecallAllAssignedBounds} from '../experiments/mnemonic/compact23-recall-tipping.mjs';
+import {analyzeRecallTippingPoint,analyzeRecallAllAssignedBounds,auditRecallMissingness} from '../experiments/mnemonic/compact23-recall-tipping.mjs';
 
 function fixture(){
  const cohorts=8,slots=[],participants=[],observations=[];
@@ -118,4 +118,56 @@ test('complete data collapse identification bounds and respect the independent-c
  assert.throws(()=>analyzeRecallAllAssignedBounds(key,summary,{alpha:0}));
  summary.observations.push({...summary.observations[0]});
  assert.throws(()=>analyzeRecallAllAssignedBounds(key,summary));
+});
+
+test('missingness audit partitions assigned outcomes and reconciles sharp interval width',()=>{
+ const {key,summary}=fixture();
+ const audit=auditRecallMissingness(key,summary);
+ const bounds=analyzeRecallAllAssignedBounds(key,summary);
+ assert.equal(audit.participantFlow.planned,64);
+ assert.equal(audit.participantFlow.submitted,56);
+ assert.equal(audit.participantFlow.unsubmitted,8);
+ assert.equal(audit.participantFlow.ineligible,8);
+ assert.equal(audit.participantFlow.eligible,48);
+ assert.equal(audit.participantFlow.pairedAvailableEligible,48);
+ assert.equal(audit.participantFlow.completeEligible,0);
+ assert.equal(audit.ineligibilityReasons.unspecified,8);
+ for(const c of ['compact23','control24']){
+  const x=audit.byCodec[c];
+  assert.equal(x.assigned,x.observed+x.missing);
+  assert.equal(x.missing,x.unsubmitted+x.ineligible+x.skipped);
+  assert.equal(x.unsubmitted,16);
+  assert.equal(x.ineligible,16);
+  assert.equal(x.missing,bounds.observedCounts[c].missing);
+  for(const k of ['assigned','observed','blankAttempts','unsubmitted','ineligible','skipped','missing'])
+   assert.equal(audit.byPosition.reduce((n,r)=>n+r.byCodec[c][k],0),x[k]);
+ }
+ assert.equal(audit.byCodec.compact23.blankAttempts+audit.byCodec.control24.blankAttempts,8);
+ assert.ok(Math.abs(audit.identificationWidth.width-bounds.identificationInterval.width)<1e-12);
+ assert.ok(Math.abs(Object.values(audit.identificationWidth.byReason).reduce((a,b)=>a+b,0)-audit.identificationWidth.width)<1e-12);
+ const serialized=JSON.stringify(audit);
+ for(const slot of key.slots)assert.ok(!serialized.includes(JSON.stringify(slot.slot)));
+ assert.ok(!serialized.includes('synthetic-only'));
+});
+
+test('missingness audit is outcome blind, classifies documented reasons and handles entirely missing data',()=>{
+ const {key,summary}=fixture();
+ const ineligible=summary.participants.filter(p=>!p.eligible);
+ for(let i=0;i<ineligible.length;i++){
+  ineligible[i].delayHours=i<2?21:i<4?27:i<6?24:21;
+  ineligible[i].followedProtocol=i<4;
+ }
+ const a=auditRecallMissingness(key,summary);
+ assert.deepEqual(a.ineligibilityReasons,{early:2,late:2,nonadherence:2,multiple:2,unspecified:0});
+ for(const row of summary.observations)if(row.responseStatus==='attempted')row.result.exactWords=!row.result.exactWords;
+ assert.deepEqual(a,auditRecallMissingness(key,summary));
+ const empty={...summary,submittedSlots:0,missingSlots:key.slots.length,participants:[],observations:[]};
+ const b=auditRecallMissingness(key,empty);
+ assert.equal(b.participantFlow.unsubmitted,64);
+ assert.ok(Math.abs(b.identificationWidth.width-2)<1e-12);
+ assert.equal(b.byCodec.compact23.missingFraction,1);
+ assert.equal(b.byCodec.control24.missingFraction,1);
+ assert.equal(b.differentialMissingFraction,0);
+ summary.observations.push({...summary.observations[0]});
+ assert.throws(()=>auditRecallMissingness(key,summary));
 });

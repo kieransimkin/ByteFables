@@ -169,6 +169,90 @@ export function analyzeRecallAllAssignedBounds(key,summary,{margin=0.10,alpha=0.
  return allAssignedBounds(prepareObservedData(key,summary,{requireObservedAnchor:false}),{margin,alpha});
 }
 
+// Outcome-blind aggregate audit. Reuse the analysis input validator, but
+// do not require observed outcomes or emit participant identifiers, scores,
+// precise delays, responses, payloads or individual cohort records.
+export function auditRecallMissingness(key,summary){
+ const data=prepareObservedData(key,summary,{requireObservedAnchor:false});
+ const participants=new Map(summary.participants.map(p=>[p.slot,p]));
+ const rows=new Map(summary.observations.map(r=>[r.slot+'\\0'+r.itemId,r]));
+ const blankCounts=()=>({assigned:0,observed:0,blankAttempts:0,
+  unsubmitted:0,ineligible:0,skipped:0});
+ const totals=Object.fromEntries(CODECS.map(c=>[c,blankCounts()]));
+ const positions=new Map();
+ const flow={planned:data.people.length,submitted:0,eligible:0,unsubmitted:0,
+  ineligible:0,completeEligible:0,pairedAvailableEligible:0,
+  eligibleOnlyCompact23:0,eligibleOnlyControl24:0,eligibleNeither:0};
+ const reasons={early:0,late:0,nonadherence:0,multiple:0,unspecified:0};
+ const participantCounts=Object.fromEntries(CODECS.map(c=>[c,{unsubmitted:0,ineligible:0,skipped:0}]));
+ let width=0;
+ for(const slot of key.slots){
+  const p=participants.get(slot.slot),eligible=p?.eligible===true;
+  const person=data.people.find(x=>x.slot===slot.slot);
+  if(!p)flow.unsubmitted++;
+  else{
+   flow.submitted++;
+   if(eligible)flow.eligible++;
+   else{
+    flow.ineligible++;
+    const hasDelay=Number.isFinite(p.delayHours)&&p.delayHours>=0;
+    const hasAdherence=typeof p.followedProtocol==='boolean';
+    const reasonList=[];
+    if(hasDelay&&p.delayHours<22)reasonList.push('early');
+    if(hasDelay&&p.delayHours>26)reasonList.push('late');
+    if(hasAdherence&&!p.followedProtocol)reasonList.push('nonadherence');
+    // Only classify an exclusive reason when both source fields are present.
+    const reason=hasDelay&&hasAdherence?(reasonList.length>1?'multiple':reasonList[0]??'unspecified'):'unspecified';
+    reasons[reason]++;
+   }
+  }
+  if(eligible){
+   const a=person.observed.compact23.length,b=person.observed.control24.length;
+   if(a&&b)flow.pairedAvailableEligible++;
+   else if(a)flow.eligibleOnlyCompact23++;
+   else if(b)flow.eligibleOnlyControl24++;
+   else flow.eligibleNeither++;
+   if(a===person.assigned.compact23&&b===person.assigned.control24)flow.completeEligible++;
+  }
+  for(const item of slot.items){
+   const row=rows.get(slot.slot+'\\0'+item.id);
+   const codec=item.codec;
+   if(!positions.has(item.position))positions.set(item.position,Object.fromEntries(CODECS.map(c=>[c,blankCounts()])));
+   const category=!p?'unsubmitted':!eligible?'ineligible':row.result===null?'skipped':'observed';
+   for(const count of [totals[codec],positions.get(item.position)[codec]]){
+    count.assigned++;
+    count[category]++;
+    if(category==='observed'&&row.responseStatus==='blank-attempt')count.blankAttempts++;
+   }
+   if(category!=='observed'){
+    // Equal weight for each participant within each eight-person cohort,
+    // including if assignment counts differ between participants.
+    const weight=1/(8*key.cohorts*person.assigned[codec]);
+    participantCounts[codec][category]+=weight;
+    width+=weight;
+   }
+  }
+ }
+ const summarizeCounts=x=>({...x,missing:x.unsubmitted+x.ineligible+x.skipped,
+  missingFraction:x.assigned?(x.unsubmitted+x.ineligible+x.skipped)/x.assigned:null});
+ const byCodec=Object.fromEntries(CODECS.map(c=>[c,summarizeCounts(totals[c])]));
+ for(const c of CODECS){
+  assert.equal(byCodec[c].assigned,data.totals[c].assigned);
+  assert.equal(byCodec[c].observed,data.totals[c].observed);
+  assert.equal(byCodec[c].missing,data.totals[c].missing);
+ }
+ const byReason=Object.fromEntries(['unsubmitted','ineligible','skipped'].map(k=>[k,
+  CODECS.reduce((sum,c)=>sum+participantCounts[c][k],0)]));
+ return {schema:'BFL-compact23-recall-missingness-audit/1',
+  status:'descriptive-outcome-blind-audit',participantFlow:flow,ineligibilityReasons:reasons,
+  byCodec,byPosition:[...positions].sort((a,b)=>a[0]-b[0]).map(([position,counts])=>({
+   position,byCodec:Object.fromEntries(CODECS.map(c=>[c,summarizeCounts(counts[c])]))})),
+  differentialMissingFraction:byCodec.compact23.missingFraction-byCodec.control24.missingFraction,
+  identificationWidth:{width,byReason,byCodecAndReason:participantCounts,
+   meaning:'Width of sharp all-assigned contrast interval due solely to missing binary outcomes; equal participant/cohort weighting, not a confidence interval.'},
+  warning:'Descriptive aggregate diagnostics only. Differences in missingness do not identify MNAR or establish a codec effect. Reasons reflect scored protocol metadata, not verified causes. Keep local and restricted; small groups can still disclose information. No recruitment, contact or protocol change is authorized.'};
+}
+
 function availableItemReference(data,alpha,margin){
  const cohortDeltas=data.cohorts.map(({members})=>{
   const deltas=members.filter(p=>p.observed.compact23.length&&p.observed.control24.length)
@@ -349,7 +433,10 @@ function main(){
  const value=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:Number(args[i+1]);};
  const list=(name,fallback)=>{const i=args.indexOf(name);return i<0?fallback:args[i+1].split(',').map(Number);};
  const keyBytes=readFileSync(keyPath),summaryBytes=readFileSync(summaryPath);
- const report=args.includes('--bounds-only')
+ assert.ok(!(args.includes('--bounds-only')&&args.includes('--missingness-audit')),'Choose one report mode');
+ const report=args.includes('--missingness-audit')
+  ?auditRecallMissingness(JSON.parse(keyBytes),JSON.parse(summaryBytes))
+  :args.includes('--bounds-only')
   ?analyzeRecallAllAssignedBounds(JSON.parse(keyBytes),JSON.parse(summaryBytes),{margin:value('--margin',0.10),alpha:value('--alpha',0.05)})
   :analyzeRecallTippingPoint(JSON.parse(keyBytes),JSON.parse(summaryBytes),{
   margin:value('--margin',0.10),imputations:value('--imputations',100),seed:value('--seed',20261230),
