@@ -15,10 +15,10 @@ import {validateLexicalEvidence,lexicalConfusions,scoreRecallDistinctiveness} fr
 import {createSemanticDistinctivenessScorer} from './semantic-distinctiveness.mjs';
 import {compareStories} from './cross-story-interference.mjs';
 import {ARMS,ALL_GOALS,makePublicFixtures,runMatchedArm} from './matched-fitness-search.mjs';
-import {widthSelection,widthDeltas} from './width-balanced-fitness.mjs';
+import {widthSelection,widthDeltas,semanticFloor} from './width-balanced-fitness.mjs';
 import {proposeGlobalPrune,describeGlobalPrune} from './directed-vocabulary-pruning.mjs';
 const [input,evidenceDir,out,profile='smoke']=process.argv.slice(2);
-assert.ok(input&&evidenceDir&&out&&['smoke','extended','width-balanced','directed-pruning','directed-replication','weighted-pruning'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended|width-balanced|directed-pruning|directed-replication|weighted-pruning');
+assert.ok(input&&evidenceDir&&out&&['smoke','extended','width-balanced','directed-pruning','directed-replication','weighted-pruning','semantic-floor'].includes(profile),'Usage: pilot-matched-fitness.mjs FROZEN EVIDENCE OUT smoke|extended|width-balanced|directed-pruning|directed-replication|weighted-pruning|semantic-floor');
 const hash=s=>createHash('sha256').update(s).digest('hex'),read=p=>JSON.parse(readFileSync(p,'utf8'));
 const compact=read(join(input,'minimized-mixed.genome.json')),control=read(join(input,'baseline.genome.json'));
 loadCodecs(input); // Existing source identity and proof gates.
@@ -36,8 +36,10 @@ const caps=verifyConstruction(compact).sizes.map(({size,maxWords})=>({size,maxWo
 assert.equal(caps.find(x=>x.size===32).maxWords,23);
 const replication=profile==='directed-replication';
 const weighted=profile==='weighted-pruning';
-const directed=profile==='directed-pruning'||replication||weighted,balanced=profile==='width-balanced'||directed;
-const config=weighted?{seeds:[0x4d463601,0x4d463602,0x4d463603,0x4d463604],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed','homophone-weighted'],retainIncumbent:true}:
+const floor=profile==='semantic-floor';
+const directed=profile==='directed-pruning'||replication||weighted||floor,balanced=profile==='width-balanced'||directed;
+const config=floor?{seeds:[0x4d463701,0x4d463702,0x4d463703,0x4d463704],generations:4,selectionPerSize:32,holdoutPerSize:64,policies:['weighted-unconstrained','weighted-semantic-floor'],retainIncumbent:true}:
+ weighted?{seeds:[0x4d463601,0x4d463602,0x4d463603,0x4d463604],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed','homophone-weighted'],retainIncumbent:true}:
  replication?{seeds:[0x4d463501,0x4d463502,0x4d463503,0x4d463504,0x4d463505,0x4d463506],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed'],retainIncumbent:true}:
  directed?{seeds:[0x4d463401,0x4d463402],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['random-type','homophone-directed'],retainIncumbent:true}:
  balanced?{seeds:[0x4d463301,0x4d463302],generations:3,selectionPerSize:16,holdoutPerSize:32,policies:['pooled','worst-width']}:
@@ -125,10 +127,16 @@ for(const seed of config.seeds){
   // RNG seed and proposal budget. Only the aggregation policy changes.
   arms=config.policies.map(policy=>{
    const selectionPolicy=directed?'worst-width':policy;
-   const wrap=row=>row.status==='qualified'?{...row,rawSelection:row.selection,selection:widthSelection(row.selection,baseline.selection,selectionPolicy)}:row;
-   const operator=directed?(g,rng,op)=>op==='rotation'?rotateWordRanks(g,rng):proposeGlobalPrune(g,lexical,rng,policy):propose;
+   const mutationPolicy=floor?'homophone-weighted':policy;
+   const enforceFloor=floor&&policy==='weighted-semantic-floor';
+   const wrap=row=>{
+    if(row.status!=='qualified')return row;
+    if(enforceFloor&&!semanticFloor(row.selection,baseline.selection))return {id:row.id,status:'rejected',reason:'selection semantic floor',selectionDeltaByWidth:widthDeltas(row.selection,baseline.selection)};
+    return {...row,rawSelection:row.selection,selection:widthSelection(row.selection,baseline.selection,selectionPolicy)};
+   };
+   const operator=directed?(g,rng,op)=>op==='rotation'?rotateWordRanks(g,rng):proposeGlobalPrune(g,lexical,rng,mutationPolicy):propose;
    const a=runMatchedArm({arm:ARMS[3],seed,generations:config.generations,baseline:wrap(baseline),random:randomSource,propose:operator,evaluate:g=>wrap(evaluate(g)),...(directed?{retainIncumbent:true,describeProposal:(before,after,op)=>op==='pruning'?describeGlobalPrune(before,after,lexical):{status:'rank-rotation'}}:{})});
-   return {...a,arm:policy,selectionPolicy,...(directed?{mutationPolicy:policy}:{})};
+   return {...a,arm:policy,selectionPolicy,...(directed?{mutationPolicy}:{}),...(floor?{semanticFloor:enforceFloor}:{})};
   });
  }else arms=ARMS.map(arm=>runMatchedArm({arm,seed,generations:config.generations,baseline,random:randomSource,propose,evaluate}));
  // Freeze selected identifiers before any holdout scores are calculated.
