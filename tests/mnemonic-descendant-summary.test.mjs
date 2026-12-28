@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ALL_GOALS} from '../experiments/mnemonic/matched-fitness-search.mjs';
+import {mappingObservations} from '../experiments/mnemonic/mapping-fitness.mjs';
+import {descendantSummary} from '../experiments/mnemonic/descendant-summary.mjs';
+const fixtures=['00'.repeat(32),'01'.repeat(33)],ref=['A cat.','A dog.'];
+const f=(id,txt,q)=>({id,mapping:mappingObservations(fixtures,ref,txt),selectionMapping:mappingObservations(fixtures,ref,txt),holdoutDeltaByWidth:Object.fromEntries([32,33].map(w=>[w,Object.fromEntries(ALL_GOALS.map(k=>[k,q]))]))});
+const far=f('far',['B fox.','B fox.'],.2),near=f('near',['A fox.','A fox.'],.1);
+const arm=(objective,finalists)=>({policy:'local-random',objective,finalists});
+test('empty fronts cannot masquerade as improved stability',()=>{
+ const runs=[{seed:1,arms:[arm('quality',[far]),arm('quality-stability',[near])]},{seed:2,arms:[arm('quality',[far]),arm('quality-stability',[])]}];
+ const x=descendantSummary(runs,['local-random'],'base')['local-random'][32];
+ assert.equal(x.commonNonemptySeeds,1);assert.equal(x.distanceDelta,-.5);
+ assert.equal(x.treatment.emptySeeds,1);assert.equal(x.treatment.distance,.5);
+ assert.equal(x.pairs[1].distanceDelta,null);assert.equal(x.pairs[1].qualityDelta,null);
+ assert.equal(x.qualityDelta.coherent,-.1);
+ const empty=descendantSummary(runs.slice(1),['local-random'],'base')['local-random'][32];
+ assert.equal(empty.treatment.distance,null);assert.equal(empty.distanceDelta,null);assert.equal(empty.qualityDelta,null);
+ assert.throws(()=>descendantSummary(runs,['local-random'],'far'));
+});
