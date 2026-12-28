@@ -1,0 +1,151 @@
+{
+  "schema": "BFL-stability-fitness-results/1",
+  "source": {
+    "runId": 52388600023,
+    "artifactId": 18089077926,
+    "archiveSha256": "d807fb6f043ba630b2d2deeb702330d9b7b8e1dd84a19e05f638dfd5a3440274",
+    "reportSha256": "d9ca6934f614b4a991a9c632f40cab5ebb1b8ac65b9b34599e4a759391eae149"
+  },
+  "previousReplay": {
+    "runId": 52387802636,
+    "artifactId": 18090051444,
+    "archiveSha256": "5fb3b55245fe07c7ea0aa09b118cb641124e35b92e3b3426f33cdab690ccbbf8",
+    "auditSha256": "d46dc77c9dd5c1d7b99caef7ae27d232fa626f4a299cd6b0a76ce46b3957a9c1",
+    "reportSha256": "340726980ffb8807c4ca25ccfbfc150fba21337859821bc84f76f4d749ad542c"
+  },
+  "counts": {
+    "qualified": 96,
+    "duplicate": 0,
+    "rejected": 0,
+    "slots": 32,
+    "uniqueFinalists": 7,
+    "uniqueSeedEvaluations": 36,
+    "uniqueHeldoutObservations": 1280,
+    "novelObservations": 768
+  },
+  "lockSha256": {
+    "1296448001": "b083409bcb060dfb4dfe07f2c24d0dc02c3e576a1f1fb487618e790dd34fcc6b",
+    "1296448002": "3dce89214d007f869aafac052ee250c66848a8afd677807d833d3604f8295733",
+    "1296448003": "129c6423e98e91f02dabacaac373fec77bba2139d0527313d39308cee27784bd",
+    "1296448004": "d971f253bde9d00d7c7a6e7014780269d93256850303d56383e05ceb6f7ef01a"
+  },
+  "genomeSha256": {
+    "07f1f99ead870db0c5b79e0cc0655f0fa2fa421c27544f09740a7baaa194df2d": "dc61bb2c80c9cac014786a488a8355d61029f1a0101ea889ac5d5549a37f2c79",
+    "0b7ada11c8f2439b89e4594644123bbee26e5f1ceab2058a708c4e8b6a8bd0b1": "04b9ab5dd89d8597243b81ae12b8ceb93d440a57262e04a7bd862355321ea728",
+    "12044113043cf1412728f9c35bcbd304f83a21e32692d6cebeb9c02cce752026": "3e1fbef243360b557d648b3306e989fbb3ddb3601ebcdd432b473df8a602d4a1",
+    "1fff1b187ffcbde44ac9247c600c84e5be5ce4db8381aaa066de35fcbe871d0d": "5bacb5f20a5322c3ec244705060cee2e1ed9f12406ee1f448dc624f2722e2596",
+    "72eb4516bfa7ad8b23a2c2eb831d35d5dc5f1a8d99ef40937dd7818a8631caba": "95ffd15f757d03d3e4a15905bfa752a63bae4e5b700cd3cacda089df48557866",
+    "8dbaf1c699fee274692dc4dbc2f39cfcf835b7ccb5c8311da44fb54232326150": "42633b585534d74446dcb1c4ccb3c2ae37ddf6592cc6329c6651330dbd49ce47",
+    "fc0ca284fbe9cd36b72ab13e1675bf9af1a5028458ca147ae179bd1f8c843468": "014f5e9c0dd027de6ce277a4e0fd10d8c7bfed2f50d26139a4ff3e746a738635"
+  },
+  "columns": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness"
+  ],
+  "policies": [
+    {
+      "id": "local-random",
+      "divergentSeeds": 0,
+      "identicalFinalFrontSeeds": 4,
+      "firstDivergence": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "commonNovelSeedCount": 4,
+      "pairedNovelTransferDifference": 0,
+      "slots": [
+        4,
+        4
+      ],
+      "widths": [
+        {
+          "bits": 256,
+          "all": [
+            0.2721637228260869,
+            0.2721637228260869
+          ],
+          "novel": [
+            0.5443274456521738,
+            0.5443274456521738
+          ],
+          "qualityDelta": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "bits": 264,
+          "all": [
+            0.27091471354166663,
+            0.27091471354166663
+          ],
+          "novel": [
+            0.5418294270833333,
+            0.5418294270833333
+          ],
+          "qualityDelta": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-semantic",
+      "divergentSeeds": 1,
+      "identicalFinalFrontSeeds": 3,
+      "firstDivergence": [
+        null,
+        null,
+        null,
+        3
+      ],
+      "commonNovelSeedCount": 4,
+      "pairedNovelTransferDifference": -0.0000919950181160617,
+      "slots": [
+        5,
+        4
+      ],
+      "widths": [
+        {
+          "bits": 256,
+          "all": [
+            0.4003906250000002,
+            0.37907608695652195
+          ],
+          "novel": [
+            0.6606657608695655,
+            0.7581521739130439
+          ],
+          "qualityDelta": [
+            -0.0001322060797066399,
+            -0.00042459239130435145,
+            -0.000022323748180855252
+          ]
+        },
+        {
+          "bits": 264,
+          "all": [
+            0.3990071614583335,
+            0.37833658854166685
+          ],
+          "novel": [
+            0.6582031250000002,
+            0.7566731770833337
+          ],
+          "qualityDelta": [
+            0.0002252215248750994,
+            -0.0008138020833333565,
+            0.00028623696291236317
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "Descriptive matched four-seed study. All 768 distinct novel observations changed. All-slot distance can improve while novel distance worsens. No human-memory inference or compatibility."
+}
