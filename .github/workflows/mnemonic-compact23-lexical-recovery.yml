@@ -28,8 +28,12 @@ jobs:
           github-token: '${{ github.token }}'
       - run: node experiments/mnemonic/compact23-lexical-smoke.mjs frozen-input > lexical-smoke.json
       - run: cat lexical-smoke.json
+      - run: node experiments/mnemonic/compact23-lexical-order-smoke.mjs frozen-input > lexical-order-smoke.json
+      - run: cat lexical-order-smoke.json
       - uses: actions/upload-artifact@v4
         with:
           name: compact23-lexical-smoke
-          path: lexical-smoke.json
+          path: |
+            lexical-smoke.json
+            lexical-order-smoke.json
           if-no-files-found: error

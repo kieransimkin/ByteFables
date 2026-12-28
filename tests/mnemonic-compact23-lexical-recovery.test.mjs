@@ -60,3 +60,40 @@ test('default fallback never searches after valid, ambiguous, budget-exhausted o
  r.recover('cot dog');
  assert.ok(calls.includes('cat dog'));
 });
+
+test('order profile enumerates adjacent words and all two/three-word clause splits without punctuation',()=>{
+ const opts={repairProfile:'lexical-order-v2'};
+ const r=mock({'cat dog':ok('aa')});
+ assert.equal(r.recover('dog cat').status,'no-valid-payload');
+ assert.equal(r.recover('dog cat',opts).payload,'aa');
+ assert.deepEqual(r.recover('dog cat',opts).repairKinds,['adjacent-word-swap']);
+ assert.equal(r.recover('dog cat',{...opts,allowRepair:false}).status,'no-valid-payload');
+ const canonical='cat dog red blue bird';
+ const q=mock({[canonical]:ok('aa')},{wordCount:5});
+ for(const value of ['red blue bird cat dog','Red blue bird. Cat dog.']){
+  const x=q.recover(value,opts);
+  assert.equal(x.payload,'aa');
+  assert.ok(x.repairKinds.includes('adjacent-clause-swap'));
+ }
+ const reversed=mock({'red blue bird cat dog':ok('aa')},{wordCount:5});
+ assert.equal(reversed.recover(canonical,opts).payload,'aa');
+ const equal=mock({'cat dog red blue':ok('aa')},{wordCount:4});
+ assert.equal(equal.recover('red blue cat dog',opts).payload,'aa');
+ assert.throws(()=>r.recover('dog cat',{repairProfile:'unknown'}),/Unknown repair profile/);
+});
+test('order profile shares the lexical budget and cannot return an early lexical success',()=>{
+ const opts={repairProfile:'lexical-order-v2'};
+ const r=mock({'cat dog':ok('aa'),'dog bat':ok('bb')});
+ assert.equal(r.recover('bat dog').payload,'aa');
+ assert.equal(r.recover('bat dog',opts).status,'payload-ambiguous');
+ const same=mock({'cat dog':ok('aa'),'dog bat':ok('aa')}).recover('bat dog',opts);
+ assert.equal(same.payload,'aa');
+ assert.equal(same.validCandidates,2);
+ assert.deepEqual(new Set(same.repairKinds),new Set(['single-letter-edit','adjacent-word-swap']));
+ const budget=mock({'dog cat':ok('aa')},{maxCandidates:1}).recover('cat dog',opts);
+ assert.equal(budget.status,'budget');
+ assert.ok(!('payload' in budget));
+ const direct=mock({'cat dog':ok('aa'),'dog cat':ok('bb')}).recover('cat dog',opts);
+ assert.equal(direct.status,'normalized-payload');
+ assert.equal(direct.payload,'aa');
+});
