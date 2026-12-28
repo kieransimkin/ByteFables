@@ -33,6 +33,13 @@
       "status": "implemented-draft; review-and-validation-pending",
       "protocol": "memorable-mnemonic-compact23-missingness-audit-v1.md",
       "human_observations_collected": false
+    },
+    "bounds_calibration": {
+      "status": "clipped-model-complete; exact-population-review-pending",
+      "workflow_run_id": 52196048369,
+      "source_commit": "d95fb646d19cf5db186ee9d99151e0893cbcdbad",
+      "replications": 126000,
+      "selected_results": "../research-paper/compact23-bounds-selected-results-v1.json"
     }
   },
   "blocking_decisions": [
@@ -52,7 +59,7 @@
       "id": "missing_data_validation",
       "status": "exploratory-simulation-complete; independent-review-pending",
       "blocking": true,
-      "detail": "2,000-replication / 30-imputation synthetic calibration: false non-inferiority rates 3.70% MCAR and 3.15% codec-MAR (mildly conservative), but 96.8% under differential outcome-dependent MNAR at the boundary with zero shift; oracle-shift sensitivity restores coverage but is unavailable in real data. Full-grid reporting is now required. Independent statistical review and further validation remain blocking. The all-assigned sharp bounds and outcome-blind missingness audit are implemented; prospective missingness mitigation and analysis choices still require approval."
+      "detail": "2,000-replication / 30-imputation synthetic calibration: false non-inferiority rates 3.70% MCAR and 3.15% codec-MAR (mildly conservative), but 96.8% under differential outcome-dependent MNAR at the boundary with zero shift; oracle-shift sensitivity restores coverage but is unavailable in real data. Full-grid reporting is now required. Independent statistical review and further validation remain blocking. The all-assigned sharp bounds and outcome-blind missingness audit are implemented; prospective missingness mitigation and analysis choices still require approval. The 126,000-trial clipped-model bounds calibration found no nominal-boundary declarations but little power except under low missingness or complete data; exact-population calibration and independent review remain pending."
     },
     {
       "id": "sample_size",
