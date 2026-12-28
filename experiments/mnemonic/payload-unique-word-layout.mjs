@@ -52,11 +52,12 @@ export function createPayloadUniqueWordLayout(genome,{maxParses=MAX_PARSES}={}){
  if(!Number.isSafeInteger(maxParses)||maxParses<1||maxParses>MAX_PARSES)throw Error('Invalid parse budget');
  const s=genome.resources.sentences[0],rows=compileCountedGrammar(s.id,s.graph).rows.filter(r=>r.words===2||r.words===3);
  const allowed=new Set(cert.sizes.map(s=>s.maxWords)),c=compileGenome(genome);
- function inspect(text){
+ function inspect(text,{maxParses:limit=maxParses}={}){
+  if(!Number.isSafeInteger(limit)||limit<1||limit>maxParses)throw Error('Invalid per-call parse budget');
   if(typeof text!=='string'||text.length>65536||!/^[A-Za-z \t\r\n]+$/.test(text))return {status:'invalid',parseCount:0};
   const words=text.trim().toLowerCase().split(/[ \t\r\n]+/);
   if(!allowed.has(words.length))return {status:'invalid',parseCount:0};
-  return resolvePayloads(words,rows,t=>c.run('decode',[t]).value,{maxParses});
+  return resolvePayloads(words,rows,t=>c.run('decode',[t]).value,{maxParses:limit});
  }
  return Object.freeze({inspect,decode(text){const r=inspect(text);return r.status==='unique-payload'?{tag:'some',value:r.payload}:NONE();}});
 }
