@@ -24,6 +24,26 @@ const checked=(path,digest)=>{const b=readFileSync(path);assert.equal(hash(b),di
 const root=join(input,'fitness-results'),raw=checked(join(root,'report.json'),expectedReportSha),report=JSON.parse(raw),src=report.source;
 assert.ok(['weighted-pruning','semantic-floor'].includes(report.profile),'unsupported audit profile');
 const summary=summarize(report,seed=>readFileSync(join(root,'selection-'+seed+'.json')),id=>readFileSync(join(root,id+'.genome.json')));
+if(report.profile==='semantic-floor'){
+ const ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/semantic-floor-results-v1.json',import.meta.url)));
+ // The historical result ledger is immutable; later manually requested runs may
+ // be audited without comparing their data to this different experiment.
+ if(ledger.source.reportSha256===expectedReportSha){
+  assert.deepEqual(summary.genomeSha256,ledger.source.genomeSha256);
+  for(const [i,r] of summary.runs.entries()){
+   const l=ledger.runs[i];assert.equal(r.seed,l.seed);assert.equal(summary.lockSha256[r.seed],l.lockSha256);
+   assert.equal(r.selectionFixtureSha256,l.selectionFixtureSha256);assert.equal(r.holdoutFixtureSha256,l.holdoutFixtureSha256);
+   for(const [j,a] of r.arms.entries()){
+    const b=l.arms[j];assert.equal(a.policy,b.policy);assert.equal(a.diagnostics.allOutcomes.qualified,b.qualified);assert.equal(a.floorDiagnostics.floorRejected,b.floorRejected);
+    assert.deepEqual(a.finalists.map(f=>f.id),b.finalists.map(f=>f.id));
+    for(const [k,f] of a.finalists.entries())for(const [wi,w] of [32,33].entries()){
+     for(const [mi,m] of ledger.columns.entries())assert.ok(Math.abs(f.delta[w][m]-b.finalists[k].holdout[wi][mi])<1e-12);
+     for(const [mi,m] of ledger.columns.slice(0,3).entries())assert.ok(Math.abs(f.selectionDeltaByWidth[w][m]-b.finalists[k].selection[wi][mi])<1e-12);
+    }
+   }
+  }
+ }
+}
 for(const [name,digest] of Object.entries(src.frozenFileSha256))checked(join(frozen,name),digest);
 loadCodecs(frozen);
 const compact=JSON.parse(readFileSync(join(frozen,'minimized-mixed.genome.json')));assert.equal(compileGenome(compact).id,src.compactId);
