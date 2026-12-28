@@ -535,6 +535,14 @@ The payload-unique adapter remains experimental. The canonical encoder and conse
 
 **Figure R3.** Matched synthetic results from [run 52207000309](https://github.com/kieransimkin/ByteFables/actions/runs/52207000309), [selected evidence ledger](compact23-order-results-v1.json), artifact 18012884723 (SHA-256 verified against the original downloaded archive). Both profiles recovered 24/24 unmodified and deleted-letter cases; the order profile additionally recovered 24/24 word swaps and 24/24 clause swaps. No wrong payloads, ambiguity or budget exhaustion was reported. The extra search increased candidate checks; this small screen does not establish a general error rate or justify automatic promotion.
 
+### Grammar-aware erasure recovery and homophone evidence
+
+The [homophone results ledger](compact23-homophone-results-v1.json) records the independently digest-verified archive from [run 52207646973](https://github.com/kieransimkin/ByteFables/actions/runs/52207646973). Among 24 synthetic public fixtures selected for a dictionary homophone alternative, the first two recovery profiles each recovered 15, while v3 recovered all 24, with zero reported wrong, ambiguous or budget outcomes. These are conditional tests using North American pronunciation evidence, not measured human recall or a general false-acceptance estimate.
+
+![Figure R4. A missing word leaves a gap; grammar permits several possible insertions, and the bounded rank/checksum search must resolve all candidates.](figures/recovery-erasure.svg)
+
+**Figure R4.** Illustrative single-word erasure recovery, not a legal full codec phrase. Exact grammar feasibility limits candidate enumeration, not the checksum's residual risk. The new experimental v4 profile enumerates all possible insertion positions and compatible grammar edges, or removes a single extra word, then validates the union of candidates. If the shared search budget cannot exhaust the union it rejects. Results for this profile are pending; no claim of reliable missing-word correction, human memorability or production readiness follows.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

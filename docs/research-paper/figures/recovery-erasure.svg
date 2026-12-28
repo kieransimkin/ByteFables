@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+<title id="t">Grammar-aware word erasure recovery</title><desc id="d">Illustrative clause fragments, not actual Compact23 phrases. An omitted word is represented as a gap. Grammar restricts possible insertions, then rank and checksum are checked. Reject if search is incomplete or multiple payloads survive.</desc>
+<rect width="900" height="330" fill="#fff"/><g font-family="Arial,Helvetica,sans-serif" fill="#172735">
+<text x="28" y="36" font-size="24" font-weight="700">Recovering a missing word</text>
+<text x="28" y="69" font-size="17" font-weight="700">Recalled fragment</text>
+<rect x="28" y="80" width="112" height="44" rx="8" fill="#f2f5f7" stroke="#b4c1cb"/><text x="84" y="108" font-size="21" text-anchor="middle">Carlos</text>
+<rect x="148" y="80" width="132" height="44" rx="8" fill="#fff1cf" stroke="#9a650c" stroke-width="2" stroke-dasharray="5 3"/><text x="214" y="108" font-size="20" text-anchor="middle">[missing]</text>
+<rect x="288" y="80" width="112" height="44" rx="8" fill="#f2f5f7" stroke="#b4c1cb"/><text x="344" y="108" font-size="21" text-anchor="middle">gates</text>
+<path d="M214 130v24m-7-7 7 7 7-7" stroke="#425767" fill="none" stroke-width="2.5"/>
+<text x="28" y="181" font-size="17" font-weight="700">Possible grammatical insertions (illustrative)</text>
+<rect x="28" y="193" width="120" height="40" rx="8" fill="#f2f5f7" stroke="#b4c1cb"/><text x="88" y="219" font-size="20" text-anchor="middle">opened</text>
+<rect x="156" y="193" width="120" height="40" rx="8" fill="#f2f5f7" stroke="#b4c1cb"/><text x="216" y="219" font-size="20" text-anchor="middle">closed</text>
+<rect x="284" y="193" width="120" height="40" rx="8" fill="#f2f5f7" stroke="#b4c1cb"/><text x="344" y="219" font-size="20" text-anchor="middle">painted</text>
+<path d="M419 213h35m-7-7 7 7-7 7" stroke="#425767" fill="none" stroke-width="2.5"/>
+<rect x="468" y="177" width="402" height="67" rx="8" fill="#e3f4eb" stroke="#23754b"/><text x="669" y="202" font-size="17" font-weight="700" text-anchor="middle">Enumerate all legal candidates</text><text x="669" y="226" font-size="16" text-anchor="middle">Rank + checksum → unique payload only</text>
+<rect x="28" y="263" width="842" height="43" rx="8" fill="#f5e9e9" stroke="#965052"/><text x="449" y="290" font-size="17" font-weight="700" text-anchor="middle">Too many candidates, incomplete search or competing payloads → reject</text>
+</g></svg>
