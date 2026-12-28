@@ -73,3 +73,8 @@ Routine pull requests and changes on main now run a focused calibration regressi
 The bounds evidence collector triggers on successful full clipped or exact bounds runs and also supports manual dispatch with a completed run ID. It checks source metadata, both expected original ZIPs and their SHA-256 receipts, validates the complete cohort/margin/scenario/truth grid, recomputes pointwise Wilson intervals, checks realized-truth containment and complete-data interval collapse, and distinguishes exact population coverage from nominal clipped-model coverage. It emits a deterministic archive with original ZIPs, full validated JSON and generated Markdown declaration tables. It never executes artifact code. Archive output is time-limited and requires independent durable storage.
 
 For runs completed before the collector reaches main, dispatch it manually with the existing run IDs (clipped: 52196048369 or 52196736364; exact: 52196736418). These are source-run references, not claims that results are complete. No research results or human-study decisions are inferred from partial artifacts.
+
+
+## Completed clipped-model experiment
+
+See [the measured results and source receipts](../research-paper/compact23-bounds-selected-results-v1.json) and [manuscript](../research-paper/manuscript.md). The 126,000-trial matrix reported complete realized-truth containment and zero nominal-boundary declarations for all three methods. Hoeffding and KL had zero declarations throughout; the mixture was useful only in the low-missingness or complete-data scenarios. The separate exact-population experiment is outstanding. This result is not a selection of the mixture or a registration decision.

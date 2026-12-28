@@ -1,0 +1,224 @@
+{
+  "schema": "BFL-compact23-bounds-selected-results/1",
+  "status": "independently-inspected-synthetic-results",
+  "source": {
+    "runId": 52196048369,
+    "headSha": "d95fb646d19cf5db186ee9d99151e0893cbcdbad",
+    "workflow": ".github/workflows/mnemonic-compact23-recall-bounds.yml"
+  },
+  "settings": {
+    "truthModel": "clipped-v1",
+    "replicationsPerCondition": 1000,
+    "cohortCounts": [
+      48,
+      96
+    ],
+    "margins": [
+      0.05,
+      0.1,
+      0.15
+    ],
+    "scenarioIds": [
+      "mcar",
+      "codec-dependent-mar",
+      "outcome-dependent-mnar",
+      "differential-outcome-mnar",
+      "low-ability-attrition-mnar",
+      "low-missingness",
+      "complete-data"
+    ],
+    "truthConditions": [
+      "boundary",
+      "interior",
+      "no-loss"
+    ],
+    "alpha": 0.05
+  },
+  "checks": {
+    "totalReplications": 126000,
+    "realizedTruthContainment": 126000,
+    "nominalBoundaryTrials": 42000,
+    "nominalBoundaryDeclarationsByMethod": {
+      "hoeffding": 0,
+      "kl": 0,
+      "mixture": 0
+    },
+    "allTrialsDeclarationsByMethod": {
+      "hoeffding": 0,
+      "kl": 0
+    },
+    "standardFiveScenarioDeclarationsByMethod": {
+      "hoeffding": 0,
+      "kl": 0,
+      "mixture": 0
+    },
+    "originalZipDigestsMatched": true,
+    "reportedEventRatesAndWilsonIntervalsChecked": true,
+    "boundaryCoverageComplementsChecked": true
+  },
+  "selected": [
+    {
+      "cohorts": 48,
+      "artifactId": 18009604713,
+      "sha256": "6a0ea854cc8e6cd4992397fcf7bd42787d6ed15ff0ef403390e61189caddfd6e",
+      "seed": 20270101,
+      "noLossAtMarginPoint10": [
+        {
+          "scenario": "mcar",
+          "meanIdentificationWidth": 0.41621679687500024,
+          "meanMixtureConfidencePenalty": 0.08745170088127421
+        },
+        {
+          "scenario": "codec-dependent-mar",
+          "meanIdentificationWidth": 0.4813483072916663,
+          "meanMixtureConfidencePenalty": 0.08386190487287627
+        },
+        {
+          "scenario": "outcome-dependent-mnar",
+          "meanIdentificationWidth": 0.5893216145833329,
+          "meanMixtureConfidencePenalty": 0.07896823217240416
+        },
+        {
+          "scenario": "differential-outcome-mnar",
+          "meanIdentificationWidth": 0.5705078125000003,
+          "meanMixtureConfidencePenalty": 0.08390134244540973
+        },
+        {
+          "scenario": "low-ability-attrition-mnar",
+          "meanIdentificationWidth": 0.3183697916666667,
+          "meanMixtureConfidencePenalty": 0.08931054588873394
+        },
+        {
+          "scenario": "low-missingness",
+          "meanIdentificationWidth": 0.05888281250000003,
+          "meanMixtureConfidencePenalty": 0.09457865908912409
+        },
+        {
+          "scenario": "complete-data",
+          "meanIdentificationWidth": 0,
+          "meanMixtureConfidencePenalty": 0.09623798889213768
+        }
+      ],
+      "mixtureSelectedDeclarations": [
+        {
+          "scenario": "low-missingness",
+          "margin": 0.05,
+          "interior": 0,
+          "noLoss": 0
+        },
+        {
+          "scenario": "low-missingness",
+          "margin": 0.1,
+          "interior": 0,
+          "noLoss": 59
+        },
+        {
+          "scenario": "low-missingness",
+          "margin": 0.15,
+          "interior": 5,
+          "noLoss": 934
+        },
+        {
+          "scenario": "complete-data",
+          "margin": 0.05,
+          "interior": 0,
+          "noLoss": 1
+        },
+        {
+          "scenario": "complete-data",
+          "margin": 0.1,
+          "interior": 3,
+          "noLoss": 576
+        },
+        {
+          "scenario": "complete-data",
+          "margin": 0.15,
+          "interior": 165,
+          "noLoss": 1000
+        }
+      ]
+    },
+    {
+      "cohorts": 96,
+      "artifactId": 18011092123,
+      "sha256": "4436592f1429abf73d4537f88ba717df882c69fabaccd2ed5613269c9baea733",
+      "seed": 21670101,
+      "noLossAtMarginPoint10": [
+        {
+          "scenario": "mcar",
+          "meanIdentificationWidth": 0.4182343749999996,
+          "meanMixtureConfidencePenalty": 0.053034877140523295
+        },
+        {
+          "scenario": "codec-dependent-mar",
+          "meanIdentificationWidth": 0.4836227213541671,
+          "meanMixtureConfidencePenalty": 0.05119998828671964
+        },
+        {
+          "scenario": "outcome-dependent-mnar",
+          "meanIdentificationWidth": 0.5890823567708343,
+          "meanMixtureConfidencePenalty": 0.048370813059341405
+        },
+        {
+          "scenario": "differential-outcome-mnar",
+          "meanIdentificationWidth": 0.5721341145833329,
+          "meanMixtureConfidencePenalty": 0.051176850656947694
+        },
+        {
+          "scenario": "low-ability-attrition-mnar",
+          "meanIdentificationWidth": 0.3192812500000004,
+          "meanMixtureConfidencePenalty": 0.052537125254680565
+        },
+        {
+          "scenario": "low-missingness",
+          "meanIdentificationWidth": 0.058614583333333366,
+          "meanMixtureConfidencePenalty": 0.05209710016179434
+        },
+        {
+          "scenario": "complete-data",
+          "meanIdentificationWidth": 0,
+          "meanMixtureConfidencePenalty": 0.052356520901979085
+        }
+      ],
+      "mixtureSelectedDeclarations": [
+        {
+          "scenario": "low-missingness",
+          "margin": 0.05,
+          "interior": 0,
+          "noLoss": 3
+        },
+        {
+          "scenario": "low-missingness",
+          "margin": 0.1,
+          "interior": 11,
+          "noLoss": 928
+        },
+        {
+          "scenario": "low-missingness",
+          "margin": 0.15,
+          "interior": 463,
+          "noLoss": 1000
+        },
+        {
+          "scenario": "complete-data",
+          "margin": 0.05,
+          "interior": 17,
+          "noLoss": 397
+        },
+        {
+          "scenario": "complete-data",
+          "margin": 0.1,
+          "interior": 482,
+          "noLoss": 1000
+        },
+        {
+          "scenario": "complete-data",
+          "margin": 0.15,
+          "interior": 988,
+          "noLoss": 1000
+        }
+      ]
+    }
+  ],
+  "limitations": "Selected measured aggregates, not full archive. Clipped model nominal parameter is not necessarily exact population contrast. No human observations, selected margin or method. Zero observed declarations do not imply zero error probability."
+}

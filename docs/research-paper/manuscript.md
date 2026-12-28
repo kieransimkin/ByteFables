@@ -562,3 +562,22 @@ All six cells completed in [run 52189346555](https://github.com/kieransimkin/Byt
 The zero-shift differential-MNAR model produces 94.8–100% false non-inferiority at the boundary, worsening with cohort count in every tested margin. Its oracle diagnostic reduces false declarations to 1.3–3.0%, but requires latent simulator information, not a real-world correction. Equal failure-dependent MNAR at 96 cohorts and a 15-point margin has 7.2% boundary false declarations (pointwise Wilson interval excludes 5%), so even equal selection warrants scrutiny. MCAR and codec-dependent MAR show conservative point estimates in all cells (2.3–4.6% combined). At 10 points, the all-assigned interior declaration rises from 74.0% to 96.4% under MCAR and 70.9% to 95.1% under codec-MAR as planned participants rise from 384 to 768. Interior truth varies by margin, so comparisons across margins are not fixed-alternative power comparisons.
 
 These results support evaluating predeclared missing-outcome sensitivity regions and assumption-free worst-case bounds rather than simply adding participants. Do not call the misspecified MNAR interior declaration rate valid power. No empirical recall claim, selected margin, sample-size recommendation, or recruitment authorization follows. Preserve the original archive durably; the collector artifact is time-limited.
+
+## Completed missing-outcome bounds calibration
+
+The [clipped-model bounds run 52196048369](https://github.com/kieransimkin/ByteFables/actions/runs/52196048369) completed successfully at source commit `d95fb646d19cf5db186ee9d99151e0893cbcdbad`. Both original ZIPs (artifacts 18009604713 and 18011092123) were downloaded and their SHA-256 digests matched to GitHub receipts. Independent inspection checked the complete 126-cell matrix of 1,000 replications per condition, reported declaration and coverage event rates and Wilson intervals, and the complementary boundary declaration/coverage counts. All 126,000 reported sharp identification intervals contained the realized complete-data contrast. The [selected-results ledger](compact23-bounds-selected-results-v1.json) records the measured aggregates and receipts; the original reports retain the complete grid.
+
+Across all 42,000 nominal-boundary replications per method, there were zero non-inferiority declarations for Hoeffding, Chernoff KL and the fixed affine-bet mixture. This does not imply zero type-I error, and the clipped generating shift is not an exact population contrast. The pointwise Wilson upper limit for zero declarations in a single 1,000-trial cell is approximately 0.383%; do not treat the pooled heterogeneous cells as an estimate of a common error probability. Neither Hoeffding nor KL declared non-inferiority anywhere in the tested matrix. The mixture declared only in low-missingness and complete-data conditions.
+
+At the 10-point margin, the mixture had the following observed declaration counts (per 1,000 trials):
+
+| Cohorts | Missingness | Half-margin interior | Zero-loss alternative |
+|---:|---|---:|---:|
+| 48 | Low missingness | 0 | 59 |
+| 48 | Complete data | 3 | 576 |
+| 96 | Low missingness | 11 | 928 |
+| 96 | Complete data | 482 | 1000 |
+
+The sharp interval and the confidence penalty are distinct. At the zero-loss shift and 10-point margin, standard MCAR produced a mean identification width of 41.62 and 41.82 percentage points at 48 and 96 cohorts, respectively. Differential outcome-dependent MNAR produced widths of 57.05 and 57.21 points. Low missingness produced widths of 5.89 and 5.86 points; complete data had zero width. The corresponding mixture mean confidence penalties at 96 cohorts were 5.30, 5.12, 5.21 and 5.24 points. Increasing cohorts reduces sampling uncertainty but cannot remove the missing-outcome identification width.
+
+These findings distinguish statistical efficiency from identifiability. The mixture is more useful in this particular simulation but is not selected as the registered method. Reducing missingness prospectively is a priority because even the tighter confidence bound cannot overcome the large identification widths in the five original missingness scenarios. A separate exact-population calibration remains outstanding; no claim of calibrated human recall, approved margin, sample size, estimator, or recruitment follows.
