@@ -153,3 +153,23 @@ test('grammar-aware whole-word repairs preserve uniqueness and fail closed on ov
  assert.equal(limited.status,'budget');assert.ok(!('payload' in limited));
  assert.equal(r.recover('cat dog red',opts).status,'normalized-payload');
 });
+
+test('mixed-width repair index restricts story clauses to two and three words',()=>{
+ const graph=structuredClone(tinyGraph);
+ // The real frozen grammar has 2–6 word rows. A four-word clause must not
+ // become an additional parse in the Compact23 story repair search.
+ graph.nodes.c.edges.push({words:['pear'],to:'d'});
+ graph.nodes.d={accept:true,edges:[]};
+ const g=createGrammarRepairIndex(graph);
+ assert.equal(g.accepts(['cat','dog','red']),true);
+ assert.equal(g.accepts(['cat','dog','red','pear']),false);
+ const tokens=['cat','red'];
+ const exact=g.countInsertions(tokens);
+ assert.deepEqual(exact,{count:2,exact:true});
+ assert.deepEqual(g.countInsertions(tokens,{limit:1}),{count:2,exact:false});
+ assert.deepEqual(new Set([...g.insertions(tokens)].map(ws=>ws.join(' '))),new Set(['cat dog red','cat bird red']));
+ assert.throws(()=>g.countInsertions(tokens,{limit:0}),/Invalid census limit/);
+ // The compiler and repair index should use the same snapshot.
+ graph.start='d';
+ assert.deepEqual(g.countInsertions(tokens),exact);
+});

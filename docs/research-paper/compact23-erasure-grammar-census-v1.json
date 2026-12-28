@@ -1,0 +1,73 @@
+{
+  "schema": "BFL-compact23-erasure-grammar-census/1",
+  "status": "locally-measured-independent-grammar-census; CI replay pending",
+  "date": "2026-12-28",
+  "source": {
+    "runId": 51981473040,
+    "artifactId": 17925775561,
+    "sha256": "7bc8e230e013dbe2d7d7dad047360f718fbdab13d152cf82f32c6506142640e4",
+    "file": "minimized-mixed.genome.json",
+    "genomeId": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117"
+  },
+  "fixture": {
+    "seedPrefix": "BFL-erasure-public-fixture/1:",
+    "samples": 24,
+    "omittedIndex": "i % 23",
+    "permittedClauseWidths": [
+      2,
+      3
+    ],
+    "countScope": "distinct complete 23-word sequences admitting at least one two/three-word grammar parse; before rank-image, distinct-clause and checksum checks; insertion candidates only, excluding split repairs"
+  },
+  "grammarRows": {
+    "2": 50935274,
+    "3": 513866552,
+    "4": 14649182084,
+    "5": 340569791181,
+    "6": 289682817255
+  },
+  "candidateBudget": 256,
+  "counts": [
+    29208,
+    11266,
+    27797,
+    1195,
+    54726,
+    13899,
+    49784,
+    1334,
+    278,
+    78371,
+    2559,
+    39865,
+    94534,
+    63088,
+    8685,
+    26810,
+    14046,
+    1195,
+    27530,
+    24178,
+    24119,
+    1195,
+    12952,
+    15324
+  ],
+  "summary": {
+    "min": 278,
+    "median": 19721.5,
+    "max": 94534,
+    "total": 623938,
+    "withinBudget": 0
+  },
+  "failedIntegration": {
+    "runId": 52208252518,
+    "jobId": 161445742481,
+    "unitTestsPassed": 10,
+    "failedStep": "lexical-smoke construction",
+    "error": "Expected two/three-word grammar",
+    "cause": "compiled graph includes widths 4, 5 and 6 in addition to 2 and 3"
+  },
+  "method": "Locally downloaded ZIP matched SHA-256. Independent Python rank/unrank encoder and grammar transition enumeration with accepted prefix/suffix boundaries; deduplicated full sequences. Original intended sequence verified present for every sample. Reproduce via JS census in lexical-erasure-smoke and independent Python reference audit.",
+  "limitations": "Counts are exact for this finite insertion neighborhood, not checksum attempts, decoder recovery outcomes, human data, or a universal security estimate. No larger recovery budget authorized."
+}

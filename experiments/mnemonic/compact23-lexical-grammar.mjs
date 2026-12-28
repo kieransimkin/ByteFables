@@ -2,8 +2,11 @@
 import {compileCountedGrammar} from './counted-grammar.mjs';
 
 export function createGrammarRepairIndex(graph){
- const rows=compileCountedGrammar('repair-index',graph).rows;
- if(rows.length!==2||rows.some(r=>![2,3].includes(r.words)))throw Error('Expected two/three-word grammar');
+ // The frozen grammar has additional legal widths. The Compact23 story
+ // format permits only widths 2 and 3, exactly as its payload-unique decoder.
+ const rows=compileCountedGrammar('repair-index',graph).rows.filter(r=>r.words===2||r.words===3);
+ if(rows.length!==2)throw Error('Expected both two- and three-word rows');
+ const initial=graph.start;
  const nodes=new Map(Object.entries(graph.nodes).map(([name,node])=>[name,{
   accept:node.accept,edges:node.edges.map(e=>({to:e.to,words:[...e.words]})),
   next:new Map(node.edges.flatMap(e=>e.words.map(w=>[w,e.to])))
@@ -36,7 +39,7 @@ export function createGrammarRepairIndex(graph){
   for(let i=0;i<=n;i++)for(const row of rows)for(let left=0;left<row.words;left++){
    const start=i-left,end=start+row.words-1;
    if(start<0||end>n||!prefix[start]||!suffix[end])continue;
-   const before=walk(graph.start,words.slice(start,i));
+   const before=walk(initial,words.slice(start,i));
    if(before===undefined)continue;
    for(const edge of nodes.get(before).edges){
     const after=walk(edge.to,words.slice(i,end));
@@ -45,5 +48,19 @@ export function createGrammarRepairIndex(graph){
    }
   }
  }
- return Object.freeze({accepts,insertions});
+ // Research-only census, not the decoder's recovery budget. Deduplicate
+ // complete token sequences because several boundaries can yield the same one.
+ function countInsertions(words,{limit=100000}={}){
+  if(!Number.isSafeInteger(limit)||limit<1||limit>100000)throw Error('Invalid census limit');
+  if(!Array.isArray(words)||words.length>23||words.some(w=>typeof w!=='string'||!/^[a-z]{1,64}$/.test(w)))throw Error('Invalid census tokens');
+  const seen=new Set();
+  for(const ws of insertions(words)){
+   const key=ws.join(' ');
+   if(seen.has(key))continue;
+   if(seen.size===limit)return {count:limit+1,exact:false};
+   seen.add(key);
+  }
+  return {count:seen.size,exact:true};
+ }
+ return Object.freeze({accepts,insertions,countInsertions});
 }
