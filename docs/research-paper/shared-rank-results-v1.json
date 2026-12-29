@@ -1,0 +1,356 @@
+{
+  "schema": "BFL-shared-rank-publication/1",
+  "source": {
+    "runId": 52593005301,
+    "artifactId": 18174654191,
+    "archiveSha256": "30566fe05fc4e6cc2592f995c1eb37ffe7b6741292d0542c5cf65272813366e3",
+    "reportSha256": "21cfa2df97e701c0aafcaddfecee0c759954a4f553edb934c292f9d04328f672",
+    "originalRunId": 52478918256,
+    "originalArtifactId": 18126878736,
+    "originalReportSha256": "b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1"
+  },
+  "counts": {
+    "candidates": 127,
+    "uniqueFixtures": 128,
+    "candidatePayloadPairs": 16256
+  },
+  "fixtureSha256": {
+    "development": "cb7abf18a24ad1df3ce793888abfaba36d820b9282cbe0b4892029fa56c5e107",
+    "assessment": "5c14190bb02078a66c20dd7413f1623f6b17bf7902751f0d916c65e236f4a00e"
+  },
+  "tagSha256": {
+    "development": "3faa3f422e6f654ab2a0f1fdc77446a4e0f23b2cfab3694d48d4dd3aee6383c2",
+    "assessment": "d4df02e08882571845d9de54843320bfa69df5bd902123293af9659d4e8e6cb0"
+  },
+  "byWidth": {
+    "32": {
+      "candidates": 127,
+      "development": {
+        "nativeMean": 0.005515538942649601,
+        "sharedMean": 0,
+        "meanNativeVariance": 0.0004021926997234549,
+        "meanSharedVariance": 0,
+        "pooledVarianceRatio": 0,
+        "nativeDistance": 0.16858524477918502,
+        "sharedDistance": 0,
+        "sharedUnchanged": 4064,
+        "observations": 4064
+      },
+      "assessment": {
+        "nativeMean": -0.00302199185842839,
+        "sharedMean": 0,
+        "meanNativeVariance": 0.00031260587940541945,
+        "meanSharedVariance": 0,
+        "pooledVarianceRatio": 0,
+        "nativeDistance": 0.169045275590551,
+        "sharedDistance": 0,
+        "sharedUnchanged": 4064,
+        "observations": 4064
+      },
+      "nativeDevelopmentToNativeAssessment": 0.13670685785024714,
+      "sharedDevelopmentToNativeAssessment": null,
+      "sharedDevelopmentToSharedAssessment": null,
+      "localToNativeAssessment": -0.14921588742236408,
+      "sharedNativeAssessmentMeanGap": 0.00302199185842839
+    },
+    "33": {
+      "candidates": 127,
+      "development": {
+        "nativeMean": -0.001599942653999785,
+        "sharedMean": 0,
+        "meanNativeVariance": 0.0005034728228148286,
+        "meanSharedVariance": 0,
+        "pooledVarianceRatio": 0,
+        "nativeDistance": 0.12457964238845136,
+        "sharedDistance": 0,
+        "sharedUnchanged": 4064,
+        "observations": 4064
+      },
+      "assessment": {
+        "nativeMean": 0.005647897608383267,
+        "sharedMean": 0,
+        "meanNativeVariance": 0.0003883034626195363,
+        "meanSharedVariance": 0,
+        "pooledVarianceRatio": 0,
+        "nativeDistance": 0.12458989501312333,
+        "sharedDistance": 0,
+        "sharedUnchanged": 4064,
+        "observations": 4064
+      },
+      "nativeDevelopmentToNativeAssessment": -0.18296563618769193,
+      "sharedDevelopmentToNativeAssessment": null,
+      "sharedDevelopmentToSharedAssessment": null,
+      "localToNativeAssessment": 0.05733831753041345,
+      "sharedNativeAssessmentMeanGap": -0.005647897608383267
+    }
+  },
+  "exactObservations": {
+    "nativeChanged": 16256,
+    "sharedTextAndScoreIdentical": 16256
+  },
+  "policies": {
+    "opportunities": 48,
+    "byArm": {
+      "random": {
+        "seeds": 8,
+        "retained": 0,
+        "bothWidthsPositive": 1,
+        "anyWidthNegative": 7,
+        "byWidth": {
+          "32": {
+            "nativeDevelopment": 0.004717711827862247,
+            "sharedDevelopment": 0,
+            "nativeAssessment": -0.0030011453913764384,
+            "nativeDistance": 0.1683084239130434,
+            "positive": 1,
+            "negative": 7,
+            "tied": 0
+          },
+          "33": {
+            "nativeDevelopment": -0.001205341698080138,
+            "sharedDevelopment": 0,
+            "nativeAssessment": 0.005383619464669934,
+            "nativeDistance": 0.12434895833333334,
+            "positive": 8,
+            "negative": 0,
+            "tied": 0
+          }
+        }
+      },
+      "local": {
+        "seeds": 8,
+        "retained": 0,
+        "bothWidthsPositive": 0,
+        "anyWidthNegative": 8,
+        "byWidth": {
+          "32": {
+            "nativeDevelopment": 0.007348595588147336,
+            "sharedDevelopment": 0,
+            "nativeAssessment": -0.0036174959881082993,
+            "nativeDistance": 0.17068614130434775,
+            "positive": 0,
+            "negative": 8,
+            "tied": 0
+          },
+          "33": {
+            "nativeDevelopment": -0.0006812594400882245,
+            "sharedDevelopment": 0,
+            "nativeAssessment": 0.005273780922837017,
+            "nativeDistance": 0.12451171875,
+            "positive": 8,
+            "negative": 0,
+            "tied": 0
+          }
+        }
+      },
+      "native-maximin": {
+        "seeds": 8,
+        "retained": 0,
+        "bothWidthsPositive": 2,
+        "anyWidthNegative": 6,
+        "byWidth": {
+          "32": {
+            "nativeDevelopment": 0.0068782750812173485,
+            "sharedDevelopment": 0,
+            "nativeAssessment": -0.002263950313529281,
+            "nativeDistance": 0.1700067934782608,
+            "positive": 2,
+            "negative": 6,
+            "tied": 0
+          },
+          "33": {
+            "nativeDevelopment": 0.0026323481573952345,
+            "sharedDevelopment": 0,
+            "nativeAssessment": 0.005726305534845496,
+            "nativeDistance": 0.12451171875,
+            "positive": 8,
+            "negative": 0,
+            "tied": 0
+          }
+        }
+      },
+      "shared-maximin": {
+        "seeds": 8,
+        "retained": 0,
+        "bothWidthsPositive": 1,
+        "anyWidthNegative": 7,
+        "byWidth": {
+          "32": {
+            "nativeDevelopment": 0.004717711827862247,
+            "sharedDevelopment": 0,
+            "nativeAssessment": -0.0030011453913764384,
+            "nativeDistance": 0.1683084239130434,
+            "positive": 1,
+            "negative": 7,
+            "tied": 0
+          },
+          "33": {
+            "nativeDevelopment": -0.001205341698080138,
+            "sharedDevelopment": 0,
+            "nativeAssessment": 0.005383619464669934,
+            "nativeDistance": 0.12434895833333334,
+            "positive": 8,
+            "negative": 0,
+            "tied": 0
+          }
+        }
+      },
+      "native-retain": {
+        "seeds": 8,
+        "retained": 0,
+        "bothWidthsPositive": 2,
+        "anyWidthNegative": 6,
+        "byWidth": {
+          "32": {
+            "nativeDevelopment": 0.0068782750812173485,
+            "sharedDevelopment": 0,
+            "nativeAssessment": -0.002263950313529281,
+            "nativeDistance": 0.1700067934782608,
+            "positive": 2,
+            "negative": 6,
+            "tied": 0
+          },
+          "33": {
+            "nativeDevelopment": 0.0026323481573952345,
+            "sharedDevelopment": 0,
+            "nativeAssessment": 0.005726305534845496,
+            "nativeDistance": 0.12451171875,
+            "positive": 8,
+            "negative": 0,
+            "tied": 0
+          }
+        }
+      },
+      "shared-retain": {
+        "seeds": 8,
+        "retained": 8,
+        "bothWidthsPositive": 0,
+        "anyWidthNegative": 0,
+        "byWidth": {
+          "32": {
+            "nativeDevelopment": 0,
+            "sharedDevelopment": 0,
+            "nativeAssessment": 0,
+            "nativeDistance": 0,
+            "positive": 0,
+            "negative": 0,
+            "tied": 8
+          },
+          "33": {
+            "nativeDevelopment": 0,
+            "sharedDevelopment": 0,
+            "nativeAssessment": 0,
+            "nativeDistance": 0,
+            "positive": 0,
+            "negative": 0,
+            "tied": 8
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "local-minus-random": {
+        "32": {
+          "meanDelta": -0.0006163505967318604,
+          "meanDistanceDelta": 0.002377717391304355,
+          "wins": 3,
+          "ties": 0,
+          "losses": 5
+        },
+        "33": {
+          "meanDelta": -0.00010983854183291666,
+          "meanDistanceDelta": 0.00016276041666666262,
+          "wins": 3,
+          "ties": 0,
+          "losses": 5
+        }
+      },
+      "native-maximin-minus-random": {
+        "32": {
+          "meanDelta": 0.0007371950778471576,
+          "meanDistanceDelta": 0.0016983695652173884,
+          "wins": 4,
+          "ties": 1,
+          "losses": 3
+        },
+        "33": {
+          "meanDelta": 0.00034268607017556277,
+          "meanDistanceDelta": 0.00016276041666666435,
+          "wins": 5,
+          "ties": 1,
+          "losses": 2
+        }
+      },
+      "shared-maximin-minus-random": {
+        "32": {
+          "meanDelta": 0,
+          "meanDistanceDelta": 0,
+          "wins": 0,
+          "ties": 8,
+          "losses": 0
+        },
+        "33": {
+          "meanDelta": 0,
+          "meanDistanceDelta": 0,
+          "wins": 0,
+          "ties": 8,
+          "losses": 0
+        }
+      },
+      "shared-maximin-minus-native-maximin": {
+        "32": {
+          "meanDelta": -0.0007371950778471576,
+          "meanDistanceDelta": -0.0016983695652173884,
+          "wins": 3,
+          "ties": 1,
+          "losses": 4
+        },
+        "33": {
+          "meanDelta": -0.00034268607017556277,
+          "meanDistanceDelta": -0.00016276041666666435,
+          "wins": 2,
+          "ties": 1,
+          "losses": 5
+        }
+      },
+      "shared-retain-minus-native-retain": {
+        "32": {
+          "meanDelta": 0.002263950313529281,
+          "meanDistanceDelta": -0.1700067934782608,
+          "wins": 6,
+          "ties": 0,
+          "losses": 2
+        },
+        "33": {
+          "meanDelta": -0.005726305534845496,
+          "meanDistanceDelta": -0.12451171875,
+          "wins": 0,
+          "ties": 0,
+          "losses": 8
+        }
+      },
+      "shared-retain-minus-shared-maximin": {
+        "32": {
+          "meanDelta": 0.0030011453913764384,
+          "meanDistanceDelta": -0.1683084239130434,
+          "wins": 7,
+          "ties": 0,
+          "losses": 1
+        },
+        "33": {
+          "meanDelta": -0.005383619464669934,
+          "meanDistanceDelta": -0.12434895833333334,
+          "wins": 0,
+          "ties": 0,
+          "losses": 8
+        }
+      }
+    },
+    "exactChoices": {
+      "sharedMaximinEqualsRandom": 8,
+      "nativeRetainEqualsNativeMaximin": 8,
+      "sharedRetainIncumbent": 8
+    }
+  },
+  "limitations": "Recorded-score audit and offline policy emulation on fixed candidate pools and common synthetic fixtures. Zero observed shared effects do not establish zero reachable mutation exposure globally. No native scoring replay or human-memory inference; no promotion."
+}

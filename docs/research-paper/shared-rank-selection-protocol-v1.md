@@ -8,4 +8,4 @@ Evaluate the 48 policy opportunities (8 seeds x 6 arms) on the native assessment
 
 ![Selection-policy comparison schematic](figures/glimmerfable-shared-rank-selection-design.svg)
 
-Results pending. See [source register](shared-rank-selection-sources-2026-12-29.md).
+Completed results: [ledger](shared-rank-results-v1.json), Figure R61. Shared maximin equals random in all eight pools; shared retain retains all eight. Native retain equals native maximin, with two both-width improvements. Independent calculation passed; actual policy replay and publication CI pending. See [source register](shared-rank-selection-sources-2026-12-29.md).
