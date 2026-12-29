@@ -1,0 +1,51 @@
+name: GlimmerFable coordinated exchange publication audit
+on:
+  pull_request:
+    paths:
+      - 'docs/research-paper/coordinated-exchange-results-v1.json'
+      - 'experiments/mnemonic/verify-coordinated-exchange-publication.py'
+      - 'experiments/mnemonic/audit-coordinated-exchange.py'
+      - 'experiments/mnemonic/coordinated-exchange-activation.py'
+      - '.github/workflows/mnemonic-coordinated-exchange-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_coordinated_exchange_*.py'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-coordinated-exchange
+          run-id: '52635877598'
+          github-token: '${{ github.token }}'
+          path: assessment
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-coordinated-exchange
+          run-id: '52636492534'
+          github-token: '${{ github.token }}'
+          path: replay
+      - run: python experiments/mnemonic/audit-coordinated-exchange.py qualification assessment 09089297c9b5ef710a81c2d1c086938c3b928f1671c322797b2e6890c1d2a826 audit.json
+      - run: python experiments/mnemonic/coordinated-exchange-activation.py assessment/report.json audit.json activation.json
+      - run: python experiments/mnemonic/verify-coordinated-exchange-publication.py assessment replay audit.json activation.json docs/research-paper/coordinated-exchange-results-v1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-coordinated-exchange-publication
+          path: |
+            audit.json
+            activation.json
+          if-no-files-found: error

@@ -1,0 +1,404 @@
+{
+  "schema": "BFL-coordinated-exchange-publication/1",
+  "source": {
+    "reportSha256": "09089297c9b5ef710a81c2d1c086938c3b928f1671c322797b2e6890c1d2a826",
+    "originalRunId": 52635877598,
+    "originalArtifactId": 18193960749,
+    "originalArchiveSha256": "faec5821aec02206bb774b4d5c906ea195c3b4f2747b13121b8bd3d01cee2ce8",
+    "optimizedRunId": 52636492534,
+    "optimizedArtifactId": 18194515935,
+    "optimizedArchiveSha256": "c29756928af31d1d5ad631cef6e279671f3eccfc856c6fa65b78c8f8488f9a5b",
+    "qualificationRunId": 52428147142,
+    "qualificationArtifactId": 18106241523,
+    "qualificationArchiveSha256": "3e1447a0cca4be7a50fd6be2261805383375cfe376e4f62d31c515eb45f2c793"
+  },
+  "counts": {
+    "seeds": 8,
+    "strengths": 2,
+    "opportunities": 32,
+    "qualified": 32,
+    "observations": 4096,
+    "identicalArtifactMembers": 37,
+    "uniqueCandidateGenomes": 28,
+    "sharedChanged": 234,
+    "sharedUnchangedNonzero": 289,
+    "nativeChanged": 4096
+  },
+  "arms": [
+    {
+      "strength": 64,
+      "arm": "random",
+      "width": 32,
+      "qualified": 8,
+      "rejected": 0,
+      "n": 512,
+      "nativeDelta": -0.0008364115862956685,
+      "sharedDelta": 0.0005080927203553799,
+      "nativeDistance": 0.17009171195652184,
+      "sharedDistance": 0.002122961956521739,
+      "coherenceDelta": 0.00045076032486710015,
+      "meanFullRankExposure": 0.04034634138327431,
+      "expectedHitsUnderUniformFullRank": 20.657326788236446,
+      "sharedHits": 25,
+      "nativeChanged": 512,
+      "sharedStrata": {
+        "unchanged": {
+          "n": 487,
+          "nonzero": 26,
+          "contribution": 0.00014582465074625117,
+          "meanDelta": 0.0001533105157742928
+        },
+        "changed": {
+          "n": 25,
+          "nonzero": 25,
+          "contribution": 0.0003622680696091287,
+          "meanDelta": 0.007419250065594955
+        }
+      }
+    },
+    {
+      "strength": 64,
+      "arm": "random",
+      "width": 33,
+      "qualified": 8,
+      "rejected": 0,
+      "n": 512,
+      "nativeDelta": 0.0015154329113176977,
+      "sharedDelta": 0.0008715488418727074,
+      "nativeDistance": 0.12638346354166666,
+      "sharedDistance": 0.0019531249999999998,
+      "coherenceDelta": 0.00021840987670589096,
+      "meanFullRankExposure": 0.048160473585831955,
+      "expectedHitsUnderUniformFullRank": 24.65816247594596,
+      "sharedHits": 23,
+      "nativeChanged": 512,
+      "sharedStrata": {
+        "unchanged": {
+          "n": 489,
+          "nonzero": 31,
+          "contribution": 0.00044702464778064463,
+          "meanDelta": 0.00046805034696051134
+        },
+        "changed": {
+          "n": 23,
+          "nonzero": 23,
+          "contribution": 0.0004245241940920628,
+          "meanDelta": 0.009450277711962442
+        }
+      }
+    },
+    {
+      "strength": 64,
+      "arm": "semantic",
+      "width": 32,
+      "qualified": 8,
+      "rejected": 0,
+      "n": 512,
+      "nativeDelta": -0.000781131287663316,
+      "sharedDelta": 0.0003481013859788516,
+      "nativeDistance": 0.17162024456521752,
+      "sharedDistance": 0.002122961956521739,
+      "coherenceDelta": 0.0008702089081511852,
+      "meanFullRankExposure": 0.04034634138327431,
+      "expectedHitsUnderUniformFullRank": 20.657326788236446,
+      "sharedHits": 25,
+      "nativeChanged": 512,
+      "sharedStrata": {
+        "unchanged": {
+          "n": 487,
+          "nonzero": 27,
+          "contribution": 0.00004879174608688646,
+          "meanDelta": 0.00005129645584494018
+        },
+        "changed": {
+          "n": 25,
+          "nonzero": 24,
+          "contribution": 0.00029930963989196514,
+          "meanDelta": 0.006129861424987446
+        }
+      }
+    },
+    {
+      "strength": 64,
+      "arm": "semantic",
+      "width": 33,
+      "qualified": 8,
+      "rejected": 0,
+      "n": 512,
+      "nativeDelta": 0.001303770325710894,
+      "sharedDelta": 0.0003734788043871183,
+      "nativeDistance": 0.12654622395833334,
+      "sharedDistance": 0.002034505208333333,
+      "coherenceDelta": 0.0002498041851113034,
+      "meanFullRankExposure": 0.048160473585831955,
+      "expectedHitsUnderUniformFullRank": 24.65816247594596,
+      "sharedHits": 24,
+      "nativeChanged": 512,
+      "sharedStrata": {
+        "unchanged": {
+          "n": 488,
+          "nonzero": 26,
+          "contribution": 0.000267566368410621,
+          "meanDelta": 0.00028072537013573354
+        },
+        "changed": {
+          "n": 24,
+          "nonzero": 24,
+          "contribution": 0.00010591243597649725,
+          "meanDelta": 0.0022594653008319414
+        }
+      }
+    },
+    {
+      "strength": 256,
+      "arm": "random",
+      "width": 32,
+      "qualified": 8,
+      "rejected": 0,
+      "n": 512,
+      "nativeDelta": 0.00006248383428584316,
+      "sharedDelta": 0.0006930756755981394,
+      "nativeDistance": 0.17094089673913052,
+      "sharedDistance": 0.002462635869565217,
+      "coherenceDelta": 0.000951669496553073,
+      "meanFullRankExposure": 0.06636129042630526,
+      "expectedHitsUnderUniformFullRank": 33.97698069826829,
+      "sharedHits": 27,
+      "nativeChanged": 512,
+      "sharedStrata": {
+        "unchanged": {
+          "n": 485,
+          "nonzero": 44,
+          "contribution": 0.00020262791545660542,
+          "meanDelta": 0.00021390823239955046
+        },
+        "changed": {
+          "n": 27,
+          "nonzero": 27,
+          "contribution": 0.000490447760141534,
+          "meanDelta": 0.009300342710832053
+        }
+      }
+    },
+    {
+      "strength": 256,
+      "arm": "random",
+      "width": 33,
+      "qualified": 8,
+      "rejected": 0,
+      "n": 512,
+      "nativeDelta": 0.002017708743520052,
+      "sharedDelta": 0.0008263289902385622,
+      "nativeDistance": 0.12776692708333334,
+      "sharedDistance": 0.003255208333333333,
+      "coherenceDelta": -0.0004681839341934854,
+      "meanFullRankExposure": 0.07870400283492646,
+      "expectedHitsUnderUniformFullRank": 40.296449451482346,
+      "sharedHits": 39,
+      "nativeChanged": 512,
+      "sharedStrata": {
+        "unchanged": {
+          "n": 473,
+          "nonzero": 47,
+          "contribution": 0.0003198125756291015,
+          "meanDelta": 0.000346181900046723
+        },
+        "changed": {
+          "n": 39,
+          "nonzero": 37,
+          "contribution": 0.0005065164146094607,
+          "meanDelta": 0.006649651391795997
+        }
+      }
+    },
+    {
+      "strength": 256,
+      "arm": "semantic",
+      "width": 32,
+      "qualified": 8,
+      "rejected": 0,
+      "n": 512,
+      "nativeDelta": 0.001141808166986191,
+      "sharedDelta": 0.0009110981764015365,
+      "nativeDistance": 0.17034646739130446,
+      "sharedDistance": 0.002717391304347826,
+      "coherenceDelta": 0.000534659487803115,
+      "meanFullRankExposure": 0.06636129042630526,
+      "expectedHitsUnderUniformFullRank": 33.97698069826829,
+      "sharedHits": 32,
+      "nativeChanged": 512,
+      "sharedStrata": {
+        "unchanged": {
+          "n": 480,
+          "nonzero": 46,
+          "contribution": 0.00036769952559164906,
+          "meanDelta": 0.000392212827297759
+        },
+        "changed": {
+          "n": 32,
+          "nonzero": 32,
+          "contribution": 0.0005433986508098874,
+          "meanDelta": 0.008694378412958198
+        }
+      }
+    },
+    {
+      "strength": 256,
+      "arm": "semantic",
+      "width": 33,
+      "qualified": 8,
+      "rejected": 0,
+      "n": 512,
+      "nativeDelta": 0.0011542198576393638,
+      "sharedDelta": 0.0010630696687248227,
+      "nativeDistance": 0.127685546875,
+      "sharedDistance": 0.003336588541666666,
+      "coherenceDelta": -0.0007961695435189959,
+      "meanFullRankExposure": 0.07870400283492646,
+      "expectedHitsUnderUniformFullRank": 40.296449451482346,
+      "sharedHits": 39,
+      "nativeChanged": 512,
+      "sharedStrata": {
+        "unchanged": {
+          "n": 473,
+          "nonzero": 42,
+          "contribution": 0.00040793043807085214,
+          "meanDelta": 0.0004415652944868421
+        },
+        "changed": {
+          "n": 39,
+          "nonzero": 39,
+          "contribution": 0.0006551392306539705,
+          "meanDelta": 0.008600802207559818
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "strength": 64,
+      "width": 32,
+      "qualifiedPairs": 8,
+      "n": 512,
+      "sameCandidatePairs": 1,
+      "nativeDifference": 0.00005528029863235241,
+      "sharedDifference": -0.00015999133437652826,
+      "strata": {
+        "neither": {
+          "n": 469,
+          "contribution": -0.0001465331413998787,
+          "meanDifference": -0.00015996794967321513
+        },
+        "randomOnly": {
+          "n": 18,
+          "contribution": -0.0001965070164668182,
+          "meanDifference": -0.00558953291283394
+        },
+        "semanticOnly": {
+          "n": 18,
+          "contribution": 0.00022829553584015133,
+          "meanDifference": 0.00649373968611986
+        },
+        "both": {
+          "n": 7,
+          "contribution": -0.00004524671234998269,
+          "meanDifference": -0.003309473817598734
+        }
+      }
+    },
+    {
+      "strength": 64,
+      "width": 33,
+      "qualifiedPairs": 8,
+      "n": 512,
+      "sameCandidatePairs": 1,
+      "nativeDifference": -0.00021166258560680377,
+      "sharedDifference": -0.0004980700374855892,
+      "strata": {
+        "neither": {
+          "n": 468,
+          "contribution": -0.00016809691756416285,
+          "meanDifference": -0.00018390090126677646
+        },
+        "randomOnly": {
+          "n": 20,
+          "contribution": -0.0004051611051236217,
+          "meanDifference": -0.010372124291164716
+        },
+        "semanticOnly": {
+          "n": 21,
+          "contribution": 0.000054048083577376365,
+          "meanDifference": 0.0013177437519817476
+        },
+        "both": {
+          "n": 3,
+          "contribution": 0.00002113990162481874,
+          "meanDifference": 0.003607876543969065
+        }
+      }
+    },
+    {
+      "strength": 256,
+      "width": 32,
+      "qualifiedPairs": 8,
+      "n": 512,
+      "sameCandidatePairs": 3,
+      "nativeDifference": 0.0010793243327003477,
+      "sharedDifference": 0.00021802250080339708,
+      "strata": {
+        "neither": {
+          "n": 471,
+          "contribution": 0.00011502016860002215,
+          "meanDifference": 0.00012503253996435528
+        },
+        "randomOnly": {
+          "n": 9,
+          "contribution": -0.00014532207047287474,
+          "meanDifference": -0.008267211120234652
+        },
+        "semanticOnly": {
+          "n": 14,
+          "contribution": 0.000311785832238506,
+          "meanDifference": 0.011402453293293934
+        },
+        "both": {
+          "n": 18,
+          "contribution": -0.00006346142956225632,
+          "meanDifference": -0.0018051251075486244
+        }
+      }
+    },
+    {
+      "strength": 256,
+      "width": 33,
+      "qualifiedPairs": 8,
+      "n": 512,
+      "sameCandidatePairs": 3,
+      "nativeDifference": -0.0008634888858806885,
+      "sharedDifference": 0.00023674067848626043,
+      "strata": {
+        "neither": {
+          "n": 459,
+          "contribution": 0.00013640810516414814,
+          "meanDifference": 0.00015215893212209989
+        },
+        "randomOnly": {
+          "n": 14,
+          "contribution": -0.00010384037343707766,
+          "meanDifference": -0.0037975907999845543
+        },
+        "semanticOnly": {
+          "n": 14,
+          "contribution": 0.00022128410150220603,
+          "meanDifference": 0.008092675712080678
+        },
+        "both": {
+          "n": 25,
+          "contribution": -0.000017111154743016082,
+          "meanDifference": -0.00035043644913696935
+        }
+      }
+    }
+  ],
+  "limitations": "Two runs with identical design and seeds establish deterministic replay of recorded artifacts, not independent statistical replication. Conditional activation is descriptive; changed text combines text/grammar effects. No human-memory or native fitness promotion claim."
+}
