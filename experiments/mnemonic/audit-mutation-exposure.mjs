@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {canonicalJSON} from './functional-ir.mjs';
 import {compileGenome,syntheticFixtures,SIZES} from './functional-genome.mjs';
@@ -55,7 +55,7 @@ assert.equal(hash(canonicalJSON(g)),refId);
 const codec=compileGenome(g),resources=clauseResources(g),[A,B]=clauseCounts(resources);
 assert.equal(codec.id,refId);assert.equal(A,codec.run('radixShort',[]).value);assert.equal(B,codec.run('radixLong',[]).value);
 assert.equal(codec.run('shortWords',[]).value,2n);assert.equal(codec.run('longWords',[]).value,3n);
-const traces={},historical={};
+const traces={},priorSharedTraces={};
 for(const w of WIDTHS){
  const W=w===32?23:24;assert.equal(codec.run('wordsFor',[BigInt(w)]).value,BigInt(W));
  const all=exactExposure(resources,[],W);assert.equal(BigInt(all.storyCapacity),codec.run('mixCapacity',[BigInt(W)]).value);
@@ -64,7 +64,7 @@ for(const w of WIDTHS){
   assert.deepEqual(codec.run('decode',[r.value]).value,{tag:'some',value:x});
   assert.equal(r.value.split(' ').length,W);return traceStory(resources,r.value);
  });
- historical[w]=SHARED_PANELS.flatMap(p=>fresh[p].filter(x=>x.length===2*w).map(x=>traceStory(resources,rankProbe(codec,x,sharedTag(x,hash)).text)));
+ priorSharedTraces[w]=SHARED_PANELS.flatMap(p=>fresh[p].filter(x=>x.length===2*w).map(x=>traceStory(resources,rankProbe(codec,x,sharedTag(x,hash)).text)));
 }
 const rows=[];
 for(const seed of config.seeds){
@@ -75,7 +75,7 @@ for(const seed of config.seeds){
   assert.ok(p.edit.edges.length===2);assert.equal(p.edit.changedRanks,2);
   // Preflight has already verified each edit against its canonical genome.
   const byWidth=Object.fromEntries(WIDTHS.map(w=>{
-   const W=w===32?23:24,exact=exactExposure(resources,p.edit.edges,W),native=observedExposure(traces[w],p.edit.edges),prior=observedExposure(historical[w],p.edit.edges);
+   const W=w===32?23:24,exact=exactExposure(resources,p.edit.edges,W),native=observedExposure(traces[w],p.edit.edges),prior=observedExposure(priorSharedTraces[w],p.edit.edges);
    return [w,{exact,frameBounds:frameBounds(exact,w),native,priorShared:prior,perEdit:p.edit.edges.map(e=>exactExposure(resources,[e],W))}];
   }));
   rows.push({seed,id,localGain:p.localGain,edit:p.edit.edges,byWidth});
