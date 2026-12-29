@@ -1,0 +1,107 @@
+{
+  "schema": "BFL-native-payload-block-qualification-results/1",
+  "source": {
+    "runId": 52428147142,
+    "artifactId": 18106241523,
+    "archiveSha256": "3e1447a0cca4be7a50fd6be2261805383375cfe376e4f62d31c515eb45f2c793",
+    "reportSha256": "3288cca100019b0a18fc35c87f402d5ad29711c03627fad3132bd6e5f8691af8",
+    "lockSha256": "26fcea94d91b5d30651521b11e5fddf7e10d33814aba1005405791d08b794d2e"
+  },
+  "fixtureSha256": "f3e4f94b37cc8afd8a889c2c6ebd665f9170b376a2e9e3c53e7d7a385ff0c752",
+  "widths": [
+    32,
+    33,
+    256,
+    264
+  ],
+  "caps": [
+    23,
+    24,
+    163,
+    168
+  ],
+  "checksumBits": 32,
+  "shortRadix": "50935274",
+  "longRadix": "513866552",
+  "models": [
+    {
+      "mode": "native-spread",
+      "id": "0b7ada11c8f2439b89e4594644123bbee26e5f1ceab2058a708c4e8b6a8bd0b1",
+      "fileSha256": "04b9ab5dd89d8597243b81ae12b8ceb93d440a57262e04a7bd862355321ea728",
+      "mutations": 606,
+      "boundaryChecks": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "holeChecks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "direct",
+      "id": "4599222d295bf1a3916f3b86feaf3dd81308226e2d4943c2fceff71e46a282f0",
+      "fileSha256": "1285d771872fca949a85912a332e5b9456cecd37e5940edd72048067620440fb",
+      "mutations": 603,
+      "boundaryChecks": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "holeChecks": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "mode": "payload-block-spread",
+      "id": "09112b4f6c14f76183b57e6050d3794a34831f6a360740f4d43a4e742e9880ca",
+      "fileSha256": "ac3536a56831958ac9b6200e81bea179e103e0e42a822cf4c2145480d591b03f",
+      "mutations": 606,
+      "boundaryChecks": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "holeChecks": [
+        5,
+        5,
+        3,
+        3
+      ]
+    }
+  ],
+  "counts": {
+    "recovery": 228,
+    "checksumBit": 7296,
+    "payloadBit": 912,
+    "ordinaryMutation": 1815,
+    "crossDecode": 456,
+    "boundary": 96,
+    "holes": 28,
+    "acceptedCorruptions": 0
+  },
+  "mapping": {
+    "direct": [
+      0.9565217391304348,
+      0.9583333333333333,
+      0.9486599935421375,
+      0.9483082706766917
+    ],
+    "payload-block-spread": [
+      0.17162471395881002,
+      0.17105263157894732,
+      0.024216984178237012,
+      0.021929824561403508
+    ]
+  },
+  "limitations": "Finite qualification on public fixtures. Migration distance is not within-layout stability. No security, compatibility, quality or promotion claim."
+}
