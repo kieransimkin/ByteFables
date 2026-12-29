@@ -1,0 +1,59 @@
+name: GlimmerFable native suffix rank attribution
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/native-suffix-attribution.mjs'
+      - 'experiments/mnemonic/audit-native-rank-attribution.mjs'
+      - 'tests/mnemonic-native-suffix-attribution.test.mjs'
+      - '.github/workflows/mnemonic-native-rank-attribution.yml'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Completed source panel
+        type: choice
+        options:
+          - one-step
+          - sparse
+        default: one-step
+      run_id:
+        description: Completed source workflow run ID
+        required: true
+        default: '52416203695'
+      report_sha256:
+        description: Verified source report SHA-256
+        required: true
+        default: '002bdec4c5d527f9358e208b2b88b1d74d16022425265d32b39c37bd16477df6'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  attribute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/audit-native-rank-attribution.mjs
+      - run: node --test tests/mnemonic-native-suffix-attribution.test.mjs tests/mnemonic-checksum-layout.test.mjs tests/mnemonic-sparse-rank-operators.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: '${{ inputs.profile == ''sparse'' && ''glimmerfable-sparse-rank-operators'' || ''glimmerfable-one-step-operators'' }}'
+          run-id: '${{ inputs.run_id || ''52416203695'' }}'
+          github-token: '${{ github.token }}'
+          path: source-results
+      - name: Analyze locked source assessment
+        env:
+          PROFILE: '${{ inputs.profile || ''one-step'' }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''002bdec4c5d527f9358e208b2b88b1d74d16022425265d32b39c37bd16477df6'' }}'
+        run: |
+          if [ "$PROFILE" = one-step ]; then
+            node experiments/mnemonic/verify-one-step-artifact.mjs source-results "$REPORT_SHA" preflight.json
+          fi
+          node experiments/mnemonic/audit-native-rank-attribution.mjs source-results attribution-results "$REPORT_SHA" "$PROFILE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-suffix-attribution
+          path: attribution-results/
+          if-no-files-found: error
