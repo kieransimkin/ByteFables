@@ -2,6 +2,9 @@ name: GlimmerFable shared-rank selection comparison
 on:
   pull_request:
     paths:
+      - 'docs/research-paper/shared-rank-results-v1.json'
+      - 'experiments/mnemonic/verify-shared-rank-publication.py'
+      - 'experiments/mnemonic/audit-shared-rank-fitness.py'
       - 'experiments/mnemonic/shared-rank-selection.mjs'
       - 'experiments/mnemonic/evaluate-shared-rank-selection.mjs'
       - 'tests/mnemonic-shared-rank-selection.test.mjs'
@@ -11,9 +14,11 @@ on:
       source_run_id:
         description: Completed shared-rank assessment run
         required: true
+        default: '52593005301'
       report_sha256:
         description: Independently obtained report SHA-256
         required: true
+        default: '21cfa2df97e701c0aafcaddfecee0c759954a4f553edb934c292f9d04328f672'
 permissions:
   contents: read
   actions: read
@@ -27,7 +32,6 @@ jobs:
           node-version: '22'
       - run: node --test tests/mnemonic-shared-rank-selection.test.mjs
   compare:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -48,21 +52,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-shared-rank-fitness
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || ''52593005301'' }}'
           github-token: '${{ github.token }}'
           path: assessment
       - name: Verify raw evidence
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''21cfa2df97e701c0aafcaddfecee0c759954a4f553edb934c292f9d04328f672'' }}'
         run: python experiments/mnemonic/audit-shared-rank-fitness.py source assessment "$REPORT_SHA" audit.json
       - name: Freeze development-only choices
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''21cfa2df97e701c0aafcaddfecee0c759954a4f553edb934c292f9d04328f672'' }}'
         run: node experiments/mnemonic/evaluate-shared-rank-selection.mjs lock source assessment audit.json "$REPORT_SHA" selection-lock.json
       - name: Evaluate locked choices on native assessment
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''21cfa2df97e701c0aafcaddfecee0c759954a4f553edb934c292f9d04328f672'' }}'
         run: node experiments/mnemonic/evaluate-shared-rank-selection.mjs evaluate source assessment audit.json "$REPORT_SHA" selection-lock.json policy-results.json
+      - run: python experiments/mnemonic/verify-shared-rank-publication.py assessment audit.json policy-results.json selection-lock.json
       - uses: actions/upload-artifact@v4
         with:
           name: glimmerfable-shared-rank-selection

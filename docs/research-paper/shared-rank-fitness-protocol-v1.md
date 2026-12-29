@@ -8,7 +8,7 @@ Predeclared descriptive outputs: by candidate, width, panel, native and shared p
 
 ![Shared-rank design (schematic)](figures/glimmerfable-shared-rank-design.svg)
 
-Source register: [29 December](shared-rank-fitness-sources-2026-12-29.md). Results pending.
+Source register: [29 December](shared-rank-fitness-sources-2026-12-29.md). Completed results: [ledger](shared-rank-results-v1.json), Figure R61. All 16,256 shared-rank pairs have identical text and scores; all native pairs change wording. Shared-rank means and variances are zero and predictive correlations undefined. Independent NumPy arithmetic/receipt checks passed; Python audit and actual policy replay in publication CI pending. No claim of universal non-exposure.
 
 ## Independent audit gate
 
