@@ -520,6 +520,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [78] Glasserman, P., & Yao, D. D. (1992). Some Guidelines and Guarantees for Common Random Numbers. *Management Science*, 38(6), 884–908. DOI: 10.1287/mnsc.38.6.884. https://business.columbia.edu/faculty/research/some-guidelines-and-guarantees-common-random-numbers
 
+[79] University of California Riverside CS141 (2004 course mirror). Counting paths from a vertex S to a vertex T in a DAG. https://www.cs.ucr.edu/~neal/2004/cs141-static-mirror/wiki.pl%3Faction%3Dbrowse%26diff%3D2%26id%3DCountingPathsByDP.html
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1117,6 +1119,12 @@ The [shared-rank experiment](https://github.com/kieransimkin/ByteFables/actions/
 All 16,256 native pairs changed wording; all 16,256 shared-rank pairs had identical text hashes and exactly equal semantic scores, so shared paired means and variances are zero and shared transfer correlations undefined. The 256/264-bit assessment native mean changes are −0.3022/+0.5648 percentage points, normalized distances 16.9045%/12.4590%; native development-to-assessment correlations +0.1367/−0.1830, local-to-native −0.1492/+0.0573. Lower variance alone is not useful here: the surrogate has no discrimination on these fixtures. Shared maximin ties every candidate and selects the same pseudorandom anchor as random in all eight pools; shared retain retains the incumbent in all eight. Native retain equals native maximin in all eight, yet only two selected candidates improve both widths in assessment. Local improves both widths in zero pools; random in one. All six policies and fixed paired contrasts are published, including negative results.
 
 The result does **not** prove that the reciprocal edits are unreachable everywhere in the native rank distribution. Rare activation, inaccessible rank intervals, or no observable score change can only be separated by a dedicated exposure analysis. Prioritize an exact structural reachability or deliberately stratified rank-exposure audit, then estimate native exposure weights rather than treating unweighted targeted edits as population improvement. Preserve the checksum and existing frozen mappings; a new objective requires independently held-out evidence. No promotion, causal or human-memory claim follows.
+
+### Prospective mutation exposure diagnostic (Figure R62)
+
+The shared-rank null result motivates a direct count of stories containing changed grammar word ranks. The [protocol](mutation-exposure-protocol-v1.md) uses exact length-constrained accepting-path counts [79] and the existing weighted distinct-clause combinatorics to count full-language exposure by subtracting unaffected story capacity. These exact counts and conservative allocated-frame cardinality bounds are distinct from native probability. Trace 1,024 new native reference payloads and 128 previous shared-tag fixtures against all 127 locked edits; report structural support and observed activation separately. No selection or promotion, no iid inference from zero hits. See [source register](mutation-exposure-sources-2026-12-29.md). Results pending.
+
+![Figure R62. Mutation exposure audit design (schematic).](figures/glimmerfable-mutation-exposure-design.svg)
 
 ## Human delayed-recall study design sensitivity
 
