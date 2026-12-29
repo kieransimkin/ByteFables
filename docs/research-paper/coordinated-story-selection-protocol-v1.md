@@ -7,3 +7,7 @@ Each pool is gated before development; rejected candidates remain visible. Use 3
 ![Matched story-selection design](figures/glimmerfable-coordinated-story-selection-design.svg)
 
 Results pending.
+
+## Independent evidence gate
+
+Require an independently acquired aggregate report digest. The separate Python verifier reconstructs all candidate genomes from reciprocal edits, checks original identity, matched planned edge pairs, exact full-language exposure and capacity, recorded native qualification, all member and lock digests, and the 1,664 new fixture identities. Validate observation ranges, distance lattice, reference hashes, shared activation and development/assessment order. Recompute development-only choices including tie order, missing random anchor and strict incumbent retention; check each selected identity, duplicate choice and zero-delta retention. Recompute per-width means and five paired contrasts with binary64 left-to-right arithmetic to avoid changing floating-point ties. Explicitly distinguish arm observations from distinct assessed seed/strength/genome identities. No native, scoring, proposal RNG, prior fixture enumeration or finite corruption replay claimed. This is a verification gate, not a new outcome or policy.

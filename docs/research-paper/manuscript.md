@@ -1168,6 +1168,8 @@ The [protocol](coordinated-story-selection-protocol-v1.md) compares five policie
 
 ![Figure R67. Matched coordinated story-selection design (schematic).](figures/glimmerfable-coordinated-story-selection-design.svg)
 
+The independent evidence gate verifies exact genome reconstruction and matched exposure, both panel receipts, recorded observations, five development-only decisions, reference retention and paired outcomes from digest-pinned shards. It preserves missingness and distinguishes repeated arm observations from distinct assessed candidates. This is structural and recorded-arithmetic verification, not native scoring replay. Results pending.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
