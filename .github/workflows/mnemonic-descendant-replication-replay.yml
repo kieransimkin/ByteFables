@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/audit-descendant-front.mjs'
+      - 'experiments/mnemonic/verify-descendant-artifact.py'
       - 'experiments/mnemonic/summarize-descendant-replication.mjs'
       - 'experiments/mnemonic/descendant-experiment-config.mjs'
       - '.github/workflows/mnemonic-descendant-replication-replay.yml'
@@ -68,7 +69,19 @@ jobs:
       - name: Replay digest-pinned experiment
         env:
           REPORT_SHA: '${{ inputs.report_sha256 }}'
-        run: node experiments/mnemonic/audit-descendant-front.mjs frozen-input local-input qualification-input replay-results evolution-input "$REPORT_SHA" replication
+        run: |
+          python experiments/mnemonic/verify-descendant-artifact.py evolution-input replication "$REPORT_SHA" > preflight.json
+          node experiments/mnemonic/audit-descendant-front.mjs frozen-input local-input qualification-input replay-results evolution-input "$REPORT_SHA" replication
+      - name: Compare independent preflight with native replay
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path('preflight.json').read_text())
+          a = json.loads(Path('replay-results/audit.json').read_text())
+          assert all(a[k] == v for k, v in p.items()), 'Preflight/replay disagreement'
+          Path('replay-results/preflight.json').write_text(Path('preflight.json').read_text())
+          PY
       - run: node experiments/mnemonic/summarize-descendant-replication.mjs evolution-input replay-results/replication-summary.json
       - run: cmp evolution-input/replication-summary.json replay-results/replication-summary.json
       - uses: actions/upload-artifact@v4
