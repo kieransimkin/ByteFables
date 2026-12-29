@@ -20,9 +20,10 @@ import {createLocalPruner} from './local-semantic-pruning.mjs';
 import {decomposeMapping,aggregateMapping} from './encoding-stability.mjs';
 import {mappingObservations,mappingFitness} from './mapping-fitness.mjs';
 import {descendantSummary} from './descendant-summary.mjs';
+import {descendantConfig,verifyDescendantFixtureDisjointness} from './descendant-experiment-config.mjs';
 import {frontDiagnostics} from './stability-front-diagnostics.mjs';
-const [input,local,qualified,out,artifact,expectedReportSha]=process.argv.slice(2);
-assert.ok(input&&local&&qualified&&out&&artifact&&/^[a-f0-9]{64}$/.test(expectedReportSha??''),'Usage: audit-descendant-front.mjs FROZEN LOCAL QUALIFIED OUT ARTIFACT REPORT_SHA256');
+const [input,local,qualified,out,artifact,expectedReportSha,profile='initial']=process.argv.slice(2);
+assert.ok(input&&local&&qualified&&out&&artifact&&/^[a-f0-9]{64}$/.test(expectedReportSha??''),'Usage: audit-descendant-front.mjs FROZEN LOCAL QUALIFIED OUT ARTIFACT REPORT_SHA256 [initial|replication]');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const checked=(p,h)=>{const b=readFileSync(p);assert.equal(hash(b),h,'Pinned input mismatch: '+p);return b;};
 const ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/suffix-qualification-results-v1.json',import.meta.url)));
@@ -39,9 +40,8 @@ const semantic=validateSemanticEmbeddings(JSON.parse(checked(paths.embeddings,ol
 checked(paths.vocabulary,old.source.evidenceSha256.vocabulary);
 const {model}=trainQuality(JSON.parse(checked(new URL('./quality-labels-v0.json',import.meta.url),old.source.labelsSha256)));
 const localPruner=createLocalPruner(semantic),caps=old.source.caps;
-const config={seeds:[0x4d463b01,0x4d463b02,0x4d463b03,0x4d463b04],generations:3,selectionPerSize:32,holdoutPerSize:64,layouts:['suffix'],policies:['local-random','local-semantic'],objectives:['quality','quality-stability'],parentReference:true,descendantLimit:2};
-const fixtureSet=new Set();
-for(const seed of config.seeds)for(const split of ['selection','holdout'])for(const x of makePublicFixtures(seed,split,split==='selection'?config.selectionPerSize:config.holdoutPerSize,hash)){assert.ok(!fixtureSet.has(x));fixtureSet.add(x);}
+const config=descendantConfig(profile);
+assert.equal(verifyDescendantFixtureDisjointness(hash),2304);
 function isSubset(g,compact){
  // Preserve the entire executable program and resource topology. Only word
  // lists may rotate or shrink, and every retained word must be from its
@@ -162,19 +162,21 @@ for(const run of report.runs){
  }
  verified.push({seed:run.seed,lockSha256:lockSha256[run.seed],evaluations:cache.size,locked:arms});
 }
-assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),96);
+assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),config.seeds.length*config.policies.length*config.objectives.length*config.generations*2);
 const contrasts=descendantSummary(report.runs,config.policies,incumbent,config.descendantLimit);assert.deepEqual(contrasts,report.contrasts);
 const referenceRaw=readFileSync(join(artifact,incumbent+'.genome.json'));assert.equal(canonicalJSON(JSON.parse(referenceRaw)),canonicalJSON(suffix));genomeSha256[incumbent]=hash(referenceRaw);
 const audit={schema:'BFL-descendant-front-audit/1',reportSha256:hash(raw),lockSha256,genomeSha256,counts,slots,uniqueFinalists:unique.size,uniqueSeedEvaluations:uniqueEvaluations,uniqueHeldoutObservations:observationKeys.size,verified,contrasts,limitations:'Reproduces original finite gates and scoring using shared implementation; no new selection, human-memory or security inference.'};
-const measured=JSON.parse(readFileSync(new URL('../../docs/research-paper/descendant-front-results-v1.json',import.meta.url)));
-assert.equal(measured.source.reportSha256,audit.reportSha256);assert.deepEqual(audit.lockSha256,measured.lockSha256);
-assert.deepEqual({...counts,slots,uniqueFinalists:unique.size,uniqueSeedEvaluations:uniqueEvaluations,uniqueHeldoutObservations:observationKeys.size},measured.counts);
-const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-12);
-for(const p of measured.policies)for(const row of p.widths){
- const v=contrasts[p.id][row.bits/8];assert.equal(v.commonNonemptySeeds,4);
- for(const [i,k] of ['control','treatment'].entries()){assert.equal(v[k].slots,8);assert.equal(v[k].fullSeeds,4);assert.equal(v[k].changedFraction,1);close(v[k].distance,row.distance[i]);close(v[k].worstWidthTransfer,p.transfer[i]);}
- for(const [i,pair] of v.pairs.entries())close(pair.distanceDelta,row.paired[i]);
- for(const [i,k] of measured.columns.entries())close(v.qualityDelta[k],row.qualityDelta[i]);
+if(profile==='initial'){
+ const measured=JSON.parse(readFileSync(new URL('../../docs/research-paper/descendant-front-results-v1.json',import.meta.url)));
+ assert.equal(measured.source.reportSha256,audit.reportSha256);assert.deepEqual(audit.lockSha256,measured.lockSha256);
+ assert.deepEqual({...counts,slots,uniqueFinalists:unique.size,uniqueSeedEvaluations:uniqueEvaluations,uniqueHeldoutObservations:observationKeys.size},measured.counts);
+ const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-12);
+ for(const p of measured.policies)for(const row of p.widths){
+  const v=contrasts[p.id][row.bits/8];assert.equal(v.commonNonemptySeeds,4);
+  for(const [i,k] of ['control','treatment'].entries()){assert.equal(v[k].slots,8);assert.equal(v[k].fullSeeds,4);assert.equal(v[k].changedFraction,1);close(v[k].distance,row.distance[i]);close(v[k].worstWidthTransfer,p.transfer[i]);}
+  for(const [i,pair] of v.pairs.entries())close(pair.distanceDelta,row.paired[i]);
+  for(const [i,k] of measured.columns.entries())close(v.qualityDelta[k],row.qualityDelta[i]);
+ }
 }
 mkdirSync(out,{recursive:true});writeFileSync(join(out,'audit.json'),JSON.stringify(audit,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({counts,slots,uniqueFinalists:unique.size,contrasts},null,2));
