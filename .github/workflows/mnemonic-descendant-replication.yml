@@ -1,0 +1,53 @@
+name: GlimmerFable descendant-front replication
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/pilot-descendant-front.mjs'
+      - 'experiments/mnemonic/descendant-experiment-config.mjs'
+      - 'experiments/mnemonic/descendant-front.mjs'
+      - 'experiments/mnemonic/descendant-summary.mjs'
+      - 'experiments/mnemonic/descendant-replication-effects.mjs'
+      - 'experiments/mnemonic/summarize-descendant-replication.mjs'
+      - 'tests/mnemonic-descendant-experiment-config.test.mjs'
+      - 'tests/mnemonic-descendant-replication-effects.test.mjs'
+      - '.github/workflows/mnemonic-descendant-replication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: local-input
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          path: qualification-input
+          run-id: '52231182686'
+          github-token: '${{ github.token }}'
+      - run: node --test tests/mnemonic-descendant-front.test.mjs tests/mnemonic-descendant-summary.test.mjs tests/mnemonic-mapping-fitness.test.mjs tests/mnemonic-descendant-experiment-config.test.mjs tests/mnemonic-descendant-replication-effects.test.mjs
+      - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - run: node experiments/mnemonic/pilot-descendant-front.mjs frozen-input local-input qualification-input evolution-results replication
+      - run: node experiments/mnemonic/summarize-descendant-replication.mjs evolution-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-descendant-replication
+          path: evolution-results/
+          if-no-files-found: error
