@@ -1,0 +1,86 @@
+name: GlimmerFable one-step operator replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/verify-one-step-artifact.mjs'
+      - 'experiments/mnemonic/verify-operator-mapping.mjs'
+      - 'tests/mnemonic-verify-operator-mapping.test.mjs'
+      - '.github/workflows/mnemonic-one-step-replay.yml'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed one-step operator workflow run ID
+        required: true
+        default: '52416203695'
+      report_sha256:
+        description: Independently verified report.json SHA-256
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/verify-one-step-artifact.mjs
+      - run: node --test tests/mnemonic-verify-operator-mapping.test.mjs tests/mnemonic-one-step-operators.test.mjs
+  replay:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: local-input
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          path: qualification-input
+          run-id: '52231182686'
+          github-token: '${{ github.token }}'
+      - run: node --test tests/mnemonic-one-step-operators.test.mjs tests/mnemonic-mapping-fitness.test.mjs tests/mnemonic-descendant-replication-effects.test.mjs
+      - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-one-step-operators
+          run-id: '${{ inputs.run_id }}'
+          github-token: '${{ github.token }}'
+          path: source-results
+      - name: Verify original artifact
+        env:
+          REPORT_SHA: '${{ inputs.report_sha256 }}'
+        run: node experiments/mnemonic/verify-one-step-artifact.mjs source-results "$REPORT_SHA" original-preflight.json
+      - run: node experiments/mnemonic/pilot-one-step-operators.mjs frozen-input local-input qualification-input operator-results
+      - name: Require exact deterministic reproduction
+        env:
+          REPORT_SHA: '${{ inputs.report_sha256 }}'
+        run: |
+          node experiments/mnemonic/verify-one-step-artifact.mjs operator-results "$REPORT_SHA" reproduced-preflight.json
+          cmp original-preflight.json reproduced-preflight.json
+          diff -qr source-results operator-results
+          mkdir replay-evidence
+          cp original-preflight.json replay-evidence/preflight.json
+          cp reproduced-preflight.json replay-evidence/reproduced-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-one-step-replay
+          path: replay-evidence/
+          if-no-files-found: error
