@@ -1086,6 +1086,14 @@ The completed full-pool independent audit (run 52493362795) and chart checks pas
 
 ![Figure R57. Cross-scoring design, schematic not measured results.](figures/glimmerfable-semantic-context-design.svg)
 
+### Completed semantic context decomposition (Figure R58)
+
+The [context assessment](https://github.com/kieransimkin/ByteFables/actions/runs/52509493722) completed successfully across eight shards. The [publication ledger](semantic-context-results-v1.json) pins the downloaded archive and report digests. Independent NumPy verification checked the original archive receipt, historical report and eight lock digests, new fixture and shard digests, all 127 identities, all 8,128 observations, score ranges and order, matched reference scores, per-candidate and group arithmetic and correlations. All 8,128 pairs have common support; every encoded story changes wording relative to reference. For both texts in every pair, all eight recorded semantic score fields are exactly equal across the two grammars (RR=RC and CR=CC). The newly pinned Python CI audit will repeat the arithmetic and publication checks; no native scoring replay is claimed.
+
+![Figure R58. Measured text and grammar attribution and local-score correlations.](figures/glimmerfable-semantic-context-results.svg)
+
+**Figure R58.** At 256/264 bits, mean native semantic deltas are +0.1076/+0.1164 percentage points, and mean absolute native changes are 1.5613/1.6296 points. Text effects equal native effects exactly; grammar effects and interactions are zero, with no cross-parse rejection. Local-to-native and local-to-text correlations are +0.1110/−0.1778, while local-to-grammar correlation is undefined because the grammar effect is constant. Coherence proxy changes average +0.1923/+0.1098 points. These results reject an observed grammar-score contribution for this finite set of stories, not grammar dependence in general. They leave remapping and noisy local-to-whole-story transfer as outstanding issues. The next step is to distinguish effects of word substitutions from the changes in story distribution induced by encoding the same payload under different codebooks. Any new fitness objective must be specified before testing on independent fixtures; no causal, human-memory, or promotion claim follows.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
