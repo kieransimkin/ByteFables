@@ -18,9 +18,10 @@ export function createSemanticDistinctivenessScorer(genome,evidence){
   for(let i=0;i<64;i++)dot+=a[i]*b[i];
   return Math.max(0,Math.min(1,dot));
  }
+ let edgeId=0;
  const graphs=genome.resources.sentences.map(({graph})=>({
   start:graph.start,nodes:new Map(Object.entries(graph.nodes).map(([id,n])=>[id,{
-   accept:n.accept,edges:n.edges.map(e=>({to:e.to,words:[...e.words]})),
+   accept:n.accept,edges:n.edges.map(e=>({id:edgeId++,to:e.to,words:[...e.words]})),
    next:new Map(n.edges.flatMap(e=>e.words.map(w=>[w,e.to])))
   }]))
  }));
@@ -28,26 +29,65 @@ export function createSemanticDistinctivenessScorer(genome,evidence){
   for(const w of ws){state=g.nodes.get(state)?.next.get(w);if(state===undefined)return undefined;}
   return state;
  }
- function accepts(g,words){
-  const end=walk(g,g.start,words);
-  return end!==undefined&&g.nodes.get(end).accept;
+ // Resolve each accepted graph's original path once per clause.
+ function acceptedPaths(words){
+  const paths=[];
+  for(const g of graphs){
+   let state=g.start;const nodes=[];
+   for(const w of words){
+    const node=g.nodes.get(state);if(!node){state=undefined;break;}
+    nodes.push(node);state=node.next.get(w);if(state===undefined)break;
+   }
+   if(state!==undefined&&g.nodes.get(state).accept)paths.push({g,nodes});
+  }
+  return paths;
  }
- // The full original and substituted clause must be accepted by the same
- // graph. This is a clause-language overapproximation, not proof of a
- // reachable whole-story frame. Never compare an arbitrary dictionary word.
+ // The cache is scoped to this immutable grammar/evidence scorer. Context
+ // identity is the ordered list of edges accepting the substituted suffix.
+ // Bound both context count and vocabulary references; evict oldest entries.
+ const MAX_CONTEXTS=256,MAX_WORD_REFERENCES=262144;
+ const contexts=new Map();let cachedWords=0;
+ function context(paths,words,index){
+  const edges=[],suffix=words.slice(index+1);
+  for(const {g,nodes} of paths)for(const edge of nodes[index].edges){
+   const after=walk(g,edge.to,suffix);
+   if(after!==undefined&&g.nodes.get(after).accept)edges.push(edge);
+  }
+  const key=edges.map(e=>e.id).join(',');
+  if(contexts.has(key))return contexts.get(key);
+  const members=new Set();
+  for(const edge of edges)for(const w of edge.words)members.add(w);
+  const ctx={members,known:[...members].map(vector).filter(v=>v!==null),maxByWord:new Map()};
+  if(members.size<=MAX_WORD_REFERENCES){
+   while(contexts.size>=MAX_CONTEXTS||cachedWords+members.size>MAX_WORD_REFERENCES){
+    const oldest=contexts.keys().next().value;
+    cachedWords-=contexts.get(oldest).members.size;contexts.delete(oldest);
+   }
+   contexts.set(key,ctx);cachedWords+=members.size;
+  }
+  return ctx;
+ }
+ // The original and substituted clause must be accepted by the same graph.
+ // Public callers receive a fresh set, never a mutable cached collection.
  function alternatives(words,index){
   if(!Array.isArray(words)||!Number.isInteger(index)||index<0||index>=words.length)throw Error('Invalid slot');
-  const out=new Set();
-  for(const g of graphs){
-   if(!accepts(g,words))continue;
-   const before=walk(g,g.start,words.slice(0,index));
-   for(const edge of g.nodes.get(before).edges){
-    const after=walk(g,edge.to,words.slice(index+1));
-    if(after===undefined||!g.nodes.get(after).accept)continue;
-    for(const w of edge.words)if(w!==words[index])out.add(w);
+  const ctx=context(acceptedPaths(words),words,index),out=new Set(ctx.members);
+  out.delete(words[index]);return out;
+ }
+ function slot(ctx,w){
+  const included=ctx.members.has(w),v=vector(w);
+  const count=ctx.members.size-Number(included),known=ctx.known.length-Number(included&&v!==null);
+  let max=0;
+  if(v){
+   if(ctx.maxByWord.has(w))max=ctx.maxByWord.get(w);
+   else{
+    for(const u of ctx.known)if(u!==v)max=Math.max(max,cosine(v,u));
+    // Only cache members, so each context's risk entries are bounded by
+    // the same vocabulary reference budget as its member set.
+    if(included)ctx.maxByWord.set(w,max);
    }
   }
-  return out;
+  return {count,known,max,v};
  }
  function score(text){
   const clauses=text.split('.').map(s=>s.toLowerCase().match(/[a-z]+/g)??[]).filter(w=>w.length);
@@ -55,27 +95,22 @@ export function createSemanticDistinctivenessScorer(genome,evidence){
   if(!n||n>1024)throw Error('Invalid semantic distinctiveness story size');
   let score=0,covered=0,complete=0,nearest=0,knownNearest=0,confusable=0,alternativesTotal=0,alternativesKnown=0,fixed=0,unparsed=0;
   for(const words of clauses){
-   if(!graphs.some(g=>accepts(g,words))){
+   const paths=acceptedPaths(words);
+   if(!paths.length){
     unparsed+=words.length;continue;
    }
    for(let i=0;i<words.length;i++){
-    const w=words[i],alts=alternatives(words,i);
-    alternativesTotal+=alts.size;
-    let known=0,max=0;
-    const v=vector(w);
-    for(const a of alts){
-     const u=vector(a);
-     if(u){known++;if(v)max=Math.max(max,cosine(v,u));}
-    }
+    const {count,known,max,v}=slot(context(paths,words,i),words[i]);
+    alternativesTotal+=count;
     alternativesKnown+=known;
-    if(!alts.size)fixed++;
+    if(!count)fixed++;
     if(!v)continue;
     covered++;
-    if(known===alts.size)complete++;
+    if(known===count)complete++;
     if(known){nearest+=max;knownNearest++;if(max>=.8)confusable++;}
     // Conservative coverage discount; fixed slots are reported explicitly
     // because this proxy can favor reduced lexical capacity.
-    const coverage=alts.size?known/alts.size:1;
+    const coverage=count?known/count:1;
     score+=coverage*(1-max);
    }
   }
