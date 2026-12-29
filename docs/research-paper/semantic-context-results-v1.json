@@ -1,0 +1,70 @@
+{
+  "schema": "BFL-semantic-context-publication/1",
+  "source": {
+    "runId": 52509493722,
+    "artifactId": 18140897392,
+    "archiveSha256": "817169025974ffe70bd31f0361fc0488b822258ae30f22d6cb7a6cce8faa34ab",
+    "reportSha256": "d9a06e50cbc857655d770f2317104168cdabd5ea0fcaf403377991cfce7e52dc",
+    "originalRunId": 52478918256,
+    "originalArtifactId": 18126878736,
+    "originalReportSha256": "b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1"
+  },
+  "counts": {
+    "candidates": 127,
+    "uniqueFixtures": 64,
+    "candidateStoryPairs": 8128
+  },
+  "fixtureSha256": {
+    "context-a": "e65d8cf6db6398321284fb8c8a216ca93870de41a3ae154c730bfcf8dbbd2d57",
+    "context-b": "65c0fbfc29be0835cdb31c45458260976cd6fded9f689720ee2310abd1c90c24"
+  },
+  "byWidth": {
+    "32": {
+      "candidates": 127,
+      "candidatesWithCommonSupport": 127,
+      "n": 4064,
+      "commonSupport": 4064,
+      "sameText": 0,
+      "referenceTextRejectedByCandidate": 0,
+      "candidateTextRejectedByReference": 0,
+      "nativeDelta": 0.0010758798575807279,
+      "coherenceDelta": 0.0019231538771844897,
+      "meanAbsoluteNativeDelta": 0.015612829789749892,
+      "commonNativeDelta": 0.0010758798575807279,
+      "textEffect": 0.0010758798575807279,
+      "grammarEffect": 0,
+      "interaction": 0,
+      "meanAbsoluteTextEffect": 0.015612829789749892,
+      "meanAbsoluteGrammarEffect": 0,
+      "localNativeCorrelation": 0.11099772283611015,
+      "localTextEffectCorrelation": 0.11099772283611015,
+      "localGrammarEffectCorrelation": null
+    },
+    "33": {
+      "candidates": 127,
+      "candidatesWithCommonSupport": 127,
+      "n": 4064,
+      "commonSupport": 4064,
+      "sameText": 0,
+      "referenceTextRejectedByCandidate": 0,
+      "candidateTextRejectedByReference": 0,
+      "nativeDelta": 0.0011637457920121482,
+      "coherenceDelta": 0.00109755090056054,
+      "meanAbsoluteNativeDelta": 0.01629555488944841,
+      "commonNativeDelta": 0.0011637457920121482,
+      "textEffect": 0.0011637457920121482,
+      "grammarEffect": 0,
+      "interaction": 0,
+      "meanAbsoluteTextEffect": 0.01629555488944841,
+      "meanAbsoluteGrammarEffect": 0,
+      "localNativeCorrelation": -0.177787029938854,
+      "localTextEffectCorrelation": -0.177787029938854,
+      "localGrammarEffectCorrelation": null
+    }
+  },
+  "exactCrossScoreEquality": {
+    "pairs": 8128,
+    "allEightFieldsEqualForBothTexts": 8128
+  },
+  "limitations": "Fixed candidate pool and common synthetic fixtures. Equality observed on these stories only; does not establish scorer invariance generally, causal effects, or human memorability."
+}

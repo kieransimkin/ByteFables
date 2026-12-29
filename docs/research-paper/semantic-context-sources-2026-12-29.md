@@ -13,3 +13,7 @@ Internal evidence inspected: semantic-distinctiveness.mjs, semantic-exchange.mjs
 ### Independent verification implementation
 
 Inspected the exact `semantic-context-decomposition.mjs`, `aggregate-semantic-context.mjs`, `audit-full-pool-transfer.py`, and protocol at commit d56250ad76d1866fe5fc547466585054d52931af. Reused the established Python receipt and correlation helpers only; cross-score attribution and aggregate arithmetic independently implemented. No new external search or research claim for this verification-only update; prior [75–77] register remains applicable. Initial experiment run 52509493722 queued; tests and evidence audit pending.
+
+### Completed assessment evidence review
+
+Downloaded artifact 18140897392 (run 52509493722) and checked ZIP SHA-256 against GitHub metadata, report SHA-256 d9a06e50cbc857655d770f2317104168cdabd5ea0fcaf403377991cfce7e52dc, original archive and report receipt, all eight original lock and new shard digests, fresh fixture digests, score order/ranges, matched reference, all candidate-level and group arithmetic and correlations independently with NumPy. Additionally checked exact equality of all eight recorded score fields for RR/RC and CR/CC in every pair. No new external sources consulted; this publishes the existing protocol, not a new research method. Dedicated Python CI checks pending.

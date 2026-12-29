@@ -2,6 +2,8 @@ name: GlimmerFable semantic context independent audit
 on:
   pull_request:
     paths:
+      - 'docs/research-paper/semantic-context-results-v1.json'
+      - 'experiments/mnemonic/verify-semantic-context-publication.py'
       - 'experiments/mnemonic/audit-semantic-context.py'
       - 'experiments/mnemonic/audit-full-pool-transfer.py'
       - 'tests/test_semantic_context_audit.py'
@@ -11,9 +13,11 @@ on:
       source_run_id:
         description: Completed semantic context run
         required: true
+        default: '52509493722'
       report_sha256:
         description: Independently obtained report SHA-256
         required: true
+        default: 'd9a06e50cbc857655d770f2317104168cdabd5ea0fcaf403377991cfce7e52dc'
 permissions:
   contents: read
   actions: read
@@ -27,7 +31,6 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_semantic_context_audit.py
   audit:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -45,13 +48,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-semantic-context
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || ''52509493722'' }}'
           github-token: '${{ github.token }}'
           path: assessment
       - name: Audit raw cross-scores independently
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''d9a06e50cbc857655d770f2317104168cdabd5ea0fcaf403377991cfce7e52dc'' }}'
         run: python experiments/mnemonic/audit-semantic-context.py source assessment "$REPORT_SHA" audit.json
+      - run: python experiments/mnemonic/verify-semantic-context-publication.py assessment audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: glimmerfable-semantic-context-independent-audit
