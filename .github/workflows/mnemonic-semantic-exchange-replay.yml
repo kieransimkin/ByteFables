@@ -1,0 +1,74 @@
+name: GlimmerFable semantic exchange replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/verify-semantic-exchange-artifact.mjs'
+      - '.github/workflows/mnemonic-semantic-exchange-replay.yml'
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Completed semantic exchange run
+        required: true
+        default: '52436638616'
+      source_report_sha256:
+        description: Independently verified source report SHA-256
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/verify-semantic-exchange-artifact.mjs
+      - run: node --test tests/mnemonic-semantic-exchange.test.mjs tests/mnemonic-native-allocation-config.test.mjs
+  replay:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: block-input
+      - run: node experiments/mnemonic/verify-payload-block-qualification-ledger.mjs block-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-semantic-exchange
+          run-id: '${{ inputs.source_run_id }}'
+          github-token: '${{ github.token }}'
+          path: source-results
+      - name: Verify and reproduce the locked exchange panel
+        env:
+          REPORT_SHA: '${{ inputs.source_report_sha256 }}'
+        run: |
+          node experiments/mnemonic/verify-semantic-exchange-artifact.mjs source-results "$REPORT_SHA" local-input original-preflight.json
+          node experiments/mnemonic/pilot-semantic-exchange.mjs local-input block-input exchange-results
+          node experiments/mnemonic/verify-semantic-exchange-artifact.mjs exchange-results "$REPORT_SHA" local-input reproduced-preflight.json
+          cmp original-preflight.json reproduced-preflight.json
+          diff -qr source-results exchange-results
+          mkdir replay-evidence
+          cp original-preflight.json replay-evidence/preflight.json
+          cp reproduced-preflight.json replay-evidence/reproduced-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-semantic-exchange-replay
+          path: replay-evidence/
+          if-no-files-found: error
