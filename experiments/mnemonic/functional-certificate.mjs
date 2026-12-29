@@ -5,6 +5,7 @@ import { compileGenome, SIZES } from './functional-genome.mjs';
 import { makeSeed, MAPPINGS } from './functional-seeds.mjs';
 import { founderCatalogue,makeExactLengthProgram,makeFullRadixProgram,makeDistinctProgram,makeMixedDistinctProgram,makeThemedSubsetProgram } from './functional-founders.mjs';
 import { fallingFactorial } from './distinct-permutation.mjs';
+import { NATIVE_BLOCK_MODES,makePayloadBlockProgram } from './payload-block-candidate.mjs';
 import { BAND_VARIANTS,makeBandProgram } from './prefix-bands.mjs';
 const programKey=p=>canonicalJSON(p);
 const unproved=reason=>({status:'unproved',reason});
@@ -67,6 +68,7 @@ function resourcePattern(program,key){
    for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix']){
     if(programKey(makeMixedDistinctProgram({wordSchedule,shortWords,longWords,multiplier,placement}))===key)return {family:'mixed-distinct',checkBytes:4,shortWords,longWords};
    }
+   for(const mode of NATIVE_BLOCK_MODES)if(programKey(makePayloadBlockProgram({wordSchedule,shortWords,longWords,mode}))===key)return {family:'mixed-distinct',checkBytes:4,shortWords,longWords,rankAllocation:mode};
    return null;
   }
   if(has('wordsFor')&&has('unmapRank')){
@@ -156,9 +158,16 @@ export function verifyConstruction(genome){
     const maxChars=Math.ceil(W*Math.max(left.maxChars/a,right.maxChars/b));
     if(W<1||W>1024||used.has(words)||c.run('sizeFor',[words]).value!==BigInt(size)||capacity!==c.run('mixCapacity',[words]).value||
      capacity<limit||!safe({maxChars},(capacity+limit)**2n))return unproved('Mixed distinct capacity or resource bound failed');
+    if(pattern.rankAllocation){
+     const Q=1n<<32n,P=limit/Q,B=capacity/Q;
+     if(B<P)return unproved('Insufficient complete tag blocks');
+     // The fully matched AST implements either identity or floor(pB/P)Q+t;
+     // the latter is injective since B>=P, and remapping the recovered
+     // frame rejects all unused blocks. Same conservative bound as spread.
+    }
     used.add(words);rows.push({size,maxWords:W,capacity:capacity.toString(),frameCount:limit.toString()});
    }
-   return verified(pattern,pattern.family==='themed-subset'?'mixed-width-canonical-subset+spread':'mixed-width-distinct-permutation+spread',{shortWords:a,longWords:b,shortRadix:A.toString(),longRadix:B.toString(),sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
+   return verified(pattern,pattern.family==='themed-subset'?'mixed-width-canonical-subset+spread':pattern.rankAllocation?'mixed-width-distinct-permutation+'+pattern.rankAllocation:'mixed-width-distinct-permutation+spread',{shortWords:a,longWords:b,shortRadix:A.toString(),longRadix:B.toString(),sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
   }
   if(pattern.family==='exact-length'){
    const rows=[],used=new Set();
