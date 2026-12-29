@@ -1102,6 +1102,12 @@ Figure R58 suggests investigating payload-to-story remapping rather than further
 
 ![Figure R59. Shared-rank design, schematic not data.](figures/glimmerfable-shared-rank-design.svg)
 
+### Prospective shared-rank selection comparison (Figure R60)
+
+Before the shared-rank assessment became available, six policies were fixed for a secondary offline comparison: pseudorandom anchor, local gain, native/shared maximin, and native/shared retain-reference. The [protocol](shared-rank-selection-protocol-v1.md) locks strictly development-only choices per seed before evaluating native assessment scores and mapping distances, preserving all 48 policy opportunities, paired contrasts, ties and retention. This distinguishes useful selection from variance reduction alone [69,78]. The source artifact contains both splits; algorithmic separation is not physical blinding. No automatic promotion or human-memory inference. See [source register](shared-rank-selection-sources-2026-12-29.md). Results pending.
+
+![Figure R60. Fixed selection comparison design, schematic not data.](figures/glimmerfable-shared-rank-selection-design.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
