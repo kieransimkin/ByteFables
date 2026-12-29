@@ -9,3 +9,7 @@ At 0a6eb645e431e95dce7210a92aacc61febadd945 the original coordinated experiment 
 ### Independent audit implementation
 
 At 2985d87a4b62385f4c606915b113f324836855c7, original run 52635877598 was in progress at its assessment step; new run 52636492534 and planning audit 52636492854 were queued. Inspected exact runner, operator, planning ledger, protocol and existing independent mutation-exposure publication verifier. Added a separate Python reconstruction and integer-count audit with synthetic tests and a digest-pinned manual workflow. No completed assessment inspected or new empirical claim. No new external literature needed for this verification-only change. CI and artifact audit pending.
+
+### Prospective activation accounting
+
+At ff3894c9e7d599960b3af40f47d9e67be7f03679, original coordinated assessment 52635877598 and optimized assessment 52636492534 were in progress; planning audit 52636492854 succeeded. No completed assessment or partial outcome was used. Inspected exact runner, independent auditor, planning ledger and protocol. Added descriptive conditional accounting of recorded score differences by changed/unchanged text, and paired activation strata; this is an algebraic partition of existing recorded outcomes, not a new scientific claim or algorithm for candidate selection. No new external source required. Existing [78–80] and R58/R61/R63 motivate the analysis. New tests and artifact audit pending.

@@ -1150,6 +1150,8 @@ Before assessment results were available, an independent Python calculation enum
 
 ![Figure R65. Exact planned top-eight exposure ranges, not observed native effects.](figures/glimmerfable-coordinated-exchange-planning.svg)
 
+The secondary [activation-accounting protocol](coordinated-exchange-protocol-v1.md#prospective-activation-accounting-secondary-descriptive-diagnostic), fixed before completed assessment, partitions shared-rank score differences by exact changed-position activation. Report changed/unchanged counts, conditional means, nonzero counts and contributions to the overall mean, and paired random/semantic contrasts split into four mutually exclusive activation strata. Unchanged-text score differences isolate a same-text grammar-context effect; changed-text differences can combine both mechanisms. Native text changes are reported separately, and exact uniform full-language exposure is only a planning comparison. No causal attribution or new selection rule follows. Results pending.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
