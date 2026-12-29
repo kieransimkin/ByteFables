@@ -981,6 +981,22 @@ Before inspecting the initial native allocation outcomes, the [replication proto
 
 A separate [long-width stability panel](../specs/mnemonic-matched-fitness-v1.md#independent-long-width-native-stability-panel) predeclares eight fresh seeds, 48 matched mutation opportunities and 384 domain-separated public fixtures at 2,048/2,112 bits. It compares the same three qualified native allocations and both rank operators, preserving the 163/168-word ceilings and full checksum. All qualified candidate outputs must recover exactly, and remapping is measured relative to the corresponding native reference. This evaluates whether short-width stability patterns extend to longer payloads without extrapolating the short-width synthetic quality metrics. Results pending CI; no selection, pooling or promotion.
 
+### Completed initial native allocation comparison
+
+The [initial native panel](https://github.com/kieransimkin/ByteFables/actions/runs/52429928582) passed. The [results ledger](native-allocation-results-v1.json) pins artifact 18106204222. Independent Python verification checked archive and report digests, 104 members, all 87 canonical genome files, 96 regenerated proposals, 16 locks, all 11,584 public fixture identities, recorded finite gates, stored quality arithmetic and 10,752 distinct assessment observations. All 96 opportunities qualified; four seeds per allocation shared the same rotation/transposition candidate, giving 84 distinct seed/genome assessments. All assessed encodings change.
+
+![Figure R49. Native allocation stability at 256 and 264 bits.](figures/glimmerfable-native-allocation-initial.svg)
+
+**Figure R49.** At 256/264 bits, rotation native distances are 17.17%/16.61% (native spread), 17.00%/13.53% (direct), and 17.01%/12.55% (block spread); transposition distances are 17.06%/16.53%, 16.89%/13.48%, and 16.91%/12.46%. At 264 bits both alternatives improve every matched seed versus native spread, and block spread improves every seed versus direct. Block spread's paired reductions versus native spread are 4.065/4.069 percentage points for rotation/transposition at 264 bits; 256-bit reductions are only 0.157/0.149 points. Absolute 264-bit candidate phonetic distinctiveness for block spread minus direct is −0.464/−0.415 percentage points, semantic distinctiveness −0.686/−0.698 points, and coherence −0.062/−0.040 points. Direct therefore trades its smaller stability gain for higher mean absolute quality proxies at this width. These synthetic metrics are not human memorability. Independent short-width replication is still pending.
+
+### Completed long-width stability panel
+
+The [long-width panel](https://github.com/kieransimkin/ByteFables/actions/runs/52431867372) passed. The same ledger pins artifact 18108720501. Independent Python verification checked both archive and report digests, 60 members, 51 canonical genome files, all 48 regenerated proposals and eight locks, all 460 joint fixture identities, recorded finite gates, and 1,536 distinct assessment observations and pair summaries. All 48 opportunities qualified and all assessed encodings changed.
+
+![Figure R50. Native allocation stability at 2,048 and 2,112 bits.](figures/glimmerfable-native-allocation-long.svg)
+
+**Figure R50.** At 2,048/2,112 bits, rotation distances are 3.20%/2.67% (native spread), 3.00%/2.80% (direct), and 3.13%/2.41% (block spread); transposition distances are 2.45%/2.11%, 2.37%/2.08%, and 2.39%/1.80%. Block spread improves all eight matched seeds at 2,112 bits versus both alternatives and six of eight at 2,048 bits versus native spread, with two ties for each operator. The 2,112-bit absolute paired improvement versus native spread is 0.256/0.307 percentage points. No long-width quality metric is extrapolated. The two completed panels have pinned full deterministic replay and descriptive leave-one-seed-out sensitivity checks, pending CI. No candidate is promoted.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

@@ -1,0 +1,348 @@
+{
+  "schema": "BFL-native-allocation-results/1",
+  "modes": [
+    "native-spread",
+    "direct",
+    "payload-block-spread"
+  ],
+  "operators": [
+    "rotation",
+    "transposition"
+  ],
+  "goals": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness"
+  ],
+  "panels": [
+    {
+      "profile": "initial",
+      "source": {
+        "runId": 52429928582,
+        "artifactId": 18106204222,
+        "archiveSha256": "64d186bc94779d6be0c9291f40bb20c5295aee6961f4c2d870218d03f5cbbc94",
+        "reportSha256": "da244dc0acd89e518281215f3b3674c956dd058995ca0e3f85234aa2a041560e"
+      },
+      "counts": {
+        "qualified": 96,
+        "rejected": 0,
+        "no-op": 0,
+        "uniqueGenomeFiles": 87,
+        "uniqueQualifiedGenomes": 84,
+        "uniqueSeedAssessments": 84,
+        "uniqueAssessmentObservations": 10752,
+        "changedObservations": 10752
+      },
+      "widths": [
+        32,
+        33
+      ],
+      "seeds": 16,
+      "distances": [
+        [
+          [
+            0.17166270380434795,
+            0.16613769531249994
+          ],
+          [
+            0.17055876358695662,
+            0.16532389322916663
+          ]
+        ],
+        [
+          [
+            0.17000679347826095,
+            0.13525390625000003
+          ],
+          [
+            0.16886039402173925,
+            0.13476562500000003
+          ]
+        ],
+        [
+          [
+            0.17009171195652184,
+            0.12548828125
+          ],
+          [
+            0.1690726902173914,
+            0.1246337890625
+          ]
+        ]
+      ],
+      "baselineQuality": [
+        [
+          [
+            0.6526774835480315,
+            0.9270125679347827,
+            0.32771722571686857
+          ],
+          [
+            0.6495831296819892,
+            0.9274495442708333,
+            0.30737688608618
+          ]
+        ],
+        [
+          [
+            0.6524025715783915,
+            0.9344004755434786,
+            0.32880835219080273
+          ],
+          [
+            0.6503423606680381,
+            0.9331868489583335,
+            0.31490717412513763
+          ]
+        ],
+        [
+          [
+            0.6523428602975846,
+            0.9263332201086958,
+            0.32841835667028496
+          ],
+          [
+            0.6492007867136083,
+            0.9280598958333333,
+            0.3082479913718217
+          ]
+        ]
+      ],
+      "contrasts": [
+        {
+          "comparison": "direct-minus-native-spread",
+          "directions": [
+            [
+              [
+                12,
+                0,
+                4
+              ],
+              [
+                16,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                14,
+                0,
+                2
+              ],
+              [
+                16,
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "comparison": "payload-block-spread-minus-native-spread",
+          "directions": [
+            [
+              [
+                11,
+                3,
+                2
+              ],
+              [
+                16,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                11,
+                2,
+                3
+              ],
+              [
+                16,
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "comparison": "payload-block-spread-minus-direct",
+          "directions": [
+            [
+              [
+                8,
+                0,
+                8
+              ],
+              [
+                16,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                8,
+                1,
+                7
+              ],
+              [
+                16,
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "long",
+      "source": {
+        "runId": 52431867372,
+        "artifactId": 18108720501,
+        "archiveSha256": "db5ad74c844fcf05de9d0ea09660d5cb7259d5f6cb9a7f4d0260471a97f133b9",
+        "reportSha256": "b6d3c6169ca7374c4e08763372f00c21965906ce353a1b7141803dea1264ca70"
+      },
+      "counts": {
+        "qualified": 48,
+        "rejected": 0,
+        "no-op": 0,
+        "uniqueGenomeFiles": 51,
+        "uniqueQualifiedGenomes": 48,
+        "uniqueSeedAssessments": 48,
+        "uniqueAssessmentObservations": 1536,
+        "changedObservations": 1536
+      },
+      "widths": [
+        256,
+        264
+      ],
+      "seeds": 8,
+      "distances": [
+        [
+          [
+            0.03196894171779142,
+            0.02669270833333333
+          ],
+          [
+            0.024539877300613508,
+            0.021065848214285716
+          ]
+        ],
+        [
+          [
+            0.03000383435582823,
+            0.027994791666666664
+          ],
+          [
+            0.02372507668711657,
+            0.02083333333333333
+          ]
+        ],
+        [
+          [
+            0.03134585889570553,
+            0.024135044642857137
+          ],
+          [
+            0.02391679447852761,
+            0.01799665178571428
+          ]
+        ]
+      ],
+      "contrasts": [
+        {
+          "comparison": "direct-minus-native-spread",
+          "directions": [
+            [
+              [
+                7,
+                1,
+                0
+              ],
+              [
+                3,
+                1,
+                4
+              ]
+            ],
+            [
+              [
+                6,
+                1,
+                1
+              ],
+              [
+                4,
+                1,
+                3
+              ]
+            ]
+          ]
+        },
+        {
+          "comparison": "payload-block-spread-minus-native-spread",
+          "directions": [
+            [
+              [
+                6,
+                2,
+                0
+              ],
+              [
+                8,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                6,
+                2,
+                0
+              ],
+              [
+                8,
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "comparison": "payload-block-spread-minus-direct",
+          "directions": [
+            [
+              [
+                3,
+                0,
+                5
+              ],
+              [
+                8,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                3,
+                1,
+                4
+              ],
+              [
+                8,
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "Separate descriptive cohorts; all observed encodings change. Quality proxies only at short widths. No compatibility, universal security or promotion claim; independent short-width replication pending."
+}

@@ -2,6 +2,10 @@ name: GlimmerFable native long-width replay
 on:
   pull_request:
     paths:
+      - 'experiments/mnemonic/native-allocation-sensitivity.mjs'
+      - 'experiments/mnemonic/verify-native-allocation-ledger.mjs'
+      - 'tests/mnemonic-native-allocation-sensitivity.test.mjs'
+      - 'docs/research-paper/native-allocation-results-v1.json'
       - 'experiments/mnemonic/verify-long-width-mapping.mjs'
       - 'experiments/mnemonic/verify-native-long-width-artifact.mjs'
       - 'tests/mnemonic-verify-long-width-mapping.test.mjs'
@@ -15,6 +19,7 @@ on:
       source_report_sha256:
         description: Independently verified source report SHA-256
         required: true
+        default: 'b6d3c6169ca7374c4e08763372f00c21965906ce353a1b7141803dea1264ca70'
 permissions:
   contents: read
   actions: read
@@ -27,9 +32,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --check experiments/mnemonic/verify-native-long-width-artifact.mjs
-      - run: node --test tests/mnemonic-verify-long-width-mapping.test.mjs tests/mnemonic-native-long-width.test.mjs
+      - run: node --test tests/mnemonic-native-allocation-sensitivity.test.mjs tests/mnemonic-verify-long-width-mapping.test.mjs tests/mnemonic-native-long-width.test.mjs
   replay:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -48,19 +52,23 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-native-long-width
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || ''52431867372'' }}'
           github-token: '${{ github.token }}'
           path: source-results
       - name: Verify source and require exact deterministic reproduction
         env:
-          REPORT_SHA: '${{ inputs.source_report_sha256 }}'
+          REPORT_SHA: '${{ inputs.source_report_sha256 || ''b6d3c6169ca7374c4e08763372f00c21965906ce353a1b7141803dea1264ca70'' }}'
         run: |
           node experiments/mnemonic/verify-native-long-width-artifact.mjs source-results "$REPORT_SHA" original-preflight.json
           node experiments/mnemonic/pilot-native-long-width.mjs block-input long-results
           node experiments/mnemonic/verify-native-long-width-artifact.mjs long-results "$REPORT_SHA" reproduced-preflight.json
+          node experiments/mnemonic/verify-native-allocation-ledger.mjs source-results original-preflight.json long source-sensitivity.json
+          node experiments/mnemonic/verify-native-allocation-ledger.mjs long-results reproduced-preflight.json long reproduced-sensitivity.json
+          cmp source-sensitivity.json reproduced-sensitivity.json
           cmp original-preflight.json reproduced-preflight.json
           diff -qr source-results long-results
           mkdir replay-evidence
+          cp source-sensitivity.json replay-evidence/sensitivity.json
           cp original-preflight.json replay-evidence/preflight.json
           cp reproduced-preflight.json replay-evidence/reproduced-preflight.json
       - uses: actions/upload-artifact@v4
