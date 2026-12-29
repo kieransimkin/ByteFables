@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/mnemonic/pilot-native-allocation-panel.mjs'
       - 'experiments/mnemonic/native-allocation-summary.mjs'
+      - 'experiments/mnemonic/verify-payload-block-qualification-ledger.mjs'
+      - 'docs/research-paper/native-payload-block-qualification-results-v1.json'
       - 'tests/mnemonic-native-allocation-summary.test.mjs'
       - '.github/workflows/mnemonic-native-allocation-panel.yml'
   workflow_dispatch:
@@ -15,6 +17,7 @@ on:
       qualification_report_sha256:
         description: Independently verified qualification report SHA-256
         required: true
+        default: '3288cca100019b0a18fc35c87f402d5ad29711c03627fad3132bd6e5f8691af8'
 permissions:
   contents: read
   actions: read
@@ -29,7 +32,6 @@ jobs:
       - run: node --check experiments/mnemonic/pilot-native-allocation-panel.mjs
       - run: node --test tests/mnemonic-native-allocation-summary.test.mjs tests/mnemonic-sparse-rank-operators.test.mjs tests/mnemonic-checksum-rank-blocks.test.mjs
   compare:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -60,12 +62,13 @@ jobs:
         with:
           name: glimmerfable-native-payload-block-qualification
           path: block-input
-          run-id: '${{ inputs.qualification_run_id }}'
+          run-id: '${{ inputs.qualification_run_id || ''52428147142'' }}'
           github-token: '${{ github.token }}'
       - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - run: node experiments/mnemonic/verify-payload-block-qualification-ledger.mjs block-input
       - name: Assess qualified native allocation panel
         env:
-          QUALIFICATION_SHA: '${{ inputs.qualification_report_sha256 }}'
+          QUALIFICATION_SHA: '${{ inputs.qualification_report_sha256 || ''3288cca100019b0a18fc35c87f402d5ad29711c03627fad3132bd6e5f8691af8'' }}'
         run: node experiments/mnemonic/pilot-native-allocation-panel.mjs frozen-input local-input qualification-input block-input allocation-results "$QUALIFICATION_SHA"
       - uses: actions/upload-artifact@v4
         with:
