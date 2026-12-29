@@ -949,6 +949,18 @@ The [sparse native attribution](https://github.com/kieransimkin/ByteFables/actio
 
 The [rank-block diagnostic](../specs/mnemonic-matched-fitness-v1.md#payload-block-rank-allocation-diagnostic) compares the native spread with direct and payload-block spread allocations. Both alternatives preserve all 32 tag bits and use a contiguous aligned tag-sized rank interval for each payload; block spread distributes these intervals across available capacity. The latter has an exact inverse with unused-block rejection. Tests cover finite domains and supported-width boundaries. Reuse the locked sparse panel for an explanatory comparison, preserving original native checksum values; alternative rank outputs are not native mnemonics. No native program or checksum changes are made. A successful diagnostic would motivate a separately certified native candidate and fresh quality assessment, not automatic promotion. Results pending CI.
 
+### Completed rank-block allocation diagnostic
+
+The [rank-block diagnostic](https://github.com/kieransimkin/ByteFables/actions/runs/52427196860) passed all four workflows. The [results ledger](checksum-rank-block-results-v1.json) pins artifact 18103809213. Independent Python verification checked the archive and diagnostic digests, all original genome and lock hashes, all 3,968 distinct native mapping observations against the sparse source, and arithmetic for all 15 factor comparisons per observation plus the per-seed and aggregate effects. The two alternative allocations were checked by exact rank and frame inverses. All combined observations still change.
+
+![Figure R47. Reversible rank-block allocations reduce 264-bit remapping in the diagnostic.](figures/glimmerfable-checksum-rank-blocks.svg)
+
+**Figure R47.** Rotation combined distances at 256/264 bits are 17.09%/16.65% (native spread), 17.05%/13.52% (direct), and 16.94%/12.56% (payload-block spread). Transposition distances are 17.00%/16.56%, 16.88%/13.50%, and 16.92%/12.47%. Both alternatives improve all 16 matched seeds at 264 bits for each operator. At 256 bits, the block-spread rotation comparison improves 12, ties two and worsens two seeds; transposition improves nine, ties two and worsens five. These explanatory comparisons reuse the original sparse fixtures and native tag values; they do not evaluate new native tag values or demonstrate quality superiority.
+
+### Prospective native payload-block qualification
+
+The [native qualification protocol](../specs/mnemonic-matched-fitness-v1.md#native-payload-block-construction-qualification) implements both direct and aligned block allocation as separate exact AST constructions, preserving the original suffix framing and full genome-bound tag. The certificate recognizer checks the full program and independent capacity bound, and rejects tampered checksum and inverse programs. A fresh finite public-fixture panel checks host/native allocation agreement at boundaries and unused ranks, native recovery, tag and payload corruption, and reciprocal cross-decodes at all four supported widths. These candidates are experimental and not promoted. Fresh native mutation stability and quality testing is still required after qualification. Results pending CI.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
