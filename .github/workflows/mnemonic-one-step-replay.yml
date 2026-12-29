@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/verify-one-step-artifact.mjs'
+      - 'experiments/mnemonic/verify-one-step-ledger.mjs'
+      - 'docs/research-paper/one-step-results-v1.json'
       - 'experiments/mnemonic/verify-operator-mapping.mjs'
       - 'tests/mnemonic-verify-operator-mapping.test.mjs'
       - '.github/workflows/mnemonic-one-step-replay.yml'
@@ -15,6 +17,7 @@ on:
       report_sha256:
         description: Independently verified report.json SHA-256
         required: true
+        default: '002bdec4c5d527f9358e208b2b88b1d74d16022425265d32b39c37bd16477df6'
 permissions:
   contents: read
   actions: read
@@ -29,7 +32,6 @@ jobs:
       - run: node --check experiments/mnemonic/verify-one-step-artifact.mjs
       - run: node --test tests/mnemonic-verify-operator-mapping.test.mjs tests/mnemonic-one-step-operators.test.mjs
   replay:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -61,17 +63,18 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-one-step-operators
-          run-id: '${{ inputs.run_id }}'
+          run-id: '${{ inputs.run_id || ''52416203695'' }}'
           github-token: '${{ github.token }}'
           path: source-results
       - name: Verify original artifact
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''002bdec4c5d527f9358e208b2b88b1d74d16022425265d32b39c37bd16477df6'' }}'
         run: node experiments/mnemonic/verify-one-step-artifact.mjs source-results "$REPORT_SHA" original-preflight.json
+      - run: node experiments/mnemonic/verify-one-step-ledger.mjs source-results original-preflight.json
       - run: node experiments/mnemonic/pilot-one-step-operators.mjs frozen-input local-input qualification-input operator-results
       - name: Require exact deterministic reproduction
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''002bdec4c5d527f9358e208b2b88b1d74d16022425265d32b39c37bd16477df6'' }}'
         run: |
           node experiments/mnemonic/verify-one-step-artifact.mjs operator-results "$REPORT_SHA" reproduced-preflight.json
           cmp original-preflight.json reproduced-preflight.json
