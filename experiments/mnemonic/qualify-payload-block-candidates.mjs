@@ -33,7 +33,14 @@ for(const {mode,genome,codec} of models){
  const certificate=verifyConstruction(genome);
  assert.equal(certificate.status,'construction-verified',certificate.reason);
  assert.equal(certificate.checksumBits,32);assert.deepEqual(certificate.sizes.map(r=>r.maxWords),caps);
- if(mode!=='native-spread')assert.equal(certificate.scheme,'mixed-width-distinct-permutation+'+mode);
+ if(mode!=='native-spread'){
+  assert.equal(certificate.scheme,'mixed-width-distinct-permutation+'+mode);
+  // Recognizer must reject a changed inverse or checksum, not just a family name.
+  for(const [name,body] of [['unmapRank',{op:'some',value:{op:'nat',value:'0'}}],['checksum',{op:'bytes',value:'00000000'}]]){
+   const tampered=structuredClone(genome);tampered.program.functions.find(f=>f.name===name).body=body;
+   assert.equal(verifyConstruction(tampered).status,'unproved');
+  }
+ }
  const validation=validateCandidate(genome,{fixtures});assert.equal(validation.status,'tested',validation.reason);assert.equal(validation.tests,76);assert.equal(validation.mutationAccepts,0);
  const strata={},texts=new Map();
  for(const size of SIZES){
