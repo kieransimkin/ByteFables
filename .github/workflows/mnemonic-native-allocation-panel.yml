@@ -1,0 +1,74 @@
+name: GlimmerFable native allocation stability and quality
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/pilot-native-allocation-panel.mjs'
+      - 'experiments/mnemonic/native-allocation-summary.mjs'
+      - 'tests/mnemonic-native-allocation-summary.test.mjs'
+      - '.github/workflows/mnemonic-native-allocation-panel.yml'
+  workflow_dispatch:
+    inputs:
+      qualification_run_id:
+        description: Completed native payload-block qualification run ID
+        required: true
+        default: '52428147142'
+      qualification_report_sha256:
+        description: Independently verified qualification report SHA-256
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/pilot-native-allocation-panel.mjs
+      - run: node --test tests/mnemonic-native-allocation-summary.test.mjs tests/mnemonic-sparse-rank-operators.test.mjs tests/mnemonic-checksum-rank-blocks.test.mjs
+  compare:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: local-input
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          path: qualification-input
+          run-id: '52231182686'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          path: block-input
+          run-id: '${{ inputs.qualification_run_id }}'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - name: Assess qualified native allocation panel
+        env:
+          QUALIFICATION_SHA: '${{ inputs.qualification_report_sha256 }}'
+        run: node experiments/mnemonic/pilot-native-allocation-panel.mjs frozen-input local-input qualification-input block-input allocation-results "$QUALIFICATION_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-allocation-panel
+          path: allocation-results/
+          if-no-files-found: error
