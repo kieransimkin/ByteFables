@@ -1,0 +1,155 @@
+{
+  "schema": "BFL-checksum-rank-block-results/1",
+  "source": {
+    "runId": 52427196860,
+    "artifactId": 18103809213,
+    "archiveSha256": "6c49f6fdda1ffa35679ca3a74b2d9c1fd2302fe33163d2cdbabc0d589b68a4db",
+    "diagnosticSha256": "da3dc927f4c7a45e8a801da7def4e4c14b828ef770425a2663586608e1509d31",
+    "sparseReportSha256": "a6745f780df332cd7bdef07c0880dbec7cdf2000dd8c5fa9634e73ba0fa927f2"
+  },
+  "counts": {
+    "qualified": 32,
+    "rejected": 0,
+    "no-op": 0,
+    "uniqueSeedGenomes": 31,
+    "uniqueObservations": 3968
+  },
+  "modes": [
+    "native-spread",
+    "direct",
+    "payload-block-spread"
+  ],
+  "operators": [
+    {
+      "id": "rotation",
+      "widths": [
+        {
+          "bits": 256,
+          "combined": [
+            0.17089843750000008,
+            0.17047384510869576,
+            0.16941236413043487
+          ],
+          "checksumOnly": [
+            0.17000679347826095,
+            0.169327445652174,
+            0.16852072010869573
+          ],
+          "grammarOnly": [
+            0.0010614809782608695,
+            0.001316236413043478,
+            0.0009765625
+          ],
+          "directions": [
+            [
+              9,
+              4,
+              3
+            ],
+            [
+              12,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "bits": 264,
+          "combined": [
+            0.16650390624999994,
+            0.13517252604166666,
+            0.12556966145833331
+          ],
+          "checksumOnly": [
+            0.16560872395833326,
+            0.13444010416666666,
+            0.1246337890625
+          ],
+          "grammarOnly": [
+            0.0010172526041666665,
+            0.0008138020833333333,
+            0.0010986328125
+          ],
+          "directions": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              16,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transposition",
+      "widths": [
+        {
+          "bits": 256,
+          "combined": [
+            0.17000679347826098,
+            0.16877547554347838,
+            0.16924252717391317
+          ],
+          "checksumOnly": [
+            0.1699218750000001,
+            0.16877547554347838,
+            0.16915760869565227
+          ],
+          "grammarOnly": [
+            0.00008491847826086956,
+            0,
+            0.00008491847826086956
+          ],
+          "directions": [
+            [
+              12,
+              3,
+              1
+            ],
+            [
+              9,
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "bits": 264,
+          "combined": [
+            0.16556803385416663,
+            0.135009765625,
+            0.12467447916666664
+          ],
+          "checksumOnly": [
+            0.16556803385416663,
+            0.13496907552083334,
+            0.12467447916666664
+          ],
+          "grammarOnly": [
+            0,
+            0.000040690104166666664,
+            0
+          ],
+          "directions": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              16,
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "Original sparse assessment reused; alternatives are host rank diagnostics, not native codecs. All combined observations change. No independent quality, compatibility, security or promotion claim."
+}
