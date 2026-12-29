@@ -11,3 +11,7 @@ No full-text review or exhaustive search completed; mirror results deduplicated.
 ### Follow-up verification (2026-12-29)
 
 Publisher abstract for Cawley and Talbot opened directly and confirmed; Varma and Simon's authors, DOI, article number and abstract confirmed at PubMed (PMID 16504092) with the PMC copy (PMC1397873) also located. The Springer publisher URL could not be retrieved on this verification pass; use the PubMed link for accessible verification. No full-text review or new substantive claim. Search results also returned mirrors/PDF leads not reviewed beyond search snippets; deduplicated.
+
+### Full-pool prospective diagnostic, 2026-12-29
+
+Searches: `Cawley Talbot 2010 over-fitting model selection subsequent selection bias performance evaluation JMLR`; `Varma Simon 2006 bias error estimation cross validation model selection independent test set PubMed`. Rechecked publisher JMLR abstract https://jmlr.org/papers/v11/cawley10a.html and PubMed abstract https://pubmed.ncbi.nlm.nih.gov/16504092/ for existing manuscript [69] and [74]. Supports independent evaluation after finite-sample selection; neither validates our heuristic or sample size. PMC1397873 and UEA/JMLR mirrors/PDF search snippets identified as duplicate leads, no new full-text review or additional bibliographic claims. No exhaustive search.

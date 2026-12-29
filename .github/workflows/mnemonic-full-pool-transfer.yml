@@ -1,0 +1,105 @@
+name: GlimmerFable full-pool fitness transfer
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/full-pool-transfer.mjs'
+      - 'experiments/mnemonic/assess-full-pool-transfer.mjs'
+      - 'experiments/mnemonic/aggregate-full-pool-transfer.mjs'
+      - 'tests/mnemonic-full-pool-transfer.test.mjs'
+      - '.github/workflows/mnemonic-full-pool-transfer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/assess-full-pool-transfer.mjs && node --check experiments/mnemonic/aggregate-full-pool-transfer.mjs
+      - run: node --test tests/mnemonic-full-pool-transfer.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-panel-retention
+          run-id: '52478918256'
+          github-token: '${{ github.token }}'
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - run: node experiments/mnemonic/verify-panel-retention-artifact.mjs source b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1 local-input preflight.json
+      - run: node experiments/mnemonic/verify-panel-retention-ledger.mjs source preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-pool-source-preflight
+          path: preflight.json
+          if-no-files-found: error
+  assess:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-panel-retention
+          run-id: '52478918256'
+          github-token: '${{ github.token }}'
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-pool-source-preflight
+          path: verified
+      - run: node experiments/mnemonic/assess-full-pool-transfer.mjs source local-input verified/preflight.json ${{ matrix.index }} shard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-pool-shard-${{ matrix.index }}
+          path: shard/
+          if-no-files-found: error
+  combine:
+    needs: assess
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-panel-retention
+          run-id: '52478918256'
+          github-token: '${{ github.token }}'
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: full-pool-shard-*
+          merge-multiple: true
+          path: shards
+      - run: node experiments/mnemonic/aggregate-full-pool-transfer.mjs source shards report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-full-pool-transfer
+          path: |
+            report.json
+            shards/
+          if-no-files-found: error
