@@ -1,0 +1,37 @@
+name: GlimmerFable checksum rank-block diagnostic
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/checksum-rank-blocks.mjs'
+      - 'experiments/mnemonic/audit-checksum-rank-blocks.mjs'
+      - 'tests/mnemonic-checksum-rank-blocks.test.mjs'
+      - '.github/workflows/mnemonic-checksum-rank-blocks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/audit-checksum-rank-blocks.mjs
+      - run: node --test tests/mnemonic-checksum-rank-blocks.test.mjs tests/mnemonic-native-suffix-attribution.test.mjs tests/mnemonic-sparse-rank-operators.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-sparse-rank-operators
+          run-id: '52421770598'
+          github-token: '${{ github.token }}'
+          path: source-results
+      - run: node experiments/mnemonic/verify-sparse-rank-artifact.mjs source-results a6745f780df332cd7bdef07c0880dbec7cdf2000dd8c5fa9634e73ba0fa927f2 preflight.json
+      - run: node experiments/mnemonic/verify-sparse-rank-ledger.mjs source-results preflight.json
+      - run: node experiments/mnemonic/audit-checksum-rank-blocks.mjs source-results rank-block-results a6745f780df332cd7bdef07c0880dbec7cdf2000dd8c5fa9634e73ba0fa927f2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-checksum-rank-blocks
+          path: rank-block-results/
+          if-no-files-found: error
