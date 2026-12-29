@@ -510,6 +510,7 @@ All numeric results are linked to the public research implementation and CI arti
 [72] Nimmo, L. M., & Roodenrys, S. (2004). Investigating the phonological similarity effect: Syllable structure and the position of common phonemes. *Journal of Memory and Language*, 50(3), 245–258. DOI: 10.1016/j.jml.2003.11.001. https://www.sciencedirect.com/science/article/abs/pii/S0749596X03001475
 
 [73] Saint-Aubin, J., & Poirier, M. (1999). Semantic similarity and immediate serial recall: Is there a detrimental effect on order information? *Quarterly Journal of Experimental Psychology A*, 52(2), 367–394. DOI: 10.1080/713755814. https://pubmed.ncbi.nlm.nih.gov/10428684/
+[74] Varma, S., & Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. *BMC Bioinformatics*, 7, 91. DOI: 10.1186/1471-2105-7-91. https://link.springer.com/article/10.1186/1471-2105-7-91
 
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
@@ -1036,6 +1037,10 @@ The [story-selection assessment](https://github.com/kieransimkin/ByteFables/acti
 ![Figure R53. Development and held-out semantic-distinctiveness changes.](figures/glimmerfable-story-selection.svg)
 
 **Figure R53.** Mean development semantic changes at 256/264 bits are −0.131/−0.052 percentage points (random), −0.273/−0.112 (local semantic), and +0.222/+0.300 (story semantic). Held-out changes are +0.0623/−0.0127, −0.0326/+0.0067, and +0.0553/+0.0732 points respectively. The story-minus-random held-out effects are −0.0070/+0.0859 points; each width has four improved, one tied and three worsened seed pairs. Mean remapping is 16.89%/12.44% for random, 16.84%/12.45% for local semantic, and 16.79%/12.48% for story semantic. Story selection has smaller mean coherence scores than either control at both widths. The development gain shrinks markedly on holdout; the small descriptive effects do not establish reliable improvement across widths or human memory. Independent development subpanels and baseline retention are prospective robustness directions. No promotion.
+
+### Prospective independent development panels and reference retention
+
+The attenuation in Figure R53 motivates a new matched comparison, rather than retuning the previous experiment. Finite selection criteria can be overfit [69], and independent assessment is needed after selection [74]. The [prospective protocol](panel-retention-protocol-v1.md) fixes eight new seeds, identical 16-slot pools, two disjoint development panels of eight fixtures per width (the same total budget), and four arms: random, pooled worst-width, worst panel-width and worst panel-width with strict positive improvement required to replace the reference. All selected identities are locked before independent assessment. A retained reference is a qualified zero-delta outcome, not missing data. Report every arm, retention frequency, paired contrasts, all three quality proxies and mapping; there is no promotion or human-memory claim. Results pending. See the [source register](panel-retention-sources-2026-12-29.md).
 
 ## Human delayed-recall study design sensitivity
 
