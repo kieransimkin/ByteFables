@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/audit-descendant-front.mjs'
+      - 'docs/research-paper/descendant-replication-results-v1.json'
+      - 'experiments/mnemonic/mutation-lineage.mjs'
       - 'experiments/mnemonic/verify-descendant-artifact.py'
       - 'experiments/mnemonic/summarize-descendant-replication.mjs'
       - 'experiments/mnemonic/descendant-experiment-config.mjs'
@@ -16,6 +18,7 @@ on:
       report_sha256:
         description: Independently verified replication report.json SHA-256
         required: true
+        default: '46095626d815602e320fcf51ae02c76601a5227f94f215a82276ee83e5b1c933'
 permissions:
   contents: read
   actions: read
@@ -29,9 +32,8 @@ jobs:
           node-version: '22'
       - run: node --check experiments/mnemonic/audit-descendant-front.mjs
       - run: node --check experiments/mnemonic/summarize-descendant-replication.mjs
-      - run: node --test tests/mnemonic-descendant-front.test.mjs tests/mnemonic-descendant-summary.test.mjs tests/mnemonic-mapping-fitness.test.mjs tests/mnemonic-descendant-experiment-config.test.mjs tests/mnemonic-descendant-replication-effects.test.mjs
+      - run: node --test tests/mnemonic-descendant-front.test.mjs tests/mnemonic-descendant-summary.test.mjs tests/mnemonic-mapping-fitness.test.mjs tests/mnemonic-descendant-experiment-config.test.mjs tests/mnemonic-descendant-replication-effects.test.mjs tests/mnemonic-mutation-lineage.test.mjs
   replay:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -64,11 +66,11 @@ jobs:
         with:
           name: glimmerfable-descendant-replication
           path: evolution-input
-          run-id: '${{ inputs.run_id }}'
+          run-id: '${{ inputs.run_id || ''52413599239'' }}'
           github-token: '${{ github.token }}'
       - name: Replay digest-pinned experiment
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''46095626d815602e320fcf51ae02c76601a5227f94f215a82276ee83e5b1c933'' }}'
         run: |
           python experiments/mnemonic/verify-descendant-artifact.py evolution-input replication "$REPORT_SHA" > preflight.json
           node experiments/mnemonic/audit-descendant-front.mjs frozen-input local-input qualification-input replay-results evolution-input "$REPORT_SHA" replication
