@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/verify-story-selection-artifact.mjs'
+      - 'experiments/mnemonic/verify-story-selection-ledger.mjs'
+      - 'docs/research-paper/story-selection-results-v1.json'
       - '.github/workflows/mnemonic-story-selection-replay.yml'
   workflow_dispatch:
     inputs:
@@ -13,6 +15,7 @@ on:
       source_report_sha256:
         description: Independently verified source report SHA-256
         required: true
+        default: '7a7aba2ee86fe0a01fd9710b89f4939f933c53a470ef5f1e2803f314f9f968c0'
 permissions:
   contents: read
   actions: read
@@ -27,7 +30,6 @@ jobs:
       - run: node --check experiments/mnemonic/verify-story-selection-artifact.mjs
       - run: node --test tests/mnemonic-story-selection.test.mjs tests/mnemonic-semantic-exchange.test.mjs tests/mnemonic-semantic-context-cache.test.mjs
   replay:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -52,16 +54,18 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-story-selection
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || ''52474479607'' }}'
           github-token: '${{ github.token }}'
           path: source-results
       - name: Verify and reproduce the locked story selection panel
         env:
-          REPORT_SHA: '${{ inputs.source_report_sha256 }}'
+          REPORT_SHA: '${{ inputs.source_report_sha256 || ''7a7aba2ee86fe0a01fd9710b89f4939f933c53a470ef5f1e2803f314f9f968c0'' }}'
         run: |
           node experiments/mnemonic/verify-story-selection-artifact.mjs source-results "$REPORT_SHA" local-input original-preflight.json
           node experiments/mnemonic/pilot-story-selection.mjs local-input block-input story-results
           node experiments/mnemonic/verify-story-selection-artifact.mjs story-results "$REPORT_SHA" local-input reproduced-preflight.json
+          node experiments/mnemonic/verify-story-selection-ledger.mjs source-results original-preflight.json
+          node experiments/mnemonic/verify-story-selection-ledger.mjs story-results reproduced-preflight.json
           cmp original-preflight.json reproduced-preflight.json
           diff -qr source-results story-results
           mkdir replay-evidence
