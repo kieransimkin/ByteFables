@@ -518,6 +518,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [77] Garí Soler, A., Cocos, A., Apidianaki, M., & Callison-Burch, C. (2019). A Comparison of Context-sensitive Models for Lexical Substitution. *Proceedings of the 13th International Conference on Computational Semantics – Long Papers*, 271–282. DOI: 10.18653/v1/W19-0423. https://aclanthology.org/W19-0423/
 
+[78] Glasserman, P., & Yao, D. D. (1992). Some Guidelines and Guarantees for Common Random Numbers. *Management Science*, 38(6), 884–908. DOI: 10.1287/mnsc.38.6.884. https://business.columbia.edu/faculty/research/some-guidelines-and-guarantees-common-random-numbers
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1093,6 +1095,12 @@ The [context assessment](https://github.com/kieransimkin/ByteFables/actions/runs
 ![Figure R58. Measured text and grammar attribution and local-score correlations.](figures/glimmerfable-semantic-context-results.svg)
 
 **Figure R58.** At 256/264 bits, mean native semantic deltas are +0.1076/+0.1164 percentage points, and mean absolute native changes are 1.5613/1.6296 points. Text effects equal native effects exactly; grammar effects and interactions are zero, with no cross-parse rejection. Local-to-native and local-to-text correlations are +0.1110/−0.1778, while local-to-grammar correlation is undefined because the grammar effect is constant. Coherence proxy changes average +0.1923/+0.1098 points. These results reject an observed grammar-score contribution for this finite set of stories, not grammar dependence in general. They leave remapping and noisy local-to-whole-story transfer as outstanding issues. The next step is to distinguish effects of word substitutions from the changes in story distribution induced by encoding the same payload under different codebooks. Any new fitness objective must be specified before testing on independent fixtures; no causal, human-memory, or promotion claim follows.
+
+### Prospective shared-rank fitness diagnostic (Figure R59)
+
+Figure R58 suggests investigating payload-to-story remapping rather than further lexical-threshold tuning. The [shared-rank protocol](shared-rank-fitness-protocol-v1.md) uses a domain-separated synthetic tag to couple reference and candidate at exactly the same allocated rank, alongside ordinary native round-trip-verified encoding. Common random numbers may reduce comparison variance under suitable conditions [78], but the synthetic tag distribution need not match native checksums. Two fresh common panels evaluate all 127 frozen candidates (16,256 candidate/payload pairs). Compare development native/shared paired variances and prediction of independent native assessment; preserve null ratios and unfavorable results. No synthetic probe becomes a valid mnemonic or production fitness objective. See [source register](shared-rank-fitness-sources-2026-12-29.md). Results pending.
+
+![Figure R59. Shared-rank design, schematic not data.](figures/glimmerfable-shared-rank-design.svg)
 
 ## Human delayed-recall study design sensitivity
 
