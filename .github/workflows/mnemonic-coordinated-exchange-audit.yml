@@ -1,0 +1,58 @@
+name: GlimmerFable coordinated exchange independent audit
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-coordinated-exchange.py'
+      - 'tests/test_coordinated_exchange_audit.py'
+      - '.github/workflows/mnemonic-coordinated-exchange-audit.yml'
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Completed coordinated exchange assessment run
+        required: true
+      report_sha256:
+        description: Independently obtained report SHA-256
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_coordinated_exchange_audit.py
+  audit:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-coordinated-exchange
+          run-id: '${{ inputs.source_run_id }}'
+          github-token: '${{ github.token }}'
+          path: assessment
+      - name: Audit coordinated exchange evidence
+        env:
+          REPORT_SHA: '${{ inputs.report_sha256 }}'
+        run: python experiments/mnemonic/audit-coordinated-exchange.py qualification assessment "$REPORT_SHA" audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-coordinated-exchange-independent-audit
+          path: audit.json
+          if-no-files-found: error

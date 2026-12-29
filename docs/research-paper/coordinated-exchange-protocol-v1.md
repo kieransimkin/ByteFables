@@ -7,3 +7,7 @@ Eight new seeds; each arm at each strength qualifies by existing construction ce
 ![Coordinated exchange design](figures/glimmerfable-coordinated-exchange-design.svg)
 
 Results pending.
+
+## Independent evidence gate
+
+Before publishing outcomes, independently reconstruct each candidate by applying the locked reciprocal swaps to the pinned reference; verify unique changed positions, pair overlap/compatibility, exclusivity, matched edge counts, candidate identity, exact capacity and exposure by integer path-count arithmetic. Check each seed lock, recorded four-pool local-gain winner and ties, qualification receipt, fixture digest, observation order, reference hash consistency, token-edit lattice and shared-hit/text agreement. Recalculate all width-specific summaries and paired contrasts from recorded deltas. Require an independently obtained report SHA-256 and exact artifact membership. The audit verifies recorded outcomes and structure, not native encoding or scoring, proposal RNG, or finite corruption-test replay. Missing or rejected attempts remain explicit. No selection-rule changes.
