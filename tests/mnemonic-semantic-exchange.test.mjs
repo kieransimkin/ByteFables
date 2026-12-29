@@ -35,3 +35,11 @@ test('summary preserves failed slots and null matched effects',()=>{
  const runs=[{seed:1,attempts:EXCHANGE_OPERATORS.map((operator,i)=>({operator,id:String(i),status:i?'rejected':'qualified',proposal:{status:'proposed',samples:[{gain:.1}],selectedIndex:0},mapping:{byWidth:{32:{meanNormalizedDistance:.2},33:{meanNormalizedDistance:.1}}},qualityDeltaByWidth:Object.fromEntries([32,33].map(w=>[w,{coherent:0,recallDistinctiveness:0,semanticDistinctiveness:.01}]))}))}];
  const s=exchangeSummary(runs);assert.equal(s.byOperator['semantic-exchange'].rejected,1);assert.equal(s.contrasts[32].distance.eligible,0);assert.equal(s.contrasts[32].pairs[0].distanceDelta,null);
 });
+
+test('pool materialization preserves historical selection and rejects invalid samples',()=>{
+ const x=createSemanticExchanger(ref,evidence),p=x.propose(randomSource(123),'random-exchange');
+ assert.deepEqual(x.candidateAt(p.proposal,p.proposal.selectedIndex),p.genome);
+ for(let i=0;i<16;i++)assert.equal(describeExchange(ref,x.candidateAt(p.proposal,i)).changedRanks,2);
+ assert.throws(()=>x.candidateAt(p.proposal,16));
+ const bad=structuredClone(p.proposal);bad.samples[0].x='cat';assert.throws(()=>x.candidateAt(bad,0));
+});
