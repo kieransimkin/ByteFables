@@ -1,0 +1,40 @@
+name: GlimmerFable coordinated exchange
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/coordinated-exchange.mjs'
+      - 'experiments/mnemonic/pilot-coordinated-exchange.mjs'
+      - 'tests/mnemonic-coordinated-exchange.test.mjs'
+      - '.github/workflows/mnemonic-coordinated-exchange.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/pilot-coordinated-exchange.mjs && node --test tests/mnemonic-coordinated-exchange.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - run: node experiments/mnemonic/pilot-coordinated-exchange.mjs local-input qualification results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-coordinated-exchange
+          path: results/
+          if-no-files-found: error

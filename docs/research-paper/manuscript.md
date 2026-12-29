@@ -522,6 +522,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [79] University of California Riverside CS141 (2004 course mirror). Counting paths from a vertex S to a vertex T in a DAG. https://www.cs.ucr.edu/~neal/2004/cs141-static-mirror/wiki.pl%3Faction%3Dbrowse%26diff%3D2%26id%3DCountingPathsByDP.html
 
+[80] Doerr, B., Le, H. P., Makhmara, R., & Nguyen, T. D. (2017). Fast Genetic Algorithms. GECCO 2017, 777–784. arXiv:1703.03334. https://arxiv.org/abs/1703.03334
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1135,6 +1137,12 @@ The repaired [native experiment](https://github.com/kieransimkin/ByteFables/acti
 All 127 edits have nonzero full-language exposure at each width. Exact uniform full-language activations per million stories at 256/264 bits are minimum 0.7853/0.9423, median 1.5706/1.8847, mean 6.7879/8.1453, maximum 26.5037/31.8037. The repaired native trace observes zero edited-position hits across 65,024 candidate/payload pairs at each width (130,048 total); prior shared tags also show zero across 8,128 pairs per width. These are shared deterministic samples, not independent Bernoulli trials. Uniform full-language proportions do not identify actual native probabilities, nor does a changed-position hit completely characterize semantic-score effects. No promotion follows.
 
 The next experiment should increase mutation scale using coordinated, cardinality-preserving exchanges of distinct rank positions, measure exact union exposure rather than summing overlapping edits, and compare random and semantic proposals at matched exposure budgets before testing fresh native outputs. Treat full-rank targets as planning proxies and require native or allocated-rank observations before drawing quality conclusions. Do not alter frozen checksum or codec identities.
+
+### Prospective coordinated exchange pilot (Figure R64)
+
+The [protocol](coordinated-exchange-protocol-v1.md) tests larger mutation strengths motivated by R63 and prior evolutionary benchmark work [80]. On a matched high-exposure edge pair, random and semantic batches swap 64 or 256 distinct reciprocal words; equal per-edge rank counts guarantee identical exact full-language union exposure, not identical native probabilities. Eight seeded pools, qualification, locked native/shared-rank assessment and explicit unavailable arms; no promotion. See [source register](coordinated-exchange-sources-2026-12-29.md). Results pending.
+
+![Figure R64. Coordinated exchange design (schematic).](figures/glimmerfable-coordinated-exchange-design.svg)
 
 ## Human delayed-recall study design sensitivity
 
