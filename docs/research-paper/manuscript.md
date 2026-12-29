@@ -1162,6 +1162,12 @@ Shared-rank activation occurs in 234/4,096 observations (per-arm-width 4.49–7.
 
 The next experiment should compare the local surrogate with a story-context objective on new development fixtures and a fully locked independent native assessment, with matched proposal pools and both-width criteria. Do not tune the original pilot or conflate grammar-score effects with human memorability.
 
+### Prospective coordinated story-selection pilot (Figure R67)
+
+The [protocol](coordinated-story-selection-protocol-v1.md) compares five policies over identical four-batch qualified coordinated proposal pools: random, local, shared-story maximin, native-story maximin and strict native retain-reference. Finite-sample selection overfitting [69], context-sensitive lexical substitution [77] and conditional common-random-number efficacy [78] motivate testing transfer with fresh 32-per-width development and locked 64-per-width assessment panels, eight new seeds and both original mutation strengths. All missingness, negative outcomes and retention remain visible. No human recall or production promotion follows. See [source register](coordinated-story-selection-sources-2026-12-29.md). Results pending.
+
+![Figure R67. Matched coordinated story-selection design (schematic).](figures/glimmerfable-coordinated-story-selection-design.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

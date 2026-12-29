@@ -63,7 +63,7 @@ export function createBatchExchanger(reference,evidence){
    cache.set(k,ps);
   }return cache.get(k);
  }
- function propose(k,rng){
+ function propose(k,rng,{includePool=false}={}){
   const ps=eligible(k);if(!ps.length)return {status:'unavailable',strength:k,eligiblePairs:0};
   // Target high exposure before sampling quality. Same edge pair and strength for both arms.
   const top=ps.slice(0,Math.min(8,ps.length)),chosen=top[draw(rng,top.length)],p=chosen.p;
@@ -82,7 +82,13 @@ export function createBatchExchanger(reference,evidence){
    assert.deepEqual(exposure,chosen.exposure);
    return [arm,{index,edits:row.edits,localGain:row.gain,exposure,genome:buildBatch(reference,row.edits)}];
   }));
-  return {status:'proposed',strength:k,eligiblePairs:ps.length,topPairs:top.length,poolGains:pool.map(r=>r.gain),anchor,best,attempts};
+  const result={status:'proposed',strength:k,eligiblePairs:ps.length,topPairs:top.length,poolGains:pool.map(r=>r.gain),anchor,best,attempts};
+  if(includePool)result.pool=pool.map((r,index)=>{
+   const exposure=WIDTHS.map(w=>exactExposure(resources,r.edits,w===32?23:24));
+   assert.deepEqual(exposure,chosen.exposure);
+   return {index,edits:r.edits,localGain:r.gain,exposure,genome:buildBatch(reference,r.edits)};
+  });
+  return result;
  }
  // Read-only planning receipt: the exact same eligibility and ordering used by propose.
  function planning(){
