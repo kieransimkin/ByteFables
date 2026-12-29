@@ -1,0 +1,413 @@
+{
+  "schema": "BFL-coordinated-exchange-planning/1",
+  "referenceId": "09112b4f6c14f76183b57e6050d3794a34831f6a360740f4d43a4e742e9880ca",
+  "source": {
+    "originalRunId": 52478918256,
+    "originalArtifactId": 18126878736,
+    "originalArchiveSha256": "ead75152f4ba2f1ea1ffa7bc656043845c74ff20027fd353ad7f7fb339de64b5",
+    "originalReportSha256": "b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1",
+    "localRunId": 52228003128,
+    "localArtifactId": 18021884215,
+    "localArchiveSha256": "2fba217f80b2b9bdba291963270e1e838200708a3f361808266c7bf844537115",
+    "localReportSha256": "ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07",
+    "embeddingsSha256": "c74dee8a22a088143b5ef6b623a688e152b6f9c17c2fc06075266f8fd75ef435"
+  },
+  "eligibleBasePairs": 1373,
+  "strengths": {
+    "64": {
+      "eligiblePairs": 602,
+      "topEight": [
+        {
+          "edges": [
+            [
+              0,
+              "m70",
+              0
+            ],
+            [
+              0,
+              "m104",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            90,
+            1554
+          ],
+          "affectedShortClauses": "299968",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.057355173773530006,
+            0.06842386269599077
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m104",
+              0
+            ],
+            [
+              0,
+              "m108",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1230,
+            1573
+          ],
+          "affectedShortClauses": "297152",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.056830809449467515,
+            0.06780199276818973
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m104",
+              0
+            ],
+            [
+              0,
+              "m110",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1436,
+            1573
+          ],
+          "affectedShortClauses": "297152",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.056830809449467515,
+            0.06780199276818973
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m74",
+              0
+            ],
+            [
+              0,
+              "m104",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            90,
+            2861
+          ],
+          "affectedShortClauses": "297088",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.05681888902810397,
+            0.06778785493924884
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m75",
+              0
+            ],
+            [
+              0,
+              "m104",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            90,
+            372
+          ],
+          "affectedShortClauses": "297088",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.05681888902810397,
+            0.06778785493924884
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m83",
+              0
+            ],
+            [
+              0,
+              "m111",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1495,
+            253
+          ],
+          "affectedShortClauses": "66432",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.01296607004993136,
+            0.015538716540500312
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m76",
+              0
+            ],
+            [
+              0,
+              "m111",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1495,
+            231
+          ],
+          "affectedShortClauses": "65856",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.012854300878687453,
+            0.015404944412938623
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m91",
+              0
+            ],
+            [
+              0,
+              "m111",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1495,
+            383
+          ],
+          "affectedShortClauses": "63040",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.012307709830266252,
+            0.014750707451289672
+          ]
+        }
+      ]
+    },
+    "256": {
+      "eligiblePairs": 285,
+      "topEight": [
+        {
+          "edges": [
+            [
+              0,
+              "m104",
+              0
+            ],
+            [
+              0,
+              "m108",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1230,
+            1573
+          ],
+          "affectedShortClauses": "1188608",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.21031476723998854,
+            0.24673552319909825
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m104",
+              0
+            ],
+            [
+              0,
+              "m110",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1436,
+            1573
+          ],
+          "affectedShortClauses": "1188608",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.21031476723998854,
+            0.24673552319909825
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m91",
+              0
+            ],
+            [
+              0,
+              "m111",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1495,
+            383
+          ],
+          "affectedShortClauses": "252160",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.048417216162986575,
+            0.05781445650647943
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m97",
+              0
+            ],
+            [
+              0,
+              "m111",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1186,
+            1443
+          ],
+          "affectedShortClauses": "250368",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.048080714242940734,
+            0.05741463625491001
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m29",
+              0
+            ],
+            [
+              0,
+              "m111",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1297,
+            1034
+          ],
+          "affectedShortClauses": "238848",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.045914929214339026,
+            0.05484064735116344
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m89",
+              0
+            ],
+            [
+              0,
+              "m111",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1497,
+            562
+          ],
+          "affectedShortClauses": "231424",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.044516852230741685,
+            0.05317844206086445
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m32",
+              0
+            ],
+            [
+              0,
+              "m111",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1495,
+            279
+          ],
+          "affectedShortClauses": "231168",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.044468609810612486,
+            0.05312107687260288
+          ]
+        },
+        {
+          "edges": [
+            [
+              0,
+              "m30",
+              0
+            ],
+            [
+              0,
+              "m111",
+              0
+            ]
+          ],
+          "exclusiveKnown": [
+            1495,
+            509
+          ],
+          "affectedShortClauses": "230912",
+          "affectedLongClauses": "0",
+          "fullRankExposure": [
+            0.04442036519830386,
+            0.05306370849838252
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": "Exact uniform full-language union exposure planning, not measured native activation or semantic improvement. Stable ties preserve original grammar iteration order. Both strengths retain original proposal and assessment rules."
+}
