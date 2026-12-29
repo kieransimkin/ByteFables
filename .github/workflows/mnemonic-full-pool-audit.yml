@@ -2,6 +2,8 @@ name: GlimmerFable full-pool independent audit
 on:
   pull_request:
     paths:
+      - 'docs/research-paper/full-pool-transfer-results-v1.json'
+      - 'experiments/mnemonic/verify-full-pool-publication.py'
       - 'experiments/mnemonic/audit-full-pool-transfer.py'
       - 'tests/test_full_pool_transfer_audit.py'
       - '.github/workflows/mnemonic-full-pool-audit.yml'
@@ -10,9 +12,11 @@ on:
       source_run_id:
         description: Completed full-pool assessment run
         required: true
+        default: '52483979069'
       report_sha256:
         description: Independently obtained full-pool report SHA-256
         required: true
+        default: 'e5ae875767acf4f2fd35c64e1762998ddfa934f1291a64e8de99db5d4bf976f0'
 permissions:
   contents: read
   actions: read
@@ -26,7 +30,6 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_full_pool_transfer_audit.py
   audit:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -44,13 +47,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-full-pool-transfer
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || ''52483979069'' }}'
           github-token: '${{ github.token }}'
           path: assessment
       - name: Independently verify raw score ledger
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''e5ae875767acf4f2fd35c64e1762998ddfa934f1291a64e8de99db5d4bf976f0'' }}'
         run: python experiments/mnemonic/audit-full-pool-transfer.py source assessment "$REPORT_SHA" audit.json
+      - run: python experiments/mnemonic/verify-full-pool-publication.py assessment/report.json audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: glimmerfable-full-pool-independent-audit

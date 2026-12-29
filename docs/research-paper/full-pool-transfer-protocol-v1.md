@@ -9,3 +9,7 @@ Report pooled development, worst development, local and fresh semantic correlati
 ## Independent arithmetic audit
 
 The separate Python auditor recomputes the complete report from the raw score shards and original locked candidate identities, verifying fixture and file receipts, observation order, coverage, paired variance and all correlation summaries. It requires the completed report SHA-256 obtained independently. The manual audit workflow does not run the native scoring experiment again; its evidence is arithmetic verification only. See [audit provenance](full-pool-audit-sources-2026-12-29.md). Pending completed assessment.
+
+## Completed assessment
+
+All eight shards and 127 distinct candidates completed successfully. See the [publication ledger](full-pool-transfer-results-v1.json) and Figure R56. Independent NumPy arithmetic and receipt checks passed on downloaded raw scores; the separate Python audit is pinned for CI. The original panel retention deterministic replay succeeded; full-pool native replay has not been performed. No selection or promotion.
