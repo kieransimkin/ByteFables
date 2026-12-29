@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/verify-semantic-exchange-artifact.mjs'
+      - 'experiments/mnemonic/verify-semantic-exchange-ledger.mjs'
+      - 'docs/research-paper/semantic-exchange-results-v1.json'
+      - 'experiments/mnemonic/semantic-distinctiveness.mjs'
       - '.github/workflows/mnemonic-semantic-exchange-replay.yml'
   workflow_dispatch:
     inputs:
@@ -13,6 +16,7 @@ on:
       source_report_sha256:
         description: Independently verified source report SHA-256
         required: true
+        default: '9e1dd9a5242135cc97c00d919bf5168fa64f41d178657303d199b8b2f2eca5c8'
 permissions:
   contents: read
   actions: read
@@ -27,7 +31,6 @@ jobs:
       - run: node --check experiments/mnemonic/verify-semantic-exchange-artifact.mjs
       - run: node --test tests/mnemonic-semantic-exchange.test.mjs tests/mnemonic-native-allocation-config.test.mjs
   replay:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -52,16 +55,18 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-semantic-exchange
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || ''52436638616'' }}'
           github-token: '${{ github.token }}'
           path: source-results
       - name: Verify and reproduce the locked exchange panel
         env:
-          REPORT_SHA: '${{ inputs.source_report_sha256 }}'
+          REPORT_SHA: '${{ inputs.source_report_sha256 || ''9e1dd9a5242135cc97c00d919bf5168fa64f41d178657303d199b8b2f2eca5c8'' }}'
         run: |
           node experiments/mnemonic/verify-semantic-exchange-artifact.mjs source-results "$REPORT_SHA" local-input original-preflight.json
           node experiments/mnemonic/pilot-semantic-exchange.mjs local-input block-input exchange-results
           node experiments/mnemonic/verify-semantic-exchange-artifact.mjs exchange-results "$REPORT_SHA" local-input reproduced-preflight.json
+          node experiments/mnemonic/verify-semantic-exchange-ledger.mjs source-results original-preflight.json
+          node experiments/mnemonic/verify-semantic-exchange-ledger.mjs exchange-results reproduced-preflight.json
           cmp original-preflight.json reproduced-preflight.json
           diff -qr source-results exchange-results
           mkdir replay-evidence

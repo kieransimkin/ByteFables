@@ -1,0 +1,33 @@
+{
+  "schema": "BFL-native-allocation-replay-results/1",
+  "panels": [
+    {
+      "profile": "initial",
+      "runId": 52434110535,
+      "artifactId": 18110851918,
+      "archiveSha256": "345951a5614284592caa7e212262fea2ae18125c20d9b34d3a33ecd60e5dd724",
+      "preflightSha256": "995751ef785ccdc00a8565e0d67c7d07b3295e042869017c899e02dcc3c8447e",
+      "sensitivitySha256": "f3bcc49ad42936517371723f85ce7b824153af993f50cb560c12e6039f7798ef",
+      "sourceMembers": 104
+    },
+    {
+      "profile": "long",
+      "runId": 52434110564,
+      "artifactId": 18110755223,
+      "archiveSha256": "e64fc9cb480c5626a611408ef95675293fcc2998d2cd942df9688dda94841f09",
+      "preflightSha256": "b33f380ddc36dc96d132ec40ca1b526541e6adff5122e481a88a161b0f6f74df",
+      "sensitivitySha256": "67c90048f1d8f22243ff9a5bef257324021389e53711860ef0c914aa10317791",
+      "sourceMembers": 60
+    },
+    {
+      "profile": "replication",
+      "runId": 52435357346,
+      "artifactId": 18112436180,
+      "archiveSha256": "6556ae9c39bc5c71f6d38f04464ba30ae7abb77d245cafe91f13591a800e0622",
+      "preflightSha256": "9b16d9023ec3bed3f9bf36debfa4dd57e03c837a53b18aad1eb78216c8cdd865",
+      "sensitivitySha256": "eb4eb1e7f7dff7d44e364d4eaeb12b0fb9c00f298854fd8ca72763ade0ee6485",
+      "sourceMembers": 116
+    }
+  ],
+  "limitations": "CI requires byte-identical full replay; independent checks compared replay preflights and every original member digest. These runs predate the scorer cache change."
+}

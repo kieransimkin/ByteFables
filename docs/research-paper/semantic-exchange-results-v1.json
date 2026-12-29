@@ -1,0 +1,115 @@
+{
+  "schema": "BFL-semantic-exchange-results/1",
+  "source": {
+    "runId": 52436638616,
+    "artifactId": 18109708448,
+    "archiveSha256": "a0e122d02fb215471236587916e5a6e6b690ce9d9c100c613ca8b1fc1080a9d6",
+    "reportSha256": "9e1dd9a5242135cc97c00d919bf5168fa64f41d178657303d199b8b2f2eca5c8"
+  },
+  "counts": {
+    "qualified": 32,
+    "rejected": 0,
+    "no-op": 0,
+    "uniqueGenomeFiles": 32,
+    "uniqueQualifiedGenomes": 31,
+    "uniqueSeedAssessments": 31,
+    "uniqueAssessmentObservations": 3968,
+    "changedObservations": 3968,
+    "sharedSeeds": 1,
+    "eligiblePairs": 1373
+  },
+  "operators": [
+    "random-exchange",
+    "semantic-exchange"
+  ],
+  "widths": [
+    32,
+    33
+  ],
+  "goals": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness"
+  ],
+  "meanSampledGain": [
+    -0.008182971629727559,
+    0.17895675604902922
+  ],
+  "distances": [
+    [
+      0.16822350543478276,
+      0.12426757812499999
+    ],
+    [
+      0.16924252717391314,
+      0.12459309895833333
+    ]
+  ],
+  "qualityDelta": [
+    [
+      [
+        -0.001385443204181526,
+        -0.0012737771739130335,
+        -0.00021288907948199473
+      ],
+      [
+        -0.000241624871115044,
+        -0.00048828125,
+        0.000009776901619691636
+      ]
+    ],
+    [
+      [
+        -0.00015750614925191114,
+        -0.001953125000000125,
+        -0.00026379829300783933
+      ],
+      [
+        0.000166277638751558,
+        -0.0008951822916666921,
+        0.0005501724981721648
+      ]
+    ]
+  ],
+  "contrasts": [
+    {
+      "width": 32,
+      "distance": 0.0010190217391304376,
+      "directions": [
+        5,
+        2,
+        9
+      ],
+      "qualityDelta": [
+        0.0012279370549296148,
+        -0.0006793478260870914,
+        -0.0000509092135258446
+      ],
+      "semanticDirections": [
+        7,
+        1,
+        8
+      ]
+    },
+    {
+      "width": 33,
+      "distance": 0.0003255208333333322,
+      "directions": [
+        4,
+        5,
+        7
+      ],
+      "qualityDelta": [
+        0.000407902509866602,
+        -0.0004069010416666921,
+        0.0005403955965524732
+      ],
+      "semanticDirections": [
+        10,
+        1,
+        5
+      ]
+    }
+  ],
+  "limitations": "Matched descriptive public-fixture panel. Local proposal gains are selected on sampled peers and are not whole-story quality or human memorability. All distinct assessed strings change. No promotion."
+}
