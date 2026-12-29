@@ -13,16 +13,17 @@ import {makePayloadBlockCandidate} from './payload-block-candidate.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
 import {makePublicFixtures} from './matched-fitness-search.mjs';
 import {descendantConfig,verifyDescendantFixtureDisjointness} from './descendant-experiment-config.mjs';
+import {nativeAllocationConfig,addAllocationFixtures} from './native-allocation-config.mjs';
 import {widthDeltas} from './width-balanced-fitness.mjs';
 import {verifyOperatorMapping} from './verify-operator-mapping.mjs';
-const [dir,expected,out]=process.argv.slice(2);
-assert.ok(dir&&out&&/^[a-f0-9]{64}$/.test(expected??''),'Usage: verify-native-allocation-artifact.mjs ARTIFACT REPORT_SHA256 OUTPUT');
+const [dir,expected,out,profile='initial']=process.argv.slice(2);
+assert.ok(dir&&out&&/^[a-f0-9]{64}$/.test(expected??''),'Usage: verify-native-allocation-artifact.mjs ARTIFACT REPORT_SHA256 OUTPUT [initial|replication]');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const read=name=>readFileSync(join(dir,name)),raw=read('report.json');
 assert.equal(hash(raw),expected);
 const report=JSON.parse(raw),ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/suffix-qualification-results-v1.json',import.meta.url)));
 const blocks=JSON.parse(readFileSync(new URL('../../docs/research-paper/native-payload-block-qualification-results-v1.json',import.meta.url)));
-const config={seeds:Array.from({length:16},(_,i)=>0x4d463f01+i),modes:[...MODES],operators:[...RANK_OPERATORS],gatePerSize:32,assessmentPerSize:64,rngDomain:'BFL-native-allocation-panel/1'};
+const config=nativeAllocationConfig(profile);
 assert.equal(report.schema,'BFL-native-allocation-panel/1');assert.deepEqual(report.config,config);
 assert.deepEqual(report.source.references,blocks.models.map(({mode,id})=>({mode,id})));
 assert.equal(report.source.suffixQualificationReportSha256,ledger.source.reportSha256);assert.equal(report.source.blockQualificationReportSha256,blocks.source.reportSha256);
@@ -41,6 +42,7 @@ const qualificationFixtures=[...syntheticFixtures(0),...SIZES.flatMap(size=>Arra
 assert.equal(hash(JSON.stringify(qualificationFixtures)),blocks.fixtureSha256);
 for(const x of qualificationFixtures.filter(x=>!syntheticFixtures(0).includes(x))){assert.ok(!fixtures.has(x));fixtures.add(x);}
 assert.equal(fixtures.size,8512);
+if(profile==='replication')assert.equal(addAllocationFixtures(fixtures,'initial',hash),11584);
 function genome(id){
  assert.match(id,/^[a-f0-9]{64}$/);
  if(!genomes.has(id)){const name=id+'.genome.json',bytes=read(name),g=JSON.parse(bytes);assert.equal(hash(canonicalJSON(g)),id);files[name]=hash(bytes);genomes.set(id,g);}
@@ -113,7 +115,7 @@ for(const run of report.runs){
   for(const a of m.attempts)for(const b of m.attempts.filter(x=>x.id===a.id))assert.equal(a.status,b.status);
  }
 }
-assert.equal(fixtures.size,11584);assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),96);
+assert.equal(fixtures.size,profile==='initial'?11584:14656);assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),96);
 const summary=nativeAllocationSummary(report.runs);
 for(const k of ['byMode','baselineQuality','paired'])assert.deepEqual(summary[k],report[k]);
 assert.deepEqual(readdirSync(dir).sort(),Object.keys(files).sort(),'Unexpected or missing artifact members');
