@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {countClauses,clauseCounts,exactExposure,capacity,traceStory,observedExposure,positionKey,fixtures} from '../experiments/mnemonic/mutation-exposure.mjs';
+import {countClauses,clauseCounts,exactExposure,capacity,traceStory,observedExposure,positionKey,fixtures,frameBounds} from '../experiments/mnemonic/mutation-exposure.mjs';
 import {unrankWeightedDistinct} from '../experiments/mnemonic/weighted-permutation.mjs';
 import {createHash} from 'node:crypto';
 const graph={start:'s',nodes:{s:{accept:false,edges:[{words:['a','b'],to:'x'}]},x:{accept:false,edges:[{words:['c','d'],to:'y'}]},y:{accept:true,edges:[{words:['e','f'],to:'z'}]},z:{accept:true,edges:[]}}};
@@ -23,4 +23,20 @@ test('trace uses exact grammar position, not word string alone',()=>{
 });
 test('fresh fixture count and unique identities',()=>{
  const hash=x=>createHash('sha256').update(x).digest('hex'),xs=fixtures(hash);assert.equal(xs.length,1024);assert.equal(new Set(xs).size,1024);
+});
+
+test('empty edits have no exposure, single and joint counts obey union bounds',()=>{
+ for(const W of [4,5,6]){
+  const empty=exactExposure(resources,[],W),one=exactExposure(resources,[e],W),two=exactExposure(resources,[f],W),both=exactExposure(resources,[e,f],W);
+  assert.equal(empty.affectedStories,'0');assert.equal(empty.fullRankExposure,0);
+  const x=BigInt(one.affectedStories),y=BigInt(two.affectedStories),z=BigInt(both.affectedStories);
+  assert.ok(z>=x&&z>=y&&z<=x+y);
+ }
+});
+test('frame cardinality bounds are conservative and exact integers',()=>{
+ const F=1n<<288n,P=1n<<256n,C=F+10n;
+ const b=frameBounds({storyCapacity:String(C),affectedStories:'15'},32);
+ assert.deepEqual(b,{allocatedFrameCount:String(F),lowerAffectedFrameCount:'5',upperAffectedFrameCount:'15',nativeUpperAffectedPayloadCount:'15'});
+ assert.equal(frameBounds({storyCapacity:String(C),affectedStories:String(C)},32).nativeUpperAffectedPayloadCount,String(P));
+ assert.throws(()=>frameBounds({storyCapacity:String(F-1n),affectedStories:'0'},32));
 });
