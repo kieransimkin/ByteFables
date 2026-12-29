@@ -1,0 +1,42 @@
+name: GlimmerFable capacity-preserving semantic exchange
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/semantic-exchange.mjs'
+      - 'experiments/mnemonic/pilot-semantic-exchange.mjs'
+      - 'tests/mnemonic-semantic-exchange.test.mjs'
+      - '.github/workflows/mnemonic-semantic-exchange.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/pilot-semantic-exchange.mjs
+      - run: node --test tests/mnemonic-semantic-exchange.test.mjs tests/mnemonic-native-allocation-config.test.mjs tests/mnemonic-native-allocation-summary.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: block-input
+      - run: node experiments/mnemonic/verify-payload-block-qualification-ledger.mjs block-input
+      - run: node experiments/mnemonic/pilot-semantic-exchange.mjs local-input block-input exchange-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-semantic-exchange
+          path: exchange-results/
+          if-no-files-found: error
