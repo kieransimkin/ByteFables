@@ -38,7 +38,9 @@ const semantic=validateSemanticEmbeddings(JSON.parse(checked(paths.embeddings,ol
 checked(paths.vocabulary,old.source.evidenceSha256.vocabulary);
 const {model}=trainQuality(JSON.parse(checked(new URL('./quality-labels-v0.json',import.meta.url),old.source.labelsSha256)));
 const localPruner=createLocalPruner(semantic),caps=old.source.caps;
-const config={seeds:Array.from({length:16},(_,i)=>0x4d463d01+i),operators:[...OPERATORS],gatePerSize:32,assessmentPerSize:64};
+const config={seeds:Array.from({length:16},(_,i)=>0x4d463d01+i),operators:[...OPERATORS],gatePerSize:32,assessmentPerSize:64,rngDomain:'BFL-one-step-operators/1'};
+const rngSeedFor=seed=>Number.parseInt(hash(config.rngDomain+':'+seed+':rng').slice(0,8),16);
+assert.equal(new Set(config.seeds.map(rngSeedFor)).size,config.seeds.length);
 assert.equal(verifyDescendantFixtureDisjointness(hash),2304);
 const seenFixtures=new Set();
 for(const profile of ['initial','replication'])for(const seed of descendantConfig(profile).seeds)for(const split of ['selection','holdout'])for(const x of makePublicFixtures(seed,split,split==='selection'?32:64,hash))seenFixtures.add(x);
@@ -92,7 +94,7 @@ for(const seed of config.seeds){
  const baselineGate=qualify(suffix,gateFixtures),cache=new Map(),candidates=[];
  for(const operator of config.operators){
   // Reset the RNG for each operator so the initial edge draw is matched.
-  const rng=randomSource(seed);
+  const rng=randomSource(rngSeedFor(seed));
   const p=operator==='rotation'?{genome:rotateWordRanks(suffix,rng),proposal:{status:'rank-rotation'}}:localPruner.propose(suffix,rng,operator);
   const id=hash(canonicalJSON(p.genome)),edit=describeOneStep(suffix,p.genome,operator);
   assert.equal(hash(canonicalJSON(suffix)),referenceId);
@@ -126,7 +128,7 @@ for(const seed of config.seeds){
   }
   return {...row,certificate:c.certificate,validation:c.validation,...held.get(c.id)};
  });
- runs.push({seed,gateFixtureSha256:hash(JSON.stringify(gate)),assessmentFixtureSha256:hash(JSON.stringify(assessment)),lockSha256:hash(readFileSync(join(out,'proposals-'+seed+'.json'))),baselineGate,baseline,attempts});
+ runs.push({seed,rngSeed:rngSeedFor(seed),gateFixtureSha256:hash(JSON.stringify(gate)),assessmentFixtureSha256:hash(JSON.stringify(assessment)),lockSha256:hash(readFileSync(join(out,'proposals-'+seed+'.json'))),baselineGate,baseline,attempts});
  console.log('Completed matched operator seed '+seed);
 }
 const report={schema:'BFL-one-step-operators/1',config,source:{referenceId,referenceFileSha256:ledger.source.candidateFileSha256,qualificationReportSha256:ledger.source.reportSha256,localReportSha256:hash(readFileSync(join(local,'fitness-results','report.json'))),evidenceSha256:old.source.evidenceSha256,labelsSha256:old.source.labelsSha256,caps},runs,...oneStepSummary(runs),limitations:'Controlled same-reference one-step operator opportunities, matched edge draws. Rotation changes order, pruning removes a word; edit magnitudes and induced checksum domains differ. All qualified opportunities scored; shared identities are retained with explicit flags, not independent trials. No evolutionary selection, promotion, human-memory or compatibility claim.'};
