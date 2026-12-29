@@ -6,7 +6,7 @@ Eight new seeds; each arm at each strength qualifies by existing construction ce
 
 ![Coordinated exchange design](figures/glimmerfable-coordinated-exchange-design.svg)
 
-Results pending.
+Completed results: [ledger](coordinated-exchange-results-v1.json), Figure R66. Both runs succeeded with all 37 members identical. All 32 attempts qualified. Independent structural and recorded-statistical verification passed; publication CI pending. No promotion.
 
 ## Independent evidence gate
 
