@@ -57,7 +57,7 @@ export function createSemanticDistinctivenessScorer(genome,evidence){
   if(contexts.has(key))return contexts.get(key);
   const members=new Set();
   for(const edge of edges)for(const w of edge.words)members.add(w);
-  const ctx={members,known:[...members].filter(w=>vector(w)!==null),maxByWord:new Map()};
+  const ctx={members,known:[...members].map(vector).filter(v=>v!==null),maxByWord:new Map()};
   if(members.size<=MAX_WORD_REFERENCES){
    while(contexts.size>=MAX_CONTEXTS||cachedWords+members.size>MAX_WORD_REFERENCES){
     const oldest=contexts.keys().next().value;
@@ -81,7 +81,7 @@ export function createSemanticDistinctivenessScorer(genome,evidence){
   if(v){
    if(ctx.maxByWord.has(w))max=ctx.maxByWord.get(w);
    else{
-    for(const a of ctx.known)if(a!==w)max=Math.max(max,cosine(v,vector(a)));
+    for(const u of ctx.known)if(u!==v)max=Math.max(max,cosine(v,u));
     // Only cache members, so each context's risk entries are bounded by
     // the same vocabulary reference budget as its member set.
     if(included)ctx.maxByWord.set(w,max);
