@@ -973,6 +973,10 @@ The [native qualification](https://github.com/kieransimkin/ByteFables/actions/ru
 
 **Figure R48.** Direct allocation migration distances at 256/264/2,048/2,112 bits are 95.65%/95.83%/94.87%/94.83%; payload-block spread distances are 17.16%/17.11%/2.42%/2.19%. All 19 tested encodings per width change for both alternatives. The substantially smaller block-spread migration distances are descriptive, not backwards compatibility or within-layout stability. The full fresh native allocation experiment now uses the verified qualification report and exact genome identities; comparative stability and quality results remain pending. No candidate is promoted.
 
+### Predeclared independent native allocation replication
+
+Before inspecting the initial native allocation outcomes, the [replication protocol](../specs/mnemonic-matched-fitness-v1.md#predeclared-native-allocation-replication) freezes 16 independent seed labels with the same three qualified reference genomes, both matched rank operators, fixture sizes, qualification gates and quality and mapping metrics. All 96 opportunities are retained without selection. The fixture provenance check covers 14,656 disjoint public fixtures across cohorts and prior panels, excluding shared synthetic boundaries. Initial and replication results will be reported separately, with eligible denominators and null missing pairs. Neither outcome may determine a change to the other cohort's protocol. Results pending CI; no candidate is promoted.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
