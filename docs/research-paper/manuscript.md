@@ -512,6 +512,12 @@ All numeric results are linked to the public research implementation and CI arti
 [73] Saint-Aubin, J., & Poirier, M. (1999). Semantic similarity and immediate serial recall: Is there a detrimental effect on order information? *Quarterly Journal of Experimental Psychology A*, 52(2), 367–394. DOI: 10.1080/713755814. https://pubmed.ncbi.nlm.nih.gov/10428684/
 [74] Varma, S., & Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. *BMC Bioinformatics*, 7, 91. DOI: 10.1186/1471-2105-7-91. https://link.springer.com/article/10.1186/1471-2105-7-91
 
+[75] McCarthy, D., & Navigli, R. (2007). SemEval-2007 Task 10: English Lexical Substitution Task. *Proceedings of the Fourth International Workshop on Semantic Evaluations*, 48–53. https://aclanthology.org/S07-1009/
+
+[76] Zhou, W., Ge, T., Xu, K., Wei, F., & Zhou, M. (2019). BERT-based Lexical Substitution. *Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics*, 3368–3373. DOI: 10.18653/v1/P19-1328. https://aclanthology.org/P19-1328/
+
+[77] Garí Soler, A., Cocos, A., Apidianaki, M., & Callison-Burch, C. (2019). A Comparison of Context-sensitive Models for Lexical Substitution. *Proceedings of the 13th International Conference on Computational Semantics – Long Papers*, 271–282. DOI: 10.18653/v1/W19-0423. https://aclanthology.org/W19-0423/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1073,6 +1079,12 @@ The [full-pool run](https://github.com/kieransimkin/ByteFables/actions/runs/5248
 **Figure R56.** Across all 127 candidates, pooled development–fresh correlations are +0.0322/−0.0081 (256/264 bits), worst-development–fresh −0.0067/−0.0569, local–fresh −0.0044/+0.1780, and within-seed development–fresh +0.0953/+0.0251. Fresh A–B correlations remain +0.0258/+0.0402, with sign agreement 46/127 and 61/127. Mean absolute panel gaps are 0.3680/0.3050 percentage points, compared with 1.0224/0.8586 in the original eight-per-width development panels; mean paired standard errors on the new 32-per-width panels are 0.3627/0.3648 percentage points. The fresh mean semantic changes are +0.0493/−0.0737 percentage points. Of 14 candidates positive in all four development strata, zero are positive in all four fresh strata; five of 127 meet the latter criterion overall. The previously unassessed 108 have pooled development–fresh correlations +0.0173/+0.0045, compared with +0.0824/−0.0481 for the originally assessed 19. Thus the prior selected-subset negative correlations do not persist as strong negatives when coverage is complete; predictive agreement remains weak. Larger panels reduce absolute discrepancy but have not demonstrated reliable candidate ranking. Shared fixtures and fixed proposal pools preclude population or human-memory inference. No codec promotion follows.
 
 The next research question is to separate finite-panel noise from structural limitations of the semantic proxy, e.g. whether local reciprocal exchanges alter whole-story context in ways the candidate-local score fails to capture. Any alternative scoring objective must be specified and tested on new independent data rather than tuned and evaluated on this completed assessment.
+
+### Prospective semantic context decomposition (Figure R57)
+
+The completed full-pool independent audit (run 52493362795) and chart checks passed. The [prospective protocol](semantic-context-protocol-v1.md) separates native semantic-score differences into text and grammar contributions on mutually parsed texts, preserving native differences and cross-parse failures for all pairs. The sampled local objective and grammar-conditioned whole-story proxy measure different quantities. Lexical substitution work emphasizes context [75,76], but generic contextual embeddings may struggle with fine-grained substitution [77]. We will cross-score 8,128 new candidate/payload pairs from all 127 frozen candidates, on 64 fresh common public fixtures, and report support and both contributions with no selector tuning or human-memory claim. See [source register](semantic-context-sources-2026-12-29.md). Results pending.
+
+![Figure R57. Cross-scoring design, schematic not measured results.](figures/glimmerfable-semantic-context-design.svg)
 
 ## Human delayed-recall study design sensitivity
 
