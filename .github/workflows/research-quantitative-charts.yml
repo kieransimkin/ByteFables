@@ -21,6 +21,9 @@ on:
       - 'docs/research-paper/scripts/generate-one-step-charts.mjs'
       - 'docs/research-paper/scripts/generate-sparse-rank-chart.mjs'
       - 'docs/research-paper/scripts/generate-checksum-rank-block-chart.mjs'
+      - 'docs/research-paper/scripts/generate-native-payload-block-chart.mjs'
+      - 'docs/research-paper/native-payload-block-qualification-results-v1.json'
+      - 'docs/research-paper/figures/glimmerfable-native-payload-block-migration.svg'
       - 'docs/research-paper/checksum-rank-block-results-v1.json'
       - 'docs/research-paper/figures/glimmerfable-checksum-rank-blocks.svg'
       - 'docs/research-paper/sparse-rank-results-v1.json'
@@ -120,6 +123,7 @@ jobs:
       - run: node docs/research-paper/scripts/generate-one-step-charts.mjs --check
       - run: node docs/research-paper/scripts/generate-sparse-rank-chart.mjs --check
       - run: node docs/research-paper/scripts/generate-checksum-rank-block-chart.mjs --check
+      - run: node docs/research-paper/scripts/generate-native-payload-block-chart.mjs --check
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-descendant-front
@@ -175,7 +179,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('docs/research-paper')
           manuscript = (root / 'manuscript.md').read_text()
-          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg', 'glimmerfable-local-pruning-targets.svg', 'glimmerfable-local-pruning-deltas.svg', 'glimmerfable-incumbent-remapping.svg', 'glimmerfable-local-remapping.svg', 'glimmerfable-remapping-attribution.svg', 'glimmerfable-checksum-layout.svg', 'glimmerfable-native-layout-stability.svg', 'glimmerfable-native-layout-quality.svg', 'glimmerfable-native-evolution-remapping.svg', 'glimmerfable-native-evolution-quality.svg', 'glimmerfable-stability-objective-retention.svg', 'glimmerfable-stability-objective-fronts.svg', 'glimmerfable-descendant-stability.svg', 'glimmerfable-descendant-paired.svg', 'glimmerfable-descendant-replication.svg', 'glimmerfable-mutation-ancestry.svg', 'glimmerfable-one-step-remapping.svg', 'glimmerfable-one-step-pairs.svg', 'glimmerfable-sparse-ranks.svg', 'glimmerfable-checksum-rank-blocks.svg'):
+          for name in ('glimmerfable-penalty-composition.svg', 'glimmerfable-width-balanced-deltas.svg', 'glimmerfable-directed-pruning-results.svg', 'glimmerfable-directed-replication-duplicates.svg', 'glimmerfable-directed-replication-deltas.svg', 'glimmerfable-weighted-diversity.svg', 'glimmerfable-weighted-deltas.svg', 'glimmerfable-common-panel-improvements.svg', 'glimmerfable-common-panel-deltas.svg', 'glimmerfable-semantic-floor-transfer.svg', 'glimmerfable-semantic-floor-deltas.svg', 'glimmerfable-local-semantic-pruning.svg', 'glimmerfable-local-pruning-targets.svg', 'glimmerfable-local-pruning-deltas.svg', 'glimmerfable-incumbent-remapping.svg', 'glimmerfable-local-remapping.svg', 'glimmerfable-remapping-attribution.svg', 'glimmerfable-checksum-layout.svg', 'glimmerfable-native-layout-stability.svg', 'glimmerfable-native-layout-quality.svg', 'glimmerfable-native-evolution-remapping.svg', 'glimmerfable-native-evolution-quality.svg', 'glimmerfable-stability-objective-retention.svg', 'glimmerfable-stability-objective-fronts.svg', 'glimmerfable-descendant-stability.svg', 'glimmerfable-descendant-paired.svg', 'glimmerfable-descendant-replication.svg', 'glimmerfable-mutation-ancestry.svg', 'glimmerfable-one-step-remapping.svg', 'glimmerfable-one-step-pairs.svg', 'glimmerfable-sparse-ranks.svg', 'glimmerfable-checksum-rank-blocks.svg', 'glimmerfable-native-payload-block-migration.svg'):
               assert ET.parse(root / 'figures' / name).getroot().tag == '{http://www.w3.org/2000/svg}svg'
               assert '(figures/' + name + ')' in manuscript
           PY
