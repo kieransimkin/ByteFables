@@ -1,0 +1,36 @@
+name: GlimmerFable native long-width stability
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/native-long-width.mjs'
+      - 'experiments/mnemonic/pilot-native-long-width.mjs'
+      - 'tests/mnemonic-native-long-width.test.mjs'
+      - '.github/workflows/mnemonic-native-long-width.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/pilot-native-long-width.mjs
+      - run: node --test tests/mnemonic-native-long-width.test.mjs tests/mnemonic-native-allocation-summary.test.mjs tests/mnemonic-sparse-rank-operators.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: block-input
+      - run: node experiments/mnemonic/verify-payload-block-qualification-ledger.mjs block-input
+      - run: node experiments/mnemonic/pilot-native-long-width.mjs block-input long-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-long-width
+          path: long-results/
+          if-no-files-found: error
