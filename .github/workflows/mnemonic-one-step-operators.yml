@@ -1,0 +1,47 @@
+name: GlimmerFable one-step operator comparison
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/pilot-one-step-operators.mjs'
+      - 'experiments/mnemonic/one-step-operators.mjs'
+      - 'tests/mnemonic-one-step-operators.test.mjs'
+      - '.github/workflows/mnemonic-one-step-operators.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: local-input
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          path: qualification-input
+          run-id: '52231182686'
+          github-token: '${{ github.token }}'
+      - run: node --test tests/mnemonic-one-step-operators.test.mjs tests/mnemonic-mapping-fitness.test.mjs tests/mnemonic-descendant-replication-effects.test.mjs
+      - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - run: node experiments/mnemonic/pilot-one-step-operators.mjs frozen-input local-input qualification-input operator-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-one-step-operators
+          path: operator-results/
+          if-no-files-found: error
