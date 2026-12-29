@@ -88,7 +88,19 @@ export function createSemanticExchanger(reference,evidence){
   const edit=describeExchange(reference,genome);assert.ok(edit);
   return {genome,proposal:{status:'proposed',eligiblePairs:pairs.length,pairIndex,shared,union,sampledPairs:SAMPLES,maxPeers:PEERS,randomIndex,selectedIndex,samples}};
  }
- return Object.freeze({eligiblePairs:pairs.length,propose});
+ // Materialize another member of a proposal pool without changing the
+ // historical proposal RNG, report format or selected genome.
+ function candidateAt(proposal,index){
+  assert.equal(proposal.status,'proposed');assert.equal(proposal.eligiblePairs,pairs.length);
+  assert.ok(Number.isSafeInteger(proposal.pairIndex)&&proposal.pairIndex>=0&&proposal.pairIndex<pairs.length);
+  assert.equal(proposal.samples.length,SAMPLES);assert.ok(Number.isSafeInteger(index)&&index>=0&&index<SAMPLES);
+  const {a,b,left,right,shared,union}=pairs[proposal.pairIndex],{x,y}=proposal.samples[index];
+  assert.equal(proposal.shared,shared);assert.equal(proposal.union,union);assert.ok(left.includes(x)&&right.includes(y));
+  const genome=structuredClone(reference);
+  edgeAt(genome,a).words[a.words.indexOf(x)]=y;edgeAt(genome,b).words[b.words.indexOf(y)]=x;
+  assert.ok(describeExchange(reference,genome));return genome;
+ }
+ return Object.freeze({eligiblePairs:pairs.length,propose,candidateAt});
 }
 const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
 export function exchangeSummary(runs){
