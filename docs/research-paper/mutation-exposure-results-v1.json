@@ -1,0 +1,57 @@
+{
+  "schema": "BFL-mutation-exposure-publication/1",
+  "source": {
+    "runId": 52630317379,
+    "artifactId": 18189479233,
+    "archiveSha256": "105b7d97cb6e14801a0f34f0437bb4acef8a0c3c2fdf8b2865301c1f0f410dad",
+    "reportSha256": "0b91a3baf658e966c875727ae3a2a1893f816b70dba83ad3bff6be931fee78dc",
+    "originalRunId": 52478918256,
+    "originalArtifactId": 18126878736,
+    "originalReportSha256": "b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1"
+  },
+  "referenceId": "09112b4f6c14f76183b57e6050d3794a34831f6a360740f4d43a4e742e9880ca",
+  "fixtureSha256": "e22d902fbd994213f6c57de9a3273131f172cb3df6324c9eb68d2304f8f2ac91",
+  "counts": {
+    "candidates": 127,
+    "newFixtures": 1024,
+    "nativeCandidatePayloadPairs": 130048,
+    "priorSharedPairs": 16256
+  },
+  "byWidth": {
+    "32": {
+      "candidates": 127,
+      "structurallyReachable": 127,
+      "zeroFullRankExposure": 0,
+      "meanFullRankExposure": 0.0000067878864648912666,
+      "nativeObservedCandidates": 0,
+      "nativeHits": 0,
+      "nativePairs": 65024,
+      "priorSharedHits": 0,
+      "priorSharedPairs": 8128,
+      "distribution": {
+        "min": 7.853050484596312e-7,
+        "median": 0.000001570609541884795,
+        "max": 0.000026503738644284687
+      }
+    },
+    "33": {
+      "candidates": 127,
+      "structurallyReachable": 127,
+      "zeroFullRankExposure": 0,
+      "meanFullRankExposure": 0.00000814527799233207,
+      "nativeObservedCandidates": 0,
+      "nativeHits": 0,
+      "nativePairs": 65024,
+      "priorSharedHits": 0,
+      "priorSharedPairs": 8128,
+      "distribution": {
+        "min": 9.423462755110674e-7,
+        "median": 0.0000018846917370028773,
+        "max": 0.000031803736929407186
+      }
+    }
+  },
+  "shortClauses": "50935274",
+  "longClauses": "513866552",
+  "limitations": "Uniform full-language exposure is not native probability. Observed native and shared activation counts were recorded by the successful native experiment; independent verification recomputes structural counts and bounds, not native story traces."
+}

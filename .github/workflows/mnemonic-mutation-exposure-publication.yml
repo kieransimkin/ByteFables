@@ -1,0 +1,33 @@
+name: GlimmerFable mutation exposure independent publication audit
+on:
+  pull_request:
+    paths:
+      - 'docs/research-paper/mutation-exposure-results-v1.json'
+      - 'experiments/mnemonic/verify-mutation-exposure-publication.py'
+      - '.github/workflows/mnemonic-mutation-exposure-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-panel-retention
+          run-id: '52478918256'
+          github-token: '${{ github.token }}'
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-mutation-exposure
+          run-id: '52630317379'
+          github-token: '${{ github.token }}'
+          path: assessment
+      - run: python experiments/mnemonic/verify-mutation-exposure-publication.py source assessment docs/research-paper/mutation-exposure-results-v1.json

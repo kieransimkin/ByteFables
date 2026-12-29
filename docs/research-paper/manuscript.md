@@ -1122,9 +1122,19 @@ The result does **not** prove that the reciprocal edits are unreachable everywhe
 
 ### Prospective mutation exposure diagnostic (Figure R62)
 
-The shared-rank null result motivates a direct count of stories containing changed grammar word ranks. The [protocol](mutation-exposure-protocol-v1.md) uses exact length-constrained accepting-path counts [79] and the existing weighted distinct-clause combinatorics to count full-language exposure by subtracting unaffected story capacity. These exact counts and conservative allocated-frame cardinality bounds are distinct from native probability. Trace 1,024 new native reference payloads and 128 previous shared-tag fixtures against all 127 locked edits; report structural support and observed activation separately. No selection or promotion, no iid inference from zero hits. See [source register](mutation-exposure-sources-2026-12-29.md). Results pending.
+The shared-rank null result motivates a direct count of stories containing changed grammar word ranks. The [protocol](mutation-exposure-protocol-v1.md) uses exact length-constrained accepting-path counts [79] and the existing weighted distinct-clause combinatorics to count full-language exposure by subtracting unaffected story capacity. These exact counts and conservative allocated-frame cardinality bounds are distinct from native probability. Trace 1,024 new native reference payloads and 128 previous shared-tag fixtures against all 127 locked edits; report structural support and observed activation separately. No selection or promotion, no iid inference from zero hits. See [source register](mutation-exposure-sources-2026-12-29.md). Completed results below (Figure R63).
 
 ![Figure R62. Mutation exposure audit design (schematic).](figures/glimmerfable-mutation-exposure-design.svg)
+
+### Completed mutation exposure diagnostic (Figure R63)
+
+The repaired [native experiment](https://github.com/kieransimkin/ByteFables/actions/runs/52630317379) succeeded. [Publication ledger](mutation-exposure-results-v1.json) pins both archive and report digests. Independent Python verification checked both downloaded archive SHA-256 receipts, original report and eight lock digests, canonical reference identity, fixture generation, every edit identity, all joint and individual exact path/capacity counts and conservative cardinality bounds, and recorded sample totals. The independent publication workflow repeats structural arithmetic and receipt checks, not native path tracing. The native run provides the exact round-trip and trace evidence.
+
+![Figure R63. Exact full-language exposure and observed activation.](figures/glimmerfable-mutation-exposure-results.svg)
+
+All 127 edits have nonzero full-language exposure at each width. Exact uniform full-language activations per million stories at 256/264 bits are minimum 0.7853/0.9423, median 1.5706/1.8847, mean 6.7879/8.1453, maximum 26.5037/31.8037. The repaired native trace observes zero edited-position hits across 65,024 candidate/payload pairs at each width (130,048 total); prior shared tags also show zero across 8,128 pairs per width. These are shared deterministic samples, not independent Bernoulli trials. Uniform full-language proportions do not identify actual native probabilities, nor does a changed-position hit completely characterize semantic-score effects. No promotion follows.
+
+The next experiment should increase mutation scale using coordinated, cardinality-preserving exchanges of distinct rank positions, measure exact union exposure rather than summing overlapping edits, and compare random and semantic proposals at matched exposure budgets before testing fresh native outputs. Treat full-rank targets as planning proxies and require native or allocated-rank observations before drawing quality conclusions. Do not alter frozen checksum or codec identities.
 
 ## Human delayed-recall study design sensitivity
 

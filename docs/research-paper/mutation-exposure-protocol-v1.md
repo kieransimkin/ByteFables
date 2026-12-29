@@ -8,4 +8,4 @@ Use the verified historical source and all 127 distinct qualified candidate edit
 
 ![Mutation exposure design](figures/glimmerfable-mutation-exposure-design.svg)
 
-Results pending; source register [29 December](mutation-exposure-sources-2026-12-29.md).
+Completed results: [ledger](mutation-exposure-results-v1.json), Figure R63. Native audit succeeded, zero recorded activation on both panels. All edits structurally reachable; exact structural arithmetic independently verified. Publication CI pending. No independent native trace replay. Source register [29 December](mutation-exposure-sources-2026-12-29.md).
