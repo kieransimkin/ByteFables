@@ -9,3 +9,7 @@ Search queries: "WordNet sense ambiguity contextual word embeddings lexical subs
 - Search leads: ResearchGate/Academia McCarthy/Navigli mirrors, alternate journal discussion (not verified); Navigli/Litkowski/Hargraves 2007 coarse-grained WSD task (different task, not used); ACL *SEM 2019 volume and author pages (broad leads only); lexical substitution proceedings excerpts, evaluation metrics and later word sense linking paper (not reviewed, no claim). JMLR editorial Model Selection: Beyond the Bayesian/Frequentist Divide and UEA mirror (not used independently). No PDF full texts analyzed.
 
 Internal evidence inspected: semantic-distinctiveness.mjs, semantic-exchange.mjs, semantic-quality-features.mjs, quality-model.mjs, assess-full-pool-transfer.mjs at 1867d546984b0bb2f2a6e50ec46dbaa81a2881d5; completed independent full-pool audit and chart workflows. Proposed decomposition is a diagnostic, not an assertion of novel method or validated remedy.
+
+### Independent verification implementation
+
+Inspected the exact `semantic-context-decomposition.mjs`, `aggregate-semantic-context.mjs`, `audit-full-pool-transfer.py`, and protocol at commit d56250ad76d1866fe5fc547466585054d52931af. Reused the established Python receipt and correlation helpers only; cross-score attribution and aggregate arithmetic independently implemented. No new external search or research claim for this verification-only update; prior [75–77] register remains applicable. Initial experiment run 52509493722 queued; tests and evidence audit pending.

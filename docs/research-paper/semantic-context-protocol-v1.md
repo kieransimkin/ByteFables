@@ -7,3 +7,7 @@ For each of the 127 unchanged qualified seed/genome candidates, encode the same 
 ![Cross-scoring design](figures/glimmerfable-semantic-context-design.svg)
 
 No results yet. See [source register](semantic-context-sources-2026-12-29.md).
+
+## Independent evidence audit
+
+A separate Python arithmetic auditor checks a separately pinned completed report digest, all eight historical locks and new shard digests, exact candidate and fixture coverage, shared reference and story hashes, score ranges, same-text consistency, cross-parse failures, and independently recomputes all candidate and pooled statistics. Unsupported cross-scores remain null for the decomposition; native deltas retain all 8,128 pairs. Common-support aggregates weight by observed story pairs. This is recorded-score validation, not a rerun of native scoring. The assessment is queued at implementation; no results yet.
