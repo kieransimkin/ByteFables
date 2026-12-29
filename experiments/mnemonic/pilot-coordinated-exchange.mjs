@@ -1,4 +1,4 @@
-// Select actual native stories on development only; locked independent assessment.
+// Lock matched coordinated exchanges before independent native assessment.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
@@ -15,19 +15,19 @@ import {compareStories} from './cross-story-interference.mjs';
 import {makePublicFixtures} from './matched-fitness-search.mjs';
 import {widthDeltas} from './width-balanced-fitness.mjs';
 import {DOMAIN,SEEDS,STRENGTHS,ARMS,WIDTHS,N,fixtures,createBatchExchanger,summarize} from './coordinated-exchange.mjs';
-import {rankProbe,nativeProbe,sharedTag,PANELS as SHARED_PANELS,fixtures as sharedFixtures} from './shared-rank-fitness.mjs';
+import {rankProbe,nativeProbe,PANELS as SHARED_PANELS,fixtures as sharedFixtures} from './shared-rank-fitness.mjs';
 import {PANELS as FULL_PANELS,fixtures as fullFixtures} from './full-pool-transfer.mjs';
 import {PANELS as CONTEXT_PANELS,fixtures as contextFixtures} from './semantic-context-decomposition.mjs';
 import {fixtures as exposureFixtures,clauseResources,traceStory,observedExposure} from './mutation-exposure.mjs';
 import {compareEncodings} from './encoding-stability.mjs';
 import {storySelectionConfig,storyFixtures} from './story-selection.mjs';
-import {ARMS,PANELS,REFERENCE,config as panelConfig,fixtures as panelFixtures,selectArms,summary} from './panel-retention.mjs';
+import {config as panelConfig,fixtures as panelFixtures,PANELS as OLD_PANELS} from './panel-retention.mjs';
 import {mappingObservations,mappingFitness} from './mapping-fitness.mjs';
 import {addAllocationFixtures} from './native-allocation-config.mjs';
 import {longConfig,longFixtures} from './native-long-width.mjs';
 import {descendantConfig,verifyDescendantFixtureDisjointness} from './descendant-experiment-config.mjs';
 const [local,qualified,out]=process.argv.slice(2);
-assert.ok(local&&qualified&&out,'Usage: pilot-panel-retention.mjs LOCAL BLOCK_QUALIFICATION OUT');
+assert.ok(local&&qualified&&out,'Usage: pilot-coordinated-exchange.mjs LOCAL BLOCK_QUALIFICATION OUT');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const checked=(p,h)=>{const b=readFileSync(p);assert.equal(hash(b),h,'Pinned input mismatch: '+p);return b;};
 const ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/native-payload-block-qualification-results-v1.json',import.meta.url)));
