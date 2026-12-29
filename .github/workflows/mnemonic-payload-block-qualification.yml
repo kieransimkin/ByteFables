@@ -1,0 +1,46 @@
+name: GlimmerFable native payload-block qualification
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/payload-block-candidate.mjs'
+      - 'experiments/mnemonic/qualify-payload-block-candidates.mjs'
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'experiments/mnemonic/verify-checksum-rank-block-ledger.mjs'
+      - 'docs/research-paper/checksum-rank-block-results-v1.json'
+      - '.github/workflows/mnemonic-payload-block-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/payload-block-candidate.mjs
+      - run: node --check experiments/mnemonic/qualify-payload-block-candidates.mjs
+      - run: node --test tests/mnemonic-checksum-rank-blocks.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-checksum-rank-blocks
+          run-id: '52427196860'
+          github-token: '${{ github.token }}'
+          path: diagnostic-input
+      - run: node experiments/mnemonic/verify-checksum-rank-block-ledger.mjs diagnostic-input/rank-blocks.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          run-id: '52231182686'
+          github-token: '${{ github.token }}'
+          path: qualification-input
+      - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - run: node experiments/mnemonic/qualify-payload-block-candidates.mjs qualification-input native-block-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          path: native-block-results/
+          if-no-files-found: error
