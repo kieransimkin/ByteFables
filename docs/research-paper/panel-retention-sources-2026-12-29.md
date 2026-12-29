@@ -7,3 +7,7 @@ Scope: focused methodological lookup, not a systematic review. Web search querie
 - Internal prior experiment: story-selection-results-v1.json; Figure R53; run 52474479607. Supports motivation, not a human-memory finding.
 
 No full-text review or exhaustive search completed; mirror results deduplicated. No claim of novelty.
+
+### Follow-up verification (2026-12-29)
+
+Publisher abstract for Cawley and Talbot opened directly and confirmed; Varma and Simon's authors, DOI, article number and abstract confirmed at PubMed (PMID 16504092) with the PMC copy (PMC1397873) also located. The Springer publisher URL could not be retrieved on this verification pass; use the PubMed link for accessible verification. No full-text review or new substantive claim. Search results also returned mirrors/PDF leads not reviewed beyond search snippets; deduplicated.
