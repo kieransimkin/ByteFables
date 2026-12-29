@@ -7,7 +7,7 @@ import {descendantConfig,verifyDescendantFixtureDisjointness} from './descendant
 import {makePublicFixtures} from './matched-fitness-search.mjs';
 import {descendantSummary} from './descendant-summary.mjs';
 import {pairedEffects} from './descendant-replication-effects.mjs';
-const [input]=process.argv.slice(2);assert.ok(input,'Usage: summarize-descendant-replication.mjs ARTIFACT_DIR');
+const [input,output]=process.argv.slice(2);assert.ok(input,'Usage: summarize-descendant-replication.mjs ARTIFACT_DIR [OUTPUT_JSON]');
 const hash=x=>createHash('sha256').update(x).digest('hex'),config=descendantConfig('replication');
 const raw=readFileSync(join(input,'report.json')),report=JSON.parse(raw);
 assert.equal(report.schema,'BFL-descendant-front/1');assert.deepEqual(report.config,config);
@@ -27,5 +27,5 @@ const byPolicy=Object.fromEntries(config.policies.map(p=>[p,Object.fromEntries([
  return [w,{initial:pairedEffects(old.paired),replication:pairedEffects(c.pairs.map(x=>x.distanceDelta)),replicationSeedEffects:c.pairs.map(x=>({seed:x.seed,distanceDelta:x.distanceDelta,qualityDelta:x.qualityDelta,controlSlots:x.control.slots,treatmentSlots:x.treatment.slots})),qualityDelta:c.qualityDelta,control:c.control,treatment:c.treatment}];
  }))]));
 const result={schema:'BFL-descendant-replication-summary/1',reportSha256:hash(raw),initialReportSha256:original.source.reportSha256,lockSha256,byPolicy,limitations:'Initial and replication cohorts reported separately; equal seed weighting, conditional on both fronts nonempty. No inferential statistics, model promotion, security or human-memory claim.'};
-writeFileSync(join(input,'replication-summary.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+writeFileSync(output??join(input,'replication-summary.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(byPolicy,null,2));
