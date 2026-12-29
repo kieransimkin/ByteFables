@@ -977,6 +977,10 @@ The [native qualification](https://github.com/kieransimkin/ByteFables/actions/ru
 
 Before inspecting the initial native allocation outcomes, the [replication protocol](../specs/mnemonic-matched-fitness-v1.md#predeclared-native-allocation-replication) freezes 16 independent seed labels with the same three qualified reference genomes, both matched rank operators, fixture sizes, qualification gates and quality and mapping metrics. All 96 opportunities are retained without selection. The fixture provenance check covers 14,656 disjoint public fixtures across cohorts and prior panels, excluding shared synthetic boundaries. Initial and replication results will be reported separately, with eligible denominators and null missing pairs. Neither outcome may determine a change to the other cohort's protocol. Results pending CI; no candidate is promoted.
 
+### Prospective long-width native stability panel
+
+A separate [long-width stability panel](../specs/mnemonic-matched-fitness-v1.md#independent-long-width-native-stability-panel) predeclares eight fresh seeds, 48 matched mutation opportunities and 384 domain-separated public fixtures at 2,048/2,112 bits. It compares the same three qualified native allocations and both rank operators, preserving the 163/168-word ceilings and full checksum. All qualified candidate outputs must recover exactly, and remapping is measured relative to the corresponding native reference. This evaluates whether short-width stability patterns extend to longer payloads without extrapolating the short-width synthetic quality metrics. Results pending CI; no selection, pooling or promotion.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
