@@ -2,6 +2,10 @@ name: GlimmerFable native allocation replay
 on:
   pull_request:
     paths:
+      - 'experiments/mnemonic/native-allocation-sensitivity.mjs'
+      - 'experiments/mnemonic/verify-native-allocation-ledger.mjs'
+      - 'tests/mnemonic-native-allocation-sensitivity.test.mjs'
+      - 'docs/research-paper/native-allocation-results-v1.json'
       - 'experiments/mnemonic/verify-native-allocation-artifact.mjs'
       - '.github/workflows/mnemonic-native-allocation-replay.yml'
   workflow_dispatch:
@@ -13,6 +17,7 @@ on:
       source_report_sha256:
         description: Independently verified allocation report SHA-256
         required: true
+        default: 'da244dc0acd89e518281215f3b3674c956dd058995ca0e3f85234aa2a041560e'
 permissions:
   contents: read
   actions: read
@@ -25,9 +30,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --check experiments/mnemonic/verify-native-allocation-artifact.mjs
-      - run: node --test tests/mnemonic-native-allocation-summary.test.mjs tests/mnemonic-sparse-rank-operators.test.mjs tests/mnemonic-checksum-rank-blocks.test.mjs
+      - run: node --test tests/mnemonic-native-allocation-sensitivity.test.mjs tests/mnemonic-native-allocation-summary.test.mjs tests/mnemonic-sparse-rank-operators.test.mjs tests/mnemonic-checksum-rank-blocks.test.mjs
   replay:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -66,11 +70,11 @@ jobs:
         with:
           name: glimmerfable-native-allocation-panel
           path: source-results
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || ''52429928582'' }}'
           github-token: '${{ github.token }}'
       - name: Verify original artifact
         env:
-          REPORT_SHA: '${{ inputs.source_report_sha256 }}'
+          REPORT_SHA: '${{ inputs.source_report_sha256 || ''da244dc0acd89e518281215f3b3674c956dd058995ca0e3f85234aa2a041560e'' }}'
         run: node experiments/mnemonic/verify-native-allocation-artifact.mjs source-results "$REPORT_SHA" original-preflight.json
       - name: Assess qualified native allocation panel
         env:
@@ -78,12 +82,16 @@ jobs:
         run: node experiments/mnemonic/pilot-native-allocation-panel.mjs frozen-input local-input qualification-input block-input allocation-results "$QUALIFICATION_SHA"
       - name: Require exact reproduction
         env:
-          REPORT_SHA: '${{ inputs.source_report_sha256 }}'
+          REPORT_SHA: '${{ inputs.source_report_sha256 || ''da244dc0acd89e518281215f3b3674c956dd058995ca0e3f85234aa2a041560e'' }}'
         run: |
           node experiments/mnemonic/verify-native-allocation-artifact.mjs allocation-results "$REPORT_SHA" reproduced-preflight.json
+          node experiments/mnemonic/verify-native-allocation-ledger.mjs source-results original-preflight.json initial source-sensitivity.json
+          node experiments/mnemonic/verify-native-allocation-ledger.mjs allocation-results reproduced-preflight.json initial reproduced-sensitivity.json
+          cmp source-sensitivity.json reproduced-sensitivity.json
           cmp original-preflight.json reproduced-preflight.json
           diff -qr source-results allocation-results
           mkdir replay-evidence
+          cp source-sensitivity.json replay-evidence/sensitivity.json
           cp original-preflight.json replay-evidence/preflight.json
           cp reproduced-preflight.json replay-evidence/reproduced-preflight.json
       - uses: actions/upload-artifact@v4
