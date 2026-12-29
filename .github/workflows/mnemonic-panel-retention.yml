@@ -1,0 +1,42 @@
+name: GlimmerFable independent panel retention
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/panel-retention.mjs'
+      - 'experiments/mnemonic/pilot-panel-retention.mjs'
+      - 'tests/mnemonic-panel-retention.test.mjs'
+      - '.github/workflows/mnemonic-panel-retention.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/pilot-panel-retention.mjs
+      - run: node --test tests/mnemonic-panel-retention.test.mjs tests/mnemonic-semantic-exchange.test.mjs tests/mnemonic-semantic-context-cache.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: block-input
+      - run: node experiments/mnemonic/verify-payload-block-qualification-ledger.mjs block-input
+      - run: node experiments/mnemonic/pilot-panel-retention.mjs local-input block-input panel-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-panel-retention
+          path: panel-results/
+          if-no-files-found: error
