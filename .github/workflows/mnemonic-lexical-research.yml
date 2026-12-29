@@ -92,7 +92,7 @@ jobs:
           cat semantic-quality-evaluation.json
       - name: Screen grammar-constrained semantic distinctiveness
         run: |
-          node --test tests/mnemonic-semantic-distinctiveness.test.mjs
+          node --test tests/mnemonic-semantic-distinctiveness.test.mjs tests/mnemonic-semantic-context-cache.test.mjs
           node experiments/mnemonic/benchmark-semantic-distinctiveness.mjs semantic-embeddings.json > semantic-distinctiveness.json
           cat semantic-distinctiveness.json
       - name: Compare distinct-sentence and dense-grammar founders
