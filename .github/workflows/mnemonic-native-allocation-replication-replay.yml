@@ -1,0 +1,101 @@
+name: GlimmerFable native allocation replication replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/native-allocation-sensitivity.mjs'
+      - 'experiments/mnemonic/verify-native-allocation-ledger.mjs'
+      - 'tests/mnemonic-native-allocation-sensitivity.test.mjs'
+      - 'docs/research-paper/native-allocation-results-v1.json'
+      - 'experiments/mnemonic/verify-native-allocation-artifact.mjs'
+      - '.github/workflows/mnemonic-native-allocation-replication-replay.yml'
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Completed native allocation panel run ID
+        required: true
+        default: '52431029439'
+      source_report_sha256:
+        description: Independently verified allocation report SHA-256
+        required: true
+        default: '7bfa6d9097c90f14f3d145ccf322472577f345862f9cbcb033736fdee7c4c584'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/verify-native-allocation-artifact.mjs
+      - run: node --test tests/mnemonic-native-allocation-sensitivity.test.mjs tests/mnemonic-native-allocation-summary.test.mjs tests/mnemonic-sparse-rank-operators.test.mjs tests/mnemonic-checksum-rank-blocks.test.mjs
+  replay:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: local-input
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          path: qualification-input
+          run-id: '52231182686'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          path: block-input
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - run: node experiments/mnemonic/verify-payload-block-qualification-ledger.mjs block-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-allocation-replication
+          path: source-results
+          run-id: '${{ inputs.source_run_id || ''52431029439'' }}'
+          github-token: '${{ github.token }}'
+      - name: Verify original artifact
+        env:
+          REPORT_SHA: '${{ inputs.source_report_sha256 || ''7bfa6d9097c90f14f3d145ccf322472577f345862f9cbcb033736fdee7c4c584'' }}'
+        run: node experiments/mnemonic/verify-native-allocation-artifact.mjs source-results "$REPORT_SHA" original-preflight.json replication
+      - name: Assess qualified native allocation panel
+        env:
+          QUALIFICATION_SHA: '3288cca100019b0a18fc35c87f402d5ad29711c03627fad3132bd6e5f8691af8'
+        run: node experiments/mnemonic/pilot-native-allocation-panel.mjs frozen-input local-input qualification-input block-input allocation-results "$QUALIFICATION_SHA" replication
+      - name: Require exact reproduction
+        env:
+          REPORT_SHA: '${{ inputs.source_report_sha256 || ''7bfa6d9097c90f14f3d145ccf322472577f345862f9cbcb033736fdee7c4c584'' }}'
+        run: |
+          node experiments/mnemonic/verify-native-allocation-artifact.mjs allocation-results "$REPORT_SHA" reproduced-preflight.json replication
+          node experiments/mnemonic/verify-native-allocation-ledger.mjs source-results original-preflight.json replication source-sensitivity.json
+          node experiments/mnemonic/verify-native-allocation-ledger.mjs allocation-results reproduced-preflight.json replication reproduced-sensitivity.json
+          cmp source-sensitivity.json reproduced-sensitivity.json
+          cmp original-preflight.json reproduced-preflight.json
+          diff -qr source-results allocation-results
+          mkdir replay-evidence
+          cp source-sensitivity.json replay-evidence/sensitivity.json
+          cp original-preflight.json replay-evidence/preflight.json
+          cp reproduced-preflight.json replay-evidence/reproduced-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-allocation-replication-replay
+          path: replay-evidence/
+          if-no-files-found: error
