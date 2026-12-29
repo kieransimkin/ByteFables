@@ -1,0 +1,78 @@
+name: GlimmerFable descendant replication replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-descendant-front.mjs'
+      - 'experiments/mnemonic/summarize-descendant-replication.mjs'
+      - 'experiments/mnemonic/descendant-experiment-config.mjs'
+      - '.github/workflows/mnemonic-descendant-replication-replay.yml'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed replication workflow run ID
+        required: true
+        default: '52413599239'
+      report_sha256:
+        description: Independently verified replication report.json SHA-256
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/audit-descendant-front.mjs
+      - run: node --check experiments/mnemonic/summarize-descendant-replication.mjs
+      - run: node --test tests/mnemonic-descendant-front.test.mjs tests/mnemonic-descendant-summary.test.mjs tests/mnemonic-mapping-fitness.test.mjs tests/mnemonic-descendant-experiment-config.test.mjs tests/mnemonic-descendant-replication-effects.test.mjs
+  replay:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: local-input
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-suffix-qualification
+          path: qualification-input
+          run-id: '52231182686'
+          github-token: '${{ github.token }}'
+      - run: node --test tests/mnemonic-mapping-fitness.test.mjs tests/mnemonic-stability-contrasts.test.mjs
+      - run: node experiments/mnemonic/verify-suffix-qualification-ledger.mjs qualification-input docs/research-paper/suffix-qualification-results-v1.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-descendant-replication
+          path: evolution-input
+          run-id: '${{ inputs.run_id }}'
+          github-token: '${{ github.token }}'
+      - name: Replay digest-pinned experiment
+        env:
+          REPORT_SHA: '${{ inputs.report_sha256 }}'
+        run: node experiments/mnemonic/audit-descendant-front.mjs frozen-input local-input qualification-input replay-results evolution-input "$REPORT_SHA" replication
+      - run: node experiments/mnemonic/summarize-descendant-replication.mjs evolution-input replay-results/replication-summary.json
+      - run: cmp evolution-input/replication-summary.json replay-results/replication-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-descendant-replication-replay
+          path: replay-results/
+          if-no-files-found: error
