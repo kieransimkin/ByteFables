@@ -1,0 +1,70 @@
+name: GlimmerFable native long-width replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/verify-long-width-mapping.mjs'
+      - 'experiments/mnemonic/verify-native-long-width-artifact.mjs'
+      - 'tests/mnemonic-verify-long-width-mapping.test.mjs'
+      - '.github/workflows/mnemonic-native-long-width-replay.yml'
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Completed long-width stability run ID
+        required: true
+        default: '52431867372'
+      source_report_sha256:
+        description: Independently verified source report SHA-256
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/verify-native-long-width-artifact.mjs
+      - run: node --test tests/mnemonic-verify-long-width-mapping.test.mjs tests/mnemonic-native-long-width.test.mjs
+  replay:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: block-input
+      - run: node experiments/mnemonic/verify-payload-block-qualification-ledger.mjs block-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-long-width
+          run-id: '${{ inputs.source_run_id }}'
+          github-token: '${{ github.token }}'
+          path: source-results
+      - name: Verify source and require exact deterministic reproduction
+        env:
+          REPORT_SHA: '${{ inputs.source_report_sha256 }}'
+        run: |
+          node experiments/mnemonic/verify-native-long-width-artifact.mjs source-results "$REPORT_SHA" original-preflight.json
+          node experiments/mnemonic/pilot-native-long-width.mjs block-input long-results
+          node experiments/mnemonic/verify-native-long-width-artifact.mjs long-results "$REPORT_SHA" reproduced-preflight.json
+          cmp original-preflight.json reproduced-preflight.json
+          diff -qr source-results long-results
+          mkdir replay-evidence
+          cp original-preflight.json replay-evidence/preflight.json
+          cp reproduced-preflight.json replay-evidence/reproduced-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-long-width-replay
+          path: replay-evidence/
+          if-no-files-found: error
