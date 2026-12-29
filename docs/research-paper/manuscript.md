@@ -887,6 +887,10 @@ The [descendant-only experiment](https://github.com/kieransimkin/ByteFables/acti
 
 **Figure R41.** The semantic stability improvement is concentrated in seeds two and three (approximately −38.6 to −39.4 points across widths); seeds one and four have zero contrast. Random targeting improves in seed three only. The two-slot descendant mechanism removes the specific incumbent-retention confound, but this finite four-seed result requires replication. The next prospective study preserves both local proposal policies and selection objectives on fresh seed splits, rather than optimizing on the current holdout. No frozen codec changes or promotion. See the [replay and replication protocol](../specs/mnemonic-matched-fitness-v1.md#descendant-only-result-replay-and-replication-plan).
 
+### Prospective eight-seed replication
+
+The [replication protocol](../specs/mnemonic-matched-fitness-v1.md#predeclared-eight-seed-descendant-replication) keeps the descendant-front search unchanged and changes only the predeclared seed set, doubling the replication budget to 192 proposals across eight fresh seeds. Both mutation policies and both objective treatments remain included. All 2,304 public fixtures across the initial and replication cohorts are checked for uniqueness. The separate replication summary recomputes paired contrasts, reports the direction and magnitude of each eligible seed effect, retains empty-front outcomes, and compares the two cohorts without treating shared fixture observations as independent trials. The initial four-seed improvement is not assumed to generalize. Results pending CI; no production codec changes or promotion.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
