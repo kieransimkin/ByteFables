@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/mnemonic/native-suffix-attribution.mjs'
       - 'experiments/mnemonic/audit-native-rank-attribution.mjs'
+      - 'experiments/mnemonic/verify-sparse-rank-artifact.mjs'
+      - 'docs/research-paper/sparse-rank-results-v1.json'
       - 'tests/mnemonic-native-suffix-attribution.test.mjs'
       - '.github/workflows/mnemonic-native-rank-attribution.yml'
   workflow_dispatch:
@@ -14,15 +16,15 @@ on:
         options:
           - one-step
           - sparse
-        default: one-step
+        default: sparse
       run_id:
         description: Completed source workflow run ID
         required: true
-        default: '52416203695'
+        default: '52421770598'
       report_sha256:
         description: Verified source report SHA-256
         required: true
-        default: '002bdec4c5d527f9358e208b2b88b1d74d16022425265d32b39c37bd16477df6'
+        default: 'a6745f780df332cd7bdef07c0880dbec7cdf2000dd8c5fa9634e73ba0fa927f2'
 permissions:
   contents: read
   actions: read
@@ -39,17 +41,20 @@ jobs:
       - run: node --test tests/mnemonic-native-suffix-attribution.test.mjs tests/mnemonic-checksum-layout.test.mjs tests/mnemonic-sparse-rank-operators.test.mjs
       - uses: actions/download-artifact@v4
         with:
-          name: '${{ inputs.profile == ''sparse'' && ''glimmerfable-sparse-rank-operators'' || ''glimmerfable-one-step-operators'' }}'
-          run-id: '${{ inputs.run_id || ''52416203695'' }}'
+          name: '${{ inputs.profile == ''one-step'' && ''glimmerfable-one-step-operators'' || ''glimmerfable-sparse-rank-operators'' }}'
+          run-id: '${{ inputs.run_id || ''52421770598'' }}'
           github-token: '${{ github.token }}'
           path: source-results
       - name: Analyze locked source assessment
         env:
-          PROFILE: '${{ inputs.profile || ''one-step'' }}'
-          REPORT_SHA: '${{ inputs.report_sha256 || ''002bdec4c5d527f9358e208b2b88b1d74d16022425265d32b39c37bd16477df6'' }}'
+          PROFILE: '${{ inputs.profile || ''sparse'' }}'
+          REPORT_SHA: '${{ inputs.report_sha256 || ''a6745f780df332cd7bdef07c0880dbec7cdf2000dd8c5fa9634e73ba0fa927f2'' }}'
         run: |
           if [ "$PROFILE" = one-step ]; then
             node experiments/mnemonic/verify-one-step-artifact.mjs source-results "$REPORT_SHA" preflight.json
+          else
+            node experiments/mnemonic/verify-sparse-rank-artifact.mjs source-results "$REPORT_SHA" preflight.json
+            node experiments/mnemonic/verify-sparse-rank-ledger.mjs source-results preflight.json
           fi
           node experiments/mnemonic/audit-native-rank-attribution.mjs source-results attribution-results "$REPORT_SHA" "$PROFILE"
       - uses: actions/upload-artifact@v4
