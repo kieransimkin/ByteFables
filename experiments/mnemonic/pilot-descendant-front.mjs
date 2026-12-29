@@ -20,8 +20,9 @@ import {createLocalPruner} from './local-semantic-pruning.mjs';
 import {runDescendantArm} from './descendant-front.mjs';
 import {mappingObservations,mappingFitness} from './mapping-fitness.mjs';
 import {descendantSummary} from './descendant-summary.mjs';
-const [input,local,qualified,out]=process.argv.slice(2);
-assert.ok(input&&local&&qualified&&out,'Usage: pilot-descendant-front.mjs FROZEN LOCAL QUALIFIED OUT');
+import {descendantConfig,verifyDescendantFixtureDisjointness} from './descendant-experiment-config.mjs';
+const [input,local,qualified,out,profile='initial']=process.argv.slice(2);
+assert.ok(input&&local&&qualified&&out,'Usage: pilot-descendant-front.mjs FROZEN LOCAL QUALIFIED OUT [initial|replication]');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const checked=(p,h)=>{const b=readFileSync(p);assert.equal(hash(b),h,'Pinned input mismatch: '+p);return b;};
 const ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/suffix-qualification-results-v1.json',import.meta.url)));
@@ -38,9 +39,8 @@ const semantic=validateSemanticEmbeddings(JSON.parse(checked(paths.embeddings,ol
 checked(paths.vocabulary,old.source.evidenceSha256.vocabulary);
 const {model}=trainQuality(JSON.parse(checked(new URL('./quality-labels-v0.json',import.meta.url),old.source.labelsSha256)));
 const localPruner=createLocalPruner(semantic),caps=old.source.caps;
-const config={seeds:[0x4d463b01,0x4d463b02,0x4d463b03,0x4d463b04],generations:3,selectionPerSize:32,holdoutPerSize:64,layouts:['suffix'],policies:['local-random','local-semantic'],objectives:['quality','quality-stability'],parentReference:true,descendantLimit:2};
-const fixtureSet=new Set();
-for(const seed of config.seeds)for(const split of ['selection','holdout'])for(const x of makePublicFixtures(seed,split,split==='selection'?config.selectionPerSize:config.holdoutPerSize,hash)){assert.ok(!fixtureSet.has(x));fixtureSet.add(x);}
+const config=descendantConfig(profile);
+assert.equal(verifyDescendantFixtureDisjointness(hash),2304);
 function isSubset(g,compact){
  // Preserve the entire executable program and resource topology. Only word
  // lists may rotate or shrink, and every retained word must be from its
