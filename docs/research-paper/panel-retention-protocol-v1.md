@@ -11,3 +11,7 @@ Source register: [29 December](panel-retention-sources-2026-12-29.md). Results p
 ## Artifact verification and exact replay
 
 The digest-gated `experiments/mnemonic/verify-panel-retention-artifact.mjs` checks canonical genome hashes, frozen evidence, regenerated proposal pools and choices, all historical and fresh fixture identities, certificates, recorded gate evidence, both development panels, locked selections, mapping and quality arithmetic, exact retained-reference outcomes, paired summaries and exact archive membership. The manual `mnemonic-panel-retention-replay.yml` requires a completed source run ID and an independently established report SHA-256, re-runs native encoding and scoring, and compares every output byte. The PR workflow checks syntax and focused tests without requiring unavailable results. Neither recorded finite gate evidence nor verified arithmetic substitutes for a native replay. No completed artifact or replay has yet been verified.
+
+## Completed assessment
+
+See [results ledger](panel-retention-results-v1.json) and Figure R54 in the manuscript. The source run and report digest are now pinned for deterministic replay; all eight seeds and four arms are retained including negative results. Full replay pending.
