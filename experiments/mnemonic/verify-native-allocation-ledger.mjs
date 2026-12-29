@@ -16,7 +16,7 @@ for(const run of r.runs)for(const m of run.modes)for(const a of m.attempts)if(a.
  seen.add(run.seed+':'+a.id);changed+=a.mapping.observations.filter(o=>!o.exact).length;
 }
 assert.equal(changed,p.counts.changedObservations);
-const short=profile==='initial';
+const short=profile==='initial'||profile==='replication';
 for(const [i,mode] of l.modes.entries())for(const [j,op] of l.operators.entries())for(const [k,w] of p.widths.entries()){
  const row=short?r.byMode[mode].byOperator[op].byWidth[w]:r.byMode[mode][op].byWidth[w];
  near(short?row.distance:row.meanNormalizedDistance,p.distances[i][j][k]);
@@ -25,6 +25,14 @@ for(const [i,mode] of l.modes.entries())for(const [j,op] of l.operators.entries(
 for(const {comparison,directions} of p.contrasts)for(const [i,op] of l.operators.entries())for(const [j,w] of p.widths.entries()){
  const d=short?r.paired[comparison][w].byOperator[op].distance:r.paired[comparison][op][w].distance;
  assert.deepEqual([d.improved,d.unchanged,d.worsened],directions[i][j]);assert.equal(d.eligible,p.seeds);assert.equal(d.missing,0);
+}
+if(short){
+ assert.ok(p.blockMinusDirect264);
+ for(const [i,op] of l.operators.entries()){
+  const a=r.paired['payload-block-spread-minus-direct'][33].byOperator[op];
+  near(a.distance.mean,p.blockMinusDirect264.distance[i]);
+  for(const [j,k] of l.goals.entries())near(a.absoluteQualityDelta[k],p.blockMinusDirect264.absoluteQuality[i][j]);
+ }
 }
 const sensitivity=short?analyzeShort(r):analyzeLong(r);
 writeFileSync(out,JSON.stringify({schema:'BFL-native-allocation-sensitivity/1',profile,reportSha256:p.source.reportSha256,sensitivity},null,2)+'\n',{flag:'wx'});
