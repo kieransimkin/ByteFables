@@ -46,7 +46,8 @@ export function createBatchExchanger(reference,evidence){
   if(a.sentence!==b.sentence||a.node===b.node||a.to!==b.to||2*Math.min(a.words.length,b.words.length)<Math.max(a.words.length,b.words.length))continue;
   const shared=a.words.filter(w=>b.set.has(w)),union=a.words.length+b.words.length-shared.length;
   if(2*shared.length<union)continue;
-  const left=a.known.filter(w=>!b.outgoing.has(w)),right=b.known.filter(w=>!a.outgoing.has(w)),peersA=a.known.filter(w=>!left.includes(w)),peersB=b.known.filter(w=>!right.includes(w));
+  const left=a.known.filter(w=>!b.outgoing.has(w)),right=b.known.filter(w=>!a.outgoing.has(w));
+  const leftSet=new Set(left),rightSet=new Set(right),peersA=a.known.filter(w=>!leftSet.has(w)),peersB=b.known.filter(w=>!rightSet.has(w));
   if(left.length&&right.length&&peersA.length&&peersB.length)pairs.push({a,b,left,right,peersA,peersB});
  }
  function editsFor(p,left,right){
@@ -83,7 +84,14 @@ export function createBatchExchanger(reference,evidence){
   }));
   return {status:'proposed',strength:k,eligiblePairs:ps.length,topPairs:top.length,poolGains:pool.map(r=>r.gain),anchor,best,attempts};
  }
- return {propose};
+ // Read-only planning receipt: the exact same eligibility and ordering used by propose.
+ function planning(){
+  return {eligibleBasePairs:pairs.length,strengths:Object.fromEntries(STRENGTHS.map(k=>{
+   const ps=eligible(k);
+   return [k,{eligiblePairs:ps.length,topEight:ps.slice(0,8).map(({p,exposure})=>({edges:[p.a,p.b].map(e=>[e.sentence,e.node,e.index]),exclusiveKnown:[p.left.length,p.right.length],affectedShortClauses:exposure[0].affectedShortClauses,affectedLongClauses:exposure[0].affectedLongClauses,fullRankExposure:exposure.map(e=>e.fullRankExposure)}))}];
+  }))};
+ }
+ return {propose,planning};
 }
 export function summarize(rows){
  return Object.fromEntries(STRENGTHS.map(k=>{

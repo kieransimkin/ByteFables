@@ -1144,6 +1144,12 @@ The [protocol](coordinated-exchange-protocol-v1.md) tests larger mutation streng
 
 ![Figure R64. Coordinated exchange design (schematic).](figures/glimmerfable-coordinated-exchange-design.svg)
 
+### Coordinated exchange planning feasibility (Figure R65)
+
+Before assessment results were available, an independent Python calculation enumerated compatible edge pairs using the pinned original reference and embedding evidence, and computed exposure by subtracting exact clause capacities with per-edge exclusions. The [planning ledger](coordinated-exchange-planning-v1.json) records 1,373 compatible base pairs; 602 support 64 exchanges and 285 support 256. The top-eight full-language exposure ranges at 256/264 bits are 1.23–5.74%/1.48–6.84% for 64 and 4.44–21.03%/5.31–24.67% for 256 exchanges. All these selected pair counts affect two-word clauses only. This verifies planning feasibility, not native activation or semantic benefit. The actual JavaScript operator exposes the same stable ordered planning receipt for CI comparison; membership checks now use sets rather than repeated linear scans without changing candidate membership, ordering, strengths or RNG. The original assessment protocol remains fixed. No promotion.
+
+![Figure R65. Exact planned top-eight exposure ranges, not observed native effects.](figures/glimmerfable-coordinated-exchange-planning.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
