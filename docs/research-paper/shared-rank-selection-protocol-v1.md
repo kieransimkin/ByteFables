@@ -1,0 +1,11 @@
+# Prospective shared-rank selection-policy comparison
+
+Protocol fixed while source run 52593005301 was still verifying historical input, with no assessment artifacts available. Distinct from the original shared-rank diagnostic; no modification of its outcomes. Motivation: finite-sample selection criterion overfitting [69] and conditional variance reduction [78]. Lower variance alone is insufficient: assess whether the surrogate actually selects better native stories.
+
+Evaluate six policies per original seed over the same distinct qualified locked candidates. Random anchor is the lowest SHA-256 of domain, seed and immutable candidate ID, a deterministic pseudorandom ordering; use the same order for all score ties. Local maximizes recorded first-slot local gain. Native-maximin and shared-maximin maximize the minimum of the two width-specific development semantic means. Native-retain and shared-retain choose the corresponding maximin candidate only if both development width means are strictly positive, otherwise retain reference (zero change). No assessment scores, distances, tuning or weights enter choice; strict selector input contains only ID, local gain and development means. Frozen selection lock binds each seed's development input digest and choices to the independently audited source report SHA-256. The assessment artifact contains both splits, so this is prospective algorithmic separation, not a physically blinded new experiment.
+
+Evaluate the 48 policy opportunities (8 seeds x 6 arms) on the native assessment panel only. Equal-seed mean native semantic change and native mapping distance by width, development values, positive/negative/tied counts, both-width-positive and any-width-negative counts, retention. Fixed paired contrasts: local/random, native-maximin/random, shared-maximin/random, shared/native-maximin, shared/native-retain, shared-retain/shared-maximin. Preserve exact ties and unfavorable results. No winner is automatically promoted; the fixed pool and common fixtures induce dependence, no independent-sample inference, human memory or production guarantee. Any further tuned objective needs new fixtures.
+
+![Selection-policy comparison schematic](figures/glimmerfable-shared-rank-selection-design.svg)
+
+Results pending. See [source register](shared-rank-selection-sources-2026-12-29.md).
