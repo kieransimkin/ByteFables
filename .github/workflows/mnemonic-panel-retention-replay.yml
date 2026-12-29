@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/verify-panel-retention-artifact.mjs'
+      - 'experiments/mnemonic/verify-panel-retention-ledger.mjs'
+      - 'docs/research-paper/panel-retention-results-v1.json'
       - 'experiments/mnemonic/verify-panel-reference.mjs'
       - 'tests/mnemonic-verify-panel-reference.test.mjs'
       - '.github/workflows/mnemonic-panel-retention-replay.yml'
@@ -11,9 +13,11 @@ on:
       source_run_id:
         description: Completed panel retention run
         required: true
+        default: '52478918256'
       source_report_sha256:
         description: Independently verified source report SHA-256
         required: true
+        default: 'b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1'
 permissions:
   contents: read
   actions: read
@@ -29,7 +33,6 @@ jobs:
       - run: node --test tests/mnemonic-panel-retention.test.mjs tests/mnemonic-verify-panel-reference.test.mjs tests/mnemonic-semantic-exchange.test.mjs tests/mnemonic-semantic-context-cache.test.mjs
   replay:
     needs: tests
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -53,16 +56,18 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-panel-retention
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || ''52478918256'' }}'
           github-token: '${{ github.token }}'
           path: source-results
       - name: Verify and reproduce the locked independent-panel assessment
         env:
-          REPORT_SHA: '${{ inputs.source_report_sha256 }}'
+          REPORT_SHA: '${{ inputs.source_report_sha256 || ''b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1'' }}'
         run: |
           node experiments/mnemonic/verify-panel-retention-artifact.mjs source-results "$REPORT_SHA" local-input original-preflight.json
           node experiments/mnemonic/pilot-panel-retention.mjs local-input block-input panel-results
           node experiments/mnemonic/verify-panel-retention-artifact.mjs panel-results "$REPORT_SHA" local-input reproduced-preflight.json
+          node experiments/mnemonic/verify-panel-retention-ledger.mjs source-results original-preflight.json
+          node experiments/mnemonic/verify-panel-retention-ledger.mjs panel-results reproduced-preflight.json
           cmp original-preflight.json reproduced-preflight.json
           diff -qr source-results panel-results
           mkdir replay-evidence
