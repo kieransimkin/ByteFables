@@ -2,6 +2,10 @@ name: GlimmerFable independent panel retention replay
 on:
   pull_request:
     paths:
+      - 'experiments/mnemonic/panel-transfer-diagnostic.mjs'
+      - 'experiments/mnemonic/analyse-panel-transfer.mjs'
+      - 'tests/mnemonic-panel-transfer-diagnostic.test.mjs'
+      - 'docs/research-paper/panel-transfer-diagnostic-v1.json'
       - 'experiments/mnemonic/verify-panel-retention-artifact.mjs'
       - 'experiments/mnemonic/verify-panel-retention-ledger.mjs'
       - 'docs/research-paper/panel-retention-results-v1.json'
@@ -30,7 +34,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check experiments/mnemonic/verify-panel-retention-artifact.mjs
-      - run: node --test tests/mnemonic-panel-retention.test.mjs tests/mnemonic-verify-panel-reference.test.mjs tests/mnemonic-semantic-exchange.test.mjs tests/mnemonic-semantic-context-cache.test.mjs
+      - run: node --test tests/mnemonic-panel-transfer-diagnostic.test.mjs tests/mnemonic-panel-retention.test.mjs tests/mnemonic-verify-panel-reference.test.mjs tests/mnemonic-semantic-exchange.test.mjs tests/mnemonic-semantic-context-cache.test.mjs
   replay:
     needs: tests
     runs-on: ubuntu-latest
@@ -64,6 +68,7 @@ jobs:
           REPORT_SHA: '${{ inputs.source_report_sha256 || ''b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1'' }}'
         run: |
           node experiments/mnemonic/verify-panel-retention-artifact.mjs source-results "$REPORT_SHA" local-input original-preflight.json
+          node experiments/mnemonic/analyse-panel-transfer.mjs source-results transfer-diagnostic.json
           node experiments/mnemonic/pilot-panel-retention.mjs local-input block-input panel-results
           node experiments/mnemonic/verify-panel-retention-artifact.mjs panel-results "$REPORT_SHA" local-input reproduced-preflight.json
           node experiments/mnemonic/verify-panel-retention-ledger.mjs source-results original-preflight.json
@@ -71,6 +76,7 @@ jobs:
           cmp original-preflight.json reproduced-preflight.json
           diff -qr source-results panel-results
           mkdir replay-evidence
+          cp transfer-diagnostic.json replay-evidence/transfer-diagnostic.json
           cp original-preflight.json replay-evidence/preflight.json
           cp reproduced-preflight.json replay-evidence/reproduced-preflight.json
       - uses: actions/upload-artifact@v4

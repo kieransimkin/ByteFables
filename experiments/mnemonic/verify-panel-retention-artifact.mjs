@@ -168,7 +168,7 @@ assert.equal(fixtures.size,20928);
 assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),128);
 assert.equal(Object.values(selectedCounts).reduce((a,b)=>a+b,0),32);
 const summary=summarize(report.runs);
-for(const k of ['byArm','paired','semanticEffectConvention'])assert.deepEqual(summary[k],report[k]);
+for(const k of ['byArm','paired','semanticEffectConvention'])assert.deepEqual(JSON.parse(JSON.stringify(summary[k])),report[k]); // Match JSON's signed-zero representation.
 assert.deepEqual(readdirSync(dir).sort(),Object.keys(files).sort(),'Unexpected or missing artifact members');
 const result={schema:'BFL-panel-retention-preflight/1',reportSha256:expected,counts,selectedCounts,retainedReferences:report.byArm['retain-reference'].retained,uniqueSeedDevelopment:uniqueDevelopment.size,uniqueDevelopmentObservations:32*uniqueDevelopment.size,uniqueGenomeFiles:genomes.size,uniqueQualifiedGenomes:uniqueQualified.size,uniqueSeedAssessments:uniqueAssessments.size,uniqueAssessmentObservations:128*uniqueAssessments.size,files,limitations:'Artifact identities, regenerated pools and choices, construction certificates, fixture provenance, locks, stored finite gates and development/assessment arithmetic verified. Reference retention is checked as exact identity with zero distance and all zero deltas. Native encoding, finite mutation trials and quality scoring require the deterministic rerun.'};
 writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(result,null,2));

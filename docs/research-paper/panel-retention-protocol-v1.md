@@ -15,3 +15,7 @@ The digest-gated `experiments/mnemonic/verify-panel-retention-artifact.mjs` chec
 ## Completed assessment
 
 See [results ledger](panel-retention-results-v1.json) and Figure R54 in the manuscript. The source run and report digest are now pinned for deterministic replay; all eight seeds and four arms are retained including negative results. Full replay pending.
+
+## Post-hoc transfer diagnostic
+
+See [diagnostic methods](panel-transfer-diagnostic-2026-12-29.md) and Figure R55. The original replay preflight encountered a JSON signed-zero comparison failure; the verifier now compares the serialized summary without altering the historical report or exact byte replay gate. Diagnostic calculations are retrospective and do not change any selector.

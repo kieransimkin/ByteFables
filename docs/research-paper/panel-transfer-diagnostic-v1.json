@@ -1,0 +1,88 @@
+{
+  "schema": "BFL-panel-transfer-diagnostic/1",
+  "sourceReportSha256": "b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1",
+  "counts": {
+    "seeds": 8,
+    "qualifiedDistinct": 127,
+    "assessedDistinctNonReference": 19,
+    "unassessedDistinct": 108,
+    "allFourDevelopmentPositive": 14,
+    "assessedAllFourDevelopmentPositive": 5,
+    "assessedBothHoldoutPositive": 3,
+    "assessedAllFourDevelopmentAndBothHoldoutPositive": 0
+  },
+  "widths": {
+    "32": {
+      "full": {
+        "panelCorrelation": -0.14735666471321282,
+        "panelMeanAbsoluteGap": 0.010224325192969034,
+        "panelSignAgreement": 53,
+        "bothPanelsPositive": 37,
+        "localPooledCorrelation": 0.03724643947103829,
+        "pooledMean": 0.0013362835772523687
+      },
+      "selected": {
+        "panelCorrelation": -0.13972452833006474,
+        "panelMeanAbsoluteGap": 0.009351598875442145,
+        "panelSignAgreement": 9,
+        "bothPanelsPositive": 8,
+        "localPooledCorrelation": 0.2276236550309458,
+        "pooledMean": 0.00337319756516875,
+        "pooledHoldoutCorrelation": -0.470140992239562,
+        "localHoldoutCorrelation": -0.003670880075645624,
+        "worstHoldoutCorrelation": -0.418854750137487,
+        "gapAbsoluteErrorCorrelation": -0.19638792560879553,
+        "withinSeedPooledHoldoutCorrelation": -0.22904125841235926,
+        "leaveOneSeedOutPooledHoldoutRange": [
+          -0.6475483145878572,
+          -0.34442461797055735
+        ],
+        "holdoutMean": 0.0009128536779604918,
+        "pooledHoldoutSignAgreement": 11,
+        "pooledPositive": 16,
+        "pooledAndHoldoutPositive": 10
+      }
+    },
+    "33": {
+      "full": {
+        "panelCorrelation": 0.05105468309508767,
+        "panelMeanAbsoluteGap": 0.00858580033765345,
+        "panelSignAgreement": 65,
+        "bothPanelsPositive": 45,
+        "localPooledCorrelation": -0.01135138221317086,
+        "pooledMean": 0.0019933976513568635
+      },
+      "selected": {
+        "panelCorrelation": 0.1858188827838368,
+        "panelMeanAbsoluteGap": 0.006467322575910583,
+        "panelSignAgreement": 11,
+        "bothPanelsPositive": 9,
+        "localPooledCorrelation": 0.5685323925279689,
+        "pooledMean": 0.0027070366711810846,
+        "pooledHoldoutCorrelation": -0.19585642263528102,
+        "localHoldoutCorrelation": 0.23464122473360505,
+        "worstHoldoutCorrelation": -0.18615299135911134,
+        "gapAbsoluteErrorCorrelation": -0.09223772045423652,
+        "withinSeedPooledHoldoutCorrelation": -0.3607565263422386,
+        "leaveOneSeedOutPooledHoldoutRange": [
+          -0.3300998068162236,
+          0.06525029724089162
+        ],
+        "holdoutMean": -0.00042776553779299827,
+        "pooledHoldoutSignAgreement": 11,
+        "pooledPositive": 15,
+        "pooledAndHoldoutPositive": 7
+      }
+    }
+  },
+  "duplicateSlotSensitivity": {
+    "localPooledCorrelation": [
+      0.030226250968031602,
+      -0.016065601309465667
+    ],
+    "localHoldoutCorrelation": [
+      0.012596815506093277,
+      0.27433488399839995
+    ]
+  }
+}
