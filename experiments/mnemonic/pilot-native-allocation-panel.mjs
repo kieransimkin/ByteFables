@@ -21,8 +21,9 @@ import {RANK_OPERATORS,transposeWordRanks,describeRankEdit} from './sparse-rank-
 import {MODES,nativeAllocationSummary} from './native-allocation-summary.mjs';
 import {makePayloadBlockCandidate} from './payload-block-candidate.mjs';
 import {descendantConfig,verifyDescendantFixtureDisjointness} from './descendant-experiment-config.mjs';
-const [input,local,qualified,blocks,out,expectedBlocksSha]=process.argv.slice(2);
-assert.ok(input&&local&&qualified&&blocks&&out&&/^[a-f0-9]{64}$/.test(expectedBlocksSha??''),'Usage: pilot-native-allocation-panel.mjs FROZEN LOCAL QUALIFIED BLOCKS OUT BLOCKS_REPORT_SHA256');
+import {nativeAllocationConfig,addAllocationFixtures} from './native-allocation-config.mjs';
+const [input,local,qualified,blocks,out,expectedBlocksSha,profile='initial']=process.argv.slice(2);
+assert.ok(input&&local&&qualified&&blocks&&out&&/^[a-f0-9]{64}$/.test(expectedBlocksSha??''),'Usage: pilot-native-allocation-panel.mjs FROZEN LOCAL QUALIFIED BLOCKS OUT BLOCKS_REPORT_SHA256 [initial|replication]');
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const checked=(p,h)=>{const b=readFileSync(p);assert.equal(hash(b),h,'Pinned input mismatch: '+p);return b;};
 const ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/suffix-qualification-results-v1.json',import.meta.url)));
@@ -63,7 +64,7 @@ for(const a of MODES)for(const b of MODES.filter(m=>m!==a)){
  const rows=blockReport.cross.filter(x=>x.from===a&&x.to===b);assert.equal(rows.length,1);
  for(const size of SIZES)assert.deepEqual(rows[0].byWidth[size],{attempted:19,rejected:19,samePayload:0,differentPayload:0});
 }
-const config={seeds:Array.from({length:16},(_,i)=>0x4d463f01+i),modes:[...MODES],operators:[...RANK_OPERATORS],gatePerSize:32,assessmentPerSize:64,rngDomain:'BFL-native-allocation-panel/1'};
+const config=nativeAllocationConfig(profile);
 const rngSeedFor=seed=>Number.parseInt(hash(config.rngDomain+':'+seed+':rng').slice(0,8),16);
 assert.equal(new Set(config.seeds.map(rngSeedFor)).size,config.seeds.length);
 assert.equal(verifyDescendantFixtureDisjointness(hash),2304);
@@ -75,8 +76,8 @@ for(const seed of Array.from({length:16},(_,i)=>0x4d463e01+i))for(const split of
 assert.equal(seenFixtures.size,8448);
 for(const x of qualificationFixtures.filter(x=>!syntheticFixtures(0).includes(x))){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
 assert.equal(seenFixtures.size,8512);
-for(const seed of config.seeds)for(const split of ['selection','holdout'])for(const x of makePublicFixtures(seed,split,split==='selection'?32:64,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
-assert.equal(seenFixtures.size,11584);
+if(profile==='replication')assert.equal(addAllocationFixtures(seenFixtures,'initial',hash),11584);
+assert.equal(addAllocationFixtures(seenFixtures,profile,hash),profile==='initial'?11584:14656);
 function score(genome,fixtures){
  const c=compileGenome(genome),risk=createSemanticDistinctivenessScorer(genome,semantic),confusions=lexicalConfusions(lexical,genome);
  const totals={coherent:0,recallDistinctiveness:0,semanticDistinctiveness:0,pronunciationCoverage:0,withinStoryNearPhoneFraction:0,crossClauseRepeatFraction:0,vocabularyHomophoneFraction:0,semanticTokenCoverage:0,alternativeCoverage:0,completeSlotCoverage:0,fixedSlotFraction:0,unparsedFraction:0};
