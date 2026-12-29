@@ -1060,6 +1060,10 @@ The [diagnostic ledger](panel-transfer-diagnostic-v1.json) and [methods note](pa
 
 The first [exact replay attempt](https://github.com/kieransimkin/ByteFables/actions/runs/52481376819) passed focused tests and input verification but failed summary comparison on JSON's conversion of negative zero to zero. The verifier now compares the recomputed summary in its JSON representation; historical report digest and exact full replay remain unchanged. Replay completion is not yet established.
 
+### Prospective full-pool transfer diagnostic
+
+The [full-pool protocol](full-pool-transfer-protocol-v1.md) extends Figure R55 without changing any locked candidate or selector. All 127 qualified seed/genome identities will be scored on two globally common fresh panels of 32 synthetic fixtures per width each (16,256 candidate observations), alongside the unchanged reference. Per-story paired semantic variance, panel agreement, local/development transfer correlations, and the previously assessed 19 versus previously unassessed 108 will be reported separately. This addresses incomplete assessment coverage, not population selection bias; common fixtures induce dependence and no human recall or promotion claim follows. The motivation remains finite-sample selection overfitting and independent evaluation [69,74]. Results pending.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
