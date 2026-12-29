@@ -9,3 +9,7 @@ Predeclared descriptive outputs: by candidate, width, panel, native and shared p
 ![Shared-rank design (schematic)](figures/glimmerfable-shared-rank-design.svg)
 
 Source register: [29 December](shared-rank-fitness-sources-2026-12-29.md). Results pending.
+
+## Independent audit gate
+
+The separate Python auditor recomputes fixture and shared-tag receipts from the declared domains, checks original report and lock digests, exact candidate and shard membership, per-panel observation order, score/distance ranges and exact word-token distance lattice, story-hash/distance agreement and shared reference identity. It independently calculates all paired means, sample variances, variance ratios, positive and unchanged counts, and cross-panel correlations. Undefined ratios and correlations remain null; the pooled ratio is a ratio of mean variances rather than an average of candidate ratios. It requires a separately obtained completed report SHA-256. This audit checks recorded data and arithmetic, not native rank inverses or the scorer itself. No new selection or outcome is introduced.
