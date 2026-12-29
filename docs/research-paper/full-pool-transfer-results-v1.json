@@ -1,0 +1,127 @@
+{
+  "schema": "BFL-full-pool-publication/1",
+  "source": {
+    "runId": 52483979069,
+    "artifactId": 18130121887,
+    "archiveSha256": "5d65f41b4f22fdbef386929a78ecb1156af1f3091345361e334180eb8223ce91",
+    "reportSha256": "e5ae875767acf4f2fd35c64e1762998ddfa934f1291a64e8de99db5d4bf976f0",
+    "originalRunId": 52478918256,
+    "originalReportSha256": "b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1",
+    "originalReplayRunId": 52483219065
+  },
+  "fixtureSha256": {
+    "fresh-a": "f15f95aec8684b6c4fd62fcd72814c7b6fa0df29a27dfee47480bf53b9d18839",
+    "fresh-b": "eaefff79fb3e945f1b7b060252f1863e5fad8b15eeec3b261338c14aae124321"
+  },
+  "counts": {
+    "seeds": 8,
+    "candidates": 127,
+    "previouslyAssessed": 19,
+    "previouslyUnassessed": 108,
+    "candidateObservations": 16256,
+    "uniqueFixtures": 128,
+    "referenceObservations": 128,
+    "allFourDevelopmentPositive": 14,
+    "allFourFreshPositive": 5,
+    "allFourDevelopmentAndFreshPositive": 0
+  },
+  "groups": {
+    "all": {
+      "32": {
+        "n": 127,
+        "localFreshCorrelation": -0.004379005551533565,
+        "pooledDevelopmentFreshCorrelation": 0.03218523240926638,
+        "worstDevelopmentFreshCorrelation": -0.006697640126210837,
+        "withinSeedDevelopmentFreshCorrelation": 0.09530985452253174,
+        "freshPanelCorrelation": 0.025838503674653835,
+        "freshPanelSignAgreement": 46,
+        "freshPanelMeanAbsoluteGap": 0.003679968396308549,
+        "developmentMean": 0.0013362835772523687,
+        "freshMean": 0.0004925187245151473,
+        "freshPositive": 77,
+        "meanPairedSampleVariance": 0.00042649174561084827,
+        "meanPairedStandardError": 0.0036274040496136768
+      },
+      "33": {
+        "n": 127,
+        "localFreshCorrelation": 0.1779978659963623,
+        "pooledDevelopmentFreshCorrelation": -0.008066385855799482,
+        "worstDevelopmentFreshCorrelation": -0.05688196606900741,
+        "withinSeedDevelopmentFreshCorrelation": 0.025055695720658275,
+        "freshPanelCorrelation": 0.04021541098217479,
+        "freshPanelSignAgreement": 61,
+        "freshPanelMeanAbsoluteGap": 0.0030499561807884996,
+        "developmentMean": 0.0019933976513568635,
+        "freshMean": -0.0007369209377645261,
+        "freshPositive": 43,
+        "meanPairedSampleVariance": 0.000430378136804568,
+        "meanPairedStandardError": 0.0036476169553005242
+      }
+    },
+    "previouslyAssessed": {
+      "32": {
+        "n": 19,
+        "localFreshCorrelation": -0.2399695296144104,
+        "pooledDevelopmentFreshCorrelation": 0.08239840841264376,
+        "worstDevelopmentFreshCorrelation": 0.18002874638554742,
+        "withinSeedDevelopmentFreshCorrelation": 0.16084559152056774,
+        "freshPanelCorrelation": 0.10989953102969065,
+        "freshPanelSignAgreement": 10,
+        "freshPanelMeanAbsoluteGap": 0.0031683054255958612,
+        "developmentMean": 0.00337319756516875,
+        "freshMean": 0.0006250839473823647,
+        "freshPositive": 13,
+        "meanPairedSampleVariance": 0.0004194260708586802,
+        "meanPairedStandardError": 0.0035980662304356454
+      },
+      "33": {
+        "n": 19,
+        "localFreshCorrelation": 0.2047862475414212,
+        "pooledDevelopmentFreshCorrelation": -0.04813466753073823,
+        "worstDevelopmentFreshCorrelation": -0.1536621037993183,
+        "withinSeedDevelopmentFreshCorrelation": -0.22940623191953546,
+        "freshPanelCorrelation": 0.15729074152065317,
+        "freshPanelSignAgreement": 9,
+        "freshPanelMeanAbsoluteGap": 0.003559966254848298,
+        "developmentMean": 0.0027070366711810846,
+        "freshMean": -0.0009883454241532297,
+        "freshPositive": 7,
+        "meanPairedSampleVariance": 0.00042439062096840926,
+        "meanPairedStandardError": 0.0036262882709434175
+      }
+    },
+    "previouslyUnassessed": {
+      "32": {
+        "n": 108,
+        "localFreshCorrelation": 0.043290961371790594,
+        "pooledDevelopmentFreshCorrelation": 0.01730371953933497,
+        "worstDevelopmentFreshCorrelation": -0.05195426670111583,
+        "withinSeedDevelopmentFreshCorrelation": 0.0036048154768819657,
+        "freshPanelCorrelation": 0.02485163446457932,
+        "freshPanelSignAgreement": 36,
+        "freshPanelMeanAbsoluteGap": 0.003769983178193189,
+        "developmentMean": 0.000977937597896709,
+        "freshMean": 0.0004691970649366551,
+        "freshPositive": 64,
+        "meanPairedSampleVariance": 0.0004277347809839151,
+        "meanPairedStandardError": 0.003632565332617219
+      },
+      "33": {
+        "n": 108,
+        "localFreshCorrelation": 0.1808804624079338,
+        "pooledDevelopmentFreshCorrelation": 0.004515015336154209,
+        "worstDevelopmentFreshCorrelation": -0.026068781764739788,
+        "withinSeedDevelopmentFreshCorrelation": 0.07231538368138933,
+        "freshPanelCorrelation": 0.007605370068192429,
+        "freshPanelSignAgreement": 52,
+        "freshPanelMeanAbsoluteGap": 0.0029602321862779797,
+        "developmentMean": 0.0018678500460174172,
+        "freshMean": -0.0006926888521961431,
+        "freshPositive": 36,
+        "meanPairedSampleVariance": 0.00043143149607204046,
+        "meanPairedStandardError": 0.003651369223844831
+      }
+    }
+  },
+  "limitations": "Descriptive fixed candidate pool, common synthetic fixtures, correlated observations. No population inference, human recall claim, or promotion."
+}
