@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 function figure(p,modes,operators){
- const short=p.profile==='initial',max=short?.2:.04;
+ const short=p.profile!=='long',max=short?.2:.04;
  const t=(x,y,v,z=15,b=false)=>`<text x="${x}" y="${y}" font-size="${z}"${b?' font-weight="700"':''}>${v}</text>`;
- let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" aria-label="Native allocation matched stability"><title>Native allocation matched stability</title><rect width="1000" height="410" fill="white"/><g font-family="Arial,Helvetica,sans-serif" fill="#172735">`+t(24,35,short?"Native payload-block spread improves 264-bit stability":"Long-width stability favors payload-block spread at 2,112 bits",24,true)+t(24,64,`${p.seeds} matched seeds per operator and allocation; mean normalized token distance (%)`,15);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" aria-label="Native allocation matched stability"><title>Native allocation matched stability</title><rect width="1000" height="410" fill="white"/><g font-family="Arial,Helvetica,sans-serif" fill="#172735">`+t(24,35,short?(p.profile==="replication"?"Independent replication confirms 264-bit stability gain":"Native payload-block spread improves 264-bit stability"):"Long-width stability favors payload-block spread at 2,112 bits",24,true)+t(24,64,`${p.seeds} matched seeds per operator and allocation; mean normalized token distance (%)`,15);
  for(const [i,m] of modes.entries())s+=t(300+i*225,105,m,15,true);
  for(const [i,op] of operators.entries())for(const [j,w] of p.widths.entries()){
   const y=125+i*100+j*45;s+=t(24,y+20,op+" · "+(w*8).toLocaleString("en-US")+" bits",16,true);
