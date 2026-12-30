@@ -10,4 +10,4 @@ Use 64 held-out synthetic payloads per width and 8 new gate payloads per width, 
 
 ![Exposure-first coherence safeguard](figures/glimmerfable-exposure-coherence-guard.svg)
 
-Results pending.
+Completed results: [ledger](exposure-coherence-results-v1.json), Figure R76. Local digest, lock, budget, fixture and summary checks passed. Independent structural publication audit pending. Negative held-out coherence result preserved; no selection change.

@@ -1,0 +1,42 @@
+name: GlimmerFable exposure-coherence publication audit
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-exposure-coherence-guard.py'
+      - 'experiments/mnemonic/verify-exposure-coherence-publication.py'
+      - 'tests/test_exposure_coherence_guard_audit.py'
+      - 'docs/research-paper/exposure-coherence-results-v1.json'
+      - '.github/workflows/mnemonic-exposure-coherence-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_exposure_coherence_guard_audit.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-guard
+          run-id: '52664209757'
+          github-token: '${{ github.token }}'
+          path: assessment
+      - run: python experiments/mnemonic/audit-exposure-coherence-guard.py qualification assessment fdf3c7eaca13215d21cb50a31082197b5d0d0a7566d08a9efdffb9b4cc5f24cd audit.json
+      - run: python experiments/mnemonic/verify-exposure-coherence-publication.py audit.json docs/research-paper/exposure-coherence-results-v1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-publication-audit
+          path: audit.json
+          if-no-files-found: error
