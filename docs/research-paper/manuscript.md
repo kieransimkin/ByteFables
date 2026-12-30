@@ -1340,6 +1340,12 @@ The next engineering gate prepares 12 synthetic operational frames covering all 
 
 ![Figure R87. Planned full-rendering review gate for typed rewrite sources.](figures/glimmerfable-potbot-typed-review-pilot.svg)
 
+### Frozen review export coverage (Figure R88)
+
+The [pinned-renderer workflow](https://github.com/kieransimkin/ByteFables/actions/runs/52682166891) completed successfully. A local independent Python audit of downloaded artifact 18212298011 verified the archive and export SHA-256 digests, all 36 frame/rendering-set/packet commitments, 114 distinct plan identities and normalized texts, and all blank review decisions. The [publication audit and provenance](potbot-typed-review-export-audit-v1.md) record the exact counts: 36 will, 24 must, 36 may and 18 must-not renderings, including 12 canonical and 102 noncanonical texts. A separate standard-library audit gate pins the export bytes and produces a blank CSV worksheet for subsequent independent review. No new empirical semantic or model-quality result is implied; no rendering has an independent review decision, and no source is admitted. The original qualification scopes and codec identities remain unchanged.
+
+![Figure R88. Observed structural rendering coverage of the frozen pilot export, not semantic quality.](figures/glimmerfable-potbot-review-export-coverage.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
