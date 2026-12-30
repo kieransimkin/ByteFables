@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/mnemonic/glimmerfable-native-score-stability.mjs'
       - 'experiments/mnemonic/model-evidence-json.mjs'
+      - 'experiments/mnemonic/run-native-diagnostics.py'
+      - 'tests/test_native_diagnostic_runner.py'
       - 'experiments/mnemonic/audit-proposal-pool-screening.py'
       - 'tests/test_proposal_pool_screening_audit.py'
       - 'tests/mnemonic-model-evidence-json.test.mjs'
@@ -30,6 +32,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_proposal_pool_screening_audit.py -v
+      - run: python -m unittest discover -s tests -p test_native_diagnostic_runner.py -v
       - run: node --test tests/mnemonic-native-score-stability.test.mjs tests/mnemonic-model-evidence-json.test.mjs
       - uses: actions/download-artifact@v4
         with:
@@ -37,16 +40,9 @@ jobs:
           run-id: '52840103262'
           github-token: '${{ github.token }}'
           path: screening
-      - run: |
-          python experiments/mnemonic/verify-screening-cache-replay.py screening > screening-replay.json
-          python experiments/mnemonic/audit-proposal-pool-screening.py screening > screening-stored-audit.json
-          node experiments/mnemonic/glimmerfable-native-score-stability.mjs screening > native-score-stability.json
-          python -c 'import json; d=json.load(open("native-score-stability.json")); assert len(d["rows"]) == 224 and len(d["fits"]) == 14 and len(d["comparisons"]) == 16 and d["selectedModel"] is None'
+      - run: python experiments/mnemonic/run-native-diagnostics.py screening diagnostics --mode stability
       - uses: actions/upload-artifact@v4
         with:
           name: glimmerfable-native-score-stability
-          path: |
-            native-score-stability.json
-            screening-replay.json
-            screening-stored-audit.json
+          path: diagnostics/
           if-no-files-found: error
