@@ -532,6 +532,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [84] Sundararajan, M., Taly, A., & Yan, Q. (2017). Axiomatic Attribution for Deep Networks. ICML, PMLR 70, 3319–3328. https://proceedings.mlr.press/v70/sundararajan17a.html
 
+[85] Mostafazadeh, N., Chambers, N., He, X., Parikh, D., Batra, D., Vanderwende, L., Kohli, P., & Allen, J. (2016). A Corpus and Cloze Evaluation for Deeper Understanding of Commonsense Stories. NAACL-HLT, 839–849. https://doi.org/10.18653/v1/N16-1098
+
+[86] Gardner, M., Artzi, Y., Basmov, V., Berant, J., Bogin, B., Chen, S., Dasigi, P., Dua, D., Elazar, Y., Gottumukkala, A., Gupta, N., Hajishirzi, H., Ilharco, G., Khashabi, D., Lin, K., Liu, J., Liu, N. F., Mulcaire, P., Ning, Q., Singh, S., Smith, N. A., Subramanian, S., Tsarfaty, R., Wallace, E., Zhang, A., & Zhou, B. (2020). Evaluating Models' Local Decision Boundaries via Contrast Sets. Findings of ACL: EMNLP, 1307–1323. https://doi.org/10.18653/v1/2020.findings-emnlp.117
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1275,6 +1279,12 @@ Inspection of the frozen quality model shows a sentence-level logistic score mul
 ![Figure R80. RMS paired component changes on fresh D.](figures/glimmerfable-coherence-feature-decomposition-results.svg)
 
 Actor/action profile contribution changes dominate in magnitude: fresh D RMS 2.1062/0.9254 pp at 256/264 bits versus 0.3224/0.2119 pp for form. All three penalty contribution changes and factor changes are exactly zero across all four panels; raw and final coherence deltas coincide in this restricted candidate population. This is not a variance partition; contributions covary. Profile within-seed correlations A/B are −0.0466/−0.3701, C/D −0.0385/+0.0870. Full coherence agreement C/D is −0.0946/+0.2231, compared with −0.0151/−0.4411 A/B. Literal locality agreement A/B +0.2998/+0.3906 reverses to −0.2252/−0.4599 C/D. Thus neither larger panels nor a literal overlap metric reliably solves candidate ranking in these fixed experiments. The next prospective milestone should construct labeled, group-separated narrative contrasts (order permutations, referent continuity, causal and temporal consistency) and evaluate order-sensitive models against the frozen baseline before using any new coherence objective. Controlled labels are not a substitute for human judgments. No changes to codec, proxy, selection or promotion.
+
+### Prospective narrative contrast benchmark (Figure R81)
+
+R80 motivates evaluating narrative relationships rather than only sentence-quality statistics. The [protocol](narrative-contrast-benchmark-protocol-v1.md) defines 48 original synthetic matched contrasts across 12 scenario families (24/12/12 train/development/holdout pairs), covering order, referent, temporal and causal constraints. Prior entity-based coherence [83], commonsense story evaluation [85] and contrast-set methodology [86] motivate the design. Every pair preserves the case-insensitive word multiset; whole scenario families stay in one split. Evaluate the historical frozen sentence and story scores, literal locality and a constant comparator without new training; report pairwise ties, missingness and strict family wins. Labels are author-intended under explicit synthetic-world assumptions, not independently reviewed. Public held-out results will be a diagnostic benchmark rather than a final unseen test after future tuning. See [sources](narrative-contrast-benchmark-sources-2026-12-30.md). Results pending.
+
+![Figure R81. Family-separated narrative contrast benchmark (schematic).](figures/glimmerfable-narrative-contrast-benchmark.svg)
 
 ## Human delayed-recall study design sensitivity
 

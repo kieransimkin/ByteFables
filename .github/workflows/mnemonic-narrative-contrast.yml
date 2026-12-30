@@ -1,0 +1,31 @@
+name: GlimmerFable narrative contrast baseline
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/narrative-contrast-corpus-v1.json'
+      - 'experiments/mnemonic/narrative-contrast-benchmark.mjs'
+      - 'experiments/mnemonic/assess-narrative-contrast.mjs'
+      - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/quality-labels-v0.json'
+      - 'experiments/mnemonic/coherence-feature-decomposition.mjs'
+      - 'tests/mnemonic-narrative-contrast.test.mjs'
+      - '.github/workflows/mnemonic-narrative-contrast.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/assess-narrative-contrast.mjs && node --test tests/mnemonic-narrative-contrast.test.mjs
+      - run: node experiments/mnemonic/assess-narrative-contrast.mjs report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-narrative-contrast-baseline
+          path: report.json
+          if-no-files-found: error
