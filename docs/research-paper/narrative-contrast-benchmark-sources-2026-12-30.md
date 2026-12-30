@@ -11,3 +11,8 @@ New [86] Gardner, M., Artzi, Y., Basmov, V., Berant, J., Bogin, B., Chen, S., Da
 Other search results: LSDSem 2017 Story Cloze shared task https://aclanthology.org/W17-0906/ and author task page https://cs.rochester.edu/nlp/rocstories/LSDSem17/ (related leads not analyzed), ACL EMNLP conference listings (duplicate metadata), PDF search snippets for [83], [86] and ACL W16-25 (not opened or analyzed), institutional ROCStories general page duplicate. Rank-limited scoping, not exhaustive. No full text reviewed or claim of superiority.
 
 Internal d13b03d66ee70837c2e9788976d08efc07c718c2: #203 merged, six checks passed including independent audit 52671395820. Inspected AGENTS.md, quality-model.mjs, existing labels metadata (72 rows, Git blob 320c8a9ff32d08bf50ffe809adbcc07917cb68db), MIT LICENSE and R80 ledger. Corpus authored here; all 48 bag matches checked during construction. Benchmark runner and four tests committed; actual Node regression and baseline CI pending. Family grouping is scenario-level; shared construction patterns remain a limitation. No human labels or new model training.
+
+
+### Baseline completed
+
+Run 52672948916 passed. Archive/report digests and all 192 pair margins, outcomes and overall counts independently checked locally. See narrative-contrast-baseline-results-v1.json. New context ranking is a separate prospective diagnostic.

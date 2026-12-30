@@ -536,6 +536,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [86] Gardner, M., Artzi, Y., Basmov, V., Berant, J., Bogin, B., Chen, S., Dasigi, P., Dua, D., Elazar, Y., Gottumukkala, A., Gupta, N., Hajishirzi, H., Ilharco, G., Khashabi, D., Lin, K., Liu, J., Liu, N. F., Mulcaire, P., Ning, Q., Singh, S., Smith, N. A., Subramanian, S., Tsarfaty, R., Wallace, E., Zhang, A., & Zhou, B. (2020). Evaluating Models' Local Decision Boundaries via Contrast Sets. Findings of ACL: EMNLP, 1307–1323. https://doi.org/10.18653/v1/2020.findings-emnlp.117
 
+[87] Burges, C. J. C., Shaked, T., Renshaw, E., Lazier, A., Deeds, M., Hamilton, N., & Hullender, G. (2005). Learning to Rank using Gradient Descent. Microsoft Research, MSR-TR-2005-06. https://www.microsoft.com/en-us/research/publication/learning-to-rank-using-gradient-descent/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1282,9 +1284,19 @@ Actor/action profile contribution changes dominate in magnitude: fresh D RMS 2.1
 
 ### Prospective narrative contrast benchmark (Figure R81)
 
-R80 motivates evaluating narrative relationships rather than only sentence-quality statistics. The [protocol](narrative-contrast-benchmark-protocol-v1.md) defines 48 original synthetic matched contrasts across 12 scenario families (24/12/12 train/development/holdout pairs), covering order, referent, temporal and causal constraints. Prior entity-based coherence [83], commonsense story evaluation [85] and contrast-set methodology [86] motivate the design. Every pair preserves the case-insensitive word multiset; whole scenario families stay in one split. Evaluate the historical frozen sentence and story scores, literal locality and a constant comparator without new training; report pairwise ties, missingness and strict family wins. Labels are author-intended under explicit synthetic-world assumptions, not independently reviewed. Public held-out results will be a diagnostic benchmark rather than a final unseen test after future tuning. See [sources](narrative-contrast-benchmark-sources-2026-12-30.md). Results pending.
+R80 motivates evaluating narrative relationships rather than only sentence-quality statistics. The [protocol](narrative-contrast-benchmark-protocol-v1.md) defines 48 original synthetic matched contrasts across 12 scenario families (24/12/12 train/development/holdout pairs), covering order, referent, temporal and causal constraints. Prior entity-based coherence [83], commonsense story evaluation [85] and contrast-set methodology [86] motivate the design. Every pair preserves the case-insensitive word multiset; whole scenario families stay in one split. Evaluate the historical frozen sentence and story scores, literal locality and a constant comparator without new training; report pairwise ties, missingness and strict family wins. Labels are author-intended under explicit synthetic-world assumptions, not independently reviewed. Public held-out results will be a diagnostic benchmark rather than a final unseen test after future tuning. See [sources](narrative-contrast-benchmark-sources-2026-12-30.md). Completed baseline results below.
 
 ![Figure R81. Family-separated narrative contrast benchmark (schematic).](figures/glimmerfable-narrative-contrast-benchmark.svg)
+
+### Completed narrative baseline (Figure R82)
+
+[Run 52672948916](https://github.com/kieransimkin/ByteFables/actions/runs/52672948916) passed. The [baseline results ledger](narrative-contrast-baseline-results-v1.json) pins the downloaded archive, report, corpus, historical labels and model hashes. Independent local Python checks recomputed all 192 pair margins/outcomes and overall counts. At holdout, raw and final frozen coherence each win 1, tie 10 and lose 1 of 12 pairs; constant ties all 12. Token locality wins 3 and ties 9, with all wins confined to sentence ordering. Half-tie accuracies 50% and 62.5% for frozen coherence and locality respectively; no complete held-out family wins. These synthetic, shared-template contrasts are not independently adjudicated.
+
+![Figure R82. Held-out baseline wins, ties and losses.](figures/glimmerfable-narrative-contrast-baseline-results.svg)
+
+### Prospective narrative context ranking
+
+The [protocol](narrative-context-ranking-protocol-v1.md) fixes three nested text-only feature sets (surface, adjacent transition, prior-context ordered lexical alignment) and a regularized linear pairwise logistic ranker inspired by ranking-loss methods [87]. Entity transitions [83] motivate context features, but these lexical approximations do not resolve coreference or causality. Train exclusively on 24 training pairs with fixed hyperparameters; require exact replay of prior baselines and compare all variants across splits, preserving ties and missingness. Contrast-set shortcuts [86] remain possible; the public holdout has already been inspected and is not a final unseen evaluation. See [source register](narrative-context-ranking-sources-2026-12-30.md). No new model qualification or promotion. Results pending.
 
 ## Human delayed-recall study design sensitivity
 

@@ -1,0 +1,40 @@
+name: GlimmerFable narrative context ranking
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/narrative-context-ranker.mjs'
+      - 'experiments/mnemonic/assess-narrative-context-ranker.mjs'
+      - 'experiments/mnemonic/narrative-contrast-benchmark.mjs'
+      - 'experiments/mnemonic/narrative-contrast-corpus-v1.json'
+      - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/quality-labels-v0.json'
+      - 'tests/mnemonic-narrative-context-ranker.test.mjs'
+      - 'docs/research-paper/narrative-contrast-baseline-results-v1.json'
+      - '.github/workflows/mnemonic-narrative-context-ranking.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ranking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/assess-narrative-context-ranker.mjs
+      - run: node --test tests/mnemonic-narrative-context-ranker.test.mjs tests/mnemonic-narrative-contrast.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-narrative-contrast-baseline
+          run-id: '52672948916'
+          github-token: '${{ github.token }}'
+          path: baseline
+      - run: node experiments/mnemonic/assess-narrative-context-ranker.mjs baseline/report.json report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-narrative-context-ranking
+          path: report.json
+          if-no-files-found: error

@@ -8,4 +8,4 @@ The text-only scorer receives one story at a time, not the pair identifier, labe
 
 ![Narrative contrast benchmark design](figures/glimmerfable-narrative-contrast-benchmark.svg)
 
-Baseline CI pending.
+Baseline run 52672948916 passed. See [results ledger](narrative-contrast-baseline-results-v1.json) and Figure R82; fixed baseline outcomes preserved.
