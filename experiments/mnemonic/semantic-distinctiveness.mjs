@@ -2,17 +2,55 @@
 import {validateSemanticEmbeddings} from './semantic-quality-features.mjs';
 export const SEMANTIC_DISTINCTIVENESS='semanticDistinctiveness';
 
-export function createSemanticDistinctivenessScorer(genome,evidence){
+// Opt-in workspace snapshots validated evidence and shares only exactly equal
+// ordered context vocabularies. No cross-grammar parser/path state is shared.
+const MAX_CONTEXTS=256,MAX_WORD_REFERENCES=262144;
+function contextCache(){
+ const contexts=new Map();let cachedWords=0;
+ return {
+  get:key=>contexts.get(key),
+  put(key,ctx){
+   if(contexts.has(key)||ctx.members.size>MAX_WORD_REFERENCES)return;
+   while(contexts.size>=MAX_CONTEXTS||cachedWords+ctx.members.size>MAX_WORD_REFERENCES){
+    const oldest=contexts.keys().next().value;
+    cachedWords-=contexts.get(oldest).members.size;contexts.delete(oldest);
+   }
+   contexts.set(key,ctx);cachedWords+=ctx.members.size;
+  },
+  stats:()=>({contexts:contexts.size,wordReferences:cachedWords})
+ };
+}
+function vectorLookup(evidence,snapshot=false){
  validateSemanticEmbeddings(evidence);
  const vectors=new Map();
- function vector(w){
-  if(!vectors.has(w)){
-   const v=Object.hasOwn(evidence.vectors,w)?evidence.vectors[w]:null;
-   const norm=v?Math.sqrt(v.reduce((s,x)=>s+x*x,0)):0;
-   vectors.set(w,v?Float64Array.from(v,x=>x/norm):null);
-  }
-  return vectors.get(w);
+ const normalize=v=>{const norm=Math.sqrt(v.reduce((s,x)=>s+x*x,0));return Float64Array.from(v,x=>x/norm);};
+ if(snapshot){
+  // Normalize into independent arrays, so caller mutations cannot invalidate cached scores.
+  for(const [w,v] of Object.entries(evidence.vectors))vectors.set(w,normalize(v));
+  return w=>vectors.get(w)??null;
  }
+ return w=>{
+  if(!vectors.has(w))vectors.set(w,Object.hasOwn(evidence.vectors,w)?normalize(evidence.vectors[w]):null);
+  return vectors.get(w);
+ };
+}
+export function createSemanticDistinctivenessWorkspace(evidence){
+ const vector=vectorLookup(evidence,true),shared=contextCache();let hits=0,misses=0;
+ return Object.freeze({
+  scorer:genome=>buildScorer(genome,vector,(members,make)=>{
+   // JSON encodes the exact ordered member sequence without a digest collision.
+   const key=JSON.stringify([...members]);
+   const found=shared.get(key);
+   if(found){hits++;return found;}
+   misses++;const ctx=make();shared.put(key,ctx);return ctx;
+  }),
+  stats:()=>Object.freeze({...shared.stats(),hits,misses})
+ });
+}
+export function createSemanticDistinctivenessScorer(genome,evidence){
+ return buildScorer(genome,vectorLookup(evidence));
+}
+function buildScorer(genome,vector,shareContext=null){
  function cosine(a,b){
   let dot=0;
   for(let i=0;i<64;i++)dot+=a[i]*b[i];
@@ -45,8 +83,7 @@ export function createSemanticDistinctivenessScorer(genome,evidence){
  // The cache is scoped to this immutable grammar/evidence scorer. Context
  // identity is the ordered list of edges accepting the substituted suffix.
  // Bound both context count and vocabulary references; evict oldest entries.
- const MAX_CONTEXTS=256,MAX_WORD_REFERENCES=262144;
- const contexts=new Map();let cachedWords=0;
+ const contexts=contextCache();
  function context(paths,words,index){
   const edges=[],suffix=words.slice(index+1);
   for(const {g,nodes} of paths)for(const edge of nodes[index].edges){
@@ -54,18 +91,12 @@ export function createSemanticDistinctivenessScorer(genome,evidence){
    if(after!==undefined&&g.nodes.get(after).accept)edges.push(edge);
   }
   const key=edges.map(e=>e.id).join(',');
-  if(contexts.has(key))return contexts.get(key);
+  const found=contexts.get(key);if(found)return found;
   const members=new Set();
   for(const edge of edges)for(const w of edge.words)members.add(w);
-  const ctx={members,known:[...members].map(vector).filter(v=>v!==null),maxByWord:new Map()};
-  if(members.size<=MAX_WORD_REFERENCES){
-   while(contexts.size>=MAX_CONTEXTS||cachedWords+members.size>MAX_WORD_REFERENCES){
-    const oldest=contexts.keys().next().value;
-    cachedWords-=contexts.get(oldest).members.size;contexts.delete(oldest);
-   }
-   contexts.set(key,ctx);cachedWords+=members.size;
-  }
-  return ctx;
+  const make=()=>({members,known:[...members].map(vector).filter(v=>v!==null),maxByWord:new Map()});
+  const ctx=shareContext?shareContext(members,make):make();
+  contexts.put(key,ctx);return ctx;
  }
  // The original and substituted clause must be accepted by the same graph.
  // Public callers receive a fresh set, never a mutable cached collection.

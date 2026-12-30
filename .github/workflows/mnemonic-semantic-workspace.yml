@@ -1,0 +1,46 @@
+name: Semantic scoring workspace parity
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/semantic-distinctiveness.mjs'
+      - 'experiments/mnemonic/benchmark-semantic-workspace.mjs'
+      - 'tests/mnemonic-semantic-distinctiveness.test.mjs'
+      - '.github/workflows/mnemonic-semantic-workspace.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-semantic-distinctiveness.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-coordinated-story-selection
+          run-id: '52638972593'
+          github-token: '${{ github.token }}'
+          path: source
+      - run: node experiments/mnemonic/benchmark-semantic-workspace.mjs local-input qualification source parity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semantic-workspace-parity
+          path: parity.json
+          if-no-files-found: error
