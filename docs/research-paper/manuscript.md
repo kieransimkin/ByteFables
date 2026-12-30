@@ -568,6 +568,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [102] Witten, I. H., & Bell, T. C. (1991). The zero-frequency problem: estimating the probabilities of novel events in adaptive text compression. IEEE Transactions on Information Theory, 37(4), 1085–1094. https://doi.org/10.1109/18.87000
 
+[103] Kneser, R., & Ney, H. (1995). Improved backing-off for M-gram language modeling. ICASSP, vol. 1, 181–184. https://doi.org/10.1109/ICASSP.1995.479394
+
+[104] Wells, H. G. (1895). The Time Machine. Project Gutenberg eBook 35. https://www.gutenberg.org/ebooks/35
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1407,6 +1411,12 @@ The [external-corpus comparator](potbot-external-ngram-corpus-control-v1.md) ext
 An [independent numerical recalculation and exploratory smoothing comparison](potbot-external-ngram-smoothing-comparison-v1.md) on the pinned historical books [98–100] used the same 3900-token train-only vocabulary, exact duplicate exclusions, and identical held-out token denominators (30,814 development; 111,967 test). The fixed unigram perplexities were 282.77 and 275.18, bigram 308.81 and 228.88, trigram 472.08 and 337.79. Witten–Bell interpolation [101,102] yielded bigram 186.16 and 153.35, trigram 227.01 and 181.79; ordinary interpolated absolute discount (fixed D=0.75, not Kneser–Ney) [101] yielded bigram 177.86 and 146.58, trigram 196.53 and 157.75. All alternatives reduce perplexity versus the fixed corresponding order, but trigrams remain worse than bigrams on both books for each method. The new comparisons follow inspection of the fixed control, so these are exploratory reused-test results, not independent confirmation, model selection or human naturalness evidence. The independent JavaScript calculation used the pinned connector-decoded texts with checked blob metadata; raw-byte verification and reproduction by the committed Python code are pending CI. All method/order arms, including unfavorable results, are retained. No qualification, human recall, codec change or amended blinded study design.
 
 ![Figure R94. Observed held-out perplexity across smoothing controls and orders, on the same two historical books.](figures/glimmerfable-potbot-ngram-smoothing.svg)
+
+### Fixed-discount Kneser–Ney on a fresh historical book (Figure R95)
+
+The [continuation-count comparison](potbot-external-kn-holdout-v1.md) adds interpolated Kneser–Ney with a single fixed discount of 0.75 [101,103], not modified multi-discount Kneser–Ney. Lower-order distributions use distinct left-context counts; the highest order uses raw frequencies. Before scoring, the method, discount and four comparator arms were committed together with the additional pinned corpus role, Wells's The Time Machine [104]. The independent decoded-text calculation used the common train-only vocabulary of 3900, with 1922 retained fresh segments, 34,672 predicted tokens including EOS and 5704 UNK tokens. Fresh-book bigram/trigram perplexities: fixed 280.01/442.31, Witten–Bell 175.10/216.02, ordinary absolute discount 166.49/186.08, Kneser–Ney 163.38/175.51. KN bigram reduces perplexity by 41.65% versus fixed bigram and 1.87% versus ordinary absolute-discount bigram. Trigrams remain worse than corresponding bigrams on all three evaluation books. The newly observed Wells book cannot be reused as an untouched holdout; no population inference, human naturalness, memorability or model promotion follows from one historical-fiction book. Exact raw-byte verification, pilot selection ledger, timing and committed Python reproduction remain pending CI. No codec changes or human study changes.
+
+![Figure R95. Observed perplexity of the eight smoothing/order arms on the new Wells book.](figures/glimmerfable-potbot-kn-holdout.svg)
 
 ## Human delayed-recall study design sensitivity
 
