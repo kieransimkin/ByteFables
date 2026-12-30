@@ -1,0 +1,30 @@
+name: GlimmerFable word order probe
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-word-order-probe.mjs'
+      - 'experiments/mnemonic/glimmerfable-grouped-quality-diagnostic.mjs'
+      - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/quality-labels-v0.json'
+      - 'experiments/mnemonic/conditional-profiles.mjs'
+      - 'tests/mnemonic-word-order-probe.test.mjs'
+      - '.github/workflows/mnemonic-word-order-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-word-order-probe.test.mjs
+      - run: node experiments/mnemonic/glimmerfable-word-order-probe.mjs > word-order-probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-word-order-probe
+          path: word-order-probe.json
+          if-no-files-found: error
