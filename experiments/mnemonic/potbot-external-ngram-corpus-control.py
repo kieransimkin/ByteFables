@@ -25,6 +25,7 @@ BOOKS = {
 }
 BOS, EOS, UNK = "<bos>", "<eos>", "<unk>"
 ORDERS = (1, 2, 3)
+SMOOTHING = ('fixed', 'witten-bell', 'absolute-discount')
 
 
 def need(ok, message):
@@ -60,7 +61,9 @@ def load_book(role, raw):
 
 class LM:
     """Count model with fixed recursive interpolation and shared vocabulary."""
-    def __init__(self, training):
+    def __init__(self, training, *, smoothing="fixed"):
+        need(smoothing in SMOOTHING, "Unknown smoothing method")
+        self.smoothing = smoothing
         counts = Counter(w for s in training for w in s)
         self.vocab = {w for w, count in counts.items() if count >= 2} | {EOS, UNK}
         self.ngrams = {n: Counter() for n in ORDERS}
@@ -73,6 +76,12 @@ class LM:
                     self.ngrams[n][ctx + (token,)] += 1
                     self.contexts[n][ctx] += 1
                 history = (history[-1], token)
+        # Count distinct observed continuations per history, using train only.
+        self.types = {n: Counter() for n in (2, 3)}
+        if smoothing != "fixed":
+            for n in (2, 3):
+                for key in self.ngrams[n]:
+                    self.types[n][key[:-1]] += 1
 
     def map(self, sentence):
         return tuple(w if w in self.vocab else UNK for w in sentence)
@@ -81,8 +90,21 @@ class LM:
         p = (self.ngrams[1][(word,)] + 1) / (self.contexts[1][()] + len(self.vocab))
         for n in range(2, order + 1):
             ctx = history[-(n-1):]
-            # Fixed pseudo-count 5 on the lower-order distribution; no tuning.
-            p = (self.ngrams[n][ctx + (word,)] + 5 * p) / (self.contexts[n][ctx] + 5)
+            count = self.contexts[n][ctx]
+            if count == 0:
+                continue
+            hit = self.ngrams[n][ctx + (word,)]
+            if self.smoothing == "fixed":
+                # Original fixed pseudo-count; keep the historical control.
+                p = (hit + 5 * p) / (count + 5)
+            else:
+                types = self.types[n][ctx]
+                if self.smoothing == "witten-bell":
+                    p = (hit + types * p) / (count + types)
+                else:
+                    # Fixed D=0.75; interpolated ordinary absolute discount,
+                    # not Kneser-Ney (lower-order counts are not continuation counts).
+                    p = (max(hit - .75, 0) + .75 * types * p) / count
         return p
 
     def score(self, sentence, order):
@@ -105,7 +127,7 @@ def corpus_score(model, sentences, order):
             "crossEntropyNats": -logp / n, "perplexity": math.exp(-logp / n)}
 
 
-def evaluate(export_raw, books):
+def evaluate(export_raw, books, *, smoothing="fixed"):
     need(set(books) == set(BOOKS), "Exact corpus roles required")
     baseline = _base.evaluate(export_raw)
     frozen = _base._audit.load(export_raw)
@@ -131,7 +153,7 @@ def evaluate(export_raw, books):
                             "retainedSegments": len(clean), "excludedDuplicateSegments": duplicates,
                             "excludedExactPilotMatches": pilot_matches}
     start = time.perf_counter()
-    model = LM(splits["train"])
+    model = LM(splits["train"], smoothing=smoothing)
     train_seconds = time.perf_counter() - start
     methods, timings = [], {}
     for order in ORDERS:
