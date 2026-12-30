@@ -590,6 +590,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [113] scikit-learn developers. (2026). LeavePGroupsOut. scikit-learn 1.10.0 documentation, accessed 30 December 2026. https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.LeavePGroupsOut.html
 
+[114] Al-Negheimish, H., Madhyastha, P., & Russo, A. (2023). Towards preserving word order importance through Forced Invalidation. EACL, 2563–2570. https://doi.org/10.18653/v1/2023.eacl-main.187
+
+[115] Abdou, M., Ravishankar, V., Kulmizev, A., & Søgaard, A. (2022). Word Order Does Matter and Shuffled Language Models Know It. ACL, 6907–6919. https://doi.org/10.18653/v1/2022.acl-long.476
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1531,6 +1535,12 @@ All four checks passed for each of #232 and #233. The factorial audit artifact 1
 All checks passed for #234 and #235. The downloaded replay artifact 18278233952 (SHA-256 4bfdd07ecc3f81c89bfaf112343af053ab22a64fec05ba8029ece9de35cdd4cc) verifies all nine scientific files byte-for-byte. Across both seeds, development compilation calls declined from 68 (original source-derived count) to 34 recorded calls; all 544 recovery pairs executed. All 544 quality evaluations remained necessary, with zero cache hits. No timing or peak-memory measurements. The [grouped quality diagnostic](glimmerfable-grouped-quality-diagnostic-v1.md) investigates the limitations of the existing 72 illustrative assistant-authored labels without attributing mixed native transfer to any established cause. Preserve the original 52/20 split and additionally use 13 fixed cyclic two-group holdouts of the original training groups only, following the general whole-group holdout principle [113]. Evaluate the same six-head training procedure against training-only mean and median constants, with group-level absolute error, bias and within-group ordering; undefined ordering retained explicitly. Each training group is tested twice, folds overlap, and the original holdout is excluded from all cyclic fits. No tuning, changed labels or deployment; sentence-level agreement with illustrative labels is not native-story or human-quality validation. New diagnostic outcomes remain pending.
 
 ![Figure R111. Verified native replay work counts across both seeds; original counts source-derived, optimized counts recorded.](figures/glimmerfable-cache-replay-counts.svg)
+
+### Word-order sensitivity probe (Figure R112)
+
+The [word-order stress test](glimmerfable-word-order-probe-v1.md) follows #236, whose grouped diagnostic was still queued at inspection. Prior work on controlled token-order perturbations [114,115] motivates distinguishing surface cues from directional structure. For the frozen nonsemantic feature map, exact reversal preserves word counts, tag fractions, lengths, alliteration and rhyme adjacency totals, and the repeated-bigram count (each directed bigram maps bijectively to its reversed identity with the same multiplicity). Therefore the full feature map and all six sentence predictions are reversal-invariant, regardless of fitted weights. Optional embedding features and multi-sentence story penalties are outside this argument. The new probe tests all fourteen existing group splits, retaining changed and unchanged reversals separately and checking complete feature-map equality. A separate add-one-smoothed directed bigram over six spelling classes and sentence boundaries is trained only on original training examples with illustrative coherence at least 3/4. Compare original and reversed held-out sequences and retain direction preferences, ties and within-group coherence ordering against original labels. Reversals have no assigned human-quality labels; suffix classes are not grammatical tags, and directional preference is not a validated coherence measure. No frozen scorer change, human-quality result or new model selection. Tests and measured directional results remain pending.
+
+![Figure R112. Analytical example of a nonsemantic feature collision under exact word reversal.](figures/glimmerfable-reversal-feature-collision.svg)
 
 ## Human delayed-recall study design sensitivity
 
