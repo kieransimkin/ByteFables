@@ -22,6 +22,11 @@ FRESH = ("35", "GITenberg/The-Time-Machine_35", "154a5c628743bd7d35d1af0fc4bcc01
          "35.txt", "274f8365792e456d976f64578a4b3a71502db45e", "ascii")
 DISCOUNT = .75
 ARMS = ("fixed", "witten-bell", "absolute-discount", "kneser-ney")
+# Independent decoded-text calculation after method/discount freeze.
+FRESH_REFERENCE = {"fixed": (280.0143746930676, 442.3067925471215),
+                   "witten-bell": (175.10291599727776, 216.01751332091757),
+                   "absolute-discount": (166.492379741624, 186.0840806356691),
+                   "kneser-ney": (163.38375534228697, 175.51343782997566)}
 
 
 class KneserNey(_external.LM):
@@ -140,6 +145,12 @@ def evaluate(export_raw, books):
     for row in reports:
         _external.need(row["vocabularySize"] == reports[0]["vocabularySize"], "Vocabulary drift")
         _external.need(row["passingFamilies"] == 12, "Pilot gate")
+        fresh = row["heldout"]["fresh"]
+        _external.need(fresh["predictedTokens"] == 34672 and fresh["unknownTokens"] == 5704 and
+                       fresh["segments"] == 1922 and row["vocabularySize"] == 3900,
+                       "Independent fresh denominator mismatch")
+        _external.need(math.isclose(fresh["perplexity"], FRESH_REFERENCE[row["method"]][row["order"]-2],
+                                    rel_tol=1e-8), "Independent fresh perplexity mismatch")
         for role in ("development", "test", "fresh"):
             for key in ("segments", "predictedTokens", "unknownTokens"):
                 _external.need(row["heldout"][role][key] == reports[0]["heldout"][role][key],
