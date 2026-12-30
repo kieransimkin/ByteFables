@@ -1512,6 +1512,12 @@ The original factorial run 52833613313 passed; downloaded artifact 18275821611 w
 
 ![Figure R108. Observed reference movement and retention in the factorial pilot by target aggregation.](figures/glimmerfable-factorial-reference-retention.svg)
 
+### Development-score reuse (Figure R109)
+
+The [screening efficiency implementation](glimmerfable-screening-efficiency-v1.md) compiles each development candidate once for both panels and reuses deterministic quality-head scores for identical story text within the same seed and frozen model, in a bounded 1024-entry cache. Every fixture still requires its own encode/decode and exact byte recovery before a cached score is accessible; full native qualification and assessment remain unchanged. Panel means, candidate selection, thresholds, seed domains and scientific report/lock schemas are preserved. Only selected nonreference genomes remain in memory across the transition to assessment. Source-bound development-only diagnostics record score-cache hits, compile and recovery attempts and retained finalist counts separately from the scientific report. Five tests on exact committed Git blobs passed locally under Node 22; a deliberately repetitive synthetic test required all 32 encode/decode pairs but only eight quality evaluations (24 hits), with exactly the uncached means. This is evidence of the mechanism, not a measured native speedup. Native screening and factorial audit outcomes were still queued at inspection; full native replay, result equality with the original screening run and actual memory/time measurements remain outstanding. No codec change, model promotion or human-quality result.
+
+![Figure R109. Development quality-score reuse after mandatory per-fixture recovery.](figures/glimmerfable-development-score-cache.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
