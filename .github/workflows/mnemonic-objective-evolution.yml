@@ -1,0 +1,43 @@
+name: GlimmerFable objective evolution
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/objective-evolution.mjs'
+      - 'experiments/mnemonic/pilot-objective-evolution.mjs'
+      - 'tests/mnemonic-objective-evolution.test.mjs'
+      - '.github/workflows/mnemonic-objective-evolution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check experiments/mnemonic/pilot-objective-evolution.mjs
+          node --test tests/mnemonic-objective-evolution.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: block-input
+      - run: node experiments/mnemonic/verify-payload-block-qualification-ledger.mjs block-input
+      - run: node experiments/mnemonic/pilot-objective-evolution.mjs local-input block-input objective-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-objective-evolution
+          path: objective-results/
+          if-no-files-found: error
