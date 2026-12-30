@@ -9,6 +9,7 @@ on:
       - 'experiments/mnemonic/potbot-typed-rewrite-exhaustive.py'
       - 'experiments/mnemonic/potbot-typed-rewrite-ngram-control.py'
       - 'experiments/mnemonic/potbot-external-ngram-corpus-control.py'
+      - 'experiments/mnemonic/potbot-external-ngram-smoothing-comparison.py'
       - 'experiments/mnemonic/potbot-blinded-rewrite-ratings.py'
       - 'experiments/mnemonic/potbot-blinded-rewrite-analysis.py'
       - 'experiments/mnemonic/potbot-qualified-rewrites.py'
@@ -110,6 +111,9 @@ jobs:
           git -C corpus-test show HEAD:1661-8.txt > corpus-test.txt
           python experiments/mnemonic/potbot-external-ngram-corpus-control.py typed-review-packets.json --train corpus-train.txt --development corpus-development.txt --test corpus-test.txt --timing external-ngram-timing.json > external-ngram-report.json
           python -c 'import json; d=json.load(open("external-ngram-report.json")); assert len(d["models"]) == 3 and all(m["passingFamilies"] == 12 for m in d["models"]) and d["admittedSources"] == 0'
+      - name: Cross-check exploratory smoothing comparison
+        run: |
+          python experiments/mnemonic/potbot-external-ngram-smoothing-comparison.py typed-review-packets.json --train corpus-train.txt --development corpus-development.txt --test corpus-test.txt --timing external-ngram-smoothing-timing.json > external-ngram-smoothing-report.json
       - uses: actions/upload-artifact@v4
         with:
           name: unreviewed-typed-rewrite-packets
@@ -122,4 +126,6 @@ jobs:
             typed-rewrite-ngram-control.json
             external-ngram-report.json
             external-ngram-timing.json
+            external-ngram-smoothing-report.json
+            external-ngram-smoothing-timing.json
           if-no-files-found: error
