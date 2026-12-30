@@ -21,6 +21,7 @@ def _load(name):
 _baseline = _load("potbot-typed-rewrite-exhaustive")
 _audit = _baseline._audit
 _analysis = _load("potbot-blinded-rewrite-analysis")
+_ngram = _load("potbot-typed-rewrite-ngram-control")
 
 SCALES = {
     "naturalness": ["1: very unnatural", "2: awkward", "3: acceptable",
@@ -151,9 +152,21 @@ def compare(cohort, observations, verify_native_receipts, export_raw, panels):
                 }
                 row["allSixSemanticEquivalent"] = all(x["semantics"] == "equivalent" for x in flattened)
             groups.append(row)
+    # Keep the original four-arm design unchanged. A separate exploratory
+    # extension uses the same locked ratings and validated family identities.
+    ngram = _ngram.evaluate(export_raw)
+    ngram_by_family = {r["family"]: r for r in ngram["families"]}
+    exploratory = {}
+    for name, (source, choices) in paired_inputs.items():
+        control = ngram_by_family[name]
+        need(control["sourceSha256"] == source, "Ngram source binding")
+        exploratory[name] = (source, {**choices, "heldout-bigram": control["ngram"]["planSha256"]})
+    extra = _analysis.analyze(ratings, exploratory, (*ARMS, "heldout-bigram"))
+    extra["pairs"] = [p for p in extra["pairs"] if p["second"] == "heldout-bigram"]
     return {"schema": "BFL-typed-rewrite-blind-comparison/1", "groups": groups,
             "plannedFamilies": native["plannedPairs"], "reviewerPanels": 2,
             "pairedAnalysis": _analysis.analyze(ratings, paired_inputs, ARMS),
+            "exploratoryHeldoutBigram": extra,
             "armStatusCounts": {arm: dict(Counter(r["selectionStatus"] for r in groups if r["arm"] == arm))
                                 for arm in ARMS},
             "humanMemorabilityMeasured": False, "liveAdmissionGranted": False}

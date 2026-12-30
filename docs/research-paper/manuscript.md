@@ -554,6 +554,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [95] de Raadt, A., Warrens, M. J., Bosker, R. J., & Kiers, H. A. L. (2021). A Comparison of Reliability Coefficients for Ordinal Rating Scales. Journal of Classification, 38, 519–543. https://doi.org/10.1007/s00357-021-09386-5
 
+[96] Chen, S. F., & Goodman, J. (1996). An Empirical Study of Smoothing Techniques for Language Modeling. ACL, 310–318. https://doi.org/10.3115/981863.981904
+
+[97] Lau, J. H., Clark, A., & Lappin, S. (2017). Grammaticality, Acceptability, and Probability: A Probabilistic View of Linguistic Knowledge. Cognitive Science. https://doi.org/10.1111/cogs.12414
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1375,6 +1379,12 @@ Human NLG evaluation design and reporting vary substantially [92,93]. The [propo
 The [paired descriptive analysis](potbot-blinded-rewrite-paired-analysis-v1.md) reports complete-item agreement tables with coverage and missingness, exact agreement, and linearly weighted kappa for naturalness and clarity or nominal kappa for semantic judgments [94,95]. Undefined kappa remains null. Linear weighting and mean ordinal score contrasts assume a unit-spaced numerical scale; they do not validate the rating instrument. All six selector pairs retain planned and matched family counts, overlap and same-position diagnostics. Shared reviewer-item scores cancel exactly in second-minus-first family mean contrasts, including shared missing scores; exclusive missing scores range over the full scale to give sharp pair-specific bounds conditional on both selections. The semantic contrast measures recorded equivalent endorsements, not latent semantic truth. Absent selections retain their denominator but are not imputed as hypothetical outputs. Report exact identified family contrasts and bounded matched means separately, with guaranteed directions and unresolved counts. These are descriptive finite-pool quantities, not confidence intervals or population inference. The tests use fabricated ratings only; no empirical human or model results are claimed.
 
 ![Figure R91. Illustrative shared-output cancellation and sharp missing-rating bounds.](figures/glimmerfable-potbot-paired-rating-bounds.svg)
+
+### Held-out-family bigram fluency control (Figure R92)
+
+The [exploratory non-neural ranking control](potbot-typed-rewrite-ngram-control-v1.md) uses established bigram smoothing [96], with length-normalized conditional probability as a deliberately limited surface-likelihood proxy. Sentence probability and human acceptability differ [97]; this eleven-sentence per-fold canonical-only training corpus is especially sparse, template-dependent and insensitive to distinctions collapsed into unknown tokens. Each family is held out entirely. Over feasible triples, maximize style passes, then exact geometric mean token probability, with deterministic original-index tie breaking. A separate local enumeration of the digest-verified frozen export found all twelve families passed all three styles; mean normalized word edit was 30.34% versus 45.27% for style-then-edit optimal. The bigram control shares exactly one output with the edit-optimal control and two with first feasible in every family, without any identical complete selection set. These are observed structural differences, not naturalness or recall evidence. The original four-arm blinded comparison remains unchanged, with four separately labelled exploratory bigram contrasts reusing the same locked ratings. No actual ratings or native inference; committed implementation CI pending.
+
+![Figure R92. Mean normalized word edit under two deterministic objectives, from independent enumeration.](figures/glimmerfable-potbot-heldout-bigram.svg)
 
 ## Human delayed-recall study design sensitivity
 
