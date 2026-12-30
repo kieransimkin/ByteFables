@@ -1,0 +1,28 @@
+name: GlimmerFable grouped quality diagnostic
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-grouped-quality-diagnostic.mjs'
+      - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/quality-labels-v0.json'
+      - 'tests/mnemonic-grouped-quality-diagnostic.test.mjs'
+      - '.github/workflows/mnemonic-grouped-quality-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-grouped-quality-diagnostic.test.mjs
+      - run: node experiments/mnemonic/glimmerfable-grouped-quality-diagnostic.mjs > grouped-quality-diagnostic.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-grouped-quality-diagnostic
+          path: grouped-quality-diagnostic.json
+          if-no-files-found: error
