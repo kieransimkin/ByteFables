@@ -1,0 +1,50 @@
+name: GlimmerFable narrative ranking publication
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-narrative-context-ranking.py'
+      - 'tests/test_narrative_context_ranking_audit.py'
+      - 'docs/research-paper/narrative-context-ranking-results-v1.json'
+      - '.github/workflows/mnemonic-narrative-ranking-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m py_compile experiments/mnemonic/audit-narrative-context-ranking.py tests/test_narrative_context_ranking_audit.py
+      - run: python -m unittest discover -s tests -p test_narrative_context_ranking_audit.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-narrative-contrast-baseline
+          run-id: '52672948916'
+          github-token: '${{ github.token }}'
+          path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-narrative-context-ranking
+          run-id: '52674351604'
+          github-token: '${{ github.token }}'
+          path: ranking
+      - run: python experiments/mnemonic/audit-narrative-context-ranking.py experiments/mnemonic/narrative-contrast-corpus-v1.json baseline/report.json ranking/report.json docs/research-paper/narrative-context-ranking-results-v1.json audit.json
+      - name: Reproduce training, model digests and all scores
+        run: |
+          node experiments/mnemonic/assess-narrative-context-ranker.mjs baseline/report.json replay.json
+          cmp ranking/report.json replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-narrative-ranking-publication-audit
+          path: |
+            audit.json
+            replay.json
+          if-no-files-found: error
