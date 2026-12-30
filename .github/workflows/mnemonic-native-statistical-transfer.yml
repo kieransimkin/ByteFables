@@ -1,0 +1,84 @@
+name: GlimmerFable native statistical transfer
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/export-native-statistical-stories.mjs'
+      - 'experiments/mnemonic/glimmerfable-native-statistical-transfer.py'
+      - 'experiments/mnemonic/glimmerfable-statistical-ranker.py'
+      - 'tests/potbot-integration/test_glimmerfable_native_statistical_transfer.py'
+      - '.github/workflows/mnemonic-native-statistical-transfer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --check experiments/mnemonic/export-native-statistical-stories.mjs
+          python -m unittest discover -s tests/potbot-integration -p 'test_glimmerfable_native_statistical_transfer.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-panel-retention
+          run-id: '52478918256'
+          github-token: '${{ github.token }}'
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-full-pool-transfer
+          run-id: '52483979069'
+          github-token: '${{ github.token }}'
+          path: transfer
+      - uses: actions/download-artifact@v4
+        with:
+          name: unreviewed-typed-rewrite-packets
+          run-id: '52813160344'
+          github-token: '${{ github.token }}'
+          path: typed
+      - uses: actions/checkout@v4
+        with:
+          repository: GITenberg/Pride-and-Prejudice_1342
+          ref: 81db45c9c48c592f0b77f01fc59e677ad0a5634e
+          path: corpus-train
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: GITenberg/A-Christmas-Carol_46
+          ref: b173bd3787848ecbded8d036ed9f5326c738da19
+          path: corpus-development
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: GITenberg/The-Adventures-of-Sherlock-Holmes_1661
+          ref: 7e5dd2703fbf503c004063e96ab7c61262375e5f
+          path: corpus-test
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: GITenberg/The-Time-Machine_35
+          ref: 154a5c628743bd7d35d1af0fc4bcc017f0e111e1
+          path: corpus-fresh
+          persist-credentials: false
+      - name: Regenerate native stories and compare ranking with existing proxies
+        run: |
+          git -C corpus-train show HEAD:1342.txt > corpus-train.txt
+          git -C corpus-development show HEAD:46.txt > corpus-development.txt
+          git -C corpus-test show HEAD:1661-8.txt > corpus-test.txt
+          git -C corpus-fresh show HEAD:35.txt > corpus-fresh.txt
+          node experiments/mnemonic/export-native-statistical-stories.mjs source transfer native-stories.json
+          python experiments/mnemonic/glimmerfable-native-statistical-transfer.py native-stories.json transfer/shards/seed-1296450817.json typed/typed-review-packets.json --train corpus-train.txt --development corpus-development.txt --test corpus-test.txt --fresh corpus-fresh.txt > native-statistical-transfer.json
+          python -c 'import json; d=json.load(open("native-statistical-transfer.json")); assert len(d["observations"]) == 272 and len(d["descriptiveSelections"]) == 10 and d["admittedSources"] == 0 and d["selectedModel"] is None'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-statistical-transfer
+          path: native-statistical-transfer.json
+          if-no-files-found: error
