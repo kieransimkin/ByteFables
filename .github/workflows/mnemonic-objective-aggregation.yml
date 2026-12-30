@@ -6,6 +6,9 @@ on:
       - 'experiments/mnemonic/pilot-objective-aggregation.mjs'
       - 'experiments/mnemonic/objective-evolution.mjs'
       - 'tests/mnemonic-objective-aggregation.test.mjs'
+      - 'experiments/mnemonic/audit-objective-aggregation.py'
+      - 'experiments/mnemonic/audit-objective-evolution.py'
+      - 'tests/test_objective_aggregation_audit.py'
       - '.github/workflows/mnemonic-objective-aggregation.yml'
   workflow_dispatch:
 permissions:
@@ -20,7 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: |
+          python -m unittest discover -s tests -p test_objective_aggregation_audit.py -v
           node --check experiments/mnemonic/pilot-objective-aggregation.mjs
           node --test tests/mnemonic-objective-aggregation.test.mjs
       - uses: actions/download-artifact@v4
@@ -41,4 +48,11 @@ jobs:
         with:
           name: glimmerfable-objective-aggregation
           path: aggregation-results/
+          if-no-files-found: error
+      - name: Independently audit factorial selection and assessment
+        run: python experiments/mnemonic/audit-objective-aggregation.py aggregation-results > objective-aggregation-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-objective-aggregation-audit
+          path: objective-aggregation-audit.json
           if-no-files-found: error

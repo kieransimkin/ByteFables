@@ -1500,6 +1500,12 @@ The independent objective-evolution audit passed in run 52832706763; downloaded 
 
 ![Figure R106. Declared factorial comparison of coherence tolerance and target aggregation.](figures/glimmerfable-objective-aggregation.svg)
 
+### Independent factorial aggregation audit (Figure R107)
+
+The [stored-evidence auditor](glimmerfable-objective-aggregation-audit-v1.md) checks the unchanged factorial pilot independently of its JavaScript selection implementation. It regenerates fixture and RNG seed commitments, verifies canonical genome identities and reconstructs recorded reciprocal edits, checks repeated parent-slot receipts across arms, and replays both generations under each declared objective policy. Recompute the sixteen final selections, recorded holdout means and five metric deltas, reference retentions, and all eight paired factorial contrasts by width. Same-genome assessments must match within a seed. CI retains the original artifact even if the required independent audit fails, and publishes a separate audit report with the source digest on success. This verifies stored evidence, not native execution, semantic proposal sampling, or the real-time order of assessment and locking. PR #231 was merged but its factorial workflow remained queued at inspection; no new measured outcomes or new model selection. Four regression tests and the new audit execution remain pending. No frozen codec or quality-head changes.
+
+![Figure R107. Independent stored-evidence verification of factorial objective aggregation.](figures/glimmerfable-objective-aggregation-audit.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
