@@ -6,7 +6,7 @@ Each pool is gated before development; rejected candidates remain visible. Use 3
 
 ![Matched story-selection design](figures/glimmerfable-coordinated-story-selection-design.svg)
 
-Results pending.
+Recorded results: [compact ledger](coordinated-story-selection-results-v1.json), Figure R69. Run succeeded and local policy/assessment arithmetic checks passed. Full structural audit pending in CI; no promotion.
 
 ## Independent evidence gate
 

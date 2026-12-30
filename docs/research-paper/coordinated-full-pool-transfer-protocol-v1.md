@@ -6,4 +6,4 @@ Use two globally common fresh panels of 32 synthetic payloads per width each, di
 
 ![Full-pool design](figures/glimmerfable-coordinated-full-pool-design.svg)
 
-Results pending; manual run requires completed audited source.
+Source pinned to run 52638972593 and its independently downloaded report digest. All 64 proposals qualified, including 26 unselected. Follow-on CI runs the independent source audit before assessment; outcomes pending.

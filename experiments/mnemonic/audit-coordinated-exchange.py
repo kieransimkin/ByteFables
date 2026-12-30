@@ -81,6 +81,7 @@ def reconstruct(reference, edits, strength):
     result=deepcopy(reference)
     positions=set()
     edge_counts=Counter()
+    outgoing_cache={}
     for edit in edits:
         require(set(edit)=={"sentence","node","index","rank","before","after"},"edit schema")
         key=(edit["sentence"],edit["node"],edit["index"])
@@ -91,7 +92,9 @@ def reconstruct(reference, edits, strength):
         positions.add(pos)
         words=edge_at(reference,key)["words"]
         require(rank<len(words) and words[rank]==edit["before"] and edit["before"]!=edit["after"],"original word")
-        require(edit["after"] not in outgoing(reference,key),"nonexclusive replacement")
+        if key not in outgoing_cache:
+            outgoing_cache[key]=outgoing(reference,key)
+        require(edit["after"] not in outgoing_cache[key],"nonexclusive replacement")
         edge_at(result,key)["words"][rank]=edit["after"]
         edge_counts[key]+=1
     require(len(edge_counts)==2 and set(edge_counts.values())=={strength},"matched edge multiplicities")

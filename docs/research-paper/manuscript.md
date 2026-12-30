@@ -1176,6 +1176,14 @@ The [protocol](coordinated-full-pool-transfer-protocol-v1.md) evaluates every qu
 
 ![Figure R68. Full-pool transfer diagnostic (schematic).](figures/glimmerfable-coordinated-full-pool-design.svg)
 
+### Recorded coordinated story-selection results (Figure R69)
+
+The [five-policy run](https://github.com/kieransimkin/ByteFables/actions/runs/52638972593) succeeded with 64 qualified proposals, 80 evaluated policy opportunities (five retentions), 4,096 development observations and 10,240 assessment arm observations. There are 43 distinct assessed seed/strength/genome identities including the retained reference, 38 selected proposal identities and 26 unselected proposals. The independently downloaded archive and report digests are pinned in the [compact results ledger](coordinated-story-selection-results-v1.json). Local checks replayed all 16 policy locks and all recorded assessment means and paired contrasts; the longer local structural check timed out. Full independent source audit and fresh full-pool transfer are now CI gates, not yet completed.
+
+![Figure R69. Native assessment gains for all five policies at both strengths.](figures/glimmerfable-coordinated-story-selection-results.svg)
+
+At 64 exchanges native mean gains are negative for every policy at 264 bits. At 256 exchanges all five policies have positive native mean gains at both widths; native-story improves both widths in five of eight seeds. Its primary paired difference versus local is +0.14295/−0.03371 percentage points at 256/264 bits; shared-story versus local is +0.19765/−0.03799 pp. Neither story selector consistently beats local at both widths; no promotion follows. These score proxies are not human recall measurements. The unchanged full-pool protocol now evaluates all 64 distinct proposals, not only the 38 previously selected.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
