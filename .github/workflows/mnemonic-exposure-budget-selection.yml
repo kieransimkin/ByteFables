@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check experiments/mnemonic/pilot-exposure-budget-selection.mjs && node --check experiments/mnemonic/aggregate-exposure-budget-selection.mjs
-      - run: node --test tests/mnemonic-exposure-budget-selection.test.mjs tests/mnemonic-coordinated-exchange.test.mjs tests/mnemonic-semantic-distinctiveness.test.mjs
+      - run: node --test tests/mnemonic-exposure-budget-selection.test.mjs tests/mnemonic-exposure-budget-receipts.test.mjs tests/mnemonic-coordinated-exchange.test.mjs tests/mnemonic-semantic-distinctiveness.test.mjs
   assess:
     needs: tests
     runs-on: ubuntu-latest

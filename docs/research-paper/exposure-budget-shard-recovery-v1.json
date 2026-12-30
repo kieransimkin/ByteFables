@@ -1,0 +1,56 @@
+{
+  "schema": "BFL-exposure-budget-shard-recovery/1",
+  "runId": 52654854915,
+  "sourceCommit": "9303c83c6d9c7ebf4480fa9f44095b90e75653e4",
+  "failedJobId": 162950733273,
+  "artifacts": [
+    {
+      "name": "seed-1296452609",
+      "id": 18201212703,
+      "sha256": "5c266cab1ea0522ff459e6d032a66f3eed6826a42ad068d85290d3307eaf7678",
+      "size": 25939440
+    },
+    {
+      "name": "seed-1296452610",
+      "id": 18201580948,
+      "sha256": "59dfa6e95b55036431538dd856c4fe60439bedea06f7184f07b9c86fcdcbe750",
+      "size": 25934018
+    },
+    {
+      "name": "seed-1296452611",
+      "id": 18201840514,
+      "sha256": "11cb91ad04be1fcde941964b7fa052270d386f740275de744a9b48509c52e334",
+      "size": 25935553
+    },
+    {
+      "name": "seed-1296452612",
+      "id": 18200779441,
+      "sha256": "78fc54ac879167a33800f5e03463a3f0cc08df26ac3682cf7bbe5729b81ca6a2",
+      "size": 22259891
+    },
+    {
+      "name": "seed-1296452613",
+      "id": 18200243112,
+      "sha256": "fa49381f7bc6e0237bea6b96e3a0b612f9faad918bfcaa75d2c66edc665f7eb3",
+      "size": 22255620
+    },
+    {
+      "name": "seed-1296452614",
+      "id": 18200747172,
+      "sha256": "0e881c45155cf75217174e90aca5966e6d49b892405a89dda02bba98787e388d",
+      "size": 22254581
+    },
+    {
+      "name": "seed-1296452615",
+      "id": 18200998726,
+      "sha256": "e360e3bcb7b2818b76b9654583c08dd5fd5a61bcd2aecbc733fafcd9f45c33cf",
+      "size": 22257307
+    },
+    {
+      "name": "seed-1296452616",
+      "id": 18200687966,
+      "sha256": "75778cd028b6f3c1c390cb460e144be827d8384f78e7cf0fce5a0b0842b60e87",
+      "size": 22260321
+    }
+  ]
+}
