@@ -1334,6 +1334,10 @@ Potbot's [pinned qualification catalogue](https://github.com/Synsphere/Potbot/bl
 
 ![Figure R86. Scoped Potbot rewrite-selection qualification results.](figures/glimmerfable-potbot-qualified-rewrites.svg)
 
+### Potbot typed-frame review pilot
+
+The [review protocol](potbot-typed-frame-review-protocol-v1.md) prepares twelve original public synthetic typed source families (132 planned legal renderings) with the pinned upstream renderer, complete rendering-set commitments, null review templates and an audit of unanimous declared ratings. The source-built Potbot package CI checks both installed creator-catalogue loaders against the snapshot without dispatching inference. Independent review, prior exposure exclusion and actual native admission remain unverified prerequisites. Synthetic test votes do not constitute review. This is a draft preparation step, not a fresh qualified holdout or codec-recovery evidence. See [source register](potbot-typed-frame-review-sources-2026-12-30.md). Results pending.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

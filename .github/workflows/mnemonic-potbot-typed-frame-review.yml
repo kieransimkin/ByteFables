@@ -1,0 +1,36 @@
+name: ByteFables Potbot typed frame review
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/potbot-typed-frame-*'
+      - 'experiments/mnemonic/potbot-qualified-rewrites.py'
+      - 'docs/research-paper/potbot-rewrite-qualification-snapshot-v1.json'
+      - 'tests/test_potbot_typed_frame_review.py'
+      - '.github/workflows/mnemonic-potbot-typed-frame-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installed-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Synsphere/Potbot
+          ref: '0fa296e0cce05f1df0afa101e50ae44191225e0c'
+          path: upstream-potbot
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install hatchling==1.27.0 cryptography==50.0.2
+      - run: python -m pip install --no-deps --no-build-isolation ./upstream-potbot
+      - run: python -m unittest discover -s tests -p test_potbot_typed_frame_review.py
+      - run: python experiments/mnemonic/potbot-typed-frame-review.py review-packet.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bytefables-potbot-unreviewed-typed-frame-packet
+          path: review-packet.json
+          if-no-files-found: error

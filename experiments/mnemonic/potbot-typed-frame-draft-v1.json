@@ -1,0 +1,189 @@
+{
+  "schema": "BFL-potbot-typed-frame-draft/1",
+  "license": "MIT",
+  "status": "draft-unreviewed",
+  "purpose": "Original public synthetic typed rewrite fixture candidates; not codec sentences, participant data, independent holdout or review approval.",
+  "potbotCommit": "0fa296e0cce05f1df0afa101e50ae44191225e0c",
+  "frames": [
+    {
+      "id": "cave-mapping",
+      "frame": {
+        "actor": "the bat",
+        "action": "inspect",
+        "object": "cave maps",
+        "quantifier": "all",
+        "quantity": null,
+        "modal": "must",
+        "time_relation": "before",
+        "time_value": "dawn",
+        "condition_relation": "if",
+        "condition_text": "the tunnel is clear"
+      }
+    },
+    {
+      "id": "snail-collection",
+      "frame": {
+        "actor": "the snail",
+        "action": "collect",
+        "object": "silver buttons",
+        "quantifier": "at most",
+        "quantity": 4,
+        "modal": "may",
+        "time_relation": "after",
+        "time_value": "sunrise",
+        "condition_relation": "unless",
+        "condition_text": "the basket is full"
+      }
+    },
+    {
+      "id": "raven-repair",
+      "frame": {
+        "actor": "the raven",
+        "action": "repair",
+        "object": "clock springs",
+        "quantifier": "exactly",
+        "quantity": 3,
+        "modal": "will",
+        "time_relation": "by",
+        "time_value": "Monday",
+        "condition_relation": "only if",
+        "condition_text": "the workshop is open"
+      }
+    },
+    {
+      "id": "otter-count",
+      "frame": {
+        "actor": "the otter",
+        "action": "count",
+        "object": "river stones",
+        "quantifier": "all",
+        "quantity": null,
+        "modal": "must",
+        "time_relation": "at",
+        "time_value": "noon",
+        "condition_relation": "if",
+        "condition_text": "the water is calm"
+      }
+    },
+    {
+      "id": "fox-classification",
+      "frame": {
+        "actor": "the fox",
+        "action": "classify",
+        "object": "paper seals",
+        "quantifier": "at least",
+        "quantity": 2,
+        "modal": "will",
+        "time_relation": "before",
+        "time_value": "dusk",
+        "condition_relation": "unless",
+        "condition_text": "the cabinet is locked"
+      }
+    },
+    {
+      "id": "owl-discard",
+      "frame": {
+        "actor": "the owl",
+        "action": "discard",
+        "object": "broken lanterns",
+        "quantifier": "at most",
+        "quantity": 2,
+        "modal": "may",
+        "time_relation": "after",
+        "time_value": "Tuesday",
+        "condition_relation": "if",
+        "condition_text": "the bin is empty"
+      }
+    },
+    {
+      "id": "mole-movement",
+      "frame": {
+        "actor": "the mole",
+        "action": "move",
+        "object": "clay pots",
+        "quantifier": "all",
+        "quantity": null,
+        "modal": "must",
+        "time_relation": "by",
+        "time_value": "Friday",
+        "condition_relation": "only if",
+        "condition_text": "the passage is dry"
+      }
+    },
+    {
+      "id": "badger-copy",
+      "frame": {
+        "actor": "the badger",
+        "action": "copy",
+        "object": "woodland charts",
+        "quantifier": "exactly",
+        "quantity": 5,
+        "modal": "will",
+        "time_relation": "at",
+        "time_value": "sunset",
+        "condition_relation": "if",
+        "condition_text": "the desk is ready"
+      }
+    },
+    {
+      "id": "hare-completion",
+      "frame": {
+        "actor": "the hare",
+        "action": "complete",
+        "object": "survey forms",
+        "quantifier": "at least",
+        "quantity": 3,
+        "modal": "will",
+        "time_relation": "before",
+        "time_value": "Wednesday",
+        "condition_relation": "unless",
+        "condition_text": "the office is closed"
+      }
+    },
+    {
+      "id": "heron-notification",
+      "frame": {
+        "actor": "the heron",
+        "action": "notify",
+        "object": "harbour keepers",
+        "quantifier": "all",
+        "quantity": null,
+        "modal": "must",
+        "time_relation": "after",
+        "time_value": "breakfast",
+        "condition_relation": "if",
+        "condition_text": "the bell is silent"
+      }
+    },
+    {
+      "id": "squirrel-supply",
+      "frame": {
+        "actor": "the squirrel",
+        "action": "supply",
+        "object": "glass beads",
+        "quantifier": "at most",
+        "quantity": 6,
+        "modal": "may",
+        "time_relation": "by",
+        "time_value": "Thursday",
+        "condition_relation": "unless",
+        "condition_text": "the box is sealed"
+      }
+    },
+    {
+      "id": "hedgehog-closure",
+      "frame": {
+        "actor": "the hedgehog",
+        "action": "close",
+        "object": "garden gates",
+        "quantifier": "all",
+        "quantity": null,
+        "modal": "must",
+        "time_relation": "at",
+        "time_value": "midnight",
+        "condition_relation": "only if",
+        "condition_text": "the path is empty"
+      }
+    }
+  ]
+}
