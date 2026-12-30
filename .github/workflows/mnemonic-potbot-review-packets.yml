@@ -7,6 +7,7 @@ on:
       - 'experiments/mnemonic/import-potbot-typed-review-worksheet.py'
       - 'experiments/mnemonic/potbot-matched-rewrite-harness.py'
       - 'experiments/mnemonic/potbot-typed-rewrite-exhaustive.py'
+      - 'experiments/mnemonic/potbot-blinded-rewrite-ratings.py'
       - 'experiments/mnemonic/potbot-qualified-rewrites.py'
       - 'docs/research-paper/potbot-rewrite-qualification-snapshot-v1.json'
       - 'tests/potbot-integration/**'
@@ -65,6 +66,10 @@ jobs:
         run: |
           python -m unittest discover -s tests/potbot-integration -p 'test_potbot_typed_rewrite_exhaustive.py' -v
           python experiments/mnemonic/potbot-typed-rewrite-exhaustive.py typed-review-packets.json > typed-rewrite-exhaustive.json
+      - name: Exercise model-blind rating contracts with fabricated ratings only
+        env:
+          BFL_TYPED_REVIEW_EXPORT: typed-review-packets.json
+        run: python -m unittest discover -s tests/potbot-integration -p 'test_potbot_blinded_rewrite_ratings.py' -v
       - uses: actions/upload-artifact@v4
         with:
           name: unreviewed-typed-rewrite-packets
