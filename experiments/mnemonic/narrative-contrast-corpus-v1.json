@@ -1,0 +1,417 @@
+{
+  "schema": "BFL-narrative-contrast-corpus/1",
+  "version": 1,
+  "license": "MIT",
+  "source": "Original synthetic, authored for ByteFables; no imported stories or human labels.",
+  "labelPolicy": "Read as a literal chronological account in the stated synthetic world; no unmentioned events, transfers, flashbacks or alternate causes. Positive follows the stated constraints; negative violates the named constraint. Labels are author-intended, not independently adjudicated.",
+  "families": [
+    {
+      "id": "cave-rescue",
+      "split": "train",
+      "pairs": [
+        {
+          "id": "cave-rescue-order",
+          "kind": "order",
+          "positive": "Carlos the bat discovered a blocked cave entrance. He called Go-faster snail for help. Only then did the two begin clearing the stones. At last the entrance was open.",
+          "negative": "Only then did the two begin clearing the stones. Carlos the bat discovered a blocked cave entrance. He called Go-faster snail for help. At last the entrance was open.",
+          "rationale": "The explicit only-then action is placed before its stated discovery and call."
+        },
+        {
+          "id": "cave-rescue-referent",
+          "kind": "referent",
+          "positive": "Carlos carried the silver key. Go-faster snail carried the wooden spoon. Only the silver key opened the padlock. Carlos opened the padlock while Go-faster snail waited.",
+          "negative": "Carlos carried the silver key. Go-faster snail carried the wooden spoon. Only the silver key opened the padlock. Go-faster snail opened the padlock while Carlos waited.",
+          "rationale": "The named key holder and waiting character are swapped."
+        },
+        {
+          "id": "cave-rescue-temporal",
+          "kind": "temporal",
+          "positive": "The cave log recorded the survey at dawn and the rescue at dusk. The log contained no other survey or rescue. The survey occurred before the rescue.",
+          "negative": "The cave log recorded the survey at dawn and the rescue at dusk. The log contained no other survey or rescue. The rescue occurred before the survey.",
+          "rationale": "The recorded temporal relation is reversed."
+        },
+        {
+          "id": "cave-rescue-causal",
+          "kind": "causal",
+          "positive": "The rescue lamp had no battery. Its only power source was the generator. Carlos started the generator and the lamp lit. The generator powered the lamp rather than the lamp powering the generator.",
+          "negative": "The rescue lamp had no battery. Its only power source was the generator. Carlos started the generator and the lamp lit. The lamp powered the generator rather than the generator powering the lamp.",
+          "rationale": "The stated direction of power supply is reversed."
+        }
+      ]
+    },
+    {
+      "id": "bakery",
+      "split": "train",
+      "pairs": [
+        {
+          "id": "bakery-order",
+          "kind": "order",
+          "positive": "Mara found the mixing bowl empty. She added flour and water to it. Only after that did she knead the mixture. The dough rested on the bench.",
+          "negative": "Only after that did she knead the mixture. She added flour and water to it. Mara found the mixing bowl empty. The dough rested on the bench.",
+          "rationale": "Kneading the mixture precedes its introduction and the empty bowl."
+        },
+        {
+          "id": "bakery-referent",
+          "kind": "referent",
+          "positive": "Ivo wore the oven gloves. Mara wore the paper hat. Only the person wearing gloves could lift the hot tray. Ivo lifted the tray while Mara watched.",
+          "negative": "Ivo wore the oven gloves. Mara wore the paper hat. Only the person wearing gloves could lift the hot tray. Mara lifted the tray while Ivo watched.",
+          "rationale": "The gloves belong to Ivo, not Mara."
+        },
+        {
+          "id": "bakery-temporal",
+          "kind": "temporal",
+          "positive": "The bakery timer logged mixing at seven and baking at nine. Each operation happened once. Mixing preceded baking rather than baking preceding mixing.",
+          "negative": "The bakery timer logged mixing at seven and baking at nine. Each operation happened once. Baking preceded mixing rather than mixing preceding baking.",
+          "rationale": "The operation order contradicts the log."
+        },
+        {
+          "id": "bakery-causal",
+          "kind": "causal",
+          "positive": "Yeast was the only rising agent in the dough. Heat had not yet been applied. The dough rose during the rest. Yeast caused the rise rather than the rise causing yeast.",
+          "negative": "Yeast was the only rising agent in the dough. Heat had not yet been applied. The dough rose during the rest. The rise caused yeast rather than yeast causing the rise.",
+          "rationale": "The causal direction contradicts the given rising agent."
+        }
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "split": "train",
+      "pairs": [
+        {
+          "id": "lighthouse-order",
+          "kind": "order",
+          "positive": "The keeper noticed a crack in the lantern glass. She fetched a replacement pane. Only then did she fit it into the frame. The lantern was ready.",
+          "negative": "Only then did she fit it into the frame. The keeper noticed a crack in the lantern glass. She fetched a replacement pane. The lantern was ready.",
+          "rationale": "The pronoun refers to the pane that has not yet been fetched."
+        },
+        {
+          "id": "lighthouse-referent",
+          "kind": "referent",
+          "positive": "Ada possessed the tower permit. Ben possessed the beach permit. Only the tower permit allowed access to the beacon room. Ada visited the beacon room while Ben remained outside.",
+          "negative": "Ada possessed the tower permit. Ben possessed the beach permit. Only the tower permit allowed access to the beacon room. Ben visited the beacon room while Ada remained outside.",
+          "rationale": "The two permit holders are exchanged."
+        },
+        {
+          "id": "lighthouse-temporal",
+          "kind": "temporal",
+          "positive": "The tide sheet marked low tide at sunrise and high tide at sunset. Those were the two observations. Low tide occurred before high tide.",
+          "negative": "The tide sheet marked low tide at sunrise and high tide at sunset. Those were the two observations. High tide occurred before low tide.",
+          "rationale": "The explicitly logged order is reversed."
+        },
+        {
+          "id": "lighthouse-causal",
+          "kind": "causal",
+          "positive": "A cracked wire interrupted the circuit. The lamp went out immediately. The inspection found no other fault. The cracked wire caused the outage rather than the outage causing the cracked wire.",
+          "negative": "A cracked wire interrupted the circuit. The lamp went out immediately. The inspection found no other fault. The outage caused the cracked wire rather than the cracked wire causing the outage.",
+          "rationale": "The report identifies the wire fault as cause."
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "split": "train",
+      "pairs": [
+        {
+          "id": "garden-order",
+          "kind": "order",
+          "positive": "Nell chose a dry patch of soil. She dug a shallow hole there. Only then did she place a seed inside. She covered the hole.",
+          "negative": "Only then did she place a seed inside. Nell chose a dry patch of soil. She dug a shallow hole there. She covered the hole.",
+          "rationale": "The placement precedes the selection and digging of the hole."
+        },
+        {
+          "id": "garden-referent",
+          "kind": "referent",
+          "positive": "The green plot belonged to Nell. The yellow plot belonged to Raj. Each gardener watered only their own plot. Nell watered the green plot and Raj watered the yellow plot.",
+          "negative": "The green plot belonged to Nell. The yellow plot belonged to Raj. Each gardener watered only their own plot. Raj watered the green plot and Nell watered the yellow plot.",
+          "rationale": "The assignments conflict with ownership."
+        },
+        {
+          "id": "garden-temporal",
+          "kind": "temporal",
+          "positive": "The garden journal dated planting on Monday and sprouting on Friday. There was only one planting and one sprouting. Planting happened before sprouting.",
+          "negative": "The garden journal dated planting on Monday and sprouting on Friday. There was only one planting and one sprouting. Sprouting happened before planting.",
+          "rationale": "The dated entries are reversed."
+        },
+        {
+          "id": "garden-causal",
+          "kind": "causal",
+          "positive": "The soil dried because the irrigation valve was shut. Inspection confirmed the valve had already been closed. The closed valve caused the dry soil rather than the dry soil causing the closed valve.",
+          "negative": "The soil dried because the irrigation valve was shut. Inspection confirmed the valve had already been closed. The dry soil caused the closed valve rather than the closed valve causing the dry soil.",
+          "rationale": "The stipulated irrigation cause is reversed."
+        }
+      ]
+    },
+    {
+      "id": "observatory",
+      "split": "train",
+      "pairs": [
+        {
+          "id": "observatory-order",
+          "kind": "order",
+          "positive": "Leif found a smudge on the telescope lens. He selected a clean cloth. Only then did he wipe the lens with it. The image sharpened.",
+          "negative": "Only then did he wipe the lens with it. Leif found a smudge on the telescope lens. He selected a clean cloth. The image sharpened.",
+          "rationale": "The cloth is used before its selection in an explicitly ordered account."
+        },
+        {
+          "id": "observatory-referent",
+          "kind": "referent",
+          "positive": "Uma was assigned the eastern telescope. Leif was assigned the western telescope. Neither operator used the other instrument. Uma recorded the eastern image and Leif recorded the western image.",
+          "negative": "Uma was assigned the eastern telescope. Leif was assigned the western telescope. Neither operator used the other instrument. Leif recorded the eastern image and Uma recorded the western image.",
+          "rationale": "The named assignments are swapped."
+        },
+        {
+          "id": "observatory-temporal",
+          "kind": "temporal",
+          "positive": "The log placed the first observation at midnight and the second at dawn. The first observation was the comet and the second was the moon. The comet observation preceded the moon observation.",
+          "negative": "The log placed the first observation at midnight and the second at dawn. The first observation was the comet and the second was the moon. The moon observation preceded the comet observation.",
+          "rationale": "The recorded sequence is reversed."
+        },
+        {
+          "id": "observatory-causal",
+          "kind": "causal",
+          "positive": "The motor was the only mechanism rotating the dome. A technician switched it on and the dome rotated. The motor drove the dome rather than the dome driving the motor.",
+          "negative": "The motor was the only mechanism rotating the dome. A technician switched it on and the dome rotated. The dome drove the motor rather than the motor driving the dome.",
+          "rationale": "The mechanism's stated direction is reversed."
+        }
+      ]
+    },
+    {
+      "id": "museum",
+      "split": "train",
+      "pairs": [
+        {
+          "id": "museum-order",
+          "kind": "order",
+          "positive": "Pip found an unlabelled specimen. He wrote a label describing it. Only then did he attach the label. Visitors could identify the specimen.",
+          "negative": "Only then did he attach the label. Pip found an unlabelled specimen. He wrote a label describing it. Visitors could identify the specimen.",
+          "rationale": "The label is attached before being introduced and written."
+        },
+        {
+          "id": "museum-referent",
+          "kind": "referent",
+          "positive": "The bronze token was allocated to Pip. The glass token was allocated to Zee. Each token was displayed under its owner's name. Pip displayed the bronze token and Zee displayed the glass token.",
+          "negative": "The bronze token was allocated to Pip. The glass token was allocated to Zee. Each token was displayed under its owner's name. Zee displayed the bronze token and Pip displayed the glass token.",
+          "rationale": "The owner associations are swapped."
+        },
+        {
+          "id": "museum-temporal",
+          "kind": "temporal",
+          "positive": "The register dated acquisition in April and exhibition in June. Each happened once. Acquisition preceded exhibition rather than exhibition preceding acquisition.",
+          "negative": "The register dated acquisition in April and exhibition in June. Each happened once. Exhibition preceded acquisition rather than acquisition preceding exhibition.",
+          "rationale": "The recorded chronology is reversed."
+        },
+        {
+          "id": "museum-causal",
+          "kind": "causal",
+          "positive": "The display case opened when its latch was released. The latch release was the only trigger. The latch release caused the opening rather than the opening causing the latch release.",
+          "negative": "The display case opened when its latch was released. The latch release was the only trigger. The opening caused the latch release rather than the latch release causing the opening.",
+          "rationale": "The explicitly stated trigger is reversed."
+        }
+      ]
+    },
+    {
+      "id": "ferry",
+      "split": "development",
+      "pairs": [
+        {
+          "id": "ferry-order",
+          "kind": "order",
+          "positive": "The crew discovered a loose rope. They brought a spare rope from the locker. Only then did they fasten the spare to the cleat. The ferry was secured.",
+          "negative": "Only then did they fasten the spare to the cleat. The crew discovered a loose rope. They brought a spare rope from the locker. The ferry was secured.",
+          "rationale": "The spare is fastened before it has been introduced."
+        },
+        {
+          "id": "ferry-referent",
+          "kind": "referent",
+          "positive": "The cabin ticket belonged to Sol. The deck ticket belonged to Tess. Passengers occupied only their assigned areas. Sol entered the cabin and Tess entered the deck.",
+          "negative": "The cabin ticket belonged to Sol. The deck ticket belonged to Tess. Passengers occupied only their assigned areas. Tess entered the cabin and Sol entered the deck.",
+          "rationale": "The ticket assignments are swapped."
+        },
+        {
+          "id": "ferry-temporal",
+          "kind": "temporal",
+          "positive": "The manifest recorded boarding at eight and departure at ten. Both entries referred to the same trip. Boarding preceded departure rather than departure preceding boarding.",
+          "negative": "The manifest recorded boarding at eight and departure at ten. Both entries referred to the same trip. Departure preceded boarding rather than boarding preceding departure.",
+          "rationale": "The manifest timestamps are reversed."
+        },
+        {
+          "id": "ferry-causal",
+          "kind": "causal",
+          "positive": "The pump removed water from the hold. No other device removed water. The pump ran and the water level fell. The pump caused the falling level rather than the falling level causing the pump.",
+          "negative": "The pump removed water from the hold. No other device removed water. The pump ran and the water level fell. The falling level caused the pump rather than the pump causing the falling level.",
+          "rationale": "The stated mechanism is reversed."
+        }
+      ]
+    },
+    {
+      "id": "theatre",
+      "split": "development",
+      "pairs": [
+        {
+          "id": "theatre-order",
+          "kind": "order",
+          "positive": "Finn noticed a tear in the stage curtain. He cut a matching patch. Only then did he sew it over the tear. The curtain was repaired.",
+          "negative": "Only then did he sew it over the tear. Finn noticed a tear in the stage curtain. He cut a matching patch. The curtain was repaired.",
+          "rationale": "The patch is sewn before its creation."
+        },
+        {
+          "id": "theatre-referent",
+          "kind": "referent",
+          "positive": "The violin part belonged to Eve. The cello part belonged to Finn. Each player performed only their assigned part. Eve played the violin and Finn played the cello.",
+          "negative": "The violin part belonged to Eve. The cello part belonged to Finn. Each player performed only their assigned part. Finn played the violin and Eve played the cello.",
+          "rationale": "The two assigned parts are swapped."
+        },
+        {
+          "id": "theatre-temporal",
+          "kind": "temporal",
+          "positive": "The call sheet placed rehearsal at noon and performance at night. Both took place exactly once. Rehearsal occurred before performance.",
+          "negative": "The call sheet placed rehearsal at noon and performance at night. Both took place exactly once. Performance occurred before rehearsal.",
+          "rationale": "The call sheet order is reversed."
+        },
+        {
+          "id": "theatre-causal",
+          "kind": "causal",
+          "positive": "The spotlight illuminated the mark only when its switch was pressed. Pressing the switch made the mark visible. The switch activated the light rather than the light activating the switch.",
+          "negative": "The spotlight illuminated the mark only when its switch was pressed. Pressing the switch made the mark visible. The light activated the switch rather than the switch activating the light.",
+          "rationale": "The declared switch-to-light direction is reversed."
+        }
+      ]
+    },
+    {
+      "id": "clockworks",
+      "split": "development",
+      "pairs": [
+        {
+          "id": "clockworks-order",
+          "kind": "order",
+          "positive": "Orla noticed a missing cog. She machined a replacement cog. Only then did she fit the replacement into the clock. The mechanism ran again.",
+          "negative": "Only then did she fit the replacement into the clock. Orla noticed a missing cog. She machined a replacement cog. The mechanism ran again.",
+          "rationale": "The replacement is fitted before it exists in the account."
+        },
+        {
+          "id": "clockworks-referent",
+          "kind": "referent",
+          "positive": "Orla labelled the brass gear as hers. Wes labelled the steel gear as his. Each installed only their own gear. Orla installed the brass gear and Wes installed the steel gear.",
+          "negative": "Orla labelled the brass gear as hers. Wes labelled the steel gear as his. Each installed only their own gear. Wes installed the brass gear and Orla installed the steel gear.",
+          "rationale": "The ownership labels are exchanged."
+        },
+        {
+          "id": "clockworks-temporal",
+          "kind": "temporal",
+          "positive": "The job card recorded dismantling on Tuesday and assembly on Thursday. No other dismantling or assembly occurred. Dismantling took place before assembly.",
+          "negative": "The job card recorded dismantling on Tuesday and assembly on Thursday. No other dismantling or assembly occurred. Assembly took place before dismantling.",
+          "rationale": "The dated job events are reversed."
+        },
+        {
+          "id": "clockworks-causal",
+          "kind": "causal",
+          "positive": "The spring supplied all the energy that moved the wheel. The wheel did not supply energy to the spring. The spring drove the wheel rather than the wheel driving the spring.",
+          "negative": "The spring supplied all the energy that moved the wheel. The wheel did not supply energy to the spring. The wheel drove the spring rather than the spring driving the wheel.",
+          "rationale": "The direction of energy flow is contradicted."
+        }
+      ]
+    },
+    {
+      "id": "weather-station",
+      "split": "holdout",
+      "pairs": [
+        {
+          "id": "weather-station-order",
+          "kind": "order",
+          "positive": "The technician found the rain gauge cracked. She unpacked a new gauge. Only then did she mount the replacement on the stand. The station resumed recording rainfall.",
+          "negative": "Only then did she mount the replacement on the stand. The technician found the rain gauge cracked. She unpacked a new gauge. The station resumed recording rainfall.",
+          "rationale": "The replacement is mounted before its introduction."
+        },
+        {
+          "id": "weather-station-referent",
+          "kind": "referent",
+          "positive": "The humidity sensor was assigned to Lark. The pressure sensor was assigned to Moss. Each technician tested only their own sensor. Lark tested humidity and Moss tested pressure.",
+          "negative": "The humidity sensor was assigned to Lark. The pressure sensor was assigned to Moss. Each technician tested only their own sensor. Moss tested humidity and Lark tested pressure.",
+          "rationale": "The sensor assignments are swapped."
+        },
+        {
+          "id": "weather-station-temporal",
+          "kind": "temporal",
+          "positive": "The station diary logged a frost at dawn and a shower at noon. There was one frost and one shower. The frost preceded the shower rather than the shower preceding the frost.",
+          "negative": "The station diary logged a frost at dawn and a shower at noon. There was one frost and one shower. The shower preceded the frost rather than the frost preceding the shower.",
+          "rationale": "The diary's ordering is reversed."
+        },
+        {
+          "id": "weather-station-causal",
+          "kind": "causal",
+          "positive": "A heater alone melted the ice in the gauge. It switched on and the ice melted. The heater caused the melting rather than the melting causing the heater.",
+          "negative": "A heater alone melted the ice in the gauge. It switched on and the ice melted. The melting caused the heater rather than the heater causing the melting.",
+          "rationale": "The stated source of melting is reversed."
+        }
+      ]
+    },
+    {
+      "id": "parcel-depot",
+      "split": "holdout",
+      "pairs": [
+        {
+          "id": "parcel-depot-order",
+          "kind": "order",
+          "positive": "A dispatcher found a parcel without a destination label. She checked the address and printed a label. Only then did she stick it onto the parcel. The parcel could be sorted.",
+          "negative": "Only then did she stick it onto the parcel. A dispatcher found a parcel without a destination label. She checked the address and printed a label. The parcel could be sorted.",
+          "rationale": "The label is applied before it is printed."
+        },
+        {
+          "id": "parcel-depot-referent",
+          "kind": "referent",
+          "positive": "The north route was assigned to Kit. The south route was assigned to Rue. Neither courier changed routes. Kit delivered north and Rue delivered south.",
+          "negative": "The north route was assigned to Kit. The south route was assigned to Rue. Neither courier changed routes. Rue delivered north and Kit delivered south.",
+          "rationale": "The declared routes are swapped."
+        },
+        {
+          "id": "parcel-depot-temporal",
+          "kind": "temporal",
+          "positive": "The scanner recorded arrival at two and dispatch at four. Both times concerned the same parcel. Arrival preceded dispatch rather than dispatch preceding arrival.",
+          "negative": "The scanner recorded arrival at two and dispatch at four. Both times concerned the same parcel. Dispatch preceded arrival rather than arrival preceding dispatch.",
+          "rationale": "The recorded chronology is reversed."
+        },
+        {
+          "id": "parcel-depot-causal",
+          "kind": "causal",
+          "positive": "A conveyor carried the parcel when its motor turned. The motor supplied the motion and received none from the belt. The motor drove the belt rather than the belt driving the motor.",
+          "negative": "A conveyor carried the parcel when its motor turned. The motor supplied the motion and received none from the belt. The belt drove the motor rather than the motor driving the belt.",
+          "rationale": "The explicit drive relationship is reversed."
+        }
+      ]
+    },
+    {
+      "id": "aquarium",
+      "split": "holdout",
+      "pairs": [
+        {
+          "id": "aquarium-order",
+          "kind": "order",
+          "positive": "The aquarist noticed an empty feeding tray. She measured a portion of food. Only then did she tip the food into the tray. The fish gathered to feed.",
+          "negative": "Only then did she tip the food into the tray. The aquarist noticed an empty feeding tray. She measured a portion of food. The fish gathered to feed.",
+          "rationale": "The measured food is used before being introduced."
+        },
+        {
+          "id": "aquarium-referent",
+          "kind": "referent",
+          "positive": "The upper tank was assigned to Ash. The lower tank was assigned to Fern. Each keeper cleaned only the assigned tank. Ash cleaned the upper tank and Fern cleaned the lower tank.",
+          "negative": "The upper tank was assigned to Ash. The lower tank was assigned to Fern. Each keeper cleaned only the assigned tank. Fern cleaned the upper tank and Ash cleaned the lower tank.",
+          "rationale": "The tank assignments are swapped."
+        },
+        {
+          "id": "aquarium-temporal",
+          "kind": "temporal",
+          "positive": "The care sheet recorded feeding in the morning and cleaning in the evening. Each occurred once. Feeding happened before cleaning.",
+          "negative": "The care sheet recorded feeding in the morning and cleaning in the evening. Each occurred once. Cleaning happened before feeding.",
+          "rationale": "The care sheet chronology is reversed."
+        },
+        {
+          "id": "aquarium-causal",
+          "kind": "causal",
+          "positive": "The filter was the sole device removing particles from the water. It ran and the water cleared. The filter caused the clearing rather than the clearing causing the filter.",
+          "negative": "The filter was the sole device removing particles from the water. It ran and the water cleared. The clearing caused the filter rather than the filter causing the clearing.",
+          "rationale": "The declared cause of clearing is reversed."
+        }
+      ]
+    }
+  ]
+}
