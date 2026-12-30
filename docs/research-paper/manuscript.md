@@ -1346,6 +1346,8 @@ The [pinned-renderer workflow](https://github.com/kieransimkin/ByteFables/action
 
 ![Figure R88. Observed structural rendering coverage of the frozen pilot export, not semantic quality.](figures/glimmerfable-potbot-review-export-coverage.svg)
 
+The [worksheet import contract](potbot-typed-review-worksheet-import-v1.md) now binds every review row to the frozen packet/plan identity and checks all immutable source cells. It reconstructs the original ordered review, retains all accept/reject/uncertain/pending decisions, rejects missing or duplicate rows and inconsistent within-packet provenance, and records input and reconstructed review digests. Even a completely accepted family is only awaiting external provenance verification; no source is admitted by the importer. The CI roundtrip uses the blank pilot worksheet, and fabricated test decisions are not semantic observations. No new human evidence or model-quality claim.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
