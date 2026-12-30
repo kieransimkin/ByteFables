@@ -1,0 +1,614 @@
+{
+  "schema": "BFL-coherence-feature-decomposition-publication/1",
+  "source": {
+    "runId": 52668941312,
+    "artifactId": 18206842289,
+    "archiveSha256": "cb095733d3dfd7a472af8ced0d6b2ffb777919afe1c4464ad42ab83bb545913a",
+    "reportSha256": "e08e3cb6a1d3e43b4a9ae7a590870e02288b9ca87692e1856a4c8f6c7106b50d",
+    "sourceReportSha256": "fdf3c7eaca13215d21cb50a31082197b5d0d0a7566d08a9efdffb9b4cc5f24cd",
+    "transferRunId": 52666882304,
+    "transferArtifactId": 18205632415,
+    "transferReportSha256": "26fb8d46c1daddf558554daa3e9ad5d4e4f78f32a706ffffe6369e5aeac45194",
+    "transferAuditRunId": 52667684184,
+    "transferAuditArtifactId": 18206647403,
+    "transferAuditReceiptSha256": "3e00efe41d2a1176db26a5575c058b7f1d1c5131ffbc0b981b2567640ce4912f"
+  },
+  "weightSha256": "30ee8df562d6d93faae58ca58b5ae52646b15e8df33347230c8bd514ae60ca58",
+  "weightCount": 58,
+  "fixtureSha256": {
+    "fresh-a": "1bfa7dd3e7c364239611a198a662a474cc85c5801f5fc393daf5ad8f5c8c9229",
+    "fresh-b": "5b89a46a9aa410d0a641e7aae38b22894bce8691bcb285488fbc7fdd6776a197",
+    "fresh-c": "ca481fb7b51e24742ae12e64d87584f663cdedb2c235a359603658c69392d4ad",
+    "fresh-d": "bc03b1750abfdf0c00c481bb7477a9f5e88475c39b42faf643332af5d3ea8e71"
+  },
+  "counts": {
+    "candidates": 32,
+    "replayFixtures": 256,
+    "newFixtures": 256,
+    "replayedPairs": 8192,
+    "newPairs": 8192
+  },
+  "summary": {
+    "32": {
+      "coherenceDelta": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.0022870536868628863,
+          "meanB": -0.001182839298244654,
+          "rmsA": 0.0172203839555216,
+          "rmsB": 0.017273770237699167,
+          "pooled": -0.031357341582080846,
+          "withinSeed": -0.015135714194042115
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.0002417066369479756,
+          "meanB": -0.001634233175168887,
+          "rmsA": 0.018012159632609673,
+          "rmsB": 0.018211107780387467,
+          "pooled": -0.04177971834162966,
+          "withinSeed": -0.09459896828833374
+        }
+      },
+      "rawDelta": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.0022870536868628863,
+          "meanB": -0.001182839298244654,
+          "rmsA": 0.0172203839555216,
+          "rmsB": 0.017273770237699167,
+          "pooled": -0.031357341582080846,
+          "withinSeed": -0.015135714194042115
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.0002417066369479756,
+          "meanB": -0.001634233175168887,
+          "rmsA": 0.018012159632609673,
+          "rmsB": 0.018211107780387467,
+          "pooled": -0.04177971834162966,
+          "withinSeed": -0.09459896828833374
+        }
+      },
+      "factorDelta": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        }
+      },
+      "form": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.0003549078554153281,
+          "meanB": 0.00018643520368693203,
+          "rmsA": 0.002861265586478172,
+          "rmsB": 0.003215015825221412,
+          "pooled": -0.052702027515959926,
+          "withinSeed": -0.027242089507226223
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.00004176755864703512,
+          "meanB": 0.00014657479641764395,
+          "rmsA": 0.0030812133430702716,
+          "rmsB": 0.0032239467879068132,
+          "pooled": 0.02968217384659908,
+          "withinSeed": -0.00039091761851001736
+        }
+      },
+      "lexical": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.0001662107953802292,
+          "meanB": -0.0001180370803914404,
+          "rmsA": 0.002508441765658198,
+          "rmsB": 0.002323353409405295,
+          "pooled": 0.37476217983949883,
+          "withinSeed": 0.40215896005649565
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.00025037716788764994,
+          "meanB": -0.00013036061092491885,
+          "rmsA": 0.0024330015630410207,
+          "rmsB": 0.0022824446733093833,
+          "pooled": -0.0583966745166715,
+          "withinSeed": -0.06945455158131558
+        }
+      },
+      "profiles": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.0026913448036981007,
+          "meanB": -0.0010135124084297829,
+          "rmsA": 0.0195700136228159,
+          "rmsB": 0.020114595383894006,
+          "pooled": -0.051975989296381614,
+          "withinSeed": -0.04661240880192203
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.0001029356037022137,
+          "meanB": -0.0015272357936625676,
+          "rmsA": 0.02054677041243261,
+          "rmsB": 0.0210619111892125,
+          "pooled": -0.006145566754868478,
+          "withinSeed": -0.03849500794653549
+        }
+      },
+      "rhythm": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.00020696788350789942,
+          "meanB": -0.00026016041370578627,
+          "rmsA": 0.001547725482095112,
+          "rmsB": 0.0017262830834745308,
+          "pooled": -0.10633882135262403,
+          "withinSeed": -0.056523953057386646
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.0001408019822901704,
+          "meanB": -0.0001419862347688271,
+          "rmsA": 0.0022482536461527394,
+          "rmsB": 0.0013437036167135753,
+          "pooled": 0.023560571854449812,
+          "withinSeed": -0.055168170205910735
+        }
+      },
+      "words": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.000008626173292222267,
+          "meanB": 0.000022435400595413677,
+          "rmsA": 0.00033562706277939097,
+          "rmsB": 0.0003594536712886828,
+          "pooled": -0.07829878072187808,
+          "withinSeed": -0.0943507094412911
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.000012571710998748526,
+          "meanB": 0.00001877466776978438,
+          "rmsA": 0.0002922413457094041,
+          "rmsB": 0.00027041585413031685,
+          "pooled": 0.11928032469137666,
+          "withinSeed": 0.2121332991514336
+        }
+      },
+      "duplicatePenalty": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        }
+      },
+      "fragmentPenalty": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        }
+      },
+      "bigramPenalty": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        }
+      },
+      "localityDelta": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.00007694128787878789,
+          "meanB": -0.0000066583806818181815,
+          "rmsA": 0.0010424734306962115,
+          "rmsB": 0.00017396944195903252,
+          "pooled": 0.32011433114018756,
+          "withinSeed": 0.2998265967403945
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.00011504202178030305,
+          "meanB": 0.00006843335700757576,
+          "rmsA": 0.0010200549489967096,
+          "rmsB": 0.0007702319358426816,
+          "pooled": -0.11025601568705036,
+          "withinSeed": -0.22523328232491516
+        }
+      }
+    },
+    "33": {
+      "coherenceDelta": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.0010480668609592525,
+          "meanB": 0.0013296897992957674,
+          "rmsA": 0.006715537303870414,
+          "rmsB": 0.009292956304464013,
+          "pooled": -0.42553799347925025,
+          "withinSeed": -0.44111539465895094
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.0008513484463186332,
+          "meanB": 0.00040962864809245567,
+          "rmsA": 0.008678344746143131,
+          "rmsB": 0.008419867050609138,
+          "pooled": 0.15058140038116274,
+          "withinSeed": 0.22307680387033244
+        }
+      },
+      "rawDelta": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.0010480668609592525,
+          "meanB": 0.0013296897992957674,
+          "rmsA": 0.006715537303870414,
+          "rmsB": 0.009292956304464013,
+          "pooled": -0.42553799347925025,
+          "withinSeed": -0.44111539465895094
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.0008513484463186332,
+          "meanB": 0.00040962864809245567,
+          "rmsA": 0.008678344746143131,
+          "rmsB": 0.008419867050609138,
+          "pooled": 0.15058140038116274,
+          "withinSeed": 0.22307680387033244
+        }
+      },
+      "factorDelta": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        }
+      },
+      "form": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.0001952165421730514,
+          "meanB": -0.0002256959066947283,
+          "rmsA": 0.0014906050323500535,
+          "rmsB": 0.002026648444599004,
+          "pooled": -0.18139191978361685,
+          "withinSeed": -0.26018082540694926
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.00021932831693931884,
+          "meanB": -0.00008967731889843503,
+          "rmsA": 0.0020428417985272162,
+          "rmsB": 0.00211920636155965,
+          "pooled": -0.10183212588643353,
+          "withinSeed": -0.18912730682041473
+        }
+      },
+      "lexical": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.000007053337806246243,
+          "meanB": 0.00019973711193445619,
+          "rmsA": 0.001682260590275502,
+          "rmsB": 0.002183982599806956,
+          "pooled": -0.00021099088379931578,
+          "withinSeed": -0.002953575665789473
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.00010231478211650137,
+          "meanB": -0.000012118854813869342,
+          "rmsA": 0.0020041203220500406,
+          "rmsB": 0.0017499797238706312,
+          "pooled": 0.11971043756734508,
+          "withinSeed": 0.0393831337363939
+        }
+      },
+      "profiles": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.0011694804005464871,
+          "meanB": 0.0011397831751786304,
+          "rmsA": 0.00707642511996712,
+          "rmsB": 0.010012342015072798,
+          "pooled": -0.3339739307280653,
+          "withinSeed": -0.3700585269108035
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.0013659502988898938,
+          "meanB": 0.00029164750880742764,
+          "rmsA": 0.010423971366350588,
+          "rmsB": 0.009254357720181027,
+          "pooled": 0.054897159596572674,
+          "withinSeed": 0.08698843438687955
+        }
+      },
+      "rhythm": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.00008265932948516838,
+          "meanB": 0.00022088890427885216,
+          "rmsA": 0.0024369883862896623,
+          "rmsB": 0.0027726615412577474,
+          "pooled": 0.043798228269147345,
+          "withinSeed": -0.07599256859015241
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0.00019566715851314302,
+          "meanB": 0.00021728830900099802,
+          "rmsA": 0.002998326771041988,
+          "rmsB": 0.002644850693854065,
+          "pooled": -0.02338814946108135,
+          "withinSeed": -0.02182423081887749
+        }
+      },
+      "words": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.0000018029890931127565,
+          "meanB": -0.000005023485401445559,
+          "rmsA": 0.00019022634403821094,
+          "rmsB": 0.0001331459495139151,
+          "pooled": -0.19141980879580722,
+          "withinSeed": -0.22917970151935962
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.000002708404997697557,
+          "meanB": 0.0000024890039963472555,
+          "rmsA": 0.0001721368541517329,
+          "rmsB": 0.00014635592097523282,
+          "pooled": 0.4292647502600251,
+          "withinSeed": 0.48247072869242186
+        }
+      },
+      "duplicatePenalty": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        }
+      },
+      "fragmentPenalty": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        }
+      },
+      "bigramPenalty": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": 0,
+          "meanB": 0,
+          "rmsA": 0,
+          "rmsB": 0,
+          "pooled": null,
+          "withinSeed": null
+        }
+      },
+      "localityDelta": {
+        "replay": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.00034278330176767664,
+          "meanB": 0.000032058869949494946,
+          "rmsA": 0.0032210119368621445,
+          "rmsB": 0.0013062614707423333,
+          "pooled": 0.34801462815914685,
+          "withinSeed": 0.3906459287172755
+        },
+        "fresh": {
+          "candidates": 32,
+          "observationsA": 2048,
+          "observationsB": 2048,
+          "meanA": -0.000024660669191919185,
+          "meanB": -0.000014796401515151512,
+          "rmsA": 0.0007058295383522062,
+          "rmsB": 0.0002733666047299364,
+          "pooled": -0.44761978413546205,
+          "withinSeed": -0.45993310550390004
+        }
+      }
+    }
+  },
+  "limitations": "Additive attribution of fixed score, not variance shares or causal effects; no human coherence, model retraining, selection or promotion."
+}

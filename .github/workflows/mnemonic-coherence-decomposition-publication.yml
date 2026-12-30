@@ -1,0 +1,52 @@
+name: GlimmerFable coherence decomposition publication
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-coherence-feature-decomposition.py'
+      - 'tests/test_coherence_feature_decomposition_audit.py'
+      - 'docs/research-paper/coherence-feature-decomposition-results-v1.json'
+      - '.github/workflows/mnemonic-coherence-decomposition-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m py_compile experiments/mnemonic/audit-coherence-feature-decomposition.py tests/test_coherence_feature_decomposition_audit.py
+      - run: python -m unittest discover -s tests -p test_coherence_feature_decomposition_audit.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-transfer
+          run-id: '52666882304'
+          github-token: '${{ github.token }}'
+          path: transfer
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-coherence-transfer-publication-audit
+          run-id: '52667684184'
+          github-token: '${{ github.token }}'
+          path: receipt
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-coherence-feature-decomposition
+          run-id: '52668941312'
+          github-token: '${{ github.token }}'
+          path: decomposition
+      - name: Verify exact JavaScript weight digest
+        run: node -e 'const d=require("./decomposition/report.json");if(require("node:crypto").createHash("sha256").update(JSON.stringify(d.weights)).digest("hex")!==d.weightSha256)throw Error("weight digest mismatch")'
+      - run: python experiments/mnemonic/audit-coherence-feature-decomposition.py transfer/report.json receipt/verified.json decomposition/report.json docs/research-paper/coherence-feature-decomposition-results-v1.json verified.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-coherence-decomposition-publication-audit
+          path: verified.json
+          if-no-files-found: error
