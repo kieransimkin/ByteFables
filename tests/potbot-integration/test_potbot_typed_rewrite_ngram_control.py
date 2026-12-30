@@ -28,6 +28,10 @@ class NgramTests(unittest.TestCase):
         report = b.evaluate(raw)
         base = b._base.evaluate(raw)
         self.assertEqual(report["passingFamilies"],12)
+        self.assertEqual(report["sameSetAsStyleThenEdit"],0)
+        self.assertEqual(report["sameSetAsFirstFeasible"],0)
+        self.assertAlmostEqual(sum(r["ngram"]["meanWordEdit"] for r in report["families"])/12, .3033831908831909)
+        self.assertAlmostEqual(sum(r["styleThenEdit"]["meanWordEdit"] for r in report["families"])/12, .45267827216356626)
         self.assertFalse(report["naturalnessMeasured"])
         self.assertEqual(report["admittedSources"],0)
         for r, f in zip(report["families"], base["families"]):
