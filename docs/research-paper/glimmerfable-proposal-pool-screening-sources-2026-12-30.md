@@ -1,0 +1,7 @@
+# Proposal-pool screening — dated provenance, 30 December 2026
+
+Engineering extension using the existing reciprocal-exchange operator, quality heads, selection rules and native gates. No new external literature claim or dataset; existing dated registers remain authoritative. No new web search or full-text review.
+
+- #232 merged 9691cb73ded3102fd2b044fc37218b7d56945e1d. Initial factorial audit workflow 52834443657 queued; no audit outcome claimed. Original #231 run 52833613313 passed; downloaded archive 18275821611, SHA-256 ef33f01d3387492a15cdae735fcad74abd67b0956112748d4f2629f5ceeead4b, matching GitHub metadata. Report SHA-256 0d9571f50d44fcbcde00b69a9e2e07cde8fddc33456c84931c43072f7a015690. Inspected report and both locks in Python; counts and width-specific target means in protocol. Chart workflow still running at inspection.
+- Prior #229 archive 18272676951, SHA-256 a2d7a7892e6bf2163448a1196683ace8cc930abf03a7c7501eb0864989e31af8 verified again; read coherence-arm receipts in both locks, counted distinct ordered sampled (x,y) pairs within each of eight batches. This count is not an independent qualification or score of unselected candidates.
+- Exact merged semantic-exchange.mjs, quality-model.mjs, objective-aggregation.mjs, pilot-objective-aggregation.mjs and existing tests inspected. New runner preserves existing input commitments and construction/full-gate checks. No new human labels, native results or executed tests; figure rendering pending.

@@ -1506,6 +1506,12 @@ The [stored-evidence auditor](glimmerfable-objective-aggregation-audit-v1.md) ch
 
 ![Figure R107. Independent stored-evidence verification of factorial objective aggregation.](figures/glimmerfable-objective-aggregation-audit.svg)
 
+### Proposal-pool screening (Figure R108)
+
+The original factorial run 52833613313 passed; downloaded artifact 18275821611 was SHA-256 verified (ef33f01d3387492a15cdae735fcad74abd67b0956112748d4f2629f5ceeead4b). All 64 recorded proposals qualified, representing twelve distinct candidate genomes. Mean-first selection changed the reference in six of eight arm/seed choices versus one of eight worst-first choices; the seven changes represent only two distinct nonreference final identities. Bounded-mean target deltas are negative at 256 bits and positive at 264 bits for both goals, so transfer is mixed. The independent audit had not completed at inspection. The [proposal-pool screening comparator](glimmerfable-proposal-pool-screening-v1.md) is motivated by the prior #229 receipts: eight batches of sixteen sampled exchanges had 127 distinct ordered word pairs within batches, but only eight original random choices were fully evaluated. On two new seeds, use one sixteen-sample reference-parent pool per seed and compare original random selection against development-screened shortlists for each of absurdity and diligence, under the same bounded-mean policy. Screen using construction verification and exact recovery on new public development fixtures; every selected nonreference genome must pass the unchanged full native gate. At most one full-gate submission per arm, no retry after rejection, but unequal development compute is explicitly recorded. Lock all choices before separate assessment and report matched five-proxy deltas, retaining same-identity cases. No new measured screening outcomes, human evidence, codec change or promotion.
+
+![Figure R108. Observed reference movement and retention in the factorial pilot by target aggregation.](figures/glimmerfable-factorial-reference-retention.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
