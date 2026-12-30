@@ -1,0 +1,210 @@
+{
+  "schema": "BFL-coordinated-story-selection-publication/1",
+  "source": {
+    "runId": 52638972593,
+    "artifactId": 18194274686,
+    "archiveSha256": "e8a8ce103503f048ef4d18feecd504e5ca1f5b75071382084d3df4c620a12225",
+    "reportSha256": "9b8dd7ea26f89bfa85aca1e60bce88ab56e7a29e48af804ed794b449f5663193"
+  },
+  "counts": {
+    "seeds": 8,
+    "poolSlots": 64,
+    "qualified": 64,
+    "distinctQualifiedGenomes": 64,
+    "opportunities": 80,
+    "evaluated": 80,
+    "retained": 5,
+    "missing": 0,
+    "distinctAssessmentSeedStrengthGenomes": 43,
+    "developmentObservations": 4096,
+    "assessmentArmObservations": 10240,
+    "selectedProposalIdentities": 38,
+    "unselectedProposalIdentities": 26,
+    "artifactMembers": 81
+  },
+  "arms": [
+    {
+      "strength": 64,
+      "arm": "random",
+      "nativeDelta": [
+        0.0006199810657075994,
+        -0.0008872555589600343
+      ],
+      "bothWidthsPositive": 2,
+      "retained": 0
+    },
+    {
+      "strength": 64,
+      "arm": "local",
+      "nativeDelta": [
+        0.0010651877321011887,
+        -0.0009847940754824337
+      ],
+      "bothWidthsPositive": 2,
+      "retained": 0
+    },
+    {
+      "strength": 64,
+      "arm": "shared-story",
+      "nativeDelta": [
+        -0.00005910621220771029,
+        -0.0009002070881026162
+      ],
+      "bothWidthsPositive": 1,
+      "retained": 0
+    },
+    {
+      "strength": 64,
+      "arm": "native-story",
+      "nativeDelta": [
+        -0.000027042568855466167,
+        -0.0011588433061858394
+      ],
+      "bothWidthsPositive": 2,
+      "retained": 0
+    },
+    {
+      "strength": 64,
+      "arm": "native-retain",
+      "nativeDelta": [
+        0.00014976869943970537,
+        -0.0007251835736192425
+      ],
+      "bothWidthsPositive": 1,
+      "retained": 3
+    },
+    {
+      "strength": 256,
+      "arm": "random",
+      "nativeDelta": [
+        0.002707900571716488,
+        0.0010088993809039516
+      ],
+      "bothWidthsPositive": 4,
+      "retained": 0
+    },
+    {
+      "strength": 256,
+      "arm": "local",
+      "nativeDelta": [
+        0.0009423576161646316,
+        0.0021249154202482644
+      ],
+      "bothWidthsPositive": 4,
+      "retained": 0
+    },
+    {
+      "strength": 256,
+      "arm": "shared-story",
+      "nativeDelta": [
+        0.0029188330868270746,
+        0.0017449942762209933
+      ],
+      "bothWidthsPositive": 4,
+      "retained": 0
+    },
+    {
+      "strength": 256,
+      "arm": "native-story",
+      "nativeDelta": [
+        0.0023718833656612846,
+        0.001787844823633237
+      ],
+      "bothWidthsPositive": 5,
+      "retained": 0
+    },
+    {
+      "strength": 256,
+      "arm": "native-retain",
+      "nativeDelta": [
+        0.002128747396538842,
+        0.001896530020267352
+      ],
+      "bothWidthsPositive": 4,
+      "retained": 2
+    }
+  ],
+  "contrasts": [
+    {
+      "strength": 64,
+      "contrast": "local-minus-random",
+      "nativeDelta": [
+        0.00044520666639358926,
+        -0.00009753851652239922
+      ]
+    },
+    {
+      "strength": 64,
+      "contrast": "shared-story-minus-local",
+      "nativeDelta": [
+        -0.001124293944308899,
+        0.00008458698737981739
+      ]
+    },
+    {
+      "strength": 64,
+      "contrast": "native-story-minus-local",
+      "nativeDelta": [
+        -0.0010922303009566548,
+        -0.00017404923070340572
+      ]
+    },
+    {
+      "strength": 64,
+      "contrast": "native-story-minus-shared-story",
+      "nativeDelta": [
+        0.000032063643352244235,
+        -0.0002586362180832231
+      ]
+    },
+    {
+      "strength": 64,
+      "contrast": "native-retain-minus-native-story",
+      "nativeDelta": [
+        0.00017681126829517148,
+        0.0004336597325665969
+      ]
+    },
+    {
+      "strength": 256,
+      "contrast": "local-minus-random",
+      "nativeDelta": [
+        -0.0017655429555518565,
+        0.001116016039344313
+      ]
+    },
+    {
+      "strength": 256,
+      "contrast": "shared-story-minus-local",
+      "nativeDelta": [
+        0.001976475470662443,
+        -0.00037992114402727104
+      ]
+    },
+    {
+      "strength": 256,
+      "contrast": "native-story-minus-local",
+      "nativeDelta": [
+        0.001429525749496653,
+        -0.0003370705966150276
+      ]
+    },
+    {
+      "strength": 256,
+      "contrast": "native-story-minus-shared-story",
+      "nativeDelta": [
+        -0.0005469497211657902,
+        0.0000428505474122435
+      ]
+    },
+    {
+      "strength": 256,
+      "contrast": "native-retain-minus-native-story",
+      "nativeDelta": [
+        -0.00024313596912244268,
+        0.00010868519663411483
+      ]
+    }
+  ],
+  "limitations": "Recorded pilot results; independent local policy and arithmetic checks passed; full structural publication audit pending. No promotion or human-memory claim."
+}

@@ -11,9 +11,11 @@ on:
       source_run_id:
         description: Completed coordinated story selection run
         required: true
+        default: '52638972593'
       report_sha256:
         description: Independently obtained source report SHA-256
         required: true
+        default: '9b8dd7ea26f89bfa85aca1e60bce88ab56e7a29e48af804ed794b449f5663193'
 permissions:
   contents: read
   actions: read
@@ -27,7 +29,6 @@ jobs:
           node-version: '22'
       - run: node --check experiments/mnemonic/assess-coordinated-full-pool-transfer.mjs && node --test tests/mnemonic-coordinated-full-pool-transfer.test.mjs
   assess:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -54,12 +55,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-coordinated-story-selection
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || 52638972593 }}'
           github-token: '${{ github.token }}'
           path: source
       - name: Verify source and assess all qualified proposals
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: "${{ inputs.report_sha256 || '9b8dd7ea26f89bfa85aca1e60bce88ab56e7a29e48af804ed794b449f5663193' }}"
         run: |
           python experiments/mnemonic/audit-coordinated-story-selection.py qualification source "$REPORT_SHA" audit.json
           node experiments/mnemonic/assess-coordinated-full-pool-transfer.mjs local-input qualification source audit.json "$REPORT_SHA" report.json

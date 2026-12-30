@@ -2,6 +2,8 @@ name: GlimmerFable coordinated story selection independent audit
 on:
   pull_request:
     paths:
+      - 'docs/research-paper/coordinated-story-selection-results-v1.json'
+      - 'experiments/mnemonic/verify-coordinated-story-publication.py'
       - 'experiments/mnemonic/audit-coordinated-story-selection.py'
       - 'experiments/mnemonic/audit-coordinated-exchange.py'
       - 'tests/test_coordinated_story_selection_audit.py'
@@ -11,9 +13,11 @@ on:
       source_run_id:
         description: Completed coordinated story selection run
         required: true
+        default: '52638972593'
       report_sha256:
         description: Independently obtained report SHA-256
         required: true
+        default: '9b8dd7ea26f89bfa85aca1e60bce88ab56e7a29e48af804ed794b449f5663193'
 permissions:
   contents: read
   actions: read
@@ -27,7 +31,6 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_coordinated_story_selection_audit.py
   audit:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -45,13 +48,15 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-coordinated-story-selection
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || 52638972593 }}'
           github-token: '${{ github.token }}'
           path: assessment
       - name: Verify locked selection and observations
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: "${{ inputs.report_sha256 || '9b8dd7ea26f89bfa85aca1e60bce88ab56e7a29e48af804ed794b449f5663193' }}"
         run: python experiments/mnemonic/audit-coordinated-story-selection.py qualification assessment "$REPORT_SHA" audit.json
+      - if: github.event_name == 'pull_request' || inputs.source_run_id == '52638972593'
+        run: python experiments/mnemonic/verify-coordinated-story-publication.py assessment/report.json audit.json docs/research-paper/coordinated-story-selection-results-v1.json
       - uses: actions/upload-artifact@v4
         with:
           name: glimmerfable-coordinated-story-selection-independent-audit
