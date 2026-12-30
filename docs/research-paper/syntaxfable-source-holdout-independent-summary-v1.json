@@ -1,0 +1,1375 @@
+{
+  "schema": "BFL-syntaxfable-source-holdout-independent-summary/1",
+  "sourceCommit": "7d5a5ea5badbcc23514c6df4030099e136ff5bc1",
+  "sourceBlobs": {
+    "syntaxfable-acceptability-baseline.py": "4ba136cd459da36188cfb66a7dd3f1bef34bf15e",
+    "syntaxfable-training-source-holdout.py": "692388542b40f6f802da173ec8fc4f38172266ba"
+  },
+  "trainingBlob": "d5722199f4dae228941f31c3bbadc00feb0ede93",
+  "corpusCommit": "dd095d3646ed05a315280aaa8ed4ec84ba435b3e",
+  "trainingRows": 8551,
+  "sources": 17,
+  "folds": [
+    {
+      "source": "ad03",
+      "trainingRows": 7696,
+      "trainingSources": [
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 852,
+      "vocabularySizes": {
+        "lexical-unigram": 3346,
+        "lexical-bigram": 13228,
+        "class-bigram": 1137,
+        "combined": 14365
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 78420,
+          "discordant": 68383,
+          "tied": 77,
+          "auc": 0.5341673474945534
+        },
+        "lexical-bigram": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 83103,
+          "discordant": 63738,
+          "tied": 39,
+          "auc": 0.5659211601307189
+        },
+        "class-bigram": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 82684,
+          "discordant": 64117,
+          "tied": 79,
+          "auc": 0.5632046568627451
+        },
+        "combined": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 84965,
+          "discordant": 61910,
+          "tied": 5,
+          "auc": 0.5784824346405228
+        },
+        "constant": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 146880,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "b_73",
+      "trainingRows": 8313,
+      "trainingSources": [
+        "ad03",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 238,
+      "vocabularySizes": {
+        "lexical-unigram": 3516,
+        "lexical-bigram": 13897,
+        "class-bigram": 1175,
+        "combined": 15072
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7126,
+          "discordant": 5336,
+          "tied": 18,
+          "auc": 0.5717147435897436
+        },
+        "lexical-bigram": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7390,
+          "discordant": 5088,
+          "tied": 2,
+          "auc": 0.592227564102564
+        },
+        "class-bigram": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 6340,
+          "discordant": 6122,
+          "tied": 18,
+          "auc": 0.5087339743589744
+        },
+        "combined": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7237,
+          "discordant": 5243,
+          "tied": 0,
+          "auc": 0.5798878205128205
+        },
+        "constant": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 12480,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "b_82",
+      "trainingRows": 8468,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 83,
+      "vocabularySizes": {
+        "lexical-unigram": 3540,
+        "lexical-bigram": 14122,
+        "class-bigram": 1176,
+        "combined": 15298
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 798,
+          "discordant": 703,
+          "tied": 11,
+          "auc": 0.531415343915344
+        },
+        "lexical-bigram": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 843,
+          "discordant": 667,
+          "tied": 2,
+          "auc": 0.5582010582010583
+        },
+        "class-bigram": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 971,
+          "discordant": 541,
+          "tied": 0,
+          "auc": 0.6421957671957672
+        },
+        "combined": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 890,
+          "discordant": 622,
+          "tied": 0,
+          "auc": 0.5886243386243386
+        },
+        "constant": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 1512,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "bc01",
+      "trainingRows": 7775,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 772,
+      "vocabularySizes": {
+        "lexical-unigram": 3389,
+        "lexical-bigram": 13300,
+        "class-bigram": 1136,
+        "combined": 14436
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 70256,
+          "discordant": 61782,
+          "tied": 58,
+          "auc": 0.5320751574612403
+        },
+        "lexical-bigram": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 73803,
+          "discordant": 58266,
+          "tied": 27,
+          "auc": 0.5588095021802325
+        },
+        "class-bigram": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 70276,
+          "discordant": 61741,
+          "tied": 79,
+          "auc": 0.5323060501453488
+        },
+        "combined": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 74397,
+          "discordant": 57690,
+          "tied": 9,
+          "auc": 0.5632380995639535
+        },
+        "constant": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 132096,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "c_13",
+      "trainingRows": 7769,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 778,
+      "vocabularySizes": {
+        "lexical-unigram": 3352,
+        "lexical-bigram": 13388,
+        "class-bigram": 1165,
+        "combined": 14553
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 51667,
+          "discordant": 43911,
+          "tied": 47,
+          "auc": 0.5405542483660131
+        },
+        "lexical-bigram": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 54309,
+          "discordant": 41295,
+          "tied": 21,
+          "auc": 0.5680470588235295
+        },
+        "class-bigram": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 52491,
+          "discordant": 43097,
+          "tied": 37,
+          "auc": 0.549118954248366
+        },
+        "combined": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 55780,
+          "discordant": 39844,
+          "tied": 1,
+          "auc": 0.5833254901960784
+        },
+        "constant": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 95625,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "cj99",
+      "trainingRows": 8341,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 210,
+      "vocabularySizes": {
+        "lexical-unigram": 3499,
+        "lexical-bigram": 13824,
+        "class-bigram": 1172,
+        "combined": 14996
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 5980,
+          "discordant": 4780,
+          "tied": 9,
+          "auc": 0.5557154796174204
+        },
+        "lexical-bigram": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6417,
+          "discordant": 4351,
+          "tied": 1,
+          "auc": 0.5959234840746588
+        },
+        "class-bigram": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6169,
+          "discordant": 4595,
+          "tied": 5,
+          "auc": 0.5730801374315164
+        },
+        "combined": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6743,
+          "discordant": 4026,
+          "tied": 0,
+          "auc": 0.6261491317671093
+        },
+        "constant": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 10769,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "d_98",
+      "trainingRows": 8389,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 162,
+      "vocabularySizes": {
+        "lexical-unigram": 3513,
+        "lexical-bigram": 13948,
+        "class-bigram": 1168,
+        "combined": 15116
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2658,
+          "discordant": 2382,
+          "tied": 0,
+          "auc": 0.5273809523809524
+        },
+        "lexical-bigram": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2570,
+          "discordant": 2470,
+          "tied": 0,
+          "auc": 0.5099206349206349
+        },
+        "class-bigram": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2045,
+          "discordant": 2982,
+          "tied": 13,
+          "auc": 0.4070436507936508
+        },
+        "combined": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2347,
+          "discordant": 2693,
+          "tied": 0,
+          "auc": 0.4656746031746032
+        },
+        "constant": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 5040,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "g_81",
+      "trainingRows": 8450,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 2,
+      "heldRows": 99,
+      "vocabularySizes": {
+        "lexical-unigram": 3536,
+        "lexical-bigram": 14090,
+        "class-bigram": 1175,
+        "combined": 15265
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1231,
+          "discordant": 999,
+          "tied": 10,
+          "auc": 0.5517857142857143
+        },
+        "lexical-bigram": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1323,
+          "discordant": 916,
+          "tied": 1,
+          "auc": 0.5908482142857143
+        },
+        "class-bigram": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1275,
+          "discordant": 959,
+          "tied": 6,
+          "auc": 0.5705357142857143
+        },
+        "combined": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1430,
+          "discordant": 810,
+          "tied": 0,
+          "auc": 0.6383928571428571
+        },
+        "constant": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 2240,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "gj04",
+      "trainingRows": 8452,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 99,
+      "vocabularySizes": {
+        "lexical-unigram": 3526,
+        "lexical-bigram": 14116,
+        "class-bigram": 1178,
+        "combined": 15294
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 872,
+          "discordant": 875,
+          "tied": 1,
+          "auc": 0.49914187643020597
+        },
+        "lexical-bigram": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 956,
+          "discordant": 792,
+          "tied": 0,
+          "auc": 0.5469107551487414
+        },
+        "class-bigram": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 935,
+          "discordant": 806,
+          "tied": 7,
+          "auc": 0.5368993135011442
+        },
+        "combined": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 998,
+          "discordant": 750,
+          "tied": 0,
+          "auc": 0.5709382151029748
+        },
+        "constant": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 1748,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "kl93",
+      "trainingRows": 8472,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 79,
+      "vocabularySizes": {
+        "lexical-unigram": 3541,
+        "lexical-bigram": 14120,
+        "class-bigram": 1178,
+        "combined": 15298
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 515,
+          "discordant": 445,
+          "tied": 0,
+          "auc": 0.5364583333333334
+        },
+        "lexical-bigram": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 571,
+          "discordant": 389,
+          "tied": 0,
+          "auc": 0.5947916666666667
+        },
+        "class-bigram": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 517,
+          "discordant": 441,
+          "tied": 2,
+          "auc": 0.5395833333333333
+        },
+        "combined": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 567,
+          "discordant": 393,
+          "tied": 0,
+          "auc": 0.590625
+        },
+        "constant": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 960,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "ks08",
+      "trainingRows": 6803,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 1745,
+      "vocabularySizes": {
+        "lexical-unigram": 3086,
+        "lexical-bigram": 11960,
+        "class-bigram": 1051,
+        "combined": 13011
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 326063,
+          "discordant": 298598,
+          "tied": 65,
+          "auc": 0.521981636749551
+        },
+        "lexical-bigram": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 331378,
+          "discordant": 293324,
+          "tied": 24,
+          "auc": 0.5304565521524637
+        },
+        "class-bigram": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 327255,
+          "discordant": 297305,
+          "tied": 166,
+          "auc": 0.5239705086710014
+        },
+        "combined": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 332759,
+          "discordant": 291953,
+          "tied": 14,
+          "auc": 0.5326591177572247
+        },
+        "constant": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 624726,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "l-93",
+      "trainingRows": 7257,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 1294,
+      "vocabularySizes": {
+        "lexical-unigram": 3123,
+        "lexical-bigram": 12616,
+        "class-bigram": 1157,
+        "combined": 13773
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 193359,
+          "discordant": 165510,
+          "tied": 204,
+          "auc": 0.5387790226499904
+        },
+        "lexical-bigram": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 193269,
+          "discordant": 165697,
+          "tied": 107,
+          "auc": 0.5383933072105115
+        },
+        "class-bigram": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 193815,
+          "discordant": 164461,
+          "tied": 797,
+          "auc": 0.5408746967886753
+        },
+        "combined": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 195092,
+          "discordant": 163930,
+          "tied": 51,
+          "auc": 0.5433922907041187
+        },
+        "constant": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 359073,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "m_02",
+      "trainingRows": 8173,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 378,
+      "vocabularySizes": {
+        "lexical-unigram": 3394,
+        "lexical-bigram": 13627,
+        "class-bigram": 1160,
+        "combined": 14787
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 10598,
+          "discordant": 8979,
+          "tied": 15,
+          "auc": 0.5413178848509596
+        },
+        "lexical-bigram": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 10651,
+          "discordant": 8937,
+          "tied": 4,
+          "auc": 0.5437423438138016
+        },
+        "class-bigram": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 9564,
+          "discordant": 10017,
+          "tied": 11,
+          "auc": 0.488439158840343
+        },
+        "combined": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 10790,
+          "discordant": 8799,
+          "tied": 3,
+          "auc": 0.5508115557370356
+        },
+        "constant": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 19592,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "r-67",
+      "trainingRows": 7631,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 916,
+      "vocabularySizes": {
+        "lexical-unigram": 3236,
+        "lexical-bigram": 12359,
+        "class-bigram": 1080,
+        "combined": 13439
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 98149,
+          "discordant": 99887,
+          "tied": 64,
+          "auc": 0.4956133266027259
+        },
+        "lexical-bigram": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 99528,
+          "discordant": 98554,
+          "tied": 18,
+          "auc": 0.5024583543664816
+        },
+        "class-bigram": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 100485,
+          "discordant": 97596,
+          "tied": 19,
+          "auc": 0.5072917718324079
+        },
+        "combined": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 100551,
+          "discordant": 97546,
+          "tied": 3,
+          "auc": 0.5075845532559313
+        },
+        "constant": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 198100,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "rhl07",
+      "trainingRows": 8417,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 134,
+      "vocabularySizes": {
+        "lexical-unigram": 3520,
+        "lexical-bigram": 14025,
+        "class-bigram": 1178,
+        "combined": 15203
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 2033,
+          "discordant": 1726,
+          "tied": 1,
+          "auc": 0.5408244680851064
+        },
+        "lexical-bigram": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1684,
+          "discordant": 2075,
+          "tied": 1,
+          "auc": 0.44800531914893615
+        },
+        "class-bigram": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1891,
+          "discordant": 1851,
+          "tied": 18,
+          "auc": 0.5053191489361702
+        },
+        "combined": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1671,
+          "discordant": 2088,
+          "tied": 1,
+          "auc": 0.44454787234042553
+        },
+        "constant": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 3760,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "sgww85",
+      "trainingRows": 8409,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 139,
+      "vocabularySizes": {
+        "lexical-unigram": 3515,
+        "lexical-bigram": 13992,
+        "class-bigram": 1173,
+        "combined": 15165
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2352,
+          "discordant": 1768,
+          "tied": 8,
+          "auc": 0.5707364341085271
+        },
+        "lexical-bigram": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2329,
+          "discordant": 1796,
+          "tied": 3,
+          "auc": 0.5645591085271318
+        },
+        "class-bigram": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2116,
+          "discordant": 2009,
+          "tied": 3,
+          "auc": 0.5129602713178295
+        },
+        "combined": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2331,
+          "discordant": 1796,
+          "tied": 1,
+          "auc": 0.5648013565891473
+        },
+        "constant": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 4128,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "sks13",
+      "trainingRows": 7975,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 573,
+      "vocabularySizes": {
+        "lexical-unigram": 3456,
+        "lexical-bigram": 13618,
+        "class-bigram": 1155,
+        "combined": 14773
+      },
+      "byArm": {
+        "lexical-unigram": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 34847,
+          "discordant": 33410,
+          "tied": 19,
+          "auc": 0.5105234635889625
+        },
+        "lexical-bigram": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 36801,
+          "discordant": 31473,
+          "tied": 2,
+          "auc": 0.5390181029937313
+        },
+        "class-bigram": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 32309,
+          "discordant": 35900,
+          "tied": 67,
+          "auc": 0.47370232585388716
+        },
+        "combined": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 35602,
+          "discordant": 32674,
+          "tied": 0,
+          "auc": 0.521442380924483
+        },
+        "constant": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 68276,
+          "auc": 0.5
+        }
+      }
+    }
+  ],
+  "summary": {
+    "lexical-unigram": {
+      "definedSources": 17,
+      "macroAuc": 0.5353050255006084,
+      "withinSourcePairWeightedAuc": 0.525918713933865,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 886924,
+      "discordant": 799474,
+      "tied": 607
+    },
+    "lexical-bigram": {
+      "definedSources": 17,
+      "macroAuc": 0.5498961286322104,
+      "withinSourcePairWeightedAuc": 0.5376694200669233,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 906925,
+      "discordant": 779828,
+      "tied": 252
+    },
+    "class-bigram": {
+      "definedSources": 17,
+      "macroAuc": 0.5279564373174632,
+      "withinSourcePairWeightedAuc": 0.5286300277711091,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 891138,
+      "discordant": 794540,
+      "tied": 1327
+    },
+    "combined": {
+      "definedSources": 17,
+      "macroAuc": 0.5559163010608015,
+      "withinSourcePairWeightedAuc": 0.5419035509675431,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 914150,
+      "discordant": 772767,
+      "tied": 88
+    },
+    "constant": {
+      "definedSources": 17,
+      "macroAuc": 0.5,
+      "withinSourcePairWeightedAuc": 0.5,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 0,
+      "discordant": 0,
+      "tied": 1687005
+    }
+  },
+  "developmentRead": false,
+  "tieTolerance": 1e-12,
+  "selectedModel": null,
+  "humanMemorabilityMeasured": false,
+  "execution": "Independent JavaScript implementation; compensated sums rather than Python math.fsum; no Python CLI execution."
+}
