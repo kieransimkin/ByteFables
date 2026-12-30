@@ -1,0 +1,58 @@
+name: GlimmerFable native quality objectives
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/export-native-quality-heads.mjs'
+      - 'experiments/mnemonic/glimmerfable-native-quality-objectives.py'
+      - 'experiments/mnemonic/export-native-statistical-stories.mjs'
+      - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/quality-labels-v0.json'
+      - 'tests/potbot-integration/test_glimmerfable_native_quality_objectives.py'
+      - '.github/workflows/mnemonic-native-quality-objectives.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --check experiments/mnemonic/export-native-quality-heads.mjs
+          python -m unittest discover -s tests/potbot-integration -p 'test_glimmerfable_native_quality_objectives.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-panel-retention
+          run-id: '52478918256'
+          github-token: '${{ github.token }}'
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-full-pool-transfer
+          run-id: '52483979069'
+          github-token: '${{ github.token }}'
+          path: transfer
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-statistical-transfer
+          run-id: '52825731931'
+          github-token: '${{ github.token }}'
+          path: statistical
+      - name: Replay quality heads and compare separate constrained objectives
+        run: |
+          node experiments/mnemonic/export-native-quality-heads.mjs source transfer native-quality.json
+          python experiments/mnemonic/glimmerfable-native-quality-objectives.py native-quality.json transfer/shards/seed-1296450817.json statistical/native-statistical-transfer.json > native-quality-objectives.json
+          python -c 'import json; d=json.load(open("native-quality-objectives.json")); assert len(d["observations"]) == 272 and len(d["groups"]) == 4 and d["admittedSources"] == 0 and d["selectedModel"] is None; assert all(f["policies"][p]["delta"]["coherent"] >= 0 for g in d["groups"].values() for f in g["fixtures"] for p in ("absurd-coherence-floor","diligent-coherence-floor"))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-quality-objectives
+          path: native-quality-objectives.json
+          if-no-files-found: error
