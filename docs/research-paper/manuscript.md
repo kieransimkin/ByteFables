@@ -558,6 +558,12 @@ All numeric results are linked to the public research implementation and CI arti
 
 [97] Lau, J. H., Clark, A., & Lappin, S. (2017). Grammaticality, Acceptability, and Probability: A Probabilistic View of Linguistic Knowledge. Cognitive Science. https://doi.org/10.1111/cogs.12414
 
+[98] Austen, J. (1813). Pride and Prejudice. Project Gutenberg eBook 1342. https://www.gutenberg.org/ebooks/1342
+
+[99] Dickens, C. (1843). A Christmas Carol. Project Gutenberg eBook 46. https://www.gutenberg.org/ebooks/46
+
+[100] Doyle, A. C. (1892). The Adventures of Sherlock Holmes. Project Gutenberg eBook 1661. https://www.gutenberg.org/ebooks/1661
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1385,6 +1391,12 @@ The [paired descriptive analysis](potbot-blinded-rewrite-paired-analysis-v1.md) 
 The [exploratory non-neural ranking control](potbot-typed-rewrite-ngram-control-v1.md) uses established bigram smoothing [96], with length-normalized conditional probability as a deliberately limited surface-likelihood proxy. Sentence probability and human acceptability differ [97]; this eleven-sentence per-fold canonical-only training corpus is especially sparse, template-dependent and insensitive to distinctions collapsed into unknown tokens. Each family is held out entirely. Over feasible triples, maximize style passes, then exact geometric mean token probability, with deterministic original-index tie breaking. A separate local enumeration of the digest-verified frozen export found all twelve families passed all three styles; mean normalized word edit was 30.34% versus 45.27% for style-then-edit optimal. The bigram control shares exactly one output with the edit-optimal control and two with first feasible in every family, without any identical complete selection set. These are observed structural differences, not naturalness or recall evidence. The original four-arm blinded comparison remains unchanged, with four separately labelled exploratory bigram contrasts reusing the same locked ratings. No actual ratings or native inference; committed implementation CI pending.
 
 ![Figure R92. Mean normalized word edit under two deterministic objectives, from independent enumeration.](figures/glimmerfable-potbot-heldout-bigram.svg)
+
+### Independent historical English n-gram control (Figure R93)
+
+The [external-corpus comparator](potbot-external-ngram-corpus-control-v1.md) extends the tiny held-out-family baseline using three pinned Project Gutenberg texts [98–100]. Train count models on Austen, evaluate on separate Dickens and Doyle books, and report all three n-gram orders on a common train-only vocabulary. Exclude exact normalized duplicates and pilot-text matches, retaining their counts; this does not prove absence of near overlap. Fixed recursive interpolation backs off to lower orders [96], with no held-out tuning. Report held-out cross entropy, perplexity, OOV counts and separately labelled wall-clock costs. In the synthetic pilot, rank feasible triples by style compliance then mean conditional log probability, retaining selected plan commitments and word-edit metrics. The historical fiction sample is not representative modern English, and probability is not human acceptability [97]. The Git revisions, blob identities, encodings and boundary markers have been checked against the pinned sources; new CI will compute the actual benchmark. No raw corpus, learned count tables, human rating results or model qualification are published. The prior four-arm and exploratory held-out-bigram comparison remain unchanged.
+
+![Figure R93. Planned independent historical corpus control and separate evaluation paths.](figures/glimmerfable-potbot-external-ngram-control.svg)
 
 ## Human delayed-recall study design sensitivity
 
