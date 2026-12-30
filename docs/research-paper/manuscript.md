@@ -550,6 +550,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [93] Howcroft, D. M., Belz, A., Clinciu, M.-A., Gkatzia, D., Hasan, S. A., Mahamood, S., Mille, S., van Miltenburg, E., Santhanam, S., & Rieser, V. (2020). Twenty Years of Confusion in Human Evaluation: NLG Needs Evaluation Sheets and Standardised Definitions. INLG, 169–182. https://doi.org/10.18653/v1/2020.inlg-1.23
 
+[94] Cohen, J. (1968). Weighted kappa: nominal scale agreement with provision for scaled disagreement or partial credit. Psychological Bulletin, 70(4), 213–220. https://doi.org/10.1037/h0026256
+
+[95] de Raadt, A., Warrens, M. J., Bosker, R. J., & Kiers, H. A. L. (2021). A Comparison of Reliability Coefficients for Ordinal Rating Scales. Journal of Classification, 38, 519–543. https://doi.org/10.1007/s00357-021-09386-5
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1365,6 +1369,12 @@ The [structural baseline](potbot-typed-rewrite-exhaustive-baseline-v1.md) indepe
 Human NLG evaluation design and reporting vary substantially [92,93]. The [proposed rating protocol](potbot-blinded-rewrite-rating-pilot-v1.md) separates naturalness, clarity and semantic preservation, rather than equating the frozen mechanical gate with quality. Two independently authenticated reviewers would each rate all 102 noncanonical candidates under separate keyed opaque orderings, before selection membership is disclosed. The host joins the locked ratings to exact receipt-derived plan digests for both qualified neural composites and to first-feasible and style-then-edit deterministic controls, reusing assessments for identical outputs. Missing and uncertain assessments and absent model selections remain explicit; shared items and within-family judgments are dependent. This is selection-membership masking, not double blindness, since the corpus is public. No rating observations, approved human study, story-coherence or memorability measurements, or new qualification are claimed. The implementation tests use fabricated ratings and mocked receipt audit only.
 
 ![Figure R90. Planned blinded rating pool and host-only selection join.](figures/glimmerfable-potbot-blinded-rewrite-rating.svg)
+
+### Paired rating analysis and shared-output cancellation (Figure R91)
+
+The [paired descriptive analysis](potbot-blinded-rewrite-paired-analysis-v1.md) reports complete-item agreement tables with coverage and missingness, exact agreement, and linearly weighted kappa for naturalness and clarity or nominal kappa for semantic judgments [94,95]. Undefined kappa remains null. Linear weighting and mean ordinal score contrasts assume a unit-spaced numerical scale; they do not validate the rating instrument. All six selector pairs retain planned and matched family counts, overlap and same-position diagnostics. Shared reviewer-item scores cancel exactly in second-minus-first family mean contrasts, including shared missing scores; exclusive missing scores range over the full scale to give sharp pair-specific bounds conditional on both selections. The semantic contrast measures recorded equivalent endorsements, not latent semantic truth. Absent selections retain their denominator but are not imputed as hypothetical outputs. Report exact identified family contrasts and bounded matched means separately, with guaranteed directions and unresolved counts. These are descriptive finite-pool quantities, not confidence intervals or population inference. The tests use fabricated ratings only; no empirical human or model results are claimed.
+
+![Figure R91. Illustrative shared-output cancellation and sharp missing-rating bounds.](figures/glimmerfable-potbot-paired-rating-bounds.svg)
 
 ## Human delayed-recall study design sensitivity
 
