@@ -8,6 +8,7 @@ on:
       - 'experiments/mnemonic/potbot-matched-rewrite-harness.py'
       - 'experiments/mnemonic/potbot-typed-rewrite-exhaustive.py'
       - 'experiments/mnemonic/potbot-typed-rewrite-ngram-control.py'
+      - 'experiments/mnemonic/potbot-external-ngram-corpus-control.py'
       - 'experiments/mnemonic/potbot-blinded-rewrite-ratings.py'
       - 'experiments/mnemonic/potbot-blinded-rewrite-analysis.py'
       - 'experiments/mnemonic/potbot-qualified-rewrites.py'
@@ -80,6 +81,35 @@ jobs:
         run: |
           python -m unittest discover -s tests/potbot-integration -p 'test_potbot_typed_rewrite_ngram_control.py' -v
           python experiments/mnemonic/potbot-typed-rewrite-ngram-control.py typed-review-packets.json > typed-rewrite-ngram-control.json
+      - uses: actions/checkout@v4
+        with:
+          repository: GITenberg/Pride-and-Prejudice_1342
+          ref: 81db45c9c48c592f0b77f01fc59e677ad0a5634e
+          path: corpus-train
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: GITenberg/A-Christmas-Carol_46
+          ref: b173bd3787848ecbded8d036ed9f5326c738da19
+          path: corpus-development
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: GITenberg/The-Adventures-of-Sherlock-Holmes_1661
+          ref: 7e5dd2703fbf503c004063e96ab7c61262375e5f
+          path: corpus-test
+          persist-credentials: false
+      - name: Benchmark independent historical English corpus
+        run: |
+          python -m unittest discover -s tests/potbot-integration -p 'test_potbot_external_ngram_corpus_control.py' -v
+          test "$(git -C corpus-train rev-parse HEAD)" = 81db45c9c48c592f0b77f01fc59e677ad0a5634e
+          test "$(git -C corpus-development rev-parse HEAD)" = b173bd3787848ecbded8d036ed9f5326c738da19
+          test "$(git -C corpus-test rev-parse HEAD)" = 7e5dd2703fbf503c004063e96ab7c61262375e5f
+          git -C corpus-train show HEAD:1342.txt > corpus-train.txt
+          git -C corpus-development show HEAD:46.txt > corpus-development.txt
+          git -C corpus-test show HEAD:1661-8.txt > corpus-test.txt
+          python experiments/mnemonic/potbot-external-ngram-corpus-control.py typed-review-packets.json --train corpus-train.txt --development corpus-development.txt --test corpus-test.txt --timing external-ngram-timing.json > external-ngram-report.json
+          python -c 'import json; d=json.load(open("external-ngram-report.json")); assert len(d["models"]) == 3 and all(m["passingFamilies"] == 12 for m in d["models"]) and d["admittedSources"] == 0'
       - uses: actions/upload-artifact@v4
         with:
           name: unreviewed-typed-rewrite-packets
@@ -90,4 +120,6 @@ jobs:
             typed-review-import.json
             typed-rewrite-exhaustive.json
             typed-rewrite-ngram-control.json
+            external-ngram-report.json
+            external-ngram-timing.json
           if-no-files-found: error
