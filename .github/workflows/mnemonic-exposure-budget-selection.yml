@@ -1,0 +1,75 @@
+name: GlimmerFable exposure budget selection
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/exposure-budget-selection.mjs'
+      - 'experiments/mnemonic/pilot-exposure-budget-selection.mjs'
+      - 'experiments/mnemonic/aggregate-exposure-budget-selection.mjs'
+      - 'experiments/mnemonic/coordinated-exchange.mjs'
+      - 'tests/mnemonic-exposure-budget-selection.test.mjs'
+      - '.github/workflows/mnemonic-exposure-budget-selection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/pilot-exposure-budget-selection.mjs && node --check experiments/mnemonic/aggregate-exposure-budget-selection.mjs
+      - run: node --test tests/mnemonic-exposure-budget-selection.test.mjs tests/mnemonic-coordinated-exchange.test.mjs tests/mnemonic-semantic-distinctiveness.test.mjs
+  assess:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1296452609, 1296452610, 1296452611, 1296452612, 1296452613, 1296452614, 1296452615, 1296452616]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - run: node experiments/mnemonic/pilot-exposure-budget-selection.mjs local-input qualification results ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seed-${{ matrix.seed }}
+          path: results/
+          if-no-files-found: error
+  combine:
+    needs: assess
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seed-*
+          path: shards
+      - run: node experiments/mnemonic/aggregate-exposure-budget-selection.mjs shards report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-exposure-budget-selection
+          path: |
+            report.json
+            shards/
+          if-no-files-found: error

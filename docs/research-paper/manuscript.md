@@ -524,6 +524,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [80] Doerr, B., Le, H. P., Makhmara, R., & Nguyen, T. D. (2017). Fast Genetic Algorithms. GECCO 2017, 777–784. arXiv:1703.03334. https://arxiv.org/abs/1703.03334
 
+[81] Hansen, N., Auger, A., Brockhoff, D., & Tušar, T. (2022). Anytime performance assessment in blackbox optimization benchmarking. IEEE Transactions on Evolutionary Computation, 26, 1293–1305. https://doi.org/10.1109/TEVC.2022.3210897
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1209,6 +1211,12 @@ The independent hierarchy evidence gate additionally regenerates the seeded edge
 ![Figure R72. Native mean semantic change and both-width success counts for nine hierarchy policies.](figures/glimmerfable-hierarchical-selection-results.svg)
 
 All nine policies show positive mean native gains at both widths. Edge-only minus random is +0.10537/+0.00266 percentage points (256/264 bits), batch-only minus random +0.00672/+0.08212 pp. Native hierarchy minus random is +0.13519/+0.10781 pp, but native hierarchy versus edge+batch differs in only one seed (+0.04969/−0.02906 pp). Exposure-only minus random is +0.09220/+0.11892 pp and improves both widths relative to reference in seven of eight seeds; native hierarchy does so in four. The exposure control is therefore a strong competitor: positive aggregate native semantic gain does not establish consistent superiority of the more complex policy. The existing preregistered comparisons remain unchanged. The next prospective experiment should distinguish exposure targeting from additional semantic ranking under a fixed compute budget and use fresh seeds. No human recall claim, causal effect or promotion follows.
+
+### Prospective exposure-budget comparison (Figure R73)
+
+The [protocol](exposure-budget-selection-protocol-v1.md) fixes 256 exchanges and contrasts random four-of-eight edge allocation with top-four exposure allocation, two batches per edge, and four selectors per allocation (anchor, exposure, native and shared story). Shared pairs reuse identical candidates. Evaluation-count reporting [81] motivates equal proposal and panel ceilings with explicit logical semantic-input counts, not a wall-clock equivalence claim. Fresh locked assessment addresses selection overfitting [69]; common panels enable pairing without guaranteed variance reduction [78]. The main contrasts compare semantic ranking directly to exposure selection within each allocation. See [source register](exposure-budget-selection-sources-2026-12-30.md). Results pending; no promotion.
+
+![Figure R73. Exposure-budget comparison (schematic).](figures/glimmerfable-exposure-budget-design.svg)
 
 ## Human delayed-recall study design sensitivity
 
