@@ -6,7 +6,7 @@ Use two globally common fresh panels of 32 synthetic payloads per width each, di
 
 ![Full-pool design](figures/glimmerfable-coordinated-full-pool-design.svg)
 
-Source pinned to run 52638972593 and its independently downloaded report digest. All 64 proposals qualified, including 26 unselected. Follow-on CI runs the independent source audit before assessment; outcomes pending.
+Source pinned to run 52638972593 and its independently downloaded report digest. All 64 proposals qualified, including 26 unselected. Follow-on CI passed the source audit and completed assessment. [Results ledger](coordinated-full-pool-transfer-results-v1.json) and Figure R70; local independent checks passed, repository publication audit pending.
 
 ## Independent transfer evidence gate
 
