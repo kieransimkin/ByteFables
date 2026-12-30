@@ -1,0 +1,37 @@
+name: GlimmerFable external acceptability
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-external-acceptability.mjs'
+      - 'experiments/mnemonic/glimmerfable-coherence-offset.mjs'
+      - 'experiments/mnemonic/glimmerfable-word-order-probe.mjs'
+      - 'experiments/mnemonic/glimmerfable-grouped-quality-diagnostic.mjs'
+      - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/quality-labels-v0.json'
+      - 'tests/mnemonic-external-acceptability.test.mjs'
+      - '.github/workflows/mnemonic-external-acceptability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-external-acceptability.test.mjs
+      - name: Retrieve pinned public development splits
+        run: |
+          mkdir -p cola
+          base=https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw
+          curl --fail --silent --show-error --location --retry 3 "$base/in_domain_dev.tsv" -o cola/in_domain_dev.tsv
+          curl --fail --silent --show-error --location --retry 3 "$base/out_of_domain_dev.tsv" -o cola/out_of_domain_dev.tsv
+      - run: node experiments/mnemonic/glimmerfable-external-acceptability.mjs cola > external-acceptability.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-external-acceptability
+          path: external-acceptability.json
+          if-no-files-found: error
