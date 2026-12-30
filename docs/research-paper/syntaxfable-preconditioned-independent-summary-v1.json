@@ -1,0 +1,1306 @@
+{
+  "schema": "BFL-syntaxfable-preconditioned-independent-summary/1",
+  "sourceCommit": "6ff081694961ec5eaba6af93460153f8d8fd576b",
+  "sourceBlobs": {
+    "syntaxfable-acceptability-baseline.py": "4ba136cd459da36188cfb66a7dd3f1bef34bf15e",
+    "syntaxfable-grouped-discriminative.py": "60ab4ebb3fefba25754482b8b01ace6cdb16f443",
+    "syntaxfable-preconditioned-optimizer.py": "3f051a6cc6d843fb34ed86fbbe04dd5564d91967"
+  },
+  "priorLedgerBlob": "fc56c9bd47127b3af17149bc13dae677d99b7f5d",
+  "modelFamily": "SyntaxFable",
+  "corpusCommit": "dd095d3646ed05a315280aaa8ed4ec84ba435b3e",
+  "trainingBlob": "d5722199f4dae228941f31c3bbadc00feb0ede93",
+  "trainingRows": 8551,
+  "options": {
+    "l2": 0.002,
+    "budget": 200,
+    "gradientTolerance": 0.00001,
+    "armijo": 0.0001,
+    "maxBacktracks": 30,
+    "classBalanced": true
+  },
+  "arms": {
+    "lexical-bigram": {
+      "vocabularySize": 14237,
+      "status": "gradient-tolerance",
+      "acceptedSteps": 32,
+      "initial": {
+        "step": 0,
+        "objective": 0.6931471805598641,
+        "gradientNorm": 0.007895978719273502,
+        "stepScale": null,
+        "backtracks": 0,
+        "gradientCalls": 1,
+        "objectiveCalls": 1
+      },
+      "final": {
+        "step": 32,
+        "objective": 0.6813016751191252,
+        "gradientNorm": 0.000008256792598375875,
+        "stepScale": 0.5,
+        "backtracks": 1,
+        "gradientCalls": 33,
+        "objectiveCalls": 92
+      },
+      "checkpoints": {},
+      "trace": [
+        {
+          "step": 0,
+          "objective": 0.6931471805598641,
+          "gradientNorm": 0.007895978719273502,
+          "stepScale": null,
+          "backtracks": 0,
+          "gradientCalls": 1,
+          "objectiveCalls": 1
+        },
+        {
+          "step": 1,
+          "objective": 0.682047199758569,
+          "gradientNorm": 0.014237557046229499,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 2,
+          "objectiveCalls": 3
+        },
+        {
+          "step": 2,
+          "objective": 0.6816079800174335,
+          "gradientNorm": 0.006295220654457915,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 3,
+          "objectiveCalls": 6
+        },
+        {
+          "step": 3,
+          "objective": 0.6814534978136269,
+          "gradientNorm": 0.007254163531217845,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 4,
+          "objectiveCalls": 9
+        },
+        {
+          "step": 4,
+          "objective": 0.6813817523519247,
+          "gradientNorm": 0.0025167014559390687,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 5,
+          "objectiveCalls": 12
+        },
+        {
+          "step": 5,
+          "objective": 0.6813454571232096,
+          "gradientNorm": 0.0037334004778760725,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 6,
+          "objectiveCalls": 15
+        },
+        {
+          "step": 6,
+          "objective": 0.6813263430196423,
+          "gradientNorm": 0.0009200036872932599,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 7,
+          "objectiveCalls": 18
+        },
+        {
+          "step": 7,
+          "objective": 0.6813160019942409,
+          "gradientNorm": 0.001990512701200244,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 8,
+          "objectiveCalls": 21
+        },
+        {
+          "step": 8,
+          "objective": 0.6813102641879856,
+          "gradientNorm": 0.0002914928307247548,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 9,
+          "objectiveCalls": 24
+        },
+        {
+          "step": 9,
+          "objective": 0.6813069991240781,
+          "gradientNorm": 0.0011130756069613794,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 10,
+          "objectiveCalls": 27
+        },
+        {
+          "step": 10,
+          "objective": 0.6813050903168687,
+          "gradientNorm": 0.000167629087749074,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 11,
+          "objectiveCalls": 30
+        },
+        {
+          "step": 11,
+          "objective": 0.6813049372822436,
+          "gradientNorm": 0.0012270270233286336,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 12,
+          "objectiveCalls": 32
+        },
+        {
+          "step": 12,
+          "objective": 0.6813035471277875,
+          "gradientNorm": 0.00035637089162770283,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 13,
+          "objectiveCalls": 35
+        },
+        {
+          "step": 13,
+          "objective": 0.6813028180611486,
+          "gradientNorm": 0.0006620112909914897,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 14,
+          "objectiveCalls": 38
+        },
+        {
+          "step": 14,
+          "objective": 0.6813024178397334,
+          "gradientNorm": 0.00010834971808251942,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 15,
+          "objectiveCalls": 41
+        },
+        {
+          "step": 15,
+          "objective": 0.6813021856578061,
+          "gradientNorm": 0.00037978543901215513,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 16,
+          "objectiveCalls": 44
+        },
+        {
+          "step": 16,
+          "objective": 0.6813020424451856,
+          "gradientNorm": 0.00006037698090069149,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 17,
+          "objectiveCalls": 47
+        },
+        {
+          "step": 17,
+          "objective": 0.68130194856135,
+          "gradientNorm": 0.00023373468131302117,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 18,
+          "objectiveCalls": 50
+        },
+        {
+          "step": 18,
+          "objective": 0.6813019349981094,
+          "gradientNorm": 0.00011780704976091455,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 19,
+          "objectiveCalls": 52
+        },
+        {
+          "step": 19,
+          "objective": 0.6813018456111145,
+          "gradientNorm": 0.00024187626556497667,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 20,
+          "objectiveCalls": 55
+        },
+        {
+          "step": 20,
+          "objective": 0.6813017937594223,
+          "gradientNorm": 0.00003680144363613938,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 21,
+          "objectiveCalls": 58
+        },
+        {
+          "step": 21,
+          "objective": 0.6813017614221137,
+          "gradientNorm": 0.00014402830462934373,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 22,
+          "objectiveCalls": 61
+        },
+        {
+          "step": 22,
+          "objective": 0.6813017397910648,
+          "gradientNorm": 0.00003166026031922684,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 23,
+          "objectiveCalls": 64
+        },
+        {
+          "step": 23,
+          "objective": 0.6813017390451575,
+          "gradientNorm": 0.00016207844810443218,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 24,
+          "objectiveCalls": 66
+        },
+        {
+          "step": 24,
+          "objective": 0.6813017160451984,
+          "gradientNorm": 0.00003511760676116729,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 25,
+          "objectiveCalls": 69
+        },
+        {
+          "step": 25,
+          "objective": 0.681301702665678,
+          "gradientNorm": 0.00009315881454681484,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 26,
+          "objectiveCalls": 72
+        },
+        {
+          "step": 26,
+          "objective": 0.6813016942817356,
+          "gradientNorm": 0.000015056016119698305,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 27,
+          "objectiveCalls": 75
+        },
+        {
+          "step": 27,
+          "objective": 0.6813016886408242,
+          "gradientNorm": 0.00005778739634830604,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 28,
+          "objectiveCalls": 78
+        },
+        {
+          "step": 28,
+          "objective": 0.6813016884086014,
+          "gradientNorm": 0.00003250308469496237,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 29,
+          "objectiveCalls": 80
+        },
+        {
+          "step": 29,
+          "objective": 0.681301682363809,
+          "gradientNorm": 0.00006208726957946212,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 30,
+          "objectiveCalls": 83
+        },
+        {
+          "step": 30,
+          "objective": 0.6813016788357941,
+          "gradientNorm": 0.000010327684955637044,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 31,
+          "objectiveCalls": 86
+        },
+        {
+          "step": 31,
+          "objective": 0.6813016766170602,
+          "gradientNorm": 0.00003712656915552854,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 32,
+          "objectiveCalls": 89
+        },
+        {
+          "step": 32,
+          "objective": 0.6813016751191252,
+          "gradientNorm": 0.000008256792598375875,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 33,
+          "objectiveCalls": 92
+        }
+      ]
+    },
+    "combined": {
+      "vocabularySize": 15420,
+      "status": "gradient-tolerance",
+      "acceptedSteps": 101,
+      "initial": {
+        "step": 0,
+        "objective": 0.6931471805598641,
+        "gradientNorm": 0.007992878850368326,
+        "stepScale": null,
+        "backtracks": 0,
+        "gradientCalls": 1,
+        "objectiveCalls": 1
+      },
+      "final": {
+        "step": 101,
+        "objective": 0.6821803958006357,
+        "gradientNorm": 0.00000955864936266713,
+        "stepScale": 0.5,
+        "backtracks": 1,
+        "gradientCalls": 102,
+        "objectiveCalls": 341
+      },
+      "checkpoints": {
+        "40": {
+          "step": 40,
+          "objective": 0.6821831705404668,
+          "gradientNorm": 0.000710842938449123,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 41,
+          "objectiveCalls": 134
+        }
+      },
+      "trace": [
+        {
+          "step": 0,
+          "objective": 0.6931471805598641,
+          "gradientNorm": 0.007992878850368326,
+          "stepScale": null,
+          "backtracks": 0,
+          "gradientCalls": 1,
+          "objectiveCalls": 1
+        },
+        {
+          "step": 1,
+          "objective": 0.68278144559775,
+          "gradientNorm": 0.0022261187340746323,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 2,
+          "objectiveCalls": 3
+        },
+        {
+          "step": 2,
+          "objective": 0.6825162168400297,
+          "gradientNorm": 0.006201317488904581,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 3,
+          "objectiveCalls": 5
+        },
+        {
+          "step": 3,
+          "objective": 0.6823701308464194,
+          "gradientNorm": 0.00624454206047697,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 4,
+          "objectiveCalls": 8
+        },
+        {
+          "step": 4,
+          "objective": 0.6822658342104492,
+          "gradientNorm": 0.004270882398355475,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 5,
+          "objectiveCalls": 12
+        },
+        {
+          "step": 5,
+          "objective": 0.6822460727549741,
+          "gradientNorm": 0.0007234208045989783,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 6,
+          "objectiveCalls": 16
+        },
+        {
+          "step": 6,
+          "objective": 0.6822430759213753,
+          "gradientNorm": 0.0033080725476629775,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 7,
+          "objectiveCalls": 19
+        },
+        {
+          "step": 7,
+          "objective": 0.682233120833004,
+          "gradientNorm": 0.0007966795593560445,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 8,
+          "objectiveCalls": 23
+        },
+        {
+          "step": 8,
+          "objective": 0.6822297418376688,
+          "gradientNorm": 0.0026056799740523536,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 9,
+          "objectiveCalls": 26
+        },
+        {
+          "step": 9,
+          "objective": 0.6822240979064519,
+          "gradientNorm": 0.0008659769281911144,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 10,
+          "objectiveCalls": 30
+        },
+        {
+          "step": 10,
+          "objective": 0.6822206024281203,
+          "gradientNorm": 0.0021004725210850878,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 11,
+          "objectiveCalls": 33
+        },
+        {
+          "step": 11,
+          "objective": 0.6822201531394713,
+          "gradientNorm": 0.0007688721080804862,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 12,
+          "objectiveCalls": 36
+        },
+        {
+          "step": 12,
+          "objective": 0.6822138042959596,
+          "gradientNorm": 0.0017321876083690915,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 13,
+          "objectiveCalls": 40
+        },
+        {
+          "step": 13,
+          "objective": 0.6822120974772331,
+          "gradientNorm": 0.0004922023681602918,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 14,
+          "objectiveCalls": 43
+        },
+        {
+          "step": 14,
+          "objective": 0.6822084629596256,
+          "gradientNorm": 0.0014590142606384568,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 15,
+          "objectiveCalls": 47
+        },
+        {
+          "step": 15,
+          "objective": 0.6822063914922213,
+          "gradientNorm": 0.0004637602887420182,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 16,
+          "objectiveCalls": 50
+        },
+        {
+          "step": 16,
+          "objective": 0.6822062916233678,
+          "gradientNorm": 0.0022406722240624222,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 17,
+          "objectiveCalls": 53
+        },
+        {
+          "step": 17,
+          "objective": 0.6822020681704244,
+          "gradientNorm": 0.0005188469534581463,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 18,
+          "objectiveCalls": 57
+        },
+        {
+          "step": 18,
+          "objective": 0.6822010437527283,
+          "gradientNorm": 0.0017535673241407474,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 19,
+          "objectiveCalls": 60
+        },
+        {
+          "step": 19,
+          "objective": 0.6821986356920914,
+          "gradientNorm": 0.0005664878721711941,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 20,
+          "objectiveCalls": 64
+        },
+        {
+          "step": 20,
+          "objective": 0.6821973267219721,
+          "gradientNorm": 0.001405725686530132,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 21,
+          "objectiveCalls": 67
+        },
+        {
+          "step": 21,
+          "objective": 0.6821958285573614,
+          "gradientNorm": 0.0005903160109454964,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 22,
+          "objectiveCalls": 71
+        },
+        {
+          "step": 22,
+          "objective": 0.6821950479874617,
+          "gradientNorm": 0.0017606687545979206,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 23,
+          "objectiveCalls": 73
+        },
+        {
+          "step": 23,
+          "objective": 0.6821923885637415,
+          "gradientNorm": 0.0003659638870582935,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 24,
+          "objectiveCalls": 77
+        },
+        {
+          "step": 24,
+          "objective": 0.6821919535213247,
+          "gradientNorm": 0.0013678840965741172,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 25,
+          "objectiveCalls": 80
+        },
+        {
+          "step": 25,
+          "objective": 0.6821904723542842,
+          "gradientNorm": 0.0004047208653540411,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 26,
+          "objectiveCalls": 84
+        },
+        {
+          "step": 26,
+          "objective": 0.6821898109572639,
+          "gradientNorm": 0.0010885052223973603,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 27,
+          "objectiveCalls": 87
+        },
+        {
+          "step": 27,
+          "objective": 0.6821889137083246,
+          "gradientNorm": 0.0004267773536163954,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 28,
+          "objectiveCalls": 91
+        },
+        {
+          "step": 28,
+          "objective": 0.6821887313228951,
+          "gradientNorm": 0.001383880233701511,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 29,
+          "objectiveCalls": 93
+        },
+        {
+          "step": 29,
+          "objective": 0.682187045039101,
+          "gradientNorm": 0.0002569534888270099,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 30,
+          "objectiveCalls": 97
+        },
+        {
+          "step": 30,
+          "objective": 0.6821868869605188,
+          "gradientNorm": 0.0010676769735813384,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 31,
+          "objectiveCalls": 100
+        },
+        {
+          "step": 31,
+          "objective": 0.6821859681148794,
+          "gradientNorm": 0.0002872347306345269,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 32,
+          "objectiveCalls": 104
+        },
+        {
+          "step": 32,
+          "objective": 0.682185641263273,
+          "gradientNorm": 0.0008435464577713027,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 33,
+          "objectiveCalls": 107
+        },
+        {
+          "step": 33,
+          "objective": 0.6821850990411361,
+          "gradientNorm": 0.0003069714848823382,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 34,
+          "objectiveCalls": 111
+        },
+        {
+          "step": 34,
+          "objective": 0.6821847313177083,
+          "gradientNorm": 0.0006826459120361871,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 35,
+          "objectiveCalls": 114
+        },
+        {
+          "step": 35,
+          "objective": 0.6821846405167438,
+          "gradientNorm": 0.00021843227576250217,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 36,
+          "objectiveCalls": 117
+        },
+        {
+          "step": 36,
+          "objective": 0.6821840264265598,
+          "gradientNorm": 0.0005652747870670012,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 37,
+          "objectiveCalls": 121
+        },
+        {
+          "step": 37,
+          "objective": 0.6821838190596825,
+          "gradientNorm": 0.00015749154132349983,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 38,
+          "objectiveCalls": 124
+        },
+        {
+          "step": 38,
+          "objective": 0.6821834585927616,
+          "gradientNorm": 0.00047798919021411037,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 39,
+          "objectiveCalls": 128
+        },
+        {
+          "step": 39,
+          "objective": 0.6821832215363257,
+          "gradientNorm": 0.00016381125495083966,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 40,
+          "objectiveCalls": 131
+        },
+        {
+          "step": 40,
+          "objective": 0.6821831705404668,
+          "gradientNorm": 0.000710842938449123,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 41,
+          "objectiveCalls": 134
+        },
+        {
+          "step": 41,
+          "objective": 0.6821827600223381,
+          "gradientNorm": 0.0001836671490136501,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 42,
+          "objectiveCalls": 138
+        },
+        {
+          "step": 42,
+          "objective": 0.682182628642765,
+          "gradientNorm": 0.000559971532928907,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 43,
+          "objectiveCalls": 141
+        },
+        {
+          "step": 43,
+          "objective": 0.6821823889353121,
+          "gradientNorm": 0.00019739617859866618,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 44,
+          "objectiveCalls": 145
+        },
+        {
+          "step": 44,
+          "objective": 0.6821822361631174,
+          "gradientNorm": 0.0004518505024825778,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 45,
+          "objectiveCalls": 148
+        },
+        {
+          "step": 45,
+          "objective": 0.6821822084086206,
+          "gradientNorm": 0.00015004025362518338,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 46,
+          "objectiveCalls": 151
+        },
+        {
+          "step": 46,
+          "objective": 0.6821819339363291,
+          "gradientNorm": 0.0003731476809829042,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 47,
+          "objectiveCalls": 155
+        },
+        {
+          "step": 47,
+          "objective": 0.682181850837159,
+          "gradientNorm": 0.00010331895457510053,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 48,
+          "objectiveCalls": 158
+        },
+        {
+          "step": 48,
+          "objective": 0.682181691390456,
+          "gradientNorm": 0.00031476487327492534,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 49,
+          "objectiveCalls": 162
+        },
+        {
+          "step": 49,
+          "objective": 0.682181592979091,
+          "gradientNorm": 0.00010442656764300047,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 50,
+          "objectiveCalls": 165
+        },
+        {
+          "step": 50,
+          "objective": 0.6821815785808829,
+          "gradientNorm": 0.0004731880686722306,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 51,
+          "objectiveCalls": 168
+        },
+        {
+          "step": 51,
+          "objective": 0.6821813950266044,
+          "gradientNorm": 0.00011728775304465433,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 52,
+          "objectiveCalls": 172
+        },
+        {
+          "step": 52,
+          "objective": 0.682181342565583,
+          "gradientNorm": 0.0003716812490639777,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 53,
+          "objectiveCalls": 175
+        },
+        {
+          "step": 53,
+          "objective": 0.6821812364771127,
+          "gradientNorm": 0.0001267872433579262,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 54,
+          "objectiveCalls": 179
+        },
+        {
+          "step": 54,
+          "objective": 0.6821811731146047,
+          "gradientNorm": 0.0002990582530987521,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 55,
+          "objectiveCalls": 182
+        },
+        {
+          "step": 55,
+          "objective": 0.6821811662132891,
+          "gradientNorm": 0.00010333476865594664,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 56,
+          "objectiveCalls": 185
+        },
+        {
+          "step": 56,
+          "objective": 0.6821810434398338,
+          "gradientNorm": 0.00024630360275268404,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 57,
+          "objectiveCalls": 189
+        },
+        {
+          "step": 57,
+          "objective": 0.6821810103921884,
+          "gradientNorm": 0.0000682083761180794,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 58,
+          "objectiveCalls": 192
+        },
+        {
+          "step": 58,
+          "objective": 0.682180939786834,
+          "gradientNorm": 0.0002072646236368026,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 59,
+          "objectiveCalls": 196
+        },
+        {
+          "step": 59,
+          "objective": 0.6821808990138115,
+          "gradientNorm": 0.0000666226888004593,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 60,
+          "objectiveCalls": 199
+        },
+        {
+          "step": 60,
+          "objective": 0.6821808961905733,
+          "gradientNorm": 0.00031500885431778554,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 61,
+          "objectiveCalls": 202
+        },
+        {
+          "step": 61,
+          "objective": 0.6821808140527067,
+          "gradientNorm": 0.00007483118584221198,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 62,
+          "objectiveCalls": 206
+        },
+        {
+          "step": 62,
+          "objective": 0.6821807932849379,
+          "gradientNorm": 0.0002467277257152996,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 63,
+          "objectiveCalls": 209
+        },
+        {
+          "step": 63,
+          "objective": 0.6821807462818172,
+          "gradientNorm": 0.00008136485233065444,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 64,
+          "objectiveCalls": 213
+        },
+        {
+          "step": 64,
+          "objective": 0.6821807200607376,
+          "gradientNorm": 0.00019795447713480296,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 65,
+          "objectiveCalls": 216
+        },
+        {
+          "step": 65,
+          "objective": 0.6821807193493391,
+          "gradientNorm": 0.00007130098529422487,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 66,
+          "objectiveCalls": 219
+        },
+        {
+          "step": 66,
+          "objective": 0.6821806643871317,
+          "gradientNorm": 0.0001625953520786456,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 67,
+          "objectiveCalls": 223
+        },
+        {
+          "step": 67,
+          "objective": 0.6821806513718217,
+          "gradientNorm": 0.00004532472635089789,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 68,
+          "objectiveCalls": 226
+        },
+        {
+          "step": 68,
+          "objective": 0.6821806200724818,
+          "gradientNorm": 0.00013649132062410418,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 69,
+          "objectiveCalls": 230
+        },
+        {
+          "step": 69,
+          "objective": 0.6821806032210184,
+          "gradientNorm": 0.00004256571599874243,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 70,
+          "objectiveCalls": 233
+        },
+        {
+          "step": 70,
+          "objective": 0.6821805837662333,
+          "gradientNorm": 0.0001168080589256261,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 71,
+          "objectiveCalls": 237
+        },
+        {
+          "step": 71,
+          "objective": 0.6821805738640359,
+          "gradientNorm": 0.00006125153602246291,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 72,
+          "objectiveCalls": 239
+        },
+        {
+          "step": 72,
+          "objective": 0.6821805392366354,
+          "gradientNorm": 0.00012470901725320055,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 73,
+          "objectiveCalls": 243
+        },
+        {
+          "step": 73,
+          "objective": 0.6821805336419633,
+          "gradientNorm": 0.00003628587796863152,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 74,
+          "objectiveCalls": 246
+        },
+        {
+          "step": 74,
+          "objective": 0.6821805143732206,
+          "gradientNorm": 0.00010404786153173212,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 75,
+          "objectiveCalls": 250
+        },
+        {
+          "step": 75,
+          "objective": 0.6821805058088202,
+          "gradientNorm": 0.00003039512355868834,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 76,
+          "objectiveCalls": 253
+        },
+        {
+          "step": 76,
+          "objective": 0.682180494144777,
+          "gradientNorm": 0.0000885688592549729,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 77,
+          "objectiveCalls": 257
+        },
+        {
+          "step": 77,
+          "objective": 0.6821804918312853,
+          "gradientNorm": 0.00005273304668401933,
+          "stepScale": 1,
+          "backtracks": 0,
+          "gradientCalls": 78,
+          "objectiveCalls": 259
+        },
+        {
+          "step": 78,
+          "objective": 0.6821804698924278,
+          "gradientNorm": 0.00009582977203378953,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 79,
+          "objectiveCalls": 263
+        },
+        {
+          "step": 79,
+          "objective": 0.6821804678514395,
+          "gradientNorm": 0.000030029415190234498,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 80,
+          "objectiveCalls": 266
+        },
+        {
+          "step": 80,
+          "objective": 0.6821804559033601,
+          "gradientNorm": 0.00007944921823969277,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 81,
+          "objectiveCalls": 270
+        },
+        {
+          "step": 81,
+          "objective": 0.6821804516617666,
+          "gradientNorm": 0.000022226660492493164,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 82,
+          "objectiveCalls": 273
+        },
+        {
+          "step": 82,
+          "objective": 0.6821804446139649,
+          "gradientNorm": 0.00006725342439125313,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 83,
+          "objectiveCalls": 277
+        },
+        {
+          "step": 83,
+          "objective": 0.6821804398380897,
+          "gradientNorm": 0.000023444801166849545,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 84,
+          "objectiveCalls": 280
+        },
+        {
+          "step": 84,
+          "objective": 0.6821804386605371,
+          "gradientNorm": 0.00009940749704340297,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 85,
+          "objectiveCalls": 283
+        },
+        {
+          "step": 85,
+          "objective": 0.6821804306793913,
+          "gradientNorm": 0.000026252515865540655,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 86,
+          "objectiveCalls": 287
+        },
+        {
+          "step": 86,
+          "objective": 0.6821804279851266,
+          "gradientNorm": 0.00007841920764113361,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 87,
+          "objectiveCalls": 290
+        },
+        {
+          "step": 87,
+          "objective": 0.6821804233013622,
+          "gradientNorm": 0.00002812630941933812,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 88,
+          "objectiveCalls": 294
+        },
+        {
+          "step": 88,
+          "objective": 0.6821804202206937,
+          "gradientNorm": 0.00006336642530121822,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 89,
+          "objectiveCalls": 297
+        },
+        {
+          "step": 89,
+          "objective": 0.6821804195563221,
+          "gradientNorm": 0.000020590881473939272,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 90,
+          "objectiveCalls": 300
+        },
+        {
+          "step": 90,
+          "objective": 0.682180414223683,
+          "gradientNorm": 0.00005239828768541556,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 91,
+          "objectiveCalls": 304
+        },
+        {
+          "step": 91,
+          "objective": 0.6821804125151258,
+          "gradientNorm": 0.000014531264273839542,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 92,
+          "objectiveCalls": 307
+        },
+        {
+          "step": 92,
+          "objective": 0.682180409401484,
+          "gradientNorm": 0.00004425220383243723,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 93,
+          "objectiveCalls": 311
+        },
+        {
+          "step": 93,
+          "objective": 0.6821804074152993,
+          "gradientNorm": 0.000014934575109189856,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 94,
+          "objectiveCalls": 314
+        },
+        {
+          "step": 94,
+          "objective": 0.6821804070519499,
+          "gradientNorm": 0.00006612258975811789,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 95,
+          "objectiveCalls": 317
+        },
+        {
+          "step": 95,
+          "objective": 0.6821804034879857,
+          "gradientNorm": 0.000016763855277975997,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 96,
+          "objectiveCalls": 321
+        },
+        {
+          "step": 96,
+          "objective": 0.6821804024064774,
+          "gradientNorm": 0.00005201427362838406,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 97,
+          "objectiveCalls": 324
+        },
+        {
+          "step": 97,
+          "objective": 0.6821804003359877,
+          "gradientNorm": 0.0000180644027777547,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 98,
+          "objectiveCalls": 328
+        },
+        {
+          "step": 98,
+          "objective": 0.6821803990561258,
+          "gradientNorm": 0.00004191246636302739,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 99,
+          "objectiveCalls": 331
+        },
+        {
+          "step": 99,
+          "objective": 0.6821803988663584,
+          "gradientNorm": 0.000014159626726124192,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 100,
+          "objectiveCalls": 334
+        },
+        {
+          "step": 100,
+          "objective": 0.6821803964838487,
+          "gradientNorm": 0.000034566835364451875,
+          "stepScale": 0.25,
+          "backtracks": 2,
+          "gradientCalls": 101,
+          "objectiveCalls": 338
+        },
+        {
+          "step": 101,
+          "objective": 0.6821803958006357,
+          "gradientNorm": 0.00000955864936266713,
+          "stepScale": 0.5,
+          "backtracks": 1,
+          "gradientCalls": 102,
+          "objectiveCalls": 341
+        }
+      ]
+    }
+  },
+  "developmentRead": false,
+  "heldoutScored": false,
+  "selectedModel": null,
+  "humanMemorabilityMeasured": false,
+  "execution": "Independent JavaScript implementation of pinned Python design; compensated norms/slopes; Python CLI parity pending."
+}
