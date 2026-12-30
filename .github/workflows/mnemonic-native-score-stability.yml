@@ -1,0 +1,45 @@
+name: GlimmerFable native score stability
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-native-score-stability.mjs'
+      - 'experiments/mnemonic/glimmerfable-grouped-quality-diagnostic.mjs'
+      - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/quality-labels-v0.json'
+      - 'experiments/mnemonic/verify-screening-cache-replay.py'
+      - 'tests/mnemonic-native-score-stability.test.mjs'
+      - '.github/workflows/mnemonic-native-score-stability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/mnemonic-native-score-stability.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-proposal-pool-screening
+          run-id: '52840103262'
+          github-token: '${{ github.token }}'
+          path: screening
+      - run: |
+          python experiments/mnemonic/verify-screening-cache-replay.py screening > screening-replay.json
+          node experiments/mnemonic/glimmerfable-native-score-stability.mjs screening > native-score-stability.json
+          python -c 'import json; d=json.load(open("native-score-stability.json")); assert len(d["rows"]) == 224 and len(d["fits"]) == 14 and len(d["comparisons"]) == 16 and d["selectedModel"] is None'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-native-score-stability
+          path: |
+            native-score-stability.json
+            screening-replay.json
+          if-no-files-found: error

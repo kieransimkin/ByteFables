@@ -1,0 +1,8 @@
+# Native score stability — dated source register, 30 December 2026
+
+Engineering diagnostic extending the existing grouped validation and native replay, not a new scientific scoring method or literature claim. Existing primary documentation [113] and its dated register support whole-group holdouts; no new external search or full-text review was performed for this replay. No claim of novelty, formal jackknife uncertainty, or independent external validation.
+
+- Merged #238 efc5aad20cbe9314deff4a270b31a4b02f61cc7f; coherence offset workflow 52847209380 and companion checks queued on both inspections. #236 and #237 all eight companion checks passed. Prior grouped and reversal findings unchanged.
+- Local archive 18277840157 rehashed with Python hashlib, ZIP members and report inspected via zipfile/json. Verified ZIP SHA-256 7a353e93c4118c20cd1554b04ca5f82faed424fc1c31d9d493755e87acf7e95f and report SHA-256 9b02531cfe36c132cbf4c69e9bdc69bc53e66728806e8287a97e05082f02503e. Observed seed-specific distinct identity counts 4 and 3, 32 story rows per identity, total 224. Existing exact replay uses run 52840103262 and pinned member manifest; new workflow verifies that evidence before rescoring.
+- Inspected exact current quality-model.mjs, glimmerfable-grouped-quality-diagnostic.mjs, glimmerfable-coherence-offset.mjs, proposal-pool-screening.mjs, pilot-proposal-pool-screening.mjs and verify-screening-cache-replay.py. Reuse original 72-row illustrative label digest and fold plan. No new label, model, external dataset or human evidence.
+- New stability runner and regression tests committed; not executed in this turn. Figure R114 describes the design and verified source counts, not observed new scores. Rendering not independently checked.

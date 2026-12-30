@@ -1550,6 +1550,12 @@ The grouped diagnostic artifact 18279003716 was downloaded and SHA-256 verified 
 
 ![Figure R113. Verified cyclic group-macro MAE of the six existing quality heads against training-only median baselines.](figures/glimmerfable-grouped-quality-mae.svg)
 
+### Native quality-score stability under training-group omission (Figure R114)
+
+The #238 coherence correction remained queued; the preceding grouped and word-order probes passed all checks. The [native score stability diagnostic](glimmerfable-native-score-stability-v1.md) extends the fixed whole-group validation plan [113] to already assessed mnemonic stories, rather than assuming small proxy deltas are robust. The verified original screening archive 18277840157 contains four assessed identities in the first seed and three in the second, with 32 stories per identity, hence 224 distinct seed/genome/fixture observations. Replay all exact public fixture encodings, recover all bytes, preserve word caps, and verify canonical genome and story hashes. Fit the original illustrative model and the same thirteen cyclic training-group omissions (no original holdout training), rescoring each story on the coherence, absurdity and diligence heads. The 3,136 planned story/model observations must reproduce the original story scores and paired contrasts for the original fit. Retain all sixteen seed/goal/panel/width screened-minus-random contrasts and four goal/width aggregates, with the original delta, observed subset-fit ranges and sign counts. These related fits and reused assessment stories are not an independent test set or a calibrated uncertainty distribution. No selection, correction deployment, new qualification or human-memory result; new execution pending.
+
+![Figure R114. Fixed native story replay under the original and thirteen training-group omission fits.](figures/glimmerfable-native-score-stability.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
