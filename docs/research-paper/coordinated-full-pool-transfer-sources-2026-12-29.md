@@ -1,3 +1,7 @@
 # Coordinated full-pool transfer sources — 29 December 2026
 
 Queries: "site:jmlr.org/papers/v11/cawley10a.html On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation"; "site:bmcbioinformatics.biomedcentral.com Varma Simon bias error estimation cross-validation model selection 2006". Existing [69] primary HTML abstract: Cawley & Talbot (2010), JMLR 11(70), 2079–2107, https://jmlr.org/papers/v11/cawley10a.html. Supports separate evaluation and finite-sample selection-overfitting risk. Duplicate mirror/PDF snippets not analyzed; second query did not provide a relevant primary result in inspected output. No exhaustive review or transfer claim. Internal source 9de671218a4f339000786aa7144e48516e011da6: story-selection pilot, independent auditor, panel-transfer diagnostic and protocol. Source run 52638972593 queued at first check. No outcomes inspected. Follow-on prospective, results pending.
+
+### Independent transfer verification
+
+At 8c2f6d20b1a11ae59771adcec668080abc8bd808, PR #188 was merged; chart run 52643764245 and prior coordinated exchange auditor tests 52643764213 passed. Source structural audit 52643764248 and transfer run 52643764187 were queued. Inspected exact transfer runner, aggregation code and source auditor. Added independent Python candidate/fixture receipt, observed means, group and centered-correlation checks with four focused tests and manual digest-pinned CI. No new outcomes inspected or external literature required for this verification-only change. Audit CI pending.
