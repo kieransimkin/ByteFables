@@ -1,0 +1,8 @@
+# Screening replay — dated provenance, 30 December 2026
+
+Engineering regression verification of existing fixed native screening protocol. No new scientific method, external corpus, literature assertion or human-study design. Prior literature registers remain authoritative; no new external search or full-text review.
+
+- PR #234 merged 3ba55bb34745286532428721428bcab72760c3c2; workflow 52836785364 queued at latest inspection. Exact current development-score-cache.mjs, pilot-proposal-pool-screening.mjs and screening CI inspected. No native cache result available.
+- PR #233 all four checks passed. Native run 52835698145, archive 18277840157 downloaded to local analysis runtime and independently hashed: 7a353e93c4118c20cd1554b04ca5f82faed424fc1c31d9d493755e87acf7e95f. ZIP member names and actual SHA-256 digests inspected with Python zipfile/hashlib; report digest 9b02531cfe36c132cbf4c69e9bdc69bc53e66728806e8287a97e05082f02503e. All nine member digests pinned in verify-screening-cache-replay.py. Independently computed paired means from report rows with Python statistics.mean; all four target comparisons and other deltas retained in companion protocol.
+- PR #232 all four checks passed. Audit run 52834443657, archive 18276567846 downloaded and SHA-256 verified af446ca814d10b8cfc5b4feac0f6a76a344867e613399e1aeca0342d0a6e64ce; objective-aggregation-audit.json digest fafc47d6e9bd09999c3ef8b345dc08aa8a580714143f1f42ca08b8a13f778d56. Stored report binding and audit denominators verified against previously published report digest.
+- New verifier and regression tests committed; execution pending CI. Figure R110 derived from actual paired report deltas, not new cache-performance evidence; rendering not independently verified.
