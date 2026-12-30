@@ -1,0 +1,40 @@
+name: ByteFables typed rewrite review packets
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/potbot-typed-review-packets.py'
+      - 'tests/potbot-integration/**'
+      - '.github/workflows/mnemonic-potbot-review-packets.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-renderer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Synsphere/Potbot
+          ref: 0fa296e0cce05f1df0afa101e50ae44191225e0c
+          path: upstream-potbot
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test exact upstream source (no package install or model)
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream-potbot/src
+        run: |
+          test "$(git -C upstream-potbot rev-parse HEAD)" = 0fa296e0cce05f1df0afa101e50ae44191225e0c
+          python -m unittest discover -s tests/potbot-integration -p 'test_typed_review_packets.py' -v
+          python experiments/mnemonic/potbot-typed-review-packets.py > typed-review-packets.json
+          python experiments/mnemonic/potbot-typed-review-packets.py > replay.json
+          cmp typed-review-packets.json replay.json
+          sha256sum typed-review-packets.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unreviewed-typed-rewrite-packets
+          path: typed-review-packets.json
+          if-no-files-found: error
