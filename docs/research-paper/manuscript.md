@@ -572,6 +572,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [104] Wells, H. G. (1895). The Time Machine. Project Gutenberg eBook 35. https://www.gutenberg.org/ebooks/35
 
+[105] Mueller, T., & Schuetze, H. (2011). Improved Modeling of Out-Of-Vocabulary Words Using Morphological Classes. ACL HLT, 524–528. https://aclanthology.org/P11-2092/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1417,6 +1419,12 @@ An [independent numerical recalculation and exploratory smoothing comparison](po
 The [continuation-count comparison](potbot-external-kn-holdout-v1.md) adds interpolated Kneser–Ney with a single fixed discount of 0.75 [101,103], not modified multi-discount Kneser–Ney. Lower-order distributions use distinct left-context counts; the highest order uses raw frequencies. Before scoring, the method, discount and four comparator arms were committed together with the additional pinned corpus role, Wells's The Time Machine [104]. The independent decoded-text calculation used the common train-only vocabulary of 3900, with 1922 retained fresh segments, 34,672 predicted tokens including EOS and 5704 UNK tokens. Fresh-book bigram/trigram perplexities: fixed 280.01/442.31, Witten–Bell 175.10/216.02, ordinary absolute discount 166.49/186.08, Kneser–Ney 163.38/175.51. KN bigram reduces perplexity by 41.65% versus fixed bigram and 1.87% versus ordinary absolute-discount bigram. Trigrams remain worse than corresponding bigrams on all three evaluation books. The newly observed Wells book cannot be reused as an untouched holdout; no population inference, human naturalness, memorability or model promotion follows from one historical-fiction book. Exact raw-byte verification, pilot selection ledger, timing and committed Python reproduction remain pending CI. No codec changes or human study changes.
 
 ![Figure R95. Observed perplexity of the eight smoothing/order arms on the new Wells book.](figures/glimmerfable-potbot-kn-holdout.svg)
+
+### Rare-token signatures and matched prediction alphabets (Figure R96)
+
+The completed #220 workflow artifact (18217340389, verified SHA-256 e295b810ccc908be390a0d06b3690aca2f2350fd8bc1e3cab19de8f312b3554d) reproduces the prior independent scores. All eight smoothing/order arms pass all twelve families, but every arm's 36 selected renderings contain 180 mapped unknown occurrences. Kneser–Ney and ordinary absolute-discount bigrams share 35/36 selected family-specific outputs. The [new exploratory signature control](potbot-rare-token-signature-control-v1.md) uses a fixed digit class, ten suffix classes and a residual class, motivated by prior morphological OOV modelling [105]. These are spelling signatures, not POS annotations. Keep the original train-only known lexicon and ordinary absolute-discount bigram smoothing; compare coarse probabilities by marginalizing fine rare-class mass, and fine probabilities by lifting baseline UNK mass with a train-only rare-class prior. Each comparison uses a shared prediction alphabet and token denominator. Conditional rare-class cross entropy is reported separately. The already observed historical books are reused, with no fresh-holdout claim. New results are pending CI, and no human quality, recall, semantic qualification or codec change follows.
+
+![Figure R96. Illustrative rare-token signatures and matched prediction alphabets.](figures/glimmerfable-potbot-rare-token-signatures.svg)
 
 ## Human delayed-recall study design sensitivity
 
