@@ -8,6 +8,7 @@ import {compileGenome,validateCandidate,syntheticFixtures} from './functional-ge
 import {verifyConstruction} from './functional-certificate.mjs';
 import {randomSource} from './evolve-functional.mjs';
 import {trainQuality,scoreStory} from './quality-model.mjs';
+import {createDevelopmentScorer} from './development-score-cache.mjs';
 import {validateSemanticEmbeddings} from './semantic-quality-features.mjs';
 import {validateLexicalEvidence,lexicalConfusions,scoreRecallDistinctiveness} from './lexical-fitness.mjs';
 import {createSemanticDistinctivenessScorer} from './semantic-distinctiveness.mjs';
@@ -107,11 +108,12 @@ function store(row){
  assert.equal(hash(canonicalJSON(row.genome)),row.id);
  write(row.id+'.genome.json',row.genome);stored.add(row.id);
 }
-const locked=[];
+const locked=[],developmentCompute=[];
 for(const seed of SEEDS){
  const fs=panels.get(seed),gate=[...syntheticFixtures(0),...fs.gate];
+ const developmentScorer=createDevelopmentScorer({compile:compileGenome,score:text=>scoreStory(model,text)});
  const base={id:ref.id,genome:reference,status:'qualified',...qualify(reference,gate),
-  development:Object.fromEntries(DEVELOPMENT.map(p=>[p,score(reference,fs[p])]))};
+  development:developmentScorer.evaluate(reference,fs)};
  store(base);
  const rngSeed=Number.parseInt(hash(DOMAIN+':'+seed+':pool:rng').slice(0,8),16);
  const ex=createSemanticExchanger(reference,semantic);
@@ -130,7 +132,7 @@ for(const seed of SEEDS){
    try{
     construction(genome);
     row={id,genome,status:'screened',
-     development:Object.fromEntries(DEVELOPMENT.map(p=>[p,score(genome,fs[p])]))};
+     development:developmentScorer.evaluate(genome,fs)};
    }catch(err){row={id,status:'screen-rejected',reason:String(err.message).slice(0,240)};}
    screenCache.set(id,row);
   }
@@ -160,12 +162,16 @@ for(const seed of SEEDS){
    distinctFullGateAttempts:gateCache.size,
    logicalFullGateAttempts:choices.filter(c=>['qualified','rejected'].includes(c.gate)).length}};
  const lockSha256=write('lock-'+seed+'.json',lock);
- locked.push({seed,lockSha256,base,choices,screenCache,costs:lock.costs});
+ const finalIds=new Set(choices.map(c=>c.selectedId).filter(id=>id!==ref.id));
+ const finalists=new Map([...finalIds].map(id=>[id,screenCache.get(id)]));
+ assert.ok([...finalists.values()].every(r=>r?.status==='screened'&&gateCache.get(r.id)?.status==='qualified'));
+ developmentCompute.push({seed,lockSha256,...developmentScorer.stats(),retainedNonreferenceGenomes:finalists.size});
+ locked.push({seed,lockSha256,base,choices,finalists,costs:lock.costs});
  console.log('Locked proposal pool for seed '+seed);
 }
 // Only qualified final identities and the reference are assessed.
 const runs=[];
-for(const {seed,lockSha256,base,choices,screenCache,costs} of locked){
+for(const {seed,lockSha256,base,choices,finalists,costs} of locked){
  const fs=panels.get(seed),held=new Map();
  const assess=row=>{
   if(!held.has(row.id))held.set(row.id,Object.fromEntries(ASSESSMENT.map(p=>[p,score(row.genome,fs[p],true)])));
@@ -173,7 +179,7 @@ for(const {seed,lockSha256,base,choices,screenCache,costs} of locked){
  };
  const baseline=assess(base);
  const arms=choices.map(choice=>{
-  const final=choice.selectedId===ref.id?base:screenCache.get(choice.selectedId);
+  const final=choice.selectedId===ref.id?base:finalists.get(choice.selectedId);
   assert.ok(final);
   const quality=assess(final);
   const delta=Object.fromEntries(ASSESSMENT.map(p=>[p,Object.fromEntries(WIDTHS.map(w=>[w,
@@ -188,8 +194,13 @@ const paired=runs.flatMap(run=>['absurd','diligent'].map(goal=>{
   delta:Object.fromEntries(ASSESSMENT.map(p=>[p,Object.fromEntries(WIDTHS.map(w=>[w,
    Object.fromEntries(METRICS.map(k=>[k,b.delta[p][w][k]-a.delta[p][w][k]]))]))]))};
 }));
-write('report.json',{schema:DOMAIN,modelFamily:'GlimmerFable',source:{referenceId:ref.id,referenceFileSha256:ref.fileSha256,
+const reportSha256=write('report.json',{schema:DOMAIN,modelFamily:'GlimmerFable',source:{referenceId:ref.id,referenceFileSha256:ref.fileSha256,
  qualificationReportSha256:ledger.source.reportSha256,labelsSha256:labelsSha,evidenceSha256:old.source.evidenceSha256,caps},
  config:{seeds:SEEDS,arms:ARMS,counts:COUNTS,samplesPerPool:16,maxFullGateAttemptsPerArm:1},
  runs,paired,selectedModel:null,admittedSources:0,humanMemorabilityMeasured:false,
  limitations:'Fixed reference-parent pools, shared screening cost, unequal development scoring budgets; matched at-most-one full gate per arm, not equal total compute. Two seeds; no human evidence or promotion.'});
+
+// Additive diagnostics are deliberately outside the scientific report and locks.
+write('development-compute.json',{schema:'BFL-screening-development-compute/1',reportSha256,
+ seeds:developmentCompute,cacheScope:'one frozen quality model per seed; exact story text',
+ limitations:'Development scoring calls only; no full-gate or assessment counts, wall-time or peak-memory estimate.'});
