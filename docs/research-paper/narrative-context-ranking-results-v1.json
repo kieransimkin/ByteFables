@@ -1,0 +1,1461 @@
+{
+  "schema": "BFL-narrative-context-ranking-publication/1",
+  "source": {
+    "runId": 52674351604,
+    "artifactId": 18209725517,
+    "archiveSha256": "8ec9cf506a90917e67886057e27174851cc5b220690f6da266fdc714c5823b95",
+    "reportSha256": "7dee26a5682dd1378991003cff16423349fdc68bc565b191b57d5307d9776cac",
+    "baselineRunId": 52672948916,
+    "baselineArtifactId": 18207742904,
+    "baselineReportSha256": "c1660a8ead5ae4ea6e26f401d45b19f9105acd5cc692c4993d7504c0fd826f73",
+    "corpusSha256": "1bb84de1aaad2381db87a34cd0243b6d4d4d16b6cefd8a2f998029ed25f60086"
+  },
+  "counts": {
+    "families": 12,
+    "pairs": 48,
+    "stories": 96,
+    "bySplit": {
+      "train": {
+        "families": 6,
+        "pairs": 24
+      },
+      "development": {
+        "families": 3,
+        "pairs": 12
+      },
+      "holdout": {
+        "families": 3,
+        "pairs": 12
+      }
+    }
+  },
+  "modelSha256": {
+    "surface": "c1fcfbf2eebdced92c4a45721c09f1144c99cef2d13745d078b32d5eb65d17e1",
+    "transition": "616900dce2ce1d50c4df28e51f1255d4eded129181281ff3b10ec61bb0b0a8bb",
+    "context": "7a431e1678c9b08907de4acef28d59d6bfc42eb5cd153c05d747c9ec5547241e"
+  },
+  "models": {
+    "surface": {
+      "schema": "BFL-narrative-context-ranker/1",
+      "family": "GlimmerFable",
+      "mode": "surface",
+      "keys": [
+        "length",
+        "unique",
+        "sentences",
+        "meanSentenceLength",
+        "contentFraction"
+      ],
+      "scales": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "options": {
+        "epochs": 1000,
+        "rate": 0.2,
+        "l2": 0.01,
+        "scaleFloor": 0.05
+      },
+      "trainingPairIds": [
+        "cave-rescue-order",
+        "cave-rescue-referent",
+        "cave-rescue-temporal",
+        "cave-rescue-causal",
+        "bakery-order",
+        "bakery-referent",
+        "bakery-temporal",
+        "bakery-causal",
+        "lighthouse-order",
+        "lighthouse-referent",
+        "lighthouse-temporal",
+        "lighthouse-causal",
+        "garden-order",
+        "garden-referent",
+        "garden-temporal",
+        "garden-causal",
+        "observatory-order",
+        "observatory-referent",
+        "observatory-temporal",
+        "observatory-causal",
+        "museum-order",
+        "museum-referent",
+        "museum-temporal",
+        "museum-causal"
+      ],
+      "initialLoss": 0.6931471805599453,
+      "finalLoss": 0.6931471805599453
+    },
+    "transition": {
+      "schema": "BFL-narrative-context-ranker/1",
+      "family": "GlimmerFable",
+      "mode": "transition",
+      "keys": [
+        "length",
+        "unique",
+        "sentences",
+        "meanSentenceLength",
+        "contentFraction",
+        "adjacentOverlap",
+        "firstVsLaterPronoun",
+        "adjacentGiven",
+        "adjacentOrderReuse",
+        "adjacentOrderReverse",
+        "locality"
+      ],
+      "scales": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.08333333333333333,
+        0.05,
+        0.16666666666666666,
+        0.08333333333333334,
+        0.08333333333333333,
+        0.08333333333333333
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.16433179276335527,
+        0,
+        -0.0444773612615161,
+        0.49969271021178757,
+        -1.6653024397343792,
+        -0.16433179276335527
+      ],
+      "options": {
+        "epochs": 1000,
+        "rate": 0.2,
+        "l2": 0.01,
+        "scaleFloor": 0.05
+      },
+      "trainingPairIds": [
+        "cave-rescue-order",
+        "cave-rescue-referent",
+        "cave-rescue-temporal",
+        "cave-rescue-causal",
+        "bakery-order",
+        "bakery-referent",
+        "bakery-temporal",
+        "bakery-causal",
+        "lighthouse-order",
+        "lighthouse-referent",
+        "lighthouse-temporal",
+        "lighthouse-causal",
+        "garden-order",
+        "garden-referent",
+        "garden-temporal",
+        "garden-causal",
+        "observatory-order",
+        "observatory-referent",
+        "observatory-temporal",
+        "observatory-causal",
+        "museum-order",
+        "museum-referent",
+        "museum-temporal",
+        "museum-causal"
+      ],
+      "initialLoss": 0.6931471805599453,
+      "finalLoss": 0.6361829963880135
+    },
+    "context": {
+      "schema": "BFL-narrative-context-ranker/1",
+      "family": "GlimmerFable",
+      "mode": "context",
+      "keys": [
+        "length",
+        "unique",
+        "sentences",
+        "meanSentenceLength",
+        "contentFraction",
+        "adjacentOverlap",
+        "firstVsLaterPronoun",
+        "adjacentGiven",
+        "adjacentOrderReuse",
+        "adjacentOrderReverse",
+        "locality",
+        "contextGiven",
+        "contextOrderReuse",
+        "contextOrderReverse",
+        "contextOrderBalance",
+        "contextNearestOverlap",
+        "finalOrderReuse",
+        "finalOrderReverse"
+      ],
+      "scales": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.08333333333333333,
+        0.05,
+        0.16666666666666666,
+        0.08333333333333334,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.09999999999999999,
+        0.08333333333333334,
+        0.08333333333333333,
+        0.16666666666666669,
+        0.05,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "weights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.10372596761820689,
+        0,
+        -0.22525843588589708,
+        0.13744647106845231,
+        -1.2676066056792998,
+        -0.10372596761820689,
+        1.4946573499856417,
+        0.16646891379618953,
+        -0.643800433007899,
+        0.40513467340204484,
+        0,
+        -0.1076254295296628,
+        -0.04329178198247788
+      ],
+      "options": {
+        "epochs": 1000,
+        "rate": 0.2,
+        "l2": 0.01,
+        "scaleFloor": 0.05
+      },
+      "trainingPairIds": [
+        "cave-rescue-order",
+        "cave-rescue-referent",
+        "cave-rescue-temporal",
+        "cave-rescue-causal",
+        "bakery-order",
+        "bakery-referent",
+        "bakery-temporal",
+        "bakery-causal",
+        "lighthouse-order",
+        "lighthouse-referent",
+        "lighthouse-temporal",
+        "lighthouse-causal",
+        "garden-order",
+        "garden-referent",
+        "garden-temporal",
+        "garden-causal",
+        "observatory-order",
+        "observatory-referent",
+        "observatory-temporal",
+        "observatory-causal",
+        "museum-order",
+        "museum-referent",
+        "museum-temporal",
+        "museum-causal"
+      ],
+      "initialLoss": 0.6931471805599453,
+      "finalLoss": 0.6044992693682159
+    }
+  },
+  "summary": {
+    "train": {
+      "constant": {
+        "overall": {
+          "win": 0,
+          "tie": 24,
+          "loss": 0,
+          "missing": 0,
+          "n": 24,
+          "evaluated": 24,
+          "strictAccuracy": 0,
+          "halfTieAccuracy": 0.5
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 6
+      },
+      "sentenceMean": {
+        "overall": {
+          "win": 0,
+          "tie": 22,
+          "loss": 2,
+          "missing": 0,
+          "n": 24,
+          "evaluated": 24,
+          "strictAccuracy": 0,
+          "halfTieAccuracy": 0.4583333333333333
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 4,
+            "loss": 2,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.3333333333333333
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 6
+      },
+      "frozenCoherence": {
+        "overall": {
+          "win": 0,
+          "tie": 22,
+          "loss": 2,
+          "missing": 0,
+          "n": 24,
+          "evaluated": 24,
+          "strictAccuracy": 0,
+          "halfTieAccuracy": 0.4583333333333333
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 4,
+            "loss": 2,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.3333333333333333
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 6
+      },
+      "tokenLocality": {
+        "overall": {
+          "win": 4,
+          "tie": 18,
+          "loss": 2,
+          "missing": 0,
+          "n": 24,
+          "evaluated": 24,
+          "strictAccuracy": 0.16666666666666666,
+          "halfTieAccuracy": 0.5416666666666666
+        },
+        "byKind": {
+          "order": {
+            "win": 4,
+            "tie": 0,
+            "loss": 2,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0.6666666666666666,
+            "halfTieAccuracy": 0.6666666666666666
+          },
+          "referent": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 6
+      },
+      "surfaceRanker": {
+        "overall": {
+          "win": 0,
+          "tie": 24,
+          "loss": 0,
+          "missing": 0,
+          "n": 24,
+          "evaluated": 24,
+          "strictAccuracy": 0,
+          "halfTieAccuracy": 0.5
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 6
+      },
+      "transitionRanker": {
+        "overall": {
+          "win": 6,
+          "tie": 16,
+          "loss": 2,
+          "missing": 0,
+          "n": 24,
+          "evaluated": 24,
+          "strictAccuracy": 0.25,
+          "halfTieAccuracy": 0.5833333333333334
+        },
+        "byKind": {
+          "order": {
+            "win": 2,
+            "tie": 3,
+            "loss": 1,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0.3333333333333333,
+            "halfTieAccuracy": 0.5833333333333334
+          },
+          "referent": {
+            "win": 0,
+            "tie": 6,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 3,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0.5,
+            "halfTieAccuracy": 0.75
+          },
+          "causal": {
+            "win": 1,
+            "tie": 4,
+            "loss": 1,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0.16666666666666666,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 6
+      },
+      "contextRanker": {
+        "overall": {
+          "win": 9,
+          "tie": 11,
+          "loss": 4,
+          "missing": 0,
+          "n": 24,
+          "evaluated": 24,
+          "strictAccuracy": 0.375,
+          "halfTieAccuracy": 0.6041666666666666
+        },
+        "byKind": {
+          "order": {
+            "win": 3,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0.5,
+            "halfTieAccuracy": 0.75
+          },
+          "referent": {
+            "win": 1,
+            "tie": 3,
+            "loss": 2,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0.16666666666666666,
+            "halfTieAccuracy": 0.4166666666666667
+          },
+          "temporal": {
+            "win": 4,
+            "tie": 2,
+            "loss": 0,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0.6666666666666666,
+            "halfTieAccuracy": 0.8333333333333334
+          },
+          "causal": {
+            "win": 1,
+            "tie": 3,
+            "loss": 2,
+            "missing": 0,
+            "n": 6,
+            "evaluated": 6,
+            "strictAccuracy": 0.16666666666666666,
+            "halfTieAccuracy": 0.4166666666666667
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 6
+      }
+    },
+    "development": {
+      "constant": {
+        "overall": {
+          "win": 0,
+          "tie": 12,
+          "loss": 0,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0,
+          "halfTieAccuracy": 0.5
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "sentenceMean": {
+        "overall": {
+          "win": 1,
+          "tie": 11,
+          "loss": 0,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0.08333333333333333,
+          "halfTieAccuracy": 0.5416666666666666
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 1,
+            "tie": 2,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.3333333333333333,
+            "halfTieAccuracy": 0.6666666666666666
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "frozenCoherence": {
+        "overall": {
+          "win": 1,
+          "tie": 11,
+          "loss": 0,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0.08333333333333333,
+          "halfTieAccuracy": 0.5416666666666666
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 1,
+            "tie": 2,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.3333333333333333,
+            "halfTieAccuracy": 0.6666666666666666
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "tokenLocality": {
+        "overall": {
+          "win": 3,
+          "tie": 9,
+          "loss": 0,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0.25,
+          "halfTieAccuracy": 0.625
+        },
+        "byKind": {
+          "order": {
+            "win": 3,
+            "tie": 0,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 1,
+            "halfTieAccuracy": 1
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "surfaceRanker": {
+        "overall": {
+          "win": 0,
+          "tie": 12,
+          "loss": 0,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0,
+          "halfTieAccuracy": 0.5
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "transitionRanker": {
+        "overall": {
+          "win": 2,
+          "tie": 7,
+          "loss": 3,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0.16666666666666666,
+          "halfTieAccuracy": 0.4583333333333333
+        },
+        "byKind": {
+          "order": {
+            "win": 1,
+            "tie": 0,
+            "loss": 2,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.3333333333333333,
+            "halfTieAccuracy": 0.3333333333333333
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 1,
+            "tie": 2,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.3333333333333333,
+            "halfTieAccuracy": 0.6666666666666666
+          },
+          "causal": {
+            "win": 0,
+            "tie": 2,
+            "loss": 1,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.3333333333333333
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "contextRanker": {
+        "overall": {
+          "win": 5,
+          "tie": 3,
+          "loss": 4,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0.4166666666666667,
+          "halfTieAccuracy": 0.5416666666666666
+        },
+        "byKind": {
+          "order": {
+            "win": 2,
+            "tie": 0,
+            "loss": 1,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.6666666666666666,
+            "halfTieAccuracy": 0.6666666666666666
+          },
+          "referent": {
+            "win": 1,
+            "tie": 0,
+            "loss": 2,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.3333333333333333,
+            "halfTieAccuracy": 0.3333333333333333
+          },
+          "temporal": {
+            "win": 2,
+            "tie": 1,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.6666666666666666,
+            "halfTieAccuracy": 0.8333333333333334
+          },
+          "causal": {
+            "win": 0,
+            "tie": 2,
+            "loss": 1,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.3333333333333333
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      }
+    },
+    "holdout": {
+      "constant": {
+        "overall": {
+          "win": 0,
+          "tie": 12,
+          "loss": 0,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0,
+          "halfTieAccuracy": 0.5
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "sentenceMean": {
+        "overall": {
+          "win": 1,
+          "tie": 10,
+          "loss": 1,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0.08333333333333333,
+          "halfTieAccuracy": 0.5
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 1,
+            "tie": 2,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.3333333333333333,
+            "halfTieAccuracy": 0.6666666666666666
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 2,
+            "loss": 1,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.3333333333333333
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "frozenCoherence": {
+        "overall": {
+          "win": 1,
+          "tie": 10,
+          "loss": 1,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0.08333333333333333,
+          "halfTieAccuracy": 0.5
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 1,
+            "tie": 2,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.3333333333333333,
+            "halfTieAccuracy": 0.6666666666666666
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 2,
+            "loss": 1,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.3333333333333333
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "tokenLocality": {
+        "overall": {
+          "win": 3,
+          "tie": 9,
+          "loss": 0,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0.25,
+          "halfTieAccuracy": 0.625
+        },
+        "byKind": {
+          "order": {
+            "win": 3,
+            "tie": 0,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 1,
+            "halfTieAccuracy": 1
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "surfaceRanker": {
+        "overall": {
+          "win": 0,
+          "tie": 12,
+          "loss": 0,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0,
+          "halfTieAccuracy": 0.5
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "transitionRanker": {
+        "overall": {
+          "win": 0,
+          "tie": 10,
+          "loss": 2,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0,
+          "halfTieAccuracy": 0.4166666666666667
+        },
+        "byKind": {
+          "order": {
+            "win": 0,
+            "tie": 1,
+            "loss": 2,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.16666666666666666
+          },
+          "referent": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "temporal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      },
+      "contextRanker": {
+        "overall": {
+          "win": 3,
+          "tie": 6,
+          "loss": 3,
+          "missing": 0,
+          "n": 12,
+          "evaluated": 12,
+          "strictAccuracy": 0.25,
+          "halfTieAccuracy": 0.5
+        },
+        "byKind": {
+          "order": {
+            "win": 2,
+            "tie": 1,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.6666666666666666,
+            "halfTieAccuracy": 0.8333333333333334
+          },
+          "referent": {
+            "win": 0,
+            "tie": 0,
+            "loss": 3,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0
+          },
+          "temporal": {
+            "win": 1,
+            "tie": 2,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0.3333333333333333,
+            "halfTieAccuracy": 0.6666666666666666
+          },
+          "causal": {
+            "win": 0,
+            "tie": 3,
+            "loss": 0,
+            "missing": 0,
+            "n": 3,
+            "evaluated": 3,
+            "strictAccuracy": 0,
+            "halfTieAccuracy": 0.5
+          }
+        },
+        "strictFamilyWins": 0,
+        "families": 3
+      }
+    }
+  },
+  "limitations": "Author-intended synthetic labels, shared templates, previously inspected public diagnostic holdout. Lexical alignment is not causal reasoning or character understanding. No qualification, human-quality or promotion claim."
+}
