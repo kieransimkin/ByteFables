@@ -82,6 +82,13 @@ class RatingsTests(TestCase):
         self.assertIsNone(report["groups"][1]["ratings"])
         self.assertTrue(report["groups"][0]["allSixSemanticEquivalent"])
         self.assertFalse(report["humanMemorabilityMeasured"])
+        analysis = report["pairedAnalysis"]
+        self.assertEqual(len(analysis["pairs"]), 6)
+        self.assertEqual(analysis["reviewerAgreement"]["naturalness"]["exactAgreement"], 1)
+        self.assertIsNone(analysis["reviewerAgreement"]["naturalness"]["kappa"])
+        pair = next(p for p in analysis["pairs"] if p["first"] == b.ARMS[0] and p["second"] == "first-feasible")
+        self.assertEqual(pair["sharedOutputsHistogram"]["3"], 1)
+        self.assertEqual(pair["metrics"]["clarity"]["exactFamilyMeanDelta"], 0)
         native["groups"][0]["metrics"]["selectedPlanSha256"] = ["bad"] * 3
         with self.assertRaises(ValueError):
             b.compare(cohort, {}, Mock(), self.raw, panels)
