@@ -11,3 +11,7 @@ Use 64 held-out synthetic payloads per width and 8 new gate payloads per width, 
 ![Exposure-first coherence safeguard](figures/glimmerfable-exposure-coherence-guard.svg)
 
 Completed results: [ledger](exposure-coherence-results-v1.json), Figure R76. Local digest, lock, budget, fixture and summary checks passed. Independent structural publication audit pending. Negative held-out coherence result preserved; no selection change.
+
+## Publication audit correction and follow-up
+
+Run 52665530313 failed to import the independent auditor due to a missing `contrasts=` keyword in the summary return. The repair changes no audit criteria or data. The same CI workflow now explicitly checks Python compilation and runs the [full-pool coherence transfer diagnostic](exposure-coherence-transfer-protocol-v1.md) only after the source audit and publication comparison succeed.

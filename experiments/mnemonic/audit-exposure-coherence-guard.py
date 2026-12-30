@@ -93,7 +93,7 @@ def summarize(rows):
                 ds=[r["attempts"][a]["byWidth"][str(w)][k]-r["attempts"][b]["byWidth"][str(w)][k] for r in rs]
                 by_width[str(w)][k]=dict(n=len(ds),meanDelta=mean(ds),wins=sum(x>0 for x in ds),ties=sum(x==0 for x in ds),losses=sum(x<0 for x in ds))
         contrasts[a+"-minus-"+b]=by_width
-    return dict(seeds=len(rows),byArm=arms,contrasts)
+    return dict(seeds=len(rows),byArm=arms,contrasts=contrasts)
 
 
 def audit(qualification,artifact,expected,planning,ledger):
