@@ -1,0 +1,437 @@
+{
+  "schema": "BFL-coordinated-full-pool-publication/1",
+  "source": {
+    "runId": 52643764187,
+    "artifactId": 18196222343,
+    "archiveSha256": "a45bc16fc85f673591cb879eb701728f1a8bc39bb4a00ac3113f4cdfffe91827",
+    "reportSha256": "5052213a7c8d58d898ae034a72572ff873d56b7cf87845561731fcdcf6830f39",
+    "sourceRunId": 52638972593,
+    "sourceReportSha256": "9b8dd7ea26f89bfa85aca1e60bce88ab56e7a29e48af804ed794b449f5663193",
+    "sourceAuditReceiptSha256": "4de702fe726decb78cfaac0283d145105b6405ea8e336047c694ea5f98d1e661"
+  },
+  "counts": {
+    "qualifiedSlots": 64,
+    "distinctSeedStrengthGenomes": 64,
+    "previouslySelected": 38,
+    "previouslyUnselected": 26,
+    "uniqueFixtures": 128,
+    "candidatePayloadPairs": 8192
+  },
+  "summary": {
+    "64:all": {
+      "candidates": 32,
+      "slots": 32,
+      "pools": 8,
+      "byWidth": {
+        "32": {
+          "nativeMean": -0.000277644185353565,
+          "sharedMean": 0.0005573814045799671,
+          "nativePositive": 12,
+          "sharedHitFraction": 0.04345703125,
+          "nativeDistance": 0.17081351902173908,
+          "localToFreshNative": {
+            "pooled": 0.19620385223661788,
+            "withinPool": 0.09422441742453541
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": -0.3993095634067476,
+            "withinPool": -0.4700174545379365
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": 0.005426045642257939,
+            "withinPool": -0.14601766250268164
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.4809314964967984,
+            "withinPool": 0.1248085163108691
+          },
+          "freshNativePanelAgreement": {
+            "pooled": -0.22212971558483297,
+            "withinPool": -0.31093697585985414
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": -0.025588171836683053,
+            "withinPool": 0.15206311016036878
+          }
+        },
+        "33": {
+          "nativeMean": -0.000698216518755168,
+          "sharedMean": 0.0007020434363700579,
+          "nativePositive": 12,
+          "sharedHitFraction": 0.041015625,
+          "nativeDistance": 0.12607828776041669,
+          "localToFreshNative": {
+            "pooled": 0.08038945528756662,
+            "withinPool": -0.06584013886389221
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": -0.1164803023131465,
+            "withinPool": -0.18401184777673976
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": -0.23273523562821957,
+            "withinPool": -0.34646566120330224
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.015192170029055598,
+            "withinPool": -0.22774137852644508
+          },
+          "freshNativePanelAgreement": {
+            "pooled": 0.10718538989313925,
+            "withinPool": 0.08581952664578407
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": 0.41524649826846305,
+            "withinPool": 0.10902420035849522
+          }
+        }
+      }
+    },
+    "64:selected": {
+      "candidates": 18,
+      "slots": 18,
+      "pools": 8,
+      "byWidth": {
+        "32": {
+          "nativeMean": -0.0004643802400766407,
+          "sharedMean": 0.0004389915293154192,
+          "nativePositive": 6,
+          "sharedHitFraction": 0.04513888888888889,
+          "nativeDistance": 0.17085597826086946,
+          "localToFreshNative": {
+            "pooled": 0.3487793382901121,
+            "withinPool": 0.3499671106144804
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": -0.2725325207291352,
+            "withinPool": -0.7109552945505592
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": -0.005124008112202459,
+            "withinPool": -0.23334774390127164
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.39826327317274923,
+            "withinPool": 0.025041542597939215
+          },
+          "freshNativePanelAgreement": {
+            "pooled": -0.3377526358565758,
+            "withinPool": -0.34234288001024155
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": -0.12541878514074764,
+            "withinPool": -0.06906671170582968
+          }
+        },
+        "33": {
+          "nativeMean": -0.0010145045482910767,
+          "sharedMean": 0.0004890636387880457,
+          "nativePositive": 6,
+          "sharedHitFraction": 0.029513888888888888,
+          "nativeDistance": 0.12586805555555555,
+          "localToFreshNative": {
+            "pooled": 0.3073182239442046,
+            "withinPool": -0.05046344194868493
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": 0.29597262492899795,
+            "withinPool": -0.07488123524949497
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": -0.27098274197655137,
+            "withinPool": -0.0828631904848644
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.35611976833833114,
+            "withinPool": 0.03496827216939862
+          },
+          "freshNativePanelAgreement": {
+            "pooled": -0.0023174931592637644,
+            "withinPool": -0.31574507682205194
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": -0.03869379715291718,
+            "withinPool": -0.25573280989497654
+          }
+        }
+      }
+    },
+    "64:unselected": {
+      "candidates": 14,
+      "slots": 14,
+      "pools": 8,
+      "byWidth": {
+        "32": {
+          "nativeMean": -0.00003755497213818193,
+          "sharedMean": 0.0007095969584915288,
+          "nativePositive": 6,
+          "sharedHitFraction": 0.041294642857142856,
+          "nativeDistance": 0.17075892857142852,
+          "localToFreshNative": {
+            "pooled": 0.052893089787022146,
+            "withinPool": -0.6734852798874685
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": -0.5382938426603594,
+            "withinPool": -0.40149178038038824
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": -0.09192968345783119,
+            "withinPool": -0.4652583634554006
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.5023019192485628,
+            "withinPool": 0.005111823796990998
+          },
+          "freshNativePanelAgreement": {
+            "pooled": 0.04080203869055577,
+            "withinPool": -0.07209250693195848
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": 0.10668791559727882,
+            "withinPool": 0.3929306329477131
+          }
+        },
+        "33": {
+          "nativeMean": -0.00029156048078042806,
+          "sharedMean": 0.0009758746046897879,
+          "nativePositive": 6,
+          "sharedHitFraction": 0.05580357142857143,
+          "nativeDistance": 0.1263485863095238,
+          "localToFreshNative": {
+            "pooled": -0.07579631017254554,
+            "withinPool": -0.37150597931544127
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": -0.4044117420231989,
+            "withinPool": 0.07403443891566652
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": -0.0931680687588475,
+            "withinPool": -0.15791149372662114
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": -0.03211529143910292,
+            "withinPool": 0.27688152113338493
+          },
+          "freshNativePanelAgreement": {
+            "pooled": 0.1737731657448569,
+            "withinPool": -0.37090884218056464
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": 0.6785757815896559,
+            "withinPool": 0.4713523821695749
+          }
+        }
+      }
+    },
+    "256:all": {
+      "candidates": 32,
+      "slots": 32,
+      "pools": 8,
+      "byWidth": {
+        "32": {
+          "nativeMean": 0.0003239548255110977,
+          "sharedMean": 0.002095599870736987,
+          "nativePositive": 17,
+          "sharedHitFraction": 0.10107421875,
+          "nativeDistance": 0.17306385869565213,
+          "localToFreshNative": {
+            "pooled": -0.29649847348318564,
+            "withinPool": 0.18892134080517803
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": 0.5250413053755721,
+            "withinPool": 0.32376963939022585
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": 0.6332552528583393,
+            "withinPool": 0.17208916493924767
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.9225089827102361,
+            "withinPool": 0.03268580167835136
+          },
+          "freshNativePanelAgreement": {
+            "pooled": 0.4277444186242869,
+            "withinPool": 0.25658737841985074
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": 0.7151014743384021,
+            "withinPool": -0.3315632278658817
+          }
+        },
+        "33": {
+          "nativeMean": 0.001018785176216838,
+          "sharedMean": 0.0025915074330140238,
+          "nativePositive": 16,
+          "sharedHitFraction": 0.12646484375,
+          "nativeDistance": 0.13024902343749997,
+          "localToFreshNative": {
+            "pooled": -0.3973147715595095,
+            "withinPool": 0.21075121777354605
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": 0.3897655340100978,
+            "withinPool": -0.17850616118534396
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": 0.7104003975998501,
+            "withinPool": -0.23535018561390791
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.8496788712714713,
+            "withinPool": 0.08868467265573794
+          },
+          "freshNativePanelAgreement": {
+            "pooled": 0.49479774533207505,
+            "withinPool": -0.11410791044439485
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": 0.8162599388183329,
+            "withinPool": -0.16595728976630744
+          }
+        }
+      }
+    },
+    "256:selected": {
+      "candidates": 20,
+      "slots": 20,
+      "pools": 8,
+      "byWidth": {
+        "32": {
+          "nativeMean": 0.0009145482734573681,
+          "sharedMean": 0.0021018301357497646,
+          "nativePositive": 12,
+          "sharedHitFraction": 0.0984375,
+          "nativeDistance": 0.17316576086956517,
+          "localToFreshNative": {
+            "pooled": -0.3625274378361058,
+            "withinPool": 0.27933899912733084
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": 0.5696715408314298,
+            "withinPool": 0.6001028566795858
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": 0.7472336455671006,
+            "withinPool": 0.22980330086640796
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.9255029650868365,
+            "withinPool": 0.25869733380857723
+          },
+          "freshNativePanelAgreement": {
+            "pooled": 0.28597297768931346,
+            "withinPool": 0.11092599265894215
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": 0.6983445855548093,
+            "withinPool": 0.09423693558744364
+          }
+        },
+        "33": {
+          "nativeMean": 0.0006363804049902241,
+          "sharedMean": 0.0026374620006032463,
+          "nativePositive": 9,
+          "sharedHitFraction": 0.12890625,
+          "nativeDistance": 0.13037109374999997,
+          "localToFreshNative": {
+            "pooled": -0.4321614411851561,
+            "withinPool": 0.5508280543929172
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": 0.4401334754517508,
+            "withinPool": -0.11437867478889455
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": 0.8047842893307807,
+            "withinPool": -0.20827374938333904
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.8926642642711221,
+            "withinPool": -0.05113764510190263
+          },
+          "freshNativePanelAgreement": {
+            "pooled": 0.5177350659334031,
+            "withinPool": -0.2406699597581775
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": 0.7838620281706892,
+            "withinPool": -0.0831152623081001
+          }
+        }
+      }
+    },
+    "256:unselected": {
+      "candidates": 12,
+      "slots": 12,
+      "pools": 8,
+      "byWidth": {
+        "32": {
+          "nativeMean": -0.0006603675877326862,
+          "sharedMean": 0.0020852160957156914,
+          "nativePositive": 5,
+          "sharedHitFraction": 0.10546875,
+          "nativeDistance": 0.17289402173913038,
+          "localToFreshNative": {
+            "pooled": -0.3718208999344628,
+            "withinPool": 0.6821232705824416
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": 0.4278743902346955,
+            "withinPool": 0.05116710975221501
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": 0.4798864377393079,
+            "withinPool": -0.7050941494024897
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.92483959797342,
+            "withinPool": -0.14228395022968487
+          },
+          "freshNativePanelAgreement": {
+            "pooled": 0.6541621266789278,
+            "withinPool": 0.22138911220811322
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": 0.7688984786308981,
+            "withinPool": -0.8285753526655517
+          }
+        },
+        "33": {
+          "nativeMean": 0.001656126461594528,
+          "sharedMean": 0.0025149164870319836,
+          "nativePositive": 7,
+          "sharedHitFraction": 0.12239583333333333,
+          "nativeDistance": 0.13004557291666666,
+          "localToFreshNative": {
+            "pooled": -0.272674413177896,
+            "withinPool": 0.04460980161413217
+          },
+          "nativeDevelopmentToFreshNative": {
+            "pooled": 0.6803658310144322,
+            "withinPool": 0.9101058836767356
+          },
+          "sharedDevelopmentToFreshNative": {
+            "pooled": 0.67856782010902,
+            "withinPool": -0.5873723679600757
+          },
+          "sharedDevelopmentToFreshShared": {
+            "pooled": 0.8336016741996811,
+            "withinPool": -0.9437502181055377
+          },
+          "freshNativePanelAgreement": {
+            "pooled": 0.45760437739911414,
+            "withinPool": 0.6676184670957075
+          },
+          "freshSharedPanelAgreement": {
+            "pooled": 0.9187585355215744,
+            "withinPool": 0.5379924108370296
+          }
+        }
+      }
+    }
+  },
+  "limitations": "Descriptive associations in fixed synthetic panels; pooled and within-pool correlations answer different questions. No new selection, human recall or promotion."
+}
