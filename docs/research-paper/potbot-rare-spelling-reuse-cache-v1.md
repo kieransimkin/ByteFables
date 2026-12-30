@@ -1,0 +1,17 @@
+# Prefix-only rare-word reuse cache — 30 December 2026
+
+## Status and motivation
+
+PR #224 merged at 7085ad1a3942a754134f78b9ee398505be319da4. Its four workflows were queued at inspection. PR #223's subword and Tests workflows were also queued; its lexical and research-chart workflows passed. No new subword or contextual result is claimed. Character trigram is the previously measured comparator, not a newly qualified model. Word reuse via cache-augmented open-vocabulary language modelling is established prior art [112]; this deliberately simple count-based arm does not reproduce the neural architecture or its empirical results.
+
+## Fixed experiment
+
+Use the same four pinned historical books, normalization, ordered exact-duplicate and pilot-match exclusions, known training lexicon, coarse absolute-discount bigram and normalized global character-trigram speller. All three evaluation books are reused. A cache retains the previous 128 actual normalized word tokens, including known words for window aging, but counts only rare-word spellings outside the fixed known lexicon. Never insert EOS. Score the current token before inserting it. No parameter tuning, no future tokens, no access to human ratings.
+
+For rare word w and prefix cache counts c(w), total N, use conditional spelling probability (20 p_global(w) + c(w))/(20 + N). This is a normalized probability distribution over the same unknown-word spelling support. With an empty cache it reduces to the global model; novel spellings retain positive mass. Known-word and EOS probabilities, coarse UNK mass and word histories remain unchanged. Report global, segment-local cache (reset at every punctuation-delimited retained segment) and rolling cache (across retained segments of one book, reset between books) on matched word events. Rolling evaluation is prequential on the deduplicated retained sequence, not the original continuous book, and does not represent a model trained on held-out text. No persistent adaptation, learned cache table export or cross-book transfer.
+
+Report word cross entropy/perplexity, conditional rare-spelling cost, hit and miss counts, and mean signed loss delta in nats on hits and misses versus global. Hits and misses partition rare occurrences, and their weighted loss differences recover the total cross-entropy difference. More reuse may improve repeated-word predictions while worsening misses; retain all arms, no selective reporting. These are predictive scores, not human evidence.
+
+For the frozen synthetic pilot, score each candidate independently from an empty cache, so rolling and local are identical. Compare only global and local in this setting, check equivalence to rolling explicitly, rank feasible triples by style compliance then mean word log probability and original-index tie break. No cross-candidate warming, no codec changes, no change to blinded rating design, and no new qualification.
+
+Five synthetic tests check normalized mixture, evictions after actual words, prefix-only scoring, segment and book reset, future-suffix invariance and hit/miss loss decomposition. CI checks global scores against the original character report, publishes aggregate metrics and synthetic plan identities only. No new model scores or actual test execution claimed until CI is available. Figure R100 is illustrative, rendering unverified. See [dated source register](potbot-rare-spelling-reuse-sources-2026-12-30.md).
