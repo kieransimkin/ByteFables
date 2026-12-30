@@ -1334,6 +1334,12 @@ Potbot's [pinned qualification catalogue](https://github.com/Synsphere/Potbot/bl
 
 ![Figure R86. Scoped Potbot rewrite-selection qualification results.](figures/glimmerfable-potbot-qualified-rewrites.svg)
 
+### Typed rewrite review packet pilot (Figure R87)
+
+The next engineering gate prepares 12 synthetic operational frames covering all 12 action types supported by the exact pinned Potbot renderer, with 114 planned legal renderings including the canonical sources. The [review protocol](potbot-typed-review-pilot-v1.md) exports the complete typed frame, every legal rendering, exact commitments and a blank per-rendering decision ledger. Any rejected, uncertain or missing decision blocks source admission, as does failure to independently verify the review provenance. The [source register](potbot-typed-review-pilot-sources-2026-12-30.md) distinguishes upstream source inspection from installed-package or host verification. CI exercises the real pinned renderer and deterministic packet export without model execution; tests use explicitly fabricated acceptance records only to check the gate. No independent review, model trial, human recall evidence, codec modification or qualification result yet. The proposed pilot is a convenience cohort, not a representative evaluation; cross-cohort independence remains to be audited.
+
+![Figure R87. Planned full-rendering review gate for typed rewrite sources.](figures/glimmerfable-potbot-typed-review-pilot.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
