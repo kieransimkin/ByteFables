@@ -6,6 +6,8 @@ on:
       - 'experiments/mnemonic/pilot-proposal-pool-screening.mjs'
       - 'experiments/mnemonic/development-score-cache.mjs'
       - 'tests/mnemonic-development-score-cache.test.mjs'
+      - 'experiments/mnemonic/verify-screening-cache-replay.py'
+      - 'tests/test_screening_cache_replay.py'
       - 'experiments/mnemonic/objective-aggregation.mjs'
       - 'tests/mnemonic-proposal-pool-screening.test.mjs'
       - '.github/workflows/mnemonic-proposal-pool-screening.yml'
@@ -22,7 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: |
+          python -m unittest discover -s tests -p test_screening_cache_replay.py -v
           node --check experiments/mnemonic/pilot-proposal-pool-screening.mjs
           node --test tests/mnemonic-proposal-pool-screening.test.mjs tests/mnemonic-development-score-cache.test.mjs
       - uses: actions/download-artifact@v4
@@ -43,4 +49,11 @@ jobs:
         with:
           name: glimmerfable-proposal-pool-screening
           path: screening-results/
+          if-no-files-found: error
+      - name: Verify exact pre-cache scientific replay and compute counters
+        run: python experiments/mnemonic/verify-screening-cache-replay.py screening-results > screening-cache-replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-screening-cache-replay
+          path: screening-cache-replay.json
           if-no-files-found: error
