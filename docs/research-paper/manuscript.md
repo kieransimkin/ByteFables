@@ -1170,6 +1170,12 @@ The [protocol](coordinated-story-selection-protocol-v1.md) compares five policie
 
 The independent evidence gate verifies exact genome reconstruction and matched exposure, both panel receipts, recorded observations, five development-only decisions, reference retention and paired outcomes from digest-pinned shards. It preserves missingness and distinguishes repeated arm observations from distinct assessed candidates. This is structural and recorded-arithmetic verification, not native scoring replay. Results pending.
 
+### Prospective coordinated full-pool transfer (Figure R68)
+
+The [protocol](coordinated-full-pool-transfer-protocol-v1.md) evaluates every qualified locked proposal, including previously unselected genomes, on two fresh common 32-per-width panels. Motivated by finite-sample selection overfitting [69], report local, native-development and shared-development associations with fresh native scores, including within-pool centered correlations and selected/unselected strata. Descriptive only, no new selection or promotion. See [source register](coordinated-full-pool-transfer-sources-2026-12-29.md). Results pending.
+
+![Figure R68. Full-pool transfer diagnostic (schematic).](figures/glimmerfable-coordinated-full-pool-design.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
