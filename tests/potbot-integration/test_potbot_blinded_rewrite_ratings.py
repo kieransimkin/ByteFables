@@ -84,6 +84,9 @@ class RatingsTests(TestCase):
         self.assertFalse(report["humanMemorabilityMeasured"])
         analysis = report["pairedAnalysis"]
         self.assertEqual(len(analysis["pairs"]), 6)
+        extra = report["exploratoryHeldoutBigram"]
+        self.assertEqual(len(extra["pairs"]), 4)
+        self.assertTrue(all(p["second"] == "heldout-bigram" for p in extra["pairs"]))
         self.assertEqual(analysis["reviewerAgreement"]["naturalness"]["exactAgreement"], 1)
         self.assertIsNone(analysis["reviewerAgreement"]["naturalness"]["kappa"])
         pair = next(p for p in analysis["pairs"] if p["first"] == b.ARMS[0] and p["second"] == "first-feasible")
