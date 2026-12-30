@@ -8,7 +8,7 @@ Primary contrasts native-edge versus random and native-batch versus random, both
 
 ![Hierarchical selection design](figures/glimmerfable-hierarchical-selection-design.svg)
 
-Results pending.
+Completed results: [ledger](hierarchical-selection-results-v1.json), Figure R72. Local digest, fixture, decision and recorded arithmetic checks passed; full structural/seeded edge audit pending in CI. No promotion.
 
 ## Independent evidence gate
 
