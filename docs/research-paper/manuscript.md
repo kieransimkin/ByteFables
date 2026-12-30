@@ -564,6 +564,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [100] Doyle, A. C. (1892). The Adventures of Sherlock Holmes. Project Gutenberg eBook 1661. https://www.gutenberg.org/ebooks/1661
 
+[101] Chen, S. F., & Goodman, J. (1999). An empirical study of smoothing techniques for language modeling. Computer Speech & Language, 13(4), 359–394. https://doi.org/10.1006/csla.1999.0128
+
+[102] Witten, I. H., & Bell, T. C. (1991). The zero-frequency problem: estimating the probabilities of novel events in adaptive text compression. IEEE Transactions on Information Theory, 37(4), 1085–1094. https://doi.org/10.1109/18.87000
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1397,6 +1401,12 @@ The [exploratory non-neural ranking control](potbot-typed-rewrite-ngram-control-
 The [external-corpus comparator](potbot-external-ngram-corpus-control-v1.md) extends the tiny held-out-family baseline using three pinned Project Gutenberg texts [98–100]. Train count models on Austen, evaluate on separate Dickens and Doyle books, and report all three n-gram orders on a common train-only vocabulary. Exclude exact normalized duplicates and pilot-text matches, retaining their counts; this does not prove absence of near overlap. Fixed recursive interpolation backs off to lower orders [96], with no held-out tuning. Report held-out cross entropy, perplexity, OOV counts and separately labelled wall-clock costs. In the synthetic pilot, rank feasible triples by style compliance then mean conditional log probability, retaining selected plan commitments and word-edit metrics. The historical fiction sample is not representative modern English, and probability is not human acceptability [97]. The Git revisions, blob identities, encodings and boundary markers have been checked against the pinned sources; new CI will compute the actual benchmark. No raw corpus, learned count tables, human rating results or model qualification are published. The prior four-arm and exploratory held-out-bigram comparison remain unchanged.
 
 ![Figure R93. Planned independent historical corpus control and separate evaluation paths.](figures/glimmerfable-potbot-external-ngram-control.svg)
+
+### Context-sensitive external-corpus smoothing (Figure R94)
+
+An [independent numerical recalculation and exploratory smoothing comparison](potbot-external-ngram-smoothing-comparison-v1.md) on the pinned historical books [98–100] used the same 3900-token train-only vocabulary, exact duplicate exclusions, and identical held-out token denominators (30,814 development; 111,967 test). The fixed unigram perplexities were 282.77 and 275.18, bigram 308.81 and 228.88, trigram 472.08 and 337.79. Witten–Bell interpolation [101,102] yielded bigram 186.16 and 153.35, trigram 227.01 and 181.79; ordinary interpolated absolute discount (fixed D=0.75, not Kneser–Ney) [101] yielded bigram 177.86 and 146.58, trigram 196.53 and 157.75. All alternatives reduce perplexity versus the fixed corresponding order, but trigrams remain worse than bigrams on both books for each method. The new comparisons follow inspection of the fixed control, so these are exploratory reused-test results, not independent confirmation, model selection or human naturalness evidence. The independent JavaScript calculation used the pinned connector-decoded texts with checked blob metadata; raw-byte verification and reproduction by the committed Python code are pending CI. All method/order arms, including unfavorable results, are retained. No qualification, human recall, codec change or amended blinded study design.
+
+![Figure R94. Observed held-out perplexity across smoothing controls and orders, on the same two historical books.](figures/glimmerfable-potbot-ngram-smoothing.svg)
 
 ## Human delayed-recall study design sensitivity
 
