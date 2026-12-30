@@ -1582,6 +1582,8 @@ The [external results ledger](glimmerfable-external-acceptability-local-summary-
 
 ![Figure R117. Measured CoLA pooled AUC for all six existing scoring arms across both development splits.](figures/glimmerfable-external-acceptability-auc.svg)
 
+**Hosted execution reconciliation (30 December 2026).** Original Node workflow 52849502139 succeeded; downloaded artifact 18281753572 and independently verified its ZIP SHA-256 974fe0f66a50810b3166211f2f455f418061d0a9e04e170486e57e053a54cedc. All pooled AUROCs agree exactly except the standalone class-direction out-of-domain arm: 0.4900345260514752 hosted versus 0.4900432447513427 adapter, a single concordant-to-tied count change among 57,348 pairs, isolated to swb04 in the source summaries. Near-tie sensitivity is consistent with numerical rounding, but exact causation and pair identity are unproven. All 300 pooled/source/arm/scope exact AUC count records reconcile independently with the hosted row scores. The [reconciliation record](glimmerfable-external-acceptability-hosted-reconciliation-2026-12-30.md) preserves both historical outputs, adds an explicit narrow hosted expectation and reports near-tie sensitivity separately. Updated regression and hosted consistency checks remain pending. The near-chance transfer finding and Figure R117's rounded values are unchanged.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
