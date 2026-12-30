@@ -13,6 +13,7 @@ on:
       - 'experiments/mnemonic/potbot-external-kn-holdout.py'
       - 'experiments/mnemonic/potbot-rare-token-signature-control.py'
       - 'experiments/mnemonic/potbot-open-vocabulary-character-control.py'
+      - 'experiments/mnemonic/potbot-marginal-subword-spelling-control.py'
       - 'experiments/mnemonic/potbot-blinded-rewrite-ratings.py'
       - 'experiments/mnemonic/potbot-blinded-rewrite-analysis.py'
       - 'experiments/mnemonic/potbot-qualified-rewrites.py'
@@ -139,6 +140,11 @@ jobs:
           python -m unittest discover -s tests/potbot-integration -p 'test_potbot_open_vocabulary_character_control.py' -v
           python experiments/mnemonic/potbot-open-vocabulary-character-control.py typed-review-packets.json --train corpus-train.txt --development corpus-development.txt --test corpus-test.txt --fresh corpus-fresh.txt > open-vocabulary-character-report.json
           python -c 'import json; d=json.load(open("open-vocabulary-character-report.json")); assert len(d["families"]) == 12 and all(a["passed"] for f in d["families"] for a in f["arms"].values()) and d["admittedSources"] == 0'
+      - name: Compare marginalized subword spelling controls
+        run: |
+          python -m unittest discover -s tests/potbot-integration -p 'test_potbot_marginal_subword_spelling_control.py' -v
+          python experiments/mnemonic/potbot-marginal-subword-spelling-control.py typed-review-packets.json --train corpus-train.txt --development corpus-development.txt --test corpus-test.txt --fresh corpus-fresh.txt > marginal-subword-spelling-report.json
+          python -c 'import json; d=json.load(open("marginal-subword-spelling-report.json")); assert len(d["families"]) == 12 and all(len(f["arms"]) == 6 and all(a["passed"] for a in f["arms"].values()) for f in d["families"]) and d["admittedSources"] == 0'
       - uses: actions/upload-artifact@v4
         with:
           name: unreviewed-typed-rewrite-packets
@@ -157,4 +163,5 @@ jobs:
             external-kn-timing.json
             rare-token-signature-report.json
             open-vocabulary-character-report.json
+            marginal-subword-spelling-report.json
           if-no-files-found: error

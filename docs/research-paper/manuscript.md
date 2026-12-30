@@ -578,6 +578,12 @@ All numeric results are linked to the public research implementation and CI arti
 
 [107] Matthews, A., Neubig, G., & Dyer, C. (2018). Using Morphological Knowledge in Open-Vocabulary Neural Language Models. NAACL HLT, 1435–1445. https://aclanthology.org/N18-1130/
 
+[108] Sennrich, R., Haddow, B., & Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. ACL, 1715–1725. https://doi.org/10.18653/v1/P16-1162
+
+[109] Cao, K., & Rimell, L. (2021). You should evaluate your language model on marginal likelihood over tokenisations. EMNLP, 2104–2114. https://doi.org/10.18653/v1/2021.emnlp-main.161
+
+[110] Grave, E., Sukhbaatar, S., Bojanowski, P., & Joulin, A. (2019). Training Hybrid Language Models by Marginalizing over Segmentations. ACL, 1477–1482. https://doi.org/10.18653/v1/P19-1143
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1435,6 +1441,12 @@ The completed #220 workflow artifact (18217340389, verified SHA-256 e295b810ccc9
 The completed signature-control artifact (18264092057, verified SHA-256 3ef7bae44c90422386a3990c15112575845f4c7840ab0eb2ab79758ebdb04cf1) shows improved conditional rare-class cross entropy on Dickens, Doyle and Wells, but fine-alphabet total perplexity improves only on Dickens (223.92 to 222.72) and worsens on Doyle (179.84 to 180.33) and Wells (217.55 to 219.30). All four arms pass all twelve synthetic families. The [next comparator](potbot-open-vocabulary-character-control-v1.md) therefore allocates coarse unknown-token mass to actual nonempty alphanumeric spellings, using established word-character backoff and known-lexicon exclusion [106], related to open-vocabulary morphological hybrids [107]. Fit character orders 1, 2 and 3 on training singleton types, retain the coarse word bigram and divide raw spelling probabilities outside the known vocabulary by the residual spelling mass. Compare the three orders on the same actual-word event space; report coarse scores separately. The original books are already observed, and the synthetic rewrite ranking remains structural only. New results pending CI, no human memorability, semantic admission, POS tagging, qualification or codec changes.
 
 ![Figure R97. Normalized character spelling backoff and known-lexicon exclusion.](figures/glimmerfable-potbot-character-backoff.svg)
+
+### Marginalized learned subword spelling comparator (Figure R98)
+
+The [subword control](potbot-marginal-subword-spelling-control-v1.md) retains the same train-only known lexicon and coarse word bigram, and learns deterministic within-word byte-pair-style merges on singleton types [108] at budgets 0, 64 and 128. Add-one first-piece and subsequent-piece distributions define a terminating generative process. Since multiple piece sequences can produce the same word, compute its probability by a log-space forward sum over all valid segmentations [109,110], not just the deterministic training segmentation. Exclude known-word spelling mass as in the character comparator. All three character orders and three piece budgets use the same actual normalized-word event space; zero merges must reproduce character-unigram cross entropy. Retain every feasible-triple ranking arm, held-out word and conditional rare-spelling scores, denominators and learned-merge commitments. No held-out tuning; all books are reused, and no model selected. The #222 character benchmark was queued when checked, so neither its results nor new subword scores are claimed yet. No human naturalness, memorability, semantic qualification, codec or approved study change.
+
+![Figure R98. Illustrative marginalization over multiple valid learned subword segmentations.](figures/glimmerfable-potbot-subword-marginalization.svg)
 
 ## Human delayed-recall study design sensitivity
 
