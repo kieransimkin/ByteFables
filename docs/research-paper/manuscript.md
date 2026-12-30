@@ -546,6 +546,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [91] McCoy, R. T., Pavlick, E., & Linzen, T. (2019). Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference. ACL. https://aclanthology.org/P19-1334/
 
+[92] van der Lee, C., Gatt, A., van Miltenburg, E., Wubben, S., & Krahmer, E. (2019). Best practices for the human evaluation of automatically generated text. INLG, 355–368. https://doi.org/10.18653/v1/W19-8643
+
+[93] Howcroft, D. M., Belz, A., Clinciu, M.-A., Gkatzia, D., Hasan, S. A., Mahamood, S., Mille, S., van Miltenburg, E., Santhanam, S., & Rieser, V. (2020). Twenty Years of Confusion in Human Evaluation: NLG Needs Evaluation Sheets and Standardised Definitions. INLG, 169–182. https://doi.org/10.18653/v1/2020.inlg-1.23
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1355,6 +1359,12 @@ The [matched pilot handoff](potbot-matched-rewrite-harness-v1.md) recomputes wor
 The [structural baseline](potbot-typed-rewrite-exhaustive-baseline-v1.md) independently enumerates all distinct ordered noncanonical triples in the downloaded and SHA-256-verified pilot export (artifact 18212298011). Of 6,750 triples, 2,934 satisfy the existing two-style and mean word-edit >= 0.20 gate; 3,816 fail. Uniform unconstrained selection has expected pass probability 43.35% with equal family weight (pooled triple fraction 43.47%). Every one of 12 families has a feasible triple satisfying all three style requirements; thus deterministic search alone can pass the frozen objective on this cohort. The implementation records all triples, first feasible and style-then-edit optimal selection, and exact prefix-weighted uniform viable-next selection. Upstream feasibility-set cross-check and new CI are pending. These are structural diagnostics on unreviewed synthetic text, not native inference or human semantic/memorability outcomes. Any neural utility claim requires separate externally meaningful comparison beyond the guaranteed objective.
 
 ![Figure R89. Exhaustive structural selection baseline: passing and failing ordered triples, and deterministic solvability.](figures/glimmerfable-potbot-exhaustive-selection.svg)
+
+### Prospective model-blind whole-pool evaluation (Figure R90)
+
+Human NLG evaluation design and reporting vary substantially [92,93]. The [proposed rating protocol](potbot-blinded-rewrite-rating-pilot-v1.md) separates naturalness, clarity and semantic preservation, rather than equating the frozen mechanical gate with quality. Two independently authenticated reviewers would each rate all 102 noncanonical candidates under separate keyed opaque orderings, before selection membership is disclosed. The host joins the locked ratings to exact receipt-derived plan digests for both qualified neural composites and to first-feasible and style-then-edit deterministic controls, reusing assessments for identical outputs. Missing and uncertain assessments and absent model selections remain explicit; shared items and within-family judgments are dependent. This is selection-membership masking, not double blindness, since the corpus is public. No rating observations, approved human study, story-coherence or memorability measurements, or new qualification are claimed. The implementation tests use fabricated ratings and mocked receipt audit only.
+
+![Figure R90. Planned blinded rating pool and host-only selection join.](figures/glimmerfable-potbot-blinded-rewrite-rating.svg)
 
 ## Human delayed-recall study design sensitivity
 
