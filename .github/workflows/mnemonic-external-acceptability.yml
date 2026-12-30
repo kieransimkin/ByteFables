@@ -9,6 +9,7 @@ on:
       - 'experiments/mnemonic/quality-model.mjs'
       - 'experiments/mnemonic/conditional-profiles.mjs'
       - 'experiments/mnemonic/verify-external-acceptability-execution.py'
+      - 'tests/test_external_acceptability_execution.py'
       - 'docs/research-paper/glimmerfable-external-acceptability-local-summary-v1.json'
       - 'experiments/mnemonic/quality-labels-v0.json'
       - 'tests/mnemonic-external-acceptability.test.mjs'
@@ -38,7 +39,8 @@ jobs:
           name: glimmerfable-external-acceptability
           path: external-acceptability.json
           if-no-files-found: error
-      - name: Compare with pinned local evaluation
+      - run: python -m unittest discover -s tests -p test_external_acceptability_execution.py -v
+      - name: Compare with pinned hosted expectation and audit row ordering
         run: python experiments/mnemonic/verify-external-acceptability-execution.py external-acceptability.json > external-acceptability-execution-check.json
       - uses: actions/upload-artifact@v4
         with:
