@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/potbot-typed-review-packets.py'
+      - 'experiments/mnemonic/audit-potbot-typed-review-export.py'
       - 'tests/potbot-integration/**'
       - '.github/workflows/mnemonic-potbot-review-packets.yml'
   workflow_dispatch:
@@ -33,8 +34,18 @@ jobs:
           python experiments/mnemonic/potbot-typed-review-packets.py > replay.json
           cmp typed-review-packets.json replay.json
           sha256sum typed-review-packets.json
+      - name: Independently verify frozen export and prepare worksheet
+        env:
+          BFL_TYPED_REVIEW_EXPORT: typed-review-packets.json
+        run: |
+          python -m unittest discover -s tests/potbot-integration -p 'test_typed_review_export_audit.py' -v
+          python experiments/mnemonic/audit-potbot-typed-review-export.py typed-review-packets.json --worksheet typed-review-worksheet.csv > typed-review-audit.json
+          cat typed-review-audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: unreviewed-typed-rewrite-packets
-          path: typed-review-packets.json
+          path: |
+            typed-review-packets.json
+            typed-review-audit.json
+            typed-review-worksheet.csv
           if-no-files-found: error
