@@ -1,0 +1,72 @@
+name: GlimmerFable coordinated full-pool transfer
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/coordinated-full-pool-transfer.mjs'
+      - 'experiments/mnemonic/assess-coordinated-full-pool-transfer.mjs'
+      - 'tests/mnemonic-coordinated-full-pool-transfer.test.mjs'
+      - '.github/workflows/mnemonic-coordinated-full-pool-transfer.yml'
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Completed coordinated story selection run
+        required: true
+      report_sha256:
+        description: Independently obtained source report SHA-256
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/assess-coordinated-full-pool-transfer.mjs && node --test tests/mnemonic-coordinated-full-pool-transfer.test.mjs
+  assess:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-coordinated-story-selection
+          run-id: '${{ inputs.source_run_id }}'
+          github-token: '${{ github.token }}'
+          path: source
+      - name: Verify source and assess all qualified proposals
+        env:
+          REPORT_SHA: '${{ inputs.report_sha256 }}'
+        run: |
+          python experiments/mnemonic/audit-coordinated-story-selection.py qualification source "$REPORT_SHA" audit.json
+          node experiments/mnemonic/assess-coordinated-full-pool-transfer.mjs local-input qualification source audit.json "$REPORT_SHA" report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-coordinated-full-pool-transfer
+          path: |
+            report.json
+            audit.json
+          if-no-files-found: error

@@ -1,0 +1,126 @@
+// Lock matched coordinated exchanges before independent native assessment.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {canonicalJSON} from './functional-ir.mjs';
+import {compileGenome,validateCandidate,syntheticFixtures,SIZES} from './functional-genome.mjs';
+import {verifyConstruction} from './functional-certificate.mjs';
+import {randomSource} from './evolve-functional.mjs';
+import {trainQuality,scoreStory} from './quality-model.mjs';
+import {validateSemanticEmbeddings} from './semantic-quality-features.mjs';
+import {validateLexicalEvidence,lexicalConfusions,scoreRecallDistinctiveness} from './lexical-fitness.mjs';
+import {createSemanticDistinctivenessScorer} from './semantic-distinctiveness.mjs';
+import {compareStories} from './cross-story-interference.mjs';
+import {makePublicFixtures} from './matched-fitness-search.mjs';
+import {widthDeltas} from './width-balanced-fitness.mjs';
+import {SEEDS as PRIOR_SEEDS,fixtures as priorFixtures,createBatchExchanger} from './coordinated-exchange.mjs';
+import {SEEDS,STRENGTHS,DEV,ASSESS,fixtures,widthSummary} from './coordinated-story-selection.mjs';
+import {DOMAIN,PANELS,WIDTHS,N,fixtures as transferFixtures,collect,summarize} from './coordinated-full-pool-transfer.mjs';
+import {rankProbe,nativeProbe,PANELS as SHARED_PANELS,fixtures as sharedFixtures} from './shared-rank-fitness.mjs';
+import {PANELS as FULL_PANELS,fixtures as fullFixtures} from './full-pool-transfer.mjs';
+import {PANELS as CONTEXT_PANELS,fixtures as contextFixtures} from './semantic-context-decomposition.mjs';
+import {fixtures as exposureFixtures,clauseResources,traceStory,observedExposure} from './mutation-exposure.mjs';
+import {compareEncodings} from './encoding-stability.mjs';
+import {storySelectionConfig,storyFixtures} from './story-selection.mjs';
+import {config as panelConfig,fixtures as panelFixtures,PANELS as OLD_PANELS} from './panel-retention.mjs';
+import {mappingObservations,mappingFitness} from './mapping-fitness.mjs';
+import {addAllocationFixtures} from './native-allocation-config.mjs';
+import {longConfig,longFixtures} from './native-long-width.mjs';
+import {descendantConfig,verifyDescendantFixtureDisjointness} from './descendant-experiment-config.mjs';
+const [local,qualified,source,auditPath,expected,out]=process.argv.slice(2);
+assert.ok(local&&qualified&&source&&auditPath&&out);assert.match(expected,/^[a-f0-9]{64}$/);
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const checked=(p,h)=>{const b=readFileSync(p);assert.equal(hash(b),h,'Pinned input mismatch: '+p);return b;};
+const ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/native-payload-block-qualification-results-v1.json',import.meta.url)));
+const old=JSON.parse(checked(join(local,'fitness-results','report.json'),'ff5adeeb462be376c2377b5f572c6728b9df9519b324c0ef3963d1975b892e07'));
+const refModel=ledger.models.find(m=>m.mode==='payload-block-spread');assert.ok(refModel);
+const block=JSON.parse(checked(join(qualified,refModel.id+'.genome.json'),refModel.fileSha256));
+assert.equal(compileGenome(block).id,refModel.id);
+checked(join(qualified,'report.json'),ledger.source.reportSha256);
+checked(join(qualified,'lock.json'),ledger.source.lockSha256);
+const referenceCertificate=verifyConstruction(block);
+assert.equal(referenceCertificate.status,'construction-verified');assert.equal(referenceCertificate.checksumBits,32);
+assert.equal(referenceCertificate.scheme,'mixed-width-distinct-permutation+payload-block-spread');
+const paths={pronunciation:join(local,'fitness-evidence','pronunciation.json'),embeddings:join(local,'fitness-evidence','semantic-embeddings.json'),vocabulary:join(local,'fitness-evidence','vocabulary.txt')};
+const lexical=validateLexicalEvidence(JSON.parse(checked(paths.pronunciation,old.source.evidenceSha256.pronunciation)));
+const semantic=validateSemanticEmbeddings(JSON.parse(checked(paths.embeddings,old.source.evidenceSha256.embeddings)));
+checked(paths.vocabulary,old.source.evidenceSha256.vocabulary);
+const {model}=trainQuality(JSON.parse(checked(new URL('./quality-labels-v0.json',import.meta.url),old.source.labelsSha256)));
+const config=panelConfig();
+const seenFixtures=new Set();
+for(const profile of ['initial','replication'])for(const seed of descendantConfig(profile).seeds)for(const split of ['selection','holdout'])for(const x of makePublicFixtures(seed,split,split==='selection'?32:64,hash))seenFixtures.add(x);
+for(const start of [0x4d463d01,0x4d463e01])for(const seed of Array.from({length:16},(_,i)=>start+i))for(const split of ['selection','holdout'])for(const x of makePublicFixtures(seed,split,split==='selection'?32:64,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,8448);
+const qualificationFixtures=[...syntheticFixtures(0),...SIZES.flatMap(size=>Array.from({length:16},(_,i)=>Array.from({length:Math.ceil(size/32)},(_,j)=>hash('BFL-native-payload-block-qualification/1:'+size+':'+i+':'+j)).join('').slice(0,2*size)))];
+assert.equal(hash(JSON.stringify(qualificationFixtures)),ledger.fixtureSha256);
+for(const x of qualificationFixtures.filter(x=>!syntheticFixtures(0).includes(x))){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(addAllocationFixtures(seenFixtures,'initial',hash),11584);
+assert.equal(addAllocationFixtures(seenFixtures,'replication',hash),14656);
+for(const seed of longConfig().seeds)for(const split of ['gate','assessment'])for(const x of longFixtures(seed,split,split==='gate'?8:16,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,15040);
+for(const seed of Array.from({length:16},(_,i)=>0x4d464201+i))for(const split of ['selection','holdout'])for(const x of makePublicFixtures(seed,split,split==='selection'?32:64,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,18112);
+const historical=storySelectionConfig();
+for(const seed of historical.seeds)for(const [split,n] of [['gate',historical.gatePerSize],['development',historical.developmentPerSize],['assessment',historical.assessmentPerSize]])for(const x of storyFixtures(seed,split,n,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,19520);
+for(const seed of config.seeds)for(const [split,n] of [['gate',config.gatePerSize],...OLD_PANELS.map(p=>[p,config.developmentPerSize]),['assessment',config.assessmentPerSize]])for(const x of panelFixtures(seed,split,n,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,20928);
+
+for(const p of FULL_PANELS)for(const x of fullFixtures(p,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,21056);
+for(const p of CONTEXT_PANELS)for(const x of contextFixtures(p,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,21120);
+const fresh=Object.fromEntries(SHARED_PANELS.map(p=>[p,sharedFixtures(p,hash)]));
+for(const xs of Object.values(fresh))for(const x of xs){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,21248);
+const additional=exposureFixtures(hash);for(const x of additional){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,22272);
+const caps=old.source.caps,resources=clauseResources(block);
+assert.deepEqual(referenceCertificate.sizes.map(({size,maxWords})=>({size,maxWords})),caps);
+for(const seed of PRIOR_SEEDS)for(const [split,n] of [['gate',8],['assessment',64]])for(const x of priorFixtures(seed,split,n,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,23424);
+for(const seed of SEEDS)for(const [split,n] of [['gate',8],['development',DEV],['assessment',ASSESS]])for(const x of fixtures(seed,split,n,hash)){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,25088);
+const report=JSON.parse(checked(join(source,'report.json'),expected)),audit=JSON.parse(readFileSync(auditPath));
+assert.equal(audit.schema,'BFL-coordinated-story-selection-independent-audit/1');assert.equal(audit.reportSha256,expected);
+assert.equal(report.referenceId,refModel.id);assert.deepEqual(audit.files,report.files);
+const locks=SEEDS.flatMap(seed=>{
+ const name='seed-'+seed+'/lock.json',l=JSON.parse(checked(join(source,'shards',name),report.files[name]));
+ assert.deepEqual(l.map(r=>r.strength),STRENGTHS);assert.ok(l.every(r=>r.seed===seed));return l;
+});
+const candidates=collect(locks);assert.equal(candidates.reduce((s,r)=>s+r.slots.length,0),audit.counts.qualified);assert.ok(candidates.length<=64);
+const panels=Object.fromEntries(PANELS.map(p=>[p,transferFixtures(p,hash)]));
+for(const xs of Object.values(panels))for(const x of xs){assert.ok(!seenFixtures.has(x));seenFixtures.add(x);}
+assert.equal(seenFixtures.size,25216);
+const ref=compileGenome(block),baseScore=createSemanticDistinctivenessScorer(block,semantic);
+const tag=x=>hash(DOMAIN+':tag:'+x).slice(0,8);
+function reference(xs){return xs.map(x=>{
+ const native=nativeProbe(ref,x),shared=rankProbe(ref,x,tag(x)),n=baseScore.score(native.text),s=baseScore.score(shared.text);
+ assert.equal(n.unparsedFraction+s.unparsedFraction,0);
+ return {native,shared,ns:n.semanticDistinctiveness,ss:s.semanticDistinctiveness,coherence:scoreStory(model,native.text).coherent,trace:traceStory(resources,shared.text)};
+});}
+function observe(g,edits,xs,baseline,n){
+ const c=compileGenome(g),scorer=createSemanticDistinctivenessScorer(g,semantic);
+ return xs.map((x,i)=>{
+  const b=baseline[i],native=nativeProbe(c,x),shared=rankProbe(c,x,tag(x));
+  assert.equal(shared.rank,b.shared.rank);
+  // Avoid scanning the entire edits array for each trace twice.
+  const hit=observedExposure([b.trace],edits).hit;assert.equal(shared.text!==b.shared.text,hit===1);
+  const ns=scorer.score(native.text),ss=scorer.score(shared.text);assert.equal(ns.unparsedFraction+ss.unparsedFraction,0);
+  return {width:x.length/2,index:i%n,nativeReferenceSha256:hash(b.native.text),nativeCandidateSha256:hash(native.text),sharedReferenceSha256:hash(b.shared.text),sharedCandidateSha256:hash(shared.text),nativeDelta:ns.semanticDistinctiveness-b.ns,sharedDelta:ss.semanticDistinctiveness-b.ss,nativeDistance:compareEncodings(b.native.text,native.text).normalizedDistance,sharedDistance:compareEncodings(b.shared.text,shared.text).normalizedDistance,sharedHit:hit,coherenceDelta:scoreStory(model,native.text).coherent-b.coherence};
+ });
+}
+const baseline=Object.fromEntries(PANELS.map(p=>[p,reference(panels[p])])),rows=[];
+for(const candidate of candidates){
+ const {edits,...meta}=candidate,name='seed-'+candidate.seed+'/'+candidate.id+'.genome.json';
+ const g=JSON.parse(checked(join(source,'shards',name),report.files[name]));
+ assert.equal(hash(canonicalJSON(g)),candidate.id);assert.equal(canonicalJSON(g.program),canonicalJSON(block.program));
+ const fresh=Object.fromEntries(PANELS.map(p=>{const obs=observe(g,edits,panels[p],baseline[p],N);return [p,{obs,byWidth:widthSummary(obs,N)}];}));
+ rows.push({...meta,fresh});console.log('Assessed '+rows.length+'/'+candidates.length);
+}
+const result={schema:DOMAIN,sourceReportSha256:expected,auditReceiptSha256:hash(readFileSync(auditPath)),referenceId:ref.id,
+ fixtureSha256:Object.fromEntries(PANELS.map(p=>[p,hash(JSON.stringify(panels[p]))])),
+ counts:{qualifiedSlots:audit.counts.qualified,distinctSeedStrengthGenomes:rows.length,previouslySelected:rows.filter(r=>r.selected).length,previouslyUnselected:rows.filter(r=>!r.selected).length,uniqueFixtures:128,candidatePayloadPairs:rows.length*128},
+ rows,summary:summarize(rows),limitations:'All qualified pool identities assessed; first-slot local gain for duplicates. Descriptive correlations; no selection or promotion.'};
+writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(result.summary,null,2));

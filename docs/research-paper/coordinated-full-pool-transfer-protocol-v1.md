@@ -1,0 +1,9 @@
+# Prospective coordinated full-pool transfer diagnostic
+
+Assess every qualified locked proposal, including those never chosen by any policy. Finite-sample selection can overfit [69]; selected-only evaluations obscure transfer across the proposal population. Preserve source decisions and gates. Require an independently obtained source report digest and successful independent Python source audit. Deduplicate identical genomes within seed/strength, retaining all slot numbers and first-slot local gain; require identical development means. Mark selected if any original policy chose that genome. Retained incumbent is not a proposal.
+
+Use two globally common fresh panels of 32 synthetic payloads per width each, disjoint from 25,088 historical fixtures, with native round trips and read-only shared-rank probes. Maximum 8,192 candidate/payload pairs. Report semantic and coherence deltas, distances, activation and hashes. For each strength and all/selected/unselected strata, report mean native/shared gains, positive counts, activation and distance, Pearson local/native-development/shared-development versus fresh native, shared-development versus fresh shared, fresh panel agreement, and within-pool centered correlations. Empty/constant strata return null. Subsets are descriptive, not randomized groups; shared deterministic fixtures do not justify iid inference. No new selection, significance claim, human recall claim or promotion.
+
+![Full-pool design](figures/glimmerfable-coordinated-full-pool-design.svg)
+
+Results pending; manual run requires completed audited source.
