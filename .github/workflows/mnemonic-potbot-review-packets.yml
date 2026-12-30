@@ -10,6 +10,7 @@ on:
       - 'experiments/mnemonic/potbot-typed-rewrite-ngram-control.py'
       - 'experiments/mnemonic/potbot-external-ngram-corpus-control.py'
       - 'experiments/mnemonic/potbot-external-ngram-smoothing-comparison.py'
+      - 'experiments/mnemonic/potbot-external-kn-holdout.py'
       - 'experiments/mnemonic/potbot-blinded-rewrite-ratings.py'
       - 'experiments/mnemonic/potbot-blinded-rewrite-analysis.py'
       - 'experiments/mnemonic/potbot-qualified-rewrites.py'
@@ -114,6 +115,18 @@ jobs:
       - name: Cross-check exploratory smoothing comparison
         run: |
           python experiments/mnemonic/potbot-external-ngram-smoothing-comparison.py typed-review-packets.json --train corpus-train.txt --development corpus-development.txt --test corpus-test.txt --timing external-ngram-smoothing-timing.json > external-ngram-smoothing-report.json
+      - uses: actions/checkout@v4
+        with:
+          repository: GITenberg/The-Time-Machine_35
+          ref: 154a5c628743bd7d35d1af0fc4bcc017f0e111e1
+          path: corpus-fresh
+          persist-credentials: false
+      - name: Compare frozen smoothing controls on separate Wells book
+        run: |
+          python -m unittest discover -s tests/potbot-integration -p 'test_potbot_external_kn_holdout.py' -v
+          test "$(git -C corpus-fresh rev-parse HEAD)" = 154a5c628743bd7d35d1af0fc4bcc017f0e111e1
+          git -C corpus-fresh show HEAD:35.txt > corpus-fresh.txt
+          python experiments/mnemonic/potbot-external-kn-holdout.py typed-review-packets.json --train corpus-train.txt --development corpus-development.txt --test corpus-test.txt --fresh corpus-fresh.txt --timing external-kn-timing.json > external-kn-report.json
       - uses: actions/upload-artifact@v4
         with:
           name: unreviewed-typed-rewrite-packets
@@ -128,4 +141,6 @@ jobs:
             external-ngram-timing.json
             external-ngram-smoothing-report.json
             external-ngram-smoothing-timing.json
+            external-kn-report.json
+            external-kn-timing.json
           if-no-files-found: error
