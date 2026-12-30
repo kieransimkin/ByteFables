@@ -8,6 +8,7 @@ established; this code does not authenticate either assertion.
 from __future__ import annotations
 
 import json
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -116,6 +117,7 @@ def audit_completed(profile_id: str, observed_target: dict, source: Any, profile
     an adapter for arbitrary text, the historical blinded-review bank, or
     the narrative relation parser. No retry, fallback or semantic approval.
     """
+    from potbot.domain.serialization import content_hash
     from potbot.models.selector_native_grammar import evaluate_grammar_group, observed_grammar_choice_counts
     eligibility = _bound(profile_id, observed_target, source, profile)
     group = evaluate_grammar_group(source, profile, state)
@@ -125,6 +127,7 @@ def audit_completed(profile_id: str, observed_target: dict, source: Any, profile
             "evidenceSha256": eligibility["profile"]["evidenceSha256"], "sourceSha256": source.source_sha256,
             "renderingsSha256": source.renderings_sha256, "profileSha256": profile.profile_sha256,
             "receiptSha256": [s.receipt_sha256 for s in group.selections],
+            "selectedPlanSha256": [content_hash(asdict(s.plan)) for s in group.selections],
             "meanWordEdit": group.mean_word_edit, "stylePasses": group.style_passes, "passed": group.passed,
             "choiceCounts": list(counts), "deterministicFeasibility": eligibility["profile"]["deterministicFeasibility"],
             "humanMemorabilityQualified": False, "arbitraryParaphraseQualified": False,
