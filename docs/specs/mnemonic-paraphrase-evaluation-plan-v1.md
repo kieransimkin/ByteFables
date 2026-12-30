@@ -11,3 +11,7 @@ This task extends the semantic reconstruction investigation [59–61] already re
 5. Compare diversity, inference latency, tokens, RAM/VRAM and model residency costs on matched settings. Keep evaluation/generation model capabilities and routing permissions separate. Promote only with independent validation and explicitly scoped thresholds; advisory pilot scores are not production qualification.
 
 The frozen codec, recovery defaults, missing-word work and existing recall study remain unchanged. CI produces the bank; model results are pending. 
+
+## Scoped qualified Potbot integration
+
+Two exact standard-tier typed rewrite selectors are now catalogued offline; see [integration protocol](../research-paper/potbot-qualified-rewrite-integration-v1.md). Use the installed creator-evidence gates and separately reviewed typed frames only; do not apply qualification to this arbitrary clause/story bank, independent semantic reviewers, temporal extraction or model-based objective ranking. Live admission remains external. The previous bank and review protocol remain valid for separately reviewed arbitrary generation experiments.
