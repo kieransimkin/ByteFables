@@ -1518,6 +1518,12 @@ The [screening efficiency implementation](glimmerfable-screening-efficiency-v1.m
 
 ![Figure R109. Development quality-score reuse after mandatory per-fixture recovery.](figures/glimmerfable-development-score-cache.svg)
 
+### Completed pool screening and exact cache replay (Figure R110)
+
+All four checks passed for each of #232 and #233. The factorial audit artifact 18276567846 independently confirms the published report digest, 64 qualified proposal opportunities, thirteen genome files including reference and nine reference retentions. The original screening artifact 18277840157 (verified archive SHA-256 7a353e93c4118c20cd1554b04ca5f82faed424fc1c31d9d493755e87acf7e95f) records 32 passing development screens, eight logical full-gate submissions corresponding to five distinct submissions, and four screened nonreference choices versus three random nonreference choices. However, screened-minus-random target deltas are −0.000896/+0.000406 for absurdity and −0.000568/−0.000057 for diligence at 256/264 bits. All four semantic-distinctiveness deltas are negative; this small descriptive experiment does not establish human-quality gains or superiority. The [exact cache replay verifier](glimmerfable-screening-replay-v1.md) now pins actual SHA-256 digests for all nine scientific files from the successful pre-cache run, permitting only the additional development diagnostics file. It checks report/lock binding, complete recovery-pair counts, quality-cache accounting and retained finalist identities; original source-derived development compiles are 34 per seed, expected new compiles 17, with 272 recovery pairs unchanged. Native cached results remain queued, so actual cache hits, byte equivalence and new regression execution are unverified. No new search policy, frozen codec change or model promotion.
+
+![Figure R110. Observed screened-minus-random target proxy deltas for both objectives and payload widths.](figures/glimmerfable-screening-target-deltas.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
