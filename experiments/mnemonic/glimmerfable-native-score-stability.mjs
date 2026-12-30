@@ -24,7 +24,8 @@ export function fitModels(dataset){
    trainGroups:[...new Set(f.train.map(r=>r.group))].sort(),heldGroups:f.held};
  });
 }
-export function replayStories(directory,report,models){
+export function replayStories(directory,report,models,{observeOriginal=null}={}){
+ assert.ok(observeOriginal===null||typeof observeOriginal==='function');
  const result=[];
  assert.equal(report.schema,DOMAIN);
  assert.equal(report.source.labelsSha256,LABEL_SHA);
@@ -60,14 +61,18 @@ export function replayStories(directory,report,models){
       assert.deepEqual(codec.run('decode',[enc.value]).value,{tag:'some',value:x});
       assert.equal(enc.value.trim().split(/\s+/).length,width===32?23:24);
       const storySha256=hash(enc.value);assert.equal(storySha256,old[index].storySha256);
+      let originalQuality;
       const scores=Object.fromEntries(models.map(m=>{
        const q=scoreStory(m.model,enc.value);
+       if(m.id==='original')originalQuality=q;
        const heads=Object.fromEntries(HEADS.map(k=>[k,q[k]]));
        assert.ok(Object.values(heads).every(v=>Number.isFinite(v)&&v>=0&&v<=1));
        return [m.id,heads];
       }));
       for(const k of HEADS)assert.ok(close(scores.original[k],old[index].scores[k]),'Frozen story score replay mismatch');
-      result.push({seed:run.seed,id,panel,width,index,storySha256,scores});
+      const row={seed:run.seed,id,panel,width,index,storySha256,scores};
+      if(observeOriginal)observeOriginal({...row,quality:originalQuality});
+      result.push(row);
      }
     }
    }

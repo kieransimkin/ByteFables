@@ -1556,6 +1556,12 @@ The #238 coherence correction remained queued; the preceding grouped and word-or
 
 ![Figure R114. Fixed native story replay under the original and thirteen training-group omission fits.](figures/glimmerfable-native-score-stability.svg)
 
+### Native story score decomposition (Figure R115)
+
+The [arithmetic decomposition diagnostic](glimmerfable-story-score-decomposition-v1.md) reuses the same 224 fixed assessed story observations and original illustrative scorer. The coherence correction and training-subset stability runs remained queued at inspection. The existing story head is a product R F of the mean learned sentence-head prediction R and explicit repetition/fragment factor F. For a matched screened and random pair the exact difference equals (R_s − R_r)(F_s + F_r)/2 + (F_s − F_r)(R_s + R_r)/2. These two contributions average the two possible change orders and reverse sign when the endpoints are swapped; they are not causal estimates. Reuse the pinned native replay with unchanged encoding, decoding, word caps, hashes and original score checks, retaining raw scores and penalty components through an optional diagnostic observer. Report all 128 matched story contrasts, 16 panel/width comparisons and four goal/width summaries with contribution sums, raw-to-final sign changes and per-width penalty incidence. Verify all final differences against the original ledger. No new fitness rule, model, qualification or human-memory outcome. Three regression tests and dedicated CI are committed; new execution and figure rendering remain pending.
+
+![Figure R115. Exact arithmetic decomposition of paired differences in the existing multiplicative story score.](figures/glimmerfable-story-score-decomposition.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
