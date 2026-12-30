@@ -7,3 +7,7 @@ Use two globally common fresh panels of 32 synthetic payloads per width each, di
 ![Full-pool design](figures/glimmerfable-coordinated-full-pool-design.svg)
 
 Source pinned to run 52638972593 and its independently downloaded report digest. All 64 proposals qualified, including 26 unselected. Follow-on CI runs the independent source audit before assessment; outcomes pending.
+
+## Independent transfer evidence gate
+
+Bind both report digests and the included source audit receipt, verify every source lock digest, exact candidate order and deduplicated slot coverage, selected labels, development means, regenerated panel receipts and disjointness from source pilot fixtures. Independently recompute the recorded fresh observations' integrity, width means, counts and all six strength/subset summaries, including pooled and within-pool Pearson correlations. Check that identical genomes on globally common panels have identical observations. Preserve empty and constant strata as null. This gate checks recorded evidence and receipt binding, not source structural replay, scoring, encoding or historical fixture enumeration. No inference or change to the original experiment.
