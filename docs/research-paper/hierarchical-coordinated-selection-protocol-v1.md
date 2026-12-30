@@ -9,3 +9,7 @@ Primary contrasts native-edge versus random and native-batch versus random, both
 ![Hierarchical selection design](figures/glimmerfable-hierarchical-selection-design.svg)
 
 Results pending.
+
+## Independent evidence gate
+
+Before publication require a separately obtained aggregate digest. Independently regenerate all seeded edge draws using the fixed unsigned 32-bit generator and rejection rule, and check every one of the 64 locked edge/strength cells and 128 proposal slots. Reconstruct reciprocal swaps, verify exact exposure for both widths and match the 256-swap planning ledger; 64-swap pairs need not belong to the separate 64-swap top eight. Verify recorded qualification, file/lock digests, fresh fixture identities, panel reference hashes, distance lattice and shared-hit consistency. Replay all nine policies and ten paired contrasts, including complete-cell requirements, tie order, missing anchors and retention, and check identical-genome observations within a seed. Report distinct assessed seed/genome identities separately from repeated policy observations. No word-batch RNG, scorer, encoder or finite corruption-test replay claimed. Audit does not alter original policy or assessment.

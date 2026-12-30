@@ -1200,6 +1200,8 @@ The [protocol](hierarchical-coordinated-selection-protocol-v1.md) separates edge
 
 ![Figure R71. Hierarchical selection design (schematic).](figures/glimmerfable-hierarchical-selection-design.svg)
 
+The independent hierarchy evidence gate additionally regenerates the seeded edge draws, reconstructs every reciprocal candidate, verifies exact matched cell exposure and recorded qualification, and replays all nine policies and ten paired contrasts from digest-pinned locks and observations. It checks structure and recorded arithmetic rather than word-batch generation, native encoding or semantic-scoring replay. Results pending.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
