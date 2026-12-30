@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img" aria-label="Review packet flow from synthetic frames to full rendering review and conditional source admission">
+<rect width="900" height="350" fill="#fff"/>
+<g font-family="sans-serif" fill="#172b3a">
+<text x="28" y="32" font-size="22" font-weight="bold">Typed rewrite review pilot — planned gate</text>
+<text x="28" y="57" font-size="13">12 synthetic frames · 114 legal renderings (design counts, not review results)</text>
+<g fill="#e8f1f4" stroke="#36546b" stroke-width="1.5">
+<rect x="28" y="86" width="196" height="108" rx="7"/>
+<rect x="252" y="86" width="196" height="108" rx="7"/>
+<rect x="476" y="86" width="196" height="108" rx="7"/>
+<rect x="700" y="86" width="172" height="108" rx="7" fill="#fff"/>
+<rect x="476" y="235" width="196" height="64" rx="7" fill="#f4e9e3"/>
+</g>
+<g font-size="15" font-weight="bold">
+<text x="42" y="111">1. Typed frame</text><text x="266" y="111">2. Complete packet</text><text x="490" y="111">3. Independent review</text><text x="714" y="111">4. Source binding</text><text x="490" y="259">Retain / block</text>
+</g>
+<g font-size="12">
+<text x="42" y="135">Actor, action, object</text><text x="42" y="153">Quantity, time, condition</text><text x="42" y="171">Modal / negation</text>
+<text x="266" y="135">All legal plans and text</text><text x="266" y="153">Exact digest commitments</text><text x="266" y="171">Blank decision ledger</text>
+<text x="490" y="135">Accept / reject / uncertain</text><text x="490" y="153">Rationale for every plan</text><text x="490" y="171">External evidence verifier</text>
+<text x="714" y="135">All accepted + verified</text><text x="714" y="153">ReviewedRewriteSource</text><text x="714" y="171">No runtime admission</text>
+<text x="490" y="280">Any unresolved or failed item</text>
+</g>
+<g stroke="#36546b" fill="none" stroke-width="2"><path d="M224 140H248m-8 -5 8 5-8 5M448 140H472m-8 -5 8 5-8 5M672 140H696m-8 -5 8 5-8 5M574 194V231m-5 -8 5 8 5-8"/></g>
+<text x="28" y="329" font-size="13">Source: planned protocol; no completed semantic reviews or inference observations.</text>
+</g></svg>
