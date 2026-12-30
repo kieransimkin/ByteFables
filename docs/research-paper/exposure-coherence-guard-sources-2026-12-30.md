@@ -7,3 +7,7 @@ Internal evidence b510ef97a68527448da999f62e145a508ee0194a: PR #197 merged, all 
 ### Completed guard pilot and publication (2026-12-30)
 
 At 0c187087f541ec3c346cca7dc7b2c9a8a1206287, #198 merged, all six checks and run 52664209757 passed. Downloaded artifact 18203424620; verified archive SHA-256 9741eedfda5f7144d808678ffd5455b713a63f0147e7e5c2d2bb71a4ac3dfe1a and report SHA-256 fdf3c7eaca13215d21cb50a31082197b5d0d0a7566d08a9efdffb9b4cc5f24cd, all 48 member digests, eight row/lock bindings, 1,664 regenerated fixture identities, every policy choice and logical budget, 2,048 development and 4,096 assessment arm observations and recorded width means, joint success and 20 paired contrast summaries in local Python. Complete summary copied from successful aggregate job 162981280031 and bound to independently obtained report digest. Structural reconstruction and independent publication audit pending. No new literature for publication-only work. Figure R76 generated as reproducible vector; rendering not independently inspected. No promotion.
+
+### Import failure correction
+
+At fdcb0a4f10b821c157710a31670a709d37a770c9, PR #199 merged; five checks passed. Publication audit run 52665530313 failed at Python import, before artifact verification, due to the missing `contrasts=` keyword. Fixed syntax and added compile gate. Locally confirmed original archive/report and 48 member hashes. Corrected full structural audit pending; diagnostic depends on its successful completion. No changes to prior statistics or selection.
