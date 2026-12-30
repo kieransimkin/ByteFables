@@ -1,0 +1,355 @@
+{
+  "schema": "BFL-exposure-coherence-publication/1",
+  "source": {
+    "runId": 52664209757,
+    "artifactId": 18203424620,
+    "archiveSha256": "9741eedfda5f7144d808678ffd5455b713a63f0147e7e5c2d2bb71a4ac3dfe1a",
+    "reportSha256": "fdf3c7eaca13215d21cb50a31082197b5d0d0a7566d08a9efdffb9b4cc5f24cd"
+  },
+  "counts": {
+    "seeds": 8,
+    "poolSlots": 32,
+    "qualified": 32,
+    "rejected": 0,
+    "opportunities": 32,
+    "evaluated": 32,
+    "retained": 8,
+    "missing": 0,
+    "developmentObservations": 2048,
+    "assessmentArmObservations": 4096,
+    "distinctQualifiedGenomes": 32,
+    "distinctAssessedSeedGenomes": 16
+  },
+  "fixtureCount": 1664,
+  "memberCount": 48,
+  "summary": {
+    "seeds": 8,
+    "byArm": {
+      "exposure": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 0,
+        "bothNativePositive": 8,
+        "bothCoherenceNonnegative": 2,
+        "bothObjectives": 2,
+        "budget": {
+          "proposalSlots": 32,
+          "qualified": 32,
+          "decisionCoherenceScores": 0,
+          "decisionSemanticScores": 0
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.00414491450752969,
+            "sharedDelta": 0.0048908071511943214,
+            "coherenceDelta": 0.0007226942182775693,
+            "nativeDistance": 0.17858355978260881,
+            "sharedDistance": 0.010784646739130432,
+            "sharedHit": 0.21875,
+            "fullRankExposure": 0.21031476723998851,
+            "mutatedNativeDelta": 0.00414491450752969,
+            "mutatedCoherenceDelta": 0.0007226942182775693
+          },
+          "33": {
+            "nativeDelta": 0.004293885505775752,
+            "sharedDelta": 0.00525114925852148,
+            "coherenceDelta": -0.000989218317194186,
+            "nativeDistance": 0.132568359375,
+            "sharedDistance": 0.010335286458333332,
+            "sharedHit": 0.220703125,
+            "fullRankExposure": 0.24673552319909822,
+            "mutatedNativeDelta": 0.004293885505775752,
+            "mutatedCoherenceDelta": -0.000989218317194186
+          }
+        }
+      },
+      "anchor-retain": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 4,
+        "bothNativePositive": 4,
+        "bothCoherenceNonnegative": 6,
+        "bothObjectives": 2,
+        "budget": {
+          "proposalSlots": 32,
+          "qualified": 32,
+          "decisionCoherenceScores": 512,
+          "decisionSemanticScores": 0
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.0022718739952803063,
+            "sharedDelta": 0.0025959626430379617,
+            "coherenceDelta": 0.0007991588551039704,
+            "nativeDistance": 0.08882472826086962,
+            "sharedDistance": 0.005264945652173911,
+            "sharedHit": 0.109375,
+            "fullRankExposure": 0.10515738361999426,
+            "mutatedNativeDelta": 0.004543747990560613,
+            "mutatedCoherenceDelta": 0.0015983177102079408
+          },
+          "33": {
+            "nativeDelta": 0.0021418291973122508,
+            "sharedDelta": 0.002317479973291656,
+            "coherenceDelta": -0.0003925613631659019,
+            "nativeDistance": 0.06640625000000001,
+            "sharedDistance": 0.005289713541666666,
+            "sharedHit": 0.109375,
+            "fullRankExposure": 0.12336776159954911,
+            "mutatedNativeDelta": 0.0042836583946245016,
+            "mutatedCoherenceDelta": -0.0007851227263318038
+          }
+        }
+      },
+      "first-feasible": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 2,
+        "bothNativePositive": 6,
+        "bothCoherenceNonnegative": 4,
+        "bothObjectives": 2,
+        "budget": {
+          "proposalSlots": 32,
+          "qualified": 32,
+          "decisionCoherenceScores": 1152,
+          "decisionSemanticScores": 0
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.003460376473998301,
+            "sharedDelta": 0.0044768903256553055,
+            "coherenceDelta": 0.00029058178310051525,
+            "nativeDistance": 0.13340692934782616,
+            "sharedDistance": 0.008322010869565214,
+            "sharedHit": 0.16796875,
+            "fullRankExposure": 0.15773607542999138,
+            "mutatedNativeDelta": 0.0046138352986644015,
+            "mutatedCoherenceDelta": 0.00038744237746735365
+          },
+          "33": {
+            "nativeDelta": 0.0036725122461607838,
+            "sharedDelta": 0.0036907972335308886,
+            "coherenceDelta": -0.0001531098266821982,
+            "nativeDistance": 0.099609375,
+            "sharedDistance": 0.007975260416666664,
+            "sharedHit": 0.169921875,
+            "fullRankExposure": 0.18505164239932367,
+            "mutatedNativeDelta": 0.004896682994881045,
+            "mutatedCoherenceDelta": -0.00020414643557626426
+          }
+        }
+      },
+      "best-feasible": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 2,
+        "bothNativePositive": 6,
+        "bothCoherenceNonnegative": 3,
+        "bothObjectives": 1,
+        "budget": {
+          "proposalSlots": 32,
+          "qualified": 32,
+          "decisionCoherenceScores": 2048,
+          "decisionSemanticScores": 0
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.00341777868975162,
+            "sharedDelta": 0.004245961475469722,
+            "coherenceDelta": -0.00022647217013300634,
+            "nativeDistance": 0.13281250000000008,
+            "sharedDistance": 0.008067255434782606,
+            "sharedHit": 0.166015625,
+            "fullRankExposure": 0.15773607542999138,
+            "mutatedNativeDelta": 0.00455703825300216,
+            "mutatedCoherenceDelta": -0.00030196289351067514
+          },
+          "33": {
+            "nativeDelta": 0.004496068301599494,
+            "sharedDelta": 0.004106718150815023,
+            "coherenceDelta": -0.00014901461807766548,
+            "nativeDistance": 0.09977213541666667,
+            "sharedDistance": 0.008300781249999998,
+            "sharedHit": 0.185546875,
+            "fullRankExposure": 0.18505164239932367,
+            "mutatedNativeDelta": 0.005994757735465993,
+            "mutatedCoherenceDelta": -0.0001986861574368873
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "anchor-retain-minus-exposure": {
+        "32": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": -0.0018730405122493834,
+            "wins": 0,
+            "ties": 4,
+            "losses": 4
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": 0.00007646463682640112,
+            "wins": 2,
+            "ties": 4,
+            "losses": 2
+          }
+        },
+        "33": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": -0.0021520563084635007,
+            "wins": 0,
+            "ties": 4,
+            "losses": 4
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": 0.0005966569540282842,
+            "wins": 4,
+            "ties": 4,
+            "losses": 0
+          }
+        }
+      },
+      "first-feasible-minus-exposure": {
+        "32": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": -0.0006845380335313885,
+            "wins": 2,
+            "ties": 4,
+            "losses": 2
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": -0.000432112435177054,
+            "wins": 2,
+            "ties": 4,
+            "losses": 2
+          }
+        },
+        "33": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": -0.0006213732596149679,
+            "wins": 1,
+            "ties": 4,
+            "losses": 3
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": 0.0008361084905119879,
+            "wins": 4,
+            "ties": 4,
+            "losses": 0
+          }
+        }
+      },
+      "best-feasible-minus-exposure": {
+        "32": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": -0.0007271358177780695,
+            "wins": 3,
+            "ties": 2,
+            "losses": 3
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": -0.0009491663884105756,
+            "wins": 2,
+            "ties": 2,
+            "losses": 4
+          }
+        },
+        "33": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": 0.0002021827958237425,
+            "wins": 3,
+            "ties": 2,
+            "losses": 3
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": 0.0008402036991165206,
+            "wins": 5,
+            "ties": 2,
+            "losses": 1
+          }
+        }
+      },
+      "first-feasible-minus-anchor-retain": {
+        "32": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": 0.0011885024787179949,
+            "wins": 2,
+            "ties": 6,
+            "losses": 0
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": -0.0005085770720034551,
+            "wins": 0,
+            "ties": 6,
+            "losses": 2
+          }
+        },
+        "33": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": 0.001530683048848533,
+            "wins": 2,
+            "ties": 6,
+            "losses": 0
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": 0.00023945153648370372,
+            "wins": 2,
+            "ties": 6,
+            "losses": 0
+          }
+        }
+      },
+      "best-feasible-minus-first-feasible": {
+        "32": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": -0.0000425977842466809,
+            "wins": 1,
+            "ties": 6,
+            "losses": 1
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": -0.0005170539532335216,
+            "wins": 0,
+            "ties": 6,
+            "losses": 2
+          }
+        },
+        "33": {
+          "nativeDelta": {
+            "n": 8,
+            "meanDelta": 0.0008235560554387103,
+            "wins": 2,
+            "ties": 6,
+            "losses": 0
+          },
+          "coherenceDelta": {
+            "n": 8,
+            "meanDelta": 0.000004095208604532703,
+            "wins": 1,
+            "ties": 6,
+            "losses": 1
+          }
+        }
+      }
+    }
+  },
+  "limitations": "Fixed synthetic pilot, one edge pair. Development coherence floor does not guarantee held-out coherence. No human-memory, runtime or promotion claim. Independent structural publication gate pending."
+}
