@@ -4,6 +4,7 @@ on:
     paths:
       - 'experiments/mnemonic/potbot-typed-review-packets.py'
       - 'experiments/mnemonic/audit-potbot-typed-review-export.py'
+      - 'experiments/mnemonic/import-potbot-typed-review-worksheet.py'
       - 'tests/potbot-integration/**'
       - '.github/workflows/mnemonic-potbot-review-packets.yml'
   workflow_dispatch:
@@ -41,6 +42,13 @@ jobs:
           python -m unittest discover -s tests/potbot-integration -p 'test_typed_review_export_audit.py' -v
           python experiments/mnemonic/audit-potbot-typed-review-export.py typed-review-packets.json --worksheet typed-review-worksheet.csv > typed-review-audit.json
           cat typed-review-audit.json
+      - name: Check worksheet import and blank roundtrip
+        env:
+          BFL_TYPED_REVIEW_EXPORT: typed-review-packets.json
+        run: |
+          python -m unittest discover -s tests/potbot-integration -p 'test_typed_review_worksheet_import.py' -v
+          python experiments/mnemonic/import-potbot-typed-review-worksheet.py typed-review-packets.json typed-review-worksheet.csv > typed-review-import.json
+          python -c 'import json; d=json.load(open("typed-review-import.json")); assert d["counts"]["pending"] == 114 and d["admittedSources"] == 0 and d["candidateFamilies"] == []'
       - uses: actions/upload-artifact@v4
         with:
           name: unreviewed-typed-rewrite-packets
@@ -48,4 +56,5 @@ jobs:
             typed-review-packets.json
             typed-review-audit.json
             typed-review-worksheet.csv
+            typed-review-import.json
           if-no-files-found: error
