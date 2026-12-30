@@ -1,0 +1,23 @@
+# Normalized open-vocabulary character backoff — 30 December 2026
+
+## Completed signature experiment
+
+The [pinned workflow 52806706978](https://github.com/kieransimkin/ByteFables/actions/runs/52806706978) for PR #221 completed successfully. Downloaded artifact 18264092057; verified ZIP SHA-256 3ef7bae44c90422386a3990c15112575845f4c7840ab0eb2ab79758ebdb04cf1 and rare-token-signature-report.json SHA-256 f0b3164f74d86ac9471379f5261fa88e00d5aff524226600bc5acadb85a951cc. The export commitment is 88725721657d05383aafd8f56b02a8028f96542f4cc2ee8aa1f6a78c4b42e285.
+
+| Held-out book | Coarse baseline PPL | Coarse signature PPL | Lifted fine baseline PPL | Fine signature PPL | Rare-class prior CE (nats) | Contextual class CE (nats) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dickens | 177.86 | 178.40 | 223.92 | 222.72 | 1.54395 | 1.48782 |
+| Doyle | 146.58 | 147.69 | 179.84 | 180.33 | 1.60245 | 1.56466 |
+| Wells | 166.49 | 167.96 | 217.55 | 219.30 | 1.62597 | 1.62125 |
+
+Compare only within matching alphabets. Contextual class prediction improves on all three books but the complete coarse forecasts worsen; complete fine forecasts improve only on Dickens. All four selectors pass all 12 families; baseline coarse and signature fine share 32/36 selected family-specific outputs. Rare occurrences remain 179–180 across 36 selected renderings per arm. These are predictive/structural measurements on reused books, not human quality evidence.
+
+## New control: explicit spelling probabilities
+
+Word-character open-lexicon backoff with renormalization outside a fixed lexicon is established prior art [106]. Morphologically informed neural hybrids are another approach [107]. This is a simple count-based comparator, not a replication of either system. The same absolute-discount word bigram, threshold >=2 known lexicon and original normalized alphanumeric word tokenization are retained. Fit three character n-gram spelling models (orders 1,2,3) solely to the distinct singleton training types. The first character has its own add-one distribution over 36 letters/digits (no empty word); subsequent characters and end-of-word use add-one unigram smoothing with fixed recursive interpolation of pseudo-count 5. Character histories reset at each word. End-of-word is available after every nonempty prefix with positive probability bounded away from zero for the finite set of n-gram contexts, so the raw spelling process terminates almost surely.
+
+Let V be the finite known-word set, p_s(w) the normalized nonempty spelling distribution, and Z = 1 - sum_{v in V} p_s(v). For a known word or EOS use the original word-model probability. For a word outside V use p_word(UNK | coarse history) * p_s(w)/Z. The spelling component assigns zero mass to V by construction. All mass previously allocated to UNK is now distributed over actual normalized spellings, without adding an additional route to known words. Raw spelling logs and normalization use Python double precision; reject invalid words or mass outside [0,1). The previous word history still collapses rare words to UNK, so rare spelling does not influence following word predictions. This is not a semantic model, POS tagger, or full Unicode generator.
+
+Compare only the three spelling orders on the same *actual normalized word* alphabet, same word/EOS denominators, same coarse word probability and same training lexicon. Report total word cross entropy/perplexity and conditional rare-spelling cost per rare occurrence and per character (includes end-of-word and first-character cost; not pure character-stream perplexity). Coarse perplexity is reported separately for audit; comparing it numerically with open-vocabulary perplexity would be misleading because the events differ. No parameter tuning. All evaluation books have been observed before, so this is exploratory, not a fresh holdout. Exact duplicate and pilot exclusions remain unchanged. Rank feasible triples using style passes then mean word log probability, tie breaking by original plan index; retain a separate coarse baseline and all three spelling arms. No change to blinded comparison design, frozen codecs or human research approval.
+
+Four regression tests cover probability normalization, positive termination probability, exclusion and renormalization, distinct unseen spellings, additive score decomposition and missing rare tokens. CI runs the full experiment and retains aggregate scores and synthetic plan commitments only, no raw texts or learned count tables. No new scores are claimed before CI. Figure R97 is a method diagram, not empirical data. See the [dated source register](potbot-open-vocabulary-character-sources-2026-12-30.md).
