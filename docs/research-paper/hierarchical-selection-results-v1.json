@@ -1,0 +1,464 @@
+{
+  "schema": "BFL-hierarchical-selection-publication/1",
+  "source": {
+    "runId": 52647053855,
+    "artifactId": 18198307338,
+    "archiveSha256": "b1e94f7f1e6d8e6616ab89d3dcde6696df1da1e032e0ad7b71e0c582630cf5ae",
+    "reportSha256": "67435e09ba0b107635d3448157d6e54308ab196429142a9141adb6c1c52a326a"
+  },
+  "counts": {
+    "seeds": 8,
+    "cells": 64,
+    "poolSlots": 128,
+    "qualified": 128,
+    "rejected": 0,
+    "opportunities": 72,
+    "evaluated": 72,
+    "missing": 0,
+    "retained": 1,
+    "developmentObservations": 8192,
+    "assessmentArmObservations": 9216,
+    "distinctQualifiedGenomes": 128,
+    "distinctAssessedSeedGenomes": 32
+  },
+  "fixtureCount": 1664,
+  "memberCount": 144,
+  "summary": {
+    "seeds": 8,
+    "byArm": {
+      "random": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 0,
+        "bothWidthsPositive": 6,
+        "strengthCounts": {
+          "64": 0,
+          "256": 8
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.0027051488743166053,
+            "sharedDelta": 0.001393956319019333,
+            "coherenceDelta": 0.0010844958013391248,
+            "nativeDistance": 0.1726392663043479,
+            "sharedDistance": 0.003481657608695651,
+            "sharedHit": 0.078125,
+            "fullRankExposure": 0.08719475485294775
+          },
+          "33": {
+            "nativeDelta": 0.0025126204678353175,
+            "sharedDelta": 0.001648436908139441,
+            "coherenceDelta": 0.0004763966614290036,
+            "nativeDistance": 0.12841796875,
+            "sharedDistance": 0.004069010416666667,
+            "sharedHit": 0.08984375,
+            "fullRankExposure": 0.10302797052119878
+          }
+        }
+      },
+      "exposure": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 0,
+        "bothWidthsPositive": 7,
+        "strengthCounts": {
+          "64": 0,
+          "256": 8
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.0036271501641478637,
+            "sharedDelta": 0.003420654607589515,
+            "coherenceDelta": 0.0007656015807405334,
+            "nativeDistance": 0.17713994565217397,
+            "sharedDistance": 0.008916440217391304,
+            "sharedHit": 0.1875,
+            "fullRankExposure": 0.1697983167307323
+          },
+          "33": {
+            "nativeDelta": 0.0037018148059634478,
+            "sharedDelta": 0.0031564257751701204,
+            "coherenceDelta": 0.0003956470208749561,
+            "nativeDistance": 0.131591796875,
+            "sharedDistance": 0.007975260416666666,
+            "sharedHit": 0.17578125,
+            "fullRankExposure": 0.19945527899449733
+          }
+        }
+      },
+      "native-edge": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 0,
+        "bothWidthsPositive": 6,
+        "strengthCounts": {
+          "64": 0,
+          "256": 8
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.003758810512089923,
+            "sharedDelta": 0.003103810092100421,
+            "coherenceDelta": 0.0009957265880021875,
+            "nativeDistance": 0.17646059782608706,
+            "sharedDistance": 0.007897418478260868,
+            "sharedHit": 0.171875,
+            "fullRankExposure": 0.1485739709839911
+          },
+          "33": {
+            "nativeDelta": 0.0025392615303995625,
+            "sharedDelta": 0.0026612232686043127,
+            "coherenceDelta": 0.0006414423764308419,
+            "nativeDistance": 0.13069661458333334,
+            "sharedDistance": 0.006917317708333333,
+            "sharedHit": 0.15625,
+            "fullRankExposure": 0.174666800351206
+          }
+        }
+      },
+      "native-batch": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 0,
+        "bothWidthsPositive": 5,
+        "strengthCounts": {
+          "64": 0,
+          "256": 8
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.002772357371589023,
+            "sharedDelta": 0.001205018075316902,
+            "coherenceDelta": 0.00036839697525396396,
+            "nativeDistance": 0.1717900815217392,
+            "sharedDistance": 0.00382133152173913,
+            "sharedHit": 0.080078125,
+            "fullRankExposure": 0.08719475485294775
+          },
+          "33": {
+            "nativeDelta": 0.0033338328589360717,
+            "sharedDelta": 0.0015304571976738294,
+            "coherenceDelta": 0.0003378141717451169,
+            "nativeDistance": 0.12792968750000003,
+            "sharedDistance": 0.003743489583333333,
+            "sharedHit": 0.0859375,
+            "fullRankExposure": 0.10302797052119878
+          }
+        }
+      },
+      "native-edge-batch": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 0,
+        "bothWidthsPositive": 4,
+        "strengthCounts": {
+          "64": 0,
+          "256": 8
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.003560175289228533,
+            "sharedDelta": 0.002865375585097346,
+            "coherenceDelta": -0.00020510528340224863,
+            "nativeDistance": 0.1749320652173914,
+            "sharedDistance": 0.006878396739130434,
+            "sharedHit": 0.14453125,
+            "fullRankExposure": 0.1485739709839911
+          },
+          "33": {
+            "nativeDelta": 0.0038813706467781804,
+            "sharedDelta": 0.0026718629722847433,
+            "coherenceDelta": 0.0007600341477842691,
+            "nativeDistance": 0.130859375,
+            "sharedDistance": 0.007242838541666666,
+            "sharedHit": 0.162109375,
+            "fullRankExposure": 0.174666800351206
+          }
+        }
+      },
+      "native-strength": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 0,
+        "bothWidthsPositive": 7,
+        "strengthCounts": {
+          "64": 3,
+          "256": 5
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.002514888472563251,
+            "sharedDelta": 0.0013187367216476792,
+            "coherenceDelta": 0.0007555214884346427,
+            "nativeDistance": 0.1727241847826088,
+            "sharedDistance": 0.003311820652173912,
+            "sharedHit": 0.076171875,
+            "fullRankExposure": 0.07427855383644122
+          },
+          "33": {
+            "nativeDelta": 0.0025617702390746,
+            "sharedDelta": 0.0015907771164688537,
+            "coherenceDelta": 0.0004618011021242049,
+            "nativeDistance": 0.1279296875,
+            "sharedDistance": 0.0038248697916666665,
+            "sharedHit": 0.083984375,
+            "fullRankExposure": 0.08761986314507555
+          }
+        }
+      },
+      "native-hierarchy": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 0,
+        "bothWidthsPositive": 4,
+        "strengthCounts": {
+          "64": 1,
+          "256": 7
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.0040570914097286135,
+            "sharedDelta": 0.0028945548598062966,
+            "coherenceDelta": -0.00027083124792371825,
+            "nativeDistance": 0.17476222826086968,
+            "sharedDistance": 0.006793478260869564,
+            "sharedHit": 0.142578125,
+            "fullRankExposure": 0.14443402196895788
+          },
+          "33": {
+            "nativeDelta": 0.0035907544457257734,
+            "sharedDelta": 0.0026702203931995867,
+            "coherenceDelta": 0.0007308326116104071,
+            "nativeDistance": 0.130615234375,
+            "sharedDistance": 0.006835937499999999,
+            "sharedHit": 0.15234375,
+            "fullRankExposure": 0.16972699610560532
+          }
+        }
+      },
+      "shared-hierarchy": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 0,
+        "bothWidthsPositive": 5,
+        "strengthCounts": {
+          "64": 0,
+          "256": 8
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.0037290076408526456,
+            "sharedDelta": 0.0030623073597181925,
+            "coherenceDelta": 0.0003855188554688677,
+            "nativeDistance": 0.17671535326086965,
+            "sharedDistance": 0.007812499999999998,
+            "sharedHit": 0.16015625,
+            "fullRankExposure": 0.16884116672956737
+          },
+          "33": {
+            "nativeDelta": 0.002862792460081209,
+            "sharedDelta": 0.003378171361211583,
+            "coherenceDelta": 0.00021512385027322336,
+            "nativeDistance": 0.13216145833333334,
+            "sharedDistance": 0.008951822916666666,
+            "sharedHit": 0.197265625,
+            "fullRankExposure": 0.1983175695239193
+          }
+        }
+      },
+      "native-retain": {
+        "evaluated": 8,
+        "missing": 0,
+        "retained": 1,
+        "bothWidthsPositive": 4,
+        "strengthCounts": {
+          "64": 0,
+          "256": 7
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.003570323979826693,
+            "sharedDelta": 0.0028637225722317476,
+            "coherenceDelta": -0.00037294454569665415,
+            "nativeDistance": 0.15361752717391314,
+            "sharedDistance": 0.006708559782608694,
+            "sharedHit": 0.140625,
+            "fullRankExposure": 0.14302142533420312
+          },
+          "33": {
+            "nativeDelta": 0.0038274166076542114,
+            "sharedDelta": 0.0026574725242825645,
+            "coherenceDelta": 0.0006236117981088187,
+            "nativeDistance": 0.114990234375,
+            "sharedDistance": 0.006835937499999999,
+            "sharedHit": 0.15234375,
+            "fullRankExposure": 0.16803383678890818
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "exposure-minus-random": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0009220012898312586,
+          "wins": 3,
+          "ties": 2,
+          "losses": 3
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0011891943381281299,
+          "wins": 5,
+          "ties": 2,
+          "losses": 1
+        }
+      },
+      "native-edge-minus-random": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0010536616377733177,
+          "wins": 4,
+          "ties": 2,
+          "losses": 2
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.00002664106256424479,
+          "wins": 3,
+          "ties": 2,
+          "losses": 3
+        }
+      },
+      "native-batch-minus-random": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.00006720849727241782,
+          "wins": 2,
+          "ties": 3,
+          "losses": 3
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.000821212391100754,
+          "wins": 3,
+          "ties": 3,
+          "losses": 2
+        }
+      },
+      "native-edge-batch-minus-native-edge": {
+        "32": {
+          "n": 8,
+          "meanDelta": -0.00019863522286139016,
+          "wins": 3,
+          "ties": 3,
+          "losses": 2
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0013421091163786179,
+          "wins": 3,
+          "ties": 3,
+          "losses": 2
+        }
+      },
+      "native-edge-batch-minus-native-batch": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0007878179176395096,
+          "wins": 4,
+          "ties": 2,
+          "losses": 2
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0005475377878421088,
+          "wins": 2,
+          "ties": 2,
+          "losses": 4
+        }
+      },
+      "native-strength-minus-random": {
+        "32": {
+          "n": 8,
+          "meanDelta": -0.0001902604017533542,
+          "wins": 1,
+          "ties": 5,
+          "losses": 2
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.000049149771239282304,
+          "wins": 2,
+          "ties": 5,
+          "losses": 1
+        }
+      },
+      "native-hierarchy-minus-native-edge-batch": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0004969161205000807,
+          "wins": 1,
+          "ties": 7,
+          "losses": 0
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": -0.0002906162010524067,
+          "wins": 0,
+          "ties": 7,
+          "losses": 1
+        }
+      },
+      "native-hierarchy-minus-shared-hierarchy": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.00032808376887596773,
+          "wins": 4,
+          "ties": 2,
+          "losses": 2
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0007279619856445644,
+          "wins": 4,
+          "ties": 2,
+          "losses": 2
+        }
+      },
+      "native-hierarchy-minus-random": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0013519425354120082,
+          "wins": 5,
+          "ties": 0,
+          "losses": 3
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.001078133977890456,
+          "wins": 4,
+          "ties": 0,
+          "losses": 4
+        }
+      },
+      "native-retain-minus-native-hierarchy": {
+        "32": {
+          "n": 8,
+          "meanDelta": -0.00048676742990192085,
+          "wins": 0,
+          "ties": 7,
+          "losses": 1
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0002366621619284379,
+          "wins": 1,
+          "ties": 7,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "limitations": "Fixed synthetic pilot, exposure varies across cells; descriptive comparisons of policies, not causal edge effects or human memorability. Full structural publication audit pending."
+}

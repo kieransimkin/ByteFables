@@ -2,6 +2,8 @@ name: GlimmerFable hierarchical selection independent audit
 on:
   pull_request:
     paths:
+      - 'docs/research-paper/hierarchical-selection-results-v1.json'
+      - 'experiments/mnemonic/verify-hierarchical-selection-publication.py'
       - 'experiments/mnemonic/audit-hierarchical-selection.py'
       - 'experiments/mnemonic/audit-coordinated-story-selection.py'
       - 'experiments/mnemonic/audit-coordinated-exchange.py'
@@ -12,9 +14,11 @@ on:
       source_run_id:
         description: Completed hierarchical selection run
         required: true
+        default: '52647053855'
       report_sha256:
         description: Independently obtained report SHA-256
         required: true
+        default: '67435e09ba0b107635d3448157d6e54308ab196429142a9141adb6c1c52a326a'
 permissions:
   contents: read
   actions: read
@@ -28,7 +32,6 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_hierarchical_selection_audit.py
   audit:
-    if: github.event_name == 'workflow_dispatch'
     needs: tests
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -46,13 +49,15 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-hierarchical-coordinated-selection
-          run-id: '${{ inputs.source_run_id }}'
+          run-id: '${{ inputs.source_run_id || 52647053855 }}'
           github-token: '${{ github.token }}'
           path: assessment
       - name: Audit hierarchical selection
         env:
-          REPORT_SHA: '${{ inputs.report_sha256 }}'
+          REPORT_SHA: "${{ inputs.report_sha256 || '67435e09ba0b107635d3448157d6e54308ab196429142a9141adb6c1c52a326a' }}"
         run: python experiments/mnemonic/audit-hierarchical-selection.py qualification assessment "$REPORT_SHA" audit.json
+      - if: github.event_name == 'pull_request' || inputs.source_run_id == '52647053855'
+        run: python experiments/mnemonic/verify-hierarchical-selection-publication.py audit.json docs/research-paper/hierarchical-selection-results-v1.json
       - uses: actions/upload-artifact@v4
         with:
           name: glimmerfable-hierarchical-selection-independent-audit
