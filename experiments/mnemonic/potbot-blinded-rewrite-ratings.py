@@ -6,6 +6,7 @@ Use only after approval of the separate evaluation and data-governance process.
 from __future__ import annotations
 
 from collections import Counter
+from copy import deepcopy
 import hashlib
 import hmac
 import importlib.util
@@ -59,7 +60,7 @@ def make_panel(export_raw, secret):
             items.append({"itemId": opaque, "source": p["source"], "candidate": r["text"],
                           "naturalness": None, "clarity": None, "semantics": None})
     items.sort(key=lambda r: r["itemId"])
-    panel = {"schema": "BFL-blinded-typed-rewrite-ratings/1", "scales": SCALES,
+    panel = {"schema": "BFL-blinded-typed-rewrite-ratings/1", "scales": deepcopy(SCALES),
              "items": items}
     need(len(items) == 102, "Unexpected panel coverage")
     return panel, private
