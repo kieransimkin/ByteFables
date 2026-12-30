@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/mnemonic/glimmerfable-native-score-stability.mjs'
       - 'experiments/mnemonic/model-evidence-json.mjs'
+      - 'experiments/mnemonic/audit-proposal-pool-screening.py'
+      - 'tests/test_proposal_pool_screening_audit.py'
       - 'tests/mnemonic-model-evidence-json.test.mjs'
       - 'experiments/mnemonic/glimmerfable-grouped-quality-diagnostic.mjs'
       - 'experiments/mnemonic/quality-model.mjs'
@@ -27,6 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_proposal_pool_screening_audit.py -v
       - run: node --test tests/mnemonic-native-score-stability.test.mjs tests/mnemonic-model-evidence-json.test.mjs
       - uses: actions/download-artifact@v4
         with:
@@ -36,6 +39,7 @@ jobs:
           path: screening
       - run: |
           python experiments/mnemonic/verify-screening-cache-replay.py screening > screening-replay.json
+          python experiments/mnemonic/audit-proposal-pool-screening.py screening > screening-stored-audit.json
           node experiments/mnemonic/glimmerfable-native-score-stability.mjs screening > native-score-stability.json
           python -c 'import json; d=json.load(open("native-score-stability.json")); assert len(d["rows"]) == 224 and len(d["fits"]) == 14 and len(d["comparisons"]) == 16 and d["selectedModel"] is None'
       - uses: actions/upload-artifact@v4
@@ -44,4 +48,5 @@ jobs:
           path: |
             native-score-stability.json
             screening-replay.json
+            screening-stored-audit.json
           if-no-files-found: error
