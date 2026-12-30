@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/mnemonic/proposal-pool-screening.mjs'
       - 'experiments/mnemonic/pilot-proposal-pool-screening.mjs'
+      - 'experiments/mnemonic/development-score-cache.mjs'
+      - 'tests/mnemonic-development-score-cache.test.mjs'
       - 'experiments/mnemonic/objective-aggregation.mjs'
       - 'tests/mnemonic-proposal-pool-screening.test.mjs'
       - '.github/workflows/mnemonic-proposal-pool-screening.yml'
@@ -22,7 +24,7 @@ jobs:
           node-version: '22'
       - run: |
           node --check experiments/mnemonic/pilot-proposal-pool-screening.mjs
-          node --test tests/mnemonic-proposal-pool-screening.test.mjs
+          node --test tests/mnemonic-proposal-pool-screening.test.mjs tests/mnemonic-development-score-cache.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: compact23-matched-fitness-ablation
