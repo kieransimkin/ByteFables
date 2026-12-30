@@ -8,4 +8,4 @@ Report pooled and within-seed centered Pearson correlations of original developm
 
 ![Coherence full-pool transfer schematic](figures/glimmerfable-exposure-coherence-transfer.svg)
 
-Results pending.
+Completed results: [ledger](exposure-coherence-transfer-results-v1.json), Figure R78. Repaired source structural publication audit and transfer run 52666882304 passed. Independent local archive, lock, fixture, observation and arithmetic verification passed. Repository publication audit pending.

@@ -1,0 +1,504 @@
+{
+  "schema": "BFL-exposure-coherence-transfer-publication/1",
+  "source": {
+    "runId": 52666882304,
+    "artifactId": 18205632415,
+    "archiveSha256": "81ca52dd4fa171b7cb081a48687afd578784537f5455415624b510ae35eae72c",
+    "reportSha256": "26fb8d46c1daddf558554daa3e9ad5d4e4f78f32a706ffffe6369e5aeac45194",
+    "sourceRunId": 52664209757,
+    "sourceArtifactId": 18203424620,
+    "sourceArchiveSha256": "9741eedfda5f7144d808678ffd5455b713a63f0147e7e5c2d2bb71a4ac3dfe1a",
+    "sourceReportSha256": "fdf3c7eaca13215d21cb50a31082197b5d0d0a7566d08a9efdffb9b4cc5f24cd",
+    "sourceAuditArtifactId": 18205483236,
+    "sourceAuditArchiveSha256": "c13277b69a0f43f1abec8acda11f4b677628e0d156192cbe5c1c4255160ab526",
+    "sourceAuditReceiptSha256": "1aa1362b6ef73a0af8f21e5ae79ad78898d8dde644fefd82c93f67ba3f45fe76"
+  },
+  "counts": {
+    "qualifiedSlots": 32,
+    "distinctSeedGenomes": 32,
+    "previouslySelected": 12,
+    "previouslyUnselected": 20,
+    "uniqueFixtures": 256,
+    "candidatePayloadPairs": 8192
+  },
+  "summary": {
+    "all": {
+      "candidates": 32,
+      "slots": 32,
+      "seeds": 8,
+      "byWidth": {
+        "32": {
+          "developmentMean": 0.0005711028035600977,
+          "freshMean": 0.0005521071943091148,
+          "developmentToFresh": {
+            "pooled": 0.04013587579868291,
+            "withinSeed": -0.14942748217363083
+          },
+          "originalToPanelB": {
+            "pooled": -0.03720181929556058,
+            "withinSeed": -0.18733750161253618
+          },
+          "originalSigns": {
+            "bothPass": 16,
+            "predictedPassOnly": 6,
+            "freshPassOnly": 5,
+            "bothFail": 5
+          },
+          "prefixToPanelB": {
+            "8": {
+              "pooled": 0.3031116539000479,
+              "withinSeed": 0.3331655868927551,
+              "signs": {
+                "bothPass": 10,
+                "predictedPassOnly": 16,
+                "freshPassOnly": 1,
+                "bothFail": 5
+              }
+            },
+            "16": {
+              "pooled": 0.3523669650448423,
+              "withinSeed": 0.4472037252921151,
+              "signs": {
+                "bothPass": 10,
+                "predictedPassOnly": 14,
+                "freshPassOnly": 1,
+                "bothFail": 7
+              }
+            },
+            "32": {
+              "pooled": -0.01775005719714163,
+              "withinSeed": -0.060074999102226814,
+              "signs": {
+                "bothPass": 9,
+                "predictedPassOnly": 20,
+                "freshPassOnly": 2,
+                "bothFail": 1
+              }
+            },
+            "64": {
+              "pooled": -0.031357341582080846,
+              "withinSeed": -0.015135714194042115,
+              "signs": {
+                "bothPass": 11,
+                "predictedPassOnly": 21,
+                "freshPassOnly": 0,
+                "bothFail": 0
+              }
+            }
+          }
+        },
+        "33": {
+          "developmentMean": -0.00009484464966517459,
+          "freshMean": 0.0011888783301275084,
+          "developmentToFresh": {
+            "pooled": 0.29093753577455544,
+            "withinSeed": 0.08963641413635573
+          },
+          "originalToPanelB": {
+            "pooled": 0.4050091248162254,
+            "withinSeed": 0.23259129438203976
+          },
+          "originalSigns": {
+            "bothPass": 17,
+            "predictedPassOnly": 0,
+            "freshPassOnly": 15,
+            "bothFail": 0
+          },
+          "prefixToPanelB": {
+            "8": {
+              "pooled": -0.06058610270852262,
+              "withinSeed": -0.0368579597796068,
+              "signs": {
+                "bothPass": 21,
+                "predictedPassOnly": 1,
+                "freshPassOnly": 10,
+                "bothFail": 0
+              }
+            },
+            "16": {
+              "pooled": -0.14750519117452726,
+              "withinSeed": -0.07142331545949682,
+              "signs": {
+                "bothPass": 20,
+                "predictedPassOnly": 1,
+                "freshPassOnly": 11,
+                "bothFail": 0
+              }
+            },
+            "32": {
+              "pooled": -0.23835498257359183,
+              "withinSeed": -0.25941101153413365,
+              "signs": {
+                "bothPass": 27,
+                "predictedPassOnly": 1,
+                "freshPassOnly": 4,
+                "bothFail": 0
+              }
+            },
+            "64": {
+              "pooled": -0.42553799347925025,
+              "withinSeed": -0.44111539465895094,
+              "signs": {
+                "bothPass": 30,
+                "predictedPassOnly": 1,
+                "freshPassOnly": 1,
+                "bothFail": 0
+              }
+            }
+          }
+        }
+      },
+      "jointOriginalSigns": {
+        "bothPass": 10,
+        "predictedPassOnly": 2,
+        "freshPassOnly": 11,
+        "bothFail": 9
+      },
+      "jointPrefixSigns": {
+        "8": {
+          "bothPass": 6,
+          "predictedPassOnly": 11,
+          "freshPassOnly": 5,
+          "bothFail": 10
+        },
+        "16": {
+          "bothPass": 7,
+          "predictedPassOnly": 10,
+          "freshPassOnly": 4,
+          "bothFail": 11
+        },
+        "32": {
+          "bothPass": 9,
+          "predictedPassOnly": 17,
+          "freshPassOnly": 2,
+          "bothFail": 4
+        },
+        "64": {
+          "bothPass": 10,
+          "predictedPassOnly": 21,
+          "freshPassOnly": 1,
+          "bothFail": 0
+        }
+      }
+    },
+    "selected": {
+      "candidates": 12,
+      "slots": 12,
+      "seeds": 8,
+      "byWidth": {
+        "32": {
+          "developmentMean": 0.001388714856116604,
+          "freshMean": 0.0006061970479832034,
+          "developmentToFresh": {
+            "pooled": 0.15821630109886334,
+            "withinSeed": -0.08297183481425542
+          },
+          "originalToPanelB": {
+            "pooled": 0.060494378074384375,
+            "withinSeed": -0.016149514224822307
+          },
+          "originalSigns": {
+            "bothPass": 8,
+            "predictedPassOnly": 3,
+            "freshPassOnly": 0,
+            "bothFail": 1
+          },
+          "prefixToPanelB": {
+            "8": {
+              "pooled": 0.46706811331880355,
+              "withinSeed": 0.6957493142505391,
+              "signs": {
+                "bothPass": 4,
+                "predictedPassOnly": 5,
+                "freshPassOnly": 0,
+                "bothFail": 3
+              }
+            },
+            "16": {
+              "pooled": 0.49857026154624007,
+              "withinSeed": 0.24220556235933852,
+              "signs": {
+                "bothPass": 4,
+                "predictedPassOnly": 5,
+                "freshPassOnly": 0,
+                "bothFail": 3
+              }
+            },
+            "32": {
+              "pooled": 0.04444582727369261,
+              "withinSeed": -0.3256038336553888,
+              "signs": {
+                "bothPass": 3,
+                "predictedPassOnly": 8,
+                "freshPassOnly": 1,
+                "bothFail": 0
+              }
+            },
+            "64": {
+              "pooled": 0.16192023656846313,
+              "withinSeed": -0.07844065601238745,
+              "signs": {
+                "bothPass": 4,
+                "predictedPassOnly": 8,
+                "freshPassOnly": 0,
+                "bothFail": 0
+              }
+            }
+          }
+        },
+        "33": {
+          "developmentMean": 0.0002443869286984582,
+          "freshMean": 0.0011878668609045853,
+          "developmentToFresh": {
+            "pooled": -0.019696578654706594,
+            "withinSeed": 0.3369761340251548
+          },
+          "originalToPanelB": {
+            "pooled": 0.08640170157047591,
+            "withinSeed": 0.6874675694277329
+          },
+          "originalSigns": {
+            "bothPass": 8,
+            "predictedPassOnly": 0,
+            "freshPassOnly": 4,
+            "bothFail": 0
+          },
+          "prefixToPanelB": {
+            "8": {
+              "pooled": 0.2502252176173238,
+              "withinSeed": -0.12099070804659108,
+              "signs": {
+                "bothPass": 8,
+                "predictedPassOnly": 0,
+                "freshPassOnly": 4,
+                "bothFail": 0
+              }
+            },
+            "16": {
+              "pooled": 0.08858408362182807,
+              "withinSeed": 0.34555692697962115,
+              "signs": {
+                "bothPass": 8,
+                "predictedPassOnly": 0,
+                "freshPassOnly": 4,
+                "bothFail": 0
+              }
+            },
+            "32": {
+              "pooled": -0.008936173913598439,
+              "withinSeed": 0.08793110177651159,
+              "signs": {
+                "bothPass": 11,
+                "predictedPassOnly": 0,
+                "freshPassOnly": 1,
+                "bothFail": 0
+              }
+            },
+            "64": {
+              "pooled": -0.2986200529152,
+              "withinSeed": 0.05770143404741415,
+              "signs": {
+                "bothPass": 11,
+                "predictedPassOnly": 0,
+                "freshPassOnly": 1,
+                "bothFail": 0
+              }
+            }
+          }
+        }
+      },
+      "jointOriginalSigns": {
+        "bothPass": 6,
+        "predictedPassOnly": 2,
+        "freshPassOnly": 2,
+        "bothFail": 2
+      },
+      "jointPrefixSigns": {
+        "8": {
+          "bothPass": 3,
+          "predictedPassOnly": 3,
+          "freshPassOnly": 1,
+          "bothFail": 5
+        },
+        "16": {
+          "bothPass": 3,
+          "predictedPassOnly": 4,
+          "freshPassOnly": 1,
+          "bothFail": 4
+        },
+        "32": {
+          "bothPass": 3,
+          "predictedPassOnly": 7,
+          "freshPassOnly": 1,
+          "bothFail": 1
+        },
+        "64": {
+          "bothPass": 3,
+          "predictedPassOnly": 8,
+          "freshPassOnly": 1,
+          "bothFail": 0
+        }
+      }
+    },
+    "unselected": {
+      "candidates": 20,
+      "slots": 20,
+      "seeds": 8,
+      "byWidth": {
+        "32": {
+          "developmentMean": 0.00008053557202619392,
+          "freshMean": 0.0005196532821046617,
+          "developmentToFresh": {
+            "pooled": 0.009664691358058948,
+            "withinSeed": -0.29746985295825473
+          },
+          "originalToPanelB": {
+            "pooled": -0.017916263158216233,
+            "withinSeed": -0.27410529252676
+          },
+          "originalSigns": {
+            "bothPass": 8,
+            "predictedPassOnly": 3,
+            "freshPassOnly": 5,
+            "bothFail": 4
+          },
+          "prefixToPanelB": {
+            "8": {
+              "pooled": 0.16900727056557743,
+              "withinSeed": 0.04595475111014715,
+              "signs": {
+                "bothPass": 6,
+                "predictedPassOnly": 11,
+                "freshPassOnly": 1,
+                "bothFail": 2
+              }
+            },
+            "16": {
+              "pooled": 0.2933939177253289,
+              "withinSeed": 0.3598098263934189,
+              "signs": {
+                "bothPass": 6,
+                "predictedPassOnly": 9,
+                "freshPassOnly": 1,
+                "bothFail": 4
+              }
+            },
+            "32": {
+              "pooled": 0.05257260439586133,
+              "withinSeed": -0.10236055172075234,
+              "signs": {
+                "bothPass": 6,
+                "predictedPassOnly": 12,
+                "freshPassOnly": 1,
+                "bothFail": 1
+              }
+            },
+            "64": {
+              "pooled": -0.0987157179491192,
+              "withinSeed": 0.03810999909496288,
+              "signs": {
+                "bothPass": 7,
+                "predictedPassOnly": 13,
+                "freshPassOnly": 0,
+                "bothFail": 0
+              }
+            }
+          }
+        },
+        "33": {
+          "developmentMean": -0.00029838359668335425,
+          "freshMean": 0.0011894852116612633,
+          "developmentToFresh": {
+            "pooled": 0.525502529335141,
+            "withinSeed": -0.14486216027278512
+          },
+          "originalToPanelB": {
+            "pooled": 0.5368037262538548,
+            "withinSeed": 0.04889867380711906
+          },
+          "originalSigns": {
+            "bothPass": 9,
+            "predictedPassOnly": 0,
+            "freshPassOnly": 11,
+            "bothFail": 0
+          },
+          "prefixToPanelB": {
+            "8": {
+              "pooled": -0.2808581016944771,
+              "withinSeed": -0.5072510744041983,
+              "signs": {
+                "bothPass": 13,
+                "predictedPassOnly": 1,
+                "freshPassOnly": 6,
+                "bothFail": 0
+              }
+            },
+            "16": {
+              "pooled": -0.3749639894550013,
+              "withinSeed": -0.3726263008212193,
+              "signs": {
+                "bothPass": 12,
+                "predictedPassOnly": 1,
+                "freshPassOnly": 7,
+                "bothFail": 0
+              }
+            },
+            "32": {
+              "pooled": -0.44120089334540086,
+              "withinSeed": -0.542254484736499,
+              "signs": {
+                "bothPass": 16,
+                "predictedPassOnly": 1,
+                "freshPassOnly": 3,
+                "bothFail": 0
+              }
+            },
+            "64": {
+              "pooled": -0.5352267531585513,
+              "withinSeed": -0.6202049974690296,
+              "signs": {
+                "bothPass": 19,
+                "predictedPassOnly": 1,
+                "freshPassOnly": 0,
+                "bothFail": 0
+              }
+            }
+          }
+        }
+      },
+      "jointOriginalSigns": {
+        "bothPass": 4,
+        "predictedPassOnly": 0,
+        "freshPassOnly": 9,
+        "bothFail": 7
+      },
+      "jointPrefixSigns": {
+        "8": {
+          "bothPass": 3,
+          "predictedPassOnly": 8,
+          "freshPassOnly": 4,
+          "bothFail": 5
+        },
+        "16": {
+          "bothPass": 4,
+          "predictedPassOnly": 6,
+          "freshPassOnly": 3,
+          "bothFail": 7
+        },
+        "32": {
+          "bothPass": 6,
+          "predictedPassOnly": 10,
+          "freshPassOnly": 1,
+          "bothFail": 3
+        },
+        "64": {
+          "bothPass": 7,
+          "predictedPassOnly": 13,
+          "freshPassOnly": 0,
+          "bothFail": 0
+        }
+      }
+    }
+  },
+  "limitations": "Fixed candidates and common nested panels; descriptive agreement, not independent replications, causal attribution, human coherence or promotion."
+}

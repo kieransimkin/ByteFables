@@ -1,0 +1,49 @@
+name: GlimmerFable coherence-transfer publication
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-exposure-coherence-transfer.py'
+      - 'experiments/mnemonic/verify-exposure-coherence-transfer-publication.py'
+      - 'tests/test_exposure_coherence_transfer_audit.py'
+      - 'docs/research-paper/exposure-coherence-transfer-results-v1.json'
+      - '.github/workflows/mnemonic-exposure-coherence-transfer-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile experiments/mnemonic/audit-exposure-coherence-transfer.py experiments/mnemonic/verify-exposure-coherence-transfer-publication.py tests/test_exposure_coherence_transfer_audit.py
+      - run: python -m unittest discover -s tests -p test_exposure_coherence_transfer_audit.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-guard
+          run-id: '52664209757'
+          github-token: '${{ github.token }}'
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-publication-audit
+          run-id: '52666882304'
+          github-token: '${{ github.token }}'
+          path: receipt
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-transfer
+          run-id: '52666882304'
+          github-token: '${{ github.token }}'
+          path: transfer
+      - run: python experiments/mnemonic/audit-exposure-coherence-transfer.py source transfer receipt/audit.json fdf3c7eaca13215d21cb50a31082197b5d0d0a7566d08a9efdffb9b4cc5f24cd 26fb8d46c1daddf558554daa3e9ad5d4e4f78f32a706ffffe6369e5aeac45194 verified.json
+      - run: python experiments/mnemonic/verify-exposure-coherence-transfer-publication.py verified.json docs/research-paper/exposure-coherence-transfer-results-v1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-coherence-transfer-publication-audit
+          path: verified.json
+          if-no-files-found: error
