@@ -1470,6 +1470,12 @@ The completed #223 artifact 18265736953 (verified SHA-256 2d9ef8afcec816ff826a5f
 
 ![Figure R101. Observed character trigram and learned subword spelling costs on the same rare-character denominators.](figures/glimmerfable-potbot-subword-cost.svg)
 
+### Native GlimmerFable statistical transfer (Figure R102)
+
+The unified run 52813160344 passed all replay checks; downloaded artifact 18268272734 was independently checksum-verified. Observed contextual spelling improves upon shuffled labels on all three reused books, but relative to global character trigram the word cross-entropy change is −0.003229/+0.012448/+0.025247 nats (Dickens/Doyle/Wells). Rolling cache reduces loss by 0.312018/0.125315/0.131145 nats, while local cache gives mixed results. Rolling book reuse is not independent-candidate scoring. The [native integration](glimmerfable-native-statistical-transfer-v1.md) now regenerates stories for all sixteen locked qualified candidates of the first previously assessed seed and its reference, using the first four fixture indices in each panel/width combination (272 observations over sixteen public fixtures). Native byte recovery, frozen word counts and prior story hashes must match exactly. Ten independent-candidate statistical arms are compared descriptively within fixture with existing coherence, recall-distinctiveness and semantic-distinctiveness proxies via tied-rank correlation and matched top-choice deltas. No absurdity outcome is present; all proxies remain distinct from human memory. This is a bounded retrospective transfer diagnostic, not prospective optimization, new qualification, or a change to frozen encoding. New native integration execution remains pending CI.
+
+![Figure R102. Observed contextual and cache cross-entropy differences relative to the global character trigram.](figures/glimmerfable-context-reuse-loss.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
