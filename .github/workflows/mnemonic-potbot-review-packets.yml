@@ -5,6 +5,9 @@ on:
       - 'experiments/mnemonic/potbot-typed-review-packets.py'
       - 'experiments/mnemonic/audit-potbot-typed-review-export.py'
       - 'experiments/mnemonic/import-potbot-typed-review-worksheet.py'
+      - 'experiments/mnemonic/potbot-matched-rewrite-harness.py'
+      - 'experiments/mnemonic/potbot-qualified-rewrites.py'
+      - 'docs/research-paper/potbot-rewrite-qualification-snapshot-v1.json'
       - 'tests/potbot-integration/**'
       - '.github/workflows/mnemonic-potbot-review-packets.yml'
   workflow_dispatch:
@@ -49,6 +52,11 @@ jobs:
           python -m unittest discover -s tests/potbot-integration -p 'test_typed_review_worksheet_import.py' -v
           python experiments/mnemonic/import-potbot-typed-review-worksheet.py typed-review-packets.json typed-review-worksheet.csv > typed-review-import.json
           python -c 'import json; d=json.load(open("typed-review-import.json")); assert d["counts"]["pending"] == 114 and d["admittedSources"] == 0 and d["candidateFamilies"] == []'
+      - name: Exercise trusted-host handoff and matched audit
+        env:
+          BFL_TYPED_REVIEW_EXPORT: typed-review-packets.json
+          PYTHONPATH: ${{ github.workspace }}/upstream-potbot/src
+        run: python -m unittest discover -s tests/potbot-integration -p 'test_potbot_matched_rewrite_harness.py' -v
       - uses: actions/upload-artifact@v4
         with:
           name: unreviewed-typed-rewrite-packets
