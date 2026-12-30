@@ -586,6 +586,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [111] Mielke, S. J., & Eisner, J. (2019). Spell Once, Summon Anywhere: A Two-Level Open-Vocabulary Language Model. Proceedings of the AAAI Conference on Artificial Intelligence, 33(01), 6843–6850. https://doi.org/10.1609/aaai.v33i01.33016843
 
+[112] Kawakami, K., Dyer, C., & Blunsom, P. (2017). Learning to Create and Reuse Words in Open-Vocabulary Neural Language Modeling. ACL, 1492–1502. https://doi.org/10.18653/v1/P17-1137
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1455,6 +1457,12 @@ The [subword control](potbot-marginal-subword-spelling-control-v1.md) retains th
 The completed character-model benchmark (artifact 18263498753, SHA-256 c266b083c17da09a050122467010ed335e298a3045c2d141a42fcc5b0a9c8e10) confirms character trigrams reduce conditional spelling bits per rare character relative to unigrams and bigrams on all three reused evaluation books: Dickens 4.031, Doyle 3.978, Wells 3.809. All four prior selection arms pass the structural gate in all twelve synthetic families. The [contextual spelling comparator](potbot-contextual-rare-spelling-control-v1.md) retains the same word model and known lexicon, and interpolates the global normalized character trigram with spelling experts trained on singleton words grouped by their preceding word's surface category. Context-conditioned word/character modelling has established precedent [106,111]. Eight fixed buckets, minimum twenty singleton types, and mixture weight n/(n+100) are engineering choices, not tuned parameters. A deterministic count-preserving shuffled-label control tests the contribution of the observed grouping rather than merely extra capacity; it is not a statistical permutation test. Compare all three arms on identical actual-word events, per-bucket spelling costs and feasible selection commitments. This is an exploratory experiment on previously observed books, not true POS tagging, evidence of recall, naturalness or semantic validity. The #223 subword benchmark was still queued at inspection; no subword or new contextual result is claimed.
 
 ![Figure R99. Observed conditional rare-word spelling costs for character orders one through three.](figures/glimmerfable-potbot-character-spelling-cost.svg)
+
+### Prefix-only rare-word reuse (Figure R100)
+
+The [cache comparator](potbot-rare-spelling-reuse-cache-v1.md) tests reuse of actual previously observed rare spellings, following established open-vocabulary cache research [112]. The global character trigram and coarse word model remain unchanged. A fixed window of 128 preceding actual words counts rare spellings only; mix normalized global spelling probability with empirical counts using prior strength 20. Score before inserting the current word, exclude EOS, and reset rolling state between books. Compare global, segment-local and rolling caches on the same actual-word events and report hit/miss counts and signed loss changes. Rolling scores are prequential on the deduplicated retained book sequence, not a fresh holdout or persistent training. Independently scored synthetic candidates always start empty, so local and rolling caches coincide; no candidate-order dependence. No model selected, new qualification, human naturalness or memorability evidence, semantic admission or frozen codec change. The #223 subword and #224 contextual benchmark workflows were queued at inspection, and new cache results remain pending.
+
+![Figure R100. Illustrative prefix-only rare-spelling reuse and cache reset boundaries.](figures/glimmerfable-potbot-rare-spelling-cache.svg)
 
 ## Human delayed-recall study design sensitivity
 
