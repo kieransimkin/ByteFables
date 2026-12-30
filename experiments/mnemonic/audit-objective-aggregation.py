@@ -85,6 +85,12 @@ def check_edit(parent,receipt,ident):
          and type(proposal["selectedIndex"]) is int and 0<=proposal["selectedIndex"]<16,"Proposal choice")
     sample=proposal["samples"][proposal["selectedIndex"]]
     need({sample["x"],sample["y"]}=={a["before"],b["before"]},"Sample binding")
+    original_edges=[parent["resources"]["sentences"][e["sentence"]]["graph"]["nodes"][e["node"]]["edges"][e["index"]]["words"] for e in (a,b)]
+    left,right=map(set,original_edges)
+    shared,union=len(left&right),len(left|right)
+    need(shared==edit["shared"]==proposal["shared"] and union==edit["union"]==proposal["union"]
+         and 2*shared>=union and min(map(len,original_edges))>1
+         and 2*min(map(len,original_edges))>=max(map(len,original_edges)), "Edge compatibility")
     candidate=deepcopy(parent)
     for e in (a,b):
         nodes=candidate["resources"]["sentences"][e["sentence"]]["graph"]["nodes"]
@@ -141,6 +147,11 @@ def audit(directory,expected_report_sha=None):
     for seed in _prev.SEEDS:
         for split in COUNTS:
             seen.update(_prev.fixtures(seed,split))
+    for panel in ("fresh-a","fresh-b"):
+        for w in WIDTHS:
+            for i in range(32):
+                key=f"BFL-full-pool-transfer/1:{panel}:{w}:{i}"
+                seen.add((sha(key.encode())+sha((key+":extra").encode()))[:2*int(w)])
     new_fixtures=set()
     expected_files={"report.json"}
     genomes={}
