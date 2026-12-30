@@ -538,6 +538,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [87] Burges, C. J. C., Shaked, T., Renshaw, E., Lazier, A., Deeds, M., Hamilton, N., & Hullender, G. (2005). Learning to Rank using Gradient Descent. Microsoft Research, MSR-TR-2005-06. https://www.microsoft.com/en-us/research/publication/learning-to-rank-using-gradient-descent/
 
+[88] Ribeiro, M. T., Wu, T., Guestrin, C., & Singh, S. (2020). Beyond Accuracy: Behavioral Testing of NLP Models with CheckList. ACL, 4902–4912. https://doi.org/10.18653/v1/2020.acl-main.442
+
+[89] Pustejovsky, J., Lee, K., Bunt, H., & Romary, L. (2010). ISO-TimeML: An International Standard for Semantic Annotation. LREC 2010. https://aclanthology.org/L10-1027/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1305,6 +1309,12 @@ The [protocol](narrative-context-ranking-protocol-v1.md) fixes three nested text
 ![Figure R83. Pairwise half-tie accuracy across all splits and held-out context contrast outcomes.](figures/glimmerfable-narrative-context-ranking-results.svg)
 
 Surface, transition and context training half-tie accuracy is 50.0%, 58.3%, 60.4%; development 50.0%, 45.8%, 54.2%; holdout 50.0%, 41.7%, 50.0%. Token locality remains the strongest fixed comparator on development and holdout (62.5%), winning ordering only. Context ranker held-out outcomes (win/tie/loss) are order 2/1/0, referent 0/0/3, temporal 1/2/0, causal 0/3/0. Training loss falls from 0.693147 to 0.636183 (transition) and 0.604499 (context); lower training loss does not imply held-out improvement. No scorer wins every contrast in any family. These negative results support testing explicit role bindings, temporal precedence and directional relations independently of their lexical realization; they do not establish that any particular relational method will work. A separately locked, structurally varied benchmark with balanced paraphrases and counterfactual role reversals is needed before selecting a new model. No codec integration or promotion.
+
+### Prospective explicit relational diagnostic (Figure R84)
+
+The [protocol](explicit-relational-diagnostic-protocol-v1.md) separates a controlled-language adapter from a typed relation engine for static exclusive assignments, strict temporal precedence and explicitly directed causal edges. Capability-specific behavioral tests [88] and the distinction between temporal expressions and semantic representations [89] motivate the test contract. The 864 planned balanced cases and 36 unsupported-language controls measure structured inference, extraction and coverage separately. Unknown evidence is not contradiction; temporal closure is not causal closure. Shared declared templates make this a conformance benchmark, not independent narrative understanding or human validation. See [sources](explicit-relational-diagnostic-sources-2026-12-30.md). Results pending; no training or promotion.
+
+![Figure R84. Controlled relational extraction and inference (schematic).](figures/glimmerfable-explicit-relational-diagnostic.svg)
 
 ## Human delayed-recall study design sensitivity
 

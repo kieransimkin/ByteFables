@@ -1,0 +1,283 @@
+{
+  "schema": "BFL-relational-scenarios/1",
+  "license": "MIT",
+  "world": "Static exclusive item assignments, strict temporal precedence, explicit directed causal edges; no unmentioned facts or causal closure.",
+  "families": [
+    {
+      "id": "cave",
+      "split": "train",
+      "actors": [
+        "carlos",
+        "snail"
+      ],
+      "items": [
+        "lantern",
+        "rope",
+        "compass"
+      ],
+      "events": [
+        "survey",
+        "rescue",
+        "return"
+      ],
+      "causes": [
+        "spark",
+        "glow",
+        "warmth"
+      ]
+    },
+    {
+      "id": "bakery",
+      "split": "train",
+      "actors": [
+        "mara",
+        "ivo"
+      ],
+      "items": [
+        "bowl",
+        "tray",
+        "sieve"
+      ],
+      "events": [
+        "mixing",
+        "resting",
+        "baking"
+      ],
+      "causes": [
+        "yeast",
+        "rise",
+        "crust"
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "split": "train",
+      "actors": [
+        "ada",
+        "ben"
+      ],
+      "items": [
+        "permit",
+        "chart",
+        "radio"
+      ],
+      "events": [
+        "inspection",
+        "repair",
+        "departure"
+      ],
+      "causes": [
+        "switch",
+        "beam",
+        "signal"
+      ]
+    },
+    {
+      "id": "garden",
+      "split": "train",
+      "actors": [
+        "nell",
+        "raj"
+      ],
+      "items": [
+        "rake",
+        "spade",
+        "bucket"
+      ],
+      "events": [
+        "digging",
+        "planting",
+        "watering"
+      ],
+      "causes": [
+        "rain",
+        "puddle",
+        "drainage"
+      ]
+    },
+    {
+      "id": "observatory",
+      "split": "train",
+      "actors": [
+        "leif",
+        "uma"
+      ],
+      "items": [
+        "lens",
+        "filter",
+        "mount"
+      ],
+      "events": [
+        "setup",
+        "tracking",
+        "shutdown"
+      ],
+      "causes": [
+        "motor",
+        "rotation",
+        "noise"
+      ]
+    },
+    {
+      "id": "museum",
+      "split": "train",
+      "actors": [
+        "pip",
+        "zee"
+      ],
+      "items": [
+        "token",
+        "case",
+        "label"
+      ],
+      "events": [
+        "arrival",
+        "cataloguing",
+        "display"
+      ],
+      "causes": [
+        "release",
+        "opening",
+        "chime"
+      ]
+    },
+    {
+      "id": "ferry",
+      "split": "development",
+      "actors": [
+        "sol",
+        "tess"
+      ],
+      "items": [
+        "cabin",
+        "deck",
+        "locker"
+      ],
+      "events": [
+        "boarding",
+        "crossing",
+        "landing"
+      ],
+      "causes": [
+        "pump",
+        "flow",
+        "drain"
+      ]
+    },
+    {
+      "id": "theatre",
+      "split": "development",
+      "actors": [
+        "eve",
+        "finn"
+      ],
+      "items": [
+        "violin",
+        "cello",
+        "flute"
+      ],
+      "events": [
+        "rehearsal",
+        "performance",
+        "curtain"
+      ],
+      "causes": [
+        "pedal",
+        "light",
+        "shadow"
+      ]
+    },
+    {
+      "id": "clockworks",
+      "split": "development",
+      "actors": [
+        "orla",
+        "wes"
+      ],
+      "items": [
+        "gear",
+        "spring",
+        "dial"
+      ],
+      "events": [
+        "dismantling",
+        "polishing",
+        "assembly"
+      ],
+      "causes": [
+        "winding",
+        "motion",
+        "ticking"
+      ]
+    },
+    {
+      "id": "weather",
+      "split": "holdout",
+      "actors": [
+        "lark",
+        "moss"
+      ],
+      "items": [
+        "gauge",
+        "sensor",
+        "screen"
+      ],
+      "events": [
+        "calibration",
+        "reading",
+        "logging"
+      ],
+      "causes": [
+        "heater",
+        "melting",
+        "dripping"
+      ]
+    },
+    {
+      "id": "depot",
+      "split": "holdout",
+      "actors": [
+        "kit",
+        "rue"
+      ],
+      "items": [
+        "crate",
+        "parcel",
+        "sack"
+      ],
+      "events": [
+        "sorting",
+        "loading",
+        "dispatch"
+      ],
+      "causes": [
+        "belt",
+        "movement",
+        "vibration"
+      ]
+    },
+    {
+      "id": "aquarium",
+      "split": "holdout",
+      "actors": [
+        "ash",
+        "fern"
+      ],
+      "items": [
+        "net",
+        "tank",
+        "brush"
+      ],
+      "events": [
+        "feeding",
+        "cleaning",
+        "closing"
+      ],
+      "causes": [
+        "filtering",
+        "clearing",
+        "reflection"
+      ]
+    }
+  ]
+}

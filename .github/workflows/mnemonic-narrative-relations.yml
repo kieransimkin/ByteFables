@@ -1,0 +1,29 @@
+name: GlimmerFable explicit relational diagnostic
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/narrative-relations.mjs'
+      - 'experiments/mnemonic/relational-contrast-cases.mjs'
+      - 'experiments/mnemonic/relational-scenarios-v1.json'
+      - 'experiments/mnemonic/assess-relational-contrasts.mjs'
+      - 'tests/mnemonic-narrative-relations.test.mjs'
+      - '.github/workflows/mnemonic-narrative-relations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/mnemonic-narrative-relations.test.mjs
+      - run: node experiments/mnemonic/assess-relational-contrasts.mjs report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-relational-contrast-diagnostic
+          path: report.json
+          if-no-files-found: error
