@@ -596,6 +596,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [116] H2O.ai. H2O documentation 3.31.0.5014: offset_column. Accessed 30 December 2026. https://s3.amazonaws.com/h2o-release/h2o/master/5014/docs-website/h2o-docs/data-science/algo-params/offset_column.html
 
+[117] Warstadt, A., Singh, A., & Bowman, S. R. (2019). Neural Network Acceptability Judgments. Transactions of the Association for Computational Linguistics, 7, 625–641. https://doi.org/10.1162/tacl_a_00290
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1561,6 +1563,12 @@ The #238 coherence correction remained queued; the preceding grouped and word-or
 The [arithmetic decomposition diagnostic](glimmerfable-story-score-decomposition-v1.md) reuses the same 224 fixed assessed story observations and original illustrative scorer. The coherence correction and training-subset stability runs remained queued at inspection. The existing story head is a product R F of the mean learned sentence-head prediction R and explicit repetition/fragment factor F. For a matched screened and random pair the exact difference equals (R_s − R_r)(F_s + F_r)/2 + (F_s − F_r)(R_s + R_r)/2. These two contributions average the two possible change orders and reverse sign when the endpoints are swapped; they are not causal estimates. Reuse the pinned native replay with unchanged encoding, decoding, word caps, hashes and original score checks, retaining raw scores and penalty components through an optional diagnostic observer. Report all 128 matched story contrasts, 16 panel/width comparisons and four goal/width summaries with contribution sums, raw-to-final sign changes and per-width penalty incidence. Verify all final differences against the original ledger. No new fitness rule, model, qualification or human-memory outcome. Three regression tests and dedicated CI are committed; new execution and figure rendering remain pending.
 
 ![Figure R115. Exact arithmetic decomposition of paired differences in the existing multiplicative story score.](figures/glimmerfable-story-score-decomposition.svg)
+
+### External linguistic acceptability diagnostic (Figure R116)
+
+The coherence-offset artifact 18280507424 was independently verified (ZIP SHA-256 37bfea9a6f6b66de0877d5f9545a7932f71003f26c4af984f51c2a2b2ebaa4da). Directional correction modestly reduces cyclic group-macro MAE from 0.237826 to 0.236627 and improves within-group ordering from 0.869231 to 0.897436, but the training median remains better on absolute error (0.211538). On 22 repeated highly absurd/high-coherence observations, MAE is 0.150446 frozen and 0.149874 directional. The [external acceptability diagnostic](glimmerfable-external-acceptability-v1.md) now predeclares evaluation of the four existing coherence arms, class-direction comparator and constant control on the two public CoLA development splits [117] (527 and 516 sentences), pinned by repository commit and blob hashes. All fitting remains on the original illustrative training rows. Report pooled and within-source macro AUROC, class counts, scores, and normalized exact-overlap-excluded summaries. CoLA source terms and original copyright remain applicable; raw corpus text is not committed or published in artifacts. Grammatical acceptability is not equivalent to mnemonic quality or recall. No threshold fitting, deployment, external training, new human study or model promotion. New execution remains pending.
+
+![Figure R116. Verified cyclic group-macro coherence error across existing correction arms and training median.](figures/glimmerfable-coherence-offset-results.svg)
 
 ## Human delayed-recall study design sensitivity
 
