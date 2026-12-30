@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/glimmerfable-native-score-stability.mjs'
+      - 'experiments/mnemonic/model-evidence-json.mjs'
+      - 'tests/mnemonic-model-evidence-json.test.mjs'
       - 'experiments/mnemonic/glimmerfable-grouped-quality-diagnostic.mjs'
       - 'experiments/mnemonic/quality-model.mjs'
       - 'experiments/mnemonic/quality-labels-v0.json'
@@ -25,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test tests/mnemonic-native-score-stability.test.mjs
+      - run: node --test tests/mnemonic-native-score-stability.test.mjs tests/mnemonic-model-evidence-json.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: glimmerfable-proposal-pool-screening
