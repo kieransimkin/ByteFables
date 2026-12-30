@@ -5,6 +5,9 @@ on:
       - 'experiments/mnemonic/syntaxfable-grouped-discriminative.py'
       - 'experiments/mnemonic/syntaxfable-acceptability-baseline.py'
       - 'tests/test_syntaxfable_grouped_discriminative.py'
+      - 'experiments/mnemonic/syntaxfable-optimizer-diagnostic.py'
+      - 'tests/test_syntaxfable_optimizer_diagnostic.py'
+      - 'docs/research-paper/syntaxfable-discriminative-independent-summary-v1.json'
       - '.github/workflows/mnemonic-syntaxfable-discriminative.yml'
   workflow_dispatch:
 permissions:
@@ -12,13 +15,14 @@ permissions:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_syntaxfable_grouped_discriminative.py -v
+      - run: python -m unittest discover -s tests -p test_syntaxfable_optimizer_diagnostic.py -v
       - name: Retrieve training partition only
         run: |
           curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw/in_domain_train.tsv -o in_domain_train.tsv
@@ -27,4 +31,10 @@ jobs:
         with:
           name: syntaxfable-grouped-discriminative
           path: syntaxfable-grouped-discriminative.json
+          if-no-files-found: error
+      - run: python experiments/mnemonic/syntaxfable-optimizer-diagnostic.py in_domain_train.tsv > syntaxfable-optimizer-diagnostic.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-optimizer-diagnostic
+          path: syntaxfable-optimizer-diagnostic.json
           if-no-files-found: error
