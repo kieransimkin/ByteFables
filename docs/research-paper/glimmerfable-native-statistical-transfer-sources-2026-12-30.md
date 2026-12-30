@@ -1,0 +1,7 @@
+# Native statistical transfer — dated provenance, 30 December 2026
+
+Engineering integration of existing methods, no new scientific method or literature claim. Reuses the prior ranker, full-pool assessment protocol and existing references [106,108–112]; no new external literature search required for this integration.
+
+- Merged PR #226, 28ab5c731f153ab93875825d87729f31c8cfe32b, all four checks successful; run 52813160344 artifact 18268272734 downloaded and ZIP hash verified against GitHub receipt. Unified report digest 1fedc98a839124b993823d70f5461e8d8b74ef229f35561a3abf18963648d699, metrics inspected locally. The previous contextual and cache arms are included in the successfully replayed unified report.
+- Existing native experiment run 52483979069, artifact 18130121887 downloaded; archive SHA-256 5d65f41b4f22fdbef386929a78ecb1156af1f3091345361e334180eb8223ce91 verified against published ledger. First seed shard SHA-256 dc3ffdbaca8c48be03511450ec5c92a951b5adab639308add1e96e6bb15dd61f, 16 candidate IDs plus reference, exact fixture commitments and stored scores inspected. Original source report 52478918256 digest b35fb7439c7e9e511a3971f43b21a036d2b7122af9e687db3ae7cd3bdb9013a1 from existing publication; native lock and genome verification will execute in new CI. No new native story results yet.
+- Inspected exact current full-pool-transfer, assess-full-pool-transfer, panel-retention, source preflight, unified ranker and CI source. Pinned existing corpus references [98–100,104] and previous proxy research reused; no new human observations.
