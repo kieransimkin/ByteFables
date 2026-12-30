@@ -542,6 +542,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [89] Pustejovsky, J., Lee, K., Bunt, H., & Romary, L. (2010). ISO-TimeML: An International Standard for Semantic Annotation. LREC 2010. https://aclanthology.org/L10-1027/
 
+[90] Naik, A., Ravichander, A., Sadeh, N., Rose, C., & Neubig, G. (2018). Stress Test Evaluation for Natural Language Inference. COLING, 2340–2353. https://aclanthology.org/C18-1198/
+
+[91] McCoy, R. T., Pavlick, E., & Linzen, T. (2019). Right for the Wrong Reasons: Diagnosing Syntactic Heuristics in Natural Language Inference. ACL. https://aclanthology.org/P19-1334/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1315,6 +1319,12 @@ Surface, transition and context training half-tie accuracy is 50.0%, 58.3%, 60.4
 The [protocol](explicit-relational-diagnostic-protocol-v1.md) separates a controlled-language adapter from a typed relation engine for static exclusive assignments, strict temporal precedence and explicitly directed causal edges. Capability-specific behavioral tests [88] and the distinction between temporal expressions and semantic representations [89] motivate the test contract. The 864 planned balanced cases and 36 unsupported-language controls measure structured inference, extraction and coverage separately. Unknown evidence is not contradiction; temporal closure is not causal closure. Shared declared templates make this a conformance benchmark, not independent narrative understanding or human validation. See [sources](explicit-relational-diagnostic-sources-2026-12-30.md). Results pending; no training or promotion.
 
 ![Figure R84. Controlled relational extraction and inference (schematic).](figures/glimmerfable-explicit-relational-diagnostic.svg)
+
+### Prospective relational paraphrase coverage (Figure R85)
+
+The [protocol](relational-paraphrase-benchmark-protocol-v1.md) fixes 36 authored claims across 12 new scenario groups and four paired text conditions (canonical/authored context and claim), with a separate gold typed inference check. NLI stress tests [90] and syntactic-shortcut diagnostics [91] motivate examining coverage and inference separately. Measure exact extraction, coverage, conditional accuracy and end-to-end correctness, preserving unsupported, invalid context and semantic unknown as different outcomes. Authored utterances are not generated from the parser but are not independently annotated; the canonical condition remains a shared-grammar control. No adaptation, training or codec change. See [sources](relational-paraphrase-benchmark-sources-2026-12-30.md). Results pending.
+
+![Figure R85. Relational paraphrase coverage factorial design.](figures/glimmerfable-relational-paraphrase-benchmark.svg)
 
 ## Human delayed-recall study design sensitivity
 

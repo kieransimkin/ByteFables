@@ -1,0 +1,743 @@
+{
+  "schema": "BFL-relational-paraphrase-corpus/1",
+  "license": "MIT",
+  "source": "Original authored synthetic utterances, not generated from the controlled parser; same project author, not independent annotators.",
+  "world": "Static exclusive assignments; strict transitive event precedence; explicit causal edges only. Names and noun phrases map to the stated typed atoms; unrecorded claims are unknown.",
+  "families": [
+    {
+      "id": "library",
+      "split": "train",
+      "kind": "assigned",
+      "context": [
+        "The archive assigned the atlas to Nina, and the ledger to Omar."
+      ],
+      "facts": [
+        {
+          "type": "assigned",
+          "subject": "nina",
+          "object": "atlas",
+          "positive": true
+        },
+        {
+          "type": "assigned",
+          "subject": "omar",
+          "object": "ledger",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "library:0",
+          "text": "Nina had the atlas assignment.",
+          "query": {
+            "type": "assigned",
+            "subject": "nina",
+            "object": "atlas",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "The atlas is allocated to Nina."
+        },
+        {
+          "id": "library:1",
+          "text": "Omar was assigned the atlas.",
+          "query": {
+            "type": "assigned",
+            "subject": "omar",
+            "object": "atlas",
+            "positive": true
+          },
+          "expected": "contradicted",
+          "rationale": "The static exclusive allocation belongs to Nina."
+        },
+        {
+          "id": "library:2",
+          "text": "Nina was assigned the globe.",
+          "query": {
+            "type": "assigned",
+            "subject": "nina",
+            "object": "globe",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "The globe has no recorded allocation."
+        }
+      ]
+    },
+    {
+      "id": "harbour",
+      "split": "train",
+      "kind": "assigned",
+      "context": [
+        "The compass was assigned to Suki.",
+        "As for the lantern, Arun was its designated holder."
+      ],
+      "facts": [
+        {
+          "type": "assigned",
+          "subject": "suki",
+          "object": "compass",
+          "positive": true
+        },
+        {
+          "type": "assigned",
+          "subject": "arun",
+          "object": "lantern",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "harbour:0",
+          "text": "Arun had assignment for lantern.",
+          "query": {
+            "type": "assigned",
+            "subject": "arun",
+            "object": "lantern",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "The designation assigns the lantern to Arun."
+        },
+        {
+          "id": "harbour:1",
+          "text": "Suki was the designated holder of the lantern.",
+          "query": {
+            "type": "assigned",
+            "subject": "suki",
+            "object": "lantern",
+            "positive": true
+          },
+          "expected": "contradicted",
+          "rationale": "The item has a different exclusive assignee."
+        },
+        {
+          "id": "harbour:2",
+          "text": "Arun had no assignment for anchor.",
+          "query": {
+            "type": "assigned",
+            "subject": "arun",
+            "object": "anchor",
+            "positive": false
+          },
+          "expected": "unknown",
+          "rationale": "Absence of a record is not evidence of nonassignment."
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "split": "development",
+      "kind": "assigned",
+      "context": [
+        "It was the wrench that was assigned to Bea, not to Dan.",
+        "Dan had assignment for drill."
+      ],
+      "facts": [
+        {
+          "type": "assigned",
+          "subject": "bea",
+          "object": "wrench",
+          "positive": true
+        },
+        {
+          "type": "assigned",
+          "subject": "dan",
+          "object": "wrench",
+          "positive": false
+        },
+        {
+          "type": "assigned",
+          "subject": "dan",
+          "object": "drill",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "workshop:0",
+          "text": "Dan had no assignment for wrench.",
+          "query": {
+            "type": "assigned",
+            "subject": "dan",
+            "object": "wrench",
+            "positive": false
+          },
+          "expected": "entailed",
+          "rationale": "The allocation explicitly excludes Dan."
+        },
+        {
+          "id": "workshop:1",
+          "text": "The drill belonged to Bea's assignment.",
+          "query": {
+            "type": "assigned",
+            "subject": "bea",
+            "object": "drill",
+            "positive": true
+          },
+          "expected": "contradicted",
+          "rationale": "Dan has the exclusive drill assignment."
+        },
+        {
+          "id": "workshop:2",
+          "text": "A saw was allocated to Bea.",
+          "query": {
+            "type": "assigned",
+            "subject": "bea",
+            "object": "saw",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "No saw allocation is recorded."
+        }
+      ]
+    },
+    {
+      "id": "expedition",
+      "split": "holdout",
+      "kind": "assigned",
+      "context": [
+        "Carlos the bat and Go-faster snail received separate assignments: Carlos got the map, Snail got the torch."
+      ],
+      "facts": [
+        {
+          "type": "assigned",
+          "subject": "carlos",
+          "object": "map",
+          "positive": true
+        },
+        {
+          "type": "assigned",
+          "subject": "snail",
+          "object": "torch",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "expedition:0",
+          "text": "The map was Carlos's assigned item.",
+          "query": {
+            "type": "assigned",
+            "subject": "carlos",
+            "object": "map",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "The explicitly stated allocation is Carlos's."
+        },
+        {
+          "id": "expedition:1",
+          "text": "Torch was not assigned to snail.",
+          "query": {
+            "type": "assigned",
+            "subject": "snail",
+            "object": "torch",
+            "positive": false
+          },
+          "expected": "contradicted",
+          "rationale": "Snail was assigned the torch."
+        },
+        {
+          "id": "expedition:2",
+          "text": "The radio was assigned to Carlos.",
+          "query": {
+            "type": "assigned",
+            "subject": "carlos",
+            "object": "radio",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "The radio is unmentioned."
+        }
+      ]
+    },
+    {
+      "id": "railway",
+      "split": "train",
+      "kind": "before",
+      "context": [
+        "Departure followed boarding.",
+        "Arrival followed departure."
+      ],
+      "facts": [
+        {
+          "type": "before",
+          "subject": "boarding",
+          "object": "departure",
+          "positive": true
+        },
+        {
+          "type": "before",
+          "subject": "departure",
+          "object": "arrival",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "railway:0",
+          "text": "Boarding came earlier than arrival.",
+          "query": {
+            "type": "before",
+            "subject": "boarding",
+            "object": "arrival",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "Temporal precedence composes."
+        },
+        {
+          "id": "railway:1",
+          "text": "Arrival preceded boarding.",
+          "query": {
+            "type": "before",
+            "subject": "arrival",
+            "object": "boarding",
+            "positive": true
+          },
+          "expected": "contradicted",
+          "rationale": "The reverse of strict temporal closure is false."
+        },
+        {
+          "id": "railway:2",
+          "text": "Boarding happened before cleaning.",
+          "query": {
+            "type": "before",
+            "subject": "boarding",
+            "object": "cleaning",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "Cleaning has no recorded relationship."
+        }
+      ]
+    },
+    {
+      "id": "pottery",
+      "split": "train",
+      "kind": "before",
+      "context": [
+        "Before firing came glazing.",
+        "Drying happened before glazing."
+      ],
+      "facts": [
+        {
+          "type": "before",
+          "subject": "glazing",
+          "object": "firing",
+          "positive": true
+        },
+        {
+          "type": "before",
+          "subject": "drying",
+          "object": "glazing",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "pottery:0",
+          "text": "Firing happened after drying.",
+          "query": {
+            "type": "before",
+            "subject": "drying",
+            "object": "firing",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "Drying precedes glazing and firing."
+        },
+        {
+          "id": "pottery:1",
+          "text": "Drying came after firing.",
+          "query": {
+            "type": "before",
+            "subject": "firing",
+            "object": "drying",
+            "positive": true
+          },
+          "expected": "contradicted",
+          "rationale": "Reverse precedence conflicts with the chain."
+        },
+        {
+          "id": "pottery:2",
+          "text": "Packing did not precede drying.",
+          "query": {
+            "type": "before",
+            "subject": "packing",
+            "object": "drying",
+            "positive": false
+          },
+          "expected": "unknown",
+          "rationale": "Packing is unrecorded."
+        }
+      ]
+    },
+    {
+      "id": "concert",
+      "split": "development",
+      "kind": "before",
+      "context": [
+        "Rehearsal took place first; performance followed it.",
+        "After performance came departure."
+      ],
+      "facts": [
+        {
+          "type": "before",
+          "subject": "rehearsal",
+          "object": "performance",
+          "positive": true
+        },
+        {
+          "type": "before",
+          "subject": "performance",
+          "object": "departure",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "concert:0",
+          "text": "Departure was later than rehearsal.",
+          "query": {
+            "type": "before",
+            "subject": "rehearsal",
+            "object": "departure",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "Two explicit links give the ordering."
+        },
+        {
+          "id": "concert:1",
+          "text": "Rehearsal happened not before departure.",
+          "query": {
+            "type": "before",
+            "subject": "rehearsal",
+            "object": "departure",
+            "positive": false
+          },
+          "expected": "contradicted",
+          "rationale": "The positive relation is entailed."
+        },
+        {
+          "id": "concert:2",
+          "text": "Arrival preceded rehearsal.",
+          "query": {
+            "type": "before",
+            "subject": "arrival",
+            "object": "rehearsal",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "Arrival was not mentioned."
+        }
+      ]
+    },
+    {
+      "id": "fieldtrip",
+      "split": "holdout",
+      "kind": "before",
+      "context": [
+        "The sequence was mapping, then sampling, and finally packing."
+      ],
+      "facts": [
+        {
+          "type": "before",
+          "subject": "mapping",
+          "object": "sampling",
+          "positive": true
+        },
+        {
+          "type": "before",
+          "subject": "sampling",
+          "object": "packing",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "fieldtrip:0",
+          "text": "Mapping took place earlier than packing.",
+          "query": {
+            "type": "before",
+            "subject": "mapping",
+            "object": "packing",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "The declared sequence places mapping before packing."
+        },
+        {
+          "id": "fieldtrip:1",
+          "text": "Packing came earlier than mapping.",
+          "query": {
+            "type": "before",
+            "subject": "packing",
+            "object": "mapping",
+            "positive": true
+          },
+          "expected": "contradicted",
+          "rationale": "The stated sequence has the opposite order."
+        },
+        {
+          "id": "fieldtrip:2",
+          "text": "Packing happened after washing.",
+          "query": {
+            "type": "before",
+            "subject": "washing",
+            "object": "packing",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "Washing has no stated place."
+        }
+      ]
+    },
+    {
+      "id": "greenhouse",
+      "split": "train",
+      "kind": "causes",
+      "context": [
+        "A leak led to flooding.",
+        "Flooding caused damage."
+      ],
+      "facts": [
+        {
+          "type": "causes",
+          "subject": "leak",
+          "object": "flooding",
+          "positive": true
+        },
+        {
+          "type": "causes",
+          "subject": "flooding",
+          "object": "damage",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "greenhouse:0",
+          "text": "Flooding resulted from the leak.",
+          "query": {
+            "type": "causes",
+            "subject": "leak",
+            "object": "flooding",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "The first edge is explicit."
+        },
+        {
+          "id": "greenhouse:1",
+          "text": "Leak did not cause flooding.",
+          "query": {
+            "type": "causes",
+            "subject": "leak",
+            "object": "flooding",
+            "positive": false
+          },
+          "expected": "contradicted",
+          "rationale": "The explicit causal edge is denied."
+        },
+        {
+          "id": "greenhouse:2",
+          "text": "The leak caused the damage.",
+          "query": {
+            "type": "causes",
+            "subject": "leak",
+            "object": "damage",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "The diagnostic does not infer causal closure."
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "split": "train",
+      "kind": "causes",
+      "context": [
+        "The vibration was a result of oscillation.",
+        "Oscillation was not caused by vibration."
+      ],
+      "facts": [
+        {
+          "type": "causes",
+          "subject": "oscillation",
+          "object": "vibration",
+          "positive": true
+        },
+        {
+          "type": "causes",
+          "subject": "vibration",
+          "object": "oscillation",
+          "positive": false
+        }
+      ],
+      "claims": [
+        {
+          "id": "studio:0",
+          "text": "Oscillation brought about vibration.",
+          "query": {
+            "type": "causes",
+            "subject": "oscillation",
+            "object": "vibration",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "The stated direction is oscillation to vibration."
+        },
+        {
+          "id": "studio:1",
+          "text": "Vibration produced oscillation.",
+          "query": {
+            "type": "causes",
+            "subject": "vibration",
+            "object": "oscillation",
+            "positive": true
+          },
+          "expected": "contradicted",
+          "rationale": "The reverse is explicitly denied."
+        },
+        {
+          "id": "studio:2",
+          "text": "Oscillation caused noise.",
+          "query": {
+            "type": "causes",
+            "subject": "oscillation",
+            "object": "noise",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "Noise is unmentioned."
+        }
+      ]
+    },
+    {
+      "id": "watermill",
+      "split": "development",
+      "kind": "causes",
+      "context": [
+        "Flow caused rotation.",
+        "It was rotation that brought about grinding."
+      ],
+      "facts": [
+        {
+          "type": "causes",
+          "subject": "flow",
+          "object": "rotation",
+          "positive": true
+        },
+        {
+          "type": "causes",
+          "subject": "rotation",
+          "object": "grinding",
+          "positive": true
+        }
+      ],
+      "claims": [
+        {
+          "id": "watermill:0",
+          "text": "Grinding resulted from rotation.",
+          "query": {
+            "type": "causes",
+            "subject": "rotation",
+            "object": "grinding",
+            "positive": true
+          },
+          "expected": "entailed",
+          "rationale": "The second edge is stated."
+        },
+        {
+          "id": "watermill:1",
+          "text": "Rotation did not cause grinding.",
+          "query": {
+            "type": "causes",
+            "subject": "rotation",
+            "object": "grinding",
+            "positive": false
+          },
+          "expected": "contradicted",
+          "rationale": "The explicit second edge is denied."
+        },
+        {
+          "id": "watermill:2",
+          "text": "Rotation brought about flow.",
+          "query": {
+            "type": "causes",
+            "subject": "rotation",
+            "object": "flow",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "An unrecorded reverse causal edge is unknown, not false."
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "split": "holdout",
+      "kind": "causes",
+      "context": [
+        "The cause of illumination was ignition.",
+        "Ignition did not cause smoke."
+      ],
+      "facts": [
+        {
+          "type": "causes",
+          "subject": "ignition",
+          "object": "illumination",
+          "positive": true
+        },
+        {
+          "type": "causes",
+          "subject": "ignition",
+          "object": "smoke",
+          "positive": false
+        }
+      ],
+      "claims": [
+        {
+          "id": "camp:0",
+          "text": "Smoke was not a consequence of ignition.",
+          "query": {
+            "type": "causes",
+            "subject": "ignition",
+            "object": "smoke",
+            "positive": false
+          },
+          "expected": "entailed",
+          "rationale": "The negative causal fact is explicit."
+        },
+        {
+          "id": "camp:1",
+          "text": "Ignition produced smoke.",
+          "query": {
+            "type": "causes",
+            "subject": "ignition",
+            "object": "smoke",
+            "positive": true
+          },
+          "expected": "contradicted",
+          "rationale": "The explicit negative denies it."
+        },
+        {
+          "id": "camp:2",
+          "text": "Illumination caused ignition.",
+          "query": {
+            "type": "causes",
+            "subject": "illumination",
+            "object": "ignition",
+            "positive": true
+          },
+          "expected": "unknown",
+          "rationale": "No reverse-edge assertion was made."
+        }
+      ]
+    }
+  ]
+}
