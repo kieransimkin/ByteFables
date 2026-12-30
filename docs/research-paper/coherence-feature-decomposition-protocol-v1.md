@@ -8,4 +8,4 @@ Replay all 8,192 observations on fresh A/B from audited R78, requiring exact nat
 
 ![Coherence score decomposition](figures/glimmerfable-coherence-feature-decomposition.svg)
 
-Results pending.
+Completed results: [ledger](coherence-feature-decomposition-results-v1.json), Figure R80. Exact 8,192 historical observations replayed; 8,192 fresh pairs assessed. Independent local arithmetic verification passed; repository publication CI pending.
