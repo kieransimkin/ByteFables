@@ -20,6 +20,7 @@ def _load(name):
 
 _baseline = _load("potbot-typed-rewrite-exhaustive")
 _audit = _baseline._audit
+_analysis = _load("potbot-blinded-rewrite-analysis")
 
 SCALES = {
     "naturalness": ["1: very unnatural", "2: awkward", "3: acceptable",
@@ -113,6 +114,7 @@ def compare(cohort, observations, verify_native_receipts, export_raw, panels):
     native = cohort.audit(observations, verify_native_receipts)
     need(native["plan"]["exportSha256"] == baseline["exportSha256"], "Cohort export mismatch")
     groups = []
+    paired_inputs = {}
     for family in native["plan"]["families"]:
         if family["status"] != "review_verified_by_host":
             continue
@@ -129,6 +131,7 @@ def compare(cohort, observations, verify_native_receipts, export_raw, panels):
             selected[arm] = ("deterministic", [_audit.digest(base["noncanonicalPlans"][i])
                                               for i in base[field]["indices"]])
         legal = {_audit.digest(p) for p in base["noncanonicalPlans"]}
+        paired_inputs[name] = (family["sourceSha256"], {arm: selected[arm][1] for arm in ARMS})
         for arm in ARMS:
             status, plans = selected[arm]
             row = {"family": name, "arm": arm, "selectionStatus": status, "ratings": None}
@@ -150,6 +153,7 @@ def compare(cohort, observations, verify_native_receipts, export_raw, panels):
             groups.append(row)
     return {"schema": "BFL-typed-rewrite-blind-comparison/1", "groups": groups,
             "plannedFamilies": native["plannedPairs"], "reviewerPanels": 2,
+            "pairedAnalysis": _analysis.analyze(ratings, paired_inputs, ARMS),
             "armStatusCounts": {arm: dict(Counter(r["selectionStatus"] for r in groups if r["arm"] == arm))
                                 for arm in ARMS},
             "humanMemorabilityMeasured": False, "liveAdmissionGranted": False}
