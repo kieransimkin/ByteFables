@@ -34,6 +34,29 @@ class ExternalControlTests(unittest.TestCase):
         self.assertEqual(model.probability(("absent","absent"),"cat",3),
                          model.probability(("absent","absent"),"cat",1))
 
+    def test_all_smoothing_methods_normalize_and_back_off(self):
+        for scheme in b.SMOOTHING:
+            model = b.LM([("the","cat"),("the","cat"),("the","dog"),("cat","sleeps")],
+                         smoothing=scheme)
+            for ctx in ((b.BOS,b.BOS), ("the","cat"), ("absent","absent")):
+                for order in b.ORDERS:
+                    self.assertAlmostEqual(sum(model.probability(ctx,w,order) for w in model.vocab),1)
+                    self.assertTrue(all(model.probability(ctx,w,order)>0 for w in model.vocab))
+            self.assertAlmostEqual(model.probability(("absent","absent"),"cat",3),
+                                   model.probability(("absent","absent"),"cat",1))
+        with self.assertRaises(ValueError):
+            b.LM([("a",)], smoothing="invented")
+
+    def test_continuation_type_counts_and_formulas(self):
+        training = [("a","b"),("a","b"),("a","c"),("c","b")]
+        for scheme in ("witten-bell","absolute-discount"):
+            model = b.LM(training,smoothing=scheme)
+            self.assertEqual(model.types[2][("a",)],2)
+            self.assertEqual(model.contexts[2][("a",)],3)
+            p = model.probability((b.BOS,"a"),"b",1)
+            expected = ((2 + 2*p)/5 if scheme == "witten-bell" else (1.25 + 1.5*p)/3)
+            self.assertAlmostEqual(model.probability((b.BOS,"a"),"b",2),expected)
+
     def test_same_prediction_denominator_for_all_orders(self):
         model = b.LM([("the","cat"),("the","cat")])
         rows = [b.corpus_score(model,[("the","dog"),("cat",)],n) for n in b.ORDERS]
