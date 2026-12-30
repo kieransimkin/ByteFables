@@ -574,6 +574,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [105] Mueller, T., & Schuetze, H. (2011). Improved Modeling of Out-Of-Vocabulary Words Using Morphological Classes. ACL HLT, 524–528. https://aclanthology.org/P11-2092/
 
+[106] Kozielski, M., Matysiak, M., Doetsch, P., Schlüter, R., & Ney, H. (2014). Open-Lexicon Language Modeling Combining Word and Character Levels. ICFHR, 343–348. https://doi.org/10.1109/ICFHR.2014.64
+
+[107] Matthews, A., Neubig, G., & Dyer, C. (2018). Using Morphological Knowledge in Open-Vocabulary Neural Language Models. NAACL HLT, 1435–1445. https://aclanthology.org/N18-1130/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1425,6 +1429,12 @@ The [continuation-count comparison](potbot-external-kn-holdout-v1.md) adds inter
 The completed #220 workflow artifact (18217340389, verified SHA-256 e295b810ccc908be390a0d06b3690aca2f2350fd8bc1e3cab19de8f312b3554d) reproduces the prior independent scores. All eight smoothing/order arms pass all twelve families, but every arm's 36 selected renderings contain 180 mapped unknown occurrences. Kneser–Ney and ordinary absolute-discount bigrams share 35/36 selected family-specific outputs. The [new exploratory signature control](potbot-rare-token-signature-control-v1.md) uses a fixed digit class, ten suffix classes and a residual class, motivated by prior morphological OOV modelling [105]. These are spelling signatures, not POS annotations. Keep the original train-only known lexicon and ordinary absolute-discount bigram smoothing; compare coarse probabilities by marginalizing fine rare-class mass, and fine probabilities by lifting baseline UNK mass with a train-only rare-class prior. Each comparison uses a shared prediction alphabet and token denominator. Conditional rare-class cross entropy is reported separately. The already observed historical books are reused, with no fresh-holdout claim. New results are pending CI, and no human quality, recall, semantic qualification or codec change follows.
 
 ![Figure R96. Illustrative rare-token signatures and matched prediction alphabets.](figures/glimmerfable-potbot-rare-token-signatures.svg)
+
+### Normalized open-vocabulary spelling backoff (Figure R97)
+
+The completed signature-control artifact (18264092057, verified SHA-256 3ef7bae44c90422386a3990c15112575845f4c7840ab0eb2ab79758ebdb04cf1) shows improved conditional rare-class cross entropy on Dickens, Doyle and Wells, but fine-alphabet total perplexity improves only on Dickens (223.92 to 222.72) and worsens on Doyle (179.84 to 180.33) and Wells (217.55 to 219.30). All four arms pass all twelve synthetic families. The [next comparator](potbot-open-vocabulary-character-control-v1.md) therefore allocates coarse unknown-token mass to actual nonempty alphanumeric spellings, using established word-character backoff and known-lexicon exclusion [106], related to open-vocabulary morphological hybrids [107]. Fit character orders 1, 2 and 3 on training singleton types, retain the coarse word bigram and divide raw spelling probabilities outside the known vocabulary by the residual spelling mass. Compare the three orders on the same actual-word event space; report coarse scores separately. The original books are already observed, and the synthetic rewrite ranking remains structural only. New results pending CI, no human memorability, semantic admission, POS tagging, qualification or codec changes.
+
+![Figure R97. Normalized character spelling backoff and known-lexicon exclusion.](figures/glimmerfable-potbot-character-backoff.svg)
 
 ## Human delayed-recall study design sensitivity
 
