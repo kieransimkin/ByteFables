@@ -63,14 +63,17 @@ export function createBatchExchanger(reference,evidence){
    cache.set(k,ps);
   }return cache.get(k);
  }
- function propose(k,rng,{includePool=false}={}){
+ function propose(k,rng,{includePool=false,edges:explicitEdges=null,poolSize=4}={}){
+  assert.ok(Number.isInteger(poolSize)&&poolSize>=2&&poolSize<=4);
   const ps=eligible(k);if(!ps.length)return {status:'unavailable',strength:k,eligiblePairs:0};
   // Target high exposure before sampling quality. Same edge pair and strength for both arms.
-  const top=ps.slice(0,Math.min(8,ps.length)),chosen=top[draw(rng,top.length)],p=chosen.p;
+  const top=ps.slice(0,Math.min(8,ps.length));
+  const chosen=explicitEdges===null?top[draw(rng,top.length)]:ps.find(({p})=>JSON.stringify([p.a,p.b].map(e=>[e.sentence,e.node,e.index]))===JSON.stringify(explicitEdges));
+  assert.ok(chosen,'Explicit edge pair is not eligible at this strength');const p=chosen.p;
   const pa=sample(p.peersA,Math.min(32,p.peersA.length),rng),pb=sample(p.peersB,Math.min(32,p.peersB.length),rng);
   const risk=(word,peers)=>Math.max(...peers.map(w=>cos(word,w)));
   const gains=new Map(),gain=w=>{if(!gains.has(w))gains.set(w,risk(w,pa)-risk(w,pb));return gains.get(w);};
-  const pool=Array.from({length:4},()=>{
+  const pool=Array.from({length:poolSize},()=>{
    const left=sample(p.left,k,rng),right=sample(p.right,k,rng),edits=editsFor(p,left,right);
    return {edits,gain:mean(left.map((x,i)=>(gain(x)-gain(right[i]))/2))};
   });
