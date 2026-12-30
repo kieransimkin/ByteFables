@@ -1,0 +1,22 @@
+name: ByteFables Potbot qualified rewrite bridge
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/potbot-qualified-rewrites.py'
+      - 'tests/test_potbot_qualified_rewrites.py'
+      - 'docs/research-paper/potbot-rewrite-qualification-snapshot-v1.json'
+      - '.github/workflows/mnemonic-potbot-qualified-rewrites.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile experiments/mnemonic/potbot-qualified-rewrites.py tests/test_potbot_qualified_rewrites.py
+      - run: python -m unittest discover -s tests -p test_potbot_qualified_rewrites.py

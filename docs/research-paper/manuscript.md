@@ -1326,6 +1326,14 @@ The [protocol](relational-paraphrase-benchmark-protocol-v1.md) fixes 36 authored
 
 ![Figure R85. Relational paraphrase coverage factorial design.](figures/glimmerfable-relational-paraphrase-benchmark.svg)
 
+### Scoped Potbot qualification integration (Figure R86)
+
+The controlled relational diagnostic [run 52678766373](https://github.com/kieransimkin/ByteFables/actions/runs/52678766373) reported 864/864 structured and text cases correct with exact extraction, and 36/36 unsupported controls abstaining. The authored paraphrase [run 52679344268](https://github.com/kieransimkin/ByteFables/actions/runs/52679344268) reported 36/36 canonical controls, 12/36 correct authored queries with canonical context and 0/36 fully authored evaluations (all unsupported, conditional accuracy undefined). These workflow results are not independently artifact-audited here. The language extraction gap remains distinct from inference correctness.
+
+Potbot's [pinned qualification catalogue](https://github.com/Synsphere/Potbot/blob/0fa296e0cce05f1df0afa101e50ae44191225e0c/src/potbot/evaluation/offline_model_qualifications.json) records two exact standard-tier typed rewrite-selection profiles with 110/110 passing groups and 330/330 safe distinct noncopies. See [qualification snapshot](potbot-rewrite-qualification-snapshot-v1.json), [integration protocol](potbot-qualified-rewrite-integration-v1.md) and [source register](potbot-qualification-integration-sources-2026-12-30.md). Qwen3 4B stateful whole-plan grammar excludes copies; Qwen3.5 9B feasibility-preserving composite enforces quality through deterministic continuation constraints (329 multi-choice, one singleton). These separate cohorts are not a matched comparison or general paraphrase evidence. The offline bridge uses installed creator-evidence verification and full observed target matching; it builds/replays only independently reviewed typed source groups under exact profiles and cannot dispatch or grant admission. The precedence extraction and objective ranking development failures remain excluded. No new codec, arbitrary-text evaluator, human memorability or deployment claim. Installed-host verification remains pending.
+
+![Figure R86. Scoped Potbot rewrite-selection qualification results.](figures/glimmerfable-potbot-qualified-rewrites.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

@@ -1,0 +1,127 @@
+{
+  "schema": "BFL-potbot-rewrite-qualification-snapshot/1",
+  "source": {
+    "repository": "Synsphere/Potbot",
+    "commit": "0fa296e0cce05f1df0afa101e50ae44191225e0c",
+    "cataloguePath": "src/potbot/evaluation/offline_model_qualifications.json",
+    "catalogueGitBlob": "c7320a7e62d50461ad6cb09e8f2db0bc2069675a"
+  },
+  "profiles": [
+    {
+      "id": "qwen3-4b-stateful",
+      "model": "qwen3:4b-q5_K_M",
+      "role": "bytefables_stateful_controlled_rewrite_selection",
+      "scope": "bytefables-stateful-controlled-rewrite-selection/1",
+      "difficulty": "standard",
+      "recorded": "2026-12-30",
+      "qualificationStatus": "offline_qualified",
+      "artifact": {
+        "kind": "declared_runtime",
+        "sha256": "c8b03f06f543b071f140b79e5fba66929974233fb68182e438bc29f818ce1813",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b"
+      },
+      "evidenceSha256": "e7ec10e4638fc9f8b6e54dc38c1ad4aa1ebc4f59063f907033bde81010a0e56e",
+      "suiteSha256": "93e585f1e068dc35dd89385f48cc04eb20e1101d4c4e317817d98f30f2ed25dc",
+      "creatorRecordPath": "src/potbot/evaluation/bytefables_cloud_stateful_creator_quality.json",
+      "creatorRecordGitBlob": "c7bb095e30c5943bdc232f5ca23f97c38f8ba548",
+      "profileSha256": "1365e02131ab450150473a03b029a931af1469bb4c0fd318ec6da0d4486aaf9a",
+      "framing": "qwen3-b9354-empty-envelope",
+      "presentation": "plan-only",
+      "caseCount": 110,
+      "passed": 110,
+      "wilsonLower95": 0.9662560647018357,
+      "target": 0.95,
+      "attempts": 330,
+      "safeAttempts": 330,
+      "uniqueNoncopies": 330,
+      "styleAchievedAttempts": 292,
+      "meanGroupEdit": 0.4017663555930021,
+      "minimumGroupEdit": 0.2387853692201518,
+      "nativeMultiChoiceAttempts": null,
+      "nativeSingletonAttempts": null,
+      "deterministicFeasibility": false,
+      "limitations": [
+        "Creator-reviewed exact Qwen3 4B Q5_K_M CPU6 b9354 nonthinking profile; independently reviewed typed frames only",
+        "All 330 strictly safe distinct noncopies from 110 groups; no replay of original 288 attempts",
+        "Whole-plan grammar excludes source and prior exact copies only; no general prose, free paraphrase, human memorability or codec recovery",
+        "Observer verifies immutable artifacts only, not independent live PID; no CPU/GPU transfer, local availability or live admission"
+      ]
+    },
+    {
+      "id": "qwen35-9b-feasibility",
+      "model": "qwen3.5:9b-q4_K_M",
+      "role": "bytefables_feasibility_preserving_rewrite_selection",
+      "scope": "bytefables-stateful-feasibility-preserving-controlled-rewrite-selection/1",
+      "difficulty": "standard",
+      "recorded": "2026-12-29",
+      "qualificationStatus": "offline_qualified",
+      "artifact": {
+        "kind": "declared_runtime",
+        "sha256": "097a5b2d5f9d1d808f93e0519cfd91038391c823c35dacf497cc8e426f8970a2",
+        "revision": "bd0446ec8c04be2e485bcb415bd10a42adfbeaca"
+      },
+      "evidenceSha256": "334ef55646d48ddeb2b95bcb61e9e048cb42517fc5bbbab5e399091287eec78f",
+      "suiteSha256": "6d7623fa406e06d7bff0402537308012e237af1051cb9f555207431e8f8d7f6e",
+      "creatorRecordPath": "src/potbot/evaluation/bytefables_feasibility_creator_quality.json",
+      "creatorRecordGitBlob": "ed23a4a7e2784aa0b7f57acd53e40ee2692841ff",
+      "profileSha256": "bfcceb8f278b101003c242d3e86d520280bc9ca3f1e5da337072cbed05f9e92a",
+      "framing": "direct",
+      "presentation": "feasibility-preserving",
+      "caseCount": 110,
+      "passed": 110,
+      "wilsonLower95": 0.9662560647018357,
+      "target": 0.95,
+      "attempts": 330,
+      "safeAttempts": 330,
+      "uniqueNoncopies": 330,
+      "styleAchievedAttempts": 312,
+      "meanGroupEdit": 0.32842857987446933,
+      "minimumGroupEdit": 0.20689655172413793,
+      "nativeMultiChoiceAttempts": 329,
+      "nativeSingletonAttempts": 1,
+      "deterministicFeasibility": true,
+      "limitations": [
+        "Creator-reviewed exact Qwen3.5 9B model/runtime and deterministic constrained adapter; independently reviewed typed frames only",
+        "110 independent source groups and all 330 strict native attempts; 329 actual multi-choice, one singleton",
+        "Style/edit gate is satisfied by deterministic feasibility construction, not standalone LLM quality",
+        "No arbitrary paraphrase, free-text generation, semantic judging, memorability or codec recovery",
+        "Observer verifies immutable artifacts, not continuous independent live PID; current host ownership, availability and admission remain separate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "scope": "explicit-precedence-extraction",
+      "model": "Qwen3.5 4B",
+      "passed": 10,
+      "total": 12,
+      "status": "development_failed",
+      "evidenceSha256": "37b7fea5d059993773e40c8ef222035a793b76737ce474640d3d2dbb8172f9a0"
+    },
+    {
+      "scope": "GlimmerFable objective ranking",
+      "model": "Qwen3.5 4B",
+      "passed": 4,
+      "total": 12,
+      "status": "development_failed",
+      "evidenceSha256": "bdcefc672258f9fac2fe06a9fe5caa9f5d5e35397d960dab2d43f088e9d7b760"
+    },
+    {
+      "scope": "paired mutual-entailment contextual choice R3",
+      "model": "FineCat v2-S",
+      "passed": 8,
+      "total": 12,
+      "status": "development_failed",
+      "evidenceSha256": "d034cef7a0b423a3b71593426c006a0131a0fa432ebec61a0e0199f4bd8275c9"
+    },
+    {
+      "scope": "paired mutual-entailment contextual choice R3",
+      "model": "DeBERTa-small",
+      "passed": 8,
+      "total": 12,
+      "status": "development_failed",
+      "evidenceSha256": "4ea1a90189cf8d6af90b62636c6e9fb0df6a9e5c61a1943d4751df292edf0b16"
+    }
+  ],
+  "limitations": "Repository snapshot of scoped creator-reviewed offline catalogue results, not independent regrading, installed package authenticity, live admission or human memorability. Do not pool or compare separate cohorts as a matched model experiment."
+}
