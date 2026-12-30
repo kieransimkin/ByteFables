@@ -526,6 +526,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [81] Hansen, N., Auger, A., Brockhoff, D., & Tušar, T. (2022). Anytime performance assessment in blackbox optimization benchmarking. IEEE Transactions on Evolutionary Computation, 26, 1293–1305. https://doi.org/10.1109/TEVC.2022.3210897
 
+[82] Deb, K. (2000). An efficient constraint handling method for genetic algorithms. Computer Methods in Applied Mechanics and Engineering, 186(2–4), 311–338. https://doi.org/10.1016/S0045-7825(99)00389-8
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1227,6 +1229,12 @@ All eight original seed jobs succeeded (run 52654854915), but aggregation failed
 ![Figure R74. Native mean gains and both-width success for matched exposure-budget policies.](figures/glimmerfable-exposure-budget-results.svg)
 
 Targeted minus uniform allocation has positive mean native gains for every selector at both widths. Targeted exposure improves native scores by +0.40194/+0.52011 percentage points (256/264 bits), with both widths positive in all eight seeds. Targeted native ranking minus targeted exposure is −0.03029/−0.01463 pp; shared ranking minus targeted exposure is −0.00013/+0.11139 pp. Each of these targeted selectors improves both widths in eight seeds. The nonsemantic exposure decision uses zero semantic score inputs versus 4,096 per semantic policy, although all candidates were scored for the experiment and runtime was not isolated. At targeted exposure, exact full-language exposure is 21.03%/24.67%, not native probability. Native coherence proxy changes for targeted exposure are −0.09001/−0.03739 pp; gains in semantic distinctiveness are not uniform improvements across objectives. These descriptive results motivate a prospective cheap exposure-first operator and independently assessed coherence safeguards. They do not establish a statistically reliable ranking advantage, runtime saving, human recall benefit or permission to promote a codec.
+
+### Prospective exposure-first coherence safeguard (Figure R75)
+
+The [protocol](exposure-coherence-guard-protocol-v1.md) tests a fixed high-exposure edge and strength with four matched batches per seed, contrasting unguarded exposure, anchor retention, first-feasible and best-feasible policies. A zero development coherence floor at both widths follows the general motivation of feasibility-first constraint handling [82], not a validated non-inferiority threshold. Development uses the native coherence proxy only; semantic story assessment follows locked decisions, reducing finite-sample selection leakage [69]. Logical coherence-score counts, reference retention, conditional mutated means and joint held-out objective outcomes are reported. Local embedding-based proposal costs remain; no runtime or human recall claim. See [sources](exposure-coherence-guard-sources-2026-12-30.md). Results pending.
+
+![Figure R75. Exposure-first coherence safeguard (schematic).](figures/glimmerfable-exposure-coherence-guard.svg)
 
 ## Human delayed-recall study design sensitivity
 

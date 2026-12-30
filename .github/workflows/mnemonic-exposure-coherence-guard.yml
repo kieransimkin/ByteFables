@@ -1,0 +1,75 @@
+name: GlimmerFable exposure coherence guard
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/exposure-coherence-guard.mjs'
+      - 'experiments/mnemonic/pilot-exposure-coherence-guard.mjs'
+      - 'experiments/mnemonic/aggregate-exposure-coherence-guard.mjs'
+      - 'experiments/mnemonic/coordinated-exchange.mjs'
+      - 'tests/mnemonic-exposure-coherence-guard.test.mjs'
+      - '.github/workflows/mnemonic-exposure-coherence-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/pilot-exposure-coherence-guard.mjs && node --check experiments/mnemonic/aggregate-exposure-coherence-guard.mjs
+      - run: node --test tests/mnemonic-exposure-coherence-guard.test.mjs tests/mnemonic-exposure-budget-receipts.test.mjs tests/mnemonic-coordinated-exchange.test.mjs tests/mnemonic-semantic-distinctiveness.test.mjs
+  assess:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1296452865, 1296452866, 1296452867, 1296452868, 1296452869, 1296452870, 1296452871, 1296452872]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - run: node experiments/mnemonic/pilot-exposure-coherence-guard.mjs local-input qualification results ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seed-${{ matrix.seed }}
+          path: results/
+          if-no-files-found: error
+  combine:
+    needs: assess
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seed-*
+          path: shards
+      - run: node experiments/mnemonic/aggregate-exposure-coherence-guard.mjs shards report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-guard
+          path: |
+            report.json
+            shards/
+          if-no-files-found: error
