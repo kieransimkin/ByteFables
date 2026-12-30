@@ -84,6 +84,12 @@ def pareto(cohort, goal):
                        and (a > points[i][0] or b > points[i][1]) for a, b in points)]
 
 
+def correlation_summary(fixtures, arm, goal):
+    values = [f["statisticalCorrelations"][arm][goal] for f in fixtures
+              if f["statisticalCorrelations"][arm][goal] is not None]
+    return {"defined": len(values), "mean": mean(values) if values else None}
+
+
 def summarize(rows, ids):
     groups = {}
     for panel in _native.PANELS:
@@ -110,10 +116,7 @@ def summarize(rows, ids):
                     "meanDelta": {g: mean(f["policies"][p]["delta"][g] for f in fixtures)
                                   for g in METRICS}}
                     for p in POLICIES},
-                "correlations": {a: {g: {
-                    "defined": len(v), "mean": mean(v) if v else None}
-                    for g in METRICS if (v := [f["statisticalCorrelations"][a][g]
-                        for f in fixtures if f["statisticalCorrelations"][a][g] is not None]) or True}
+                "correlations": {a: {g: correlation_summary(fixtures, a, g) for g in METRICS}
                     for a in _native._ranker.PILOT_ARMS}}
     return groups
 
