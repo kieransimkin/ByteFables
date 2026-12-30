@@ -1,0 +1,42 @@
+name: GlimmerFable exposure-budget publication audit
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-exposure-budget-selection.py'
+      - 'experiments/mnemonic/verify-exposure-budget-publication.py'
+      - 'tests/test_exposure_budget_selection_audit.py'
+      - 'docs/research-paper/exposure-budget-results-v1.json'
+      - '.github/workflows/mnemonic-exposure-budget-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_exposure_budget_selection_audit.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-exposure-budget-selection-recovered
+          run-id: '52657845390'
+          github-token: '${{ github.token }}'
+          path: assessment
+      - run: python experiments/mnemonic/audit-exposure-budget-selection.py qualification assessment ad0e93281e4b8f04cd2da225fa906c5412946e37f5280984d2025b228ac1b29d audit.json
+      - run: python experiments/mnemonic/verify-exposure-budget-publication.py audit.json docs/research-paper/exposure-budget-results-v1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-exposure-budget-publication-audit
+          path: audit.json
+          if-no-files-found: error

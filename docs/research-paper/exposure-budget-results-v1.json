@@ -1,0 +1,478 @@
+{
+  "schema": "BFL-exposure-budget-publication/1",
+  "source": {
+    "originalRunId": 52654854915,
+    "recoveryRunId": 52657845390,
+    "artifactId": 18202960856,
+    "archiveSha256": "9820b2c4ca45d4f7f8611f1e72bf1f86e982b141bfa247faf9af4f1fdfbf95f0",
+    "reportSha256": "ad0e93281e4b8f04cd2da225fa906c5412946e37f5280984d2025b228ac1b29d",
+    "rerunId": 52657845298,
+    "rerunArtifactId": 18201268932,
+    "rerunArchiveSha256": "2cbb6d0680428b26b13e0f2761a90872ac0ee95ca44890e3d1848409c63fcba4"
+  },
+  "counts": {
+    "seeds": 8,
+    "cells": 51,
+    "overlapCells": 13,
+    "poolSlots": 102,
+    "qualified": 102,
+    "rejected": 0,
+    "opportunities": 64,
+    "evaluated": 64,
+    "missing": 0,
+    "developmentObservations": 6528,
+    "assessmentArmObservations": 8192,
+    "distinctQualifiedGenomes": 102,
+    "distinctAssessedSeedGenomes": 32
+  },
+  "fixtureCount": 1664,
+  "memberCount": 118,
+  "summary": {
+    "seeds": 8,
+    "byArm": {
+      "uniform-anchor": {
+        "evaluated": 8,
+        "missing": 0,
+        "bothWidthsPositive": 3,
+        "budget": {
+          "proposalSlots": 64,
+          "qualified": 64,
+          "developmentPairs": 4096,
+          "decisionSemanticScores": 0
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": -0.0005057525764364994,
+            "sharedDelta": 0.0009578702855048857,
+            "coherenceDelta": -0.0012441151073082004,
+            "nativeDistance": 0.17162024456521752,
+            "sharedDistance": 0.003057065217391304,
+            "sharedHit": 0.06640625,
+            "fullRankExposure": 0.0665899505408523
+          },
+          "33": {
+            "nativeDelta": 0.0008451670037313829,
+            "sharedDelta": 0.000688407212487123,
+            "coherenceDelta": -0.000221372379289247,
+            "nativeDistance": 0.126953125,
+            "sharedDistance": 0.0029296875,
+            "sharedHit": 0.0625,
+            "fullRankExposure": 0.07897577351820376
+          }
+        }
+      },
+      "uniform-exposure": {
+        "evaluated": 8,
+        "missing": 0,
+        "bothWidthsPositive": 5,
+        "budget": {
+          "proposalSlots": 64,
+          "qualified": 64,
+          "developmentPairs": 4096,
+          "decisionSemanticScores": 0
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.0013915603739924525,
+            "sharedDelta": 0.0021923341151855232,
+            "coherenceDelta": -0.0016591525052213568,
+            "nativeDistance": 0.17280910326086968,
+            "sharedDistance": 0.005010190217391304,
+            "sharedHit": 0.107421875,
+            "fullRankExposure": 0.12928186622147608
+          },
+          "33": {
+            "nativeDelta": 0.0032825528759713517,
+            "sharedDelta": 0.002483155873363772,
+            "coherenceDelta": -0.00030300368774152284,
+            "nativeDistance": 0.13134765625000003,
+            "sharedDistance": 0.007812499999999999,
+            "sharedHit": 0.1640625,
+            "fullRankExposure": 0.15217503478989647
+          }
+        }
+      },
+      "uniform-native": {
+        "evaluated": 8,
+        "missing": 0,
+        "bothWidthsPositive": 5,
+        "budget": {
+          "proposalSlots": 64,
+          "qualified": 64,
+          "developmentPairs": 4096,
+          "decisionSemanticScores": 4096
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.002177250276500038,
+            "sharedDelta": 0.002817560128829733,
+            "coherenceDelta": -0.0026976467373201487,
+            "nativeDistance": 0.17374320652173925,
+            "sharedDistance": 0.005264945652173912,
+            "sharedHit": 0.109375,
+            "fullRankExposure": 0.12878225985089073
+          },
+          "33": {
+            "nativeDelta": 0.0027538258621319393,
+            "sharedDelta": 0.0021981635551050318,
+            "coherenceDelta": -0.00015976957538974446,
+            "nativeDistance": 0.12972005208333334,
+            "sharedDistance": 0.006266276041666666,
+            "sharedHit": 0.140625,
+            "fullRankExposure": 0.15158119128888436
+          }
+        }
+      },
+      "uniform-shared": {
+        "evaluated": 8,
+        "missing": 0,
+        "bothWidthsPositive": 6,
+        "budget": {
+          "proposalSlots": 64,
+          "qualified": 64,
+          "developmentPairs": 4096,
+          "decisionSemanticScores": 4096
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.0020029556668291564,
+            "sharedDelta": 0.0027871758197024372,
+            "coherenceDelta": -0.0018953070082387577,
+            "nativeDistance": 0.1729789402173914,
+            "sharedDistance": 0.005264945652173912,
+            "sharedHit": 0.109375,
+            "fullRankExposure": 0.128740197110885
+          },
+          "33": {
+            "nativeDelta": 0.0039664527578339645,
+            "sharedDelta": 0.0021964278506871535,
+            "coherenceDelta": -0.00005933685875579705,
+            "nativeDistance": 0.12980143229166669,
+            "sharedDistance": 0.006754557291666664,
+            "sharedHit": 0.15234375,
+            "fullRankExposure": 0.15153121375743817
+          }
+        }
+      },
+      "targeted-anchor": {
+        "evaluated": 8,
+        "missing": 0,
+        "bothWidthsPositive": 5,
+        "budget": {
+          "proposalSlots": 64,
+          "qualified": 64,
+          "developmentPairs": 4096,
+          "decisionSemanticScores": 0
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.0011839773200708152,
+            "sharedDelta": 0.001924410979426945,
+            "coherenceDelta": -0.0008535285762806578,
+            "nativeDistance": 0.1718750000000001,
+            "sharedDistance": 0.004245923913043478,
+            "sharedHit": 0.08984375,
+            "fullRankExposure": 0.10896054685683937
+          },
+          "33": {
+            "nativeDelta": 0.003342538605424233,
+            "sharedDelta": 0.0022111588995982687,
+            "coherenceDelta": -0.000058421347420935243,
+            "nativeDistance": 0.13045247395833334,
+            "sharedDistance": 0.006673177083333333,
+            "sharedHit": 0.138671875,
+            "fullRankExposure": 0.12845994639042677
+          }
+        }
+      },
+      "targeted-exposure": {
+        "evaluated": 8,
+        "missing": 0,
+        "bothWidthsPositive": 8,
+        "budget": {
+          "proposalSlots": 64,
+          "qualified": 64,
+          "developmentPairs": 4096,
+          "decisionSemanticScores": 0
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.004019416636430856,
+            "sharedDelta": 0.0043016385293176375,
+            "coherenceDelta": -0.0009001438123737396,
+            "nativeDistance": 0.17680027173913057,
+            "sharedDistance": 0.009001358695652172,
+            "sharedHit": 0.1953125,
+            "fullRankExposure": 0.21031476723998851
+          },
+          "33": {
+            "nativeDelta": 0.005201125602371506,
+            "sharedDelta": 0.004977160264572558,
+            "coherenceDelta": -0.00037385924305525175,
+            "nativeDistance": 0.13533528645833334,
+            "sharedDistance": 0.012613932291666664,
+            "sharedHit": 0.255859375,
+            "fullRankExposure": 0.24673552319909822
+          }
+        }
+      },
+      "targeted-native": {
+        "evaluated": 8,
+        "missing": 0,
+        "bothWidthsPositive": 8,
+        "budget": {
+          "proposalSlots": 64,
+          "qualified": 64,
+          "developmentPairs": 4096,
+          "decisionSemanticScores": 4096
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.0037165057983150856,
+            "sharedDelta": 0.00431702521273379,
+            "coherenceDelta": -0.002006972856565206,
+            "nativeDistance": 0.1780740489130436,
+            "sharedDistance": 0.010444972826086954,
+            "sharedHit": 0.208984375,
+            "fullRankExposure": 0.21031476723998851
+          },
+          "33": {
+            "nativeDelta": 0.0050547770170792155,
+            "sharedDelta": 0.004941061265067598,
+            "coherenceDelta": -0.00010938919757875511,
+            "nativeDistance": 0.13460286458333334,
+            "sharedDistance": 0.01220703125,
+            "sharedHit": 0.25390625,
+            "fullRankExposure": 0.24673552319909822
+          }
+        }
+      },
+      "targeted-shared": {
+        "evaluated": 8,
+        "missing": 0,
+        "bothWidthsPositive": 8,
+        "budget": {
+          "proposalSlots": 64,
+          "qualified": 64,
+          "developmentPairs": 4096,
+          "decisionSemanticScores": 4096
+        },
+        "byWidth": {
+          "32": {
+            "nativeDelta": 0.004018139683198745,
+            "sharedDelta": 0.005138139024070162,
+            "coherenceDelta": -0.0020807235863616385,
+            "nativeDistance": 0.1773097826086958,
+            "sharedDistance": 0.009765624999999998,
+            "sharedHit": 0.201171875,
+            "fullRankExposure": 0.21031476723998851
+          },
+          "33": {
+            "nativeDelta": 0.006314977378359814,
+            "sharedDelta": 0.005723511009025841,
+            "coherenceDelta": -0.00006206501505107587,
+            "nativeDistance": 0.13525390625000003,
+            "sharedDistance": 0.012939453124999998,
+            "sharedHit": 0.267578125,
+            "fullRankExposure": 0.24673552319909822
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "uniform-native-minus-uniform-exposure": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0007856899025075861,
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": -0.0005287270138394124,
+          "wins": 2,
+          "ties": 3,
+          "losses": 3
+        }
+      },
+      "uniform-shared-minus-uniform-exposure": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0006113952928367039,
+          "wins": 4,
+          "ties": 3,
+          "losses": 1
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0006838998818626124,
+          "wins": 3,
+          "ties": 3,
+          "losses": 2
+        }
+      },
+      "uniform-exposure-minus-uniform-anchor": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0018973129504289516,
+          "wins": 4,
+          "ties": 2,
+          "losses": 2
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0024373858722399684,
+          "wins": 6,
+          "ties": 2,
+          "losses": 0
+        }
+      },
+      "uniform-native-minus-uniform-shared": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.00017429460967088221,
+          "wins": 2,
+          "ties": 4,
+          "losses": 2
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": -0.0012126268957020248,
+          "wins": 1,
+          "ties": 4,
+          "losses": 3
+        }
+      },
+      "targeted-native-minus-targeted-exposure": {
+        "32": {
+          "n": 8,
+          "meanDelta": -0.00030291083811577154,
+          "wins": 2,
+          "ties": 3,
+          "losses": 3
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": -0.00014634858529229074,
+          "wins": 2,
+          "ties": 3,
+          "losses": 3
+        }
+      },
+      "targeted-shared-minus-targeted-exposure": {
+        "32": {
+          "n": 8,
+          "meanDelta": -0.0000012769532321112251,
+          "wins": 2,
+          "ties": 4,
+          "losses": 2
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0011138517759883078,
+          "wins": 3,
+          "ties": 4,
+          "losses": 1
+        }
+      },
+      "targeted-exposure-minus-targeted-anchor": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.002835439316360042,
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0018585869969472736,
+          "wins": 4,
+          "ties": 3,
+          "losses": 1
+        }
+      },
+      "targeted-native-minus-targeted-shared": {
+        "32": {
+          "n": 8,
+          "meanDelta": -0.0003016338848836603,
+          "wins": 1,
+          "ties": 4,
+          "losses": 3
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": -0.0012602003612805985,
+          "wins": 1,
+          "ties": 4,
+          "losses": 3
+        }
+      },
+      "targeted-anchor-minus-uniform-anchor": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0016897298965073144,
+          "wins": 3,
+          "ties": 4,
+          "losses": 1
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0024973716016928496,
+          "wins": 4,
+          "ties": 4,
+          "losses": 0
+        }
+      },
+      "targeted-exposure-minus-uniform-exposure": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.002627856262438405,
+          "wins": 4,
+          "ties": 4,
+          "losses": 0
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.001918572726400155,
+          "wins": 3,
+          "ties": 4,
+          "losses": 1
+        }
+      },
+      "targeted-native-minus-uniform-native": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.001539255521815047,
+          "wins": 4,
+          "ties": 3,
+          "losses": 1
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.0023009511549472767,
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        }
+      },
+      "targeted-shared-minus-uniform-shared": {
+        "32": {
+          "n": 8,
+          "meanDelta": 0.0020151840163695894,
+          "wins": 5,
+          "ties": 2,
+          "losses": 1
+        },
+        "33": {
+          "n": 8,
+          "meanDelta": 0.00234852462052585,
+          "wins": 6,
+          "ties": 2,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "limitations": "Original recovery and fresh rerun printed identical summaries; no byte-identical rerun report claim. Descriptive fixed synthetic experiment. Logical decision input counts are not measured runtime. Full independent structural publication gate pending."
+}
