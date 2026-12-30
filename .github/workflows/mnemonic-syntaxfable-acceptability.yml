@@ -4,6 +4,9 @@ on:
     paths:
       - 'experiments/mnemonic/syntaxfable-acceptability-baseline.py'
       - 'tests/test_syntaxfable_acceptability_baseline.py'
+      - 'experiments/mnemonic/syntaxfable-training-source-holdout.py'
+      - 'tests/test_syntaxfable_training_source_holdout.py'
+      - 'docs/research-paper/syntaxfable-independent-summary-v1.json'
       - '.github/workflows/mnemonic-syntaxfable-acceptability.yml'
   workflow_dispatch:
 permissions:
@@ -11,13 +14,14 @@ permissions:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_syntaxfable_acceptability_baseline.py -v
+      - run: python -m unittest discover -s tests -p test_syntaxfable_training_source_holdout.py -v
       - name: Retrieve pinned research corpus
         run: |
           mkdir -p cola
@@ -30,4 +34,10 @@ jobs:
         with:
           name: syntaxfable-acceptability-baseline
           path: syntaxfable-acceptability.json
+          if-no-files-found: error
+      - run: python experiments/mnemonic/syntaxfable-training-source-holdout.py cola/in_domain_train.tsv > syntaxfable-training-source-holdout.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-training-source-holdout
+          path: syntaxfable-training-source-holdout.json
           if-no-files-found: error

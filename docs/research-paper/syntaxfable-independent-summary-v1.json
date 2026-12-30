@@ -1,0 +1,2389 @@
+{
+  "schema": "BFL-syntaxfable-independent-summary/1",
+  "sourceCommit": "13306bdd04e5320fb8760e211f1a4cf264517196",
+  "sourceBlob": "4ba136cd459da36188cfb66a7dd3f1bef34bf15e",
+  "modelFamily": "SyntaxFable",
+  "corpusCommit": "dd095d3646ed05a315280aaa8ed4ec84ba435b3e",
+  "sourceBlobs": {
+    "in_domain_train": "d5722199f4dae228941f31c3bbadc00feb0ede93",
+    "in_domain_dev": "c416c553db72e0e117e887037802431a8886140e",
+    "out_of_domain_dev": "7772750a3b19bd9c97f35647d34b041b2b34b447"
+  },
+  "trainingRows": 8551,
+  "vocabularySizes": {
+    "lexical-unigram": 3555,
+    "lexical-bigram": 14237,
+    "class-bigram": 1183,
+    "combined": 15420
+  },
+  "splits": {
+    "in_domain_dev": {
+      "overlaps": 7,
+      "all": {
+        "lexical-unigram": {
+          "pooled": {
+            "n": 527,
+            "positive": 365,
+            "negative": 162,
+            "concordant": 34818,
+            "discordant": 24311,
+            "tied": 1,
+            "auc": 0.5888466091662439
+          },
+          "bySource": {
+            "ad03": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 323,
+              "discordant": 325,
+              "tied": 0,
+              "auc": 0.4984567901234568
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 4,
+              "tied": 0,
+              "auc": 0
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 6,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "bc01": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 318,
+              "discordant": 330,
+              "tied": 0,
+              "auc": 0.49074074074074076
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 236,
+              "discordant": 171,
+              "tied": 0,
+              "auc": 0.5798525798525799
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 22,
+              "discordant": 14,
+              "tied": 0,
+              "auc": 0.6111111111111112
+            },
+            "d_98": {
+              "n": 10,
+              "positive": 8,
+              "negative": 2,
+              "concordant": 12,
+              "discordant": 4,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 3,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 1319,
+              "discordant": 1024,
+              "tied": 0,
+              "auc": 0.5629534784464362
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 803,
+              "discordant": 626,
+              "tied": 1,
+              "auc": 0.5618881118881119
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 56,
+              "positive": 33,
+              "negative": 23,
+              "concordant": 462,
+              "discordant": 297,
+              "tied": 0,
+              "auc": 0.6086956521739131
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 17,
+              "discordant": 7,
+              "tied": 0,
+              "auc": 0.7083333333333334
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 15,
+              "discordant": 5,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 234,
+              "discordant": 102,
+              "tied": 0,
+              "auc": 0.6964285714285714
+            }
+          },
+          "macroAuc": 0.6120328835070181
+        },
+        "lexical-bigram": {
+          "pooled": {
+            "n": 527,
+            "positive": 365,
+            "negative": 162,
+            "concordant": 37077,
+            "discordant": 22053,
+            "tied": 0,
+            "auc": 0.6270421106037545
+          },
+          "bySource": {
+            "ad03": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 329,
+              "discordant": 319,
+              "tied": 0,
+              "auc": 0.5077160493827161
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 1,
+              "discordant": 3,
+              "tied": 0,
+              "auc": 0.25
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 6,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "bc01": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 381,
+              "discordant": 267,
+              "tied": 0,
+              "auc": 0.5879629629629629
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 280,
+              "discordant": 127,
+              "tied": 0,
+              "auc": 0.687960687960688
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 26,
+              "discordant": 10,
+              "tied": 0,
+              "auc": 0.7222222222222222
+            },
+            "d_98": {
+              "n": 10,
+              "positive": 8,
+              "negative": 2,
+              "concordant": 7,
+              "discordant": 9,
+              "tied": 0,
+              "auc": 0.4375
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 3,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 1446,
+              "discordant": 897,
+              "tied": 0,
+              "auc": 0.617157490396927
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 822,
+              "discordant": 608,
+              "tied": 0,
+              "auc": 0.5748251748251748
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 56,
+              "positive": 33,
+              "negative": 23,
+              "concordant": 504,
+              "discordant": 255,
+              "tied": 0,
+              "auc": 0.6640316205533597
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 16,
+              "discordant": 8,
+              "tied": 0,
+              "auc": 0.6666666666666666
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 14,
+              "discordant": 6,
+              "tied": 0,
+              "auc": 0.7
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 222,
+              "discordant": 114,
+              "tied": 0,
+              "auc": 0.6607142857142857
+            }
+          },
+          "macroAuc": 0.6304826543346431
+        },
+        "class-bigram": {
+          "pooled": {
+            "n": 527,
+            "positive": 365,
+            "negative": 162,
+            "concordant": 33207,
+            "discordant": 25904,
+            "tied": 19,
+            "auc": 0.5617537628953154
+          },
+          "bySource": {
+            "ad03": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 282,
+              "discordant": 366,
+              "tied": 0,
+              "auc": 0.4351851851851852
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 4,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 6,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "bc01": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 441,
+              "discordant": 207,
+              "tied": 0,
+              "auc": 0.6805555555555556
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 193,
+              "discordant": 214,
+              "tied": 0,
+              "auc": 0.4742014742014742
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 17,
+              "discordant": 19,
+              "tied": 0,
+              "auc": 0.4722222222222222
+            },
+            "d_98": {
+              "n": 10,
+              "positive": 8,
+              "negative": 2,
+              "concordant": 4,
+              "discordant": 12,
+              "tied": 0,
+              "auc": 0.25
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 3,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 1242,
+              "discordant": 1100,
+              "tied": 1,
+              "auc": 0.5303030303030303
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 880,
+              "discordant": 546,
+              "tied": 4,
+              "auc": 0.6167832167832168
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 56,
+              "positive": 33,
+              "negative": 23,
+              "concordant": 424,
+              "discordant": 335,
+              "tied": 0,
+              "auc": 0.5586297760210803
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 6,
+              "discordant": 18,
+              "tied": 0,
+              "auc": 0.25
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 13,
+              "discordant": 7,
+              "tied": 0,
+              "auc": 0.65
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 209,
+              "discordant": 127,
+              "tied": 0,
+              "auc": 0.6220238095238095
+            }
+          },
+          "macroAuc": 0.5921360192711125
+        },
+        "combined": {
+          "pooled": {
+            "n": 527,
+            "positive": 365,
+            "negative": 162,
+            "concordant": 36955,
+            "discordant": 22175,
+            "tied": 0,
+            "auc": 0.6249788601386775
+          },
+          "bySource": {
+            "ad03": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 317,
+              "discordant": 331,
+              "tied": 0,
+              "auc": 0.48919753086419754
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 2,
+              "discordant": 2,
+              "tied": 0,
+              "auc": 0.5
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 6,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "bc01": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 404,
+              "discordant": 244,
+              "tied": 0,
+              "auc": 0.6234567901234568
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 265,
+              "discordant": 142,
+              "tied": 0,
+              "auc": 0.6511056511056511
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 24,
+              "discordant": 12,
+              "tied": 0,
+              "auc": 0.6666666666666666
+            },
+            "d_98": {
+              "n": 10,
+              "positive": 8,
+              "negative": 2,
+              "concordant": 8,
+              "discordant": 8,
+              "tied": 0,
+              "auc": 0.5
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 3,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 1455,
+              "discordant": 888,
+              "tied": 0,
+              "auc": 0.6209987195902689
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 846,
+              "discordant": 584,
+              "tied": 0,
+              "auc": 0.5916083916083916
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 56,
+              "positive": 33,
+              "negative": 23,
+              "concordant": 488,
+              "discordant": 271,
+              "tied": 0,
+              "auc": 0.6429512516469038
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 15,
+              "discordant": 9,
+              "tied": 0,
+              "auc": 0.625
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 13,
+              "discordant": 7,
+              "tied": 0,
+              "auc": 0.65
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 223,
+              "discordant": 113,
+              "tied": 0,
+              "auc": 0.6636904761904762
+            }
+          },
+          "macroAuc": 0.6410482484140009
+        },
+        "constant": {
+          "pooled": {
+            "n": 527,
+            "positive": 365,
+            "negative": 162,
+            "concordant": 0,
+            "discordant": 0,
+            "tied": 59130,
+            "auc": 0.5
+          },
+          "bySource": {
+            "ad03": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 648,
+              "auc": 0.5
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 4,
+              "auc": 0.5
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 6,
+              "auc": 0.5
+            },
+            "bc01": {
+              "n": 54,
+              "positive": 36,
+              "negative": 18,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 648,
+              "auc": 0.5
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 407,
+              "auc": 0.5
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 36,
+              "auc": 0.5
+            },
+            "d_98": {
+              "n": 10,
+              "positive": 8,
+              "negative": 2,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 16,
+              "auc": 0.5
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 4,
+              "auc": 0.5
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 2343,
+              "auc": 0.5
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 1430,
+              "auc": 0.5
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 56,
+              "positive": 33,
+              "negative": 23,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 759,
+              "auc": 0.5
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 24,
+              "auc": 0.5
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 20,
+              "auc": 0.5
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 336,
+              "auc": 0.5
+            }
+          },
+          "macroAuc": 0.5
+        }
+      },
+      "withoutTrainOverlap": {
+        "lexical-unigram": {
+          "pooled": {
+            "n": 520,
+            "positive": 360,
+            "negative": 160,
+            "concordant": 33875,
+            "discordant": 23724,
+            "tied": 1,
+            "auc": 0.5881163194444444
+          },
+          "bySource": {
+            "ad03": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 310,
+              "discordant": 302,
+              "tied": 0,
+              "auc": 0.5065359477124183
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 4,
+              "tied": 0,
+              "auc": 0
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 6,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "bc01": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 286,
+              "discordant": 326,
+              "tied": 0,
+              "auc": 0.4673202614379085
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 236,
+              "discordant": 171,
+              "tied": 0,
+              "auc": 0.5798525798525799
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 22,
+              "discordant": 14,
+              "tied": 0,
+              "auc": 0.6111111111111112
+            },
+            "d_98": {
+              "n": 8,
+              "positive": 7,
+              "negative": 1,
+              "concordant": 6,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0.8571428571428571
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 3,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 1319,
+              "discordant": 1024,
+              "tied": 0,
+              "auc": 0.5629534784464362
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 803,
+              "discordant": 626,
+              "tied": 1,
+              "auc": 0.5618881118881119
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 55,
+              "positive": 33,
+              "negative": 22,
+              "concordant": 435,
+              "discordant": 291,
+              "tied": 0,
+              "auc": 0.5991735537190083
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 17,
+              "discordant": 7,
+              "tied": 0,
+              "auc": 0.7083333333333334
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 15,
+              "discordant": 5,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 234,
+              "discordant": 102,
+              "tied": 0,
+              "auc": 0.6964285714285714
+            }
+          },
+          "macroAuc": 0.617909986148024
+        },
+        "lexical-bigram": {
+          "pooled": {
+            "n": 520,
+            "positive": 360,
+            "negative": 160,
+            "concordant": 36035,
+            "discordant": 21565,
+            "tied": 0,
+            "auc": 0.6256076388888889
+          },
+          "bySource": {
+            "ad03": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 316,
+              "discordant": 296,
+              "tied": 0,
+              "auc": 0.5163398692810458
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 1,
+              "discordant": 3,
+              "tied": 0,
+              "auc": 0.25
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 6,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "bc01": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 346,
+              "discordant": 266,
+              "tied": 0,
+              "auc": 0.565359477124183
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 280,
+              "discordant": 127,
+              "tied": 0,
+              "auc": 0.687960687960688
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 26,
+              "discordant": 10,
+              "tied": 0,
+              "auc": 0.7222222222222222
+            },
+            "d_98": {
+              "n": 8,
+              "positive": 7,
+              "negative": 1,
+              "concordant": 2,
+              "discordant": 5,
+              "tied": 0,
+              "auc": 0.2857142857142857
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 3,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 1446,
+              "discordant": 897,
+              "tied": 0,
+              "auc": 0.617157490396927
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 822,
+              "discordant": 608,
+              "tied": 0,
+              "auc": 0.5748251748251748
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 55,
+              "positive": 33,
+              "negative": 22,
+              "concordant": 474,
+              "discordant": 252,
+              "tied": 0,
+              "auc": 0.6528925619834711
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 16,
+              "discordant": 8,
+              "tied": 0,
+              "auc": 0.6666666666666666
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 14,
+              "discordant": 6,
+              "tied": 0,
+              "auc": 0.7
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 222,
+              "discordant": 114,
+              "tied": 0,
+              "auc": 0.6607142857142857
+            }
+          },
+          "macroAuc": 0.6178466229920678
+        },
+        "class-bigram": {
+          "pooled": {
+            "n": 520,
+            "positive": 360,
+            "negative": 160,
+            "concordant": 32422,
+            "discordant": 25161,
+            "tied": 17,
+            "auc": 0.5630295138888889
+          },
+          "bySource": {
+            "ad03": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 264,
+              "discordant": 348,
+              "tied": 0,
+              "auc": 0.43137254901960786
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 4,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 6,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "bc01": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 407,
+              "discordant": 205,
+              "tied": 0,
+              "auc": 0.6650326797385621
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 193,
+              "discordant": 214,
+              "tied": 0,
+              "auc": 0.4742014742014742
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 17,
+              "discordant": 19,
+              "tied": 0,
+              "auc": 0.4722222222222222
+            },
+            "d_98": {
+              "n": 8,
+              "positive": 7,
+              "negative": 1,
+              "concordant": 1,
+              "discordant": 6,
+              "tied": 0,
+              "auc": 0.14285714285714285
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 3,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 1242,
+              "discordant": 1100,
+              "tied": 1,
+              "auc": 0.5303030303030303
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 880,
+              "discordant": 546,
+              "tied": 4,
+              "auc": 0.6167832167832168
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 55,
+              "positive": 33,
+              "negative": 22,
+              "concordant": 415,
+              "discordant": 311,
+              "tied": 0,
+              "auc": 0.571625344352617
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 6,
+              "discordant": 18,
+              "tied": 0,
+              "auc": 0.25
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 13,
+              "discordant": 7,
+              "tied": 0,
+              "auc": 0.65
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 209,
+              "discordant": 127,
+              "tied": 0,
+              "auc": 0.6220238095238095
+            }
+          },
+          "macroAuc": 0.5840301049286917
+        },
+        "combined": {
+          "pooled": {
+            "n": 520,
+            "positive": 360,
+            "negative": 160,
+            "concordant": 35937,
+            "discordant": 21663,
+            "tied": 0,
+            "auc": 0.62390625
+          },
+          "bySource": {
+            "ad03": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 306,
+              "discordant": 306,
+              "tied": 0,
+              "auc": 0.5
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 2,
+              "discordant": 2,
+              "tied": 0,
+              "auc": 0.5
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 6,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            },
+            "bc01": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 368,
+              "discordant": 244,
+              "tied": 0,
+              "auc": 0.6013071895424836
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 265,
+              "discordant": 142,
+              "tied": 0,
+              "auc": 0.6511056511056511
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 24,
+              "discordant": 12,
+              "tied": 0,
+              "auc": 0.6666666666666666
+            },
+            "d_98": {
+              "n": 8,
+              "positive": 7,
+              "negative": 1,
+              "concordant": 1,
+              "discordant": 6,
+              "tied": 0,
+              "auc": 0.14285714285714285
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 3,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 1455,
+              "discordant": 888,
+              "tied": 0,
+              "auc": 0.6209987195902689
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 846,
+              "discordant": 584,
+              "tied": 0,
+              "auc": 0.5916083916083916
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 55,
+              "positive": 33,
+              "negative": 22,
+              "concordant": 461,
+              "discordant": 265,
+              "tied": 0,
+              "auc": 0.6349862258953168
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 15,
+              "discordant": 9,
+              "tied": 0,
+              "auc": 0.625
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 13,
+              "discordant": 7,
+              "tied": 0,
+              "auc": 0.65
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 223,
+              "discordant": 113,
+              "tied": 0,
+              "auc": 0.6636904761904762
+            }
+          },
+          "macroAuc": 0.6141586045325998
+        },
+        "constant": {
+          "pooled": {
+            "n": 520,
+            "positive": 360,
+            "negative": 160,
+            "concordant": 0,
+            "discordant": 0,
+            "tied": 57600,
+            "auc": 0.5
+          },
+          "bySource": {
+            "ad03": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 612,
+              "auc": 0.5
+            },
+            "b_73": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 4,
+              "auc": 0.5
+            },
+            "b_82": {
+              "n": 5,
+              "positive": 2,
+              "negative": 3,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 6,
+              "auc": 0.5
+            },
+            "bc01": {
+              "n": 52,
+              "positive": 34,
+              "negative": 18,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 612,
+              "auc": 0.5
+            },
+            "c_13": {
+              "n": 48,
+              "positive": 37,
+              "negative": 11,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 407,
+              "auc": 0.5
+            },
+            "cj99": {
+              "n": 13,
+              "positive": 9,
+              "negative": 4,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 36,
+              "auc": 0.5
+            },
+            "d_98": {
+              "n": 8,
+              "positive": 7,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 7,
+              "auc": 0.5
+            },
+            "g_81": {
+              "n": 5,
+              "positive": 4,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 4,
+              "auc": 0.5
+            },
+            "gj04": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "kl93": {
+              "n": 7,
+              "positive": 7,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "ks08": {
+              "n": 104,
+              "positive": 71,
+              "negative": 33,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 2343,
+              "auc": 0.5
+            },
+            "l-93": {
+              "n": 81,
+              "positive": 55,
+              "negative": 26,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 1430,
+              "auc": 0.5
+            },
+            "m_02": {
+              "n": 25,
+              "positive": 25,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "r-67": {
+              "n": 55,
+              "positive": 33,
+              "negative": 22,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 726,
+              "auc": 0.5
+            },
+            "rhl07": {
+              "n": 10,
+              "positive": 6,
+              "negative": 4,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 24,
+              "auc": 0.5
+            },
+            "sgww85": {
+              "n": 9,
+              "positive": 5,
+              "negative": 4,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 20,
+              "auc": 0.5
+            },
+            "sks13": {
+              "n": 38,
+              "positive": 24,
+              "negative": 14,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 336,
+              "auc": 0.5
+            }
+          },
+          "macroAuc": 0.5
+        }
+      }
+    },
+    "out_of_domain_dev": {
+      "overlaps": 12,
+      "all": {
+        "lexical-unigram": {
+          "pooled": {
+            "n": 516,
+            "positive": 354,
+            "negative": 162,
+            "concordant": 30515,
+            "discordant": 26823,
+            "tied": 10,
+            "auc": 0.5321894399107205
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 121,
+              "discordant": 115,
+              "tied": 4,
+              "auc": 0.5125
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 696,
+              "discordant": 861,
+              "tied": 3,
+              "auc": 0.44711538461538464
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 217,
+              "discordant": 160,
+              "tied": 0,
+              "auc": 0.5755968169761273
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 411,
+              "discordant": 289,
+              "tied": 0,
+              "auc": 0.5871428571428572
+            },
+            "swb04": {
+              "n": 222,
+              "positive": 157,
+              "negative": 65,
+              "concordant": 5641,
+              "discordant": 4562,
+              "tied": 2,
+              "auc": 0.5528662420382165
+            },
+            "w_80": {
+              "n": 83,
+              "positive": 61,
+              "negative": 22,
+              "concordant": 637,
+              "discordant": 704,
+              "tied": 1,
+              "auc": 0.4750372578241431
+            }
+          },
+          "macroAuc": 0.5250430930994548
+        },
+        "lexical-bigram": {
+          "pooled": {
+            "n": 516,
+            "positive": 354,
+            "negative": 162,
+            "concordant": 32697,
+            "discordant": 24647,
+            "tied": 4,
+            "auc": 0.5701855339331798
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 131,
+              "discordant": 109,
+              "tied": 0,
+              "auc": 0.5458333333333333
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 761,
+              "discordant": 796,
+              "tied": 3,
+              "auc": 0.48878205128205127
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 231,
+              "discordant": 146,
+              "tied": 0,
+              "auc": 0.6127320954907162
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 454,
+              "discordant": 246,
+              "tied": 0,
+              "auc": 0.6485714285714286
+            },
+            "swb04": {
+              "n": 222,
+              "positive": 157,
+              "negative": 65,
+              "concordant": 6001,
+              "discordant": 4203,
+              "tied": 1,
+              "auc": 0.588094071533562
+            },
+            "w_80": {
+              "n": 83,
+              "positive": 61,
+              "negative": 22,
+              "concordant": 697,
+              "discordant": 645,
+              "tied": 0,
+              "auc": 0.5193740685543964
+            }
+          },
+          "macroAuc": 0.5672311747942479
+        },
+        "class-bigram": {
+          "pooled": {
+            "n": 516,
+            "positive": 354,
+            "negative": 162,
+            "concordant": 29197,
+            "discordant": 28139,
+            "tied": 12,
+            "auc": 0.5092243844597893
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 134,
+              "discordant": 104,
+              "tied": 2,
+              "auc": 0.5625
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 716,
+              "discordant": 841,
+              "tied": 3,
+              "auc": 0.4599358974358974
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 145,
+              "discordant": 232,
+              "tied": 0,
+              "auc": 0.38461538461538464
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 443,
+              "discordant": 257,
+              "tied": 0,
+              "auc": 0.6328571428571429
+            },
+            "swb04": {
+              "n": 222,
+              "positive": 157,
+              "negative": 65,
+              "concordant": 5154,
+              "discordant": 5046,
+              "tied": 5,
+              "auc": 0.5052915237628613
+            },
+            "w_80": {
+              "n": 83,
+              "positive": 61,
+              "negative": 22,
+              "concordant": 707,
+              "discordant": 633,
+              "tied": 2,
+              "auc": 0.5275707898658718
+            }
+          },
+          "macroAuc": 0.5121284564228596
+        },
+        "combined": {
+          "pooled": {
+            "n": 516,
+            "positive": 354,
+            "negative": 162,
+            "concordant": 31952,
+            "discordant": 25393,
+            "tied": 3,
+            "auc": 0.5571859524307735
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 133,
+              "discordant": 107,
+              "tied": 0,
+              "auc": 0.5541666666666667
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 726,
+              "discordant": 831,
+              "tied": 3,
+              "auc": 0.46634615384615385
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 207,
+              "discordant": 170,
+              "tied": 0,
+              "auc": 0.5490716180371353
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 445,
+              "discordant": 255,
+              "tied": 0,
+              "auc": 0.6357142857142857
+            },
+            "swb04": {
+              "n": 222,
+              "positive": 157,
+              "negative": 65,
+              "concordant": 5877,
+              "discordant": 4328,
+              "tied": 0,
+              "auc": 0.5758941695247428
+            },
+            "w_80": {
+              "n": 83,
+              "positive": 61,
+              "negative": 22,
+              "concordant": 700,
+              "discordant": 642,
+              "tied": 0,
+              "auc": 0.5216095380029806
+            }
+          },
+          "macroAuc": 0.5504670719653275
+        },
+        "constant": {
+          "pooled": {
+            "n": 516,
+            "positive": 354,
+            "negative": 162,
+            "concordant": 0,
+            "discordant": 0,
+            "tied": 57348,
+            "auc": 0.5
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 240,
+              "auc": 0.5
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 1560,
+              "auc": 0.5
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 377,
+              "auc": 0.5
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 700,
+              "auc": 0.5
+            },
+            "swb04": {
+              "n": 222,
+              "positive": 157,
+              "negative": 65,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 10205,
+              "auc": 0.5
+            },
+            "w_80": {
+              "n": 83,
+              "positive": 61,
+              "negative": 22,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 1342,
+              "auc": 0.5
+            }
+          },
+          "macroAuc": 0.5
+        }
+      },
+      "withoutTrainOverlap": {
+        "lexical-unigram": {
+          "pooled": {
+            "n": 504,
+            "positive": 343,
+            "negative": 161,
+            "concordant": 29122,
+            "discordant": 26091,
+            "tied": 10,
+            "auc": 0.5274432754468247
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 121,
+              "discordant": 115,
+              "tied": 4,
+              "auc": 0.5125
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 696,
+              "discordant": 861,
+              "tied": 3,
+              "auc": 0.44711538461538464
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 217,
+              "discordant": 160,
+              "tied": 0,
+              "auc": 0.5755968169761273
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 411,
+              "discordant": 289,
+              "tied": 0,
+              "auc": 0.5871428571428572
+            },
+            "swb04": {
+              "n": 211,
+              "positive": 147,
+              "negative": 64,
+              "concordant": 5106,
+              "discordant": 4300,
+              "tied": 2,
+              "auc": 0.5428358843537415
+            },
+            "w_80": {
+              "n": 82,
+              "positive": 60,
+              "negative": 22,
+              "concordant": 632,
+              "discordant": 687,
+              "tied": 1,
+              "auc": 0.4791666666666667
+            }
+          },
+          "macroAuc": 0.5240596016257962
+        },
+        "lexical-bigram": {
+          "pooled": {
+            "n": 504,
+            "positive": 343,
+            "negative": 161,
+            "concordant": 31082,
+            "discordant": 24137,
+            "tied": 4,
+            "auc": 0.5628814081089402
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 131,
+              "discordant": 109,
+              "tied": 0,
+              "auc": 0.5458333333333333
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 761,
+              "discordant": 796,
+              "tied": 3,
+              "auc": 0.48878205128205127
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 231,
+              "discordant": 146,
+              "tied": 0,
+              "auc": 0.6127320954907162
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 454,
+              "discordant": 246,
+              "tied": 0,
+              "auc": 0.6485714285714286
+            },
+            "swb04": {
+              "n": 211,
+              "positive": 147,
+              "negative": 64,
+              "concordant": 5401,
+              "discordant": 4006,
+              "tied": 1,
+              "auc": 0.5741390306122449
+            },
+            "w_80": {
+              "n": 82,
+              "positive": 60,
+              "negative": 22,
+              "concordant": 684,
+              "discordant": 636,
+              "tied": 0,
+              "auc": 0.5181818181818182
+            }
+          },
+          "macroAuc": 0.5647066262452655
+        },
+        "class-bigram": {
+          "pooled": {
+            "n": 504,
+            "positive": 343,
+            "negative": 161,
+            "concordant": 27815,
+            "discordant": 27398,
+            "tied": 10,
+            "auc": 0.503775600746066
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 134,
+              "discordant": 104,
+              "tied": 2,
+              "auc": 0.5625
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 716,
+              "discordant": 841,
+              "tied": 3,
+              "auc": 0.4599358974358974
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 145,
+              "discordant": 232,
+              "tied": 0,
+              "auc": 0.38461538461538464
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 443,
+              "discordant": 257,
+              "tied": 0,
+              "auc": 0.6328571428571429
+            },
+            "swb04": {
+              "n": 211,
+              "positive": 147,
+              "negative": 64,
+              "concordant": 4625,
+              "discordant": 4780,
+              "tied": 3,
+              "auc": 0.4917623299319728
+            },
+            "w_80": {
+              "n": 82,
+              "positive": 60,
+              "negative": 22,
+              "concordant": 700,
+              "discordant": 618,
+              "tied": 2,
+              "auc": 0.531060606060606
+            }
+          },
+          "macroAuc": 0.510455226816834
+        },
+        "combined": {
+          "pooled": {
+            "n": 504,
+            "positive": 343,
+            "negative": 161,
+            "concordant": 30347,
+            "discordant": 24873,
+            "tied": 3,
+            "auc": 0.5495626822157434
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 133,
+              "discordant": 107,
+              "tied": 0,
+              "auc": 0.5541666666666667
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 726,
+              "discordant": 831,
+              "tied": 3,
+              "auc": 0.46634615384615385
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 207,
+              "discordant": 170,
+              "tied": 0,
+              "auc": 0.5490716180371353
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 445,
+              "discordant": 255,
+              "tied": 0,
+              "auc": 0.6357142857142857
+            },
+            "swb04": {
+              "n": 211,
+              "positive": 147,
+              "negative": 64,
+              "concordant": 5270,
+              "discordant": 4138,
+              "tied": 0,
+              "auc": 0.5601615646258503
+            },
+            "w_80": {
+              "n": 82,
+              "positive": 60,
+              "negative": 22,
+              "concordant": 688,
+              "discordant": 632,
+              "tied": 0,
+              "auc": 0.5212121212121212
+            }
+          },
+          "macroAuc": 0.5477787350170354
+        },
+        "constant": {
+          "pooled": {
+            "n": 504,
+            "positive": 343,
+            "negative": 161,
+            "concordant": 0,
+            "discordant": 0,
+            "tied": 55223,
+            "auc": 0.5
+          },
+          "bySource": {
+            "c-05": {
+              "n": 32,
+              "positive": 20,
+              "negative": 12,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 240,
+              "auc": 0.5
+            },
+            "clc95": {
+              "n": 82,
+              "positive": 52,
+              "negative": 30,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 1560,
+              "auc": 0.5
+            },
+            "j_71": {
+              "n": 42,
+              "positive": 29,
+              "negative": 13,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 377,
+              "auc": 0.5
+            },
+            "s_97": {
+              "n": 55,
+              "positive": 35,
+              "negative": 20,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 700,
+              "auc": 0.5
+            },
+            "swb04": {
+              "n": 211,
+              "positive": 147,
+              "negative": 64,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 9408,
+              "auc": 0.5
+            },
+            "w_80": {
+              "n": 82,
+              "positive": 60,
+              "negative": 22,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 1320,
+              "auc": 0.5
+            }
+          },
+          "macroAuc": 0.5
+        }
+      }
+    }
+  },
+  "tieTolerance": 1e-12,
+  "selectedModel": null,
+  "humanMemorabilityMeasured": false,
+  "execution": "Independent JavaScript implementation of pinned Python algorithm, using verified corpus bytes; compensated sums rather than Python math.fsum; hosted Python confirmation pending."
+}
