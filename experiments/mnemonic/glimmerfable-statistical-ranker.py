@@ -47,6 +47,9 @@ class Ranker:
         _ext.need(arm in ARMS,"Unknown statistical arm")
         rolling = _cache.Cache(self.base.known) if arm == "rolling-cache" else None
         for sentence in segments:
+            sentence = tuple(sentence)
+            _ext.need(all(isinstance(w,str) and w and all(c in _char.CHARS for c in w) for w in sentence),
+                      "Expected normalized word tokens, without EOS")
             previous = mapped_previous = _ext.BOS
             cache = _cache.Cache(self.base.known) if arm == "local-cache" else rolling
             for word in (*sentence,_ext.EOS):
@@ -60,7 +63,13 @@ class Ranker:
                     elif arm in self.pieces:
                         extra = self.pieces[arm].unknown_log(word)
                     elif arm in _ctx.ARMS[1:]:
-                        extra = self.context.spelling_logs(word,_ctx.bucket(previous))[_ctx.ARMS.index(arm)]
+                        group = _ctx.bucket(previous)
+                        expert = self.context.experts[arm].get(group)
+                        extra = self.base.spelling[3].unknown_log(word)
+                        if expert is not None:
+                            count = self.context.counts[arm][group]
+                            weight = count/(count+_ctx.PRIOR_STRENGTH)
+                            extra = _ctx.logmix(extra,expert.unknown_log(word),weight)
                     else:
                         extra = cache.log_probability(word,self.base.spelling[3].unknown_log(word))
                 yield base,extra,rare,len(word) if rare else 0
