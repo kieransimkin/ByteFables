@@ -1,0 +1,15 @@
+# GlimmerFable grouped quality diagnostic — 30 December 2026
+
+## Verified replay
+
+PR #235 merged at 8328a382ce12a0bf8cb15edc7324144ca9c4b600; all four checks for each of #234 and #235 passed. Downloaded screening replay artifact 18278233952 from run 52840103262: ZIP SHA-256 4bfdd07ecc3f81c89bfaf112343af053ab22a64fec05ba8029ece9de35cdd4cc; screening-cache-replay.json SHA-256 55a729977e027b90caf7686593d72aa08c02bfcfa044433c7bd900ad7ac4ca1c. All nine scientific files were byte-identical. Both seeds recorded 17 rather than 34 development compiles and 272 encode/decode recovery pairs. Each seed made 272 quality evaluations and had zero story-score cache hits. Compilation counts fell by half (68 to 34 total), but exact-story memoization saved no score calls on this native cohort. Original counts are source-derived, new counts recorded. No wall time or peak memory measured.
+
+## Quality-head diagnostic
+
+Native screening showed mixed holdout target improvements (Figure R110). Quality-model generalisation is a possible contributor, not an established cause. The label dataset is 72 assistant-authored illustrative sentences in 18 groups of four, not human-quality or memory data. Group-separated validation is a standard way to avoid fitting and assessing the same group [113]. This diagnostic uses a fixed subset of leave-two-group-out splits, not exhaustive LeavePGroupsOut.
+
+Retain the original 13 training groups (52 rows) and five holdout groups (20 rows). Fit the existing six-head model and reproduce its holdout MAE and training-mean baseline. Compare additionally against the training-only median-label constant, a suitable constant comparator for absolute error. Use only the original 13 training groups, sorted by name, for 13 cyclic adjacent-pair holdouts: train on 11 groups (44 rows) and assess eight rows in two groups. Each original training group is assessed twice; the original holdout is excluded from every cyclic fit. Default training hyperparameters, no embeddings, tuning or permanent fit. All 14 fits are transient diagnostics; feature vocabulary and weights are learned from the respective training rows.
+
+For all six heads retain normalized labels, predictions, training means and medians, text hashes and group identity. Report MAE, baseline errors, model-minus-median error, signed bias and within-group pair-order accuracy. Exclude equal-label pairs; half credit for tied predictions; null if no comparable pairs. Aggregate repeated appearances within each group then weight groups equally; retain ranges and counts beating the median. Regimes differ in training sizes and groups; overlapping folds are dependent, and labels are reused. No independent population inference or human outcome. Sentence agreement is not native story scoring or measured memorability. No model selection or qualification.
+
+Four regression tests and dedicated CI; new diagnostic outcomes and figure rendering pending. Figure R111 shows measured replay counters, not new quality outcomes.
