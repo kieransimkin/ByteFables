@@ -1494,6 +1494,12 @@ Both the native quality-objective and objective-evolution runs passed; their dow
 
 ![Figure R105. Observed retrospective coherence-floor sensitivity in the eight distinct evolutionary proposals.](figures/glimmerfable-objective-floor-sensitivity.svg)
 
+### Factorial objective aggregation (Figure R106)
+
+The independent objective-evolution audit passed in run 52832706763; downloaded artifact 18274289823 was SHA-256 verified (27216faea2c3a357d87dc4322a0ccea61186186e4c462fb8dfccdd508df72581). Its counts confirm eight distinct proposals, zero strict-floor eligible, six reference retentions and the complete retrospective sensitivity grid. The [new prospective pilot](glimmerfable-objective-aggregation-v1.md) separates the two possible selection barriers in a 2 × 2 policy comparison for each of absurdity and diligence: strict or bounded coherence, crossed with worst-stratum-first or mean-target-first ranking. The bounded coherence loss is 0.02 proxy units in each development stratum; all arms share a 0.02 target-loss bound per stratum. These are exploratory choices based on the preceding pilot, fixed before new data; they are not human-validated limits. Two new seeds, two generations and two proposals per generation give 64 matched opportunities across eight arms. All 104 new synthetic fixtures are checked against the previous pilot, full-pool transfer and fixed qualification fixtures. Existing native construction, capacity, checksum, word-count and exact recovery gates remain unchanged. Lock all final genomes before assessment; report five matched quality proxy deltas, reference retentions and paired factorial contrasts separately by entropy width. No holdout feedback or human-quality claim. The new experiment is declared, not yet measured; no model promotion.
+
+![Figure R106. Declared factorial comparison of coherence tolerance and target aggregation.](figures/glimmerfable-objective-aggregation.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.
