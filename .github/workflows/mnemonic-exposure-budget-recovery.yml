@@ -1,0 +1,39 @@
+name: GlimmerFable exposure-budget original shard recovery
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/aggregate-exposure-budget-selection.mjs'
+      - 'experiments/mnemonic/verify-exposure-budget-receipts.mjs'
+      - 'experiments/mnemonic/recover-exposure-budget-shards.py'
+      - 'tests/mnemonic-exposure-budget-receipts.test.mjs'
+      - 'docs/research-paper/exposure-budget-shard-recovery-v1.json'
+      - '.github/workflows/mnemonic-exposure-budget-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/mnemonic-exposure-budget-receipts.test.mjs tests/mnemonic-exposure-budget-selection.test.mjs
+      - name: Recover original immutable shards
+        env:
+          GH_TOKEN: '${{ github.token }}'
+        run: python experiments/mnemonic/recover-exposure-budget-shards.py docs/research-paper/exposure-budget-shard-recovery-v1.json shards
+      - run: node experiments/mnemonic/aggregate-exposure-budget-selection.mjs shards report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-exposure-budget-selection-recovered
+          path: |
+            report.json
+            shards/
+          if-no-files-found: error

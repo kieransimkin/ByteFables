@@ -1218,6 +1218,8 @@ The [protocol](exposure-budget-selection-protocol-v1.md) fixes 256 exchanges and
 
 ![Figure R73. Exposure-budget comparison (schematic).](figures/glimmerfable-exposure-budget-design.svg)
 
+All eight original seed jobs succeeded (run 52654854915), but aggregation failed on a binary64 rounding difference with the Python planning ledger. The recovery gate validates exact integer counts and recorded ratios, permits only the existing narrow cross-language display tolerance, and re-aggregates the original digest-pinned shards without new decisions or scores. Aggregate results and independent artifact audit pending.
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

@@ -5,11 +5,14 @@ import {createHash} from 'node:crypto';
 import {canonicalJSON} from './functional-ir.mjs';
 import {widthSummary} from './coordinated-story-selection.mjs';
 import {randomSource} from './evolve-functional.mjs';
+import {verifyPlannedExposure} from './verify-exposure-budget-receipts.mjs';
 import {DOMAIN,SEEDS,ARMS,STRENGTH,DEV,ASSESS,fixtures,allocate,union,select,decisionInputs,summarize} from './exposure-budget-selection.mjs';
 const [root,out]=process.argv.slice(2);assert.ok(root&&out);
 const hash=x=>createHash('sha256').update(x).digest('hex'),rows=[],files={};
 const ledger=JSON.parse(readFileSync(new URL('../../docs/research-paper/coordinated-exchange-planning-v1.json',import.meta.url)));
+const qualification=JSON.parse(readFileSync(new URL('../../docs/research-paper/native-payload-block-qualification-results-v1.json',import.meta.url)));
 const ref=ledger.referenceId,top=ledger.strengths['256'].topEight;assert.equal(top.length,8);
+assert.equal(qualification.models.find(m=>m.mode==='payload-block-spread').id,ref);
 assert.deepEqual(readdirSync(root).sort(),SEEDS.map(s=>'seed-'+s).sort());
 for(const seed of SEEDS){
  const dir=join(root,'seed-'+seed),read=name=>{const b=readFileSync(join(dir,name));files['seed-'+seed+'/'+name]=hash(b);return JSON.parse(b);};
@@ -22,7 +25,7 @@ for(const seed of SEEDS){
  const expected=new Set(['report.json','lock.json']);
  for(const cell of l.cells){
   assert.equal(cell.strength,STRENGTH);assert.deepEqual(cell.pool.map(p=>p.index),[0,1]);
-  assert.deepEqual(cell.exposure,top[cell.edge].fullRankExposure);
+  verifyPlannedExposure(cell,top[cell.edge],qualification);
   assert.deepEqual(cell.pool[0].exposure,cell.pool[1].exposure);
   assert.deepEqual(cell.exposure,cell.pool[0].exposure.map(x=>x.fullRankExposure));
   for(const p of cell.pool){
