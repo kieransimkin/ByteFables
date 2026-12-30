@@ -1,0 +1,4455 @@
+{
+  "schema": "BFL-syntaxfable-source-balanced-independent-summary/1",
+  "baseCommit": "aa4b3147d0f998c31a44ee59633671571602e5f8",
+  "sourceBlobs": {
+    "syntaxfable-acceptability-baseline.py": "4ba136cd459da36188cfb66a7dd3f1bef34bf15e",
+    "syntaxfable-source-balanced.py": "c5dab8e9bfb86fc5117b15d2ed94146bee115753"
+  },
+  "priorLedgerBlob": "3922694588ad1781416b54fce71f1250174bd186",
+  "modelFamily": "SyntaxFable",
+  "corpusCommit": "dd095d3646ed05a315280aaa8ed4ec84ba435b3e",
+  "trainingBlob": "d5722199f4dae228941f31c3bbadc00feb0ede93",
+  "trainingRows": 8551,
+  "sources": 17,
+  "folds": [
+    {
+      "source": "ad03",
+      "trainingRows": 7696,
+      "trainingSources": [
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 852,
+      "vocabularySizes": {
+        "lexical-bigram": 13228,
+        "combined": 14365
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 34557,
+            "activeSources": [
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2159.8125,
+            "originalSourceMass": {
+              "b_73": 1076,
+              "b_82": 488,
+              "bc01": 3707,
+              "c_13": 1951,
+              "cj99": 2337,
+              "d_98": 664,
+              "g_81": 593,
+              "gj04": 252,
+              "kl93": 205,
+              "ks08": 6941,
+              "l-93": 4335,
+              "m_02": 903,
+              "r-67": 7220,
+              "rhl07": 567,
+              "sgww85": 717,
+              "sks13": 2601
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 77101,
+            "activeSources": [
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 4818.8125,
+            "originalSourceMass": {
+              "b_73": 2552,
+              "b_82": 824,
+              "bc01": 6828,
+              "c_13": 7475,
+              "cj99": 2832,
+              "d_98": 2018,
+              "g_81": 1260,
+              "gj04": 842,
+              "kl93": 904,
+              "ks08": 17257,
+              "l-93": 9764,
+              "m_02": 4070,
+              "r-67": 11486,
+              "rhl07": 1642,
+              "sgww85": 1552,
+              "sks13": 5795
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 54892,
+            "activeSources": [
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3430.75,
+            "originalSourceMass": {
+              "b_73": 1696,
+              "b_82": 766,
+              "bc01": 5922,
+              "c_13": 3102,
+              "cj99": 3613,
+              "d_98": 1041,
+              "g_81": 938,
+              "gj04": 406,
+              "kl93": 333,
+              "ks08": 11129,
+              "l-93": 7023,
+              "m_02": 1455,
+              "r-67": 11361,
+              "rhl07": 879,
+              "sgww85": 1148,
+              "sks13": 4080
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 124388,
+            "activeSources": [
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 7774.25,
+            "originalSourceMass": {
+              "b_73": 4018,
+              "b_82": 1298,
+              "bc01": 11091,
+              "c_13": 12430,
+              "cj99": 4383,
+              "d_98": 3192,
+              "g_81": 1993,
+              "gj04": 1417,
+              "kl93": 1448,
+              "ks08": 28139,
+              "l-93": 15780,
+              "m_02": 6737,
+              "r-67": 18098,
+              "rhl07": 2653,
+              "sgww85": 2536,
+              "sks13": 9175
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 83103,
+          "discordant": 63738,
+          "tied": 39,
+          "auc": 0.5659211601307189
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 79452,
+          "discordant": 67390,
+          "tied": 38,
+          "auc": 0.5410607298474945
+        },
+        "count:combined": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 84965,
+          "discordant": 61910,
+          "tied": 5,
+          "auc": 0.5784824346405228
+        },
+        "source-balanced:combined": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 80366,
+          "discordant": 66510,
+          "tied": 4,
+          "auc": 0.5471677559912854
+        },
+        "constant": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 146880,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "b_73",
+      "trainingRows": 8313,
+      "trainingSources": [
+        "ad03",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 238,
+      "vocabularySizes": {
+        "lexical-bigram": 13897,
+        "combined": 15072
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 36262,
+            "activeSources": [
+              "ad03",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2266.375,
+            "originalSourceMass": {
+              "ad03": 2723,
+              "b_82": 488,
+              "bc01": 3709,
+              "c_13": 1960,
+              "cj99": 2337,
+              "d_98": 664,
+              "g_81": 594,
+              "gj04": 252,
+              "kl93": 204,
+              "ks08": 6962,
+              "l-93": 4341,
+              "m_02": 906,
+              "r-67": 7228,
+              "rhl07": 568,
+              "sgww85": 720,
+              "sks13": 2606
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 81887,
+            "activeSources": [
+              "ad03",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5117.9375,
+            "originalSourceMass": {
+              "ad03": 7185,
+              "b_82": 824,
+              "bc01": 6849,
+              "c_13": 7516,
+              "cj99": 2834,
+              "d_98": 2017,
+              "g_81": 1264,
+              "gj04": 841,
+              "kl93": 905,
+              "ks08": 17308,
+              "l-93": 9776,
+              "m_02": 4078,
+              "r-67": 11491,
+              "rhl07": 1644,
+              "sgww85": 1556,
+              "sks13": 5799
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 57619,
+            "activeSources": [
+              "ad03",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3601.1875,
+            "originalSourceMass": {
+              "ad03": 4355,
+              "b_82": 766,
+              "bc01": 5925,
+              "c_13": 3113,
+              "cj99": 3613,
+              "d_98": 1041,
+              "g_81": 939,
+              "gj04": 406,
+              "kl93": 332,
+              "ks08": 11154,
+              "l-93": 7029,
+              "m_02": 1458,
+              "r-67": 11371,
+              "rhl07": 880,
+              "sgww85": 1151,
+              "sks13": 4086
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 132232,
+            "activeSources": [
+              "ad03",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8264.5,
+            "originalSourceMass": {
+              "ad03": 11679,
+              "b_82": 1298,
+              "bc01": 11119,
+              "c_13": 12478,
+              "cj99": 4385,
+              "d_98": 3191,
+              "g_81": 1998,
+              "gj04": 1416,
+              "kl93": 1450,
+              "ks08": 28202,
+              "l-93": 15792,
+              "m_02": 6745,
+              "r-67": 18105,
+              "rhl07": 2654,
+              "sgww85": 2540,
+              "sks13": 9180
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7390,
+          "discordant": 5088,
+          "tied": 2,
+          "auc": 0.592227564102564
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7366,
+          "discordant": 5112,
+          "tied": 2,
+          "auc": 0.5903044871794871
+        },
+        "count:combined": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7237,
+          "discordant": 5243,
+          "tied": 0,
+          "auc": 0.5798878205128205
+        },
+        "source-balanced:combined": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7275,
+          "discordant": 5205,
+          "tied": 0,
+          "auc": 0.5829326923076923
+        },
+        "constant": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 12480,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "b_82",
+      "trainingRows": 8468,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 83,
+      "vocabularySizes": {
+        "lexical-bigram": 14122,
+        "combined": 15298
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 36854,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2303.375,
+            "originalSourceMass": {
+              "ad03": 2724,
+              "b_73": 1076,
+              "bc01": 3712,
+              "c_13": 1961,
+              "cj99": 2334,
+              "d_98": 664,
+              "g_81": 594,
+              "gj04": 252,
+              "kl93": 205,
+              "ks08": 6963,
+              "l-93": 4340,
+              "m_02": 906,
+              "r-67": 7230,
+              "rhl07": 568,
+              "sgww85": 720,
+              "sks13": 2605
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 83648,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5228,
+            "originalSourceMass": {
+              "ad03": 7182,
+              "b_73": 2552,
+              "bc01": 6851,
+              "c_13": 7518,
+              "cj99": 2835,
+              "d_98": 2018,
+              "g_81": 1264,
+              "gj04": 843,
+              "kl93": 906,
+              "ks08": 17320,
+              "l-93": 9777,
+              "m_02": 4081,
+              "r-67": 11497,
+              "rhl07": 1644,
+              "sgww85": 1556,
+              "sks13": 5804
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 58552,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3659.5,
+            "originalSourceMass": {
+              "ad03": 4356,
+              "b_73": 1696,
+              "bc01": 5928,
+              "c_13": 3114,
+              "cj99": 3610,
+              "d_98": 1041,
+              "g_81": 939,
+              "gj04": 406,
+              "kl93": 333,
+              "ks08": 11154,
+              "l-93": 7028,
+              "m_02": 1458,
+              "r-67": 11373,
+              "rhl07": 880,
+              "sgww85": 1151,
+              "sks13": 4085
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 134986,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8436.625,
+            "originalSourceMass": {
+              "ad03": 11676,
+              "b_73": 4018,
+              "bc01": 11120,
+              "c_13": 12480,
+              "cj99": 4386,
+              "d_98": 3192,
+              "g_81": 1998,
+              "gj04": 1418,
+              "kl93": 1451,
+              "ks08": 28214,
+              "l-93": 15792,
+              "m_02": 6748,
+              "r-67": 18112,
+              "rhl07": 2655,
+              "sgww85": 2539,
+              "sks13": 9187
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 843,
+          "discordant": 667,
+          "tied": 2,
+          "auc": 0.5582010582010583
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 855,
+          "discordant": 655,
+          "tied": 2,
+          "auc": 0.5661375661375662
+        },
+        "count:combined": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 890,
+          "discordant": 622,
+          "tied": 0,
+          "auc": 0.5886243386243386
+        },
+        "source-balanced:combined": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 857,
+          "discordant": 655,
+          "tied": 0,
+          "auc": 0.5667989417989417
+        },
+        "constant": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 1512,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "bc01",
+      "trainingRows": 7775,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 772,
+      "vocabularySizes": {
+        "lexical-bigram": 13300,
+        "combined": 14436
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 33546,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2096.625,
+            "originalSourceMass": {
+              "ad03": 2718,
+              "b_73": 1075,
+              "b_82": 485,
+              "c_13": 1957,
+              "cj99": 2335,
+              "d_98": 664,
+              "g_81": 592,
+              "gj04": 251,
+              "kl93": 204,
+              "ks08": 6945,
+              "l-93": 4333,
+              "m_02": 906,
+              "r-67": 7196,
+              "rhl07": 568,
+              "sgww85": 718,
+              "sks13": 2599
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 77324,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 4832.75,
+            "originalSourceMass": {
+              "ad03": 7158,
+              "b_73": 2549,
+              "b_82": 822,
+              "c_13": 7485,
+              "cj99": 2834,
+              "d_98": 2012,
+              "g_81": 1232,
+              "gj04": 837,
+              "kl93": 904,
+              "ks08": 17261,
+              "l-93": 9755,
+              "m_02": 4066,
+              "r-67": 11470,
+              "rhl07": 1637,
+              "sgww85": 1551,
+              "sks13": 5751
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 53282,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3330.125,
+            "originalSourceMass": {
+              "ad03": 4345,
+              "b_73": 1695,
+              "b_82": 763,
+              "c_13": 3109,
+              "cj99": 3611,
+              "d_98": 1041,
+              "g_81": 936,
+              "gj04": 405,
+              "kl93": 332,
+              "ks08": 11134,
+              "l-93": 7020,
+              "m_02": 1458,
+              "r-67": 11327,
+              "rhl07": 880,
+              "sgww85": 1149,
+              "sks13": 4077
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 124814,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 7800.875,
+            "originalSourceMass": {
+              "ad03": 11649,
+              "b_73": 4015,
+              "b_82": 1295,
+              "c_13": 12440,
+              "cj99": 4385,
+              "d_98": 3186,
+              "g_81": 1950,
+              "gj04": 1412,
+              "kl93": 1449,
+              "ks08": 28150,
+              "l-93": 15770,
+              "m_02": 6731,
+              "r-67": 18082,
+              "rhl07": 2648,
+              "sgww85": 2534,
+              "sks13": 9118
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 73803,
+          "discordant": 58266,
+          "tied": 27,
+          "auc": 0.5588095021802325
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 72426,
+          "discordant": 59643,
+          "tied": 27,
+          "auc": 0.5483852652616279
+        },
+        "count:combined": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 74397,
+          "discordant": 57690,
+          "tied": 9,
+          "auc": 0.5632380995639535
+        },
+        "source-balanced:combined": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 71228,
+          "discordant": 60859,
+          "tied": 9,
+          "auc": 0.5392479711724806
+        },
+        "constant": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 132096,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "c_13",
+      "trainingRows": 7769,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 778,
+      "vocabularySizes": {
+        "lexical-bigram": 13388,
+        "combined": 14553
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 35317,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2207.3125,
+            "originalSourceMass": {
+              "ad03": 2713,
+              "b_73": 1076,
+              "b_82": 487,
+              "bc01": 3704,
+              "cj99": 2335,
+              "d_98": 664,
+              "g_81": 594,
+              "gj04": 252,
+              "kl93": 205,
+              "ks08": 6938,
+              "l-93": 4337,
+              "m_02": 904,
+              "r-67": 7222,
+              "rhl07": 568,
+              "sgww85": 718,
+              "sks13": 2600
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 76695,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 4793.4375,
+            "originalSourceMass": {
+              "ad03": 7150,
+              "b_73": 2549,
+              "b_82": 824,
+              "bc01": 6825,
+              "cj99": 2835,
+              "d_98": 2009,
+              "g_81": 1264,
+              "gj04": 840,
+              "kl93": 905,
+              "ks08": 17231,
+              "l-93": 9751,
+              "m_02": 4063,
+              "r-67": 11479,
+              "rhl07": 1642,
+              "sgww85": 1546,
+              "sks13": 5782
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 56137,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3508.5625,
+            "originalSourceMass": {
+              "ad03": 4344,
+              "b_73": 1696,
+              "b_82": 765,
+              "bc01": 5920,
+              "cj99": 3611,
+              "d_98": 1041,
+              "g_81": 939,
+              "gj04": 406,
+              "kl93": 333,
+              "ks08": 11128,
+              "l-93": 7024,
+              "m_02": 1456,
+              "r-67": 11365,
+              "rhl07": 880,
+              "sgww85": 1149,
+              "sks13": 4080
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 123520,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 7720,
+            "originalSourceMass": {
+              "ad03": 11636,
+              "b_73": 4015,
+              "b_82": 1298,
+              "bc01": 11088,
+              "cj99": 4386,
+              "d_98": 3183,
+              "g_81": 1998,
+              "gj04": 1415,
+              "kl93": 1450,
+              "ks08": 28116,
+              "l-93": 15766,
+              "m_02": 6729,
+              "r-67": 18093,
+              "rhl07": 2652,
+              "sgww85": 2530,
+              "sks13": 9165
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 54309,
+          "discordant": 41295,
+          "tied": 21,
+          "auc": 0.5680470588235295
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 54631,
+          "discordant": 40973,
+          "tied": 21,
+          "auc": 0.5714143790849673
+        },
+        "count:combined": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 55780,
+          "discordant": 39844,
+          "tied": 1,
+          "auc": 0.5833254901960784
+        },
+        "source-balanced:combined": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 56696,
+          "discordant": 38928,
+          "tied": 1,
+          "auc": 0.5929045751633987
+        },
+        "constant": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 95625,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "cj99",
+      "trainingRows": 8341,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 210,
+      "vocabularySizes": {
+        "lexical-bigram": 13824,
+        "combined": 14996
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 34996,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2187.25,
+            "originalSourceMass": {
+              "ad03": 2724,
+              "b_73": 1074,
+              "b_82": 488,
+              "bc01": 3710,
+              "c_13": 1960,
+              "d_98": 664,
+              "g_81": 594,
+              "gj04": 252,
+              "kl93": 205,
+              "ks08": 6959,
+              "l-93": 4341,
+              "m_02": 905,
+              "r-67": 7228,
+              "rhl07": 568,
+              "sgww85": 719,
+              "sks13": 2605
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 81608,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5100.5,
+            "originalSourceMass": {
+              "ad03": 7185,
+              "b_73": 2553,
+              "b_82": 825,
+              "bc01": 6847,
+              "c_13": 7514,
+              "d_98": 2016,
+              "g_81": 1264,
+              "gj04": 842,
+              "kl93": 904,
+              "ks08": 17306,
+              "l-93": 9776,
+              "m_02": 4081,
+              "r-67": 11494,
+              "rhl07": 1643,
+              "sgww85": 1556,
+              "sks13": 5802
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 55694,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3480.875,
+            "originalSourceMass": {
+              "ad03": 4356,
+              "b_73": 1694,
+              "b_82": 766,
+              "bc01": 5926,
+              "c_13": 3112,
+              "d_98": 1041,
+              "g_81": 939,
+              "gj04": 406,
+              "kl93": 333,
+              "ks08": 11150,
+              "l-93": 7029,
+              "m_02": 1457,
+              "r-67": 11370,
+              "rhl07": 880,
+              "sgww85": 1150,
+              "sks13": 4085
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 131870,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8241.875,
+            "originalSourceMass": {
+              "ad03": 11678,
+              "b_73": 4019,
+              "b_82": 1299,
+              "bc01": 11117,
+              "c_13": 12476,
+              "d_98": 3190,
+              "g_81": 1998,
+              "gj04": 1417,
+              "kl93": 1449,
+              "ks08": 28199,
+              "l-93": 15792,
+              "m_02": 6748,
+              "r-67": 18109,
+              "rhl07": 2654,
+              "sgww85": 2540,
+              "sks13": 9185
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6417,
+          "discordant": 4351,
+          "tied": 1,
+          "auc": 0.5959234840746588
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 5725,
+          "discordant": 5043,
+          "tied": 1,
+          "auc": 0.5316649642492339
+        },
+        "count:combined": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6743,
+          "discordant": 4026,
+          "tied": 0,
+          "auc": 0.6261491317671093
+        },
+        "source-balanced:combined": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 5694,
+          "discordant": 5075,
+          "tied": 0,
+          "auc": 0.5287399015693194
+        },
+        "constant": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 10769,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "d_98",
+      "trainingRows": 8389,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 162,
+      "vocabularySizes": {
+        "lexical-bigram": 13948,
+        "combined": 15116
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 36681,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2292.5625,
+            "originalSourceMass": {
+              "ad03": 2723,
+              "b_73": 1076,
+              "b_82": 488,
+              "bc01": 3711,
+              "c_13": 1960,
+              "cj99": 2337,
+              "g_81": 594,
+              "gj04": 252,
+              "kl93": 205,
+              "ks08": 6965,
+              "l-93": 4339,
+              "m_02": 905,
+              "r-67": 7233,
+              "rhl07": 568,
+              "sgww85": 720,
+              "sks13": 2605
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 82411,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5150.6875,
+            "originalSourceMass": {
+              "ad03": 7185,
+              "b_73": 2553,
+              "b_82": 825,
+              "bc01": 6848,
+              "c_13": 7507,
+              "cj99": 2834,
+              "g_81": 1265,
+              "gj04": 842,
+              "kl93": 899,
+              "ks08": 17313,
+              "l-93": 9770,
+              "m_02": 4080,
+              "r-67": 11490,
+              "rhl07": 1642,
+              "sgww85": 1556,
+              "sks13": 5802
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 58281,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3642.5625,
+            "originalSourceMass": {
+              "ad03": 4355,
+              "b_73": 1696,
+              "b_82": 766,
+              "bc01": 5927,
+              "c_13": 3113,
+              "cj99": 3613,
+              "g_81": 939,
+              "gj04": 406,
+              "kl93": 333,
+              "ks08": 11157,
+              "l-93": 7027,
+              "m_02": 1457,
+              "r-67": 11376,
+              "rhl07": 880,
+              "sgww85": 1151,
+              "sks13": 4085
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 133044,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8315.25,
+            "originalSourceMass": {
+              "ad03": 11677,
+              "b_73": 4019,
+              "b_82": 1299,
+              "bc01": 11118,
+              "c_13": 12468,
+              "cj99": 4385,
+              "g_81": 1999,
+              "gj04": 1416,
+              "kl93": 1444,
+              "ks08": 28207,
+              "l-93": 15786,
+              "m_02": 6747,
+              "r-67": 18101,
+              "rhl07": 2653,
+              "sgww85": 2540,
+              "sks13": 9185
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2570,
+          "discordant": 2470,
+          "tied": 0,
+          "auc": 0.5099206349206349
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2474,
+          "discordant": 2566,
+          "tied": 0,
+          "auc": 0.49087301587301585
+        },
+        "count:combined": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2347,
+          "discordant": 2693,
+          "tied": 0,
+          "auc": 0.4656746031746032
+        },
+        "source-balanced:combined": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2508,
+          "discordant": 2532,
+          "tied": 0,
+          "auc": 0.4976190476190476
+        },
+        "constant": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 5040,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "g_81",
+      "trainingRows": 8450,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 2,
+      "heldRows": 99,
+      "vocabularySizes": {
+        "lexical-bigram": 14090,
+        "combined": 15265
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 36739,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2296.1875,
+            "originalSourceMass": {
+              "ad03": 2723,
+              "b_73": 1074,
+              "b_82": 488,
+              "bc01": 3710,
+              "c_13": 1961,
+              "cj99": 2337,
+              "d_98": 664,
+              "gj04": 252,
+              "kl93": 205,
+              "ks08": 6961,
+              "l-93": 4341,
+              "m_02": 905,
+              "r-67": 7228,
+              "rhl07": 568,
+              "sgww85": 718,
+              "sks13": 2604
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 83131,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5195.6875,
+            "originalSourceMass": {
+              "ad03": 7183,
+              "b_73": 2552,
+              "b_82": 824,
+              "bc01": 6821,
+              "c_13": 7515,
+              "cj99": 2835,
+              "d_98": 2018,
+              "gj04": 843,
+              "kl93": 905,
+              "ks08": 17317,
+              "l-93": 9776,
+              "m_02": 4078,
+              "r-67": 11495,
+              "rhl07": 1645,
+              "sgww85": 1555,
+              "sks13": 5769
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 58368,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3648,
+            "originalSourceMass": {
+              "ad03": 4355,
+              "b_73": 1694,
+              "b_82": 766,
+              "bc01": 5925,
+              "c_13": 3114,
+              "cj99": 3613,
+              "d_98": 1041,
+              "gj04": 406,
+              "kl93": 333,
+              "ks08": 11153,
+              "l-93": 7029,
+              "m_02": 1456,
+              "r-67": 11370,
+              "rhl07": 880,
+              "sgww85": 1149,
+              "sks13": 4084
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 134178,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8386.125,
+            "originalSourceMass": {
+              "ad03": 11677,
+              "b_73": 4018,
+              "b_82": 1298,
+              "bc01": 11075,
+              "c_13": 12477,
+              "cj99": 4386,
+              "d_98": 3192,
+              "gj04": 1418,
+              "kl93": 1450,
+              "ks08": 28212,
+              "l-93": 15791,
+              "m_02": 6745,
+              "r-67": 18108,
+              "rhl07": 2656,
+              "sgww85": 2539,
+              "sks13": 9136
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1323,
+          "discordant": 916,
+          "tied": 1,
+          "auc": 0.5908482142857143
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1460,
+          "discordant": 779,
+          "tied": 1,
+          "auc": 0.6520089285714286
+        },
+        "count:combined": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1430,
+          "discordant": 810,
+          "tied": 0,
+          "auc": 0.6383928571428571
+        },
+        "source-balanced:combined": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1502,
+          "discordant": 738,
+          "tied": 0,
+          "auc": 0.6705357142857142
+        },
+        "constant": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 2240,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "gj04",
+      "trainingRows": 8452,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 99,
+      "vocabularySizes": {
+        "lexical-bigram": 14116,
+        "combined": 15294
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 37090,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2318.125,
+            "originalSourceMass": {
+              "ad03": 2724,
+              "b_73": 1076,
+              "b_82": 488,
+              "bc01": 3711,
+              "c_13": 1962,
+              "cj99": 2337,
+              "d_98": 664,
+              "g_81": 594,
+              "kl93": 204,
+              "ks08": 6964,
+              "l-93": 4337,
+              "m_02": 906,
+              "r-67": 7229,
+              "rhl07": 568,
+              "sgww85": 720,
+              "sks13": 2606
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 83615,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5225.9375,
+            "originalSourceMass": {
+              "ad03": 7185,
+              "b_73": 2553,
+              "b_82": 825,
+              "bc01": 6846,
+              "c_13": 7514,
+              "cj99": 2835,
+              "d_98": 2017,
+              "g_81": 1265,
+              "kl93": 906,
+              "ks08": 17319,
+              "l-93": 9763,
+              "m_02": 4082,
+              "r-67": 11498,
+              "rhl07": 1645,
+              "sgww85": 1557,
+              "sks13": 5805
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 58912,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3682,
+            "originalSourceMass": {
+              "ad03": 4356,
+              "b_73": 1696,
+              "b_82": 766,
+              "bc01": 5927,
+              "c_13": 3115,
+              "cj99": 3613,
+              "d_98": 1041,
+              "g_81": 939,
+              "kl93": 332,
+              "ks08": 11156,
+              "l-93": 7025,
+              "m_02": 1458,
+              "r-67": 11371,
+              "rhl07": 880,
+              "sgww85": 1151,
+              "sks13": 4086
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 134853,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8428.3125,
+            "originalSourceMass": {
+              "ad03": 11679,
+              "b_73": 4019,
+              "b_82": 1299,
+              "bc01": 11116,
+              "c_13": 12476,
+              "cj99": 4386,
+              "d_98": 3191,
+              "g_81": 1999,
+              "kl93": 1451,
+              "ks08": 28212,
+              "l-93": 15778,
+              "m_02": 6749,
+              "r-67": 18113,
+              "rhl07": 2656,
+              "sgww85": 2541,
+              "sks13": 9188
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 956,
+          "discordant": 792,
+          "tied": 0,
+          "auc": 0.5469107551487414
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 924,
+          "discordant": 824,
+          "tied": 0,
+          "auc": 0.528604118993135
+        },
+        "count:combined": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 998,
+          "discordant": 750,
+          "tied": 0,
+          "auc": 0.5709382151029748
+        },
+        "source-balanced:combined": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 878,
+          "discordant": 870,
+          "tied": 0,
+          "auc": 0.5022883295194508
+        },
+        "constant": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 1748,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "kl93",
+      "trainingRows": 8472,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 79,
+      "vocabularySizes": {
+        "lexical-bigram": 14120,
+        "combined": 15298
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 37139,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2321.1875,
+            "originalSourceMass": {
+              "ad03": 2722,
+              "b_73": 1076,
+              "b_82": 488,
+              "bc01": 3712,
+              "c_13": 1962,
+              "cj99": 2336,
+              "d_98": 663,
+              "g_81": 594,
+              "gj04": 251,
+              "ks08": 6964,
+              "l-93": 4339,
+              "m_02": 906,
+              "r-67": 7232,
+              "rhl07": 568,
+              "sgww85": 720,
+              "sks13": 2606
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 83565,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5222.8125,
+            "originalSourceMass": {
+              "ad03": 7187,
+              "b_73": 2553,
+              "b_82": 825,
+              "bc01": 6853,
+              "c_13": 7517,
+              "cj99": 2834,
+              "d_98": 2012,
+              "g_81": 1265,
+              "gj04": 843,
+              "ks08": 17322,
+              "l-93": 9778,
+              "m_02": 4080,
+              "r-67": 11494,
+              "rhl07": 1645,
+              "sgww85": 1556,
+              "sks13": 5801
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 58986,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3686.625,
+            "originalSourceMass": {
+              "ad03": 4352,
+              "b_73": 1696,
+              "b_82": 766,
+              "bc01": 5928,
+              "c_13": 3115,
+              "cj99": 3612,
+              "d_98": 1040,
+              "g_81": 939,
+              "gj04": 405,
+              "ks08": 11156,
+              "l-93": 7027,
+              "m_02": 1458,
+              "r-67": 11375,
+              "rhl07": 880,
+              "sgww85": 1151,
+              "sks13": 4086
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 134833,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8427.0625,
+            "originalSourceMass": {
+              "ad03": 11681,
+              "b_73": 4019,
+              "b_82": 1299,
+              "bc01": 11123,
+              "c_13": 12479,
+              "cj99": 4385,
+              "d_98": 3186,
+              "g_81": 1999,
+              "gj04": 1418,
+              "ks08": 28215,
+              "l-93": 15793,
+              "m_02": 6747,
+              "r-67": 18109,
+              "rhl07": 2656,
+              "sgww85": 2540,
+              "sks13": 9184
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 571,
+          "discordant": 389,
+          "tied": 0,
+          "auc": 0.5947916666666667
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 544,
+          "discordant": 416,
+          "tied": 0,
+          "auc": 0.5666666666666667
+        },
+        "count:combined": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 567,
+          "discordant": 393,
+          "tied": 0,
+          "auc": 0.590625
+        },
+        "source-balanced:combined": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 559,
+          "discordant": 401,
+          "tied": 0,
+          "auc": 0.5822916666666667
+        },
+        "constant": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 960,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "ks08",
+      "trainingRows": 6803,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 1745,
+      "vocabularySizes": {
+        "lexical-bigram": 11960,
+        "combined": 13011
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 30225,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 1889.0625,
+            "originalSourceMass": {
+              "ad03": 2704,
+              "b_73": 1076,
+              "b_82": 487,
+              "bc01": 3677,
+              "c_13": 1955,
+              "cj99": 2330,
+              "d_98": 663,
+              "g_81": 586,
+              "gj04": 251,
+              "kl93": 201,
+              "l-93": 4326,
+              "m_02": 899,
+              "r-67": 7194,
+              "rhl07": 568,
+              "sgww85": 714,
+              "sks13": 2594
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 66517,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 4157.3125,
+            "originalSourceMass": {
+              "ad03": 7122,
+              "b_73": 2531,
+              "b_82": 819,
+              "bc01": 6792,
+              "c_13": 7387,
+              "cj99": 2829,
+              "d_98": 2005,
+              "g_81": 1254,
+              "gj04": 833,
+              "kl93": 901,
+              "l-93": 9732,
+              "m_02": 4016,
+              "r-67": 11410,
+              "rhl07": 1629,
+              "sgww85": 1531,
+              "sks13": 5726
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 47984,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2999,
+            "originalSourceMass": {
+              "ad03": 4329,
+              "b_73": 1696,
+              "b_82": 765,
+              "bc01": 5886,
+              "c_13": 3106,
+              "cj99": 3606,
+              "d_98": 1040,
+              "g_81": 931,
+              "gj04": 405,
+              "kl93": 329,
+              "l-93": 7012,
+              "m_02": 1451,
+              "r-67": 11331,
+              "rhl07": 880,
+              "sgww85": 1145,
+              "sks13": 4072
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 107361,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 6710.0625,
+            "originalSourceMass": {
+              "ad03": 11604,
+              "b_73": 3996,
+              "b_82": 1293,
+              "bc01": 11058,
+              "c_13": 12335,
+              "cj99": 4378,
+              "d_98": 3178,
+              "g_81": 1988,
+              "gj04": 1407,
+              "kl93": 1444,
+              "l-93": 15746,
+              "m_02": 6676,
+              "r-67": 18009,
+              "rhl07": 2640,
+              "sgww85": 2514,
+              "sks13": 9095
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 331378,
+          "discordant": 293324,
+          "tied": 24,
+          "auc": 0.5304565521524637
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 328095,
+          "discordant": 296609,
+          "tied": 22,
+          "auc": 0.5251998476131936
+        },
+        "count:combined": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 332759,
+          "discordant": 291953,
+          "tied": 14,
+          "auc": 0.5326591177572247
+        },
+        "source-balanced:combined": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 328141,
+          "discordant": 296571,
+          "tied": 14,
+          "auc": 0.5252670770865948
+        },
+        "constant": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 624726,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "l-93",
+      "trainingRows": 7257,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 1294,
+      "vocabularySizes": {
+        "lexical-bigram": 12616,
+        "combined": 13773
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 32934,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2058.375,
+            "originalSourceMass": {
+              "ad03": 2720,
+              "b_73": 1076,
+              "b_82": 487,
+              "bc01": 3700,
+              "c_13": 1954,
+              "cj99": 2336,
+              "d_98": 663,
+              "g_81": 593,
+              "gj04": 251,
+              "kl93": 205,
+              "ks08": 6943,
+              "m_02": 902,
+              "r-67": 7216,
+              "rhl07": 565,
+              "sgww85": 719,
+              "sks13": 2604
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 74430,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 4651.875,
+            "originalSourceMass": {
+              "ad03": 7167,
+              "b_73": 2548,
+              "b_82": 824,
+              "bc01": 6833,
+              "c_13": 7464,
+              "cj99": 2835,
+              "d_98": 2011,
+              "g_81": 1264,
+              "gj04": 812,
+              "kl93": 903,
+              "ks08": 17251,
+              "m_02": 4066,
+              "r-67": 11479,
+              "rhl07": 1632,
+              "sgww85": 1554,
+              "sks13": 5787
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 52219,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3263.6875,
+            "originalSourceMass": {
+              "ad03": 4352,
+              "b_73": 1696,
+              "b_82": 765,
+              "bc01": 5916,
+              "c_13": 3107,
+              "cj99": 3612,
+              "d_98": 1040,
+              "g_81": 938,
+              "gj04": 405,
+              "kl93": 332,
+              "ks08": 11134,
+              "m_02": 1454,
+              "r-67": 11357,
+              "rhl07": 877,
+              "sgww85": 1150,
+              "sks13": 4084
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 120215,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 7513.4375,
+            "originalSourceMass": {
+              "ad03": 11661,
+              "b_73": 4014,
+              "b_82": 1298,
+              "bc01": 11102,
+              "c_13": 12424,
+              "cj99": 4386,
+              "d_98": 3185,
+              "g_81": 1997,
+              "gj04": 1386,
+              "kl93": 1448,
+              "ks08": 28141,
+              "m_02": 6733,
+              "r-67": 18091,
+              "rhl07": 2641,
+              "sgww85": 2538,
+              "sks13": 9170
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 193269,
+          "discordant": 165697,
+          "tied": 107,
+          "auc": 0.5383933072105115
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 194414,
+          "discordant": 164569,
+          "tied": 90,
+          "auc": 0.5415584017734555
+        },
+        "count:combined": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 195092,
+          "discordant": 163930,
+          "tied": 51,
+          "auc": 0.5433922907041187
+        },
+        "source-balanced:combined": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 198992,
+          "discordant": 160035,
+          "tied": 46,
+          "auc": 0.5542466295154467
+        },
+        "constant": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 359073,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "m_02",
+      "trainingRows": 8173,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 378,
+      "vocabularySizes": {
+        "lexical-bigram": 13627,
+        "combined": 14787
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 36415,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2275.9375,
+            "originalSourceMass": {
+              "ad03": 2722,
+              "b_73": 1076,
+              "b_82": 487,
+              "bc01": 3711,
+              "c_13": 1961,
+              "cj99": 2337,
+              "d_98": 663,
+              "g_81": 594,
+              "gj04": 252,
+              "kl93": 205,
+              "ks08": 6949,
+              "l-93": 4336,
+              "r-67": 7228,
+              "rhl07": 568,
+              "sgww85": 720,
+              "sks13": 2606
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 80270,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5016.875,
+            "originalSourceMass": {
+              "ad03": 7175,
+              "b_73": 2552,
+              "b_82": 824,
+              "bc01": 6840,
+              "c_13": 7503,
+              "cj99": 2833,
+              "d_98": 2015,
+              "g_81": 1262,
+              "gj04": 842,
+              "kl93": 904,
+              "ks08": 17270,
+              "l-93": 9766,
+              "r-67": 11494,
+              "rhl07": 1642,
+              "sgww85": 1555,
+              "sks13": 5793
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 57836,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3614.75,
+            "originalSourceMass": {
+              "ad03": 4354,
+              "b_73": 1696,
+              "b_82": 765,
+              "bc01": 5926,
+              "c_13": 3114,
+              "cj99": 3613,
+              "d_98": 1040,
+              "g_81": 939,
+              "gj04": 406,
+              "kl93": 333,
+              "ks08": 11139,
+              "l-93": 7024,
+              "r-67": 11370,
+              "rhl07": 880,
+              "sgww85": 1151,
+              "sks13": 4086
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 129408,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "r-67",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8088,
+            "originalSourceMass": {
+              "ad03": 11668,
+              "b_73": 4018,
+              "b_82": 1298,
+              "bc01": 11108,
+              "c_13": 12464,
+              "cj99": 4384,
+              "d_98": 3189,
+              "g_81": 1996,
+              "gj04": 1417,
+              "kl93": 1449,
+              "ks08": 28161,
+              "l-93": 15782,
+              "r-67": 18109,
+              "rhl07": 2653,
+              "sgww85": 2539,
+              "sks13": 9173
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 10651,
+          "discordant": 8937,
+          "tied": 4,
+          "auc": 0.5437423438138016
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 9845,
+          "discordant": 9744,
+          "tied": 3,
+          "auc": 0.502577582686811
+        },
+        "count:combined": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 10790,
+          "discordant": 8799,
+          "tied": 3,
+          "auc": 0.5508115557370356
+        },
+        "source-balanced:combined": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 9162,
+          "discordant": 10427,
+          "tied": 3,
+          "auc": 0.4677164148632095
+        },
+        "constant": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 19592,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "r-67",
+      "trainingRows": 7631,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 916,
+      "vocabularySizes": {
+        "lexical-bigram": 12359,
+        "combined": 13439
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 30002,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 1875.125,
+            "originalSourceMass": {
+              "ad03": 2719,
+              "b_73": 1073,
+              "b_82": 486,
+              "bc01": 3677,
+              "c_13": 1960,
+              "cj99": 2334,
+              "d_98": 660,
+              "g_81": 588,
+              "gj04": 252,
+              "kl93": 204,
+              "ks08": 6934,
+              "l-93": 4325,
+              "m_02": 904,
+              "rhl07": 568,
+              "sgww85": 717,
+              "sks13": 2601
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 72544,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 4534,
+            "originalSourceMass": {
+              "ad03": 7142,
+              "b_73": 2544,
+              "b_82": 821,
+              "bc01": 6812,
+              "c_13": 7474,
+              "cj99": 2831,
+              "d_98": 2011,
+              "g_81": 1254,
+              "gj04": 837,
+              "kl93": 900,
+              "ks08": 17209,
+              "l-93": 9754,
+              "m_02": 4059,
+              "rhl07": 1634,
+              "sgww85": 1477,
+              "sks13": 5785
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 47806,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2987.875,
+            "originalSourceMass": {
+              "ad03": 4350,
+              "b_73": 1693,
+              "b_82": 764,
+              "bc01": 5879,
+              "c_13": 3113,
+              "cj99": 3608,
+              "d_98": 1037,
+              "g_81": 932,
+              "gj04": 406,
+              "kl93": 332,
+              "ks08": 11119,
+              "l-93": 7010,
+              "m_02": 1456,
+              "rhl07": 880,
+              "sgww85": 1148,
+              "sks13": 4079
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 117668,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "rhl07",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 7354.25,
+            "originalSourceMass": {
+              "ad03": 11632,
+              "b_73": 4010,
+              "b_82": 1294,
+              "bc01": 11078,
+              "c_13": 12433,
+              "cj99": 4382,
+              "d_98": 3184,
+              "g_81": 1983,
+              "gj04": 1410,
+              "kl93": 1445,
+              "ks08": 28087,
+              "l-93": 15768,
+              "m_02": 6725,
+              "rhl07": 2645,
+              "sgww85": 2425,
+              "sks13": 9167
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 99528,
+          "discordant": 98554,
+          "tied": 18,
+          "auc": 0.5024583543664816
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 100142,
+          "discordant": 97941,
+          "tied": 17,
+          "auc": 0.505555275113579
+        },
+        "count:combined": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 100551,
+          "discordant": 97546,
+          "tied": 3,
+          "auc": 0.5075845532559313
+        },
+        "source-balanced:combined": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 102018,
+          "discordant": 96080,
+          "tied": 2,
+          "auc": 0.514987380111055
+        },
+        "constant": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 198100,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "rhl07",
+      "trainingRows": 8417,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 134,
+      "vocabularySizes": {
+        "lexical-bigram": 14025,
+        "combined": 15203
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 36770,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2298.125,
+            "originalSourceMass": {
+              "ad03": 2723,
+              "b_73": 1076,
+              "b_82": 488,
+              "bc01": 3710,
+              "c_13": 1962,
+              "cj99": 2337,
+              "d_98": 663,
+              "g_81": 594,
+              "gj04": 252,
+              "kl93": 205,
+              "ks08": 6964,
+              "l-93": 4339,
+              "m_02": 905,
+              "r-67": 7227,
+              "sgww85": 719,
+              "sks13": 2606
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 82811,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5175.6875,
+            "originalSourceMass": {
+              "ad03": 7186,
+              "b_73": 2553,
+              "b_82": 825,
+              "bc01": 6849,
+              "c_13": 7509,
+              "cj99": 2835,
+              "d_98": 2018,
+              "g_81": 1265,
+              "gj04": 843,
+              "kl93": 906,
+              "ks08": 17316,
+              "l-93": 9770,
+              "m_02": 4081,
+              "r-67": 11496,
+              "sgww85": 1557,
+              "sks13": 5802
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 58435,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3652.1875,
+            "originalSourceMass": {
+              "ad03": 4355,
+              "b_73": 1696,
+              "b_82": 766,
+              "bc01": 5926,
+              "c_13": 3115,
+              "cj99": 3613,
+              "d_98": 1040,
+              "g_81": 939,
+              "gj04": 406,
+              "kl93": 333,
+              "ks08": 11156,
+              "l-93": 7027,
+              "m_02": 1457,
+              "r-67": 11370,
+              "sgww85": 1150,
+              "sks13": 4086
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 133614,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "sgww85",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8350.875,
+            "originalSourceMass": {
+              "ad03": 11680,
+              "b_73": 4019,
+              "b_82": 1299,
+              "bc01": 11119,
+              "c_13": 12470,
+              "cj99": 4386,
+              "d_98": 3192,
+              "g_81": 1999,
+              "gj04": 1418,
+              "kl93": 1451,
+              "ks08": 28211,
+              "l-93": 15786,
+              "m_02": 6748,
+              "r-67": 18111,
+              "sgww85": 2541,
+              "sks13": 9184
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1684,
+          "discordant": 2075,
+          "tied": 1,
+          "auc": 0.44800531914893615
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1729,
+          "discordant": 2030,
+          "tied": 1,
+          "auc": 0.45997340425531913
+        },
+        "count:combined": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1671,
+          "discordant": 2088,
+          "tied": 1,
+          "auc": 0.44454787234042553
+        },
+        "source-balanced:combined": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1625,
+          "discordant": 2134,
+          "tied": 1,
+          "auc": 0.43231382978723404
+        },
+        "constant": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 3760,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "sgww85",
+      "trainingRows": 8409,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 139,
+      "vocabularySizes": {
+        "lexical-bigram": 13992,
+        "combined": 15165
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 36614,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2288.375,
+            "originalSourceMass": {
+              "ad03": 2724,
+              "b_73": 1075,
+              "b_82": 488,
+              "bc01": 3710,
+              "c_13": 1961,
+              "cj99": 2337,
+              "d_98": 664,
+              "g_81": 593,
+              "gj04": 252,
+              "kl93": 205,
+              "ks08": 6958,
+              "l-93": 4339,
+              "m_02": 906,
+              "r-67": 7229,
+              "rhl07": 568,
+              "sks13": 2605
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 82814,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 5175.875,
+            "originalSourceMass": {
+              "ad03": 7178,
+              "b_73": 2553,
+              "b_82": 825,
+              "bc01": 6847,
+              "c_13": 7509,
+              "cj99": 2834,
+              "d_98": 2018,
+              "g_81": 1264,
+              "gj04": 843,
+              "kl93": 905,
+              "ks08": 17304,
+              "l-93": 9777,
+              "m_02": 4079,
+              "r-67": 11434,
+              "rhl07": 1643,
+              "sks13": 5801
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 58158,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3634.875,
+            "originalSourceMass": {
+              "ad03": 4356,
+              "b_73": 1695,
+              "b_82": 766,
+              "bc01": 5926,
+              "c_13": 3114,
+              "cj99": 3613,
+              "d_98": 1041,
+              "g_81": 938,
+              "gj04": 406,
+              "kl93": 333,
+              "ks08": 11150,
+              "l-93": 7027,
+              "m_02": 1458,
+              "r-67": 11370,
+              "rhl07": 880,
+              "sks13": 4085
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 133608,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sks13"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 8350.5,
+            "originalSourceMass": {
+              "ad03": 11671,
+              "b_73": 4019,
+              "b_82": 1299,
+              "bc01": 11116,
+              "c_13": 12471,
+              "cj99": 4385,
+              "d_98": 3191,
+              "g_81": 1998,
+              "gj04": 1418,
+              "kl93": 1450,
+              "ks08": 28198,
+              "l-93": 15793,
+              "m_02": 6746,
+              "r-67": 18015,
+              "rhl07": 2654,
+              "sks13": 9184
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2329,
+          "discordant": 1796,
+          "tied": 3,
+          "auc": 0.5645591085271318
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2198,
+          "discordant": 1929,
+          "tied": 1,
+          "auc": 0.5325823643410853
+        },
+        "count:combined": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2331,
+          "discordant": 1796,
+          "tied": 1,
+          "auc": 0.5648013565891473
+        },
+        "source-balanced:combined": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2250,
+          "discordant": 1878,
+          "tied": 0,
+          "auc": 0.5450581395348837
+        },
+        "constant": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 4128,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "sks13",
+      "trainingRows": 7975,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 573,
+      "vocabularySizes": {
+        "lexical-bigram": 13618,
+        "combined": 14773
+      },
+      "classMass": {
+        "lexical-bigram": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 34692,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 2168.25,
+            "originalSourceMass": {
+              "ad03": 2719,
+              "b_73": 1074,
+              "b_82": 487,
+              "bc01": 3708,
+              "c_13": 1956,
+              "cj99": 2335,
+              "d_98": 663,
+              "g_81": 592,
+              "gj04": 252,
+              "kl93": 204,
+              "ks08": 6948,
+              "l-93": 4337,
+              "m_02": 905,
+              "r-67": 7226,
+              "rhl07": 568,
+              "sgww85": 718
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 78430,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 4901.875,
+            "originalSourceMass": {
+              "ad03": 7172,
+              "b_73": 2549,
+              "b_82": 823,
+              "bc01": 6791,
+              "c_13": 7499,
+              "cj99": 2832,
+              "d_98": 2015,
+              "g_81": 1233,
+              "gj04": 843,
+              "kl93": 904,
+              "ks08": 17252,
+              "l-93": 9763,
+              "m_02": 4068,
+              "r-67": 11489,
+              "rhl07": 1644,
+              "sgww85": 1553
+            }
+          }
+        ],
+        "combined": [
+          {
+            "label": 0,
+            "retainedFeatureMass": 55181,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 3448.8125,
+            "originalSourceMass": {
+              "ad03": 4350,
+              "b_73": 1694,
+              "b_82": 765,
+              "bc01": 5922,
+              "c_13": 3109,
+              "cj99": 3611,
+              "d_98": 1039,
+              "g_81": 937,
+              "gj04": 406,
+              "kl93": 332,
+              "ks08": 11140,
+              "l-93": 7025,
+              "m_02": 1456,
+              "r-67": 11366,
+              "rhl07": 880,
+              "sgww85": 1149
+            }
+          },
+          {
+            "label": 1,
+            "retainedFeatureMass": 126809,
+            "activeSources": [
+              "ad03",
+              "b_73",
+              "b_82",
+              "bc01",
+              "c_13",
+              "cj99",
+              "d_98",
+              "g_81",
+              "gj04",
+              "kl93",
+              "ks08",
+              "l-93",
+              "m_02",
+              "r-67",
+              "rhl07",
+              "sgww85"
+            ],
+            "zeroMassSources": [],
+            "targetSourceMass": 7925.5625,
+            "originalSourceMass": {
+              "ad03": 11663,
+              "b_73": 4013,
+              "b_82": 1297,
+              "bc01": 11044,
+              "c_13": 12461,
+              "cj99": 4383,
+              "d_98": 3189,
+              "g_81": 1951,
+              "gj04": 1418,
+              "kl93": 1449,
+              "ks08": 28133,
+              "l-93": 15779,
+              "m_02": 6734,
+              "r-67": 18104,
+              "rhl07": 2654,
+              "sgww85": 2537
+            }
+          }
+        ]
+      },
+      "byArm": {
+        "count:lexical-bigram": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 36801,
+          "discordant": 31473,
+          "tied": 2,
+          "auc": 0.5390181029937313
+        },
+        "source-balanced:lexical-bigram": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 35257,
+          "discordant": 33017,
+          "tied": 2,
+          "auc": 0.5164040072646318
+        },
+        "count:combined": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 35602,
+          "discordant": 32674,
+          "tied": 0,
+          "auc": 0.521442380924483
+        },
+        "source-balanced:combined": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 34735,
+          "discordant": 33541,
+          "tied": 0,
+          "auc": 0.508743921729451
+        },
+        "constant": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 68276,
+          "auc": 0.5
+        }
+      }
+    }
+  ],
+  "summary": {
+    "count:lexical-bigram": {
+      "definedSources": 17,
+      "macroAuc": 0.5498961286322104,
+      "withinSourcePairWeightedAuc": 0.5376694200669233,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 906925,
+      "discordant": 779828,
+      "tied": 252
+    },
+    "source-balanced:lexical-bigram": {
+      "definedSources": 17,
+      "macroAuc": 0.5394688826419234,
+      "withinSourcePairWeightedAuc": 0.5320974152418043,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 897537,
+      "discordant": 789240,
+      "tied": 228
+    },
+    "count:combined": {
+      "definedSources": 17,
+      "macroAuc": 0.5559163010608015,
+      "withinSourcePairWeightedAuc": 0.5419035509675431,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 914150,
+      "discordant": 772767,
+      "tied": 88
+    },
+    "source-balanced:combined": {
+      "definedSources": 17,
+      "macroAuc": 0.538756469924816,
+      "withinSourcePairWeightedAuc": 0.5361726847282611,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 904486,
+      "discordant": 782439,
+      "tied": 80
+    },
+    "constant": {
+      "definedSources": 17,
+      "macroAuc": 0.5,
+      "withinSourcePairWeightedAuc": 0.5,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 0,
+      "discordant": 0,
+      "tied": 1687005
+    }
+  },
+  "paired": {
+    "lexical-bigram": {
+      "sources": [
+        {
+          "source": "ad03",
+          "delta": -0.024860430283224377
+        },
+        {
+          "source": "b_73",
+          "delta": -0.0019230769230769162
+        },
+        {
+          "source": "b_82",
+          "delta": 0.007936507936507908
+        },
+        {
+          "source": "bc01",
+          "delta": -0.010424236918604612
+        },
+        {
+          "source": "c_13",
+          "delta": 0.003367320261437823
+        },
+        {
+          "source": "cj99",
+          "delta": -0.06425851982542485
+        },
+        {
+          "source": "d_98",
+          "delta": -0.019047619047619035
+        },
+        {
+          "source": "g_81",
+          "delta": 0.061160714285714235
+        },
+        {
+          "source": "gj04",
+          "delta": -0.01830663615560646
+        },
+        {
+          "source": "kl93",
+          "delta": -0.028125000000000067
+        },
+        {
+          "source": "ks08",
+          "delta": -0.005256704539270074
+        },
+        {
+          "source": "l-93",
+          "delta": 0.003165094562944004
+        },
+        {
+          "source": "m_02",
+          "delta": -0.041164761126990634
+        },
+        {
+          "source": "r-67",
+          "delta": 0.0030969207470974425
+        },
+        {
+          "source": "rhl07",
+          "delta": 0.011968085106382975
+        },
+        {
+          "source": "sgww85",
+          "delta": -0.03197674418604646
+        },
+        {
+          "source": "sks13",
+          "delta": -0.02261409572909956
+        }
+      ],
+      "improved": 6,
+      "worsened": 11,
+      "tied": 0,
+      "macroDelta": -0.010427245990286979
+    },
+    "combined": {
+      "sources": [
+        {
+          "source": "ad03",
+          "delta": -0.031314678649237426
+        },
+        {
+          "source": "b_73",
+          "delta": 0.003044871794871784
+        },
+        {
+          "source": "b_82",
+          "delta": -0.02182539682539686
+        },
+        {
+          "source": "bc01",
+          "delta": -0.023990128391472965
+        },
+        {
+          "source": "c_13",
+          "delta": 0.009579084967320295
+        },
+        {
+          "source": "cj99",
+          "delta": -0.09740923019778991
+        },
+        {
+          "source": "d_98",
+          "delta": 0.03194444444444444
+        },
+        {
+          "source": "g_81",
+          "delta": 0.03214285714285714
+        },
+        {
+          "source": "gj04",
+          "delta": -0.06864988558352403
+        },
+        {
+          "source": "kl93",
+          "delta": -0.008333333333333304
+        },
+        {
+          "source": "ks08",
+          "delta": -0.007392040670629929
+        },
+        {
+          "source": "l-93",
+          "delta": 0.010854338811328024
+        },
+        {
+          "source": "m_02",
+          "delta": -0.08309514087382608
+        },
+        {
+          "source": "r-67",
+          "delta": 0.007402826855123723
+        },
+        {
+          "source": "rhl07",
+          "delta": -0.012234042553191493
+        },
+        {
+          "source": "sgww85",
+          "delta": -0.01974321705426363
+        },
+        {
+          "source": "sks13",
+          "delta": -0.012698459195031986
+        }
+      ],
+      "improved": 6,
+      "worsened": 11,
+      "tied": 0,
+      "macroDelta": -0.017159831135985425
+    }
+  },
+  "tieTolerance": 1e-12,
+  "developmentRead": false,
+  "selectedModel": null,
+  "humanMemorabilityMeasured": false,
+  "execution": "Independent JavaScript implementation of the newly committed Python design; controls reproduced exactly, Python CLI parity pending."
+}
