@@ -1,0 +1,35 @@
+name: GlimmerFable objective evolution audit
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/audit-objective-evolution.py'
+      - 'tests/test_objective_evolution_audit.py'
+      - '.github/workflows/mnemonic-objective-evolution-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_objective_evolution_audit.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-objective-evolution
+          run-id: '52827603043'
+          github-token: '${{ github.token }}'
+          path: original
+      - run: |
+          python experiments/mnemonic/audit-objective-evolution.py original > audit.json
+          python -c 'import json; d=json.load(open("audit.json")); assert d["proposalOpportunities"] == 24 and d["distinctCandidates"] == 8 and d["strictEligible"] == 0 and d["referenceRetentions"] == 6; assert [x["eligibleCandidates"] for x in d["retrospectiveFloorSensitivity"]] == [0,0,1,2,5,8]; assert all(x["positiveWorstAbsurd"] == x["positiveWorstDiligent"] == 0 for x in d["retrospectiveFloorSensitivity"])'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-objective-evolution-audit
+          path: audit.json
+          if-no-files-found: error
