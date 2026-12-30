@@ -49,6 +49,10 @@ def fixtures(seed, split):
     return out
 
 
+def base_fixtures():
+    return [x for n in (32,33,256,264) for x in ("00"*n,"ff"*n,bytes(i%256 for i in range(n)).hex())]
+
+
 def fixture_digest(seed, split):
     return sha(canonical(fixtures(seed, split)))
 
@@ -162,6 +166,8 @@ def audit(directory):
         need(lock["developmentFixtureSha256"] == {p:fixture_digest(seed,p) for p in DEV}
              and run["assessmentFixtureSha256"] == {p:fixture_digest(seed,p) for p in HELD},
              "Fixture commitments")
+        need(lock["gateFixtureSha256"] == sha(canonical(base_fixtures()+fixtures(seed,"gate"))),
+             "Gate fixture commitment")
         ref = lock["reference"]
         need(ref["id"] == ref_id and ref["status"] == "qualified","Reference identity")
         genome(ref_id)
