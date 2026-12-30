@@ -1482,6 +1482,12 @@ The completed #227 native statistical transfer run 52825731931 produced all 272 
 
 ![Figure R103. Observed mean recall-distinctiveness proxy changes for all ten statistical selection arms, relative to the reference.](figures/glimmerfable-native-recall-proxy-deltas.svg)
 
+### Separate GlimmerFable objective evolution (Figure R104)
+
+The [prospective objective pilot](glimmerfable-objective-evolution-v1.md) extends the retrospective native comparisons into a matched, qualification-gated evolutionary search. The coherence, absurdity and diligence arms each start from the same native payload-block-spread reference, with two seeds, two generations and two reciprocal exchange proposals per generation (24 opportunities). Existing construction, exact capacity, checksum, word-bound and finite recovery/mutation gates are preserved. Every arm requires nonnegative reference-relative coherence in each of two development panels at both 256 and 264 bits; among eligible candidates maximise worst-stratum improvement in its own objective, then mean improvement, retaining reference on exact ties. Each selected parent supplies the next generation. Shared RNG streams match opportunity budgets, not necessarily descendants. New domain-separated fixtures are distinct within the pilot and checked against the previous full-pool transfer and base qualification fixtures, not exhaustively against every historical domain. All final genome IDs and development histories are locked before any assessment story is scored. Separate assessment panels retain story hashes and all five proxy metrics against the same reference. No score feeds back from assessment. Prior context-dependent bizarreness research [6,7] does not validate the illustrative labels or imply human-memory improvements. The #228 quality-objective workflow was still queued at inspection. This is a small declared prospective pilot, with no measured outcomes yet, no frozen codec change, no model promotion or new qualification.
+
+![Figure R104. Declared matched objective evolution and locked synthetic assessment.](figures/glimmerfable-objective-evolution.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

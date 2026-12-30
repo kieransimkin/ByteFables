@@ -1,0 +1,7 @@
+# GlimmerFable objective evolution — dated provenance, 30 December 2026
+
+The engineering experiment combines existing native evolution, objective heads and matched-panel methods; no new scientific scoring algorithm, external dataset or literature claim. Prior references [6,7] and the dated source register for the #228 quality-objective experiment remain the literature record. No new external literature search was undertaken; those sources are not independently reread here.
+
+- GitHub #228 merged at 8abadd0fbcd995a98b3fd9f5127b9674b0ef3732. Native quality-objective workflow 52826850051 queued at inspection; no completed objective artifact or scores. Prior #227 native transfer run and all ten negative recall-distinctiveness mean deltas documented in the preceding protocol and Figure R103.
+- Exact current source inspected: quality-model.mjs, quality-labels-v0.json, matched-fitness-search.mjs, pilot-panel-retention.mjs, semantic-exchange.mjs, functional-genome.mjs, full-pool-transfer.mjs, and the panel retention workflow. Existing artifact inputs are the local fitness ablation (run 52228003128) and native payload-block qualification (run 52428147142); both are reverified in CI against existing receipts. Label commitment 80a1fc51b252c3ff3ee3f104ab44418d3e1d4d3a2b76f92f2126dc8851daadd2. No new participant data.
+- New protocol and tests commit fixed seeds, budgets, fixtures, objective rules and assessment separation before new scores exist. Figure R104 depicts the design only. No new performance or completed test claim until CI provides evidence.
