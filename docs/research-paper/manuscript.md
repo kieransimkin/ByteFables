@@ -1464,6 +1464,12 @@ The [cache comparator](potbot-rare-spelling-reuse-cache-v1.md) tests reuse of ac
 
 ![Figure R100. Illustrative prefix-only rare-spelling reuse and cache reset boundaries.](figures/glimmerfable-potbot-rare-spelling-cache.svg)
 
+### Unified GlimmerFable statistical ranker (Figure R101)
+
+The completed #223 artifact 18265736953 (verified SHA-256 2d9ef8afcec816ff826a5f132156c95572d11c35908d8c87d60fb00824fc01a0) shows that character trigrams have lower conditional rare-spelling cost than both learned-piece budgets on all three reused books. Character trigram / piece-64 / piece-128 bits per rare character: Dickens 4.031/4.615/4.521; Doyle 3.978/4.485/4.394; Wells 3.809/4.397/4.291. Both piece budgets improve on zero merges, which reproduces character unigram. All six arms pass the structural gate on twelve synthetic families. Character orders and zero-merge select the same 36 family-specific outputs; each learned-piece arm shares 34/36 with character trigram. The [common experimental interface](glimmerfable-statistical-ranker-v1.md) consolidates existing methods [106,108–112] using a shared train-only word model, eleven corpus arms, ten independent-candidate statistical arms, and two structural controls. It checks corpus and packet commitments, matched prediction denominators, cross entropy and ordered plan digests against independent experiment ledgers. Coarse and actual-word event spaces remain separate; separate wall-time diagnostics are sequential and share memoized spelling caches, not controlled latency comparisons. The contextual and reuse benchmarks were queued at inspection, and new replay and tests remain pending CI. No chosen model, human quality result, admission, qualification, study amendment or frozen codec change.
+
+![Figure R101. Observed character trigram and learned subword spelling costs on the same rare-character denominators.](figures/glimmerfable-potbot-subword-cost.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

@@ -1,0 +1,8 @@
+# GlimmerFable consolidated statistical ranker — source register, 30 December 2026
+
+This integration reuses methods and sources already documented; it introduces no new scientific method or claim of novelty. No new external literature search was necessary for the engineering consolidation. Existing dated registers remain the literature record: character spelling [106,107], subword marginalization [108–110], contextual spelling [111], cache reuse [112]. No new primary paper or PDF reviewed.
+
+Primary experimental evidence:
+- GitHub PR #225 merged at ae9797bab883b121275e7bddd76388e041b7bdaa; all four checks queued at inspection, and #224 typed-rewrite check also queued. No claimed completed contextual or cache results.
+- PR #223 merged at 61eee796287a91c828ba20f7028c7bc0f8608282; all four workflows completed successfully. Typed-rewrite run 52808717055, artifact 18265736953. Downloaded archive verified SHA-256 2d9ef8afcec816ff826a5f132156c95572d11c35908d8c87d60fb00824fc01a0. Independently read marginal-subword-spelling-report.json, SHA-256 1f10ba1ed728050fb386600959ef48b90e5d3ceae5b861820228c15e90db9ba7. Computed cross-arm selected plan overlap directly from artifact; figures and table use actual report values. No re-run of the prior model or new human observations.
+- Existing source modules for exhaustive selection, character, subword, contextual and cache scoring inspected from pinned merged base, as well as current workflow. Original frozen corpus references [98–100,104] and prior typed-packet audit reused. New integration, tests, replay checks and figure rendering pending CI. No learned tables or raw corpus exported.
