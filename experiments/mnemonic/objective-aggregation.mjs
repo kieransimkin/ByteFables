@@ -58,3 +58,40 @@ export function evolve({arm,reference,propose,evaluate}){
  }
  return {arm,history,final:incumbent};
 }
+
+export const METRICS=Object.freeze([...HEADS,'recallDistinctiveness','semanticDistinctiveness']);
+const avg=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+export function summarize(runs){
+ assert.deepEqual(runs.map(r=>r.seed),SEEDS);
+ for(const run of runs){
+  assert.deepEqual(run.arms.map(a=>a.arm),ARMS);
+  for(const a of run.arms)for(const p of ASSESSMENT)for(const w of WIDTHS)for(const k of METRICS){
+   assert.ok(Number.isFinite(a.delta[p][w][k])&&Math.abs(a.delta[p][w][k])<=1);
+   if(a.referenceRetained)assert.equal(a.delta[p][w][k],0);
+  }
+ }
+ const byArm=Object.fromEntries(ARMS.map(arm=>{
+  const rows=runs.map(r=>r.arms.find(a=>a.arm.id===arm.id));
+  return [arm.id,{referenceRetentions:rows.filter(a=>a.referenceRetained).length,
+   distinctFinalIds:new Set(rows.map(a=>a.id)).size,
+   byWidth:Object.fromEntries(WIDTHS.map(w=>[w,Object.fromEntries(METRICS.map(k=>[k,
+     avg(rows.flatMap(a=>ASSESSMENT.map(p=>a.delta[p][w][k])))]))]))}];
+ }));
+ const contrasts={};
+ for(const goal of ['absurd','diligent']){
+  for(const [control,treatment] of [
+   ['strict-worst','strict-mean'],['bounded-worst','bounded-mean'],
+   ['strict-worst','bounded-worst'],['strict-mean','bounded-mean']]){
+   const c=goal+'-'+control,t=goal+'-'+treatment;
+   const pairs=runs.map(r=>{
+    const a=r.arms.find(x=>x.arm.id===c),b=r.arms.find(x=>x.arm.id===t);
+    return {seed:r.seed,sameId:a.id===b.id,
+     byWidth:Object.fromEntries(WIDTHS.map(w=>[w,Object.fromEntries(METRICS.map(k=>[k,
+      avg(ASSESSMENT.map(p=>b.delta[p][w][k]-a.delta[p][w][k]))]))]))};
+   });
+   contrasts[t+'-minus-'+c]={pairs,meanByWidth:Object.fromEntries(WIDTHS.map(w=>[w,
+    Object.fromEntries(METRICS.map(k=>[k,avg(pairs.map(p=>p.byWidth[w][k]))]))]))};
+  }
+ }
+ return {byArm,contrasts,contrastConvention:'treatment-minus-control; descriptive paired seed means'};
+}
