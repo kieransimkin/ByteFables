@@ -584,6 +584,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 [110] Grave, E., Sukhbaatar, S., Bojanowski, P., & Joulin, A. (2019). Training Hybrid Language Models by Marginalizing over Segmentations. ACL, 1477–1482. https://doi.org/10.18653/v1/P19-1143
 
+[111] Mielke, S. J., & Eisner, J. (2019). Spell Once, Summon Anywhere: A Two-Level Open-Vocabulary Language Model. Proceedings of the AAAI Conference on Artificial Intelligence, 33(01), 6843–6850. https://doi.org/10.1609/aaai.v33i01.33016843
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1447,6 +1449,12 @@ The completed signature-control artifact (18264092057, verified SHA-256 3ef7bae4
 The [subword control](potbot-marginal-subword-spelling-control-v1.md) retains the same train-only known lexicon and coarse word bigram, and learns deterministic within-word byte-pair-style merges on singleton types [108] at budgets 0, 64 and 128. Add-one first-piece and subsequent-piece distributions define a terminating generative process. Since multiple piece sequences can produce the same word, compute its probability by a log-space forward sum over all valid segmentations [109,110], not just the deterministic training segmentation. Exclude known-word spelling mass as in the character comparator. All three character orders and three piece budgets use the same actual normalized-word event space; zero merges must reproduce character-unigram cross entropy. Retain every feasible-triple ranking arm, held-out word and conditional rare-spelling scores, denominators and learned-merge commitments. No held-out tuning; all books are reused, and no model selected. The #222 character benchmark was queued when checked, so neither its results nor new subword scores are claimed yet. No human naturalness, memorability, semantic qualification, codec or approved study change.
 
 ![Figure R98. Illustrative marginalization over multiple valid learned subword segmentations.](figures/glimmerfable-potbot-subword-marginalization.svg)
+
+### Context-conditioned rare-word spelling (Figure R99)
+
+The completed character-model benchmark (artifact 18263498753, SHA-256 c266b083c17da09a050122467010ed335e298a3045c2d141a42fcc5b0a9c8e10) confirms character trigrams reduce conditional spelling bits per rare character relative to unigrams and bigrams on all three reused evaluation books: Dickens 4.031, Doyle 3.978, Wells 3.809. All four prior selection arms pass the structural gate in all twelve synthetic families. The [contextual spelling comparator](potbot-contextual-rare-spelling-control-v1.md) retains the same word model and known lexicon, and interpolates the global normalized character trigram with spelling experts trained on singleton words grouped by their preceding word's surface category. Context-conditioned word/character modelling has established precedent [106,111]. Eight fixed buckets, minimum twenty singleton types, and mixture weight n/(n+100) are engineering choices, not tuned parameters. A deterministic count-preserving shuffled-label control tests the contribution of the observed grouping rather than merely extra capacity; it is not a statistical permutation test. Compare all three arms on identical actual-word events, per-bucket spelling costs and feasible selection commitments. This is an exploratory experiment on previously observed books, not true POS tagging, evidence of recall, naturalness or semantic validity. The #223 subword benchmark was still queued at inspection; no subword or new contextual result is claimed.
+
+![Figure R99. Observed conditional rare-word spelling costs for character orders one through three.](figures/glimmerfable-potbot-character-spelling-cost.svg)
 
 ## Human delayed-recall study design sensitivity
 
