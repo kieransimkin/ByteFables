@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {canonicalJSON} from './functional-ir.mjs';
+import {MODEL_HASH_ENCODING,modelSHA256} from './model-evidence-json.mjs';
 import {compileGenome} from './functional-genome.mjs';
 import {trainQuality,scoreStory} from './quality-model.mjs';
 import {foldPlan,LABEL_SHA} from './glimmerfable-grouped-quality-diagnostic.mjs';
@@ -20,7 +21,7 @@ export function fitModels(dataset){
  return foldPlan(dataset).map(f=>{
   assert.ok(f.train.every(r=>!f.held.includes(r.group)&&r.split==='train'));
   const {model}=trainQuality({...dataset,rows:[...f.train.map(r=>({...r,split:'train'})),...f.holdout.map(r=>({...r,split:'holdout'}))]});
-  return {id:f.id,model,modelSha256:hash(canonicalJSON(model)),
+  return {id:f.id,model,modelSha256:modelSHA256(model),
    trainGroups:[...new Set(f.train.map(r=>r.group))].sort(),heldGroups:f.held};
  });
 }
@@ -131,7 +132,7 @@ export function evaluate(directory,dataset){
  const report=JSON.parse(raw),models=fitModels(dataset);
  const rows=replayStories(directory,report,models);
  return {schema:'BFL-glimmerfable-native-score-stability/1',modelFamily:'GlimmerFable',
-  sourceReportSha256:REPORT_SHA,labelsSha256:LABEL_SHA,
+  sourceReportSha256:REPORT_SHA,labelsSha256:LABEL_SHA,modelHashEncoding:MODEL_HASH_ENCODING,
   fits:models.map(({model,...m})=>m),rows,...summarize(report,rows,models.map(m=>m.id)),
   selectedModel:null,admittedSources:0,humanMemorabilityMeasured:false,
   limitations:'Retrospective fixed native stories, overlapping training subsets, no new selection or independent human labels. Ranges are observed sensitivity, not confidence intervals or calibrated uncertainty.'};
