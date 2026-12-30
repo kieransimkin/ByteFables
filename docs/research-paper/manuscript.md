@@ -1576,6 +1576,12 @@ The coherence-offset artifact 18280507424 was independently verified (ZIP SHA-25
 
 ![Figure R116. Verified cyclic group-macro coherence error across existing correction arms and training median.](figures/glimmerfable-coherence-offset-results.svg)
 
+### Completed external acceptability evaluation (Figure R117)
+
+The [external results ledger](glimmerfable-external-acceptability-local-summary-v1.json) records actual evaluation of both pinned CoLA development splits [117] in a V8 source-module adapter, using verified source and dataset blob identities and the unchanged illustrative training labels. The earlier coherence-offset original and cyclic error values reproduced. No normalized exact matches with the 72 illustrative sentences were found. The six arms' pooled in-domain AUROCs are 0.552199 (frozen), 0.552199 (bias), 0.548157 (symmetric), 0.553653 (directional), 0.499197 (class direction), and 0.5 (constant); their out-of-domain AUROCs are respectively 0.501918, 0.501918, 0.493766, 0.498640, 0.490043, and 0.5. Within-source macro AUCs are retained for all arms and both splits, excluding three single-label in-domain source groups. Directional correction does not resolve external transfer; all out-of-domain results are near chance. Acceptability is not mnemonic quality or recall. The [execution record](glimmerfable-external-acceptability-results-2026-12-30.md) distinguishes the adapted evaluation from the pending hosted Node CLI, which now checks all aggregate and source-level summaries against the ledger. No new training, selection, model promotion or codec change.
+
+![Figure R117. Measured CoLA pooled AUC for all six existing scoring arms across both development splits.](figures/glimmerfable-external-acceptability-auc.svg)
+
 ## Human delayed-recall study design sensitivity
 
 The human recall protocol remains a planned study; there are no participant observations. The existing feasibility design uses eight counterbalanced forms per content cohort. Each participant studies four distinct synthetic stories, two per codec. A cohort comprises four story payloads and eight participant slots; each story is balanced across codec and presentation position.

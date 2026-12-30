@@ -7,6 +7,9 @@ on:
       - 'experiments/mnemonic/glimmerfable-word-order-probe.mjs'
       - 'experiments/mnemonic/glimmerfable-grouped-quality-diagnostic.mjs'
       - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/conditional-profiles.mjs'
+      - 'experiments/mnemonic/verify-external-acceptability-execution.py'
+      - 'docs/research-paper/glimmerfable-external-acceptability-local-summary-v1.json'
       - 'experiments/mnemonic/quality-labels-v0.json'
       - 'tests/mnemonic-external-acceptability.test.mjs'
       - '.github/workflows/mnemonic-external-acceptability.yml'
@@ -34,4 +37,11 @@ jobs:
         with:
           name: glimmerfable-external-acceptability
           path: external-acceptability.json
+          if-no-files-found: error
+      - name: Compare with pinned local evaluation
+        run: python experiments/mnemonic/verify-external-acceptability-execution.py external-acceptability.json > external-acceptability-execution-check.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-external-acceptability-execution-check
+          path: external-acceptability-execution-check.json
           if-no-files-found: error
