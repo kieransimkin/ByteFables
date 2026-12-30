@@ -14,7 +14,7 @@ All 8,551 training rows appeared exactly once as held-out observations across 17
 | Combined | .555916 | .541904 |
 | Constant | .500000 | .500000 |
 
-Combined features have the highest observed macro and pair-weighted AUC, but the gain is modest. Lexical bigram AUC is below chance for source rhl07 (.448005); combined is also below chance for rhl07 (.444548) and d_98 (.465675). Lexical bigrams outperform unigrams on 13 of 17 sources; combined outperforms lexical bigrams on 11 of 17. These counts describe correlated training folds, not independent trials or statistical significance. The measured ledger retains all fold denominators, vocabularies, per-source counts and metrics; it contains no raw text or fitted weights. Figure R120 records the measured grouped results. The prior development split outcomes remain unchanged. Training-source robustness is weak, so no model selected.
+Combined features have the highest observed macro and pair-weighted AUC, but the gain is modest. Lexical bigram AUC is below chance for source rhl07 (.448005); combined is also below chance for rhl07 (.444548) and d_98 (.465675). Lexical bigrams outperform unigrams on 13 of 17 sources; combined outperforms lexical bigrams on 12 of 17. These counts describe correlated training folds, not independent trials or statistical significance. The measured ledger retains all fold denominators, vocabularies, per-source counts and metrics; it contains no raw text or fitted weights. Figure R120 records the measured grouped results. The prior development split outcomes remain unchanged. Training-source robustness is weak, so no model selected.
 
 ## Fixed discriminative comparison
 
