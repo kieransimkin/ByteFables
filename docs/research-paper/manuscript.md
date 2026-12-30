@@ -528,6 +528,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 [82] Deb, K. (2000). An efficient constraint handling method for genetic algorithms. Computer Methods in Applied Mechanics and Engineering, 186(2–4), 311–338. https://doi.org/10.1016/S0045-7825(99)00389-8
 
+[83] Barzilay, R., & Lapata, M. (2008). Modeling Local Coherence: An Entity-Based Approach. Computational Linguistics, 34(1), 1–34. https://doi.org/10.1162/coli.2008.34.1.1
+
+[84] Sundararajan, M., Taly, A., & Yan, Q. (2017). Axiomatic Attribution for Deep Networks. ICML, PMLR 70, 3319–3328. https://proceedings.mlr.press/v70/sundararajan17a.html
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1257,6 +1261,12 @@ The corrected publication audit and [diagnostic run 52666882304](https://github.
 ![Figure R78. Within-seed coherence agreement versus nested fresh development prefix size.](figures/glimmerfable-exposure-coherence-transfer-results.svg)
 
 Original development-to-average-fresh pooled correlations are +0.040/+0.291 (256/264 bits); within-seed correlations −0.149/+0.090. For 8/16/32/64 prefixes against fresh B, within-seed correlations are +0.333/+0.447/−0.060/−0.015 at 256 bits, and −0.037/−0.071/−0.259/−0.441 at 264 bits. More samples on this fixed panel did not produce more reliable rankings. At full panel A, 31 candidates satisfy both coherence floors; only 10 also satisfy both on panel B, with 21 passing A only, one passing B only and none failing both. Original development predicts 12 joint passes, of which 10 pass the average fresh panel; 11 further candidates pass only on the fresh average. Mean fresh coherence is positive at both widths (+0.05521/+0.11889 percentage points) despite weak ranking transfer. Panel shift and candidate differentiation are distinct questions; neither a noisy proxy nor particular sampled stories can be isolated as the cause from this small fixed experiment. The next diagnostic should decompose the existing coherence score into interpretable features, compare story-level and candidate-level stability, and assess alternative measures on separate locked evidence rather than tuning on these panels. No human validity, independent-replication, population or promotion claim.
+
+### Prospective coherence feature decomposition (Figure R79)
+
+Inspection of the frozen quality model shows a sentence-level logistic score multiplied by duplicate, fragment and bigram penalties, rather than an explicit discourse-transition model such as entity-based coherence [83]. The [protocol](coherence-feature-decomposition-protocol-v1.md) decomposes the actual trained score into fixed feature groups using analytic straight-line attribution relative to the bias-only baseline (path-attribution motivation [84]) and ordered telescoping penalties. Require exact accounting within numeric tolerance and exact replay of R78 text hashes and coherence deltas. Two separate fresh panels measure component agreement and RMS paired story changes; report a fixed literal token locality baseline without claiming entity-grid or human validity. No tuning, selection or model change. See [source register](coherence-feature-decomposition-sources-2026-12-30.md). Results pending.
+
+![Figure R79. Frozen coherence score decomposition and fresh comparison (schematic).](figures/glimmerfable-coherence-feature-decomposition.svg)
 
 ## Human delayed-recall study design sensitivity
 

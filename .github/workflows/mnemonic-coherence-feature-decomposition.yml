@@ -1,0 +1,64 @@
+name: GlimmerFable coherence feature decomposition
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/coherence-feature-decomposition.mjs'
+      - 'experiments/mnemonic/assess-coherence-feature-decomposition.mjs'
+      - 'tests/mnemonic-coherence-feature-decomposition.test.mjs'
+      - '.github/workflows/mnemonic-coherence-feature-decomposition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check experiments/mnemonic/assess-coherence-feature-decomposition.mjs && node --test tests/mnemonic-coherence-feature-decomposition.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          run-id: '52228003128'
+          github-token: '${{ github.token }}'
+          path: local-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-native-payload-block-qualification
+          run-id: '52428147142'
+          github-token: '${{ github.token }}'
+          path: qualification
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-guard
+          run-id: '52664209757'
+          github-token: '${{ github.token }}'
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-publication-audit
+          run-id: '52666882304'
+          github-token: '${{ github.token }}'
+          path: receipt
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-exposure-coherence-transfer
+          run-id: '52666882304'
+          github-token: '${{ github.token }}'
+          path: transfer
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-coherence-transfer-publication-audit
+          run-id: '52667684184'
+          github-token: '${{ github.token }}'
+          path: verified
+      - run: node experiments/mnemonic/assess-coherence-feature-decomposition.mjs local-input qualification source receipt/audit.json transfer/report.json verified/verified.json report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-coherence-feature-decomposition
+          path: report.json
+          if-no-files-found: error
