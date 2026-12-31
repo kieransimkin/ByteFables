@@ -34,6 +34,12 @@ def compare(actual, expected, path='report'):
         require(type(actual) in (int, float) and math.isfinite(actual) and
                 math.isclose(actual, expected, rel_tol=0, abs_tol=1e-12),
                 f'{path}: metric mismatch {actual!r} vs {expected!r}')
+    elif type(expected) is int and path.rsplit('.', 1)[-1] in {
+            'targetSourceMass', 'auc', 'macroAuc', 'withinSourcePairWeightedAuc',
+            'delta', 'macroDelta'}:
+        # JSON.stringify omits the decimal point for integral JavaScript metrics.
+        require(type(actual) in (int, float) and actual == expected,
+                f'{path}: integral metric mismatch')
     else:
         require(type(actual) is type(expected) and actual == expected,
                 f'{path}: mismatch {actual!r} vs {expected!r}')
