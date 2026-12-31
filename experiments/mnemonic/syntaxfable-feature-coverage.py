@@ -138,11 +138,41 @@ def verify_controls(report, ledger):
     return True
 
 
+def verify_independent(report, ledger):
+    """Check shared diagnostic fields; native-only row scores remain outside the ledger."""
+    spec = importlib.util.spec_from_file_location(
+        'parity', Path(__file__).with_name('verify-syntaxfable-source-balanced.py'))
+    parity = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(parity)
+    b.need(ledger['schema'] == 'BFL-syntaxfable-feature-coverage-independent-summary/1',
+           'Independent coverage schema')
+    keys = ('modelFamily', 'corpusCommit', 'trainingBlob', 'trainingRows', 'sources',
+            'folds', 'summary', 'tieTolerance', 'developmentRead', 'selectedModel',
+            'humanMemorabilityMeasured', 'matchedControls')
+    projected = {k: report[k] for k in keys}
+    projected['folds'] = [{k: v for k, v in f.items() if k != 'rows'} for f in report['folds']]
+    # JavaScript serializes whole-valued continuous metrics as integer JSON.
+    def normalize(v, key=None):
+        if isinstance(v, dict):
+            return {k: normalize(x, k) for k, x in v.items()}
+        if isinstance(v, list):
+            return [normalize(x, key) for x in v]
+        if key in ('auc', 'macroAuc', 'pairWeightedAuc') and type(v) in (int, float):
+            return float(v)
+        return v
+    parity.compare(normalize(projected), normalize({k: ledger[k] for k in keys}))
+    return True
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('train_tsv', type=Path)
     parser.add_argument('independent_ledger', type=Path)
+    parser.add_argument('--coverage-ledger', type=Path)
     args = parser.parse_args()
     report = evaluate(b.parse(args.train_tsv.read_bytes(), b.SOURCES['in_domain_train']))
     report['matchedControls'] = verify_controls(report, json.loads(args.independent_ledger.read_bytes()))
+    if args.coverage_ledger:
+        report['independentCoverageMatched'] = verify_independent(
+            report, json.loads(args.coverage_ledger.read_bytes()))
     print(json.dumps(report, sort_keys=True, indent=2))
