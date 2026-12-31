@@ -1,0 +1,2201 @@
+{
+  "schema": "BFL-syntaxfable-backoff-independent-summary/1",
+  "designCommit": "a5a324dd748a0f54136b37870e87642278982634",
+  "sourceBlobs": {
+    "backoff": "054421949deae6226a3e44abbc1717ac8d02886d",
+    "baseline": "4ba136cd459da36188cfb66a7dd3f1bef34bf15e"
+  },
+  "priorLedgerBlob": "a17a6de6f14ba001efeeb3618b3076f2d3eff6be",
+  "modelFamily": "SyntaxFable",
+  "corpusCommit": "dd095d3646ed05a315280aaa8ed4ec84ba435b3e",
+  "trainingBlob": "d5722199f4dae228941f31c3bbadc00feb0ede93",
+  "trainingRows": 8551,
+  "sources": 17,
+  "folds": [
+    {
+      "source": "ad03",
+      "trainingRows": 7696,
+      "trainingSources": [
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 852,
+      "vocabularySizes": {
+        "lexical-bigram": 13228,
+        "class-bigram": 1137,
+        "combined": 14365
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 2467,
+          "class": 3580,
+          "missing": 137
+        },
+        "backoff-shared": {
+          "lexical": 2196,
+          "class": 3851,
+          "missing": 137
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 83103,
+          "discordant": 63738,
+          "tied": 39,
+          "auc": 0.5659211601307189
+        },
+        "class-bigram": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 82684,
+          "discordant": 64117,
+          "tied": 79,
+          "auc": 0.5632046568627451
+        },
+        "combined": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 84965,
+          "discordant": 61910,
+          "tied": 5,
+          "auc": 0.5784824346405228
+        },
+        "backoff-known": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 84409,
+          "discordant": 62455,
+          "tied": 16,
+          "auc": 0.574734477124183
+        },
+        "backoff-shared": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 85038,
+          "discordant": 61823,
+          "tied": 19,
+          "auc": 0.5790270969498911
+        },
+        "constant": {
+          "n": 852,
+          "positive": 612,
+          "negative": 240,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 146880,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "b_73",
+      "trainingRows": 8313,
+      "trainingSources": [
+        "ad03",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 238,
+      "vocabularySizes": {
+        "lexical-bigram": 13897,
+        "class-bigram": 1175,
+        "combined": 15072
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 1003,
+          "class": 1067,
+          "missing": 25
+        },
+        "backoff-shared": {
+          "lexical": 834,
+          "class": 1236,
+          "missing": 25
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7390,
+          "discordant": 5088,
+          "tied": 2,
+          "auc": 0.592227564102564
+        },
+        "class-bigram": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 6340,
+          "discordant": 6122,
+          "tied": 18,
+          "auc": 0.5087339743589744
+        },
+        "combined": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7237,
+          "discordant": 5243,
+          "tied": 0,
+          "auc": 0.5798878205128205
+        },
+        "backoff-known": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7224,
+          "discordant": 5248,
+          "tied": 8,
+          "auc": 0.5791666666666667
+        },
+        "backoff-shared": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 7296,
+          "discordant": 5174,
+          "tied": 10,
+          "auc": 0.5850160256410256
+        },
+        "constant": {
+          "n": 238,
+          "positive": 160,
+          "negative": 78,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 12480,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "b_82",
+      "trainingRows": 8468,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 83,
+      "vocabularySizes": {
+        "lexical-bigram": 14122,
+        "class-bigram": 1176,
+        "combined": 15298
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 422,
+          "class": 308,
+          "missing": 26
+        },
+        "backoff-shared": {
+          "lexical": 353,
+          "class": 377,
+          "missing": 26
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 843,
+          "discordant": 667,
+          "tied": 2,
+          "auc": 0.5582010582010583
+        },
+        "class-bigram": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 971,
+          "discordant": 541,
+          "tied": 0,
+          "auc": 0.6421957671957672
+        },
+        "combined": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 890,
+          "discordant": 622,
+          "tied": 0,
+          "auc": 0.5886243386243386
+        },
+        "backoff-known": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 939,
+          "discordant": 573,
+          "tied": 0,
+          "auc": 0.621031746031746
+        },
+        "backoff-shared": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 910,
+          "discordant": 602,
+          "tied": 0,
+          "auc": 0.6018518518518519
+        },
+        "constant": {
+          "n": 83,
+          "positive": 56,
+          "negative": 27,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 1512,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "bc01",
+      "trainingRows": 7775,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 772,
+      "vocabularySizes": {
+        "lexical-bigram": 13300,
+        "class-bigram": 1136,
+        "combined": 14436
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 3143,
+          "class": 3252,
+          "missing": 128
+        },
+        "backoff-shared": {
+          "lexical": 2743,
+          "class": 3652,
+          "missing": 128
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 73803,
+          "discordant": 58266,
+          "tied": 27,
+          "auc": 0.5588095021802325
+        },
+        "class-bigram": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 70276,
+          "discordant": 61741,
+          "tied": 79,
+          "auc": 0.5323060501453488
+        },
+        "combined": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 74397,
+          "discordant": 57690,
+          "tied": 9,
+          "auc": 0.5632380995639535
+        },
+        "backoff-known": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 73009,
+          "discordant": 59071,
+          "tied": 16,
+          "auc": 0.552757085755814
+        },
+        "backoff-shared": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 72568,
+          "discordant": 59509,
+          "tied": 19,
+          "auc": 0.5494299600290697
+        },
+        "constant": {
+          "n": 772,
+          "positive": 516,
+          "negative": 256,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 132096,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "c_13",
+      "trainingRows": 7769,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 778,
+      "vocabularySizes": {
+        "lexical-bigram": 13388,
+        "class-bigram": 1165,
+        "combined": 14553
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 2684,
+          "class": 3401,
+          "missing": 69
+        },
+        "backoff-shared": {
+          "lexical": 2378,
+          "class": 3707,
+          "missing": 69
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 54309,
+          "discordant": 41295,
+          "tied": 21,
+          "auc": 0.5680470588235295
+        },
+        "class-bigram": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 52491,
+          "discordant": 43097,
+          "tied": 37,
+          "auc": 0.549118954248366
+        },
+        "combined": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 55780,
+          "discordant": 39844,
+          "tied": 1,
+          "auc": 0.5833254901960784
+        },
+        "backoff-known": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 56587,
+          "discordant": 39035,
+          "tied": 3,
+          "auc": 0.5917751633986928
+        },
+        "backoff-shared": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 53589,
+          "discordant": 42025,
+          "tied": 11,
+          "auc": 0.5604653594771242
+        },
+        "constant": {
+          "n": 778,
+          "positive": 625,
+          "negative": 153,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 95625,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "cj99",
+      "trainingRows": 8341,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 210,
+      "vocabularySizes": {
+        "lexical-bigram": 13824,
+        "class-bigram": 1172,
+        "combined": 14996
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 1143,
+          "class": 1662,
+          "missing": 30
+        },
+        "backoff-shared": {
+          "lexical": 1050,
+          "class": 1755,
+          "missing": 30
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6417,
+          "discordant": 4351,
+          "tied": 1,
+          "auc": 0.5959234840746588
+        },
+        "class-bigram": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6169,
+          "discordant": 4595,
+          "tied": 5,
+          "auc": 0.5730801374315164
+        },
+        "combined": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6743,
+          "discordant": 4026,
+          "tied": 0,
+          "auc": 0.6261491317671093
+        },
+        "backoff-known": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6379,
+          "discordant": 4389,
+          "tied": 1,
+          "auc": 0.5923948370322221
+        },
+        "backoff-shared": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 6441,
+          "discordant": 4327,
+          "tied": 1,
+          "auc": 0.5981521032593555
+        },
+        "constant": {
+          "n": 210,
+          "positive": 121,
+          "negative": 89,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 10769,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "d_98",
+      "trainingRows": 8389,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 162,
+      "vocabularySizes": {
+        "lexical-bigram": 13948,
+        "class-bigram": 1168,
+        "combined": 15116
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 624,
+          "class": 887,
+          "missing": 43
+        },
+        "backoff-shared": {
+          "lexical": 526,
+          "class": 985,
+          "missing": 43
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2570,
+          "discordant": 2470,
+          "tied": 0,
+          "auc": 0.5099206349206349
+        },
+        "class-bigram": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2045,
+          "discordant": 2982,
+          "tied": 13,
+          "auc": 0.4070436507936508
+        },
+        "combined": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2347,
+          "discordant": 2693,
+          "tied": 0,
+          "auc": 0.4656746031746032
+        },
+        "backoff-known": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2561,
+          "discordant": 2476,
+          "tied": 3,
+          "auc": 0.5084325396825397
+        },
+        "backoff-shared": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 2509,
+          "discordant": 2527,
+          "tied": 4,
+          "auc": 0.4982142857142857
+        },
+        "constant": {
+          "n": 162,
+          "positive": 120,
+          "negative": 42,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 5040,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "g_81",
+      "trainingRows": 8450,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 2,
+      "heldRows": 99,
+      "vocabularySizes": {
+        "lexical-bigram": 14090,
+        "class-bigram": 1175,
+        "combined": 15265
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 599,
+          "class": 467,
+          "missing": 26
+        },
+        "backoff-shared": {
+          "lexical": 553,
+          "class": 513,
+          "missing": 26
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1323,
+          "discordant": 916,
+          "tied": 1,
+          "auc": 0.5908482142857143
+        },
+        "class-bigram": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1275,
+          "discordant": 959,
+          "tied": 6,
+          "auc": 0.5705357142857143
+        },
+        "combined": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1430,
+          "discordant": 810,
+          "tied": 0,
+          "auc": 0.6383928571428571
+        },
+        "backoff-known": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1459,
+          "discordant": 781,
+          "tied": 0,
+          "auc": 0.6513392857142857
+        },
+        "backoff-shared": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 1439,
+          "discordant": 801,
+          "tied": 0,
+          "auc": 0.6424107142857143
+        },
+        "constant": {
+          "n": 99,
+          "positive": 64,
+          "negative": 35,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 2240,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "gj04",
+      "trainingRows": 8452,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 99,
+      "vocabularySizes": {
+        "lexical-bigram": 14116,
+        "class-bigram": 1178,
+        "combined": 15294
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 323,
+          "class": 397,
+          "missing": 13
+        },
+        "backoff-shared": {
+          "lexical": 282,
+          "class": 438,
+          "missing": 13
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 956,
+          "discordant": 792,
+          "tied": 0,
+          "auc": 0.5469107551487414
+        },
+        "class-bigram": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 935,
+          "discordant": 806,
+          "tied": 7,
+          "auc": 0.5368993135011442
+        },
+        "combined": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 998,
+          "discordant": 750,
+          "tied": 0,
+          "auc": 0.5709382151029748
+        },
+        "backoff-known": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 986,
+          "discordant": 762,
+          "tied": 0,
+          "auc": 0.5640732265446224
+        },
+        "backoff-shared": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 987,
+          "discordant": 761,
+          "tied": 0,
+          "auc": 0.5646453089244852
+        },
+        "constant": {
+          "n": 99,
+          "positive": 76,
+          "negative": 23,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 1748,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "kl93",
+      "trainingRows": 8472,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 79,
+      "vocabularySizes": {
+        "lexical-bigram": 14120,
+        "class-bigram": 1178,
+        "combined": 15298
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 300,
+          "class": 367,
+          "missing": 9
+        },
+        "backoff-shared": {
+          "lexical": 238,
+          "class": 429,
+          "missing": 9
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 571,
+          "discordant": 389,
+          "tied": 0,
+          "auc": 0.5947916666666667
+        },
+        "class-bigram": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 517,
+          "discordant": 441,
+          "tied": 2,
+          "auc": 0.5395833333333333
+        },
+        "combined": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 567,
+          "discordant": 393,
+          "tied": 0,
+          "auc": 0.590625
+        },
+        "backoff-known": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 600,
+          "discordant": 360,
+          "tied": 0,
+          "auc": 0.625
+        },
+        "backoff-shared": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 543,
+          "discordant": 416,
+          "tied": 1,
+          "auc": 0.5661458333333333
+        },
+        "constant": {
+          "n": 79,
+          "positive": 64,
+          "negative": 15,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 960,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "ks08",
+      "trainingRows": 6803,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 1745,
+      "vocabularySizes": {
+        "lexical-bigram": 11960,
+        "class-bigram": 1051,
+        "combined": 13011
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 6997,
+          "class": 7802,
+          "missing": 439
+        },
+        "backoff-shared": {
+          "lexical": 6121,
+          "class": 8678,
+          "missing": 439
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 331378,
+          "discordant": 293324,
+          "tied": 24,
+          "auc": 0.5304565521524637
+        },
+        "class-bigram": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 327255,
+          "discordant": 297305,
+          "tied": 166,
+          "auc": 0.5239705086710014
+        },
+        "combined": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 332759,
+          "discordant": 291953,
+          "tied": 14,
+          "auc": 0.5326591177572247
+        },
+        "backoff-known": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 333254,
+          "discordant": 291432,
+          "tied": 40,
+          "auc": 0.533472274245029
+        },
+        "backoff-shared": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 331078,
+          "discordant": 293607,
+          "tied": 41,
+          "auc": 0.5299899475930248
+        },
+        "constant": {
+          "n": 1745,
+          "positive": 1242,
+          "negative": 503,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 624726,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "l-93",
+      "trainingRows": 7257,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 1294,
+      "vocabularySizes": {
+        "lexical-bigram": 12616,
+        "class-bigram": 1157,
+        "combined": 13773
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 3163,
+          "class": 5492,
+          "missing": 58
+        },
+        "backoff-shared": {
+          "lexical": 2779,
+          "class": 5876,
+          "missing": 58
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 193269,
+          "discordant": 165697,
+          "tied": 107,
+          "auc": 0.5383933072105115
+        },
+        "class-bigram": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 193815,
+          "discordant": 164461,
+          "tied": 797,
+          "auc": 0.5408746967886753
+        },
+        "combined": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 195092,
+          "discordant": 163930,
+          "tied": 51,
+          "auc": 0.5433922907041187
+        },
+        "backoff-known": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 189976,
+          "discordant": 168932,
+          "tied": 165,
+          "auc": 0.5293032336043089
+        },
+        "backoff-shared": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 190651,
+          "discordant": 168187,
+          "tied": 235,
+          "auc": 0.5312805474095796
+        },
+        "constant": {
+          "n": 1294,
+          "positive": 891,
+          "negative": 403,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 359073,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "m_02",
+      "trainingRows": 8173,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 378,
+      "vocabularySizes": {
+        "lexical-bigram": 13627,
+        "class-bigram": 1160,
+        "combined": 14787
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 1114,
+          "class": 2054,
+          "missing": 79
+        },
+        "backoff-shared": {
+          "lexical": 976,
+          "class": 2192,
+          "missing": 79
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 10651,
+          "discordant": 8937,
+          "tied": 4,
+          "auc": 0.5437423438138016
+        },
+        "class-bigram": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 9564,
+          "discordant": 10017,
+          "tied": 11,
+          "auc": 0.488439158840343
+        },
+        "combined": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 10790,
+          "discordant": 8799,
+          "tied": 3,
+          "auc": 0.5508115557370356
+        },
+        "backoff-known": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 10791,
+          "discordant": 8797,
+          "tied": 4,
+          "auc": 0.55088811759902
+        },
+        "backoff-shared": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 11043,
+          "discordant": 8545,
+          "tied": 4,
+          "auc": 0.5637505104124132
+        },
+        "constant": {
+          "n": 378,
+          "positive": 316,
+          "negative": 62,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 19592,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "r-67",
+      "trainingRows": 7631,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 916,
+      "vocabularySizes": {
+        "lexical-bigram": 12359,
+        "class-bigram": 1080,
+        "combined": 13439
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 4623,
+          "class": 5893,
+          "missing": 302
+        },
+        "backoff-shared": {
+          "lexical": 4063,
+          "class": 6453,
+          "missing": 302
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 99528,
+          "discordant": 98554,
+          "tied": 18,
+          "auc": 0.5024583543664816
+        },
+        "class-bigram": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 100485,
+          "discordant": 97596,
+          "tied": 19,
+          "auc": 0.5072917718324079
+        },
+        "combined": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 100551,
+          "discordant": 97546,
+          "tied": 3,
+          "auc": 0.5075845532559313
+        },
+        "backoff-known": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 101831,
+          "discordant": 96262,
+          "tied": 7,
+          "auc": 0.5140560323069157
+        },
+        "backoff-shared": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 102157,
+          "discordant": 95935,
+          "tied": 8,
+          "auc": 0.5157041898031297
+        },
+        "constant": {
+          "n": 916,
+          "positive": 566,
+          "negative": 350,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 198100,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "rhl07",
+      "trainingRows": 8417,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 134,
+      "vocabularySizes": {
+        "lexical-bigram": 14025,
+        "class-bigram": 1178,
+        "combined": 15203
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 636,
+          "class": 679,
+          "missing": 12
+        },
+        "backoff-shared": {
+          "lexical": 551,
+          "class": 764,
+          "missing": 12
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1684,
+          "discordant": 2075,
+          "tied": 1,
+          "auc": 0.44800531914893615
+        },
+        "class-bigram": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1891,
+          "discordant": 1851,
+          "tied": 18,
+          "auc": 0.5053191489361702
+        },
+        "combined": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1671,
+          "discordant": 2088,
+          "tied": 1,
+          "auc": 0.44454787234042553
+        },
+        "backoff-known": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1410,
+          "discordant": 2349,
+          "tied": 1,
+          "auc": 0.37513297872340423
+        },
+        "backoff-shared": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 1342,
+          "discordant": 2417,
+          "tied": 1,
+          "auc": 0.3570478723404255
+        },
+        "constant": {
+          "n": 134,
+          "positive": 94,
+          "negative": 40,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 3760,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "sgww85",
+      "trainingRows": 8409,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 139,
+      "vocabularySizes": {
+        "lexical-bigram": 13992,
+        "class-bigram": 1173,
+        "combined": 15165
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 588,
+          "class": 806,
+          "missing": 25
+        },
+        "backoff-shared": {
+          "lexical": 492,
+          "class": 902,
+          "missing": 25
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2329,
+          "discordant": 1796,
+          "tied": 3,
+          "auc": 0.5645591085271318
+        },
+        "class-bigram": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2116,
+          "discordant": 2009,
+          "tied": 3,
+          "auc": 0.5129602713178295
+        },
+        "combined": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2331,
+          "discordant": 1796,
+          "tied": 1,
+          "auc": 0.5648013565891473
+        },
+        "backoff-known": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2123,
+          "discordant": 2004,
+          "tied": 1,
+          "auc": 0.5144137596899225
+        },
+        "backoff-shared": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 2050,
+          "discordant": 2077,
+          "tied": 1,
+          "auc": 0.4967296511627907
+        },
+        "constant": {
+          "n": 139,
+          "positive": 96,
+          "negative": 43,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 4128,
+          "auc": 0.5
+        }
+      }
+    },
+    {
+      "source": "sks13",
+      "trainingRows": 7975,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 573,
+      "vocabularySizes": {
+        "lexical-bigram": 13618,
+        "class-bigram": 1155,
+        "combined": 14773
+      },
+      "tiers": {
+        "backoff-known": {
+          "lexical": 2647,
+          "class": 2171,
+          "missing": 75
+        },
+        "backoff-shared": {
+          "lexical": 2360,
+          "class": 2458,
+          "missing": 75
+        }
+      },
+      "byArm": {
+        "lexical-bigram": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 36801,
+          "discordant": 31473,
+          "tied": 2,
+          "auc": 0.5390181029937313
+        },
+        "class-bigram": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 32309,
+          "discordant": 35900,
+          "tied": 67,
+          "auc": 0.47370232585388716
+        },
+        "combined": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 35602,
+          "discordant": 32674,
+          "tied": 0,
+          "auc": 0.521442380924483
+        },
+        "backoff-known": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 37484,
+          "discordant": 30788,
+          "tied": 4,
+          "auc": 0.5490362645732029
+        },
+        "backoff-shared": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 36182,
+          "discordant": 32090,
+          "tied": 4,
+          "auc": 0.5299666061280685
+        },
+        "constant": {
+          "n": 573,
+          "positive": 404,
+          "negative": 169,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 68276,
+          "auc": 0.5
+        }
+      }
+    }
+  ],
+  "summary": {
+    "lexical-bigram": {
+      "definedSources": 17,
+      "macroAuc": 0.5498961286322104,
+      "withinSourcePairWeightedAuc": 0.5376694200669233,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 906925,
+      "discordant": 779828,
+      "tied": 252
+    },
+    "class-bigram": {
+      "definedSources": 17,
+      "macroAuc": 0.5279564373174632,
+      "withinSourcePairWeightedAuc": 0.5286300277711091,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 891138,
+      "discordant": 794540,
+      "tied": 1327
+    },
+    "combined": {
+      "definedSources": 17,
+      "macroAuc": 0.5559163010608015,
+      "withinSourcePairWeightedAuc": 0.5419035509675431,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 914150,
+      "discordant": 772767,
+      "tied": 88
+    },
+    "backoff-known": {
+      "definedSources": 17,
+      "macroAuc": 0.5545298640407398,
+      "withinSourcePairWeightedAuc": 0.5401030228126176,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 911022,
+      "discordant": 775714,
+      "tied": 269
+    },
+    "backoff-shared": {
+      "definedSources": 17,
+      "macroAuc": 0.5452839920185628,
+      "withinSourcePairWeightedAuc": 0.5370479044223343,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 905823,
+      "discordant": 780823,
+      "tied": 359
+    },
+    "constant": {
+      "definedSources": 17,
+      "macroAuc": 0.5,
+      "withinSourcePairWeightedAuc": 0.5,
+      "comparableWithinSourcePairs": 1687005,
+      "concordant": 0,
+      "discordant": 0,
+      "tied": 1687005
+    }
+  },
+  "paired": {
+    "backoff-known": {
+      "lexical-bigram": {
+        "sources": [
+          {
+            "source": "ad03",
+            "delta": 0.008813316993464104
+          },
+          {
+            "source": "b_73",
+            "delta": -0.013060897435897334
+          },
+          {
+            "source": "b_82",
+            "delta": 0.06283068783068779
+          },
+          {
+            "source": "bc01",
+            "delta": -0.006052416424418561
+          },
+          {
+            "source": "c_13",
+            "delta": 0.02372810457516339
+          },
+          {
+            "source": "cj99",
+            "delta": -0.0035286470424367167
+          },
+          {
+            "source": "d_98",
+            "delta": -0.0014880952380952328
+          },
+          {
+            "source": "g_81",
+            "delta": 0.06049107142857135
+          },
+          {
+            "source": "gj04",
+            "delta": 0.017162471395881007
+          },
+          {
+            "source": "kl93",
+            "delta": 0.03020833333333328
+          },
+          {
+            "source": "ks08",
+            "delta": 0.0030157220925652872
+          },
+          {
+            "source": "l-93",
+            "delta": -0.00909007360620262
+          },
+          {
+            "source": "m_02",
+            "delta": 0.007145773785218412
+          },
+          {
+            "source": "r-67",
+            "delta": 0.011597677940434092
+          },
+          {
+            "source": "rhl07",
+            "delta": -0.07287234042553192
+          },
+          {
+            "source": "sgww85",
+            "delta": -0.050145348837209225
+          },
+          {
+            "source": "sks13",
+            "delta": 0.010018161579471552
+          }
+        ],
+        "improved": 10,
+        "worsened": 7,
+        "tied": 0,
+        "macroDelta": 0.004633735408529333
+      },
+      "class-bigram": {
+        "sources": [
+          {
+            "source": "ad03",
+            "delta": 0.011529820261437895
+          },
+          {
+            "source": "b_73",
+            "delta": 0.07043269230769234
+          },
+          {
+            "source": "b_82",
+            "delta": -0.021164021164021163
+          },
+          {
+            "source": "bc01",
+            "delta": 0.02045103561046513
+          },
+          {
+            "source": "c_13",
+            "delta": 0.04265620915032686
+          },
+          {
+            "source": "cj99",
+            "delta": 0.019314699600705643
+          },
+          {
+            "source": "d_98",
+            "delta": 0.10138888888888886
+          },
+          {
+            "source": "g_81",
+            "delta": 0.08080357142857142
+          },
+          {
+            "source": "gj04",
+            "delta": 0.02717391304347827
+          },
+          {
+            "source": "kl93",
+            "delta": 0.0854166666666667
+          },
+          {
+            "source": "ks08",
+            "delta": 0.009501765574027599
+          },
+          {
+            "source": "l-93",
+            "delta": -0.011571463184366415
+          },
+          {
+            "source": "m_02",
+            "delta": 0.06244895875867701
+          },
+          {
+            "source": "r-67",
+            "delta": 0.006764260474507733
+          },
+          {
+            "source": "rhl07",
+            "delta": -0.13018617021276602
+          },
+          {
+            "source": "sgww85",
+            "delta": 0.0014534883720930258
+          },
+          {
+            "source": "sks13",
+            "delta": 0.07533393871931571
+          }
+        ],
+        "improved": 14,
+        "worsened": 3,
+        "tied": 0,
+        "macroDelta": 0.026573426723276505
+      },
+      "combined": {
+        "sources": [
+          {
+            "source": "ad03",
+            "delta": -0.003747957516339828
+          },
+          {
+            "source": "b_73",
+            "delta": -0.0007211538461537881
+          },
+          {
+            "source": "b_82",
+            "delta": 0.03240740740740744
+          },
+          {
+            "source": "bc01",
+            "delta": -0.010481013808139594
+          },
+          {
+            "source": "c_13",
+            "delta": 0.008449673202614472
+          },
+          {
+            "source": "cj99",
+            "delta": -0.033754294734887225
+          },
+          {
+            "source": "d_98",
+            "delta": 0.04275793650793647
+          },
+          {
+            "source": "g_81",
+            "delta": 0.012946428571428581
+          },
+          {
+            "source": "gj04",
+            "delta": -0.006864988558352381
+          },
+          {
+            "source": "kl93",
+            "delta": 0.034375000000000044
+          },
+          {
+            "source": "ks08",
+            "delta": 0.000813156487804223
+          },
+          {
+            "source": "l-93",
+            "delta": -0.014089057099809787
+          },
+          {
+            "source": "m_02",
+            "delta": 0.0000765618619844588
+          },
+          {
+            "source": "r-67",
+            "delta": 0.00647147905098433
+          },
+          {
+            "source": "rhl07",
+            "delta": -0.0694148936170213
+          },
+          {
+            "source": "sgww85",
+            "delta": -0.050387596899224785
+          },
+          {
+            "source": "sks13",
+            "delta": 0.02759388364871984
+          }
+        ],
+        "improved": 9,
+        "worsened": 8,
+        "tied": 0,
+        "macroDelta": -0.001386437020061696
+      }
+    },
+    "backoff-shared": {
+      "lexical-bigram": {
+        "sources": [
+          {
+            "source": "ad03",
+            "delta": 0.01310593681917216
+          },
+          {
+            "source": "b_73",
+            "delta": -0.007211538461538436
+          },
+          {
+            "source": "b_82",
+            "delta": 0.04365079365079361
+          },
+          {
+            "source": "bc01",
+            "delta": -0.009379542151162767
+          },
+          {
+            "source": "c_13",
+            "delta": -0.007581699346405291
+          },
+          {
+            "source": "cj99",
+            "delta": 0.002228619184696745
+          },
+          {
+            "source": "d_98",
+            "delta": -0.011706349206349165
+          },
+          {
+            "source": "g_81",
+            "delta": 0.051562499999999956
+          },
+          {
+            "source": "gj04",
+            "delta": 0.017734553775743733
+          },
+          {
+            "source": "kl93",
+            "delta": -0.02864583333333337
+          },
+          {
+            "source": "ks08",
+            "delta": -0.0004666045594389212
+          },
+          {
+            "source": "l-93",
+            "delta": -0.007112759800931845
+          },
+          {
+            "source": "m_02",
+            "delta": 0.0200081665986116
+          },
+          {
+            "source": "r-67",
+            "delta": 0.013245835436648146
+          },
+          {
+            "source": "rhl07",
+            "delta": -0.09095744680851064
+          },
+          {
+            "source": "sgww85",
+            "delta": -0.06782945736434104
+          },
+          {
+            "source": "sks13",
+            "delta": -0.009051496865662867
+          }
+        ],
+        "improved": 7,
+        "worsened": 10,
+        "tied": 0,
+        "macroDelta": -0.004612136613647553
+      },
+      "class-bigram": {
+        "sources": [
+          {
+            "source": "ad03",
+            "delta": 0.01582244008714595
+          },
+          {
+            "source": "b_73",
+            "delta": 0.07628205128205123
+          },
+          {
+            "source": "b_82",
+            "delta": -0.04034391534391535
+          },
+          {
+            "source": "bc01",
+            "delta": 0.017123909883720922
+          },
+          {
+            "source": "c_13",
+            "delta": 0.011346405228758183
+          },
+          {
+            "source": "cj99",
+            "delta": 0.025071965827839104
+          },
+          {
+            "source": "d_98",
+            "delta": 0.09117063492063493
+          },
+          {
+            "source": "g_81",
+            "delta": 0.07187500000000002
+          },
+          {
+            "source": "gj04",
+            "delta": 0.027745995423340997
+          },
+          {
+            "source": "kl93",
+            "delta": 0.026562500000000044
+          },
+          {
+            "source": "ks08",
+            "delta": 0.00601943892202339
+          },
+          {
+            "source": "l-93",
+            "delta": -0.00959414937909564
+          },
+          {
+            "source": "m_02",
+            "delta": 0.0753113515720702
+          },
+          {
+            "source": "r-67",
+            "delta": 0.008412417970721786
+          },
+          {
+            "source": "rhl07",
+            "delta": -0.14827127659574474
+          },
+          {
+            "source": "sgww85",
+            "delta": -0.01623062015503879
+          },
+          {
+            "source": "sks13",
+            "delta": 0.05626428027418129
+          }
+        ],
+        "improved": 13,
+        "worsened": 4,
+        "tied": 0,
+        "macroDelta": 0.017327554701099618
+      },
+      "combined": {
+        "sources": [
+          {
+            "source": "ad03",
+            "delta": 0.0005446623093682268
+          },
+          {
+            "source": "b_73",
+            "delta": 0.00512820512820511
+          },
+          {
+            "source": "b_82",
+            "delta": 0.013227513227513255
+          },
+          {
+            "source": "bc01",
+            "delta": -0.013808139534883801
+          },
+          {
+            "source": "c_13",
+            "delta": -0.022860130718954208
+          },
+          {
+            "source": "cj99",
+            "delta": -0.027997028507753763
+          },
+          {
+            "source": "d_98",
+            "delta": 0.032539682539682535
+          },
+          {
+            "source": "g_81",
+            "delta": 0.004017857142857184
+          },
+          {
+            "source": "gj04",
+            "delta": -0.0062929061784896545
+          },
+          {
+            "source": "kl93",
+            "delta": -0.024479166666666607
+          },
+          {
+            "source": "ks08",
+            "delta": -0.0026691701641999854
+          },
+          {
+            "source": "l-93",
+            "delta": -0.012111743294539012
+          },
+          {
+            "source": "m_02",
+            "delta": 0.012938954675377645
+          },
+          {
+            "source": "r-67",
+            "delta": 0.008119636547198383
+          },
+          {
+            "source": "rhl07",
+            "delta": -0.08750000000000002
+          },
+          {
+            "source": "sgww85",
+            "delta": -0.0680717054263566
+          },
+          {
+            "source": "sks13",
+            "delta": 0.008524225203585423
+          }
+        ],
+        "improved": 8,
+        "worsened": 9,
+        "tied": 0,
+        "macroDelta": -0.010632309042238582
+      }
+    }
+  },
+  "tiers": {
+    "backoff-known": {
+      "lexical": 32476,
+      "class": 40285,
+      "missing": 1496
+    },
+    "backoff-shared": {
+      "lexical": 28495,
+      "class": 44266,
+      "missing": 1496
+    }
+  },
+  "tieTolerance": 1e-12,
+  "developmentRead": false,
+  "selectedModel": null,
+  "humanMemorabilityMeasured": false,
+  "matchedControls": true,
+  "execution": "Independent JavaScript execution; four Git blob identities verified, all 34 lexical/combined controls matched; native Python pending."
+}
