@@ -1,0 +1,32 @@
+name: SyntaxFable feature coverage
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-feature-coverage.py'
+      - 'experiments/mnemonic/syntaxfable-acceptability-baseline.py'
+      - 'tests/test_syntaxfable_feature_coverage.py'
+      - 'experiments/mnemonic/verify-syntaxfable-source-balanced.py'
+      - 'docs/research-paper/syntaxfable-source-balanced-independent-summary-v1.json'
+      - 'docs/research-paper/syntaxfable-feature-coverage-independent-summary-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-feature-coverage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_feature_coverage.py -v
+      - name: Retrieve training partition only
+        run: curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw/in_domain_train.tsv -o in_domain_train.tsv
+      - run: python experiments/mnemonic/syntaxfable-feature-coverage.py in_domain_train.tsv docs/research-paper/syntaxfable-source-balanced-independent-summary-v1.json --coverage-ledger docs/research-paper/syntaxfable-feature-coverage-independent-summary-v1.json > syntaxfable-feature-coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-feature-coverage
+          path: syntaxfable-feature-coverage.json
+          if-no-files-found: error

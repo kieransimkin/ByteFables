@@ -1,0 +1,4507 @@
+{
+  "schema": "BFL-syntaxfable-feature-coverage-independent-summary/1",
+  "baseCommit": "da6eda5b6f617d9cd5d6e49ad7948398f79c1701",
+  "designCommit": "fd81dade7646893a06ef439579c93ef9736eafb6",
+  "sourceBlobs": {
+    "coverage": "32649c2adfce7ff71667778bcc64f3ee47365b70",
+    "baseline": "4ba136cd459da36188cfb66a7dd3f1bef34bf15e"
+  },
+  "priorLedgerBlob": "a17a6de6f14ba001efeeb3618b3076f2d3eff6be",
+  "modelFamily": "SyntaxFable",
+  "corpusCommit": "dd095d3646ed05a315280aaa8ed4ec84ba435b3e",
+  "trainingBlob": "d5722199f4dae228941f31c3bbadc00feb0ede93",
+  "trainingRows": 8551,
+  "sources": 17,
+  "folds": [
+    {
+      "source": "ad03",
+      "trainingRows": 7696,
+      "trainingSources": [
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 852,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 13228,
+          "mass": {
+            "w": {
+              "unseen": 934,
+              "seenOnce": 218,
+              "knownOneSource": 135,
+              "knownMultipleSources": 4045
+            },
+            "b": {
+              "unseen": 3300,
+              "seenOnce": 417,
+              "knownOneSource": 271,
+              "knownMultipleSources": 2196
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 249,
+                "seenOnce": 58,
+                "knownOneSource": 30,
+                "knownMultipleSources": 1085
+              },
+              "b": {
+                "unseen": 910,
+                "seenOnce": 116,
+                "knownOneSource": 72,
+                "knownMultipleSources": 564
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 685,
+                "seenOnce": 160,
+                "knownOneSource": 105,
+                "knownMultipleSources": 2960
+              },
+              "b": {
+                "unseen": 2390,
+                "seenOnce": 301,
+                "knownOneSource": 199,
+                "knownMultipleSources": 1632
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 852,
+            "positive": 612,
+            "negative": 240,
+            "concordant": 83103,
+            "discordant": 63738,
+            "tied": 39,
+            "auc": 0.5659211601307189
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 370,
+              "positive": 267,
+              "negative": 103,
+              "concordant": 14760,
+              "discordant": 12707,
+              "tied": 34,
+              "auc": 0.5373259154212574
+            },
+            "halfToBelowAll": {
+              "n": 475,
+              "positive": 339,
+              "negative": 136,
+              "concordant": 27314,
+              "discordant": 18786,
+              "tied": 4,
+              "auc": 0.5924865521429811
+            },
+            "all": {
+              "n": 7,
+              "positive": 6,
+              "negative": 1,
+              "concordant": 2,
+              "discordant": 4,
+              "tied": 0,
+              "auc": 0.3333333333333333
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 14365,
+          "mass": {
+            "w": {
+              "unseen": 934,
+              "seenOnce": 218,
+              "knownOneSource": 135,
+              "knownMultipleSources": 4045
+            },
+            "b": {
+              "unseen": 3300,
+              "seenOnce": 417,
+              "knownOneSource": 271,
+              "knownMultipleSources": 2196
+            },
+            "c": {
+              "unseen": 82,
+              "seenOnce": 55,
+              "knownOneSource": 46,
+              "knownMultipleSources": 6001
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 249,
+                "seenOnce": 58,
+                "knownOneSource": 30,
+                "knownMultipleSources": 1085
+              },
+              "b": {
+                "unseen": 910,
+                "seenOnce": 116,
+                "knownOneSource": 72,
+                "knownMultipleSources": 564
+              },
+              "c": {
+                "unseen": 39,
+                "seenOnce": 20,
+                "knownOneSource": 11,
+                "knownMultipleSources": 1592
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 685,
+                "seenOnce": 160,
+                "knownOneSource": 105,
+                "knownMultipleSources": 2960
+              },
+              "b": {
+                "unseen": 2390,
+                "seenOnce": 301,
+                "knownOneSource": 199,
+                "knownMultipleSources": 1632
+              },
+              "c": {
+                "unseen": 43,
+                "seenOnce": 35,
+                "knownOneSource": 35,
+                "knownMultipleSources": 4409
+              }
+            }
+          },
+          "all": {
+            "n": 852,
+            "positive": 612,
+            "negative": 240,
+            "concordant": 84965,
+            "discordant": 61910,
+            "tied": 5,
+            "auc": 0.5784824346405228
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 53,
+              "positive": 38,
+              "negative": 15,
+              "concordant": 347,
+              "discordant": 221,
+              "tied": 2,
+              "auc": 0.6105263157894737
+            },
+            "halfToBelowAll": {
+              "n": 792,
+              "positive": 568,
+              "negative": 224,
+              "concordant": 73554,
+              "discordant": 53675,
+              "tied": 3,
+              "auc": 0.5781210701710262
+            },
+            "all": {
+              "n": 7,
+              "positive": 6,
+              "negative": 1,
+              "concordant": 3,
+              "discordant": 3,
+              "tied": 0,
+              "auc": 0.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "b_73",
+      "trainingRows": 8313,
+      "trainingSources": [
+        "ad03",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 238,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 13897,
+          "mass": {
+            "w": {
+              "unseen": 114,
+              "seenOnce": 16,
+              "knownOneSource": 57,
+              "knownMultipleSources": 1670
+            },
+            "b": {
+              "unseen": 944,
+              "seenOnce": 148,
+              "knownOneSource": 169,
+              "knownMultipleSources": 834
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 34,
+                "seenOnce": 4,
+                "knownOneSource": 14,
+                "knownMultipleSources": 492
+              },
+              "b": {
+                "unseen": 289,
+                "seenOnce": 36,
+                "knownOneSource": 50,
+                "knownMultipleSources": 247
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 80,
+                "seenOnce": 12,
+                "knownOneSource": 43,
+                "knownMultipleSources": 1178
+              },
+              "b": {
+                "unseen": 655,
+                "seenOnce": 112,
+                "knownOneSource": 119,
+                "knownMultipleSources": 587
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 238,
+            "positive": 160,
+            "negative": 78,
+            "concordant": 7390,
+            "discordant": 5088,
+            "tied": 2,
+            "auc": 0.592227564102564
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 45,
+              "positive": 33,
+              "negative": 12,
+              "concordant": 279,
+              "discordant": 116,
+              "tied": 1,
+              "auc": 0.7058080808080808
+            },
+            "halfToBelowAll": {
+              "n": 192,
+              "positive": 126,
+              "negative": 66,
+              "concordant": 4753,
+              "discordant": 3562,
+              "tied": 1,
+              "auc": 0.5716089466089466
+            },
+            "all": {
+              "n": 1,
+              "positive": 1,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 15072,
+          "mass": {
+            "w": {
+              "unseen": 114,
+              "seenOnce": 16,
+              "knownOneSource": 57,
+              "knownMultipleSources": 1670
+            },
+            "b": {
+              "unseen": 944,
+              "seenOnce": 148,
+              "knownOneSource": 169,
+              "knownMultipleSources": 834
+            },
+            "c": {
+              "unseen": 17,
+              "seenOnce": 8,
+              "knownOneSource": 10,
+              "knownMultipleSources": 2060
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 34,
+                "seenOnce": 4,
+                "knownOneSource": 14,
+                "knownMultipleSources": 492
+              },
+              "b": {
+                "unseen": 289,
+                "seenOnce": 36,
+                "knownOneSource": 50,
+                "knownMultipleSources": 247
+              },
+              "c": {
+                "unseen": 3,
+                "seenOnce": 1,
+                "knownOneSource": 3,
+                "knownMultipleSources": 615
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 80,
+                "seenOnce": 12,
+                "knownOneSource": 43,
+                "knownMultipleSources": 1178
+              },
+              "b": {
+                "unseen": 655,
+                "seenOnce": 112,
+                "knownOneSource": 119,
+                "knownMultipleSources": 587
+              },
+              "c": {
+                "unseen": 14,
+                "seenOnce": 7,
+                "knownOneSource": 7,
+                "knownMultipleSources": 1445
+              }
+            }
+          },
+          "all": {
+            "n": 238,
+            "positive": 160,
+            "negative": 78,
+            "concordant": 7237,
+            "discordant": 5243,
+            "tied": 0,
+            "auc": 0.5798878205128205
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 237,
+              "positive": 159,
+              "negative": 78,
+              "concordant": 7213,
+              "discordant": 5189,
+              "tied": 0,
+              "auc": 0.5815997419771005
+            },
+            "all": {
+              "n": 1,
+              "positive": 1,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "b_82",
+      "trainingRows": 8468,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 83,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 14122,
+          "mass": {
+            "w": {
+              "unseen": 26,
+              "seenOnce": 12,
+              "knownOneSource": 6,
+              "knownMultipleSources": 629
+            },
+            "b": {
+              "unseen": 273,
+              "seenOnce": 61,
+              "knownOneSource": 69,
+              "knownMultipleSources": 353
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 10,
+                "seenOnce": 7,
+                "knownOneSource": 0,
+                "knownMultipleSources": 234
+              },
+              "b": {
+                "unseen": 95,
+                "seenOnce": 20,
+                "knownOneSource": 24,
+                "knownMultipleSources": 139
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 16,
+                "seenOnce": 5,
+                "knownOneSource": 6,
+                "knownMultipleSources": 395
+              },
+              "b": {
+                "unseen": 178,
+                "seenOnce": 41,
+                "knownOneSource": 45,
+                "knownMultipleSources": 214
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 83,
+            "positive": 56,
+            "negative": 27,
+            "concordant": 843,
+            "discordant": 667,
+            "tied": 2,
+            "auc": 0.5582010582010583
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 6,
+              "positive": 5,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 5,
+              "tied": 0,
+              "auc": 0
+            },
+            "halfToBelowAll": {
+              "n": 75,
+              "positive": 49,
+              "negative": 26,
+              "concordant": 765,
+              "discordant": 507,
+              "tied": 2,
+              "auc": 0.6012558869701727
+            },
+            "all": {
+              "n": 2,
+              "positive": 2,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 15298,
+          "mass": {
+            "w": {
+              "unseen": 26,
+              "seenOnce": 12,
+              "knownOneSource": 6,
+              "knownMultipleSources": 629
+            },
+            "b": {
+              "unseen": 273,
+              "seenOnce": 61,
+              "knownOneSource": 69,
+              "knownMultipleSources": 353
+            },
+            "c": {
+              "unseen": 9,
+              "seenOnce": 17,
+              "knownOneSource": 5,
+              "knownMultipleSources": 725
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 10,
+                "seenOnce": 7,
+                "knownOneSource": 0,
+                "knownMultipleSources": 234
+              },
+              "b": {
+                "unseen": 95,
+                "seenOnce": 20,
+                "knownOneSource": 24,
+                "knownMultipleSources": 139
+              },
+              "c": {
+                "unseen": 5,
+                "seenOnce": 3,
+                "knownOneSource": 2,
+                "knownMultipleSources": 268
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 16,
+                "seenOnce": 5,
+                "knownOneSource": 6,
+                "knownMultipleSources": 395
+              },
+              "b": {
+                "unseen": 178,
+                "seenOnce": 41,
+                "knownOneSource": 45,
+                "knownMultipleSources": 214
+              },
+              "c": {
+                "unseen": 4,
+                "seenOnce": 14,
+                "knownOneSource": 3,
+                "knownMultipleSources": 457
+              }
+            }
+          },
+          "all": {
+            "n": 83,
+            "positive": 56,
+            "negative": 27,
+            "concordant": 890,
+            "discordant": 622,
+            "tied": 0,
+            "auc": 0.5886243386243386
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 81,
+              "positive": 54,
+              "negative": 27,
+              "concordant": 865,
+              "discordant": 593,
+              "tied": 0,
+              "auc": 0.593278463648834
+            },
+            "all": {
+              "n": 2,
+              "positive": 2,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "bc01",
+      "trainingRows": 7775,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 772,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 13300,
+          "mass": {
+            "w": {
+              "unseen": 514,
+              "seenOnce": 139,
+              "knownOneSource": 198,
+              "knownMultipleSources": 4900
+            },
+            "b": {
+              "unseen": 2927,
+              "seenOnce": 453,
+              "knownOneSource": 400,
+              "knownMultipleSources": 2743
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 170,
+                "seenOnce": 47,
+                "knownOneSource": 53,
+                "knownMultipleSources": 1706
+              },
+              "b": {
+                "unseen": 985,
+                "seenOnce": 163,
+                "knownOneSource": 137,
+                "knownMultipleSources": 947
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 344,
+                "seenOnce": 92,
+                "knownOneSource": 145,
+                "knownMultipleSources": 3194
+              },
+              "b": {
+                "unseen": 1942,
+                "seenOnce": 290,
+                "knownOneSource": 263,
+                "knownMultipleSources": 1796
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 772,
+            "positive": 516,
+            "negative": 256,
+            "concordant": 73803,
+            "discordant": 58266,
+            "tied": 27,
+            "auc": 0.5588095021802325
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 179,
+              "positive": 126,
+              "negative": 53,
+              "concordant": 3430,
+              "discordant": 3240,
+              "tied": 8,
+              "auc": 0.5142258161126085
+            },
+            "halfToBelowAll": {
+              "n": 581,
+              "positive": 379,
+              "negative": 202,
+              "concordant": 43829,
+              "discordant": 32715,
+              "tied": 14,
+              "auc": 0.5725854907390475
+            },
+            "all": {
+              "n": 12,
+              "positive": 11,
+              "negative": 1,
+              "concordant": 2,
+              "discordant": 9,
+              "tied": 0,
+              "auc": 0.18181818181818182
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 14436,
+          "mass": {
+            "w": {
+              "unseen": 514,
+              "seenOnce": 139,
+              "knownOneSource": 198,
+              "knownMultipleSources": 4900
+            },
+            "b": {
+              "unseen": 2927,
+              "seenOnce": 453,
+              "knownOneSource": 400,
+              "knownMultipleSources": 2743
+            },
+            "c": {
+              "unseen": 66,
+              "seenOnce": 62,
+              "knownOneSource": 35,
+              "knownMultipleSources": 6360
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 170,
+                "seenOnce": 47,
+                "knownOneSource": 53,
+                "knownMultipleSources": 1706
+              },
+              "b": {
+                "unseen": 985,
+                "seenOnce": 163,
+                "knownOneSource": 137,
+                "knownMultipleSources": 947
+              },
+              "c": {
+                "unseen": 30,
+                "seenOnce": 29,
+                "knownOneSource": 13,
+                "knownMultipleSources": 2160
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 344,
+                "seenOnce": 92,
+                "knownOneSource": 145,
+                "knownMultipleSources": 3194
+              },
+              "b": {
+                "unseen": 1942,
+                "seenOnce": 290,
+                "knownOneSource": 263,
+                "knownMultipleSources": 1796
+              },
+              "c": {
+                "unseen": 36,
+                "seenOnce": 33,
+                "knownOneSource": 22,
+                "knownMultipleSources": 4200
+              }
+            }
+          },
+          "all": {
+            "n": 772,
+            "positive": 516,
+            "negative": 256,
+            "concordant": 74397,
+            "discordant": 57690,
+            "tied": 9,
+            "auc": 0.5632380995639535
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 6,
+              "positive": 4,
+              "negative": 2,
+              "concordant": 6,
+              "discordant": 2,
+              "tied": 0,
+              "auc": 0.75
+            },
+            "halfToBelowAll": {
+              "n": 754,
+              "positive": 501,
+              "negative": 253,
+              "concordant": 71569,
+              "discordant": 55175,
+              "tied": 9,
+              "auc": 0.5646690808107105
+            },
+            "all": {
+              "n": 12,
+              "positive": 11,
+              "negative": 1,
+              "concordant": 2,
+              "discordant": 9,
+              "tied": 0,
+              "auc": 0.18181818181818182
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "c_13",
+      "trainingRows": 7769,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 778,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 13388,
+          "mass": {
+            "w": {
+              "unseen": 750,
+              "seenOnce": 219,
+              "knownOneSource": 201,
+              "knownMultipleSources": 4206
+            },
+            "b": {
+              "unseen": 3077,
+              "seenOnce": 393,
+              "knownOneSource": 306,
+              "knownMultipleSources": 2378
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 124,
+                "seenOnce": 34,
+                "knownOneSource": 24,
+                "knownMultipleSources": 832
+              },
+              "b": {
+                "unseen": 554,
+                "seenOnce": 80,
+                "knownOneSource": 67,
+                "knownMultipleSources": 466
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 626,
+                "seenOnce": 185,
+                "knownOneSource": 177,
+                "knownMultipleSources": 3374
+              },
+              "b": {
+                "unseen": 2523,
+                "seenOnce": 313,
+                "knownOneSource": 239,
+                "knownMultipleSources": 1912
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 778,
+            "positive": 625,
+            "negative": 153,
+            "concordant": 54309,
+            "discordant": 41295,
+            "tied": 21,
+            "auc": 0.5680470588235295
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 262,
+              "positive": 218,
+              "negative": 44,
+              "concordant": 5565,
+              "discordant": 4027,
+              "tied": 0,
+              "auc": 0.5801709758131777
+            },
+            "halfToBelowAll": {
+              "n": 504,
+              "positive": 396,
+              "negative": 108,
+              "concordant": 24089,
+              "discordant": 18658,
+              "tied": 21,
+              "auc": 0.5634937336326226
+            },
+            "all": {
+              "n": 12,
+              "positive": 11,
+              "negative": 1,
+              "concordant": 6,
+              "discordant": 5,
+              "tied": 0,
+              "auc": 0.5454545454545454
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 14553,
+          "mass": {
+            "w": {
+              "unseen": 750,
+              "seenOnce": 219,
+              "knownOneSource": 201,
+              "knownMultipleSources": 4206
+            },
+            "b": {
+              "unseen": 3077,
+              "seenOnce": 393,
+              "knownOneSource": 306,
+              "knownMultipleSources": 2378
+            },
+            "c": {
+              "unseen": 46,
+              "seenOnce": 23,
+              "knownOneSource": 32,
+              "knownMultipleSources": 6053
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 124,
+                "seenOnce": 34,
+                "knownOneSource": 24,
+                "knownMultipleSources": 832
+              },
+              "b": {
+                "unseen": 554,
+                "seenOnce": 80,
+                "knownOneSource": 67,
+                "knownMultipleSources": 466
+              },
+              "c": {
+                "unseen": 16,
+                "seenOnce": 11,
+                "knownOneSource": 5,
+                "knownMultipleSources": 1135
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 626,
+                "seenOnce": 185,
+                "knownOneSource": 177,
+                "knownMultipleSources": 3374
+              },
+              "b": {
+                "unseen": 2523,
+                "seenOnce": 313,
+                "knownOneSource": 239,
+                "knownMultipleSources": 1912
+              },
+              "c": {
+                "unseen": 30,
+                "seenOnce": 12,
+                "knownOneSource": 27,
+                "knownMultipleSources": 4918
+              }
+            }
+          },
+          "all": {
+            "n": 778,
+            "positive": 625,
+            "negative": 153,
+            "concordant": 55780,
+            "discordant": 39844,
+            "tied": 1,
+            "auc": 0.5833254901960784
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 26,
+              "positive": 21,
+              "negative": 5,
+              "concordant": 64,
+              "discordant": 41,
+              "tied": 0,
+              "auc": 0.6095238095238096
+            },
+            "halfToBelowAll": {
+              "n": 740,
+              "positive": 593,
+              "negative": 147,
+              "concordant": 50829,
+              "discordant": 36341,
+              "tied": 1,
+              "auc": 0.5831010313062831
+            },
+            "all": {
+              "n": 12,
+              "positive": 11,
+              "negative": 1,
+              "concordant": 6,
+              "discordant": 5,
+              "tied": 0,
+              "auc": 0.5454545454545454
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "cj99",
+      "trainingRows": 8341,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 210,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 13824,
+          "mass": {
+            "w": {
+              "unseen": 260,
+              "seenOnce": 33,
+              "knownOneSource": 74,
+              "knownMultipleSources": 2258
+            },
+            "b": {
+              "unseen": 1479,
+              "seenOnce": 213,
+              "knownOneSource": 93,
+              "knownMultipleSources": 1050
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 108,
+                "seenOnce": 13,
+                "knownOneSource": 33,
+                "knownMultipleSources": 1037
+              },
+              "b": {
+                "unseen": 632,
+                "seenOnce": 109,
+                "knownOneSource": 50,
+                "knownMultipleSources": 489
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 152,
+                "seenOnce": 20,
+                "knownOneSource": 41,
+                "knownMultipleSources": 1221
+              },
+              "b": {
+                "unseen": 847,
+                "seenOnce": 104,
+                "knownOneSource": 43,
+                "knownMultipleSources": 561
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 210,
+            "positive": 121,
+            "negative": 89,
+            "concordant": 6417,
+            "discordant": 4351,
+            "tied": 1,
+            "auc": 0.5959234840746588
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 45,
+              "positive": 30,
+              "negative": 15,
+              "concordant": 276,
+              "discordant": 173,
+              "tied": 1,
+              "auc": 0.6144444444444445
+            },
+            "halfToBelowAll": {
+              "n": 165,
+              "positive": 91,
+              "negative": 74,
+              "concordant": 4025,
+              "discordant": 2709,
+              "tied": 0,
+              "auc": 0.5977130977130977
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 14996,
+          "mass": {
+            "w": {
+              "unseen": 260,
+              "seenOnce": 33,
+              "knownOneSource": 74,
+              "knownMultipleSources": 2258
+            },
+            "b": {
+              "unseen": 1479,
+              "seenOnce": 213,
+              "knownOneSource": 93,
+              "knownMultipleSources": 1050
+            },
+            "c": {
+              "unseen": 18,
+              "seenOnce": 12,
+              "knownOneSource": 13,
+              "knownMultipleSources": 2792
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 108,
+                "seenOnce": 13,
+                "knownOneSource": 33,
+                "knownMultipleSources": 1037
+              },
+              "b": {
+                "unseen": 632,
+                "seenOnce": 109,
+                "knownOneSource": 50,
+                "knownMultipleSources": 489
+              },
+              "c": {
+                "unseen": 10,
+                "seenOnce": 6,
+                "knownOneSource": 7,
+                "knownMultipleSources": 1257
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 152,
+                "seenOnce": 20,
+                "knownOneSource": 41,
+                "knownMultipleSources": 1221
+              },
+              "b": {
+                "unseen": 847,
+                "seenOnce": 104,
+                "knownOneSource": 43,
+                "knownMultipleSources": 561
+              },
+              "c": {
+                "unseen": 8,
+                "seenOnce": 6,
+                "knownOneSource": 6,
+                "knownMultipleSources": 1535
+              }
+            }
+          },
+          "all": {
+            "n": 210,
+            "positive": 121,
+            "negative": 89,
+            "concordant": 6743,
+            "discordant": 4026,
+            "tied": 0,
+            "auc": 0.6261491317671093
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 210,
+              "positive": 121,
+              "negative": 89,
+              "concordant": 6743,
+              "discordant": 4026,
+              "tied": 0,
+              "auc": 0.6261491317671093
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "d_98",
+      "trainingRows": 8389,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 162,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 13948,
+          "mass": {
+            "w": {
+              "unseen": 116,
+              "seenOnce": 30,
+              "knownOneSource": 61,
+              "knownMultipleSources": 1185
+            },
+            "b": {
+              "unseen": 802,
+              "seenOnce": 128,
+              "knownOneSource": 98,
+              "knownMultipleSources": 526
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 31,
+                "seenOnce": 6,
+                "knownOneSource": 14,
+                "knownMultipleSources": 284
+              },
+              "b": {
+                "unseen": 210,
+                "seenOnce": 25,
+                "knownOneSource": 26,
+                "knownMultipleSources": 116
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 85,
+                "seenOnce": 24,
+                "knownOneSource": 47,
+                "knownMultipleSources": 901
+              },
+              "b": {
+                "unseen": 592,
+                "seenOnce": 103,
+                "knownOneSource": 72,
+                "knownMultipleSources": 410
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 162,
+            "positive": 120,
+            "negative": 42,
+            "concordant": 2570,
+            "discordant": 2470,
+            "tied": 0,
+            "auc": 0.5099206349206349
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 48,
+              "positive": 36,
+              "negative": 12,
+              "concordant": 241,
+              "discordant": 191,
+              "tied": 0,
+              "auc": 0.5578703703703703
+            },
+            "halfToBelowAll": {
+              "n": 114,
+              "positive": 84,
+              "negative": 30,
+              "concordant": 1220,
+              "discordant": 1300,
+              "tied": 0,
+              "auc": 0.48412698412698413
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 15116,
+          "mass": {
+            "w": {
+              "unseen": 116,
+              "seenOnce": 30,
+              "knownOneSource": 61,
+              "knownMultipleSources": 1185
+            },
+            "b": {
+              "unseen": 802,
+              "seenOnce": 128,
+              "knownOneSource": 98,
+              "knownMultipleSources": 526
+            },
+            "c": {
+              "unseen": 22,
+              "seenOnce": 21,
+              "knownOneSource": 2,
+              "knownMultipleSources": 1509
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 31,
+                "seenOnce": 6,
+                "knownOneSource": 14,
+                "knownMultipleSources": 284
+              },
+              "b": {
+                "unseen": 210,
+                "seenOnce": 25,
+                "knownOneSource": 26,
+                "knownMultipleSources": 116
+              },
+              "c": {
+                "unseen": 4,
+                "seenOnce": 8,
+                "knownOneSource": 1,
+                "knownMultipleSources": 364
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 85,
+                "seenOnce": 24,
+                "knownOneSource": 47,
+                "knownMultipleSources": 901
+              },
+              "b": {
+                "unseen": 592,
+                "seenOnce": 103,
+                "knownOneSource": 72,
+                "knownMultipleSources": 410
+              },
+              "c": {
+                "unseen": 18,
+                "seenOnce": 13,
+                "knownOneSource": 1,
+                "knownMultipleSources": 1145
+              }
+            }
+          },
+          "all": {
+            "n": 162,
+            "positive": 120,
+            "negative": 42,
+            "concordant": 2347,
+            "discordant": 2693,
+            "tied": 0,
+            "auc": 0.4656746031746032
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 3,
+              "positive": 3,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 159,
+              "positive": 117,
+              "negative": 42,
+              "concordant": 2293,
+              "discordant": 2621,
+              "tied": 0,
+              "auc": 0.4666259666259666
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "g_81",
+      "trainingRows": 8450,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 2,
+      "heldRows": 99,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 14090,
+          "mass": {
+            "w": {
+              "unseen": 57,
+              "seenOnce": 9,
+              "knownOneSource": 21,
+              "knownMultipleSources": 906
+            },
+            "b": {
+              "unseen": 410,
+              "seenOnce": 83,
+              "knownOneSource": 46,
+              "knownMultipleSources": 553
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 10,
+                "seenOnce": 1,
+                "knownOneSource": 7,
+                "knownMultipleSources": 294
+              },
+              "b": {
+                "unseen": 106,
+                "seenOnce": 31,
+                "knownOneSource": 17,
+                "knownMultipleSources": 193
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 47,
+                "seenOnce": 8,
+                "knownOneSource": 14,
+                "knownMultipleSources": 612
+              },
+              "b": {
+                "unseen": 304,
+                "seenOnce": 52,
+                "knownOneSource": 29,
+                "knownMultipleSources": 360
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 99,
+            "positive": 64,
+            "negative": 35,
+            "concordant": 1323,
+            "discordant": 916,
+            "tied": 1,
+            "auc": 0.5908482142857143
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 8,
+              "positive": 6,
+              "negative": 2,
+              "concordant": 10,
+              "discordant": 2,
+              "tied": 0,
+              "auc": 0.8333333333333334
+            },
+            "halfToBelowAll": {
+              "n": 89,
+              "positive": 56,
+              "negative": 33,
+              "concordant": 1095,
+              "discordant": 752,
+              "tied": 1,
+              "auc": 0.5928030303030303
+            },
+            "all": {
+              "n": 2,
+              "positive": 2,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 15265,
+          "mass": {
+            "w": {
+              "unseen": 57,
+              "seenOnce": 9,
+              "knownOneSource": 21,
+              "knownMultipleSources": 906
+            },
+            "b": {
+              "unseen": 410,
+              "seenOnce": 83,
+              "knownOneSource": 46,
+              "knownMultipleSources": 553
+            },
+            "c": {
+              "unseen": 19,
+              "seenOnce": 7,
+              "knownOneSource": 4,
+              "knownMultipleSources": 1062
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 10,
+                "seenOnce": 1,
+                "knownOneSource": 7,
+                "knownMultipleSources": 294
+              },
+              "b": {
+                "unseen": 106,
+                "seenOnce": 31,
+                "knownOneSource": 17,
+                "knownMultipleSources": 193
+              },
+              "c": {
+                "unseen": 4,
+                "seenOnce": 3,
+                "knownOneSource": 1,
+                "knownMultipleSources": 339
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 47,
+                "seenOnce": 8,
+                "knownOneSource": 14,
+                "knownMultipleSources": 612
+              },
+              "b": {
+                "unseen": 304,
+                "seenOnce": 52,
+                "knownOneSource": 29,
+                "knownMultipleSources": 360
+              },
+              "c": {
+                "unseen": 15,
+                "seenOnce": 4,
+                "knownOneSource": 3,
+                "knownMultipleSources": 723
+              }
+            }
+          },
+          "all": {
+            "n": 99,
+            "positive": 64,
+            "negative": 35,
+            "concordant": 1430,
+            "discordant": 810,
+            "tied": 0,
+            "auc": 0.6383928571428571
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 97,
+              "positive": 62,
+              "negative": 35,
+              "concordant": 1369,
+              "discordant": 801,
+              "tied": 0,
+              "auc": 0.6308755760368664
+            },
+            "all": {
+              "n": 2,
+              "positive": 2,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "gj04",
+      "trainingRows": 8452,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 99,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 14116,
+          "mass": {
+            "w": {
+              "unseen": 80,
+              "seenOnce": 23,
+              "knownOneSource": 28,
+              "knownMultipleSources": 503
+            },
+            "b": {
+              "unseen": 360,
+              "seenOnce": 50,
+              "knownOneSource": 41,
+              "knownMultipleSources": 282
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 11,
+                "seenOnce": 2,
+                "knownOneSource": 5,
+                "knownMultipleSources": 113
+              },
+              "b": {
+                "unseen": 70,
+                "seenOnce": 7,
+                "knownOneSource": 6,
+                "knownMultipleSources": 71
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 69,
+                "seenOnce": 21,
+                "knownOneSource": 23,
+                "knownMultipleSources": 390
+              },
+              "b": {
+                "unseen": 290,
+                "seenOnce": 43,
+                "knownOneSource": 35,
+                "knownMultipleSources": 211
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 99,
+            "positive": 76,
+            "negative": 23,
+            "concordant": 956,
+            "discordant": 792,
+            "tied": 0,
+            "auc": 0.5469107551487414
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 32,
+              "positive": 28,
+              "negative": 4,
+              "concordant": 80,
+              "discordant": 32,
+              "tied": 0,
+              "auc": 0.7142857142857143
+            },
+            "halfToBelowAll": {
+              "n": 67,
+              "positive": 48,
+              "negative": 19,
+              "concordant": 470,
+              "discordant": 442,
+              "tied": 0,
+              "auc": 0.5153508771929824
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 15294,
+          "mass": {
+            "w": {
+              "unseen": 80,
+              "seenOnce": 23,
+              "knownOneSource": 28,
+              "knownMultipleSources": 503
+            },
+            "b": {
+              "unseen": 360,
+              "seenOnce": 50,
+              "knownOneSource": 41,
+              "knownMultipleSources": 282
+            },
+            "c": {
+              "unseen": 6,
+              "seenOnce": 7,
+              "knownOneSource": 10,
+              "knownMultipleSources": 710
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 11,
+                "seenOnce": 2,
+                "knownOneSource": 5,
+                "knownMultipleSources": 113
+              },
+              "b": {
+                "unseen": 70,
+                "seenOnce": 7,
+                "knownOneSource": 6,
+                "knownMultipleSources": 71
+              },
+              "c": {
+                "unseen": 1,
+                "seenOnce": 3,
+                "knownOneSource": 3,
+                "knownMultipleSources": 147
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 69,
+                "seenOnce": 21,
+                "knownOneSource": 23,
+                "knownMultipleSources": 390
+              },
+              "b": {
+                "unseen": 290,
+                "seenOnce": 43,
+                "knownOneSource": 35,
+                "knownMultipleSources": 211
+              },
+              "c": {
+                "unseen": 5,
+                "seenOnce": 4,
+                "knownOneSource": 7,
+                "knownMultipleSources": 563
+              }
+            }
+          },
+          "all": {
+            "n": 99,
+            "positive": 76,
+            "negative": 23,
+            "concordant": 998,
+            "discordant": 750,
+            "tied": 0,
+            "auc": 0.5709382151029748
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 1,
+              "positive": 1,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 98,
+              "positive": 75,
+              "negative": 23,
+              "concordant": 989,
+              "discordant": 736,
+              "tied": 0,
+              "auc": 0.5733333333333334
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "kl93",
+      "trainingRows": 8472,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 79,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 14120,
+          "mass": {
+            "w": {
+              "unseen": 34,
+              "seenOnce": 5,
+              "knownOneSource": 18,
+              "knownMultipleSources": 540
+            },
+            "b": {
+              "unseen": 325,
+              "seenOnce": 51,
+              "knownOneSource": 62,
+              "knownMultipleSources": 238
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 3,
+                "seenOnce": 1,
+                "knownOneSource": 4,
+                "knownMultipleSources": 105
+              },
+              "b": {
+                "unseen": 63,
+                "seenOnce": 11,
+                "knownOneSource": 18,
+                "knownMultipleSources": 36
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 31,
+                "seenOnce": 4,
+                "knownOneSource": 14,
+                "knownMultipleSources": 435
+              },
+              "b": {
+                "unseen": 262,
+                "seenOnce": 40,
+                "knownOneSource": 44,
+                "knownMultipleSources": 202
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 79,
+            "positive": 64,
+            "negative": 15,
+            "concordant": 571,
+            "discordant": 389,
+            "tied": 0,
+            "auc": 0.5947916666666667
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 15,
+              "positive": 13,
+              "negative": 2,
+              "concordant": 4,
+              "discordant": 22,
+              "tied": 0,
+              "auc": 0.15384615384615385
+            },
+            "halfToBelowAll": {
+              "n": 64,
+              "positive": 51,
+              "negative": 13,
+              "concordant": 424,
+              "discordant": 239,
+              "tied": 0,
+              "auc": 0.6395173453996983
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 15298,
+          "mass": {
+            "w": {
+              "unseen": 34,
+              "seenOnce": 5,
+              "knownOneSource": 18,
+              "knownMultipleSources": 540
+            },
+            "b": {
+              "unseen": 325,
+              "seenOnce": 51,
+              "knownOneSource": 62,
+              "knownMultipleSources": 238
+            },
+            "c": {
+              "unseen": 3,
+              "seenOnce": 6,
+              "knownOneSource": 2,
+              "knownMultipleSources": 665
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 3,
+                "seenOnce": 1,
+                "knownOneSource": 4,
+                "knownMultipleSources": 105
+              },
+              "b": {
+                "unseen": 63,
+                "seenOnce": 11,
+                "knownOneSource": 18,
+                "knownMultipleSources": 36
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 1,
+                "knownOneSource": 0,
+                "knownMultipleSources": 127
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 31,
+                "seenOnce": 4,
+                "knownOneSource": 14,
+                "knownMultipleSources": 435
+              },
+              "b": {
+                "unseen": 262,
+                "seenOnce": 40,
+                "knownOneSource": 44,
+                "knownMultipleSources": 202
+              },
+              "c": {
+                "unseen": 3,
+                "seenOnce": 5,
+                "knownOneSource": 2,
+                "knownMultipleSources": 538
+              }
+            }
+          },
+          "all": {
+            "n": 79,
+            "positive": 64,
+            "negative": 15,
+            "concordant": 567,
+            "discordant": 393,
+            "tied": 0,
+            "auc": 0.590625
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 2,
+              "positive": 1,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 1,
+              "tied": 0,
+              "auc": 0
+            },
+            "halfToBelowAll": {
+              "n": 77,
+              "positive": 63,
+              "negative": 14,
+              "concordant": 543,
+              "discordant": 339,
+              "tied": 0,
+              "auc": 0.6156462585034014
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "ks08",
+      "trainingRows": 6803,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 1745,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 11960,
+          "mass": {
+            "w": {
+              "unseen": 1359,
+              "seenOnce": 448,
+              "knownOneSource": 444,
+              "knownMultipleSources": 11242
+            },
+            "b": {
+              "unseen": 7163,
+              "seenOnce": 1078,
+              "knownOneSource": 876,
+              "knownMultipleSources": 6121
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 343,
+                "seenOnce": 128,
+                "knownOneSource": 109,
+                "knownMultipleSources": 3156
+              },
+              "b": {
+                "unseen": 1963,
+                "seenOnce": 306,
+                "knownOneSource": 254,
+                "knownMultipleSources": 1716
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 1016,
+                "seenOnce": 320,
+                "knownOneSource": 335,
+                "knownMultipleSources": 8086
+              },
+              "b": {
+                "unseen": 5200,
+                "seenOnce": 772,
+                "knownOneSource": 622,
+                "knownMultipleSources": 4405
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 1745,
+            "positive": 1242,
+            "negative": 503,
+            "concordant": 331378,
+            "discordant": 293324,
+            "tied": 24,
+            "auc": 0.5304565521524637
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 451,
+              "positive": 332,
+              "negative": 119,
+              "concordant": 20639,
+              "discordant": 18854,
+              "tied": 15,
+              "auc": 0.5225903614457831
+            },
+            "halfToBelowAll": {
+              "n": 1283,
+              "positive": 899,
+              "negative": 384,
+              "concordant": 182976,
+              "discordant": 162231,
+              "tied": 9,
+              "auc": 0.5300464057285873
+            },
+            "all": {
+              "n": 11,
+              "positive": 11,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 13011,
+          "mass": {
+            "w": {
+              "unseen": 1359,
+              "seenOnce": 448,
+              "knownOneSource": 444,
+              "knownMultipleSources": 11242
+            },
+            "b": {
+              "unseen": 7163,
+              "seenOnce": 1078,
+              "knownOneSource": 876,
+              "knownMultipleSources": 6121
+            },
+            "c": {
+              "unseen": 292,
+              "seenOnce": 147,
+              "knownOneSource": 114,
+              "knownMultipleSources": 14685
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 343,
+                "seenOnce": 128,
+                "knownOneSource": 109,
+                "knownMultipleSources": 3156
+              },
+              "b": {
+                "unseen": 1963,
+                "seenOnce": 306,
+                "knownOneSource": 254,
+                "knownMultipleSources": 1716
+              },
+              "c": {
+                "unseen": 89,
+                "seenOnce": 44,
+                "knownOneSource": 30,
+                "knownMultipleSources": 4076
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 1016,
+                "seenOnce": 320,
+                "knownOneSource": 335,
+                "knownMultipleSources": 8086
+              },
+              "b": {
+                "unseen": 5200,
+                "seenOnce": 772,
+                "knownOneSource": 622,
+                "knownMultipleSources": 4405
+              },
+              "c": {
+                "unseen": 203,
+                "seenOnce": 103,
+                "knownOneSource": 84,
+                "knownMultipleSources": 10609
+              }
+            }
+          },
+          "all": {
+            "n": 1745,
+            "positive": 1242,
+            "negative": 503,
+            "concordant": 332759,
+            "discordant": 291953,
+            "tied": 14,
+            "auc": 0.5326591177572247
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 22,
+              "positive": 20,
+              "negative": 2,
+              "concordant": 10,
+              "discordant": 30,
+              "tied": 0,
+              "auc": 0.25
+            },
+            "halfToBelowAll": {
+              "n": 1712,
+              "positive": 1211,
+              "negative": 501,
+              "concordant": 322898,
+              "discordant": 283799,
+              "tied": 14,
+              "auc": 0.5322220958578302
+            },
+            "all": {
+              "n": 11,
+              "positive": 11,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "l-93",
+      "trainingRows": 7257,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 1294,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 12616,
+          "mass": {
+            "w": {
+              "unseen": 1493,
+              "seenOnce": 376,
+              "knownOneSource": 429,
+              "knownMultipleSources": 5121
+            },
+            "b": {
+              "unseen": 4922,
+              "seenOnce": 628,
+              "knownOneSource": 384,
+              "knownMultipleSources": 2779
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 457,
+                "seenOnce": 117,
+                "knownOneSource": 148,
+                "knownMultipleSources": 1565
+              },
+              "b": {
+                "unseen": 1532,
+                "seenOnce": 192,
+                "knownOneSource": 119,
+                "knownMultipleSources": 847
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 1036,
+                "seenOnce": 259,
+                "knownOneSource": 281,
+                "knownMultipleSources": 3556
+              },
+              "b": {
+                "unseen": 3390,
+                "seenOnce": 436,
+                "knownOneSource": 265,
+                "knownMultipleSources": 1932
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 1294,
+            "positive": 891,
+            "negative": 403,
+            "concordant": 193269,
+            "discordant": 165697,
+            "tied": 107,
+            "auc": 0.5383933072105115
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 723,
+              "positive": 496,
+              "negative": 227,
+              "concordant": 60102,
+              "discordant": 52388,
+              "tied": 102,
+              "auc": 0.5342564302970015
+            },
+            "halfToBelowAll": {
+              "n": 569,
+              "positive": 394,
+              "negative": 175,
+              "concordant": 37245,
+              "discordant": 31701,
+              "tied": 4,
+              "auc": 0.5402030456852792
+            },
+            "all": {
+              "n": 2,
+              "positive": 1,
+              "negative": 1,
+              "concordant": 1,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 13773,
+          "mass": {
+            "w": {
+              "unseen": 1493,
+              "seenOnce": 376,
+              "knownOneSource": 429,
+              "knownMultipleSources": 5121
+            },
+            "b": {
+              "unseen": 4922,
+              "seenOnce": 628,
+              "knownOneSource": 384,
+              "knownMultipleSources": 2779
+            },
+            "c": {
+              "unseen": 28,
+              "seenOnce": 30,
+              "knownOneSource": 15,
+              "knownMultipleSources": 8640
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 457,
+                "seenOnce": 117,
+                "knownOneSource": 148,
+                "knownMultipleSources": 1565
+              },
+              "b": {
+                "unseen": 1532,
+                "seenOnce": 192,
+                "knownOneSource": 119,
+                "knownMultipleSources": 847
+              },
+              "c": {
+                "unseen": 8,
+                "seenOnce": 9,
+                "knownOneSource": 2,
+                "knownMultipleSources": 2671
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 1036,
+                "seenOnce": 259,
+                "knownOneSource": 281,
+                "knownMultipleSources": 3556
+              },
+              "b": {
+                "unseen": 3390,
+                "seenOnce": 436,
+                "knownOneSource": 265,
+                "knownMultipleSources": 1932
+              },
+              "c": {
+                "unseen": 20,
+                "seenOnce": 21,
+                "knownOneSource": 13,
+                "knownMultipleSources": 5969
+              }
+            }
+          },
+          "all": {
+            "n": 1294,
+            "positive": 891,
+            "negative": 403,
+            "concordant": 195092,
+            "discordant": 163930,
+            "tied": 51,
+            "auc": 0.5433922907041187
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 98,
+              "positive": 57,
+              "negative": 41,
+              "concordant": 1264,
+              "discordant": 1045,
+              "tied": 28,
+              "auc": 0.5468549422336328
+            },
+            "halfToBelowAll": {
+              "n": 1194,
+              "positive": 833,
+              "negative": 361,
+              "concordant": 162127,
+              "discordant": 138563,
+              "tied": 23,
+              "auc": 0.539180215022297
+            },
+            "all": {
+              "n": 2,
+              "positive": 1,
+              "negative": 1,
+              "concordant": 1,
+              "discordant": 0,
+              "tied": 0,
+              "auc": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "m_02",
+      "trainingRows": 8173,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "r-67",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 378,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 13627,
+          "mass": {
+            "w": {
+              "unseen": 461,
+              "seenOnce": 117,
+              "knownOneSource": 170,
+              "knownMultipleSources": 2121
+            },
+            "b": {
+              "unseen": 1947,
+              "seenOnce": 186,
+              "knownOneSource": 138,
+              "knownMultipleSources": 976
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 64,
+                "seenOnce": 16,
+                "knownOneSource": 39,
+                "knownMultipleSources": 380
+              },
+              "b": {
+                "unseen": 341,
+                "seenOnce": 38,
+                "knownOneSource": 36,
+                "knownMultipleSources": 146
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 397,
+                "seenOnce": 101,
+                "knownOneSource": 131,
+                "knownMultipleSources": 1741
+              },
+              "b": {
+                "unseen": 1606,
+                "seenOnce": 148,
+                "knownOneSource": 102,
+                "knownMultipleSources": 830
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 378,
+            "positive": 316,
+            "negative": 62,
+            "concordant": 10651,
+            "discordant": 8937,
+            "tied": 4,
+            "auc": 0.5437423438138016
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 190,
+              "positive": 157,
+              "negative": 33,
+              "concordant": 2468,
+              "discordant": 2712,
+              "tied": 1,
+              "auc": 0.4764524223122949
+            },
+            "halfToBelowAll": {
+              "n": 188,
+              "positive": 159,
+              "negative": 29,
+              "concordant": 2837,
+              "discordant": 1771,
+              "tied": 3,
+              "auc": 0.615593146822815
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 14787,
+          "mass": {
+            "w": {
+              "unseen": 461,
+              "seenOnce": 117,
+              "knownOneSource": 170,
+              "knownMultipleSources": 2121
+            },
+            "b": {
+              "unseen": 1947,
+              "seenOnce": 186,
+              "knownOneSource": 138,
+              "knownMultipleSources": 976
+            },
+            "c": {
+              "unseen": 52,
+              "seenOnce": 27,
+              "knownOneSource": 10,
+              "knownMultipleSources": 3158
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 64,
+                "seenOnce": 16,
+                "knownOneSource": 39,
+                "knownMultipleSources": 380
+              },
+              "b": {
+                "unseen": 341,
+                "seenOnce": 38,
+                "knownOneSource": 36,
+                "knownMultipleSources": 146
+              },
+              "c": {
+                "unseen": 20,
+                "seenOnce": 9,
+                "knownOneSource": 4,
+                "knownMultipleSources": 528
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 397,
+                "seenOnce": 101,
+                "knownOneSource": 131,
+                "knownMultipleSources": 1741
+              },
+              "b": {
+                "unseen": 1606,
+                "seenOnce": 148,
+                "knownOneSource": 102,
+                "knownMultipleSources": 830
+              },
+              "c": {
+                "unseen": 32,
+                "seenOnce": 18,
+                "knownOneSource": 6,
+                "knownMultipleSources": 2630
+              }
+            }
+          },
+          "all": {
+            "n": 378,
+            "positive": 316,
+            "negative": 62,
+            "concordant": 10790,
+            "discordant": 8799,
+            "tied": 3,
+            "auc": 0.5508115557370356
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 17,
+              "positive": 15,
+              "negative": 2,
+              "concordant": 13,
+              "discordant": 17,
+              "tied": 0,
+              "auc": 0.43333333333333335
+            },
+            "halfToBelowAll": {
+              "n": 361,
+              "positive": 301,
+              "negative": 60,
+              "concordant": 10019,
+              "discordant": 8038,
+              "tied": 3,
+              "auc": 0.5548449612403101
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "r-67",
+      "trainingRows": 7631,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "rhl07",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 4,
+      "heldRows": 916,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 12359,
+          "mass": {
+            "w": {
+              "unseen": 964,
+              "seenOnce": 297,
+              "knownOneSource": 235,
+              "knownMultipleSources": 8406
+            },
+            "b": {
+              "unseen": 5403,
+              "seenOnce": 792,
+              "knownOneSource": 560,
+              "knownMultipleSources": 4063
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 381,
+                "seenOnce": 122,
+                "knownOneSource": 85,
+                "knownMultipleSources": 3234
+              },
+              "b": {
+                "unseen": 2114,
+                "seenOnce": 280,
+                "knownOneSource": 215,
+                "knownMultipleSources": 1563
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 583,
+                "seenOnce": 175,
+                "knownOneSource": 150,
+                "knownMultipleSources": 5172
+              },
+              "b": {
+                "unseen": 3289,
+                "seenOnce": 512,
+                "knownOneSource": 345,
+                "knownMultipleSources": 2500
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 916,
+            "positive": 566,
+            "negative": 350,
+            "concordant": 99528,
+            "discordant": 98554,
+            "tied": 18,
+            "auc": 0.5024583543664816
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 179,
+              "positive": 113,
+              "negative": 66,
+              "concordant": 3245,
+              "discordant": 4204,
+              "tied": 9,
+              "auc": 0.4357066237597211
+            },
+            "halfToBelowAll": {
+              "n": 734,
+              "positive": 451,
+              "negative": 283,
+              "concordant": 66370,
+              "discordant": 61254,
+              "tied": 9,
+              "auc": 0.5200418387094247
+            },
+            "all": {
+              "n": 3,
+              "positive": 2,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 2,
+              "tied": 0,
+              "auc": 0
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 13439,
+          "mass": {
+            "w": {
+              "unseen": 964,
+              "seenOnce": 297,
+              "knownOneSource": 235,
+              "knownMultipleSources": 8406
+            },
+            "b": {
+              "unseen": 5403,
+              "seenOnce": 792,
+              "knownOneSource": 560,
+              "knownMultipleSources": 4063
+            },
+            "c": {
+              "unseen": 170,
+              "seenOnce": 132,
+              "knownOneSource": 78,
+              "knownMultipleSources": 10438
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 381,
+                "seenOnce": 122,
+                "knownOneSource": 85,
+                "knownMultipleSources": 3234
+              },
+              "b": {
+                "unseen": 2114,
+                "seenOnce": 280,
+                "knownOneSource": 215,
+                "knownMultipleSources": 1563
+              },
+              "c": {
+                "unseen": 79,
+                "seenOnce": 56,
+                "knownOneSource": 31,
+                "knownMultipleSources": 4006
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 583,
+                "seenOnce": 175,
+                "knownOneSource": 150,
+                "knownMultipleSources": 5172
+              },
+              "b": {
+                "unseen": 3289,
+                "seenOnce": 512,
+                "knownOneSource": 345,
+                "knownMultipleSources": 2500
+              },
+              "c": {
+                "unseen": 91,
+                "seenOnce": 76,
+                "knownOneSource": 47,
+                "knownMultipleSources": 6432
+              }
+            }
+          },
+          "all": {
+            "n": 916,
+            "positive": 566,
+            "negative": 350,
+            "concordant": 100551,
+            "discordant": 97546,
+            "tied": 3,
+            "auc": 0.5075845532559313
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 2,
+              "positive": 0,
+              "negative": 2,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 911,
+              "positive": 564,
+              "negative": 347,
+              "concordant": 99491,
+              "discordant": 96214,
+              "tied": 3,
+              "auc": 0.5083721666973245
+            },
+            "all": {
+              "n": 3,
+              "positive": 2,
+              "negative": 1,
+              "concordant": 0,
+              "discordant": 2,
+              "tied": 0,
+              "auc": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "rhl07",
+      "trainingRows": 8417,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "sgww85",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 0,
+      "heldRows": 134,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 14025,
+          "mass": {
+            "w": {
+              "unseen": 114,
+              "seenOnce": 32,
+              "knownOneSource": 41,
+              "knownMultipleSources": 1006
+            },
+            "b": {
+              "unseen": 600,
+              "seenOnce": 91,
+              "knownOneSource": 85,
+              "knownMultipleSources": 551
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 29,
+                "seenOnce": 6,
+                "knownOneSource": 11,
+                "knownMultipleSources": 226
+              },
+              "b": {
+                "unseen": 130,
+                "seenOnce": 23,
+                "knownOneSource": 21,
+                "knownMultipleSources": 138
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 85,
+                "seenOnce": 26,
+                "knownOneSource": 30,
+                "knownMultipleSources": 780
+              },
+              "b": {
+                "unseen": 470,
+                "seenOnce": 68,
+                "knownOneSource": 64,
+                "knownMultipleSources": 413
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 134,
+            "positive": 94,
+            "negative": 40,
+            "concordant": 1684,
+            "discordant": 2075,
+            "tied": 1,
+            "auc": 0.44800531914893615
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 28,
+              "positive": 16,
+              "negative": 12,
+              "concordant": 106,
+              "discordant": 86,
+              "tied": 0,
+              "auc": 0.5520833333333334
+            },
+            "halfToBelowAll": {
+              "n": 102,
+              "positive": 76,
+              "negative": 26,
+              "concordant": 779,
+              "discordant": 1196,
+              "tied": 1,
+              "auc": 0.3944838056680162
+            },
+            "all": {
+              "n": 4,
+              "positive": 2,
+              "negative": 2,
+              "concordant": 2,
+              "discordant": 2,
+              "tied": 0,
+              "auc": 0.5
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 15203,
+          "mass": {
+            "w": {
+              "unseen": 114,
+              "seenOnce": 32,
+              "knownOneSource": 41,
+              "knownMultipleSources": 1006
+            },
+            "b": {
+              "unseen": 600,
+              "seenOnce": 91,
+              "knownOneSource": 85,
+              "knownMultipleSources": 551
+            },
+            "c": {
+              "unseen": 10,
+              "seenOnce": 2,
+              "knownOneSource": 7,
+              "knownMultipleSources": 1308
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 29,
+                "seenOnce": 6,
+                "knownOneSource": 11,
+                "knownMultipleSources": 226
+              },
+              "b": {
+                "unseen": 130,
+                "seenOnce": 23,
+                "knownOneSource": 21,
+                "knownMultipleSources": 138
+              },
+              "c": {
+                "unseen": 4,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 308
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 85,
+                "seenOnce": 26,
+                "knownOneSource": 30,
+                "knownMultipleSources": 780
+              },
+              "b": {
+                "unseen": 470,
+                "seenOnce": 68,
+                "knownOneSource": 64,
+                "knownMultipleSources": 413
+              },
+              "c": {
+                "unseen": 6,
+                "seenOnce": 2,
+                "knownOneSource": 7,
+                "knownMultipleSources": 1000
+              }
+            }
+          },
+          "all": {
+            "n": 134,
+            "positive": 94,
+            "negative": 40,
+            "concordant": 1671,
+            "discordant": 2088,
+            "tied": 1,
+            "auc": 0.44454787234042553
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 130,
+              "positive": 92,
+              "negative": 38,
+              "concordant": 1565,
+              "discordant": 1930,
+              "tied": 1,
+              "auc": 0.4477974828375286
+            },
+            "all": {
+              "n": 4,
+              "positive": 2,
+              "negative": 2,
+              "concordant": 2,
+              "discordant": 2,
+              "tied": 0,
+              "auc": 0.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "sgww85",
+      "trainingRows": 8409,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sks13"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 139,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 13992,
+          "mass": {
+            "w": {
+              "unseen": 105,
+              "seenOnce": 24,
+              "knownOneSource": 38,
+              "knownMultipleSources": 1113
+            },
+            "b": {
+              "unseen": 720,
+              "seenOnce": 111,
+              "knownOneSource": 96,
+              "knownMultipleSources": 492
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 28,
+                "seenOnce": 5,
+                "knownOneSource": 12,
+                "knownMultipleSources": 344
+              },
+              "b": {
+                "unseen": 208,
+                "seenOnce": 32,
+                "knownOneSource": 30,
+                "knownMultipleSources": 162
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 77,
+                "seenOnce": 19,
+                "knownOneSource": 26,
+                "knownMultipleSources": 769
+              },
+              "b": {
+                "unseen": 512,
+                "seenOnce": 79,
+                "knownOneSource": 66,
+                "knownMultipleSources": 330
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 139,
+            "positive": 96,
+            "negative": 43,
+            "concordant": 2329,
+            "discordant": 1796,
+            "tied": 3,
+            "auc": 0.5645591085271318
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 44,
+              "positive": 28,
+              "negative": 16,
+              "concordant": 256,
+              "discordant": 190,
+              "tied": 2,
+              "auc": 0.5736607142857143
+            },
+            "halfToBelowAll": {
+              "n": 95,
+              "positive": 68,
+              "negative": 27,
+              "concordant": 968,
+              "discordant": 867,
+              "tied": 1,
+              "auc": 0.5275054466230937
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 15165,
+          "mass": {
+            "w": {
+              "unseen": 105,
+              "seenOnce": 24,
+              "knownOneSource": 38,
+              "knownMultipleSources": 1113
+            },
+            "b": {
+              "unseen": 720,
+              "seenOnce": 111,
+              "knownOneSource": 96,
+              "knownMultipleSources": 492
+            },
+            "c": {
+              "unseen": 13,
+              "seenOnce": 12,
+              "knownOneSource": 5,
+              "knownMultipleSources": 1389
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 28,
+                "seenOnce": 5,
+                "knownOneSource": 12,
+                "knownMultipleSources": 344
+              },
+              "b": {
+                "unseen": 208,
+                "seenOnce": 32,
+                "knownOneSource": 30,
+                "knownMultipleSources": 162
+              },
+              "c": {
+                "unseen": 5,
+                "seenOnce": 2,
+                "knownOneSource": 0,
+                "knownMultipleSources": 425
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 77,
+                "seenOnce": 19,
+                "knownOneSource": 26,
+                "knownMultipleSources": 769
+              },
+              "b": {
+                "unseen": 512,
+                "seenOnce": 79,
+                "knownOneSource": 66,
+                "knownMultipleSources": 330
+              },
+              "c": {
+                "unseen": 8,
+                "seenOnce": 10,
+                "knownOneSource": 5,
+                "knownMultipleSources": 964
+              }
+            }
+          },
+          "all": {
+            "n": 139,
+            "positive": 96,
+            "negative": 43,
+            "concordant": 2331,
+            "discordant": 1796,
+            "tied": 1,
+            "auc": 0.5648013565891473
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 139,
+              "positive": 96,
+              "negative": 43,
+              "concordant": 2331,
+              "discordant": 1796,
+              "tied": 1,
+              "auc": 0.5648013565891473
+            },
+            "all": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "source": "sks13",
+      "trainingRows": 7975,
+      "trainingSources": [
+        "ad03",
+        "b_73",
+        "b_82",
+        "bc01",
+        "c_13",
+        "cj99",
+        "d_98",
+        "g_81",
+        "gj04",
+        "kl93",
+        "ks08",
+        "l-93",
+        "m_02",
+        "r-67",
+        "rhl07",
+        "sgww85"
+      ],
+      "excludedNormalizedOverlap": 3,
+      "heldRows": 573,
+      "byArm": {
+        "lexical-bigram": {
+          "vocabularySize": 13618,
+          "mass": {
+            "w": {
+              "unseen": 222,
+              "seenOnce": 87,
+              "knownOneSource": 87,
+              "knownMultipleSources": 3924
+            },
+            "b": {
+              "unseen": 1915,
+              "seenOnce": 331,
+              "knownOneSource": 287,
+              "knownMultipleSources": 2360
+            },
+            "c": {
+              "unseen": 0,
+              "seenOnce": 0,
+              "knownOneSource": 0,
+              "knownMultipleSources": 0
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 52,
+                "seenOnce": 20,
+                "knownOneSource": 18,
+                "knownMultipleSources": 1232
+              },
+              "b": {
+                "unseen": 627,
+                "seenOnce": 79,
+                "knownOneSource": 73,
+                "knownMultipleSources": 712
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 170,
+                "seenOnce": 67,
+                "knownOneSource": 69,
+                "knownMultipleSources": 2692
+              },
+              "b": {
+                "unseen": 1288,
+                "seenOnce": 252,
+                "knownOneSource": 214,
+                "knownMultipleSources": 1648
+              },
+              "c": {
+                "unseen": 0,
+                "seenOnce": 0,
+                "knownOneSource": 0,
+                "knownMultipleSources": 0
+              }
+            }
+          },
+          "all": {
+            "n": 573,
+            "positive": 404,
+            "negative": 169,
+            "concordant": 36801,
+            "discordant": 31473,
+            "tied": 2,
+            "auc": 0.5390181029937313
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 75,
+              "positive": 55,
+              "negative": 20,
+              "concordant": 646,
+              "discordant": 453,
+              "tied": 1,
+              "auc": 0.5877272727272728
+            },
+            "halfToBelowAll": {
+              "n": 486,
+              "positive": 338,
+              "negative": 148,
+              "concordant": 26608,
+              "discordant": 23415,
+              "tied": 1,
+              "auc": 0.5319146809531425
+            },
+            "all": {
+              "n": 12,
+              "positive": 11,
+              "negative": 1,
+              "concordant": 7,
+              "discordant": 4,
+              "tied": 0,
+              "auc": 0.6363636363636364
+            }
+          }
+        },
+        "combined": {
+          "vocabularySize": 14773,
+          "mass": {
+            "w": {
+              "unseen": 222,
+              "seenOnce": 87,
+              "knownOneSource": 87,
+              "knownMultipleSources": 3924
+            },
+            "b": {
+              "unseen": 1915,
+              "seenOnce": 331,
+              "knownOneSource": 287,
+              "knownMultipleSources": 2360
+            },
+            "c": {
+              "unseen": 47,
+              "seenOnce": 28,
+              "knownOneSource": 25,
+              "knownMultipleSources": 4793
+            }
+          },
+          "massByLabel": {
+            "0": {
+              "w": {
+                "unseen": 52,
+                "seenOnce": 20,
+                "knownOneSource": 18,
+                "knownMultipleSources": 1232
+              },
+              "b": {
+                "unseen": 627,
+                "seenOnce": 79,
+                "knownOneSource": 73,
+                "knownMultipleSources": 712
+              },
+              "c": {
+                "unseen": 20,
+                "seenOnce": 10,
+                "knownOneSource": 6,
+                "knownMultipleSources": 1455
+              }
+            },
+            "1": {
+              "w": {
+                "unseen": 170,
+                "seenOnce": 67,
+                "knownOneSource": 69,
+                "knownMultipleSources": 2692
+              },
+              "b": {
+                "unseen": 1288,
+                "seenOnce": 252,
+                "knownOneSource": 214,
+                "knownMultipleSources": 1648
+              },
+              "c": {
+                "unseen": 27,
+                "seenOnce": 18,
+                "knownOneSource": 19,
+                "knownMultipleSources": 3338
+              }
+            }
+          },
+          "all": {
+            "n": 573,
+            "positive": 404,
+            "negative": 169,
+            "concordant": 35602,
+            "discordant": 32674,
+            "tied": 0,
+            "auc": 0.521442380924483
+          },
+          "byBand": {
+            "noFeatures": {
+              "n": 0,
+              "positive": 0,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "belowHalf": {
+              "n": 1,
+              "positive": 1,
+              "negative": 0,
+              "concordant": 0,
+              "discordant": 0,
+              "tied": 0,
+              "auc": null
+            },
+            "halfToBelowAll": {
+              "n": 560,
+              "positive": 392,
+              "negative": 168,
+              "concordant": 34317,
+              "discordant": 31539,
+              "tied": 0,
+              "auc": 0.521091472303207
+            },
+            "all": {
+              "n": 12,
+              "positive": 11,
+              "negative": 1,
+              "concordant": 7,
+              "discordant": 4,
+              "tied": 0,
+              "auc": 0.6363636363636364
+            }
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "lexical-bigram": {
+      "mass": {
+        "w": {
+          "unseen": 7603,
+          "seenOnce": 2085,
+          "knownOneSource": 2243,
+          "knownMultipleSources": 53775
+        },
+        "b": {
+          "unseen": 36567,
+          "seenOnce": 5214,
+          "knownOneSource": 3981,
+          "knownMultipleSources": 28495
+        },
+        "c": {
+          "unseen": 0,
+          "seenOnce": 0,
+          "knownOneSource": 0,
+          "knownMultipleSources": 0
+        }
+      },
+      "massByLabel": {
+        "0": {
+          "w": {
+            "unseen": 2104,
+            "seenOnce": 587,
+            "knownOneSource": 606,
+            "knownMultipleSources": 16319
+          },
+          "b": {
+            "unseen": 10829,
+            "seenOnce": 1548,
+            "knownOneSource": 1215,
+            "knownMultipleSources": 8552
+          },
+          "c": {
+            "unseen": 0,
+            "seenOnce": 0,
+            "knownOneSource": 0,
+            "knownMultipleSources": 0
+          }
+        },
+        "1": {
+          "w": {
+            "unseen": 5499,
+            "seenOnce": 1498,
+            "knownOneSource": 1637,
+            "knownMultipleSources": 37456
+          },
+          "b": {
+            "unseen": 25738,
+            "seenOnce": 3666,
+            "knownOneSource": 2766,
+            "knownMultipleSources": 19943
+          },
+          "c": {
+            "unseen": 0,
+            "seenOnce": 0,
+            "knownOneSource": 0,
+            "knownMultipleSources": 0
+          }
+        }
+      },
+      "bands": {
+        "noFeatures": {
+          "rows": 0,
+          "positive": 0,
+          "negative": 0,
+          "definedSources": 0,
+          "pairs": 0,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 0,
+          "macroAuc": null,
+          "pairWeightedAuc": null
+        },
+        "belowHalf": {
+          "rows": 2700,
+          "positive": 1959,
+          "negative": 741,
+          "definedSources": 17,
+          "pairs": 211683,
+          "concordant": 112107,
+          "discordant": 99402,
+          "tied": 174,
+          "macroAuc": 0.5231639977997801,
+          "pairWeightedAuc": 0.5300094953302816
+        },
+        "halfToBelowAll": {
+          "rows": 5783,
+          "positive": 4004,
+          "negative": 1779,
+          "definedSources": 17,
+          "pairs": 787943,
+          "concordant": 425767,
+          "discordant": 362105,
+          "tied": 71,
+          "macroAuc": 0.5523959008835249,
+          "pairWeightedAuc": 0.5403975922116193
+        },
+        "all": {
+          "rows": 68,
+          "positive": 60,
+          "negative": 8,
+          "definedSources": 7,
+          "pairs": 46,
+          "concordant": 20,
+          "discordant": 26,
+          "tied": 0,
+          "macroAuc": 0.4567099567099567,
+          "pairWeightedAuc": 0.43478260869565216
+        }
+      },
+      "totalWithinSourcePairs": 1687005,
+      "excludedCrossBandPairs": 687333
+    },
+    "combined": {
+      "mass": {
+        "w": {
+          "unseen": 7603,
+          "seenOnce": 2085,
+          "knownOneSource": 2243,
+          "knownMultipleSources": 53775
+        },
+        "b": {
+          "unseen": 36567,
+          "seenOnce": 5214,
+          "knownOneSource": 3981,
+          "knownMultipleSources": 28495
+        },
+        "c": {
+          "unseen": 900,
+          "seenOnce": 596,
+          "knownOneSource": 413,
+          "knownMultipleSources": 72348
+        }
+      },
+      "massByLabel": {
+        "0": {
+          "w": {
+            "unseen": 2104,
+            "seenOnce": 587,
+            "knownOneSource": 606,
+            "knownMultipleSources": 16319
+          },
+          "b": {
+            "unseen": 10829,
+            "seenOnce": 1548,
+            "knownOneSource": 1215,
+            "knownMultipleSources": 8552
+          },
+          "c": {
+            "unseen": 337,
+            "seenOnce": 215,
+            "knownOneSource": 119,
+            "knownMultipleSources": 21473
+          }
+        },
+        "1": {
+          "w": {
+            "unseen": 5499,
+            "seenOnce": 1498,
+            "knownOneSource": 1637,
+            "knownMultipleSources": 37456
+          },
+          "b": {
+            "unseen": 25738,
+            "seenOnce": 3666,
+            "knownOneSource": 2766,
+            "knownMultipleSources": 19943
+          },
+          "c": {
+            "unseen": 563,
+            "seenOnce": 381,
+            "knownOneSource": 294,
+            "knownMultipleSources": 50875
+          }
+        }
+      },
+      "bands": {
+        "noFeatures": {
+          "rows": 0,
+          "positive": 0,
+          "negative": 0,
+          "definedSources": 0,
+          "pairs": 0,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 0,
+          "macroAuc": null,
+          "pairWeightedAuc": null
+        },
+        "belowHalf": {
+          "rows": 231,
+          "positive": 161,
+          "negative": 70,
+          "definedSources": 7,
+          "pairs": 3091,
+          "concordant": 1704,
+          "discordant": 1357,
+          "tied": 30,
+          "macroAuc": 0.45717691441146424,
+          "pairWeightedAuc": 0.5561307020381754
+        },
+        "halfToBelowAll": {
+          "rows": 8252,
+          "positive": 5802,
+          "negative": 2450,
+          "definedSources": 17,
+          "pairs": 1570148,
+          "concordant": 848715,
+          "discordant": 721375,
+          "tied": 58,
+          "macroAuc": 0.5577476120428397,
+          "pairWeightedAuc": 0.5405503175496832
+        },
+        "all": {
+          "rows": 68,
+          "positive": 60,
+          "negative": 8,
+          "definedSources": 7,
+          "pairs": 46,
+          "concordant": 21,
+          "discordant": 25,
+          "tied": 0,
+          "macroAuc": 0.4805194805194805,
+          "pairWeightedAuc": 0.45652173913043476
+        }
+      },
+      "totalWithinSourcePairs": 1687005,
+      "excludedCrossBandPairs": 113720
+    }
+  },
+  "tieTolerance": 1e-12,
+  "developmentRead": false,
+  "selectedModel": null,
+  "humanMemorabilityMeasured": false,
+  "matchedControls": true,
+  "execution": "Independent JavaScript calculation, verified Git blob identities for both Python sources, training TSV and prior ledger; compensated sum for scores; all 34 controls matched. Native Python execution pending."
+}
