@@ -7,6 +7,10 @@ on:
       - 'experiments/mnemonic/syntaxfable-grouped-discriminative.py'
       - 'experiments/mnemonic/syntaxfable-acceptability-baseline.py'
       - 'tests/test_syntaxfable_preconditioned_transfer.py'
+      - 'tests/test_syntaxfable_transfer_parity.py'
+      - 'experiments/mnemonic/verify-syntaxfable-preconditioned-transfer.py'
+      - 'experiments/mnemonic/verify-syntaxfable-source-balanced.py'
+      - 'docs/research-paper/syntaxfable-transfer-independent-summary-v1.json'
       - '.github/workflows/mnemonic-syntaxfable-preconditioned-transfer.yml'
   workflow_dispatch:
 permissions:
@@ -21,12 +25,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_syntaxfable_preconditioned_transfer.py -v
+      - run: python -m unittest discover -s tests -p test_syntaxfable_transfer_parity.py -v
       - name: Retrieve training partition only
         run: |
           curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw/in_domain_train.tsv -o in_domain_train.tsv
       - run: python experiments/mnemonic/syntaxfable-preconditioned-transfer.py in_domain_train.tsv > syntaxfable-preconditioned-transfer.json
+      - name: Verify native transfer and independent ledger
+        run: python experiments/mnemonic/verify-syntaxfable-preconditioned-transfer.py syntaxfable-preconditioned-transfer.json docs/research-paper/syntaxfable-transfer-independent-summary-v1.json > syntaxfable-transfer-parity.json
       - uses: actions/upload-artifact@v4
         with:
           name: syntaxfable-preconditioned-transfer
-          path: syntaxfable-preconditioned-transfer.json
+          path: |
+            syntaxfable-preconditioned-transfer.json
+            syntaxfable-transfer-parity.json
           if-no-files-found: error
