@@ -120,11 +120,41 @@ def verify_controls(report, ledger):
     return True
 
 
+def verify_independent(report, ledger):
+    spec = importlib.util.spec_from_file_location(
+        'parity', Path(__file__).with_name('verify-syntaxfable-source-balanced.py'))
+    parity = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(parity)
+    b.need(ledger['schema'] == 'BFL-syntaxfable-backoff-independent-summary/1',
+           'Independent backoff schema')
+    keys = ('modelFamily', 'corpusCommit', 'trainingBlob', 'trainingRows', 'sources',
+            'folds', 'summary', 'paired', 'tiers', 'tieTolerance', 'developmentRead',
+            'selectedModel', 'humanMemorabilityMeasured', 'matchedControls')
+    projected = {k: report[k] for k in keys}
+    projected['folds'] = [{k: v for k, v in f.items() if k != 'rows'} for f in report['folds']]
+    # JSON numeric representation differs for integral floating point metrics.
+    def normalize(v, key=None):
+        if isinstance(v, dict):
+            return {k: normalize(x, k) for k, x in v.items()}
+        if isinstance(v, list):
+            return [normalize(x, key) for x in v]
+        if key in ('auc', 'macroAuc', 'withinSourcePairWeightedAuc', 'delta',
+                   'macroDelta') and type(v) in (int, float):
+            return float(v)
+        return v
+    parity.compare(normalize(projected), normalize({k: ledger[k] for k in keys}))
+    return True
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('train_tsv', type=Path)
     p.add_argument('ledger', type=Path)
+    p.add_argument('--backoff-ledger', type=Path)
     args = p.parse_args()
     report = evaluate(b.parse(args.train_tsv.read_bytes(), b.SOURCES['in_domain_train']))
     report['matchedControls'] = verify_controls(report, json.loads(args.ledger.read_bytes()))
+    if args.backoff_ledger:
+        report['independentBackoffMatched'] = verify_independent(
+            report, json.loads(args.backoff_ledger.read_bytes()))
     print(json.dumps(report, sort_keys=True, indent=2))
