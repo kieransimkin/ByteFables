@@ -64,7 +64,8 @@ export function sceneResources(journeys=JOURNEYS){
   const trip=byScene.get(s.id),dest=scenes[id(trip.to)],reverse=byScene.get(trip.to);
   assert.ok(dest&&dest.id!==s.id&&reverse.to===s.id&&reverse.character===trip.character);
   assert.ok(s.characters.includes(trip.character)&&dest.characters.includes(trip.character));
-  assert.ok(trip.destination.length===2&&trip.destination.every(w=>/^[a-z]+$/.test(w)));
+  const expectedDestination=['pond','moon','farmyard'].includes(dest.id)?['the',dest.id]:EPISODES.scenes.find(x=>x.id===dest.id).opening.slice(0,2);
+  assert.deepEqual(trip.destination,expectedDestination);
   const actor=PACK.aliases[trip.character];
   const rows=routeFamilies(s.id).flatMap(f=>f.steps.flatMap(step=>f.actions.map(action=>['then',actor,...step,'and',...action])));
   assert.equal(rows.length,32);
@@ -134,7 +135,7 @@ function witness(genome){
  }
  const byWidth=[32,33].map(bytes=>{
   const group=rows.filter(x=>x.bytes===bytes),characterIds=sorted(new Set(group.flatMap(x=>x.characterIds))),settingIds=sorted(new Set(group.flatMap(x=>x.legs.map(l=>l.settingId))));
-  return {bytes,completedJourneys:group.length,completedEpisodes:group.length*2,journeyPairs:sorted(new Set(group.map(x=>x.travel.from+'>'+x.travel.to))),protagonists:sorted(new Set(group.map(x=>x.travel.character))),...coverageStatus({characterIds,settingIds})};
+  return {bytes,characterIds,settingIds,completedJourneys:group.length,completedEpisodes:group.length*2,journeyPairs:sorted(new Set(group.map(x=>x.travel.from+'>'+x.travel.to))),protagonists:sorted(new Set(group.map(x=>x.travel.character))),...coverageStatus({characterIds,settingIds})};
  });
  return {rows,byWidth};
 }
