@@ -1,0 +1,63 @@
+name: GlimmerFable vivid role objects
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/bass-ben-*.json'
+      - 'experiments/mnemonic/glimmerfable-universe-*.mjs'
+      - 'experiments/mnemonic/glimmerfable-character-*.mjs'
+      - 'experiments/mnemonic/glimmerfable-goal-*.mjs'
+      - 'experiments/mnemonic/glimmerfable-vivid-role-objects.mjs'
+      - 'experiments/mnemonic/glimmerfable-short-role-actions.mjs'
+      - 'experiments/mnemonic/glimmerfable-compound-signatures.mjs'
+      - 'experiments/mnemonic/glimmerfable-compact-events.mjs'
+      - 'experiments/mnemonic/glimmerfable-compact-destinations.mjs'
+      - 'experiments/mnemonic/glimmerfable-object-context.mjs'
+      - 'experiments/mnemonic/glimmerfable-variable-handoffs.mjs'
+      - 'experiments/mnemonic/glimmerfable-causal-handoffs.mjs'
+      - 'experiments/mnemonic/glimmerfable-two-location-journeys.mjs'
+      - 'experiments/mnemonic/glimmerfable-episode-routes.mjs'
+      - 'experiments/mnemonic/glimmerfable-catalogue-episodes.mjs'
+      - 'experiments/mnemonic/glimmerfable-catalogue-motifs.mjs'
+      - 'experiments/mnemonic/glimmerfable-signature-actions.mjs'
+      - 'experiments/mnemonic/glimmerfable-reference-reset.mjs'
+      - 'experiments/mnemonic/glimmerfable-contextual-pronouns.mjs'
+      - 'experiments/mnemonic/glimmerfable-persistent-context.mjs'
+      - 'experiments/mnemonic/glimmerfable-coordinated-objects.mjs'
+      - 'experiments/mnemonic/glimmerfable-dense-scene-frames.mjs'
+      - 'experiments/mnemonic/glimmerfable-compact-recovery.mjs'
+      - 'experiments/mnemonic/glimmerfable-setback-recovery.mjs'
+      - 'experiments/mnemonic/glimmerfable-cause-response.mjs'
+      - 'experiments/mnemonic/glimmerfable-bass-ben-*.mjs'
+      - 'experiments/mnemonic/verify-glimmerfable-*.py'
+      - 'experiments/mnemonic/functional-*.mjs'
+      - 'experiments/mnemonic/grammar-language-policy.mjs'
+      - 'experiments/mnemonic/counted-grammar.mjs'
+      - 'tests/glimmerfable-universe-*.test.mjs'
+      - 'tests/glimmerfable-character-*.test.mjs'
+      - 'tests/glimmerfable-vivid-role-objects.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-vivid-role-objects.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/glimmerfable-universe-coverage.test.mjs tests/glimmerfable-vivid-role-objects.test.mjs
+      - run: node experiments/mnemonic/glimmerfable-vivid-role-objects.mjs universe-results
+      - run: python experiments/mnemonic/verify-glimmerfable-vivid-role-objects.py universe-results > universe-results/audit.json
+      - run: cat universe-results/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-vivid-role-objects
+          path: universe-results/
+          if-no-files-found: warn
