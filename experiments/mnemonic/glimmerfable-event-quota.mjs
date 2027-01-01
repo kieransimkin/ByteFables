@@ -9,12 +9,13 @@ import {XL_RESOURCE_LIMITS} from './functional-genome.mjs';
 // Difference of exact projected root languages. No enumeration of pairs;
 // memoize each distinct pair of complete suffix signatures.
 export function exclusiveEvents(events,blocked,full){
- const cache=new Map(),decoded=new Map(),rows=new Map();let mass=0n;
+ const cache=new Map(),decoded=new Map(),ids=new Map(),rows=new Map();let mass=0n;
+ const key=s=>{if(!ids.has(s))ids.set(s,ids.size);return ids.get(s);};
  const parse=s=>{if(!decoded.has(s))decoded.set(s,JSON.parse(s));return decoded.get(s);};
  for(const [w,{full:s}] of events.languages){
   const ban=blocked.languages.get(w)?.full??'[]',all=full.languages.get(w)?.full;
   assert.ok(all,'Event root missing from full projection');
-  const k=JSON.stringify([s,ban,all]);
+  const k=JSON.stringify([key(s),key(ban),key(all)]);
   if(!cache.has(k)){
    const permitted=new Set(parse(all)),denied=new Set(parse(ban)),source=parse(s);
    assert.ok(source.every(x=>permitted.has(x)),'Event outside full language');
