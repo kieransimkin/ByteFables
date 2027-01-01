@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {compileGenome,canonicalSentence} from './functional-genome.mjs';
+import {compileGenome,canonicalSentence,SIZES} from './functional-genome.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
 import {panelFixtures} from './fixed-fitness-panel.mjs';
 
@@ -15,6 +15,7 @@ const checked=(path,digest)=>{
 };
 const ledger=name=>JSON.parse(readFileSync(new URL('../../docs/research-paper/'+name,import.meta.url)));
 const hexPayload=x=>typeof x==='string'&&/^(?:[0-9a-f]{64}|[0-9a-f]{66})$/.test(x);
+const validDecoded=x=>typeof x==='string'&&/^[0-9a-f]+$/.test(x)&&SIZES.includes(x.length/2);
 const hashId=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
 
 // A research transport record, not a new mnemonic format or authenticated envelope.
@@ -42,7 +43,7 @@ export function decodeExplicit(record,models){
 export function classifyDecode(decoded,expected){
  if(decoded.tag==='none')return 'rejected';
  assert.equal(decoded.tag,'some');
- assert.ok(hexPayload(decoded.value),'Unexpected decoder result');
+ assert.ok(validDecoded(decoded.value),'Unexpected decoder result');
  return decoded.value===expected?'same-payload':'different-payload';
 }
 
@@ -50,7 +51,10 @@ export function crossDecode(text,expected,models){
  assert.ok(hexPayload(expected));
  return [...models].map(([id,model])=>{
   assert.equal(model.id,id);
-  return {genomeId:id,outcome:classifyDecode(model.run('decode',[text]).value,expected)};
+  const decoded=model.run('decode',[text]).value;
+  const outcome=classifyDecode(decoded,expected);
+  return {genomeId:id,outcome,decodedBytes:decoded.tag==='some'?decoded.value.length/2:null,
+   decodedSha256:decoded.tag==='some'?sha(Buffer.from(decoded.value,'hex')):null};
  });
 }
 
