@@ -8,7 +8,7 @@ export const MAX_PARSES=1024;
 const NONE=()=>({tag:'none'});
 const word=w=>typeof w==='string'&&/^[a-z]{1,64}$/.test(w);
 function budget(n){if(!Number.isSafeInteger(n)||n<1||n>MAX_PARSES)throw Error('Invalid parse budget');}
-const clause=ws=>ws[0][0].toUpperCase()+ws[0].slice(1)+' '+ws.slice(1).join(' ')+'.';
+const clause=ws=>{const s=ws.join(' ');return s[0].toUpperCase()+s.slice(1)+'.';};
 
 // The grammar transition and phase state are part of the parse, not inferred
 // afterwards from an unrestricted segmentation. Count all live paths before
@@ -19,7 +19,7 @@ export function resolveStateful(words,machine,decode,{maxParses=MAX_PARSES}={}){
  if(!Array.isArray(machine)||!machine.length||machine.length>160||typeof decode!=='function')throw Error('Invalid stateful parser');
  for(const s of machine){
   if(typeof s.accept!=='boolean'||!Array.isArray(s.edges)||s.edges.length>32)throw Error('Invalid parser state');
-  for(const e of s.edges)if(!Number.isSafeInteger(e.to)||e.to<0||e.to>=machine.length||![2,3].includes(e.row?.words)||typeof e.row.rankWords!=='function')throw Error('Invalid parser edge');
+  for(const e of s.edges)if(!Number.isSafeInteger(e.to)||e.to<0||e.to>=machine.length||![1,2,3].includes(e.row?.words)||typeof e.row.rankWords!=='function')throw Error('Invalid parser edge');
  }
  const n=words.length,m=machine.length;
  const ways=Array.from({length:n+1},()=>new Uint32Array(m));
@@ -67,7 +67,7 @@ export function createStatefulWordLayout(genome,{maxParses=MAX_PARSES}={}){
  if(!story)throw Error('Missing story');
  const grammars=new Map(genome.resources.sentences.map(s=>[s.id,compileCountedGrammar(s.id,s.graph).rows]));
  const machine=story.states.map(s=>({accept:s.accept,edges:s.edges.flatMap(e=>grammars.get(e.grammar).filter(r=>r.words<=e.maxWords).map(row=>({row,to:e.to})))}));
- if(machine.some(s=>s.edges.some(e=>![2,3].includes(e.row.words))))throw Error('Only two/three-word story transitions supported');
+ if(machine.some(s=>s.edges.some(e=>![1,2,3].includes(e.row.words))))throw Error('Only one/two/three-word story transitions supported');
  const allowed=new Set(cert.sizes.filter(s=>[32,33].includes(s.size)).map(s=>s.maxWords));
  if(allowed.size!==2||[...allowed].some(w=>w>64))throw Error('Unsupported primary schedule');
  function inspect(text,{maxParses:limit=maxParses}={}){
