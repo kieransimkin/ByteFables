@@ -19,6 +19,7 @@ import {BASE_ID,minimumSchedule} from './checksum-width-ablation.mjs';
 import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
 import {buildBranching,inspectBranching,splitEventComponents,TARGET_WORDS} from './glimmerfable-branching-fragments.mjs';
 import {vocabularyBound} from './glimmerfable-described-commands.mjs';
+import {inspectDebt} from './glimmerfable-branching-debt.mjs';
 import {inspectSceneEvent} from './glimmerfable-scene-fragments.mjs';
 import {materializeProjected} from './glimmerfable-direct-tail-materialization.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
@@ -41,7 +42,7 @@ export function filterOpenings(parent,allowed){
  const stories=parent.stories.map((s,i)=>i===0?{...s,states:s.states.map((st,j)=>j===0?{...st,edges:st.edges.filter(e=>kept.has(e.grammar))}:st)}:s);
  return {parent:{sentences,stories},receipts};
 }
-function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,groups,connectors,mixed,markers){
+function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,groups,connectors,mixed,markers,gate){
  const schedule=minimumSchedule(w=>total[w]??0n,16);
  const genome=makeFixedSeed({source:{...makeSeed(),schema:XL_SCHEMA,resources:resource},checkBytes:2,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
  const c=compileGenome(genome),cert=verifyConstruction(genome),proof=proveSegmentation(wordMachine(resource));
@@ -51,7 +52,7 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
  assert.ok([...vocabulary].every(w=>allowed.has(w)));
  const layout=createStatefulWordLayout(genome),trace=traceFor(resource),witnesses=[],openingForms={},groupHits=Object.fromEntries(groups.map(g=>[g.id,0]));
  const memberships=groups.map(g=>({id:g.id,first:new Set(g.first),second:new Set(g.second)}));
- let canonical=0,wordsOnly=0,tailClauses=0;const structurePatterns={},widthCounts={},eventComponentPatterns={},familyCounts={};
+ let canonical=0,wordsOnly=0,tailClauses=0;const structurePatterns={},widthCounts={},eventComponentPatterns={},familyCounts={},groundingDebt={borrowed:0,repaid:0,ungrounded:0};
  for(const size of SIZES){
   const fixtures=['00'.repeat(size),'ff'.repeat(size),...Array.from({length:size<=33?64:1},(_,i)=>Array.from({length:Math.ceil(size/32)},(_,j)=>sha(DOMAIN+':'+size+':'+i+':'+j)).join('').slice(0,size*2))];
   for(const [index,payload] of fixtures.entries()){
@@ -61,7 +62,8 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
    const [op,...tails]=e.value.slice(0,-1).toLowerCase().split('. ').map(s=>s.split(' '));
    assert.ok([2,3].includes(op.length));assert.ok(op.every(w=>allowed.has(w)));
    assert.ok(tails.every(ws=>ws.every(w=>allowed.has(w)&&scores.has(w)&&scores.get(w)>=floor&&syllables.has(w))));
-   const pattern=inspectBranching(path,[op,...tails],anchors,connectors,{mixed,markers});
+   const pattern=inspectBranching(path,[op,...tails],anchors,connectors,{mixed,markers,gate});
+   if(gate&&size<=33){const debt=inspectDebt(path,tails,anchors,gate);for(const k of Object.keys(debt))groundingDebt[k]+=debt[k];}
    for(const [i,ws] of tails.entries()){
     const scene=path[i+1]==='branching-scene-events',event=scene||path[i+1]==='branching-events';
     const clause=scene?inspectSceneEvent(ws,markers,anchors).event:ws;
@@ -81,11 +83,11 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
    }
   }
  }
- return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,groupHits,witnesses};
+ return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,groundingDebt,groupHits,witnesses};
 }
 function main(){
- const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio'].includes(variant));
- const mixed=variant!=='triple-components',scene=['scene-components','command-components','command-portfolio'].includes(variant),scenePalette=scene||variant==='scene-palette-control',command=['command-components','command-portfolio'].includes(variant);
+ const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio'].includes(variant));
+ const mixed=variant!=='triple-components',scene=['scene-components','command-components','command-portfolio','adaptive-portfolio'].includes(variant),scenePalette=scene||variant==='scene-palette-control',command=['command-components','command-portfolio','adaptive-portfolio'].includes(variant),adaptive=variant==='adaptive-portfolio';
  const raw=readFileSync(frozenPath),frozen=JSON.parse(raw),graph=frozen.resources.sentences[0].graph;assert.equal(compileGenome(frozen).id,BASE_ID);
  const lex=JSON.parse(readFileSync(lexPath)),pack=JSON.parse(readFileSync(anchorPath));validateLexicon(lex,graph);validateActionAnchors(pack,graph);assert.equal(pack.baseSha256,sha(raw));
  const evRaw=readFileSync(evidencePath),ev=JSON.parse(evRaw);assert.equal(sha(evRaw),EVIDENCE_SHA);
@@ -97,7 +99,7 @@ function main(){
  const a=d.arms.find(a=>a.mode===policy),allowed=new Set(a.allowed),strategy=d.strategy??'frequency';
  assert.ok(['frequency','structure-aware','conflict-portfolio'].includes(strategy));
  if(strategy!=='frequency')assert.equal(a.strategy,strategy);
- if(variant==='command-portfolio')assert.equal(strategy,'conflict-portfolio');
+ if(['command-portfolio','adaptive-portfolio'].includes(variant))assert.equal(strategy,'conflict-portfolio');
  if(strategy==='conflict-portfolio')assert.ok(a.portfolio&&allowed.size>=a.portfolio.baselineWords);
  assert.equal(allowed.size,a.allowed.length);assert.equal(allowed.size+Object.keys(a.rejected).length,d.inputWords);
  for(const [w,entry] of Object.entries(a.rejected)){assert.ok(!allowed.has(w));assert.ok(entry.with===null||allowed.has(entry.with));}
@@ -128,10 +130,10 @@ function main(){
      assert.equal(commands.length,1);
      return {commands:projectedMass(empty,commands,anchors,scores,syllables,cap,floor,{retainLanguages:true}),descriptions:projectedMass(empty,sceneGroups,anchors,scores,syllables,cap,floor,{retainLanguages:true})};
     }:null;
-    const next=buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed,sceneProjection,commandProjection});
+    const next=buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed,sceneProjection,commandProjection,adaptive});
     if(!next.resource){results.push({...base,status:'representation-refused',...next});continue;}
     const {resource,total,patterns,...receipt}=next;
-    const {genome,...q}=qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers);
+    const {genome,...q}=qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate);
     const primary=q.schedule.slice(0,2);
     writeFileSync(join(out,q.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
     results.push({...base,status:'qualified',...receipt,...q,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))});

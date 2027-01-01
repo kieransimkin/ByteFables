@@ -23,6 +23,8 @@ on:
       - 'tests/glimmerfable-described-commands.test.mjs'
       - 'experiments/mnemonic/glimmerfable-palette-readiness.mjs'
       - 'tests/glimmerfable-palette-readiness.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-branching-debt.mjs'
+      - 'tests/glimmerfable-branching-debt.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   push:
     branches: [main]
@@ -48,6 +50,8 @@ on:
       - 'tests/glimmerfable-described-commands.test.mjs'
       - 'experiments/mnemonic/glimmerfable-palette-readiness.mjs'
       - 'tests/glimmerfable-palette-readiness.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-branching-debt.mjs'
+      - 'tests/glimmerfable-branching-debt.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   workflow_dispatch:
 concurrency:
@@ -68,7 +72,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/glimmerfable-scene-fragments.test.mjs tests/glimmerfable-described-commands.test.mjs tests/glimmerfable-palette-readiness.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
+      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/glimmerfable-scene-fragments.test.mjs tests/glimmerfable-described-commands.test.mjs tests/glimmerfable-palette-readiness.test.mjs tests/glimmerfable-branching-debt.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
@@ -203,6 +207,12 @@ jobs:
             policy: exact
             palette: portfolio
           - variant: command-portfolio
+            policy: near-phone
+            palette: portfolio
+          - variant: adaptive-portfolio
+            policy: exact
+            palette: portfolio
+          - variant: adaptive-portfolio
             policy: near-phone
             palette: portfolio
     steps:
