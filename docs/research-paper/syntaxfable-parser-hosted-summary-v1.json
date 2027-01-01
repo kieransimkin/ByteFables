@@ -1,0 +1,102 @@
+{
+  "schema": "BFL-syntaxfable-parser-hosted-summary/1",
+  "workflowRun": 53073676863,
+  "artifactId": 18373728982,
+  "sourceCommit": "0ff66341b4fb2a87930a8745613036389729306a",
+  "artifactSha256": "f6ea6cedb1f466695f2074f55cdf8d2220c54e6daada0778accc7ec951638c00",
+  "reportSha256": "8a59738a8248e4b016d89be26ca61e1114c1dfbbca30867392237111bc8476c0",
+  "auditSha256": "c24e1a8f6d69a3491c1fbf8b6199c8143493bfe5892403ad72ee0fc6a088a874",
+  "environmentSha256": "bd9dbeac0fd568dad4394fd4fb93d0d03e0e64a1df15d2d5849b48b8d92082df",
+  "parserFeatureSha256": "dfc23f28f635c79ac8548952f4c91c2e00ce55d2dcc65e65af020b3af0d4c719",
+  "sources": 17,
+  "heldRows": 8551,
+  "foldArmChecks": 204,
+  "pairComparisons": 20244060,
+  "summary": {
+    "class-bigram": {
+      "concordant": 891138,
+      "discordant": 794540,
+      "tied": 1327,
+      "macroAuc": 0.5279564373174632,
+      "withinSourcePairWeightedAuc": 0.5286300277711091
+    },
+    "class-plus-skip": {
+      "concordant": 906799,
+      "discordant": 778943,
+      "tied": 1263,
+      "macroAuc": 0.5473540673349981,
+      "withinSourcePairWeightedAuc": 0.5378943749425757
+    },
+    "class-plus-trigram": {
+      "concordant": 890698,
+      "discordant": 795044,
+      "tied": 1263,
+      "macroAuc": 0.5394364131942906,
+      "withinSourcePairWeightedAuc": 0.5283502419969117
+    },
+    "class-structure": {
+      "concordant": 898182,
+      "discordant": 787560,
+      "tied": 1263,
+      "macroAuc": 0.5468770900926977,
+      "withinSourcePairWeightedAuc": 0.5327865062640597
+    },
+    "combined": {
+      "concordant": 914150,
+      "discordant": 772767,
+      "tied": 88,
+      "macroAuc": 0.5559163010608015,
+      "withinSourcePairWeightedAuc": 0.5419035509675431
+    },
+    "combined-parser": {
+      "concordant": 928070,
+      "discordant": 758873,
+      "tied": 62,
+      "macroAuc": 0.5759346439717741,
+      "withinSourcePairWeightedAuc": 0.5501471542763655
+    },
+    "combined-structure": {
+      "concordant": 915101,
+      "discordant": 771822,
+      "tied": 82,
+      "macroAuc": 0.5628749132386348,
+      "withinSourcePairWeightedAuc": 0.5424654935818211
+    },
+    "constant": {
+      "concordant": 0,
+      "discordant": 0,
+      "tied": 1687005,
+      "macroAuc": 0.5,
+      "withinSourcePairWeightedAuc": 0.5
+    },
+    "dependency-edges": {
+      "concordant": 866649,
+      "discordant": 817091,
+      "tied": 3265,
+      "macroAuc": 0.5265193223001795,
+      "withinSourcePairWeightedAuc": 0.5146881603788963
+    },
+    "lexical-bigram": {
+      "concordant": 906925,
+      "discordant": 779828,
+      "tied": 252,
+      "macroAuc": 0.5498961286322104,
+      "withinSourcePairWeightedAuc": 0.5376694200669233
+    },
+    "pos-dependency": {
+      "concordant": 919552,
+      "discordant": 764379,
+      "tied": 3074,
+      "macroAuc": 0.5687179579360655,
+      "withinSourcePairWeightedAuc": 0.545990675783415
+    },
+    "pos-sequence": {
+      "concordant": 924686,
+      "discordant": 758822,
+      "tied": 3497,
+      "macroAuc": 0.5710102566131212,
+      "withinSourcePairWeightedAuc": 0.5491593089528484
+    }
+  },
+  "limitations": "Hosted parser outputs independently checked for score arithmetic, not independent parser prediction reproduction. Reused exploratory source folds."
+}
