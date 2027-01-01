@@ -1,10 +1,11 @@
 // Add disjoint short opening resources to a frozen qualified tail grammar.
 import assert from 'node:assert/strict';
 import {compileCountedGrammar} from './counted-grammar.mjs';
-import {LARGE_RESOURCE_LIMITS} from './functional-genome.mjs';
+import {LARGE_RESOURCE_LIMITS,XL_RESOURCE_LIMITS} from './functional-genome.mjs';
 import {resourceSize} from './glimmerfable-syllable-budget.mjs';
 const token=w=>typeof w==='string'&&/^[a-z]{1,64}$/.test(w);
-export function extendShortOpenings(parent,plan,captionRows,cuePool){
+export function extendShortOpenings(parent,plan,captionRows,cuePool,{limits=LARGE_RESOURCE_LIMITS}={}){
+ assert.ok(limits===LARGE_RESOURCE_LIMITS||limits===XL_RESOURCE_LIMITS,'Unknown resource tier');
  assert.ok(captionRows instanceof Map&&cuePool instanceof Set);
  const original=parent.stories[0].states[0],oldIds=new Set(original.edges.map(e=>e.grammar)),used=new Set();
  assert.ok(original.edges.length&&original.edges.every(e=>e.to===original.edges[0].to));
@@ -48,6 +49,6 @@ export function extendShortOpenings(parent,plan,captionRows,cuePool){
  const sentences=[...parent.sentences,...newSentences],stories=parent.stories.map((s,i)=>i===0?{...s,states:s.states.map((st,j)=>j===0?{...st,edges:[...st.edges,...edges]}:st)}:s);
  const resource={sentences,stories},size=resourceSize(resource),receipt={size,addedGrammars:newSentences.length,openingTransitions:stories[0].states[0].edges.length};
  if(sentences.length>160||receipt.openingTransitions>16)return {resource:null,reason:'story-transition-or-resource-limit',...receipt};
- if(size.tokenOccurrences>LARGE_RESOURCE_LIMITS.tokenOccurrences||size.jsonChars>LARGE_RESOURCE_LIMITS.jsonChars)return {resource:null,reason:'resource-budget',...receipt};
+ if(size.tokenOccurrences>limits.tokenOccurrences||size.jsonChars>limits.jsonChars)return {resource:null,reason:'resource-budget',...receipt};
  return {resource,reason:null,...receipt};
 }

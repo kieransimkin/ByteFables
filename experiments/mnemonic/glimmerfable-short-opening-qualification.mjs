@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {compileGenome,LARGE_SCHEMA,SIZES} from './functional-genome.mjs';
+import {compileGenome,LARGE_SCHEMA,XL_SCHEMA,SIZES} from './functional-genome.mjs';
 import {makeSeed} from './functional-seeds.mjs';
 import {makeFixedSeed} from './functional-founders.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
@@ -17,7 +17,7 @@ import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
 import {captionRowsFor,planOpenings,requirements} from './glimmerfable-short-opening-census.mjs';
 import {compactCaptions} from './glimmerfable-compact-short-captions.mjs';
 import {resourceSize} from './glimmerfable-syllable-budget.mjs';
-import {LARGE_RESOURCE_LIMITS} from './functional-genome.mjs';
+import {LARGE_RESOURCE_LIMITS,XL_RESOURCE_LIMITS} from './functional-genome.mjs';
 import {extendShortOpenings} from './glimmerfable-short-opening-materialization.mjs';
 import {optimalCounts} from './glimmerfable-optimal-grounding-gates.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
@@ -30,9 +30,9 @@ const IDS={
  'four-of-ten':{'6:250':'9663142c96d101012bd46a365aec12d47880159b65533ac8948d142b72ee611f','5:253':'283de75be1bf61a0098de989c154bced037e3d61d852f96fd034fc96e1b2e3cb'},
  'one-per-two':{'6:250':'14bc52572bd938f97af81ffdef1d0d608df35029039bd90c101d231d757597d0','5:253':'b6d9ef6e1a8e53d68081e431fb9c39b74446608bb13302bcaee8f794008c5b27'}
 };
-function qualify(resource,total,mode,anchors,scores,syllables,cap,floor,plan,captionRows){
+function qualify(resource,total,mode,anchors,scores,syllables,cap,floor,plan,captionRows,schema=LARGE_SCHEMA){
  const schedule=minimumSchedule(w=>total[w]??0n,16);
- const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:resource},checkBytes:2,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+ const genome=makeFixedSeed({source:{...makeSeed(),schema,resources:resource},checkBytes:2,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
  const c=compileGenome(genome),cert=verifyConstruction(genome),proof=proveSegmentation(wordMachine(resource));
  assert.equal(cert.status,'construction-verified');assert.equal(cert.checksumBits,16);
  assert.deepEqual(cert.sizes.map(s=>s.maxWords),schedule);assert.equal(proof.status,'unambiguous');
@@ -56,7 +56,8 @@ function qualify(resource,total,mode,anchors,scores,syllables,cap,floor,plan,cap
  }
  return {genome,id:c.id,certificate:cert,proof,schedule,witnesses,forms,canonical,wordsOnly};
 }
-const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,censusPath,shortPath,parentDir,out,variant='whole-root']=process.argv.slice(2);assert.ok(out&&['whole-root','compact-rectangle'].includes(variant));
+const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,censusPath,shortPath,parentDir,out,variant='whole-root',tier='large']=process.argv.slice(2);assert.ok(out&&['whole-root','compact-rectangle'].includes(variant)&&['large','xl'].includes(tier));
+const schema=tier==='xl'?XL_SCHEMA:LARGE_SCHEMA,limits=tier==='xl'?XL_RESOURCE_LIMITS:LARGE_RESOURCE_LIMITS;
 const raw=readFileSync(frozenPath),frozen=JSON.parse(raw),graph=frozen.resources.sentences[0].graph;assert.equal(compileGenome(frozen).id,BASE_ID);
 const lex=JSON.parse(readFileSync(lexPath)),pack=JSON.parse(readFileSync(anchorPath));validateLexicon(lex,graph);validateActionAnchors(pack,graph);assert.equal(pack.baseSha256,sha(raw));
 const evRaw=readFileSync(evidencePath),ev=JSON.parse(evRaw);assert.equal(sha(evRaw),EVIDENCE_SHA);
@@ -84,13 +85,13 @@ for(const [mode,ids] of Object.entries(IDS))for(const [key,parentId] of Object.e
  for(const k of Object.keys(replanned))assert.deepEqual(plan[k],replanned[k]);
  if(!plan.feasible){results.push({mode,cap,floor,parentId,status:'capacity-infeasible',requiredCues:plan.requiredCues,requiredCaptions:plan.requiredCaptions,maxCues:plan.maxCues,maxCaptions:plan.maxCaptions});continue;}
  if(variant==='compact-rectangle'){
-  const budget=Math.max(0,LARGE_RESOURCE_LIMITS.tokenOccurrences-resourceSize(parent.resources).tokenOccurrences-plan.cues.length);
+  const budget=Math.max(0,limits.tokenOccurrences-resourceSize(parent.resources).tokenOccurrences-plan.cues.length);
   const compact=compactCaptions({captionRows,used,cues:plan.cues,required:req.captions,scores,budget});
   if(!compact.feasible){results.push({mode,cap,floor,parentId,status:'representation-refused',captionBudget:budget,...compact});continue;}
   captionRows=compact.rows;
   plan={...plan,captions:compact.captions,captionCapacity:String(compact.capacity),capacity22:String(BigInt(row.capacity22)+compact.capacity*req.tail),rectangleTokens:compact.tokens};
  }
- const {resource,...receipt}=extendShortOpenings(parent.resources,plan,captionRows,cuePool);
+ const {resource,...receipt}=extendShortOpenings(parent.resources,plan,captionRows,cuePool,{limits});
  if(!resource){results.push({mode,cap,floor,parentId,status:'representation-refused',...receipt});continue;}
  const total=counts(resource,512),before=counts(parent.resources,512),continuation=optimalCounts([1n,0n],...old.mass.map(BigInt),mode,513);
  for(let w=0;w<=512;w++){
@@ -99,13 +100,13 @@ for(const [mode,ids] of Object.entries(IDS))for(const [key,parentId] of Object.e
  }
  assert.equal(String(total[21]),plan.capacity21);assert.equal(String(total[22]),plan.capacity22);
  try{
-  const {genome,...q}=qualify(resource,total,mode,anchors,scores,syllables,cap,floor,plan,captionRows);
+  const {genome,...q}=qualify(resource,total,mode,anchors,scores,syllables,cap,floor,plan,captionRows,schema);
   assert.ok(q.schedule[0]<=21&&q.schedule[1]<=22);
   writeFileSync(join(out,q.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
   results.push({mode,cap,floor,parentId,status:'qualified',rectangleTokens:plan.rectangleTokens??null,cueCapacity:plan.cueCapacity,captionCapacity:plan.captionCapacity,...receipt,...q});
  }catch(e){results.push({mode,cap,floor,parentId,status:'rejected',...receipt,error:String(e.stack??e).slice(0,2500)});}
 }
-const report={schema:DOMAIN,variant,manifestSha256:sha(mRaw),censusSha256:sha(cRaw),shortReportSha256:sha(sRaw),parentReportSha256:sha(pRaw),results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false};
+const report={schema:DOMAIN,variant,tier,genomeSchema:schema,limits,manifestSha256:sha(mRaw),censusSha256:sha(cRaw),shortReportSha256:sha(sRaw),parentReportSha256:sha(pRaw),results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>r)},null,2));
 assert.ok(results.every(r=>r.status!=='rejected'),'Inspect rejected short-opening arms');

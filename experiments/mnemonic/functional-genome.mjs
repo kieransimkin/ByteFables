@@ -9,6 +9,9 @@ const ID=/^[a-z][a-z0-9-]{0,63}$/;
 export const SIZES=Object.freeze([32,33,256,264]);
 export const EXPANDED_SCHEMA='BFL/0-expanded';
 export const LARGE_SCHEMA='BFL/0-large';
+// New immutable resource tier; legacy schemas and limits remain unchanged.
+export const XL_SCHEMA='BFL/0-xl';
+export const XL_RESOURCE_LIMITS=Object.freeze({jsonChars:64000000,tokenOccurrences:4000000});
 export const LARGE_RESOURCE_LIMITS=Object.freeze({jsonChars:32000000,tokenOccurrences:2000000});
 export const EXPANDED_RESOURCE_LIMITS=Object.freeze({jsonChars:8000000,tokenOccurrences:500000});
 export const canonicalSentence=s=>typeof s==='string'&&/^[A-Z][a-z]*(?: [a-z]+)*\.(?: [A-Z][a-z]*(?: [a-z]+)*\.)*$/.test(s)&&!s.endsWith('\n');
@@ -17,8 +20,8 @@ function fields(x,keys){
  if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).length!==keys.length||keys.some(k=>!Object.hasOwn(x,k)))fault('schema','Expected '+keys.join(','));
 }
 function resources(spec,resourceLimits=null){
- const sentenceLimit=resourceLimits===LARGE_RESOURCE_LIMITS?160:16;
- const stateLimit=resourceLimits===LARGE_RESOURCE_LIMITS?160:16;
+ const sentenceLimit=(resourceLimits===LARGE_RESOURCE_LIMITS||resourceLimits===XL_RESOURCE_LIMITS)?160:16;
+ const stateLimit=(resourceLimits===LARGE_RESOURCE_LIMITS||resourceLimits===XL_RESOURCE_LIMITS)?160:16;
  let tokenOccurrences=0;
  fields(spec,['sentences','stories']);
  if(!Array.isArray(spec.sentences)||!Array.isArray(spec.stories)||spec.sentences.length>sentenceLimit||spec.stories.length>16)fault('schema','Resource count exceeded');
@@ -101,11 +104,11 @@ function exactPlan(pack,words,spend){
 }
 export function compileGenome(input,limits={}){
  const json=canonicalJSON(input);
- const resourceLimits=input?.schema===LARGE_SCHEMA?LARGE_RESOURCE_LIMITS:input?.schema===EXPANDED_SCHEMA?EXPANDED_RESOURCE_LIMITS:null;
- if(json.length>(resourceLimits?.jsonChars??1000000))fault('resource',input?.schema===LARGE_SCHEMA?'Large genome exceeds 32 MB':resourceLimits?'Expanded genome exceeds 8 MB':'Genome exceeds 1 MB');
+ const resourceLimits=input?.schema===XL_SCHEMA?XL_RESOURCE_LIMITS:input?.schema===LARGE_SCHEMA?LARGE_RESOURCE_LIMITS:input?.schema===EXPANDED_SCHEMA?EXPANDED_RESOURCE_LIMITS:null;
+ if(json.length>(resourceLimits?.jsonChars??1000000))fault('resource',input?.schema===XL_SCHEMA?'XL genome exceeds 64 MB':input?.schema===LARGE_SCHEMA?'Large genome exceeds 32 MB':resourceLimits?'Expanded genome exceeds 8 MB':'Genome exceeds 1 MB');
  const genome=JSON.parse(json);
  fields(genome,['schema','resources','program']);
- if(!['BFL/0',EXPANDED_SCHEMA,LARGE_SCHEMA].includes(genome.schema))fault('schema','Unknown genome version');
+ if(!['BFL/0',EXPANDED_SCHEMA,LARGE_SCHEMA,XL_SCHEMA].includes(genome.schema))fault('schema','Unknown genome version');
  const id=hash(json),stories=resources(genome.resources,resourceLimits),cache=new Map();
  const host={id,sha256:x=>createHash('sha256').update(Buffer.from(x,'hex')).digest('hex'),story(name,[storyId,limit,arg],spend){
   const pack=stories.get(storyId);if(!pack)fault('domain','Unknown story resource');
