@@ -21,6 +21,7 @@ import {requiredAnchors} from './glimmerfable-adaptive-grounding.mjs';
 import {frequencyScores,tailQuality,EVIDENCE_SHA} from './glimmerfable-frequency-floor.mjs';
 import {syllableScores,syllableQuality,resourceSize} from './glimmerfable-syllable-budget.mjs';
 import {combinedFrontier,combinedProject} from './glimmerfable-combined-tail-projection.mjs';
+import {shareTailFragments} from './glimmerfable-shared-tail-fragments.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
 import {createStatefulWordLayout} from './stateful-word-layout.mjs';
 import {DOMAIN as FIXTURE_DOMAIN} from './glimmerfable-local-scene-density.mjs';
@@ -72,11 +73,25 @@ export function qualifyArm(parent,arm,full,expanded,anchors,scores,syllables,bit
   if(projection.some(p=>p.reason)){
    attempts.push({cap:row.cap,status:'resource-infeasible',projection});continue;
   }
-  const resource=resourceFor(parent,graphs,mode),size=resourceSize(resource),[A,F,H,M]=row.selected.mass.map(BigInt);
-  const exact=optimalCounts(opening,A,F,H,M,mode);
+  let resource=resourceFor(parent,graphs,mode),size=resourceSize(resource);
+  const [A,F,H,M]=row.selected.mass.map(BigInt),exact=optimalCounts(opening,A,F,H,M,mode);
   assert.deepEqual(counts(resource,512),exact);
-  if(size.tokenOccurrences>LARGE_RESOURCE_LIMITS.tokenOccurrences||size.jsonChars>LARGE_RESOURCE_LIMITS.jsonChars){
-   attempts.push({cap:row.cap,status:'resource-infeasible',size,projection});continue;
+  const oversized=s=>s.tokenOccurrences>LARGE_RESOURCE_LIMITS.tokenOccurrences||s.jsonChars>LARGE_RESOURCE_LIMITS.jsonChars;
+  let sharing=null;
+  // Preserve already representable candidate identities. Factor only the
+  // otherwise rejected projection, without changing the selected language.
+  if(oversized(size)){
+   const shared=shareTailFragments(resource),{resource:factored,...receipt}=shared;
+   sharing=receipt;
+   if(factored){
+    const factoredSize=resourceSize(factored);
+    assert.deepEqual(counts(factored,512),exact);
+    sharing={...receipt,originalSize:size,factoredSize};
+    if(!oversized(factoredSize)){resource=factored;size=factoredSize;}
+   }
+  }
+  if(oversized(size)){
+   attempts.push({cap:row.cap,status:'resource-infeasible',size,projection,sharing});continue;
   }
   let genome;
   try{
@@ -84,9 +99,9 @@ export function qualifyArm(parent,arm,full,expanded,anchors,scores,syllables,bit
    compileGenome(genome);
   }catch(error){
    if(!/Expanded grammar token occurrence budget exceeded|Large genome exceeds 32 MB/.test(String(error.message)))throw error;
-   attempts.push({cap:row.cap,status:'resource-infeasible',size,projection,reason:String(error.message)});continue;
+   attempts.push({cap:row.cap,status:'resource-infeasible',size,projection,sharing,reason:String(error.message)});continue;
   }
-  attempts.push({cap:row.cap,status:'selected',size,projection});
+  attempts.push({cap:row.cap,status:'selected',size,projection,sharing});
   chosen={row,resource,genome,attempts};break;
  }
  if(!chosen)throw Error('No representable expanded syllable candidate: '+JSON.stringify(attempts));
