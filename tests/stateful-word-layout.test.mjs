@@ -55,3 +55,27 @@ test('certified exact-length genome: real canonical roundtrip without punctuatio
  assert.equal(adapter.inspect(canonical).status,'invalid');
  assert.equal(adapter.inspect('unknown').status,'invalid');
 });
+
+test('singleton opening is rendered without a spurious space and checked before checksum',()=>{
+ const single=row(1),m=[{accept:false,edges:[{row:single,to:1}]},{accept:false,edges:[{row:any2,to:2}]},{accept:true,edges:[]}];
+ assert.deepEqual(resolveStateful(['cue','one','two'],m,t=>some(t)),{status:'unique-payload',parseCount:1,validParses:1,distinctPayloads:1,payload:'Cue. One two.'});
+ const ambiguous=[{accept:true,edges:[{row:single,to:0},{row:any2,to:0}]}];
+ let calls=0;
+ assert.equal(resolveStateful(['one','two'],ambiguous,()=>{calls++;return some('x');},{maxParses:1}).status,'budget');
+ assert.equal(calls,0);
+ assert.equal(resolveStateful(['one','two'],ambiguous,t=>some(t)).status,'payload-ambiguous');
+});
+test('certified singleton opening roundtrips canonical and punctuation-free fixtures',()=>{
+ const tokens=Array.from({length:512},(_,i)=>'w'+String.fromCharCode(97+Math.floor(i/26))+String.fromCharCode(97+i%26));
+ const cue={start:'r',nodes:{r:{accept:false,edges:[{words:['cue'],to:'e'}]},e:{accept:true,edges:[]}}};
+ const pair={start:'r',nodes:{r:{accept:false,edges:[{words:tokens,to:'m'}]},m:{accept:false,edges:[{words:tokens,to:'e'}]},e:{accept:true,edges:[]}}};
+ const resources={sentences:[{id:'cue',graph:cue},{id:'pair',graph:pair}],stories:[{id:'story',states:[{accept:false,edges:[{grammar:'cue',to:1,maxWords:1}]},{accept:true,edges:[{grammar:'pair',to:1,maxWords:2}]}]}]};
+ const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources},checkBytes:2,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+ const c=compileGenome(genome),adapter=createStatefulWordLayout(genome);
+ for(const n of [32,33])for(const payload of ['00'.repeat(n),'ff'.repeat(n)]){
+  const text=c.run('encode',[payload]).value.value;
+  assert.ok(text.startsWith('Cue. '));
+  assert.deepEqual(c.run('decode',[text]).value,some(payload));
+  assert.deepEqual(adapter.decode(text.replaceAll('.','')),some(payload));
+ }
+});
