@@ -18,14 +18,15 @@ class ReviewPilotTests(unittest.TestCase):
             text=f'Public synthetic story {i}.'
             self.groups[m.sha(text.encode())]=dict(text=text,slots=[
                 dict(genomeId=f'g{i//8}',bytes=32+(i%8)//4,index=i%4)])
-        self.approval=dict(schema='BFL-codec-review-approval/1',panelSha256='a'*64,
-            rubricSha256=m.sha(m.canonical(self.rubric)),ownerApproved=True,
+        self.approval=dict(schema='BFL-codec-review-approval/2',panelSha256='a'*64,
+            rubricSha256=m.sha(m.canonical(self.rubric)),scoreReportSha256='b'*64,
+            analysisPlanSha256='c'*64,ownerApproved=True,
             consentProcessApproved=True,governanceApproved=True,
             screeningPolicy='include-all-or-stop',approvalReference='fabricated fixture only')
         self.key=b'k'*32
 
     def packet(self):
-        return m.make_packet(self.groups,self.key,'a'*64,self.rubric,self.approval)
+        return m.make_packet(self.groups,self.key,'a'*64,self.rubric,self.approval,'b'*64,'c'*64)
 
     def test_masking_and_separate_order(self):
         p,manifest=self.packet()
@@ -34,7 +35,7 @@ class ReviewPilotTests(unittest.TestCase):
         self.assertTrue(all(set(x)=={'itemId','text','ratings'} for x in p['items']))
         self.assertTrue(all(all(v is None for v in x['ratings'].values()) for x in p['items']))
         self.assertEqual((p,manifest),self.packet())
-        other,_=m.make_packet(self.groups,b'z'*32,'a'*64,self.rubric,self.approval)
+        other,_=m.make_packet(self.groups,b'z'*32,'a'*64,self.rubric,self.approval,'b'*64,'c'*64)
         self.assertTrue({x['itemId'] for x in p['items']}.isdisjoint(x['itemId'] for x in other['items']))
         self.assertNotEqual([x['text'] for x in p['items']],[x['text'] for x in other['items']])
 
@@ -42,9 +43,20 @@ class ReviewPilotTests(unittest.TestCase):
         for key in ('ownerApproved','consentProcessApproved','governanceApproved'):
             broken={**self.approval,key:False}
             with self.assertRaises(ValueError):
-                m.make_packet(self.groups,self.key,'a'*64,self.rubric,broken)
+                m.make_packet(self.groups,self.key,'a'*64,self.rubric,broken,'b'*64,'c'*64)
         with self.assertRaises(ValueError):
-            m.make_packet(self.groups,b'short','a'*64,self.rubric,self.approval)
+            m.make_packet(self.groups,b'short','a'*64,self.rubric,self.approval,'b'*64,'c'*64)
+
+    def test_approval_scope_rejects_changed_plan_scores_and_legacy_schema(self):
+        for key,value in [('analysisPlanSha256','d'*64),('scoreReportSha256','d'*64),
+                          ('schema','BFL-codec-review-approval/1')]:
+            broken={**self.approval,key:value}
+            with self.assertRaisesRegex(ValueError,'Approval scope'):
+                m.make_packet(self.groups,self.key,'a'*64,self.rubric,broken,'b'*64,'c'*64)
+        packet,manifest=self.packet()
+        self.assertEqual(manifest['analysisPlanSha256'],'c'*64)
+        self.assertEqual(manifest['scoreReportSha256'],'b'*64)
+        self.assertNotIn('analysisPlanSha256',packet)
 
     def test_missing_uncertain_and_duplicate_slots(self):
         # One text now occupies two original slots; it is rated only once.
