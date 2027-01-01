@@ -62,3 +62,9 @@ def pinned_cmu():
     digest=sha256(raw).hexdigest()
     assert digest=="81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
     return cmudict.dict(), {"package":"cmudict","version":"1.1.3","dictionaryTextSha256":digest}
+
+def alias_priority(words, priority, protected):
+    """Strictly precede ordinary words while retaining deterministic ranking."""
+    priority=priority or {}
+    scale=2*max((abs(v) for v in priority.values()),default=0)+1
+    return {w:priority.get(w,0)+(scale if w in protected else 0) for w in words}
