@@ -4,7 +4,7 @@ import { makeSeed } from './functional-seeds.mjs';
 import { weightedDistinctCapacity } from './weighted-permutation.mjs';
 import { weightedSubsetCapacity } from './weighted-subset.mjs';
 import { fieldOrder } from './themed-order.mjs';
-import { compileGenome, SIZES, EXPANDED_SCHEMA ,LARGE_SCHEMA} from './functional-genome.mjs';
+import { compileGenome, SIZES, EXPANDED_SCHEMA ,LARGE_SCHEMA,XL_SCHEMA} from './functional-genome.mjs';
 import { denseAbsurdGraph } from './dense-absurd.mjs';
 import { denseDiligentGraph } from './dense-diligent.mjs';
 import { reviewedAbsurdGraph,reviewedDiligentGraph } from './reviewed-source.mjs';
@@ -32,7 +32,7 @@ function inverseOdd(a,m){
 // families as the original founders. Prior default ASTs remain identical.
 function sourceBase(base,source){
  if(source===null)return base;
- if(!source||!['BFL/0',EXPANDED_SCHEMA,LARGE_SCHEMA].includes(source.schema)||!Array.isArray(source.resources?.sentences)||!Array.isArray(source.resources?.stories))throw Error('Invalid source resources');
+ if(!source||!['BFL/0',EXPANDED_SCHEMA,LARGE_SCHEMA,XL_SCHEMA].includes(source.schema)||!Array.isArray(source.resources?.sentences)||!Array.isArray(source.resources?.stories))throw Error('Invalid source resources');
  return {...base,schema:source.schema,resources:JSON.parse(JSON.stringify(source.resources))};
 }
 function validateSchedule(xs){
