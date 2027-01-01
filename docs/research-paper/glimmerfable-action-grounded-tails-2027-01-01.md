@@ -1,0 +1,25 @@
+# Activity-grounded tails — 1 January 2027
+
+## Parent evidence
+
+Merged [#339](https://github.com/kieransimkin/ByteFables/pull/339), main 50f5a3b488e9e3f0d3a6d5d9ace70d4f7b6a9cf4. All four jobs in [main finite-action qualification](https://github.com/kieransimkin/ByteFables/actions/runs/53139087582) passed. Inspected 8-bit job 164552504599: broad both-tense period 4 reached 22/23 words; all eight settings and ten documented roles appeared at both primary sizes. All 64 32-byte openings were finite two-word actions (34 past, 30 present); 413/640 tail clauses contained noun anchors, with 192 required. Period 3 required 256/640 anchors and observed 445/640 at 23 words. Earlier nominal-label period 3 reached 22 words, with 464/640 observed anchors. Broad past-only period 2 observed nine roles at 32 bytes; observed coverage is not a universal guarantee. Other job logs and artifact bytes were not independently inspected. No grammatical, human memorability or punctuation-free recovery qualification follows.
+
+## Activity anchors
+
+Keep the exact both-tense finite opening language, frozen short tail and period 3/4 schedules. Compare nested global anchor sets: noun-only (parent control); authored (add scene activity surface tokens present in the frozen vocabulary); synset (also add tokens whose first WordNet verb synset matches that of an authored activity); troponym (also add tokens whose first verb synset has a direct hypernym among those roots). Resolve morphology through WordNet lookup; never invent a token outside the frozen grammar. Archive admitted tokens, method, primary synset, matching root and unresolved authored roots by scene. Validate nesting, vocabulary and source hashes. Report noun versus action-only grounding separately. No new content fetched at decode time.
+
+WordNet documents verb hierarchies and context-specific synonymy [152]. First-listed senses are a heuristic, not contextual disambiguation. Even an appropriate activity sense need not evoke the opening scene. Authored words without resolved senses remain visible. No sense-qualified grammar, canon or universal semantic improvement is asserted. A larger anchor set relaxes the lexical predicate while allowing more frequent mandatory anchors; these are different axes.
+
+## Capacity and target
+
+Intersect the frozen short clause language with the inherited hit-flag automaton. Independently count accepted paths by subtracting paths avoiding the anchor set. Use the same periodic weighted recurrence and equal scene opening masses; capacity cannot decrease relative to the noun-only comparator at the same period.
+
+At broad period 3, using measured source radices (50,935,274 pairs, 513,866,552 triples), broad noun radices (25,052,117 pairs, 249,553,964 triples) and opening counts 2,304 pairs and 1,048,576 triples, the 22-word capacity has floor log2 263. Holding anchored triples and all other radices fixed, integer binary search gives a minimum anchored pair count of 29,286,925 to meet 2^264 (16.90% increase). At 29,286,924 it is insufficient. This is an exact conditional threshold, not a measured lexical expansion. The target is 22 words with one required anchor every three clauses rather than every four, with no change to the eight-bit checksum.
+
+## Qualification
+
+Four anchor policies × two noun policies × two periods × four checksum widths = 64 candidates. Match public synthetic fixtures; verify exact counts, construction certificate, canonical recovery, scene-language mass, observed cast/setting counts, opening form/tense, and actual noun and action-only hits. Regression tests check nested sets, rejection of out-of-vocabulary or nonnested entries, noun-only equality, count monotonicity, and negative phase checks. The workflow installs NLTK 3.9.2 and verifies the pinned WordNet ZIP digest before deriving evidence. New hosted qualification and rendering pending. No production selection, frozen identity, default or compiler ceiling change.
+
+## Dated source register
+
+2027-01-01. Internal: #339 main and 8-bit job above, #338 nominal results, frozen Compact23 run 51981473040, noun lexical evidence run 53127815784, authored finite-action pack, inherited anchored graph and periodic counting implementation. External query: “site:wordnet.princeton.edu WordNet verbs troponyms hierarchy manner verb”. Princeton University, About WordNet (2010), https://wordnet.princeton.edu/ (official project overview, [152]); glossary https://wordnet.princeton.edu/documentation/wngloss7wn (definition and context dependence of synsets and troponyms); citing guidance https://wordnet.princeton.edu/citing-wordnet (recommended online citation). Also surfaced official FAQ, lexnames and command-line manual excerpts and a duplicate overview; command-line manual describes sense ordering and morphology, other results were background only. These references support lexical relations and their limitations, not an inference of contextual coherence or this capacity calculation. No systematic prior-art or novelty claim.
