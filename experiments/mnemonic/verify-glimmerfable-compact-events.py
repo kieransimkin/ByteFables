@@ -212,7 +212,7 @@ def audit(directory):
             for focus in range(5):
                 edges=[edge(k+'-named-'+str(j),state_id(phase,i,j+1),7) for j in range(4)]
                 if focus:edges.append(edge(k+'-implicit-'+str(focus-1),state_id(phase,i,focus),7))
-                edges.extend([edge(k+'-resolution' if phase else k+'-progress',112 if phase else 71+i,3 if phase else 8),edge(k+'-interaction',state_id(phase,i,0),7)])
+                edges.extend([edge(k+'-resolution' if phase else k+'-progress',113 if phase else 81+i,2 if phase else 7),edge(k+'-interaction',state_id(phase,i,0),7)])
                 if not phase:edges.append(edge(k+'-alt-progress',114+i,7))
                 states[state_id(phase,i,focus)]['edges']=edges
         states[81+i]['edges']=[edge(k+'-acquire',89+i,6)]
