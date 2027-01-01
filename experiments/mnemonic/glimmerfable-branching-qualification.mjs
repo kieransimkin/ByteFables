@@ -14,11 +14,12 @@ import {pairGraph} from './glimmerfable-parity-delimited-tails.mjs';
 import {validateLexicon,tokenSet} from './glimmerfable-grounded-density.mjs';
 import {validateActionAnchors,expandAnchors} from './glimmerfable-action-grounded-tails.mjs';
 import {frequencyScores,EVIDENCE_SHA} from './glimmerfable-frequency-floor.mjs';
-import {syllableScores} from './glimmerfable-syllable-budget.mjs';
+import {syllableScores,resourceSize} from './glimmerfable-syllable-budget.mjs';
 import {BASE_ID,minimumSchedule} from './checksum-width-ablation.mjs';
 import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
 import {buildBranching,inspectBranching,splitEventComponents,TARGET_WORDS} from './glimmerfable-branching-fragments.mjs';
 import {namedSubjectSyllables,auditComponent} from './glimmerfable-named-subjects.mjs';
+import {restorePrefixDisjointPairs} from './glimmerfable-prefix-disjoint-pairs.mjs';
 import {gapReceipt} from './glimmerfable-capacity-gap.mjs';
 import {vocabularyBound} from './glimmerfable-described-commands.mjs';
 import {diverseLanguage,auditDiversePath,schedulePreserved} from './glimmerfable-diverse-language.mjs';
@@ -71,7 +72,7 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
    const pattern=inspectBranching(path,[op,...tails],anchors,connectors,{mixed,markers,gate});
    if(gate&&size<=33){const debt=inspectDebt(path,tails,anchors,gate);for(const k of Object.keys(debt))groundingDebt[k]+=debt[k];}
    for(const [i,ws] of tails.entries()){
-    const scene=path[i+1]==='branching-scene-events',actor=path[i+1]==='branching-described-actor-events',event=scene||path[i+1]==='branching-events';
+    const scene=path[i+1]==='branching-scene-events',actor=path[i+1]==='branching-described-actor-events'&&ws.length===3,event=scene||path[i+1]==='branching-events';
     const clause=scene?inspectSceneEvent(ws,markers,anchors).event:ws;
     if(scene){auditComponent(ws.slice(0,1),false,scores,syllables,floor,namedSubjects);assert.ok(auditComponent(ws.slice(1,3),false,scores,syllables,floor,namedSubjects)<=cap);}
     if(event)for(const w of clause.filter(w=>connectors.includes(w)))auditComponent([w],false,scores,syllables,floor,namedSubjects);
@@ -86,7 +87,7 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
    if(size<=33){
     const result=layout.inspect(e.value.replaceAll('.',''));assert.equal(result.status,'unique-payload');assert.equal(result.parseCount,1);assert.equal(result.payload,payload);wordsOnly++;
     const histogram=structurePatterns[size]??={};histogram[pattern]=(histogram[pattern]??0)+1;
-    const present=new Set(path.slice(1).map(id=>structuralFamily(id,1))),familyKey=FAMILIES.filter(f=>present.has(f)).join('+')||'opening-only';
+    const present=new Set(path.slice(1).map((id,i)=>structuralFamily(id,1,tails[i].length))),familyKey=FAMILIES.filter(f=>present.has(f)).join('+')||'opening-only';
     const families=emittedFamilyPatterns[size]??={};families[familyKey]=(families[familyKey]??0)+1;
     const fragmentCounts=emittedFragmentCounts[size]??={};fragmentCounts[tails.length]=(fragmentCounts[tails.length]??0)+1;
     for(const ws of [op,...tails])widthCounts[ws.length]=(widthCounts[ws.length]??0)+1;
@@ -171,6 +172,37 @@ function main(){
     writeFileSync(join(out,q.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
     const record={...base,status:'qualified',...receipt,...q,structuralMass,openingUniverse,capacityGap,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))};
     results.push(record);
+    // Matched language superset: keep the same gate and all original
+    // event choices; restore prefix-disjoint grounded pairs in the actor
+    // resource. The separate diversity product remains on the control.
+    if(actorEvents){
+     try{
+      const actor=resource.sentences.find(s=>s.id==='branching-described-actor-events');
+      assert.ok(actor);
+      const global=built.resource.sentences.filter(s=>built.membership.global.includes(s.id)).map(s=>s.graph);
+      const {graph:restored,...construction}=restorePrefixDisjointPairs(actor.graph,global);
+      record.prefixRestoration={...construction,status:'representation-refused'};
+      if(restored){
+       const expanded={...resource,sentences:resource.sentences.map(s=>s.id===actor.id?{...s,graph:restored}:s)};
+       const size=resourceSize(expanded);
+       if(size.tokenOccurrences>XL_RESOURCE_LIMITS.tokenOccurrences||size.jsonChars>XL_RESOURCE_LIMITS.jsonChars){
+        record.prefixRestoration={...construction,status:'representation-refused',reason:'expanded-story-resource-budget',size};
+       }else{
+        const expandedTotal=counts(expanded,512),schedule=minimumSchedule(w=>expandedTotal[w]??0n,16);
+        assert.ok(expandedTotal.every((n,w)=>n>=total[w]));
+        assert.ok(schedule.every((w,i)=>w<=q.schedule[i]));
+        const widths=[21,22,...schedule.slice(0,2).filter(w=>w<=64)];
+        record.prefixRestoration={...construction,status:'capacity-expanded',size,schedule,capacities:[...new Set(widths)].map(w=>({words:w,original:String(total[w]),expanded:String(expandedTotal[w])}))};
+        // Transition IDs and grounding obligations are unchanged.
+        const {genome:expandedGenome,...eq}=qualify(expanded,expandedTotal,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate,universe,namedSubjects);
+        assert.notEqual(eq.id,q.id);
+        assert.deepEqual(eq.schedule,schedule);
+        writeFileSync(join(out,eq.id+'.genome.json'),JSON.stringify(expandedGenome)+'\n',{flag:'wx'});
+        record.prefixRestoration={...record.prefixRestoration,status:'qualified',...eq,structuralMass:structuralReceipt(expanded,expandedTotal,widths),openingUniverse:universeOpeningReceipt(expanded,expandedTotal,widths,universe),capacityGap:gapReceipt(expanded,expandedTotal,u.F)};
+       }
+      }
+     }catch(e){record.prefixRestoration={...record.prefixRestoration,status:'rejected',error:String(e.stack??e).slice(0,3000)};}
+    }
     // Only the strongest adaptive comparator gets the diversity frontier.
     // Keep the original result and only qualify a new candidate if every
     // existing payload size can retain its exact word count.
@@ -201,7 +233,7 @@ function main(){
  }
  const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,strategy,variant,targetWords:TARGET_WORDS,namedSubjectPolicy:'screened-character-root-only-v1',namedSubjectSyllables:Object.fromEntries(namedSubjects),universeSources,aliasPolicy:d.aliasPolicy??null,aliasPronunciationEvidence:d.aliasPronunciationEvidence??null,aliasEvidence:a.aliasEvidence??null,paletteBounds,portfolio:a.portfolio??null,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Deterministic mixed-width rank space; 21/22 is a target, not a guaranteed schedule. All tokens are screened; lexical evidence and contextual review remain incomplete. Width patterns are theoretical accepted patterns and sampled emitted patterns, not proof every pattern appears in the checksum-constrained image.'};
  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
- console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>{if(!r.diversity)return r;const {certificate:dc,witnesses:dw,...diversity}=r.diversity;return {...r,diversity};})},null,2));
- assert.ok(results.every(r=>r.status!=='rejected'&&r.diversity?.status!=='rejected'),'Inspect rejected whole-story arms');
+ console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>{for(const k of ['diversity','prefixRestoration'])if(r[k]){const {certificate:dc,witnesses:dw,...summary}=r[k];r[k]=summary;}return r;})},null,2));
+ assert.ok(results.every(r=>r.status!=='rejected'&&r.diversity?.status!=='rejected'&&r.prefixRestoration?.status!=='rejected'),'Inspect rejected whole-story arms');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main();

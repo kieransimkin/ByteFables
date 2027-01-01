@@ -3,8 +3,9 @@
 import assert from 'node:assert/strict';
 import {compileCountedGrammar} from './counted-grammar.mjs';
 export const FAMILIES=Object.freeze(['pair','event','scene-event','described-command']);
-export function structuralFamily(id,state){
+export function structuralFamily(id,state,words=null){
  if(state===0)return null;
+ if(id==='branching-described-actor-events'&&words===2)return 'pair';
  if(id==='branching-events'||id==='branching-described-actor-events')return 'event';
  if(id==='branching-scene-events')return 'scene-event';
  if(id==='branching-described-commands')return 'described-command';
@@ -12,7 +13,7 @@ export function structuralFamily(id,state){
 }
 export function familyMachine(resource){
  const story=resource.stories[0],grammars=new Map(resource.sentences.map(s=>[s.id,compileCountedGrammar(s.id,s.graph).rows]));
- return story.states.map((s,i)=>({accept:s.accept,edges:s.edges.flatMap(e=>grammars.get(e.grammar).filter(r=>r.words<=e.maxWords).map(r=>({to:e.to,words:r.words,mass:r.capacity,family:structuralFamily(e.grammar,i)})))}));
+ return story.states.map((s,i)=>({accept:s.accept,edges:s.edges.flatMap(e=>grammars.get(e.grammar).filter(r=>r.words<=e.maxWords).map(r=>({to:e.to,words:r.words,mass:r.capacity,family:structuralFamily(e.grammar,i,r.words)})))}));
 }
 // Track a bitmask of families actually visited, and number of tail
 // fragments. The opening is excluded. Positive widths make cycles safe.

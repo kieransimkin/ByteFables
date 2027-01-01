@@ -295,7 +295,7 @@ export function inspectBranching(path,clauses,anchors,connectors,{mixed=false,ma
  if(gate)inspectDebt(path,clauses.slice(1),anchors,gate);
  for(const [i,ws] of clauses.entries()){
   if(!i)continue;
-  if(['branching-described-commands','branching-described-actor-events'].includes(path[i])){assert.equal(ws.length,3);assert.ok(ws.some(w=>anchors.has(w)));continue;}
+  if(['branching-described-commands','branching-described-actor-events'].includes(path[i])){assert.ok(ws.length===3||path[i]==='branching-described-actor-events'&&ws.length===2);assert.ok(ws.some(w=>anchors.has(w)));continue;}
   if(!['branching-events','branching-scene-events'].includes(path[i])){assert.equal(ws.length,2);if(!gate)assert.ok(ws.some(w=>anchors.has(w)));continue;}
   assert.ok(ws.length>=2&&ws.length<=TARGET_WORDS);
   const event=path[i]==='branching-scene-events'?inspectSceneEvent(ws,markers,anchors).event:ws;
