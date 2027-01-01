@@ -404,6 +404,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Individually guarded vocabulary exchanges (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) checks both existing group-pair mass proxies before each one-to-two exchange, preserving earlier accepted improvements when another exchange is refused. A separate 128-evaluation budget bounds additional work. Seven focused tests passed in an extracted-selector harness; a synthetic fixture increased both proxy masses from two to three while refusing an unrelated harmful exchange. This is not evidence of a corpus-level capacity gain or a shorter qualified mnemonic. The final hard screen and whole-portfolio mass guard remain unchanged.
 
+**Exact bitset acceleration (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) precomputes root-signature and suffix-union bitsets, retains the original exact fallback under an 8 MiB estimated bitset-storage budget, and preserves both quality gates. Two focused tests passed, including exhaustive brute-force equivalence on a small overlapping fixture. On a deterministic synthetic 12,000-token input, all 128 two-setting counts matched; median batch time fell from 6.1990 to 0.3977 seconds (15.6-fold), with construction allocation peaks of 3.81 and 4.04 MB under tracemalloc. Actual corpus speed, full qualification and mnemonic length remain unverified.
+
 
 ## References
 
