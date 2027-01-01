@@ -1,6 +1,13 @@
 name: ByteFables checksum-width qualification
 on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/checksum-width-ablation.mjs'
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'tests/mnemonic-checksum-width.test.mjs'
+      - '.github/workflows/mnemonic-checksum-width.yml'
   push:
+    branches: [main]
     paths:
       - 'experiments/mnemonic/checksum-width-ablation.mjs'
       - 'experiments/mnemonic/functional-founders.mjs'
