@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from functools import lru_cache
 from distinct_palette_portfolio import select_portfolio
-from alias_pronunciation_evidence import supplement_alias_phones, alias_outcomes, pinned_cmu
+from alias_pronunciation_evidence import supplement_alias_phones, alias_outcomes, pinned_cmu, alias_priority
 from nltk.corpus import wordnet as wn
 from build_compact_clauses import WORD, MODALS, EXCLUDED, CLASSES
 from build_valency_packs import FLAG
@@ -177,9 +177,7 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
     # tokens. Conflicts between aliases still use the exact same hard screen.
     protected=set(alias_tokens) if supplemental is not None else set()
     def select_with_alias_priority(words, records, strict=False, priority=None):
-        priority=priority or {}
-        scale=2*max((abs(v) for v in priority.values()),default=0)+1
-        ranked={w:priority.get(w,0)+(scale if w in protected else 0) for w in words}
+        ranked=alias_priority(words,priority,protected)
         return select_distinct(words,records,strict,ranked)
     for strict in (False,True):
         portfolio=None
