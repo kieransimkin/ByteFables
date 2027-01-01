@@ -29,3 +29,13 @@ test('already feasible case requires no growth',()=>{
  const a=measure([1n<<280n,1n<<280n],[2n,4n,1n,2n],'one-per-two',[4,5],8);
  assert.equal(a.feasible,true);assert.deepEqual(a.openingScaleMilli,['1000','1000']);assert.equal(a.tailScaleMilli,'1000');
 });
+
+test('linear upper bound handles enormous finite requirements without arbitrary ceilings',()=>{
+ const target=1n<<272n;
+ assert.equal(minimumTailScale([1n],[4],[target]),String(target*1000n));
+ assert.equal(minimumTailScale([1n],[6],[target]),String((1n<<136n)*1000n));
+ assert.equal(minimumTailScale([100n,1n],[2,4],[99n,target]),String(target*1000n));
+ assert.equal(minimumTailScale([100n,1n],[2,4],[101n,target]),null);
+ assert.throws(()=>minimumTailScale([-1n],[4],[target]));
+ assert.throws(()=>minimumTailScale([1n],[4],[0n]));
+});
