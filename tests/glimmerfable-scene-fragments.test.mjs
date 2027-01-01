@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {sceneMarkers,sceneEventGraph,inspectSceneEvent} from '../experiments/mnemonic/glimmerfable-scene-fragments.mjs';
+import {compileCountedGrammar} from '../experiments/mnemonic/counted-grammar.mjs';
+import {mixedCompoundEvents,branchingCounts,inspectBranching} from '../experiments/mnemonic/glimmerfable-branching-fragments.mjs';
+import {wordMachine,proveSegmentation} from '../experiments/mnemonic/stateful-segmentation-proof.mjs';
+import {counts,traceFor} from '../experiments/mnemonic/glimmerfable-bass-ben-stories.mjs';
+import {resolveStateful} from '../experiments/mnemonic/stateful-word-layout.mjs';
+const simple={start:'r',nodes:{r:{accept:false,edges:[{words:['ben'],to:'v'}]},v:{accept:false,edges:[{words:['danced'],to:'e'},{words:['found'],to:'o'}]},o:{accept:false,edges:[{words:['drum'],to:'e'}]},e:{accept:true,edges:[]}}};
+const event=mixedCompoundEvents([simple],['then'],18);
+const projection={A:3n,languages:new Map([['glowing',{anchored:'["bells","mushrooms"]'}],['silver',{anchored:'["bells"]'}],['blue',{anchored:null}]])};
+test('screened scene marker selection refuses missing evidence and reserved roots',()=>{
+ const allowed=new Set(['beside','near','under','outside']),scores=new Map([['beside',400],['near',400],['under',200],['outside',400]]);
+ const syllables=new Map([['beside',2],['near',1],['under',2]]);
+ assert.deepEqual(sceneMarkers(allowed,scores,syllables,250,new Set(['near'])),['beside']);
+});
+test('scene prefixes multiply exact event capacity, without duplicating the event language',()=>{
+ const q=sceneEventGraph(['beside','near'],projection,event);
+ assert.equal(q.reason,null);assert.equal(q.prefixMass,'3');assert.equal(q.prefixBuckets,2);
+ const rows=compileCountedGrammar('scene',q.graph).rows;
+ assert.deepEqual(rows.map(r=>[r.words,r.capacity]),compileCountedGrammar('event',event).rows.map(r=>[r.words+3,r.capacity*6n]));
+ const row=rows.find(r=>r.words===5),words=['beside','glowing','mushrooms','ben','danced'];
+ const rank=row.rankWords(words);assert.notEqual(rank,null);assert.deepEqual(row.unrankWords(rank),words);
+ assert.equal(row.rankWords(['beside','silver','mushrooms','ben','danced']),null);
+ assert.equal(row.rankWords(['beside','blue','bells','ben','danced']),null);
+ assert.throws(()=>sceneEventGraph(['glowing'],projection,event));
+ assert.equal(sceneEventGraph(['near'],{A:0n,languages:new Map()},event).reason,'no-grounded-scene-prefixes');
+});
+test('location-first and ordinary events coexist with punctuation-free recovery',()=>{
+ const opening={start:'r',nodes:{r:{accept:false,edges:[{words:['carlos'],to:'v'}]},v:{accept:false,edges:[{words:['jumped'],to:'e'}]},e:{accept:true,edges:[]}}};
+ const q=sceneEventGraph(['beside'],projection,event),tail=mixedCompoundEvents([simple],['then']);
+ const resource={sentences:[{id:'opening',graph:opening},{id:'branching-events',graph:tail},{id:'branching-scene-events',graph:q.graph}],stories:[{id:'story',states:[{accept:false,edges:[{grammar:'opening',to:1,maxWords:3}]},{accept:true,edges:[{grammar:'branching-events',to:1,maxWords:21},{grammar:'branching-scene-events',to:1,maxWords:21}]}]}]};
+ const proof=proveSegmentation(wordMachine(resource));assert.equal(proof.status,'unambiguous');
+ const map=new Map();for(const s of resource.sentences.slice(1))for(const row of compileCountedGrammar(s.id,s.graph).rows)map.set(row.words,(map.get(row.words)??0n)+row.capacity);
+ assert.deepEqual(counts(resource,40),branchingCounts([1n,0n],[...map],40).total);
+ const text='Carlos jumped. Beside glowing bells ben danced then ben found drum. Ben danced.';
+ const path=traceFor(resource)(text);assert.ok(path);
+ const clauses=text.toLowerCase().slice(0,-1).split('. ').map(s=>s.split(' ')),anchors=new Set(['ben','bells']);
+ assert.deepEqual(inspectSceneEvent(clauses[1],['beside'],anchors).prefix,['beside','glowing','bells']);
+ assert.equal(inspectBranching(path,clauses,anchors,['then'],{mixed:true,markers:['beside']}),'2-9-2');
+ const grammars=new Map(resource.sentences.map(s=>[s.id,compileCountedGrammar(s.id,s.graph).rows]));
+ const machine=resource.stories[0].states.map(s=>({accept:s.accept,edges:s.edges.flatMap(e=>grammars.get(e.grammar).map(row=>({row,to:e.to})))}));
+ const recovered=resolveStateful(clauses.flat(),machine,t=>({tag:'some',value:t}));
+ assert.equal(recovered.parseCount,1);assert.equal(recovered.payload,text);
+});
