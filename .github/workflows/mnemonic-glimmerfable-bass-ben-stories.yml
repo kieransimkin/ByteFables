@@ -1,0 +1,36 @@
+name: GlimmerFable Bass Ben story constructions
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/bass-ben-story-sources-v1.json'
+      - 'experiments/mnemonic/glimmerfable-bass-ben-stories.mjs'
+      - 'experiments/mnemonic/verify-glimmerfable-bass-ben-stories.py'
+      - 'experiments/mnemonic/functional-*.mjs'
+      - 'experiments/mnemonic/grammar-language-policy.mjs'
+      - 'experiments/mnemonic/counted-grammar.mjs'
+      - 'tests/glimmerfable-bass-ben-stories.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-bass-ben-stories.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/glimmerfable-bass-ben-stories.test.mjs
+      - run: node experiments/mnemonic/glimmerfable-bass-ben-stories.mjs bass-ben-results
+      - run: python experiments/mnemonic/verify-glimmerfable-bass-ben-stories.py bass-ben-results > bass-ben-results/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-bass-ben-stories
+          path: bass-ben-results/
+          if-no-files-found: warn

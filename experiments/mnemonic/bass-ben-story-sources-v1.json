@@ -1,0 +1,862 @@
+{
+  "schema": "BFL-bass-ben-story-sources/1",
+  "universe": "Bass Ben & Friends",
+  "status": "authored-research-draft",
+  "cast": [
+    {
+      "name": "Bass Ben",
+      "token": "ben"
+    },
+    {
+      "name": "Carlos the bat",
+      "token": "carlos"
+    },
+    {
+      "name": "Go-faster snail",
+      "token": "snail"
+    }
+  ],
+  "provenance": "User-directed universe; established cast names. Map and torch motif from earlier ByteFables example. All new action lists, scene details and themes are proposed experimental fiction, not additional verified canon or a reviewed linguistic source.",
+  "themes": [
+    {
+      "id": "adventure",
+      "label": "Maps and torch adventures",
+      "opening": {
+        "subject": "carlos",
+        "frames": [
+          {
+            "verbs": [
+              "unfolded",
+              "examined",
+              "studied",
+              "consulted",
+              "compared",
+              "copied",
+              "annotated",
+              "packed"
+            ],
+            "objects": [
+              "maps",
+              "charts",
+              "plans",
+              "sketches",
+              "diagrams",
+              "drawings",
+              "guides",
+              "notes",
+              "scrolls",
+              "blueprints"
+            ],
+            "modifiers": [
+              "ancient",
+              "colourful",
+              "mysterious",
+              "faded",
+              "detailed",
+              "folded",
+              "handwritten",
+              "secret",
+              "dusty",
+              "magical"
+            ]
+          },
+          {
+            "verbs": [
+              "traced",
+              "followed",
+              "explored",
+              "surveyed",
+              "marked",
+              "mapped",
+              "discovered",
+              "inspected"
+            ],
+            "objects": [
+              "routes",
+              "paths",
+              "trails",
+              "passages",
+              "tunnels",
+              "tracks",
+              "corridors",
+              "roads",
+              "crossings",
+              "shortcuts"
+            ],
+            "modifiers": [
+              "hidden",
+              "winding",
+              "narrow",
+              "unfamiliar",
+              "rocky",
+              "shadowy",
+              "secret",
+              "underground",
+              "distant"
+            ]
+          }
+        ]
+      },
+      "middle": {
+        "subject": "snail",
+        "frames": [
+          {
+            "verbs": [
+              "carried",
+              "collected",
+              "packed",
+              "gathered",
+              "retrieved",
+              "borrowed",
+              "rescued",
+              "guarded",
+              "returned",
+              "delivered"
+            ],
+            "objects": [
+              "torches",
+              "lanterns",
+              "lamps",
+              "candles",
+              "flashlights",
+              "compasses",
+              "ropes",
+              "backpacks",
+              "supplies",
+              "helmets",
+              "tools",
+              "batteries"
+            ],
+            "modifiers": [
+              "glowing",
+              "colourful",
+              "spare",
+              "sturdy",
+              "bright",
+              "tiny",
+              "magical",
+              "silver",
+              "golden",
+              "dusty",
+              "striped",
+              "wooden"
+            ]
+          },
+          {
+            "verbs": [
+              "illuminated",
+              "explored",
+              "examined",
+              "inspected",
+              "discovered",
+              "surveyed",
+              "photographed",
+              "mapped",
+              "marked",
+              "traversed",
+              "crossed",
+              "followed"
+            ],
+            "objects": [
+              "tunnels",
+              "caverns",
+              "passages",
+              "corridors",
+              "caves",
+              "chambers",
+              "bridges",
+              "trails",
+              "pathways",
+              "valleys",
+              "arches",
+              "ruins"
+            ],
+            "modifiers": [
+              "dark",
+              "hidden",
+              "winding",
+              "ancient",
+              "rocky",
+              "mysterious",
+              "shadowy",
+              "glittering",
+              "narrow",
+              "secret",
+              "distant",
+              "abandoned"
+            ]
+          },
+          {
+            "verbs": [
+              "found",
+              "spotted",
+              "counted",
+              "catalogued",
+              "uncovered",
+              "noticed",
+              "identified",
+              "documented",
+              "sketched",
+              "observed"
+            ],
+            "objects": [
+              "crystals",
+              "fossils",
+              "gems",
+              "coins",
+              "shells",
+              "pebbles",
+              "treasures",
+              "footprints",
+              "symbols",
+              "markings",
+              "carvings",
+              "relics"
+            ],
+            "modifiers": [
+              "shimmering",
+              "tiny",
+              "enormous",
+              "unusual",
+              "glowing",
+              "coloured",
+              "rare",
+              "ancient",
+              "mysterious",
+              "curious",
+              "sparkling",
+              "striped"
+            ]
+          }
+        ]
+      },
+      "ending": {
+        "subject": "ben",
+        "frames": [
+          {
+            "verbs": [
+              "celebrated",
+              "remembered",
+              "recounted",
+              "shared",
+              "documented"
+            ],
+            "objects": [
+              "adventures",
+              "discoveries",
+              "journeys",
+              "expeditions",
+              "explorations",
+              "escapades",
+              "stories",
+              "victories"
+            ],
+            "modifiers": [
+              "amazing",
+              "mysterious",
+              "extraordinary",
+              "memorable",
+              "hilarious",
+              "exciting",
+              "successful",
+              "unforgettable"
+            ]
+          },
+          {
+            "verbs": [
+              "found",
+              "uncovered",
+              "recovered",
+              "located",
+              "rescued",
+              "retrieved"
+            ],
+            "objects": [
+              "treasures",
+              "relics",
+              "supplies",
+              "keepsakes",
+              "souvenirs",
+              "clues",
+              "rewards",
+              "prizes"
+            ],
+            "modifiers": [
+              "hidden",
+              "precious",
+              "lost",
+              "glittering",
+              "ancient",
+              "forgotten",
+              "unexpected",
+              "magical"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "music",
+      "label": "Basslines and rave adventures",
+      "opening": {
+        "subject": "ben",
+        "frames": [
+          {
+            "verbs": [
+              "adjusted",
+              "checked",
+              "tested",
+              "packed",
+              "prepared",
+              "connected",
+              "inspected",
+              "arranged"
+            ],
+            "objects": [
+              "headphones",
+              "speakers",
+              "mixers",
+              "cables",
+              "decks",
+              "controllers",
+              "monitors",
+              "keyboards",
+              "microphones",
+              "amplifiers",
+              "samplers",
+              "lights"
+            ],
+            "modifiers": [
+              "glowing",
+              "colourful",
+              "flashing",
+              "wireless",
+              "portable",
+              "powerful",
+              "vintage",
+              "sparkling",
+              "futuristic",
+              "enormous",
+              "tiny",
+              "bright"
+            ]
+          },
+          {
+            "verbs": [
+              "composed",
+              "recorded",
+              "rehearsed",
+              "mixed",
+              "remixed",
+              "sampled",
+              "played"
+            ],
+            "objects": [
+              "basslines",
+              "rhythms",
+              "beats",
+              "melodies",
+              "grooves",
+              "tracks",
+              "tunes",
+              "harmonies",
+              "loops",
+              "breaks",
+              "riffs",
+              "patterns"
+            ],
+            "modifiers": [
+              "bouncy",
+              "booming",
+              "funky",
+              "playful",
+              "melodic",
+              "catchy",
+              "energetic",
+              "rolling",
+              "deep",
+              "vibrant",
+              "syncopated",
+              "wonky"
+            ]
+          }
+        ]
+      },
+      "middle": {
+        "subject": "carlos",
+        "frames": [
+          {
+            "verbs": [
+              "checked",
+              "adjusted",
+              "tested",
+              "repaired",
+              "connected",
+              "assembled",
+              "calibrated",
+              "inspected",
+              "arranged",
+              "organised",
+              "positioned",
+              "transported"
+            ],
+            "objects": [
+              "speakers",
+              "mixers",
+              "monitors",
+              "cables",
+              "amplifiers",
+              "controllers",
+              "decks",
+              "microphones",
+              "keyboards",
+              "samplers",
+              "lights",
+              "stands"
+            ],
+            "modifiers": [
+              "bright",
+              "colourful",
+              "portable",
+              "powerful",
+              "sparkling",
+              "vintage",
+              "flashing",
+              "futuristic",
+              "sturdy",
+              "tiny",
+              "enormous",
+              "wireless"
+            ]
+          },
+          {
+            "verbs": [
+              "recorded",
+              "sampled",
+              "mixed",
+              "remixed",
+              "layered",
+              "rehearsed",
+              "played",
+              "triggered",
+              "edited",
+              "combined",
+              "synchronised"
+            ],
+            "objects": [
+              "beats",
+              "rhythms",
+              "basslines",
+              "loops",
+              "melodies",
+              "riffs",
+              "grooves",
+              "tracks",
+              "breaks",
+              "patterns",
+              "tunes",
+              "harmonies"
+            ],
+            "modifiers": [
+              "booming",
+              "bouncy",
+              "melodic",
+              "funky",
+              "rolling",
+              "playful",
+              "energetic",
+              "catchy",
+              "deep",
+              "syncopated",
+              "vibrant",
+              "wonky"
+            ]
+          },
+          {
+            "verbs": [
+              "waved",
+              "carried",
+              "twirled",
+              "collected",
+              "displayed",
+              "gathered",
+              "borrowed",
+              "returned",
+              "shared"
+            ],
+            "objects": [
+              "flags",
+              "bracelets",
+              "glowsticks",
+              "banners",
+              "ribbons",
+              "scarves",
+              "decorations",
+              "costumes",
+              "balloons",
+              "headphones",
+              "stickers",
+              "badges"
+            ],
+            "modifiers": [
+              "colourful",
+              "glowing",
+              "neon",
+              "glittering",
+              "bright",
+              "striped",
+              "sparkling",
+              "flashing",
+              "purple",
+              "golden",
+              "rainbow",
+              "luminous"
+            ]
+          }
+        ]
+      },
+      "ending": {
+        "subject": "snail",
+        "frames": [
+          {
+            "verbs": [
+              "celebrated",
+              "enjoyed",
+              "applauded",
+              "remembered",
+              "praised"
+            ],
+            "objects": [
+              "performances",
+              "concerts",
+              "parties",
+              "festivals",
+              "shows",
+              "sets",
+              "gigs",
+              "celebrations"
+            ],
+            "modifiers": [
+              "energetic",
+              "spectacular",
+              "memorable",
+              "fantastic",
+              "joyous",
+              "successful",
+              "magical",
+              "unforgettable"
+            ]
+          },
+          {
+            "verbs": [
+              "shared",
+              "delivered",
+              "distributed",
+              "collected",
+              "exchanged"
+            ],
+            "objects": [
+              "bracelets",
+              "badges",
+              "stickers",
+              "souvenirs",
+              "ribbons",
+              "keepsakes",
+              "gifts",
+              "treats"
+            ],
+            "modifiers": [
+              "colourful",
+              "glowing",
+              "shiny",
+              "sparkling",
+              "bright",
+              "handmade",
+              "cheerful",
+              "rainbow"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "racing",
+      "label": "Go-faster challenges",
+      "opening": {
+        "subject": "snail",
+        "frames": [
+          {
+            "verbs": [
+              "plotted",
+              "studied",
+              "traced",
+              "mapped",
+              "marked",
+              "explored",
+              "surveyed",
+              "inspected"
+            ],
+            "objects": [
+              "routes",
+              "courses",
+              "trails",
+              "paths",
+              "tracks",
+              "roads",
+              "circuits",
+              "lanes",
+              "shortcuts",
+              "crossings"
+            ],
+            "modifiers": [
+              "winding",
+              "speedy",
+              "challenging",
+              "steep",
+              "twisty",
+              "adventurous",
+              "muddy",
+              "rocky",
+              "narrow",
+              "unfamiliar"
+            ]
+          },
+          {
+            "verbs": [
+              "checked",
+              "tested",
+              "adjusted",
+              "repaired",
+              "prepared",
+              "packed",
+              "assembled",
+              "polished"
+            ],
+            "objects": [
+              "helmets",
+              "wheels",
+              "gadgets",
+              "scooters",
+              "skates",
+              "timers",
+              "tools",
+              "lights",
+              "backpacks",
+              "brakes"
+            ],
+            "modifiers": [
+              "shiny",
+              "sturdy",
+              "speedy",
+              "colourful",
+              "tiny",
+              "streamlined",
+              "powerful",
+              "bright",
+              "futuristic",
+              "lightweight"
+            ]
+          }
+        ]
+      },
+      "middle": {
+        "subject": "ben",
+        "frames": [
+          {
+            "verbs": [
+              "waved",
+              "raised",
+              "lowered",
+              "carried",
+              "displayed",
+              "arranged",
+              "collected",
+              "gathered",
+              "packed",
+              "returned",
+              "delivered"
+            ],
+            "objects": [
+              "flags",
+              "banners",
+              "ribbons",
+              "signs",
+              "markers",
+              "pennants",
+              "boards",
+              "cones",
+              "streamers",
+              "decorations",
+              "badges",
+              "balloons"
+            ],
+            "modifiers": [
+              "bright",
+              "colourful",
+              "striped",
+              "flashing",
+              "glowing",
+              "fluttering",
+              "tiny",
+              "enormous",
+              "sparkling",
+              "cheerful",
+              "golden",
+              "purple"
+            ]
+          },
+          {
+            "verbs": [
+              "timed",
+              "counted",
+              "recorded",
+              "tracked",
+              "measured",
+              "logged",
+              "compared",
+              "calculated",
+              "checked",
+              "verified",
+              "monitored",
+              "documented"
+            ],
+            "objects": [
+              "laps",
+              "runs",
+              "sprints",
+              "trials",
+              "attempts",
+              "distances",
+              "times",
+              "splits",
+              "races",
+              "finishes",
+              "results",
+              "scores"
+            ],
+            "modifiers": [
+              "rapid",
+              "speedy",
+              "impressive",
+              "recordbreaking",
+              "remarkable",
+              "consecutive",
+              "final",
+              "initial",
+              "successful",
+              "surprising",
+              "exciting",
+              "challenging"
+            ]
+          },
+          {
+            "verbs": [
+              "marked",
+              "inspected",
+              "surveyed",
+              "mapped",
+              "cleared",
+              "explored",
+              "photographed",
+              "assessed",
+              "prepared"
+            ],
+            "objects": [
+              "tracks",
+              "routes",
+              "courses",
+              "trails",
+              "paths",
+              "circuits",
+              "lanes",
+              "roads",
+              "bridges",
+              "ramps",
+              "crossings",
+              "shortcuts"
+            ],
+            "modifiers": [
+              "winding",
+              "narrow",
+              "steep",
+              "twisty",
+              "muddy",
+              "rocky",
+              "challenging",
+              "speedy",
+              "smooth",
+              "bumpy",
+              "colourful",
+              "adventurous"
+            ]
+          }
+        ]
+      },
+      "ending": {
+        "subject": "carlos",
+        "frames": [
+          {
+            "verbs": [
+              "awarded",
+              "presented",
+              "delivered",
+              "distributed",
+              "handed"
+            ],
+            "objects": [
+              "medals",
+              "trophies",
+              "prizes",
+              "ribbons",
+              "badges",
+              "rewards",
+              "certificates",
+              "souvenirs"
+            ],
+            "modifiers": [
+              "golden",
+              "shiny",
+              "sparkling",
+              "colourful",
+              "glittering",
+              "tiny",
+              "enormous",
+              "special",
+              "prestigious",
+              "cheerful"
+            ]
+          },
+          {
+            "verbs": [
+              "announced",
+              "congratulated",
+              "applauded",
+              "cheered",
+              "celebrated"
+            ],
+            "objects": [
+              "winners",
+              "champions",
+              "racers",
+              "finalists",
+              "competitors",
+              "runners",
+              "teams",
+              "friends"
+            ],
+            "modifiers": [
+              "speedy",
+              "triumphant",
+              "jubilant",
+              "delighted",
+              "proud",
+              "surprising",
+              "talented",
+              "successful"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

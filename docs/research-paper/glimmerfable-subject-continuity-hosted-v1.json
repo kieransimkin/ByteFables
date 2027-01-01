@@ -1,0 +1,53 @@
+{
+  "schema": "BFL-glimmerfable-subject-continuity-hosted/1",
+  "workflowRun": 53098935560,
+  "artifactId": 18384189550,
+  "artifactSha256": "b8829d23f7743761a72d2a91d7030d0df5903ebc3779bc2a718164033dec4ede",
+  "reportSha256": "a1a7f818c27591ec65cbe3c61ce91a4f57623781ce76dca9474d30b8f8567c28",
+  "auditSha256": "4f7cc9c8f869a8532d5dad857d30b30e7a2eb68bda02b1c6457cf62e985312b2",
+  "counts": {
+    "variants": 2,
+    "capacityChecks": 8,
+    "examplePathChecks": 32,
+    "roundTrips": 56,
+    "mutations": 429,
+    "mutationAccepts": 0
+  },
+  "variants": [
+    {
+      "form": "triples",
+      "id": "8e30cbf3ea0c5a16d26745b47f9b2bbb8c0437ba3130365e91afe7a3277533ff",
+      "fileSha256": "214fe6185636e4c336729f89f904bb183ffe4dbaa129876d866ab77dcd582944",
+      "words": [
+        72,
+        75,
+        522,
+        537
+      ],
+      "subjects": {
+        "engineers": 8,
+        "mechanics": 4,
+        "accountants": 3,
+        "archivists": 1
+      }
+    },
+    {
+      "form": "modified",
+      "id": "e694d8c5db4d37a8094dcb1f947755dab3655cf8e0e006a13824565195ef5e9c",
+      "fileSha256": "7911cea568cb5399dbc4cb93ec249ea3aaeaa52071908571a5ad80c8858f07f7",
+      "words": [
+        65,
+        67,
+        464,
+        478
+      ],
+      "subjects": {
+        "archivists": 5,
+        "accountants": 5,
+        "mechanics": 3,
+        "engineers": 3
+      }
+    }
+  ],
+  "limitations": "Independent local verification of parent/child graph restrictions, IDs, capacity DP and example paths; recovery and mutations are hosted receipts."
+}
