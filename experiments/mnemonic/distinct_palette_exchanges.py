@@ -151,6 +151,7 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
     final,rejected=select(words,records,strict,priority2)
     mass_receipt={"massChecks":mass_checks,"massRefusals":mass_refusals,
                   "massCheckBudget":max_mass_checks if pair_mass is not None else None,
+                  "candidateCap":max_candidates,
                   "massCheckBudgetExhausted":mass_budget_exhausted,
                   "sweepBudget":max_sweeps,"sweepExchanges":sweep_counts,
                   "sweepBudgetReached":len(sweep_counts)==max_sweeps and bool(sweep_counts[-1] or sweep_substitutions[-1]),
