@@ -363,6 +363,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 **AI-assisted work disclosure (draft, for author review):** AI tools contributed to project implementation, literature search, experiment design, illustrative data, analysis and manuscript drafting. These contributions require human author verification, including source citations and the accuracy of mathematical and empirical claims. AI tools are not authors. The final authorship, funding, conflicts of interest and venue-specific disclosure statements must be confirmed by the human authors. No human-labelled memory results are represented as AI-derived data.
 
+
+**Entropy-determined variable-length fragments (1 January 2027).** The [branching-fragment study](glimmerfable-entropy-branching-2027-01-01.md) records four qualified whole-story exact-screened controls at 24/25 words and the near-phone opening-coverage refusal. The new research direction ranks varied fragment sequences as a single deterministic language, targets 21 total words for 256-bit entropy, and screens all attested synonyms and stress-normalized homophones. Compound-event widths are bounded within the target, with separate exact capacity, emitted-pattern, recovery and target-attainment evidence. No new qualification or human recall result is asserted.
+
+
 ## References
 
 [1] Palatinus, M., Rusnak, P., Voisine, A., & Bowe, S. (2013). *BIP 39: Mnemonic code for generating deterministic keys*. Bitcoin Improvement Proposals. https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki
