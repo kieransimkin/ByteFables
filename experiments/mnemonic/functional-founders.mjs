@@ -41,13 +41,14 @@ function validateSchedule(xs){
 }
 // Distinct size-specific exact word budgets; affine permutation of the frame
 // interval (not encryption). Optional spread across the exact-length language.
-export function makeFixedSeed({mode='absurd',filter='conditional',maxWords=9,checkBytes=4,multiplier=1,placement='suffix',spread=false,source=null}={}){
+export function makeFixedSeed({mode='absurd',filter='conditional',maxWords=9,checkBytes=4,multiplier=1,placement='suffix',spread=false,source=null,literalCapacity=false}={}){
+ if(typeof literalCapacity!=='boolean'||(literalCapacity&&!spread))throw Error('Invalid literal capacity mode');
  if(![1,5,17,65537].includes(multiplier)||!['prefix','suffix'].includes(placement)||typeof spread!=='boolean')throw Error('Invalid fixed genes');
  const base=sourceBase(makeSeed({mode,filter,maxWords,checkBytes}),source),targets=SIZES.map(size=>1n<<BigInt(8*(size+checkBytes)));
  const schedule=compileGenome(base).exactSchedule('story',targets);
- return {...base,program:makeExactLengthProgram({wordSchedule:schedule.map(r=>r.words),checkBytes,multiplier,placement,spread})};
+ return {...base,program:makeExactLengthProgram({wordSchedule:schedule.map(r=>r.words),checkBytes,multiplier,placement,spread,capacities:literalCapacity?schedule.map(r=>r.capacity.toString()):null})};
 }
-export function makeExactLengthProgram({wordSchedule,checkBytes=4,multiplier=1,placement='suffix',spread=false}={}){
+export function makeExactLengthProgram({wordSchedule,checkBytes=4,multiplier=1,placement='suffix',spread=false,capacities=null}={}){
  validateSchedule(wordSchedule);
  if(![1,2,4,8].includes(checkBytes)||![1,5,17,65537].includes(multiplier)||!['prefix','suffix'].includes(placement)||typeof spread!=='boolean')throw Error('Invalid fixed genes');
  const targets=SIZES.map(size=>1n<<BigInt(8*(size+checkBytes)));
@@ -56,10 +57,13 @@ export function makeExactLengthProgram({wordSchedule,checkBytes=4,multiplier=1,p
  const sizeFor=fn('sizeFor',[['words','nat']],'nat',table('words',rows.map(r=>[r.words,n(r.size)]),n(0)));
  const target=fn('target',[['size','nat']],'nat',table('size',rows.map(r=>[r.size,n(r.target)]),n(1)));
  const inv=fn('inverse',[['size','nat']],'nat',table('size',rows.map(r=>[r.size,n(r.inv)]),n(1)));
+ if(capacities!==null&&(!spread||!Array.isArray(capacities)||capacities.length!==4||capacities.some((x,i)=>typeof x!=='string'||! /^[1-9][0-9]{0,2465}$/.test(x)||BigInt(x)<targets[i])))throw Error('Invalid literal capacity table');
+ const capacityFor=capacities===null?null:fn('capacityFor',[['size','nat']],'nat',table('size',SIZES.map((size,i)=>[size,n(capacities[i])]),n(1)));
+ const capacityExpr=()=>capacityFor?c('capacityFor',v('size')):p('storyExactCapacity',story,c('wordsFor',v('size')));
  const shift=multiplier===1?0:0x9e3779b9;
  const forward=p('mod',p('add',p('mul',v('x'),n(multiplier)),n(shift)),c('target',v('size')));
- const mapped=spread?p('div',p('mul',forward,p('storyExactCapacity',story,c('wordsFor',v('size')))),c('target',v('size'))):forward;
- const inverseRank=spread?p('div',p('add',p('mul',v('r'),c('target',v('size'))),p('sub',p('storyExactCapacity',story,c('wordsFor',v('size'))),n(1))),p('storyExactCapacity',story,c('wordsFor',v('size')))):v('r');
+ const mapped=spread?p('div',p('mul',forward,capacityExpr()),c('target',v('size'))):forward;
+ const inverseRank=spread?p('div',p('add',p('mul',v('r'),c('target',v('size'))),p('sub',capacityExpr(),n(1))),capacityExpr()):v('r');
  const unmap=letIn('y',inverseRank,iff(p('lt',v('y'),c('target',v('size'))),
   letIn('x',p('mod',p('mul',p('mod',p('sub',p('add',v('y'),c('target',v('size'))),n(shift)),c('target',v('size'))),c('inverse',v('size'))),c('target',v('size'))),
    iff(p('natEq',c('mapRank',v('size'),v('x')),v('r')),some(v('x')),none('nat'))),none('nat')));
@@ -72,7 +76,7 @@ export function makeExactLengthProgram({wordSchedule,checkBytes=4,multiplier=1,p
   letIn('payload',payload,iff(p('bytesEq',check,c('checksum',v('payload'))),some(v('payload')),none('bytes'))),none('bytes'));
  const dec=fn('decode',[['sentence','text']],opt('bytes'),letIn('words',p('textWords',v('sentence')),letIn('size',c('sizeFor',v('words')),iff(c('validSize',v('size')),
   match(p('storyExactRank',story,v('words'),v('sentence')),'r',match(c('unmapRank',v('size'),v('r')),'x',recover,none('bytes')),none('bytes')),none('bytes')))));
- return {functions:[allowed(),checksum(checkBytes),wordsFor,sizeFor,target,inv,
+ return {functions:[allowed(),checksum(checkBytes),wordsFor,sizeFor,target,inv,...(capacityFor?[capacityFor]:[]),
   fn('mapRank',[['size','nat'],['x','nat']],'nat',mapped),fn('unmapRank',[['size','nat'],['r','nat']],opt('nat'),unmap),enc,dec]};
 }
 // Streamable block family: one sentence per base-2^(8*k) digit. The framed
