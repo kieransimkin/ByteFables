@@ -19,7 +19,7 @@ export const DOMAIN='BFL-glimmerfable-broad-tail-census/1';
 // Group roots by exact original successor and Cartesian group membership.
 // Cache a unique suffix union for that partition, then count only legal
 // pairs for each possible first-token syllable bin. No pair enumeration.
-export function projectedMass(graph,groups,anchors,scores,syllables,cap,floor){
+export function projectedMass(graph,groups,anchors,scores,syllables,cap,floor,{retainLanguages=false}={}){
  assert.ok([2,3,4,5,6].includes(cap)&&Number.isInteger(floor)&&floor>=0);
  assert.ok(Array.isArray(groups)&&groups.length<=24);
  const eligible=w=>scores.has(w)&&scores.get(w)>=floor&&syllables.has(w)&&syllables.get(w)>=1&&syllables.get(w)<=3;
@@ -36,7 +36,7 @@ export function projectedMass(graph,groups,anchors,scores,syllables,cap,floor){
    if(!roots.has(w))roots.set(w,{old:null,groups:[]});roots.get(w).groups.push(i);
   }
  }
- const memo=new Map(),fullRows=[],anchoredRows=[];
+ const memo=new Map(),fullRows=[],anchoredRows=[],languages=retainLanguages?new Map():null;
  for(const [word,p] of roots){
   const key=JSON.stringify([p.old,p.groups]);
   if(!memo.has(key)){
@@ -45,15 +45,23 @@ export function projectedMass(graph,groups,anchors,scores,syllables,cap,floor){
    for(const w of suffix)if(eligible(w)){
     const k=syllables.get(w);assert.ok(Number.isInteger(k));full[k]++;if(anchors.has(w))anchored[k]++;
    }
-   memo.set(key,{full,anchored});
+   memo.set(key,{full,anchored,...(retainLanguages?{suffix:[...suffix].filter(eligible).sort(),signatures:new Map()}: {})});
   }
   const b=memo.get(key),limit=Math.min(3,cap-syllables.get(word));
   let F=0n,A=0n;
   for(let k=1;k<=limit;k++){F+=b.full[k];A+=b.anchored[k];}
   if(anchors.has(word))A=F;
   if(F)fullRows.push({word,pairs:F});if(A)anchoredRows.push({word,pairs:A});
+  if(languages&&F){
+   const signature=hit=>{
+    const k=limit+':'+hit;
+    if(!b.signatures.has(k))b.signatures.set(k,JSON.stringify(b.suffix.filter(w=>syllables.get(w)<=limit&&(!hit||anchors.has(w)))));
+    return b.signatures.get(k);
+   };
+   languages.set(word,{full:signature(false),anchored:A?signature(!anchors.has(word)):null});
+  }
  }
- return {fullRows,anchoredRows,partitions:memo.size,F:fullRows.reduce((n,r)=>n+r.pairs,0n),A:anchoredRows.reduce((n,r)=>n+r.pairs,0n)};
+ return {fullRows,anchoredRows,partitions:memo.size,...(languages?{languages}:{}),F:fullRows.reduce((n,r)=>n+r.pairs,0n),A:anchoredRows.reduce((n,r)=>n+r.pairs,0n)};
 }
 const MODES=['four-of-ten','one-per-two'];
 export function capacityRows(u,opening){
