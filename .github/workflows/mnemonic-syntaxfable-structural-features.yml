@@ -1,0 +1,32 @@
+name: SyntaxFable structural features
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-structural-features.py'
+      - 'experiments/mnemonic/syntaxfable-acceptability-baseline.py'
+      - 'experiments/mnemonic/verify-syntaxfable-source-balanced.py'
+      - 'tests/test_syntaxfable_structural_features.py'
+      - 'docs/research-paper/syntaxfable-backoff-independent-summary-v1.json'
+      - 'docs/research-paper/syntaxfable-structural-features-independent-summary-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-structural-features.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_structural_features.py -v
+      - name: Retrieve pinned training partition only
+        run: curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw/in_domain_train.tsv -o in_domain_train.tsv
+      - run: python experiments/mnemonic/syntaxfable-structural-features.py in_domain_train.tsv docs/research-paper/syntaxfable-backoff-independent-summary-v1.json --structural-ledger docs/research-paper/syntaxfable-structural-features-independent-summary-v1.json > syntaxfable-structural-features.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-structural-features
+          path: syntaxfable-structural-features.json
+          if-no-files-found: error
