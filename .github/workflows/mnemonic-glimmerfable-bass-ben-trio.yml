@@ -1,0 +1,37 @@
+name: GlimmerFable Bass Ben trio
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/bass-ben-story-sources-v1.json'
+      - 'experiments/mnemonic/glimmerfable-bass-ben-*.mjs'
+      - 'experiments/mnemonic/verify-glimmerfable-bass-ben-*.py'
+      - 'experiments/mnemonic/verify-glimmerfable-reviewed-clauses.py'
+      - 'experiments/mnemonic/functional-*.mjs'
+      - 'experiments/mnemonic/grammar-language-policy.mjs'
+      - 'experiments/mnemonic/counted-grammar.mjs'
+      - 'tests/glimmerfable-bass-ben-*.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-bass-ben-trio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/glimmerfable-bass-ben-stories.test.mjs tests/glimmerfable-bass-ben-duet.test.mjs tests/glimmerfable-bass-ben-trio.test.mjs
+      - run: node experiments/mnemonic/glimmerfable-bass-ben-trio.mjs trio-results
+      - run: python experiments/mnemonic/verify-glimmerfable-bass-ben-trio.py trio-results > trio-results/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-bass-ben-trio
+          path: trio-results/
+          if-no-files-found: warn
