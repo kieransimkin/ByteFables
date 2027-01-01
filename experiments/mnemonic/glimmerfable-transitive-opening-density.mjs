@@ -32,13 +32,34 @@ export function extendOpening(graph,verbs){
   const used=new Set(node.edges.flatMap(e=>e.words));
   const branches=node.edges.filter(e=>!terminal(nodes[e.to]));
   if(!branches.length)continue;
-  assert.equal(branches.length,1,'Expected a single existing three-word branch');
-  const edge=branches[0],last=nodes[edge.to];
-  assert.equal(last.accept,false);
-  assert.ok(last.edges.every(e=>terminal(nodes[e.to])));
+  // Overlay can split the original verb edge into several destinations,
+  // including a destination which also accepts a two-word opening.
+  // Preserve every original edge. New verbs receive the distinct union
+  // of existing third tokens, never an accepting second-token state.
+  const third=new Set();
+  for(const edge of branches){
+   const last=nodes[edge.to];
+   for(const e of last.edges){
+    assert.ok(terminal(nodes[e.to]),'Expected terminal third-token continuation');
+    for(const w of e.words)third.add(w);
+   }
+  }
   const extra=verbs.filter(w=>!used.has(w));
-  edge.words.push(...extra);
-  added+=BigInt(multiplicity)*BigInt(extra.length)*BigInt(last.edges.reduce((n,e)=>n+e.words.length,0));
+  if(!extra.length)continue;
+  assert.ok(third.size);
+  const reusable=branches.find(e=>{
+   const last=nodes[e.to];
+   return !last.accept&&last.edges.reduce((n,e)=>n+e.words.length,0)===third.size;
+  });
+  if(reusable)reusable.words.push(...extra);
+  else {
+   let target,i=0;
+   do{target='opening-extra-'+i++;}while(Object.hasOwn(nodes,target));
+   const end=nodes[branches[0].to].edges[0].to;
+   nodes[target]={accept:false,edges:[{words:[...third].sort(),to:end}]};
+   node.edges.push({words:extra,to:target});
+  }
+  added+=BigInt(multiplicity)*BigInt(extra.length)*BigInt(third.size);
  }
  const after=radices(out);
  assert.deepEqual(after,[before[0],before[1]+added]);
