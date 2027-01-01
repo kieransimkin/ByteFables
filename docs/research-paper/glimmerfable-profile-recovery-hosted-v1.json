@@ -1,0 +1,38 @@
+{
+  "schema": "BFL-glimmerfable-profile-recovery-hosted/1",
+  "workflowRun": 53095267947,
+  "artifactId": 18383932270,
+  "artifactSha256": "f21972a9189954c1ec906706fd97c73972a744369e1a84e01b6ee14f9b701a63",
+  "reportSha256": "c058d13d7d2bae4466bdb920ebe5ff82f604a4cc5d1dd33174cb6b76de6a07d5",
+  "auditSha256": "50659798b385458c162c782d0652cfb7753598640ee618550f652b51f0a48a73",
+  "summaryCanonicalSha256": "4a04924c59cea773c16613093bea99969a6a2bd0909ff9975e7fc4c097c418fa",
+  "panelSha256": "2d27fd66508542be21bf0bc0ac2bfcb80e24127c48d55b01ce778047ad62d4a6",
+  "priorityReportSha256": "d5a65903e119ac648aa81128e69007c2b4aeb8d8c30de4d536bd5813cbafcd82",
+  "counts": {
+    "storyChecks": 640,
+    "decoderReceiptChecks": 6400,
+    "foreignDecoderChecks": 5760,
+    "profileChecks": 3072,
+    "winnerMembershipChecks": 3072,
+    "uniqueWinnerPoolChecks": 382
+  },
+  "widths": {
+    "32": {
+      "explicitRoundTrips": 320,
+      "foreignRejected": 2880,
+      "foreignSame": 0,
+      "foreignDifferent": 0,
+      "allWinners": 102,
+      "glimmerWinners": 85
+    },
+    "33": {
+      "explicitRoundTrips": 320,
+      "foreignRejected": 2880,
+      "foreignSame": 0,
+      "foreignDifferent": 0,
+      "allWinners": 107,
+      "glimmerWinners": 88
+    }
+  },
+  "limitations": "Independent receipt/digest accounting, not independent decoder execution or proof of universal uniqueness."
+}
