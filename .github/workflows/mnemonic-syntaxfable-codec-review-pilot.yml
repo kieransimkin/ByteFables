@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/mnemonic/syntaxfable-codec-review-pilot.py'
       - 'experiments/mnemonic/import-syntaxfable-review-archive.py'
+      - 'experiments/mnemonic/run-syntaxfable-review-session.py'
+      - 'tests/test_syntaxfable_review_session.py'
       - 'tests/test_syntaxfable_review_archive.py'
       - 'docs/research-paper/syntaxfable-review-readiness-hosted-v1.json'
       - 'experiments/mnemonic/codec-review.html'
@@ -35,6 +37,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_syntaxfable_codec_review_pilot.py -v
       - run: python -m unittest discover -s tests -p test_syntaxfable_codec_review_analysis.py -v
       - run: python -m unittest discover -s tests -p test_syntaxfable_review_archive.py -v
+      - run: python -m unittest discover -s tests -p test_syntaxfable_review_session.py -v
   chromium-fixtures:
     # Playwright 1.57.0 has native dependencies for Ubuntu 24.04, not 26.04.
     runs-on: ubuntu-24.04
