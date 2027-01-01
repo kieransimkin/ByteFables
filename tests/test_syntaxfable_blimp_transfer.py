@@ -1,0 +1,62 @@
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+path=Path(__file__).resolve().parents[1]/'experiments/mnemonic/syntaxfable-blimp-transfer.py'
+spec=importlib.util.spec_from_file_location('transfer',path)
+m=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+
+class TransferTests(unittest.TestCase):
+    def test_frozen_arms(self):
+        self.assertEqual(len(m.ARMS),20)
+        self.assertEqual(len(set(m.ARMS)),20)
+        self.assertEqual(len(m.PARSER_ARMS),12)
+
+    def test_ties_and_strict_accuracy(self):
+        rows=[dict(goodScores={'a':1.},badScores={'a':0.}),
+              dict(goodScores={'a':0.},badScores={'a':1.}),
+              dict(goodScores={'a':1e-13},badScores={'a':0.})]
+        r=m.pair_counts(rows,('a',))['a']
+        self.assertEqual((r['correct'],r['incorrect'],r['tied']),(1,1,1))
+        self.assertEqual(r['strictAccuracy'],1/3)
+        self.assertEqual(r['tieHalfAccuracy'],.5)
+        self.assertIsNone(m.pair_counts([],('a',))['a']['strictAccuracy'])
+
+    def test_input_identity_and_id_order(self):
+        row=dict(UID='fixture',field='syntax',linguistics_term='test',
+                 sentence_good='Cats sleep.',sentence_bad='Cats sleeps.')
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'fixture.jsonl'
+            p.write_text('\n'.join(json.dumps(dict(row,pairID=i)) for i in (1,0)))
+            records,sha=m.load_paradigm(p,2)
+            self.assertEqual([r['pairID'] for r in records],[0,1])
+            self.assertEqual(sha,m.digest(p.read_bytes()))
+            p.write_text('\n'.join(json.dumps(dict(row,pairID=0)) for _ in range(2)))
+            with self.assertRaises(ValueError):
+                m.load_paradigm(p,2)
+
+    def test_model_score_has_no_test_label_input(self):
+        result=m.scores('Cats sleep.',{'pos-sequence':['p:^ NNS','q:missing']},
+                        {'pos-sequence':{'p:^ NNS':2.}})
+        self.assertEqual(result,{'constant':0.,'pos-sequence':2.})
+        self.assertEqual(m.scores('Cats sleep.',{'pos-sequence':['p:missing']},
+                                 {'pos-sequence':{}})['pos-sequence'],0.)
+
+    def test_macro_and_micro_denominators(self):
+        arms=m.ARMS
+        row=lambda good,bad:dict(goodScores={a:good for a in arms},
+                                 badScores={a:bad for a in arms})
+        x=m.pair_counts([row(1.,0.)])
+        y=m.pair_counts([row(0.,1.)]*3)
+        r=m.aggregate([{'all':x},{'all':y}],'all')['combined-pos']
+        self.assertEqual(r['macroStrictAccuracy'],.5)
+        self.assertEqual(r['strictAccuracy'],.25)
+        self.assertEqual(r['pairs'],4)
+
+
+if __name__=='__main__':
+    unittest.main()
