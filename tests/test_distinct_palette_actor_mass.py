@@ -24,8 +24,6 @@ class ActorMassTests(unittest.TestCase):
                 triples={(a,b,c) for a in groups[0]["first"] for b in groups[0]["second"]
                          for c in groups[1]["second"] if b in groups[1]["first"]
                          and {a,b,c}<=kept and all(evidence[w]["zipf"]>=floor for w in (a,b,c))
-                         and evidence[a]["syllables"]+evidence[b]["syllables"]<=cap
-                         and evidence[b]["syllables"]+evidence[c]["syllables"]<=cap
                          and sum(evidence[w]["syllables"] for w in (a,b,c))<=cap+2}
                 expected.append(len(triples))
             self.assertEqual(q(iter(kept))[2:],tuple(expected))
@@ -133,5 +131,15 @@ class ActorMassTests(unittest.TestCase):
         self.assertEqual(actor_receipt["candidateRankingDimensions"],[4])
         self.assertEqual(actor_receipt["massChecks"],1)
         self.assertEqual(select_distinct(actor_kept,rows)[1],{})
+
+    def test_actor_triple_uses_compiler_total_cap_not_pairwise_caps(self):
+        groups=[{"id":"broad-adjectival-plural","first":["adjective"],"second":["actor"]},
+                {"id":"animate-past-event","first":["actor"],"second":["action"]}]
+        evidence={w:{"zipf":4,"syllables":n} for w,n in
+                  [("adjective",3),("actor",3),("action",1)]}
+        q=ActorPairMass(groups,evidence)
+        self.assertEqual(q.actor_mass(set(evidence)),(1,1))
+        # The strict base cap is five, but the described-event compiler is
+        # invoked with cap+2, so this seven-syllable triple remains eligible.
 
 if __name__=="__main__":unittest.main()
