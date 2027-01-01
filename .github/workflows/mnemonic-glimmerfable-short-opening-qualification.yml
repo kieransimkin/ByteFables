@@ -1,0 +1,79 @@
+name: GlimmerFable short opening qualification
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-short-opening-census.mjs'
+      - 'experiments/mnemonic/glimmerfable-short-opening-materialization.mjs'
+      - 'experiments/mnemonic/glimmerfable-short-opening-qualification.mjs'
+      - 'experiments/mnemonic/stateful-word-layout.mjs'
+      - 'experiments/mnemonic/stateful-segmentation-proof.mjs'
+      - 'tests/glimmerfable-short-opening-materialization.test.mjs'
+      - 'tests/stateful-word-layout.test.mjs'
+      - 'tests/stateful-segmentation-proof.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-short-opening-qualification.yml'
+  push:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-short-opening-census.mjs'
+      - 'experiments/mnemonic/glimmerfable-short-opening-materialization.mjs'
+      - 'experiments/mnemonic/glimmerfable-short-opening-qualification.mjs'
+      - 'experiments/mnemonic/stateful-word-layout.mjs'
+      - 'experiments/mnemonic/stateful-segmentation-proof.mjs'
+      - 'tests/glimmerfable-short-opening-materialization.test.mjs'
+      - 'tests/stateful-word-layout.test.mjs'
+      - 'tests/stateful-segmentation-proof.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-short-opening-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/glimmerfable-short-opening-census.test.mjs tests/glimmerfable-short-opening-materialization.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-grounded-density-32
+          path: grounded-input
+          run-id: '53127815784'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-action-grounded-tails-8
+          path: action-input
+          run-id: '53139879103'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-transitive-opening-density-16
+          path: opening-input
+          run-id: '53166180551'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-direct-tail-qualification
+          path: parent-input
+          run-id: '53168594955'
+          github-token: '${{ github.token }}'
+      - run: |
+          mkdir -p short-results
+          node experiments/mnemonic/glimmerfable-short-opening-census.mjs frozen-input/minimized-mixed.genome.json grounded-input/lexicon.json action-input/action-anchors.json frozen-input/compound-evidence.json parent-input/census-results/manifest.json parent-input/census-results/report.json opening-input short-results/census.json
+          node experiments/mnemonic/glimmerfable-short-opening-qualification.mjs frozen-input/minimized-mixed.genome.json grounded-input/lexicon.json action-input/action-anchors.json frozen-input/compound-evidence.json parent-input/census-results/manifest.json parent-input/census-results/report.json short-results/census.json parent-input/qualification-results short-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-short-opening-qualification
+          path: short-results/
+          if-no-files-found: warn
+          retention-days: 90
