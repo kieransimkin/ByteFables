@@ -1,6 +1,7 @@
 """Bounded deterministic selection-order portfolio; conflict rules are unchanged."""
 from collections import Counter
 from math import prod
+from hashlib import sha256
 from distinct_palette_exchanges import improve_palette
 
 def conflict_pressure(words, records, strict, near_keys, deletion_keys):
@@ -30,7 +31,7 @@ def conflict_pressure(words, records, strict, near_keys, deletion_keys):
         out[w]=n
     return out
 
-def select_portfolio(words, records, strict, priority, slots, select, near_keys, deletion_keys, pair_mass=None):
+def select_portfolio(words, records, strict, priority, slots, select, near_keys, deletion_keys, pair_mass=None, ranking_mass=None):
     """Try deterministic orderings; do not lose previously occupied roles.
 
     The baseline is always eligible. This is not a maximum independent
@@ -75,7 +76,7 @@ def select_portfolio(words, records, strict, priority, slots, select, near_keys,
             best=(name,kept,removed)
             best_score=score
     name,kept,removed=best
-    improved,updated,exchange=improve_palette(words,records,strict,kept,slots,priority,select,near_keys,deletion_keys,pair_mass=pair_mass)
+    improved,updated,exchange=improve_palette(words,records,strict,kept,slots,priority,select,near_keys,deletion_keys,pair_mass=pair_mass,ranking_mass=ranking_mass)
     before_mass=pair_mass(kept) if pair_mass is not None else None
     if improved is not None:
         after_mass=pair_mass(improved) if pair_mass is not None else None
@@ -89,4 +90,4 @@ def select_portfolio(words, records, strict, priority, slots, select, near_keys,
     assert verified==kept and not unexpected
     assert len(kept)>=len(baseline) and required<=occupied(set(kept))
     final_mass=pair_mass(kept) if pair_mass is not None else None
-    return kept,removed,{"selectedOrdering":name,"baselineWords":len(baseline),"requiredSlots":sorted(required),"candidates":receipts,"pressureMax":max(pressure.values(),default=0),"exchange":exchange,"pairMassPolicy":"group-union-frequency-syllable-v1" if pair_mass is not None else None,"baselineGroupPairMass":pair_part(baseline_mass),"selectedGroupPairMass":pair_part(final_mass),"actorTripleMassPolicy":"described-plural-actor-join-pre-grounding-v1" if actor_part(baseline_mass) is not None else None,"baselineActorTripleMass":actor_part(baseline_mass),"selectedActorTripleMass":actor_part(final_mass)}
+    return kept,removed,{"selectedOrdering":name,"baselineWords":len(baseline),"baselineWordsSha256":sha256("\\n".join(sorted(baseline)).encode()).hexdigest(),"selectedWordsSha256":sha256("\\n".join(sorted(kept)).encode()).hexdigest(),"requiredSlots":sorted(required),"candidates":receipts,"pressureMax":max(pressure.values(),default=0),"exchange":exchange,"pairMassPolicy":"group-union-frequency-syllable-v1" if pair_mass is not None else None,"baselineGroupPairMass":pair_part(baseline_mass),"selectedGroupPairMass":pair_part(final_mass),"actorTripleMassPolicy":"described-plural-actor-join-pre-grounding-v1" if actor_part(baseline_mass) is not None else None,"baselineActorTripleMass":actor_part(baseline_mass),"selectedActorTripleMass":actor_part(final_mass)}
