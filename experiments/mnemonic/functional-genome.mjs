@@ -18,6 +18,7 @@ function fields(x,keys){
 }
 function resources(spec,resourceLimits=null){
  const sentenceLimit=resourceLimits===LARGE_RESOURCE_LIMITS?32:16;
+ const stateLimit=resourceLimits===LARGE_RESOURCE_LIMITS?32:16;
  let tokenOccurrences=0;
  fields(spec,['sentences','stories']);
  if(!Array.isArray(spec.sentences)||!Array.isArray(spec.stories)||spec.sentences.length>sentenceLimit||spec.stories.length>16)fault('schema','Resource count exceeded');
@@ -37,7 +38,7 @@ function resources(spec,resourceLimits=null){
  }
  for(const s of spec.stories){
   fields(s,['id','states']);
-  if(!ID.test(s.id)||stories.has(s.id)||!Array.isArray(s.states)||!s.states.length||s.states.length>16)fault('grammar','Invalid story automaton');
+  if(!ID.test(s.id)||stories.has(s.id)||!Array.isArray(s.states)||!s.states.length||s.states.length>stateLimit)fault('grammar','Invalid story automaton');
   const machine=s.states.map(state=>{
    fields(state,['accept','edges']);
    if(typeof state.accept!=='boolean'||!Array.isArray(state.edges)||state.edges.length>16)fault('grammar','Invalid story state');

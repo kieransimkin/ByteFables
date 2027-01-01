@@ -1,0 +1,175 @@
+{
+  "schema": "BFL-bass-ben-goal-progress/1",
+  "status": "authored-research-draft",
+  "provenance": "Proposed goal-contributing actions, not verified canon. Pond rain invocation is explicitly fantasy.",
+  "scenes": [
+    {
+      "id": "kitchen-disco",
+      "actions": [
+        [
+          "played",
+          "music"
+        ],
+        [
+          "started",
+          "music"
+        ],
+        [
+          "broadcast",
+          "music"
+        ],
+        [
+          "performed",
+          "music"
+        ]
+      ]
+    },
+    {
+      "id": "drusillas-zoo",
+      "actions": [
+        [
+          "delivered",
+          "mangoes"
+        ],
+        [
+          "brought",
+          "mangoes"
+        ],
+        [
+          "fetched",
+          "mangoes"
+        ],
+        [
+          "carried",
+          "mangoes"
+        ]
+      ]
+    },
+    {
+      "id": "fish-tank",
+      "actions": [
+        [
+          "released",
+          "bubbles"
+        ],
+        [
+          "generated",
+          "bubbles"
+        ],
+        [
+          "produced",
+          "bubbles"
+        ],
+        [
+          "blew",
+          "bubbles"
+        ]
+      ]
+    },
+    {
+      "id": "farmyard",
+      "actions": [
+        [
+          "served",
+          "breakfast"
+        ],
+        [
+          "prepared",
+          "breakfast"
+        ],
+        [
+          "delivered",
+          "breakfast"
+        ],
+        [
+          "brought",
+          "breakfast"
+        ]
+      ]
+    },
+    {
+      "id": "snowy-dance-floor",
+      "actions": [
+        [
+          "lit",
+          "heaters"
+        ],
+        [
+          "distributed",
+          "blankets"
+        ],
+        [
+          "started",
+          "heaters"
+        ],
+        [
+          "kindled",
+          "fires"
+        ]
+      ]
+    },
+    {
+      "id": "pond",
+      "actions": [
+        [
+          "summoned",
+          "rain"
+        ],
+        [
+          "conjured",
+          "rain"
+        ],
+        [
+          "invoked",
+          "rainfall"
+        ],
+        [
+          "magicked",
+          "rain"
+        ]
+      ]
+    },
+    {
+      "id": "moon",
+      "actions": [
+        [
+          "activated",
+          "lamps"
+        ],
+        [
+          "lit",
+          "lanterns"
+        ],
+        [
+          "powered",
+          "lights"
+        ],
+        [
+          "installed",
+          "floodlights"
+        ]
+      ]
+    },
+    {
+      "id": "london-bridge",
+      "actions": [
+        [
+          "repaired",
+          "beams"
+        ],
+        [
+          "reinforced",
+          "supports"
+        ],
+        [
+          "replaced",
+          "bolts"
+        ],
+        [
+          "secured",
+          "railings"
+        ]
+      ]
+    }
+  ]
+}
