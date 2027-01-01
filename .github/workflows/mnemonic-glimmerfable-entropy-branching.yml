@@ -35,6 +35,7 @@ on:
       - 'tests/glimmerfable-opening-universe-audit.test.mjs'
       - 'experiments/mnemonic/bass-ben-universe-inventory-v1.json'
       - 'experiments/mnemonic/bass-ben-universe-scenes-v1.json'
+      - 'experiments/mnemonic/bass-ben-alias-pronunciations-v1.json'
       - 'experiments/mnemonic/bass-ben-compact-scene-captions-v1.json'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   push:
@@ -73,6 +74,7 @@ on:
       - 'tests/glimmerfable-opening-universe-audit.test.mjs'
       - 'experiments/mnemonic/bass-ben-universe-inventory-v1.json'
       - 'experiments/mnemonic/bass-ben-universe-scenes-v1.json'
+      - 'experiments/mnemonic/bass-ben-alias-pronunciations-v1.json'
       - 'experiments/mnemonic/bass-ben-compact-scene-captions-v1.json'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   workflow_dispatch:
