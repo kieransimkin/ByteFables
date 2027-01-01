@@ -31,16 +31,16 @@ export function createParityRecovery(genome,options={}){
  }
  const layout=createStatefulWordLayout(genome),trace=traceFor(resource);
  const vocabulary=new Set(resource.sentences.flatMap(s=>Object.values(s.graph.nodes).flatMap(n=>n.edges.flatMap(e=>e.words))));
- function forSize(size,{grammarPruning=true}={}){
-  assert.ok([32,33].includes(size));assert.equal(typeof grammarPruning,'boolean');
+ function forSize(size,{grammarPruning=true,surplusRepair=false}={}){
+  assert.ok([32,33].includes(size));assert.equal(typeof grammarPruning,'boolean');assert.equal(typeof surplusRepair,'boolean');
   const wordCount=cert.sizes.find(s=>s.size===size).maxWords;
   const candidateAccepts=ws=>{const canonical=canonicalParity(ws,wordCount);return canonical!==null&&trace(canonical)!==null;};
   const recovery=createLexicalRecovery({...options,vocabulary,wordCount,payloadBytes:size,
    inspect:(text,opts)=>{
     if(text.split(' ').length!==wordCount)return {status:'invalid',parseCount:0};
     return layout.inspect(text,opts);
-   },candidateAccepts:grammarPruning?candidateAccepts:null});
-  // Only previously implemented lexical and order operations. No whole-word
+   },candidateAccepts:grammarPruning?candidateAccepts:null,allowExtraWordDeletion:surplusRepair});
+  // Optional surplus repair checks joins and deletions together. No whole-word
   // erasure or homophone claim, no attempt to infer the intended payload size.
   return Object.freeze({wordCount,accepts:candidateAccepts,recover(text,{allowRepair=true}={}){
    return recovery.recover(text,{allowRepair,repairProfile:'lexical-order-v2'});

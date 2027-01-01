@@ -41,10 +41,11 @@ export function loadHomophoneIndex(manifest,vocabulary){
 }
 // All candidates are enumerated before accepting any repair. Exactly one
 // edit operation; no semantic substitutions or combinations of edits.
-export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes,homophoneManifest=null,grammarRepair=null,candidateAccepts=null,maxCandidates=MAX_REPAIR_CANDIDATES,maxTotalParses=MAX_REPAIR_PARSES}){
+export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes,homophoneManifest=null,grammarRepair=null,candidateAccepts=null,allowExtraWordDeletion=false,maxCandidates=MAX_REPAIR_CANDIDATES,maxTotalParses=MAX_REPAIR_PARSES}){
  assert.ok(vocabulary&&typeof vocabulary[Symbol.iterator]==='function');
  assert.equal(typeof inspect,'function');
  assert.ok(candidateAccepts===null||typeof candidateAccepts==='function');
+ assert.equal(typeof allowExtraWordDeletion,'boolean');
  assert.ok(Number.isInteger(wordCount)&&wordCount>=2&&wordCount<=64);
  assert.ok(Number.isInteger(payloadBytes)&&payloadBytes>=1&&payloadBytes<=33);
  assert.ok(Number.isInteger(maxCandidates)&&maxCandidates>=1&&maxCandidates<=MAX_REPAIR_CANDIDATES);
@@ -133,7 +134,7 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
    }
   }else{
    for(let i=0;i+1<tokens.length&&!overflow;i++)add([...tokens.slice(0,i),tokens[i]+tokens[i+1],...tokens.slice(i+2)],'join-words');
-   if(grammarAware)for(let i=0;i<tokens.length&&!overflow;i++)add([...tokens.slice(0,i),...tokens.slice(i+1)],'extra-word-deletion');
+   if(grammarAware||allowExtraWordDeletion)for(let i=0;i<tokens.length&&!overflow;i++)add([...tokens.slice(0,i),...tokens.slice(i+1)],'extra-word-deletion');
   }
   if(overflow)return result('budget',{reason:'candidate-limit'});
   const valid=new Set(),kinds=new Set();let repairedText=null,validCandidates=0;
