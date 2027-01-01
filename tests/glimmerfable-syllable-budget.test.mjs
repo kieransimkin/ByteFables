@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {compileCountedGrammar} from '../experiments/mnemonic/counted-grammar.mjs';
-import {syllableScores,syllableCount,project,frontier,syllableQuality,CAPS} from '../experiments/mnemonic/glimmerfable-syllable-budget.mjs';
+import {syllableScores,syllableCount,project,frontier,syllableQuality,CAPS,resourceSize,compactTails,selectRepresentable} from '../experiments/mnemonic/glimmerfable-syllable-budget.mjs';
 const pair=(roots,words)=>({start:'r',nodes:{r:{accept:false,edges:[{words:roots,to:'s'}]},s:{accept:false,edges:[{words,to:'e'}]},e:{accept:true,edges:[]}}});
 const full=pair(['one','two','three','unknown'],['four','five','six']);
 const anchored=pair(['one','two'],['four','five','six']);
@@ -36,4 +36,29 @@ test('missing or out-of-range pronunciation evidence is excluded; opening not co
  assert.deepEqual([...syllableScores(evidence)],[['one',1],['two',2]]);
  assert.deepEqual(syllableQuality('Ben danced. One six. Two six.',syllables),{pairs:2,sum:9,maximum:5,overFour:1});
  assert.throws(()=>syllableQuality('Ben danced. Unknown six.',syllables));
+});
+
+test('equivalent suffix states compact without changing the language',()=>{
+ const duplicate={start:'r',nodes:{r:{accept:false,edges:[{words:['one'],to:'s'},{words:['two'],to:'t'}]},s:{accept:false,edges:[{words:['four','five'],to:'e'}]},t:{accept:false,edges:[{words:['four','five'],to:'e'}]},e:{accept:true,edges:[]}}};
+ const resource={sentences:[{id:'global',graph:duplicate},{id:'opening',graph:duplicate}],stories:[]};
+ const compact=compactTails(resource);
+ assert.deepEqual(compact.sentences[1],resource.sentences[1]);
+ assert.ok(resourceSize(compact).tokenOccurrences<resourceSize(resource).tokenOccurrences);
+ const pairs=g=>{const row=compileCountedGrammar('pair',g).rows[0];return Array.from({length:Number(row.capacity)},(_,i)=>row.unrankWords(BigInt(i)).join(' ')).sort();};
+ assert.deepEqual(pairs(compact.sentences[0].graph),pairs(duplicate));
+});
+test('resource-aware selection rejects oversized graphs and preserves compiler errors',()=>{
+ const rows=[{cap:2,feasible:false},{cap:3,feasible:true},{cap:4,feasible:true},{cap:5,feasible:true},{cap:6,feasible:true}];
+ const small={sentences:[{id:'global',graph:pair(['one'],['four'])}],stories:[]};
+ const big={sentences:[{id:'global',graph:full}],stories:[]};
+ const build=row=>{const resource=row.cap===3?big:small;return {resource,total:[BigInt(row.cap)],rawSize:resourceSize(resource)};};
+ let calls=0;
+ const result=selectRepresentable(rows,build,{tokenOccurrences:3,jsonChars:10000},()=>{
+  if(++calls===1)throw Error('Large genome exceeds 32 MB');
+  return {checked:true};
+ });
+ assert.equal(result.row.cap,5);assert.deepEqual(result.total,[5n]);assert.deepEqual(result.genome,{checked:true});
+ assert.deepEqual(result.attempts.map(x=>x.status),['capacity-infeasible','resource-infeasible','resource-infeasible','selected']);
+ assert.throws(()=>selectRepresentable(rows,build,{tokenOccurrences:3,jsonChars:10000},()=>{throw Error('Unrelated compiler failure');}),/Unrelated compiler failure/);
+ assert.throws(()=>selectRepresentable(rows,build,{tokenOccurrences:1,jsonChars:10000}),/No representable/);
 });
