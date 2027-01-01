@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330" role="img" aria-labelledby="title desc">
+<title id="title">GlimmerFable shared tail-fragment qualification</title>
+<desc id="desc">Token occurrences fell from 2,077,482 to 1,097,736, below the unchanged 2,000,000 limit. Both 16-bit arms qualified.</desc>
+<rect width="800" height="330" fill="white"/>
+<g font-family="sans-serif" fill="#17232d">
+<text x="28" y="34" font-size="20" font-weight="bold">Shared fragments remove 47.16% of token occurrences</text>
+<text x="28" y="58" font-size="14">Both 16-bit grounding modes · Hosted run 53164553803</text>
+<text x="28" y="110" font-size="15">Original</text><text x="28" y="166" font-size="15">Factored</text>
+<rect x="130" y="86" width="519.37" height="33" fill="#a9afb5" stroke="#344353"/>
+<rect x="130" y="142" width="274.43" height="33" fill="#377e75" stroke="#233f3c"/>
+<text x="140" y="108" font-size="15" font-weight="bold">2,077,482</text>
+<text x="140" y="164" font-size="15" fill="white" font-weight="bold">1,097,736</text>
+<path d="M630 76V190" stroke="#a14222" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="630" y="70" font-size="13" text-anchor="end" fill="#923b24">2,000,000 limit</text>
+<path d="M130 190H680 M130 190V196 M255 190V196 M380 190V196 M505 190V196 M630 190V196" fill="none" stroke="#344353"/>
+<g font-size="12" text-anchor="middle"><text x="130" y="212">0</text><text x="255" y="212">0.5M</text><text x="380" y="212">1.0M</text><text x="505" y="212">1.5M</text><text x="630" y="212">2.0M</text><text x="405" y="235">Grammar token occurrences</text></g>
+<text x="28" y="266" font-size="15" font-weight="bold">979,746 occurrences saved; same logical pair languages.</text>
+<text x="28" y="290" font-size="14">Qualified schedules: 22 words (256 bits), 24 words (264 bits).</text>
+<text x="28" y="312" font-size="12">Compiler ceiling unchanged. Hosted qualification is not human recall or production security evidence.</text>
+</g></svg>
