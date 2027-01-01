@@ -1,0 +1,969 @@
+{
+  "schema": "BFL-bass-ben-character-actions/1",
+  "status": "authored-research-draft",
+  "parent": "bass-ben-universe-scenes-v1.json",
+  "provenance": "Official crew profiles inspire proposed role frames, with scene-specific overrides. No action or scene is asserted as canon. Carlos food motifs from prior song inventory; Snail motion from owner-established name.",
+  "source": "https://kieransimkin.co.uk/bass-ben/",
+  "frames": [
+    {
+      "scene": "kitchen-disco",
+      "character": "bass-ben",
+      "verbs": [
+        "sampled",
+        "edited",
+        "composed",
+        "arranged"
+      ],
+      "objects": [
+        "tones",
+        "sounds",
+        "pulses",
+        "echoes",
+        "rhythms",
+        "beats",
+        "melodies",
+        "grooves"
+      ],
+      "modifiers": [
+        "deep",
+        "mellow",
+        "rhythmic",
+        "resonant",
+        "soft",
+        "lively",
+        "unusual",
+        "gentle"
+      ]
+    },
+    {
+      "scene": "kitchen-disco",
+      "character": "kandi-boom",
+      "verbs": [
+        "practised",
+        "invented",
+        "demonstrated",
+        "performed"
+      ],
+      "objects": [
+        "twirls",
+        "spins",
+        "shuffles",
+        "steps",
+        "routines",
+        "moves",
+        "dances",
+        "jumps"
+      ],
+      "modifiers": [
+        "energetic",
+        "graceful",
+        "playful",
+        "rapid",
+        "lively",
+        "cheerful",
+        "bouncy",
+        "funky"
+      ]
+    },
+    {
+      "scene": "kitchen-disco",
+      "character": "disco-ginge",
+      "verbs": [
+        "polished",
+        "decorated",
+        "displayed",
+        "collected"
+      ],
+      "objects": [
+        "mirrors",
+        "shades",
+        "globes",
+        "ornaments",
+        "glasses",
+        "sequins",
+        "bracelets",
+        "decorations"
+      ],
+      "modifiers": [
+        "sparkling",
+        "colourful",
+        "shiny",
+        "golden",
+        "silver",
+        "glittering",
+        "tiny",
+        "bright"
+      ]
+    },
+    {
+      "scene": "kitchen-disco",
+      "character": "granny-boom",
+      "verbs": [
+        "demonstrated",
+        "invented",
+        "practised",
+        "performed"
+      ],
+      "objects": [
+        "shuffles",
+        "turns",
+        "steps",
+        "spins",
+        "moves",
+        "routines",
+        "dances",
+        "twirls"
+      ],
+      "modifiers": [
+        "cheerful",
+        "graceful",
+        "playful",
+        "lively",
+        "gentle",
+        "bouncy",
+        "funky",
+        "energetic"
+      ]
+    },
+    {
+      "scene": "drusillas-zoo",
+      "character": "carlos-the-bat",
+      "verbs": [
+        "ate",
+        "sampled",
+        "tasted",
+        "enjoyed"
+      ],
+      "objects": [
+        "mangoes",
+        "bananas",
+        "pears",
+        "apples",
+        "peaches",
+        "berries",
+        "plums",
+        "grapes"
+      ],
+      "modifiers": [
+        "ripe",
+        "juicy",
+        "sweet",
+        "fresh",
+        "tiny",
+        "golden",
+        "delicious",
+        "colourful"
+      ]
+    },
+    {
+      "scene": "drusillas-zoo",
+      "character": "go-faster-snail",
+      "verbs": [
+        "traversed",
+        "mapped",
+        "explored",
+        "crossed"
+      ],
+      "objects": [
+        "paths",
+        "trails",
+        "tracks",
+        "routes",
+        "lanes",
+        "slopes",
+        "passages",
+        "crossings"
+      ],
+      "modifiers": [
+        "winding",
+        "narrow",
+        "rocky",
+        "long",
+        "short",
+        "twisting",
+        "uneven",
+        "mysterious"
+      ]
+    },
+    {
+      "scene": "drusillas-zoo",
+      "character": "rewind-the-cat",
+      "verbs": [
+        "chased",
+        "pounced",
+        "stalked",
+        "approached"
+      ],
+      "objects": [
+        "beetles",
+        "butterflies",
+        "moths",
+        "shadows",
+        "leaves",
+        "feathers",
+        "insects",
+        "flies"
+      ],
+      "modifiers": [
+        "tiny",
+        "fluttering",
+        "colourful",
+        "quick",
+        "elusive",
+        "curious",
+        "bright",
+        "playful"
+      ]
+    },
+    {
+      "scene": "drusillas-zoo",
+      "character": "kandi-boom",
+      "verbs": [
+        "practised",
+        "invented",
+        "demonstrated",
+        "performed"
+      ],
+      "objects": [
+        "twirls",
+        "spins",
+        "shuffles",
+        "steps",
+        "routines",
+        "moves",
+        "dances",
+        "jumps"
+      ],
+      "modifiers": [
+        "energetic",
+        "graceful",
+        "playful",
+        "rapid",
+        "lively",
+        "cheerful",
+        "bouncy",
+        "funky"
+      ]
+    },
+    {
+      "scene": "fish-tank",
+      "character": "flava-fish",
+      "verbs": [
+        "circled",
+        "explored",
+        "navigated",
+        "inspected"
+      ],
+      "objects": [
+        "rocks",
+        "reeds",
+        "plants",
+        "shells",
+        "caves",
+        "pebbles",
+        "tunnels",
+        "arches"
+      ],
+      "modifiers": [
+        "tiny",
+        "colourful",
+        "smooth",
+        "sparkling",
+        "golden",
+        "silver",
+        "submerged",
+        "hidden"
+      ]
+    },
+    {
+      "scene": "fish-tank",
+      "character": "the-amen-snake",
+      "verbs": [
+        "traced",
+        "mimicked",
+        "copied",
+        "curved"
+      ],
+      "objects": [
+        "curves",
+        "swirls",
+        "spirals",
+        "loops",
+        "patterns",
+        "shapes",
+        "ripples",
+        "waves"
+      ],
+      "modifiers": [
+        "winding",
+        "smooth",
+        "wavy",
+        "flowing",
+        "tiny",
+        "intricate",
+        "colourful",
+        "graceful"
+      ]
+    },
+    {
+      "scene": "fish-tank",
+      "character": "wob-wob-the-robot",
+      "verbs": [
+        "scanned",
+        "measured",
+        "analysed",
+        "detected"
+      ],
+      "objects": [
+        "signals",
+        "pulses",
+        "patterns",
+        "reflections",
+        "sounds",
+        "echoes",
+        "movements",
+        "vibrations"
+      ],
+      "modifiers": [
+        "tiny",
+        "changing",
+        "gentle",
+        "strong",
+        "unusual",
+        "regular",
+        "complex",
+        "rhythmic"
+      ]
+    },
+    {
+      "scene": "fish-tank",
+      "character": "bass-ben",
+      "verbs": [
+        "sampled",
+        "recorded",
+        "mixed",
+        "edited"
+      ],
+      "objects": [
+        "splashes",
+        "gurgles",
+        "tones",
+        "sounds",
+        "noises",
+        "pulses",
+        "echoes",
+        "rhythms"
+      ],
+      "modifiers": [
+        "gentle",
+        "bubbly",
+        "rhythmic",
+        "unusual",
+        "soft",
+        "deep",
+        "resonant",
+        "mellow"
+      ]
+    },
+    {
+      "scene": "farmyard",
+      "character": "rewind-the-cat",
+      "verbs": [
+        "chased",
+        "pounced",
+        "stalked",
+        "approached"
+      ],
+      "objects": [
+        "beetles",
+        "butterflies",
+        "moths",
+        "shadows",
+        "leaves",
+        "feathers",
+        "insects",
+        "flies"
+      ],
+      "modifiers": [
+        "tiny",
+        "fluttering",
+        "colourful",
+        "quick",
+        "elusive",
+        "curious",
+        "bright",
+        "playful"
+      ]
+    },
+    {
+      "scene": "farmyard",
+      "character": "granny-boom",
+      "verbs": [
+        "fed",
+        "greeted",
+        "visited",
+        "admired"
+      ],
+      "objects": [
+        "chickens",
+        "ducks",
+        "sheep",
+        "cows",
+        "goats",
+        "lambs",
+        "geese",
+        "ponies"
+      ],
+      "modifiers": [
+        "sleepy",
+        "tiny",
+        "curious",
+        "friendly",
+        "noisy",
+        "lively",
+        "playful",
+        "hungry"
+      ]
+    },
+    {
+      "scene": "farmyard",
+      "character": "go-faster-snail",
+      "verbs": [
+        "traversed",
+        "mapped",
+        "explored",
+        "crossed"
+      ],
+      "objects": [
+        "paths",
+        "trails",
+        "tracks",
+        "routes",
+        "lanes",
+        "slopes",
+        "passages",
+        "crossings"
+      ],
+      "modifiers": [
+        "winding",
+        "narrow",
+        "rocky",
+        "long",
+        "short",
+        "twisting",
+        "uneven",
+        "mysterious"
+      ]
+    },
+    {
+      "scene": "farmyard",
+      "character": "the-amen-snake",
+      "verbs": [
+        "traced",
+        "mimicked",
+        "copied",
+        "curved"
+      ],
+      "objects": [
+        "curves",
+        "swirls",
+        "spirals",
+        "loops",
+        "patterns",
+        "shapes",
+        "ripples",
+        "waves"
+      ],
+      "modifiers": [
+        "winding",
+        "smooth",
+        "wavy",
+        "flowing",
+        "tiny",
+        "intricate",
+        "colourful",
+        "graceful"
+      ]
+    },
+    {
+      "scene": "snowy-dance-floor",
+      "character": "kandi-boom",
+      "verbs": [
+        "practised",
+        "invented",
+        "demonstrated",
+        "performed"
+      ],
+      "objects": [
+        "twirls",
+        "spins",
+        "shuffles",
+        "steps",
+        "routines",
+        "moves",
+        "dances",
+        "jumps"
+      ],
+      "modifiers": [
+        "energetic",
+        "graceful",
+        "playful",
+        "rapid",
+        "lively",
+        "cheerful",
+        "bouncy",
+        "funky"
+      ]
+    },
+    {
+      "scene": "snowy-dance-floor",
+      "character": "disco-ginge",
+      "verbs": [
+        "polished",
+        "decorated",
+        "displayed",
+        "collected"
+      ],
+      "objects": [
+        "mirrors",
+        "shades",
+        "globes",
+        "ornaments",
+        "glasses",
+        "sequins",
+        "bracelets",
+        "decorations"
+      ],
+      "modifiers": [
+        "sparkling",
+        "colourful",
+        "shiny",
+        "golden",
+        "silver",
+        "glittering",
+        "tiny",
+        "bright"
+      ]
+    },
+    {
+      "scene": "snowy-dance-floor",
+      "character": "granny-boom",
+      "verbs": [
+        "demonstrated",
+        "invented",
+        "practised",
+        "performed"
+      ],
+      "objects": [
+        "shuffles",
+        "turns",
+        "steps",
+        "spins",
+        "moves",
+        "routines",
+        "dances",
+        "twirls"
+      ],
+      "modifiers": [
+        "cheerful",
+        "graceful",
+        "playful",
+        "lively",
+        "gentle",
+        "bouncy",
+        "funky",
+        "energetic"
+      ]
+    },
+    {
+      "scene": "snowy-dance-floor",
+      "character": "wob-wob-the-robot",
+      "verbs": [
+        "scanned",
+        "measured",
+        "analysed",
+        "detected"
+      ],
+      "objects": [
+        "signals",
+        "pulses",
+        "patterns",
+        "reflections",
+        "sounds",
+        "echoes",
+        "movements",
+        "vibrations"
+      ],
+      "modifiers": [
+        "tiny",
+        "changing",
+        "gentle",
+        "strong",
+        "unusual",
+        "regular",
+        "complex",
+        "rhythmic"
+      ]
+    },
+    {
+      "scene": "pond",
+      "character": "flava-fish",
+      "verbs": [
+        "circled",
+        "explored",
+        "navigated",
+        "inspected"
+      ],
+      "objects": [
+        "rocks",
+        "reeds",
+        "plants",
+        "shells",
+        "caves",
+        "pebbles",
+        "tunnels",
+        "arches"
+      ],
+      "modifiers": [
+        "tiny",
+        "colourful",
+        "smooth",
+        "sparkling",
+        "golden",
+        "silver",
+        "submerged",
+        "hidden"
+      ]
+    },
+    {
+      "scene": "pond",
+      "character": "the-amen-snake",
+      "verbs": [
+        "traced",
+        "mimicked",
+        "copied",
+        "curved"
+      ],
+      "objects": [
+        "curves",
+        "swirls",
+        "spirals",
+        "loops",
+        "patterns",
+        "shapes",
+        "ripples",
+        "waves"
+      ],
+      "modifiers": [
+        "winding",
+        "smooth",
+        "wavy",
+        "flowing",
+        "tiny",
+        "intricate",
+        "colourful",
+        "graceful"
+      ]
+    },
+    {
+      "scene": "pond",
+      "character": "carlos-the-bat",
+      "verbs": [
+        "chased",
+        "tracked",
+        "photographed",
+        "sketched"
+      ],
+      "objects": [
+        "moths",
+        "beetles",
+        "flies",
+        "insects",
+        "butterflies",
+        "dragonflies",
+        "flowers",
+        "leaves"
+      ],
+      "modifiers": [
+        "tiny",
+        "fluttering",
+        "colourful",
+        "quick",
+        "elusive",
+        "curious",
+        "bright",
+        "delicate"
+      ]
+    },
+    {
+      "scene": "pond",
+      "character": "go-faster-snail",
+      "verbs": [
+        "traversed",
+        "mapped",
+        "explored",
+        "crossed"
+      ],
+      "objects": [
+        "paths",
+        "trails",
+        "tracks",
+        "routes",
+        "lanes",
+        "slopes",
+        "passages",
+        "crossings"
+      ],
+      "modifiers": [
+        "winding",
+        "narrow",
+        "rocky",
+        "long",
+        "short",
+        "twisting",
+        "uneven",
+        "mysterious"
+      ]
+    },
+    {
+      "scene": "moon",
+      "character": "bass-ben",
+      "verbs": [
+        "sampled",
+        "edited",
+        "composed",
+        "arranged"
+      ],
+      "objects": [
+        "tones",
+        "sounds",
+        "pulses",
+        "echoes",
+        "rhythms",
+        "beats",
+        "melodies",
+        "grooves"
+      ],
+      "modifiers": [
+        "deep",
+        "mellow",
+        "rhythmic",
+        "resonant",
+        "soft",
+        "lively",
+        "unusual",
+        "gentle"
+      ]
+    },
+    {
+      "scene": "moon",
+      "character": "wob-wob-the-robot",
+      "verbs": [
+        "scanned",
+        "measured",
+        "analysed",
+        "detected"
+      ],
+      "objects": [
+        "signals",
+        "pulses",
+        "patterns",
+        "reflections",
+        "sounds",
+        "echoes",
+        "movements",
+        "vibrations"
+      ],
+      "modifiers": [
+        "tiny",
+        "changing",
+        "gentle",
+        "strong",
+        "unusual",
+        "regular",
+        "complex",
+        "rhythmic"
+      ]
+    },
+    {
+      "scene": "moon",
+      "character": "carlos-the-bat",
+      "verbs": [
+        "mapped",
+        "explored",
+        "surveyed",
+        "photographed"
+      ],
+      "objects": [
+        "caverns",
+        "caves",
+        "tunnels",
+        "valleys",
+        "ridges",
+        "craters",
+        "passages",
+        "hollows"
+      ],
+      "modifiers": [
+        "hidden",
+        "winding",
+        "narrow",
+        "rocky",
+        "mysterious",
+        "shadowy",
+        "distant",
+        "deep"
+      ]
+    },
+    {
+      "scene": "moon",
+      "character": "disco-ginge",
+      "verbs": [
+        "photographed",
+        "sketched",
+        "admired",
+        "charted"
+      ],
+      "objects": [
+        "stars",
+        "planets",
+        "constellations",
+        "moons",
+        "comets",
+        "nebulas",
+        "galaxies",
+        "clusters"
+      ],
+      "modifiers": [
+        "distant",
+        "glittering",
+        "bright",
+        "mysterious",
+        "enormous",
+        "tiny",
+        "silver",
+        "golden"
+      ]
+    },
+    {
+      "scene": "london-bridge",
+      "character": "rewind-the-cat",
+      "verbs": [
+        "chased",
+        "pounced",
+        "stalked",
+        "approached"
+      ],
+      "objects": [
+        "beetles",
+        "butterflies",
+        "moths",
+        "shadows",
+        "leaves",
+        "feathers",
+        "insects",
+        "flies"
+      ],
+      "modifiers": [
+        "tiny",
+        "fluttering",
+        "colourful",
+        "quick",
+        "elusive",
+        "curious",
+        "bright",
+        "playful"
+      ]
+    },
+    {
+      "scene": "london-bridge",
+      "character": "kandi-boom",
+      "verbs": [
+        "photographed",
+        "sketched",
+        "admired",
+        "compared"
+      ],
+      "objects": [
+        "boats",
+        "barges",
+        "ferries",
+        "bridges",
+        "towers",
+        "rooftops",
+        "buildings",
+        "landmarks"
+      ],
+      "modifiers": [
+        "colourful",
+        "distant",
+        "tiny",
+        "bright",
+        "unusual",
+        "golden",
+        "tall",
+        "historic"
+      ]
+    },
+    {
+      "scene": "london-bridge",
+      "character": "granny-boom",
+      "verbs": [
+        "photographed",
+        "sketched",
+        "admired",
+        "remembered"
+      ],
+      "objects": [
+        "bridges",
+        "towers",
+        "streets",
+        "landmarks",
+        "buildings",
+        "rooftops",
+        "statues",
+        "monuments"
+      ],
+      "modifiers": [
+        "historic",
+        "tall",
+        "distant",
+        "unusual",
+        "golden",
+        "colourful",
+        "familiar",
+        "old"
+      ]
+    },
+    {
+      "scene": "london-bridge",
+      "character": "go-faster-snail",
+      "verbs": [
+        "traversed",
+        "mapped",
+        "explored",
+        "crossed"
+      ],
+      "objects": [
+        "paths",
+        "trails",
+        "tracks",
+        "routes",
+        "lanes",
+        "slopes",
+        "passages",
+        "crossings"
+      ],
+      "modifiers": [
+        "winding",
+        "narrow",
+        "rocky",
+        "long",
+        "short",
+        "twisting",
+        "uneven",
+        "mysterious"
+      ]
+    }
+  ]
+}
