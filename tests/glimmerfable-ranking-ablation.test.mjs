@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {compareMatchedAblation} from '../experiments/mnemonic/glimmerfable-ranking-ablation-summary.mjs';
 
 function fixture(root,name,control,policy,changes={}){
- const dir=join(root,name);mkdirSync(dir,{recursive:true});
+ const dir=join(root,name);const dataDir=changes.nested?join(dir,'census-results'):dir;mkdirSync(dataDir,{recursive:true});
  const dimensions=control==='pair-only'?2:4;
  const exchange={
   status:'complete',
@@ -38,10 +38,10 @@ function fixture(root,name,control,policy,changes={}){
    {cap:5,floor:253,status:'qualified',schedule:changes.strictSchedule??[24,25,171,176],vocabulary:790,targetMet:false,id:name+'-strict'}
   ]
  };
- writeFileSync(join(dir,'report.json'),JSON.stringify(report));
+ writeFileSync(join(dataDir,'report.json'),JSON.stringify(report));
  const time='User time (seconds): 2.5\nSystem time (seconds): 0.5\nElapsed (wall clock) time (h:mm:ss or m:ss): 0:03.00\nMaximum resident set size (kbytes): 123456\nExit status: 0\n';
- writeFileSync(join(dir,'palette-resource-usage.txt'),time);
- writeFileSync(join(dir,'resource-usage.txt'),time);
+ writeFileSync(join(dataDir,'palette-resource-usage.txt'),time);
+ writeFileSync(join(dataDir,'resource-usage.txt'),time);
  return dir;
 }
 function withFixtures(fn){
@@ -50,7 +50,7 @@ function withFixtures(fn){
 }
 test('matched ablation accepts pair-only ranking with the same four-dimensional live guard',()=>{
  withFixtures(root=>{
-  const pe=fixture(root,'pair-exact','pair-only','exact',{checks:200,massChecks:16,massRefusals:2});
+  const pe=fixture(root,'pair-exact','pair-only','exact',{checks:200,massChecks:16,massRefusals:2,nested:true});
   const fe=fixture(root,'full-exact','four-dimensional','exact',{checks:150,massChecks:10});
   const pn=fixture(root,'pair-near','pair-only','near-phone',{checks:220,massChecks:18,massRefusals:3});
   const fn=fixture(root,'full-near','four-dimensional','near-phone',{checks:160,massChecks:11});
