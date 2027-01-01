@@ -55,7 +55,8 @@ export function structuralCapacity(machine,maxWords=22){
   for(const [key,n] of values){masks[Math.floor(key/stride)]+=n;fragments[key%stride]+=n;total+=n;}
   const presence=Object.fromEntries(FAMILIES.map((family,i)=>[family,masks.reduce((n,m,j)=>n+((j&(1<<i))?m:0n),0n)]));
   const diverse=masks.reduce((n,m,j)=>n+((j&&(j&(j-1)))?m:0n),0n);
-  return {words,total,masks:masks.flatMap((n,mask)=>n?[{families:FAMILIES.filter((_,i)=>mask&(1<<i)),mass:n}]:[]),fragments:fragments.flatMap((n,count)=>n?[{count,mass:n}]:[]),presence,diverse};
+  const fraction=n=>total?Number(n*1000000n/total):null;
+  return {words,total,diversePartsPerMillion:fraction(diverse),presencePartsPerMillion:Object.fromEntries(Object.entries(presence).map(([k,n])=>[k,fraction(n)])),masks:masks.flatMap((n,mask)=>n?[{families:FAMILIES.filter((_,i)=>mask&(1<<i)),mass:n}]:[]),fragments:fragments.flatMap((n,count)=>n?[{count,mass:n}]:[]),presence,diverse};
  });
 }
 export function structuralReceipt(resource,total,widths){
