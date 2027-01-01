@@ -19,6 +19,7 @@ import {BASE_ID,minimumSchedule} from './checksum-width-ablation.mjs';
 import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
 import {buildBranching,inspectBranching,splitEventComponents,TARGET_WORDS} from './glimmerfable-branching-fragments.mjs';
 import {vocabularyBound} from './glimmerfable-described-commands.mjs';
+import {structuralReceipt,structuralFamily,FAMILIES} from './glimmerfable-structural-capacity.mjs';
 import {inspectDebt} from './glimmerfable-branching-debt.mjs';
 import {inspectSceneEvent} from './glimmerfable-scene-fragments.mjs';
 import {materializeProjected} from './glimmerfable-direct-tail-materialization.mjs';
@@ -52,7 +53,7 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
  assert.ok([...vocabulary].every(w=>allowed.has(w)));
  const layout=createStatefulWordLayout(genome),trace=traceFor(resource),witnesses=[],openingForms={},groupHits=Object.fromEntries(groups.map(g=>[g.id,0]));
  const memberships=groups.map(g=>({id:g.id,first:new Set(g.first),second:new Set(g.second)}));
- let canonical=0,wordsOnly=0,tailClauses=0;const structurePatterns={},widthCounts={},eventComponentPatterns={},familyCounts={},groundingDebt={borrowed:0,repaid:0,ungrounded:0};
+ let canonical=0,wordsOnly=0,tailClauses=0;const structurePatterns={},widthCounts={},eventComponentPatterns={},familyCounts={},emittedFamilyPatterns={},emittedFragmentCounts={},groundingDebt={borrowed:0,repaid:0,ungrounded:0};
  for(const size of SIZES){
   const fixtures=['00'.repeat(size),'ff'.repeat(size),...Array.from({length:size<=33?64:1},(_,i)=>Array.from({length:Math.ceil(size/32)},(_,j)=>sha(DOMAIN+':'+size+':'+i+':'+j)).join('').slice(0,size*2))];
   for(const [index,payload] of fixtures.entries()){
@@ -76,6 +77,9 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
    if(size<=33){
     const result=layout.inspect(e.value.replaceAll('.',''));assert.equal(result.status,'unique-payload');assert.equal(result.parseCount,1);assert.equal(result.payload,payload);wordsOnly++;
     const histogram=structurePatterns[size]??={};histogram[pattern]=(histogram[pattern]??0)+1;
+    const present=new Set(path.slice(1).map(id=>structuralFamily(id,1))),familyKey=FAMILIES.filter(f=>present.has(f)).join('+')||'opening-only';
+    const families=emittedFamilyPatterns[size]??={};families[familyKey]=(families[familyKey]??0)+1;
+    const fragmentCounts=emittedFragmentCounts[size]??={};fragmentCounts[tails.length]=(fragmentCounts[tails.length]??0)+1;
     for(const ws of [op,...tails])widthCounts[ws.length]=(widthCounts[ws.length]??0)+1;
     const key=path[0]+':'+op.length;openingForms[key]=(openingForms[key]??0)+1;
     for(const ws of tails){tailClauses++;if(ws.length===2)for(const g of memberships)if(g.first.has(ws[0])&&g.second.has(ws[1]))groupHits[g.id]++;}
@@ -83,7 +87,7 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
    }
   }
  }
- return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,groundingDebt,groupHits,witnesses};
+ return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,emittedFamilyPatterns,emittedFragmentCounts,groundingDebt,groupHits,witnesses};
 }
 function main(){
  const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant));
@@ -115,6 +119,7 @@ function main(){
    const u=projectedMass(full,groups,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
    const base={policy,strategy,variant,mode,cap,floor,parentId:id,openingCoverage:coverage,openingReceipts:receipts,anchoredPairs:String(u.A),fullPairs:String(u.F)};
    if(!coverage||!u.A||!u.F){results.push({...base,status:'capacity-infeasible'});continue;}
+   let structuralMass=null;
    try{
     let built=materializeProjected(parent,u,mode,{limits:XL_RESOURCE_LIMITS});
     if(!built.resource){const {resource,total,...receipt}=built;results.push({...base,status:'representation-refused',...receipt});continue;}
@@ -133,11 +138,14 @@ function main(){
     const next=buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed,sceneProjection,commandProjection,adaptive,targetAdaptive});
     if(!next.resource){results.push({...base,status:'representation-refused',...next});continue;}
     const {resource,total,patterns,...receipt}=next;
+    // Report target-width mass even if the encoder needs a longer schedule.
+    const predicted=minimumSchedule(w=>total[w]??0n,16);
+    structuralMass=structuralReceipt(resource,total,[21,22,...predicted.slice(0,2).filter(w=>w<=64)]);
     const {genome,...q}=qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate);
     const primary=q.schedule.slice(0,2);
     writeFileSync(join(out,q.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
-    results.push({...base,status:'qualified',...receipt,...q,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))});
-   }catch(e){results.push({...base,status:'rejected',error:String(e.stack??e).slice(0,3000)});}
+    results.push({...base,status:'qualified',...receipt,...q,structuralMass,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))});
+   }catch(e){results.push({...base,status:'rejected',structuralMass,error:String(e.stack??e).slice(0,3000)});}
   }
  }
  const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,strategy,variant,targetWords:TARGET_WORDS,paletteBounds,portfolio:a.portfolio??null,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Deterministic mixed-width rank space; 21/22 is a target, not a guaranteed schedule. All tokens are screened; lexical evidence and contextual review remain incomplete. Width patterns are theoretical accepted patterns and sampled emitted patterns, not proof every pattern appears in the checksum-constrained image.'};
