@@ -39,6 +39,8 @@ on:
       - 'tests/glimmerfable-capacity-gap.test.mjs'
       - 'experiments/mnemonic/glimmerfable-described-actor-events.mjs'
       - 'tests/glimmerfable-described-actor-events.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-prefix-disjoint-pairs.mjs'
+      - 'tests/glimmerfable-prefix-disjoint-pairs.test.mjs'
       - 'experiments/mnemonic/bass-ben-universe-inventory-v1.json'
       - 'experiments/mnemonic/bass-ben-universe-scenes-v1.json'
       - 'experiments/mnemonic/bass-ben-alias-pronunciations-v1.json'
@@ -84,6 +86,8 @@ on:
       - 'tests/glimmerfable-capacity-gap.test.mjs'
       - 'experiments/mnemonic/glimmerfable-described-actor-events.mjs'
       - 'tests/glimmerfable-described-actor-events.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-prefix-disjoint-pairs.mjs'
+      - 'tests/glimmerfable-prefix-disjoint-pairs.test.mjs'
       - 'experiments/mnemonic/bass-ben-universe-inventory-v1.json'
       - 'experiments/mnemonic/bass-ben-universe-scenes-v1.json'
       - 'experiments/mnemonic/bass-ben-alias-pronunciations-v1.json'
@@ -108,7 +112,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/glimmerfable-scene-fragments.test.mjs tests/glimmerfable-described-commands.test.mjs tests/glimmerfable-palette-readiness.test.mjs tests/glimmerfable-branching-debt.test.mjs tests/glimmerfable-structural-capacity.test.mjs tests/glimmerfable-diverse-language.test.mjs tests/glimmerfable-opening-universe-audit.test.mjs tests/glimmerfable-named-subjects.test.mjs tests/glimmerfable-capacity-gap.test.mjs tests/glimmerfable-described-actor-events.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
+      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/glimmerfable-scene-fragments.test.mjs tests/glimmerfable-described-commands.test.mjs tests/glimmerfable-palette-readiness.test.mjs tests/glimmerfable-branching-debt.test.mjs tests/glimmerfable-structural-capacity.test.mjs tests/glimmerfable-diverse-language.test.mjs tests/glimmerfable-opening-universe-audit.test.mjs tests/glimmerfable-named-subjects.test.mjs tests/glimmerfable-capacity-gap.test.mjs tests/glimmerfable-described-actor-events.test.mjs tests/glimmerfable-prefix-disjoint-pairs.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
