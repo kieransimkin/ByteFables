@@ -1,0 +1,209 @@
+{
+  "schema": "BFL-syntaxfable-codec-omission-hosted/1",
+  "workflowRun": 53091224335,
+  "artifactId": 18381669532,
+  "artifactSha256": "102a36a342e0c14b7bd6ecb872ee0eca728b7fa4946f20157e3447c90a054599",
+  "reportSha256": "5e4934df469d548a97a027676521b332bc39cfeb084aaad1cd73ef8fd56d530f",
+  "auditSha256": "2daf236cf660081355220c7986a37eb03b137007538f31a32665233f29467bbf",
+  "summaryCanonicalSha256": "518efb300e3f73be05324ac6d038ec554bacc7e0cf7598f340e8c8931bcc924e",
+  "contributionReportSha256": "607e1cdda539e4ea7d0d5b498e94ce1dba1c11e0fcda8b0336cbadbb14becfa0",
+  "scoreReportSha256": "f89f7bca88290214cc2a5332f14eff06607ac0bc36ea9d1dcd1b4c2662f78c35",
+  "counts": {
+    "namespaceWidthChecks": 178,
+    "transitionMatrices": 3026,
+    "matchedPairChecks": 347456,
+    "rankCorrelationChecks": 1246
+  },
+  "widthTotals": {
+    "32": {
+      "pairs": 128160,
+      "unchanged": 111459,
+      "reversedStrict": 9725,
+      "strictToTie": 6976,
+      "tieToStrict": 0
+    },
+    "33": {
+      "pairs": 128160,
+      "unchanged": 112439,
+      "reversedStrict": 8696,
+      "strictToTie": 7025,
+      "tieToStrict": 0
+    }
+  },
+  "illustrativeColumns": [
+    "reversedStrict",
+    "strictToTie",
+    "tieToStrict",
+    "fullOmittedSpearman",
+    "newlyFallback"
+  ],
+  "illustrative": {
+    "32": {
+      "combined": {
+        "b": [
+          24,
+          0,
+          0,
+          0.9876289052436251,
+          0
+        ],
+        "c": [
+          243,
+          14,
+          0,
+          0.8485330501420442,
+          21
+        ],
+        "w": [
+          567,
+          1,
+          0,
+          0.30070283289533034,
+          0
+        ]
+      },
+      "combined-factor-edge": {
+        "b": [
+          7,
+          0,
+          0,
+          0.9996857879471479,
+          0
+        ],
+        "c": [
+          25,
+          0,
+          0,
+          0.998316145665485,
+          0
+        ],
+        "m": [
+          105,
+          0,
+          0,
+          0.9641893475522222,
+          0
+        ],
+        "n": [
+          246,
+          0,
+          0,
+          0.8535749860838485,
+          0
+        ],
+        "s": [
+          35,
+          0,
+          0,
+          0.995382767409838,
+          0
+        ],
+        "t": [
+          60,
+          0,
+          0,
+          0.9884620455277884,
+          0
+        ],
+        "w": [
+          59,
+          0,
+          0,
+          0.9881232971025108,
+          0
+        ],
+        "z": [
+          104,
+          0,
+          0,
+          0.9677969267278,
+          0
+        ]
+      }
+    },
+    "33": {
+      "combined": {
+        "b": [
+          24,
+          0,
+          0,
+          0.9852507050547509,
+          0
+        ],
+        "c": [
+          259,
+          19,
+          0,
+          0.8386009446599161,
+          29
+        ],
+        "w": [
+          507,
+          1,
+          0,
+          0.4165253061346301,
+          0
+        ]
+      },
+      "combined-factor-edge": {
+        "b": [
+          3,
+          0,
+          0,
+          0.9997648902821317,
+          0
+        ],
+        "c": [
+          20,
+          0,
+          0,
+          0.9982418041191808,
+          0
+        ],
+        "m": [
+          96,
+          0,
+          0,
+          0.9776067149093253,
+          0
+        ],
+        "n": [
+          218,
+          0,
+          0,
+          0.8578948524887938,
+          0
+        ],
+        "s": [
+          36,
+          0,
+          0,
+          0.9964784812351684,
+          0
+        ],
+        "t": [
+          46,
+          0,
+          0,
+          0.9928983681481265,
+          0
+        ],
+        "w": [
+          44,
+          0,
+          0,
+          0.9924655025927984,
+          0
+        ],
+        "z": [
+          97,
+          0,
+          0,
+          0.97640296780242,
+          0
+        ]
+      }
+    }
+  },
+  "limitations": "Independent NumPy/SciPy recomputation of archived transitions and rank statistics; not independent feature extraction. Aggregated comparisons repeat related stimuli and are not independent observations."
+}
