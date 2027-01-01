@@ -1,0 +1,476 @@
+{
+  "schema": "BFL-syntaxfable-blimp-source-metadata/1",
+  "blimpCommit": "3e56b06fcabca9b30822fc66435fca6b1aa40bb1",
+  "method": "All 67 pinned JSONL files retrieved through GitHub connector; counted rows, distinct numeric pair IDs, raw fields, raw categories and exact raw-identical pairs. No score evaluation.",
+  "paradigms": [
+    {
+      "uid": "adjunct_island",
+      "sourceField": "syntax",
+      "sourceCategory": "island_effects",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "anaphor_gender_agreement",
+      "sourceField": "morphology",
+      "sourceCategory": "anaphor_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "anaphor_number_agreement",
+      "sourceField": "morphology",
+      "sourceCategory": "anaphor_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "animate_subject_passive",
+      "sourceField": "syntax",
+      "sourceCategory": "s-selection",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "animate_subject_trans",
+      "sourceField": "syntax",
+      "sourceCategory": "s-selection",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "causative",
+      "sourceField": "syntax",
+      "sourceCategory": "argument_structure",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "complex_NP_island",
+      "sourceField": "syntax",
+      "sourceCategory": "island_effects",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "coordinate_structure_constraint_complex_left_branch",
+      "sourceField": "syntax",
+      "sourceCategory": "island_effects",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "coordinate_structure_constraint_object_extraction",
+      "sourceField": "syntax",
+      "sourceCategory": "island_effects",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "determiner_noun_agreement_1",
+      "sourceField": "morphology",
+      "sourceCategory": "determiner_noun_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "determiner_noun_agreement_2",
+      "sourceField": "morphology",
+      "sourceCategory": "determiner_noun_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "determiner_noun_agreement_irregular_1",
+      "sourceField": "morphology",
+      "sourceCategory": "determiner_noun_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "determiner_noun_agreement_irregular_2",
+      "sourceField": "morphology",
+      "sourceCategory": "determiner_noun_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "determiner_noun_agreement_with_adj_2",
+      "sourceField": "morphology",
+      "sourceCategory": "determiner_noun_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "determiner_noun_agreement_with_adj_irregular_1",
+      "sourceField": "morphology",
+      "sourceCategory": "determiner_noun_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "determiner_noun_agreement_with_adj_irregular_2",
+      "sourceField": "morphology",
+      "sourceCategory": "determiner_noun_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "determiner_noun_agreement_with_adjective_1",
+      "sourceField": "morphology",
+      "sourceCategory": "determiner_noun_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "distractor_agreement_relational_noun",
+      "sourceField": "morphology",
+      "sourceCategory": "subject_verb_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "distractor_agreement_relative_clause",
+      "sourceField": "morphology",
+      "sourceCategory": "subject_verb_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "drop_argument",
+      "sourceField": "syntax",
+      "sourceCategory": "argument_structure",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "ellipsis_n_bar_1",
+      "sourceField": "syntax",
+      "sourceCategory": "ellipsis",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "ellipsis_n_bar_2",
+      "sourceField": "syntax",
+      "sourceCategory": "ellipsis",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "existential_there_object_raising",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "control_raising",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "existential_there_quantifiers_1",
+      "sourceField": "semantics",
+      "sourceCategory": "quantifiers",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "existential_there_quantifiers_2",
+      "sourceField": "semantics",
+      "sourceCategory": "quantifiers",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "existential_there_subject_raising",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "control_raising",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "expletive_it_object_raising",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "control_raising",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "inchoative",
+      "sourceField": "syntax",
+      "sourceCategory": "argument_structure",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "intransitive",
+      "sourceField": "syntax",
+      "sourceCategory": "argument_structure",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "irregular_past_participle_adjectives",
+      "sourceField": "morphology",
+      "sourceCategory": "irregular_forms",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "irregular_past_participle_verbs",
+      "sourceField": "morphology",
+      "sourceCategory": "irregular_forms",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "irregular_plural_subject_verb_agreement_1",
+      "sourceField": "morphology",
+      "sourceCategory": "subject_verb_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "irregular_plural_subject_verb_agreement_2",
+      "sourceField": "morphology",
+      "sourceCategory": "subject_verb_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "left_branch_island_echo_question",
+      "sourceField": "syntax",
+      "sourceCategory": "island_effects",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "left_branch_island_simple_question",
+      "sourceField": "syntax",
+      "sourceCategory": "island_effects",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "matrix_question_npi_licensor_present",
+      "sourceField": "semantics",
+      "sourceCategory": "npi_licensing",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "npi_present_1",
+      "sourceField": "semantics",
+      "sourceCategory": "npi_licensing",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "npi_present_2",
+      "sourceField": "semantics",
+      "sourceCategory": "npi_licensing",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "only_npi_licensor_present",
+      "sourceField": "semantics",
+      "sourceCategory": "npi_licensing",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "only_npi_scope",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "npi_licensing",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "passive_1",
+      "sourceField": "syntax",
+      "sourceCategory": "argument_structure",
+      "pairs": 1000,
+      "rawIdentical": 2
+    },
+    {
+      "uid": "passive_2",
+      "sourceField": "syntax",
+      "sourceCategory": "argument_structure",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "principle_A_c_command",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "binding",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "principle_A_case_1",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "binding",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "principle_A_case_2",
+      "sourceField": "syntax/semantics",
+      "sourceCategory": "binding",
+      "pairs": 1000,
+      "rawIdentical": 5
+    },
+    {
+      "uid": "principle_A_domain_1",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "binding",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "principle_A_domain_2",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "binding",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "principle_A_domain_3",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "binding",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "principle_A_reconstruction",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "binding",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "regular_plural_subject_verb_agreement_1",
+      "sourceField": "morphology",
+      "sourceCategory": "subject_verb_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "regular_plural_subject_verb_agreement_2",
+      "sourceField": "morphology",
+      "sourceCategory": "subject_verb_agreement",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "sentential_negation_npi_licensor_present",
+      "sourceField": "semantics",
+      "sourceCategory": "npi_licensing",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "sentential_negation_npi_scope",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "npi_licensing",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "sentential_subject_island",
+      "sourceField": "syntax",
+      "sourceCategory": "island_effects",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "superlative_quantifiers_1",
+      "sourceField": "semantics",
+      "sourceCategory": "quantifiers",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "superlative_quantifiers_2",
+      "sourceField": "semantics",
+      "sourceCategory": "quantifiers",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "tough_vs_raising_1",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "control_raising",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "tough_vs_raising_2",
+      "sourceField": "syntax_semantics",
+      "sourceCategory": "control_raising",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "transitive",
+      "sourceField": "syntax",
+      "sourceCategory": "argument_structure",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "wh_island",
+      "sourceField": "syntax",
+      "sourceCategory": "island_effects",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "wh_questions_object_gap",
+      "sourceField": "syntax",
+      "sourceCategory": "filler_gap_dependency",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "wh_questions_subject_gap",
+      "sourceField": "syntax",
+      "sourceCategory": "filler_gap_dependency",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "wh_questions_subject_gap_long_distance",
+      "sourceField": "syntax",
+      "sourceCategory": "filler_gap_dependency",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "wh_vs_that_no_gap",
+      "sourceField": "syntax",
+      "sourceCategory": "filler_gap_dependency",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "wh_vs_that_no_gap_long_distance",
+      "sourceField": "syntax",
+      "sourceCategory": "filler_gap_dependency",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "wh_vs_that_with_gap",
+      "sourceField": "syntax",
+      "sourceCategory": "filler_gap_dependency",
+      "pairs": 1000,
+      "rawIdentical": 0
+    },
+    {
+      "uid": "wh_vs_that_with_gap_long_distance",
+      "sourceField": "syntax",
+      "sourceCategory": "filler_gap_dependency",
+      "pairs": 1000,
+      "rawIdentical": 0
+    }
+  ]
+}
