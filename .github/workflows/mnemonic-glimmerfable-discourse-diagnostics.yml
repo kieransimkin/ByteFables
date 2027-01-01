@@ -1,0 +1,45 @@
+name: GlimmerFable discourse diagnostics
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-*.mjs'
+      - 'experiments/mnemonic/glimmerfable-discourse-diagnostics.py'
+      - 'experiments/mnemonic/bass-ben-*.json'
+      - 'experiments/mnemonic/verify-glimmerfable-*.py'
+      - 'experiments/mnemonic/functional-*.mjs'
+      - 'tests/test_glimmerfable_discourse_diagnostics.py'
+      - '.github/workflows/mnemonic-glimmerfable-discourse-diagnostics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_glimmerfable_discourse_diagnostics.py
+      - run: |
+          node experiments/mnemonic/glimmerfable-persistent-context.mjs fragment-results
+          python experiments/mnemonic/verify-glimmerfable-persistent-context.py fragment-results > fragment-results/audit.json
+          for mode in pronoun-only mixed; do
+            node experiments/mnemonic/glimmerfable-contextual-pronouns.mjs "$mode-results" "$mode"
+            python experiments/mnemonic/verify-glimmerfable-contextual-pronouns.py "$mode-results" > "$mode-results/audit.json"
+          done
+          python experiments/mnemonic/glimmerfable-discourse-diagnostics.py --persistent-context fragment-results --pronoun-only pronoun-only-results --mixed mixed-results --output discourse-comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-discourse-diagnostics
+          path: |
+            fragment-results/
+            pronoun-only-results/
+            mixed-results/
+            discourse-comparison.json
+          if-no-files-found: warn
