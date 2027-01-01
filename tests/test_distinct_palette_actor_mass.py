@@ -117,20 +117,27 @@ class ActorMassTests(unittest.TestCase):
         actor=ActorPairMass(groups,evidence)
         initial=["adjective","old","action","bell-1","bell-2","bell-3","bell-4"]
         priority={"low-a":100,"low-b":90}
-        def run(counter):
+        def run(ranking_mass):
             return improve_palette(rows,rows,False,initial,{},priority,
                 select_distinct,near_keys,deletion_keys,max_candidates=2,
                 max_mass_checks=1,max_sweeps=1,allow_substitutions=False,
-                pair_mass=counter)
+                pair_mass=actor,ranking_mass=ranking_mass)
         pair_kept,_,pair_receipt=run(pair)
         actor_kept,_,actor_receipt=run(actor)
-        self.assertEqual(set(pair_kept),{"adjective","action","bell-1","bell-2","bell-3","bell-4","low-a","low-b"})
+        self.assertEqual(set(pair_kept),set(initial))
         self.assertEqual(set(actor_kept),{"adjective","action","bell-1","bell-2","bell-3","bell-4","rich-a","rich-b"})
-        self.assertEqual(actor(pair_kept)[2:],(0,0))
+        self.assertEqual(actor(pair_kept)[2:],actor(initial)[2:])
+        self.assertEqual(actor(pair_kept)[2:],(1,1))
         self.assertEqual(actor(actor_kept)[2:],(2,2))
         self.assertEqual(pair_receipt["candidateRanking"],"single-insertion-pair-product-v1")
+        self.assertEqual(pair_receipt["candidateRankingDimensions"],[2])
+        self.assertEqual(pair_receipt["candidateRankingScope"],"pair-only")
+        self.assertEqual(pair_receipt["liveCapacityDimensions"],4)
+        self.assertEqual(pair_receipt["massRefusals"],1)
         self.assertEqual(actor_receipt["candidateRanking"],"single-insertion-all-capacities-product-v2")
         self.assertEqual(actor_receipt["candidateRankingDimensions"],[4])
+        self.assertEqual(actor_receipt["candidateRankingScope"],"all-capacities")
+        self.assertEqual(actor_receipt["liveCapacityDimensions"],4)
         self.assertEqual(actor_receipt["massChecks"],1)
         self.assertEqual(select_distinct(actor_kept,rows)[1],{})
 
