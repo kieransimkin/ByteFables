@@ -30,7 +30,7 @@
         ],
         [
           "unpacked",
-          "packed",
+          "sealed",
           "boxes"
         ],
         [
@@ -230,7 +230,7 @@
           "sheep"
         ],
         [
-          "found",
+          "returned",
           "sheep"
         ]
       ],
@@ -336,11 +336,11 @@
       ],
       "actions": [
         [
-          "located",
+          "returned",
           "ducks"
         ],
         [
-          "found",
+          "rescued",
           "ducks"
         ],
         [
