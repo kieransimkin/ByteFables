@@ -16,6 +16,7 @@ import {makeResources,branchCounts,sumCounts,shares,inspectStory,POLICIES,DOMAIN
 
 export const DOMAIN='BFL-glimmerfable-balanced-scene-density/1';
 export const MODES=Object.freeze(['local','local-first']);
+export const STRATEGIES=Object.freeze(['prefix','proportional']);
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const min=(a,b)=>a<b?a:b;
 const clamp=(n,max)=>n<0n?0n:min(n,max);
@@ -25,7 +26,8 @@ const radix=g=>{const rows=compileCountedGrammar('quota',g).rows;return [2,3].ma
 // Keep the first q2 and q3 ranks in the original edge/word/suffix order.
 // Split contiguous word blocks only at quota boundaries, never enumerate
 // the potentially hundreds of millions of accepted sentences.
-export function quotaGraph(graph,quotas){
+export function quotaGraph(graph,quotas,strategy='prefix'){
+ assert.ok(STRATEGIES.includes(strategy));
  const capacities=radix(graph);
  assert.ok(Array.isArray(quotas)&&quotas.length===2&&quotas.every((q,i)=>typeof q==='bigint'&&q>=0n&&q<=capacities[i])&&quotas.some(q=>q>0n));
  const memoCount=new Map();
@@ -41,7 +43,29 @@ export function quotaGraph(graph,quotas){
   const k=id+':'+budget.join(',');if(memo.has(k))return memo.get(k);
   const n=graph.nodes[id],accept=budget[0]>0n,edges=[],left=budget.slice(1);
   assert.ok(!accept||n.accept);
-  for(const e of n.edges){
+  if(strategy==='proportional'){
+   // Each outgoing token is a stratum with a known exact suffix count.
+   // Cumulative integer rounding allocates the entire quota, without
+   // overflowing any stratum. Recurse on each assigned suffix budget.
+   const totals=left.map((_,i)=>count(id,i+1)),offset=left.map(()=>0n),groups=new Map();
+   for(const e of n.edges){
+    const per=left.map((_,i)=>count(e.to,i));
+    for(const word of e.words){
+     const allocation=per.map((c,i)=>{
+      const old=offset[i];offset[i]+=c;
+      return totals[i]===0n?0n:offset[i]*left[i]/totals[i]-old*left[i]/totals[i];
+     });
+     const child=visit(e.to,allocation);
+     if(child!==null){
+      if(!groups.has(child))groups.set(child,[]);
+      groups.get(child).push(word);
+     }
+    }
+   }
+   assert.deepEqual(offset,totals);
+   for(const [to,words] of groups)edges.push({words,to});
+   left.fill(0n);
+  }else for(const e of n.edges){
    const per=left.map((_,i)=>count(e.to,i)),length=e.words.length;
    const take=left.map((q,i)=>min(q,BigInt(length)*per[i]));
    for(let i=0;i<left.length;i++)left[i]-=take[i];
@@ -71,7 +95,8 @@ export function quotaGraph(graph,quotas){
  assert.deepEqual(radix(result),quotas);
  return result;
 }
-export function balanceResources(graph,lex,policy,mode){
+export function balanceResources(graph,lex,policy,mode,strategy='prefix'){
+ assert.ok(STRATEGIES.includes(strategy));
  assert.ok(MODES.includes(mode));
  const original=makeResources(graph,lex,policy,mode),{resource,globalRadices}=original;
  const quotas=[0,1].map(i=>original.branches.map(b=>b.radices[i]).reduce(min));
@@ -80,7 +105,7 @@ export function balanceResources(graph,lex,policy,mode){
  const branches=original.branches.map(b=>{
   if(!clipped.has(b.tailId)){
    const id='balanced-'+clipped.size;clipped.set(b.tailId,id);
-   added.push({id,graph:quotaGraph(byId.get(b.tailId),quotas)});
+   added.push({id,graph:quotaGraph(byId.get(b.tailId),quotas,strategy)});
   }
   return {...b,tailId:clipped.get(b.tailId),radices:quotas,originalRadices:b.radices};
  });
@@ -91,11 +116,35 @@ export function balanceResources(graph,lex,policy,mode){
  const sentences=[...resource.sentences,...added].filter(s=>used.has(s.id));
  const balanced={sentences,stories:[{id:'story',states}]};
  const stats={grammars:sentences.length,states:states.length,tokenOccurrences:sentences.reduce((n,s)=>n+Object.values(s.graph.nodes).reduce((m,v)=>m+v.edges.reduce((k,e)=>k+e.words.length,0),0),0)};
- return {...original,resource:balanced,branches,quotas,globalRadices,stats};
+ const selected=new Map(added.map(s=>[s.id,s.graph]));
+ const coverage=branches.map((b,i)=>({setting:b.setting,source:positionCoverage(byId.get(original.branches[i].tailId)),retained:positionCoverage(selected.get(b.tailId))}));
+ return {...original,resource:balanced,branches,quotas,globalRadices,stats,coverage,strategy};
 }
-export function audit(graph,lex,policy,mode,bits){
+// Count distinct reachable tokens by clause length and position, not just
+// tokens occurring somewhere in the raw graph (which may have other widths).
+export function positionCoverage(graph){
+ const memo=new Map();
+ function count(id,w){
+  const k=id+':'+w;if(memo.has(k))return memo.get(k);
+  const n=graph.nodes[id],v=w===0?BigInt(n.accept):n.edges.reduce((s,e)=>s+BigInt(e.words.length)*count(e.to,w-1),0n);
+  memo.set(k,v);return v;
+ }
+ return [2,3].map(words=>{
+  const sets=Array.from({length:words},()=>new Set());let layer=new Set([graph.start]);
+  for(let i=0;i<words;i++){
+   const next=new Set();
+   for(const id of layer)for(const e of graph.nodes[id].edges)if(count(e.to,words-i-1)>0n){
+    for(const w of e.words)sets[i].add(w);
+    next.add(e.to);
+   }
+   layer=next;
+  }
+  return {words,positions:sets.map(s=>s.size),distinct:new Set(sets.flatMap(s=>[...s])).size};
+ });
+}
+export function audit(graph,lex,policy,mode,bits,strategy='prefix'){
  assert.ok(WIDTHS.includes(bits));
- const built=balanceResources(graph,lex,policy,mode),{resource,branches,globalRadices}=built;
+ const built=balanceResources(graph,lex,policy,mode,strategy),{resource,branches,globalRadices}=built;
  const byBranch=branchCounts(branches.map(b=>b.radices),globalRadices),total=sumCounts(byBranch);
  assert.ok(byBranch.every(b=>b.every((n,w)=>n===byBranch[0][w])));
  assert.deepEqual(counts(resource,512),total);
@@ -107,8 +156,8 @@ export function audit(graph,lex,policy,mode,bits){
  assert.ok(distribution.every(d=>d.settings.every(s=>s.ppm===125000)));
  return {...built,schedule,unbalancedSchedule,distribution};
 }
-function qualify(graph,lex,policy,mode,bits){
- const built=audit(graph,lex,policy,mode,bits),{resource,schedule,unbalancedSchedule,distribution,stats,quotas,branches}=built;
+function qualify(graph,lex,policy,mode,bits,strategy){
+ const built=audit(graph,lex,policy,mode,bits,strategy),{resource,schedule,unbalancedSchedule,distribution,stats,quotas,branches,coverage}=built;
  const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:resource},checkBytes:bits/8,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
  const cert=verifyConstruction(genome);assert.equal(cert.status,'construction-verified',JSON.stringify(cert));assert.equal(cert.checksumBits,bits);assert.deepEqual(cert.sizes.map(x=>x.maxWords),schedule);
  const c=compileGenome(genome),trace=traceFor(resource),witnesses=[];
@@ -123,24 +172,24 @@ function qualify(graph,lex,policy,mode,bits){
   }
  }
  const observed=[32,33].map(size=>{const rows=witnesses.filter(x=>x.size===size);assert.equal(rows.length,64);return {size,witnesses:rows.length,characters:sorted(rows.map(x=>x.character)),settings:sorted(rows.map(x=>x.setting)),settingCounts:Object.fromEntries(branches.map(b=>[b.setting,rows.filter(x=>x.setting===b.setting).length])),localClauses:rows.reduce((n,x)=>n+x.localClauses,0),tailClauses:rows.reduce((n,x)=>n+x.tailClauses,0)};});
- return {genome,id:c.id,certificate:cert,schedule,unbalancedSchedule,distribution,stats,quotas:quotas.map(String),originalRadices:branches.map(b=>({setting:b.setting,radices:b.originalRadices.map(String)})),observed,witnesses,nearBip39:schedule[0]<=30&&schedule[1]<=31};
+ return {genome,id:c.id,certificate:cert,schedule,unbalancedSchedule,distribution,stats,coverage,quotas:quotas.map(String),originalRadices:branches.map(b=>({setting:b.setting,radices:b.originalRadices.map(String)})),observed,witnesses,nearBip39:schedule[0]<=30&&schedule[1]<=31};
 }
 function main(){
- const [input,lexPath,out,width]=process.argv.slice(2),bits=Number(width);assert.ok(input&&lexPath&&out&&WIDTHS.includes(bits));
+ const [input,lexPath,out,width,strategy='prefix']=process.argv.slice(2),bits=Number(width);assert.ok(input&&lexPath&&out&&WIDTHS.includes(bits)&&STRATEGIES.includes(strategy));
  const raw=readFileSync(input),frozen=JSON.parse(raw),lexRaw=readFileSync(lexPath),lex=JSON.parse(lexRaw);
  assert.equal(compileGenome(frozen).id,BASE_ID);
  const graph=frozen.resources.sentences[0].graph;validateLexicon(lex,graph);
  mkdirSync(out,{recursive:true});const results=[];
  for(const mode of MODES)for(const policy of POLICIES){
   try{
-   const {genome,...record}=qualify(graph,lex,policy,mode,bits);
+   const {genome,...record}=qualify(graph,lex,policy,mode,bits,strategy);
    writeFileSync(join(out,record.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
    results.push({mode,policy,status:'canonical-roundtrips-passed',...record});
   }catch(e){results.push({mode,policy,status:'rejected',reason:String(e.message).slice(0,500)});}
  }
- const report={schema:DOMAIN,bits,baseId:BASE_ID,baseSha256:sha(raw),lexiconSha256:sha(lexRaw),results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Equal grammar mass, not guaranteed uniform payload distribution. Rank-prefix retention may bias clause vocabulary. Surface anchors are not sense disambiguation or coherent narrative. Canonical recovery only.'};
+ const report={schema:DOMAIN,bits,strategy,baseId:BASE_ID,baseSha256:sha(raw),lexiconSha256:sha(lexRaw),results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Equal grammar mass, not guaranteed uniform payload distribution. Both deterministic allocation strategies may bias vocabulary; position coverage is not human evidence. Surface anchors are not sense disambiguation or coherent narrative. Canonical recovery only.'};
  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
- console.log(JSON.stringify({bits,results:results.map(({witnesses,certificate,...r})=>r)},null,2));
+ console.log(JSON.stringify({bits,strategy,results:results.map(({witnesses,certificate,...r})=>r)},null,2));
  assert.ok(results.every(r=>r.status==='canonical-roundtrips-passed'),'Inspect rejected balanced arms');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main();
