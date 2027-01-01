@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {compileCountedGrammar} from './counted-grammar.mjs';
-import {compileGenome,LARGE_SCHEMA,SIZES} from './functional-genome.mjs';
+import {compileGenome,LARGE_SCHEMA,LARGE_RESOURCE_LIMITS,SIZES} from './functional-genome.mjs';
 import {makeSeed} from './functional-seeds.mjs';
 import {makeFixedSeed} from './functional-founders.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
@@ -20,7 +20,7 @@ import {optimiseGates,optimalCounts} from './glimmerfable-optimal-grounding-gate
 import {requiredAnchors} from './glimmerfable-adaptive-grounding.mjs';
 import {frequencyScores,tailQuality,EVIDENCE_SHA} from './glimmerfable-frequency-floor.mjs';
 import {selectFloor,filterResource} from './glimmerfable-grounded-frequency-frontier.mjs';
-import {frontier,project,syllableScores,compactTails,selectRepresentable,syllableQuality} from './glimmerfable-syllable-budget.mjs';
+import {frontier,project,syllableScores,compactTails,selectRepresentable,syllableQuality,resourceSize} from './glimmerfable-syllable-budget.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
 import {createStatefulWordLayout} from './stateful-word-layout.mjs';
 import {DOMAIN as FIXTURE_DOMAIN} from './glimmerfable-local-scene-density.mjs';
@@ -57,14 +57,14 @@ export function qualifyArm(parent,arm,full,expanded,anchors,scores,syllables,bit
  const baseResource=resourceFor(parent,next.graphs,mode);
  assert.deepEqual(counts(baseResource,512),total);
  const {rows}=frontier(next.graphs,scores,syllables,opening,schedule.slice(0,2),bits,mode);
- const preflight=resource=>makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:resource},checkBytes:bits/8,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+ const preflight=resource=>{const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:resource},checkBytes:bits/8,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});compileGenome(genome);return genome;};
  const chosen=selectRepresentable(rows,row=>{
   const projected=Object.fromEntries(Object.entries(next.graphs).flatMap(([id,g])=>{const p=project(g,syllables,row.cap);return p?[[id,p]]:[];}));
   const [A,F,H,M]=row.selected.mass.map(BigInt),selected={A,F,H,M,floor:row.selected.floor};
   const raw=filterResource(baseResource,projected,scores,selected),resource=compactTails(raw),exact=optimalCounts(opening,A,F,H,M,mode);
   assert.deepEqual(counts(resource,512),exact);
-  return {resource,total:exact};
- },undefined,preflight);
+  return {resource,total:exact,rawSize:resourceSize(raw)};
+ },LARGE_RESOURCE_LIMITS,preflight);
  const genome=chosen.genome,c=compileGenome(genome),cert=verifyConstruction(genome),proof=proveSegmentation(wordMachine(chosen.resource));
  assert.equal(cert.status,'construction-verified');assert.equal(proof.status,'unambiguous');
  const finalSchedule=cert.sizes.map(s=>s.maxWords);
