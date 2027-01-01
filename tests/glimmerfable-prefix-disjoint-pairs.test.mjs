@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {restorePrefixDisjointPairs} from '../experiments/mnemonic/glimmerfable-prefix-disjoint-pairs.mjs';
+import {compileCountedGrammar} from '../experiments/mnemonic/counted-grammar.mjs';
+import {COMMAND_LIMITS} from '../experiments/mnemonic/glimmerfable-described-commands.mjs';
+import {familyMachine,structuralCapacity} from '../experiments/mnemonic/glimmerfable-structural-capacity.mjs';
+import {relaxedRadices} from '../experiments/mnemonic/glimmerfable-capacity-gap.mjs';
+import {diverseLanguage} from '../experiments/mnemonic/glimmerfable-diverse-language.mjs';
+import {wordMachine,proveSegmentation} from '../experiments/mnemonic/stateful-segmentation-proof.mjs';
+import {counts} from '../experiments/mnemonic/glimmerfable-bass-ben-stories.mjs';
+const actor={start:'r',nodes:{r:{accept:false,edges:[{words:['silver','golden'],to:'m'}]},m:{accept:false,edges:[{words:['robots'],to:'v'}]},v:{accept:false,edges:[{words:['danced','jumped'],to:'e'}]},e:{accept:true,edges:[]}}};
+const pairs={start:'r',nodes:{r:{accept:false,edges:[{words:['silver'],to:'m'},{words:['golden','velvet'],to:'n'}]},m:{accept:false,edges:[{words:['robots','bells'],to:'e'}]},n:{accept:false,edges:[{words:['robots','drums','bells'],to:'e'}]},e:{accept:true,edges:[]}}};
+const chain=ws=>({start:'0',nodes:Object.fromEntries(Array.from({length:ws.length+1},(_,i)=>[String(i),{accept:i===ws.length,edges:i===ws.length?[]:[{words:[ws[i]],to:String(i+1)}]}]))});
+test('recover only nonoverlapping second tokens while preserving every triple',()=>{
+ const before=JSON.stringify(actor),q=restorePrefixDisjointPairs(actor,[pairs]);
+ assert.equal(JSON.stringify(actor),before);
+ assert.equal(q.recovered,'3');assert.equal(q.overlap,'2');assert.equal(q.preservedTriples,'4');
+ const rows=compileCountedGrammar('restored',q.graph).rows;
+ assert.deepEqual(rows.map(r=>[r.words,r.capacity]),[[2,3n],[3,4n]]);
+ const list=row=>Array.from({length:Number(row.capacity)},(_,i)=>row.unrankWords(BigInt(i)).join(' ')).sort();
+ assert.deepEqual(list(rows[0]),['golden bells','golden drums','silver bells']);
+ assert.deepEqual(list(rows[1]),list(compileCountedGrammar('original',actor).rows[0]));
+ assert.equal(restorePrefixDisjointPairs(actor,[pairs],{...COMMAND_LIMITS,work:1}).reason,'prefix-disjoint-resource-budget');
+ assert.equal(restorePrefixDisjointPairs(actor,[chain(['silver','robots'])]).reason,'no-prefix-disjoint-pairs');
+});
+test('story capacity and structural family counts distinguish recovered pairs from events',()=>{
+ const actorId='branching-described-actor-events',edge=(grammar,to,maxWords)=>({grammar,to,maxWords});
+ const resource={sentences:[{id:'opening',graph:chain(['ben','jumped'])},{id:actorId,graph:actor},{id:'pair',graph:chain(['velvet','drums'])}],stories:[{id:'story',states:[{accept:false,edges:[edge('opening',1,2)]},{accept:true,edges:[edge(actorId,1,3),edge('pair',1,2)]}]}]};
+ const restored=restorePrefixDisjointPairs(actor,[pairs]).graph;
+ const expanded={...resource,sentences:resource.sentences.map(s=>s.id===actorId?{...s,graph:restored}:s)};
+ const old=counts(resource,22),next=counts(expanded,22);
+ assert.ok(next.every((n,w)=>n>=old[w]));assert.equal(next[4],4n);assert.equal(next[5],4n);
+ const mass=structuralCapacity(familyMachine(expanded),22);
+ assert.equal(mass[4].presence.pair,4n);assert.equal(mass[4].presence.event,0n);assert.equal(mass[5].presence.event,4n);
+ assert.deepEqual(relaxedRadices(expanded,5n).radices,[[2,5n],[3,4n]]);
+ assert.equal(diverseLanguage(expanded).reason,'width-dependent-family-monitor');
+ assert.equal(proveSegmentation(wordMachine(expanded)).status,'unambiguous');
+});
