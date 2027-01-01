@@ -1,0 +1,15 @@
+{
+  "schema": "BFL-glimmerfable-public-preview-hosted/1",
+  "workflowRun": 53096470973,
+  "artifactId": 18384446636,
+  "artifactSha256": "1498feb094af5a0a95de35da80621da5adc2331ccd7a31c046a460a041c42d12",
+  "reportSha256": "89360364898545c79e8b084b532cb01b20ccdaf56313a19cb7dea74b9a54bcc4",
+  "liveReportSha256": "0c74b925ef1d55e97dc1c5701ab0a244bb04faddb96fae4373d6d1781a16316c",
+  "counts": {
+    "poolFixtureGroups": 8,
+    "profileChecks": 208,
+    "recoveryChecks": 208,
+    "distinctStorySlots": 13
+  },
+  "limitations": "Independent receipt and text-hash accounting against the live report; not a second codec execution or human validation."
+}
