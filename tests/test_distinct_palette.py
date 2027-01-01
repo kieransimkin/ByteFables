@@ -32,6 +32,12 @@ class DistinctPalette(unittest.TestCase):
         self.assertEqual(rejected["bat"]["reason"],"one-phone-substitution")
         self.assertEqual(rejected["at"]["reason"],"one-phone-insertion")
         self.assertEqual(rejected["cats"]["reason"],"one-phone-deletion")
+    def test_direct_adjective_links_are_symmetric_but_not_transitive(self):
+        rows={"big":rec(6,"big.a.01","a:big",["B IH G"]),
+              "huge":rec(5,"huge.s.01","a:huge",["HH Y UW JH"]),
+              "tall":rec(4,"tall.a.01","a:tall",["T AO L"])}
+        rows["huge"]["similar"]={"big.a.01","tall.a.01"}
+        self.assertEqual(select_distinct(rows,rows)[0],["big","tall"])
     def test_nontransitive_conflicts_do_not_collapse_independent_choices(self):
         rows={"alpha":rec(6,"a","a",["A B"]),"beta":rec(5,"b","b",["A B","B C"]),"gamma":rec(4,"c","c",["B C"])}
         self.assertEqual(select_distinct(rows,rows)[0],["alpha","gamma"])
