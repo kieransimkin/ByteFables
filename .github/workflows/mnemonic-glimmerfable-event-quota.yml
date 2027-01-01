@@ -13,6 +13,8 @@ on:
       - 'tests/glimmerfable-whole-story-palette.test.mjs'
       - 'experiments/mnemonic/glimmerfable-event-quota.mjs'
       - 'tests/glimmerfable-event-quota.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-screened-triple-cycle.mjs'
+      - 'tests/glimmerfable-screened-triple-cycle.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-event-quota.yml'
   push:
     paths:
@@ -27,6 +29,8 @@ on:
       - 'tests/glimmerfable-whole-story-palette.test.mjs'
       - 'experiments/mnemonic/glimmerfable-event-quota.mjs'
       - 'tests/glimmerfable-event-quota.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-screened-triple-cycle.mjs'
+      - 'tests/glimmerfable-screened-triple-cycle.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-event-quota.yml'
   workflow_dispatch:
 permissions:
@@ -40,7 +44,7 @@ jobs:
       fail-fast: false
       matrix:
         policy: [exact, near-phone]
-        variant: [event-quota, event-command-quota]
+        variant: [event-quota, event-command-quota, triple-cycle]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -49,7 +53,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-event-quota.test.mjs
+      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-event-quota.test.mjs tests/glimmerfable-screened-triple-cycle.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
