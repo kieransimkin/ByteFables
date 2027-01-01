@@ -27,8 +27,6 @@ def select_distinct(words, records, strict=False):
             rejected[w]={"reason":"missing-evidence","with":None}
             continue
         features={k:set(row[k+"s"]) for k in ("sense","lemma","phone")}
-        # Include direct adjective similarity links via explicit symmetric
-        # adjacency, without treating entire adjective clusters as identical.
         matches=[]
         for k in ("sense","lemma","phone"):
             for x in features[k]:
