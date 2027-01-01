@@ -400,6 +400,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Bounded vocabulary exchanges (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) improves the conflict-portfolio selector with deterministic one-to-two exchanges preserving hard lexical conflicts and all occupied grammatical slots, followed by authoritative refill and recheck. Four focused Python tests passed in a local extracted-function harness. Vocabulary cardinality is nondecreasing on accepted exchanges, but compiled capacity and corpus-level improvement remain unverified.
 
+**Capacity-aware vocabulary portfolio (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) adds exact deduplicated group-pair mass at both quality settings to portfolio selection and exchange acceptance. The selected vocabulary preserves the structure-aware baseline's cardinality and occupied roles, and neither projected group-pair mass may decrease. Six focused Python tests passed in a local extracted-function harness. Historical screened palettes were measured retrospectively; the proxy omits grounding and other story constraints and is not a qualified encoding capacity. New corpus outcomes remain pending.
+
 
 ## References
 
