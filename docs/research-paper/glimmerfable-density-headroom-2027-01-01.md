@@ -32,3 +32,19 @@ The hosted aggregate will check all sixteen selected candidates and four unfilte
 ## Dated source register
 
 2027-01-01. Internal: #352 archived syllable reports and fixed parity/grounding capacity functions (#348/#349); #361 eight-bit held-out recovery summary. Reuses prior enumerative coding and constrained language research [2,149,154]. No new external data or novelty claim.
+
+
+## Completed held-out qualification and arithmetic correction
+
+All four [#361 held-out recovery jobs](https://github.com/kieransimkin/ByteFables/actions/runs/53157815588) passed. Inspected the four job summaries (8: 164611327670; 16: 164611327825; 24: 164611327786; 32: 164611327736).
+
+| Checksum | Known position correct / ambiguous / budget (256) | Unknown position correct / ambiguous / budget (256) |
+|---:|---|---|
+| 8 | 64 / 192 / 0 | 64 / 190 / 2 |
+| 16 | 245 / 11 / 0 | 225 / 30 / 1 |
+| 24 | 256 / 0 / 0 | 256 / 0 / 0 |
+| 32 | 256 / 0 / 0 | 254 / 0 / 2 |
+
+No incorrect payloads reported. In total 845/1,024 known-position and 799/1,024 unknown-position trials recovered correctly; 845,288 independent canonical candidate comparisons passed. The eight-bit checksum is a poor fit for no-hint erasure recovery in this synthetic panel. Sixteen bits materially reduces ambiguity, and 24 bits recovered all observed cases, but these are finite matched synthetic panels, not population estimates or guarantees. The [#360 comparison workflow](https://github.com/kieransimkin/ByteFables/actions/runs/53157202576) also passed; the broad one-per-two schedule is 22/23 at eight bits, 23/24 at sixteen bits, 24/25 at 24 and 32 bits. This confirms the immediate compression objective of 22/23 with sixteen bits.
+
+The [#362 density-headroom job](https://github.com/kieransimkin/ByteFables/actions/runs/53158867618) failed before downloading artifacts, on the small synthetic opening-only scaling test. The previous doubling search incorrectly asserted an upper limit of 2^128 on a hypothetical mathematical multiplier, despite deliberately tiny grammar capacities requiring much larger factors. This is not a runtime decoder resource limit. For a positive-degree constraint with C>0, T>0 and n>=1, choosing p>=max(1000,ceil(1000*T/C)) ensures C*(p/1000)^n >= C*p/1000 >= T whenever T>=C, and p>=1000 suffices otherwise. Take the largest such linear bound across all positive-degree constraints; zero-degree impossibility and zero capacity remain explicit non-feasibility. Binary-search within that proved finite interval, verify feasibility and exact minimality. Add regression cases above 128 bits and invalid inputs. No changes to the mathematical model or actual resource safeguards. Full four-report audit still requires hosted rerun; the initial separately computed broad one-per-two targets remain unchanged.
