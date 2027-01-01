@@ -1,0 +1,237 @@
+{
+  "schema": "BFL-bass-ben-signature-actions/1",
+  "status": "authored-research-draft",
+  "provenance": "Editorial intransitive action proposals inspired by the existing incomplete crew inventory, character names and music/dance themes; not verified canon, not extracted lyrics. No new song-specific motif claims.",
+  "roles": [
+    {
+      "character": "bass-ben",
+      "verbs": [
+        "beatboxed",
+        "hummed",
+        "whistled",
+        "rapped",
+        "grooved",
+        "bopped",
+        "jived",
+        "scratched"
+      ],
+      "adverbs": [
+        "rhythmically",
+        "softly",
+        "loudly",
+        "smoothly",
+        "steadily",
+        "playfully",
+        "briskly",
+        "joyfully"
+      ]
+    },
+    {
+      "character": "kandi-boom",
+      "verbs": [
+        "danced",
+        "twirled",
+        "pirouetted",
+        "shimmied",
+        "skipped",
+        "swayed",
+        "bounced",
+        "boogied"
+      ],
+      "adverbs": [
+        "gracefully",
+        "rhythmically",
+        "nimbly",
+        "merrily",
+        "wildly",
+        "gently",
+        "smoothly",
+        "gleefully"
+      ]
+    },
+    {
+      "character": "disco-ginge",
+      "verbs": [
+        "glittered",
+        "sparkled",
+        "shimmered",
+        "glimmered",
+        "posed",
+        "strutted",
+        "preened",
+        "beamed"
+      ],
+      "adverbs": [
+        "brightly",
+        "proudly",
+        "flamboyantly",
+        "cheerfully",
+        "playfully",
+        "boldly",
+        "gleefully",
+        "theatrically"
+      ]
+    },
+    {
+      "character": "rewind-the-cat",
+      "verbs": [
+        "purred",
+        "meowed",
+        "yowled",
+        "prowled",
+        "crouched",
+        "leapt",
+        "stretched",
+        "napped"
+      ],
+      "adverbs": [
+        "quietly",
+        "softly",
+        "lazily",
+        "stealthily",
+        "gently",
+        "slowly",
+        "peacefully",
+        "cautiously"
+      ]
+    },
+    {
+      "character": "wob-wob-the-robot",
+      "verbs": [
+        "beeped",
+        "whirred",
+        "buzzed",
+        "clicked",
+        "blinked",
+        "rebooted",
+        "glitched",
+        "recalibrated"
+      ],
+      "adverbs": [
+        "rhythmically",
+        "repeatedly",
+        "softly",
+        "loudly",
+        "steadily",
+        "briefly",
+        "quietly",
+        "mechanically"
+      ]
+    },
+    {
+      "character": "the-amen-snake",
+      "verbs": [
+        "slithered",
+        "coiled",
+        "hissed",
+        "wriggled",
+        "undulated",
+        "swayed",
+        "zigzagged",
+        "rattled"
+      ],
+      "adverbs": [
+        "rhythmically",
+        "slowly",
+        "smoothly",
+        "silently",
+        "gently",
+        "cautiously",
+        "briskly",
+        "playfully"
+      ]
+    },
+    {
+      "character": "flava-fish",
+      "verbs": [
+        "splashed",
+        "swam",
+        "dived",
+        "surfaced",
+        "darted",
+        "floated",
+        "bubbled",
+        "glided"
+      ],
+      "adverbs": [
+        "smoothly",
+        "gently",
+        "briskly",
+        "rhythmically",
+        "quietly",
+        "slowly",
+        "playfully",
+        "gracefully"
+      ]
+    },
+    {
+      "character": "granny-boom",
+      "verbs": [
+        "waltzed",
+        "foxtrotted",
+        "jived",
+        "boogied",
+        "clapped",
+        "chuckled",
+        "hummed",
+        "sang"
+      ],
+      "adverbs": [
+        "merrily",
+        "rhythmically",
+        "gently",
+        "loudly",
+        "softly",
+        "proudly",
+        "cheerfully",
+        "playfully"
+      ]
+    },
+    {
+      "character": "carlos-the-bat",
+      "verbs": [
+        "fluttered",
+        "swooped",
+        "flapped",
+        "chirped",
+        "squeaked",
+        "roosted",
+        "soared",
+        "glided"
+      ],
+      "adverbs": [
+        "quietly",
+        "swiftly",
+        "gently",
+        "gracefully",
+        "playfully",
+        "cautiously",
+        "silently",
+        "merrily"
+      ]
+    },
+    {
+      "character": "go-faster-snail",
+      "verbs": [
+        "raced",
+        "sped",
+        "crawled",
+        "crept",
+        "slid",
+        "inched",
+        "zoomed",
+        "dashed"
+      ],
+      "adverbs": [
+        "swiftly",
+        "steadily",
+        "slowly",
+        "carefully",
+        "proudly",
+        "playfully",
+        "smoothly",
+        "boldly"
+      ]
+    }
+  ]
+}
