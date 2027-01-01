@@ -1,0 +1,297 @@
+{
+  "schema": "BFL-glimmerfable-compact-anchor/1",
+  "status": "authored-research-control",
+  "baseGenomeId": "b1ad50b6012e86e34be2640263f71c61072343097f49f2694a95c284a7f5b117",
+  "source": "bass-ben-universe-scenes-v1.json",
+  "provenance": "Existing scene memberships and ordinary actor-verb-object choices. The three-word anchor is a redundant mnemonic cue, not an additional independent entropy symbol. The rest of the phrase remains generic frozen NubFable.",
+  "anchors": [
+    {
+      "setting": "kitchen-disco",
+      "character": "bass-ben",
+      "words": [
+        "ben",
+        "mixed",
+        "basslines"
+      ]
+    },
+    {
+      "setting": "kitchen-disco",
+      "character": "kandi-boom",
+      "words": [
+        "kandi",
+        "played",
+        "rhythms"
+      ]
+    },
+    {
+      "setting": "kitchen-disco",
+      "character": "disco-ginge",
+      "words": [
+        "ginge",
+        "rehearsed",
+        "beats"
+      ]
+    },
+    {
+      "setting": "kitchen-disco",
+      "character": "granny-boom",
+      "words": [
+        "granny",
+        "recorded",
+        "melodies"
+      ]
+    },
+    {
+      "setting": "drusillas-zoo",
+      "character": "carlos-the-bat",
+      "words": [
+        "carlos",
+        "spotted",
+        "bananas"
+      ]
+    },
+    {
+      "setting": "drusillas-zoo",
+      "character": "go-faster-snail",
+      "words": [
+        "snail",
+        "watched",
+        "pears"
+      ]
+    },
+    {
+      "setting": "drusillas-zoo",
+      "character": "rewind-the-cat",
+      "words": [
+        "rewind",
+        "studied",
+        "branches"
+      ]
+    },
+    {
+      "setting": "drusillas-zoo",
+      "character": "kandi-boom",
+      "words": [
+        "kandi",
+        "observed",
+        "leaves"
+      ]
+    },
+    {
+      "setting": "fish-tank",
+      "character": "flava-fish",
+      "words": [
+        "flava",
+        "watched",
+        "reflections"
+      ]
+    },
+    {
+      "setting": "fish-tank",
+      "character": "the-amen-snake",
+      "words": [
+        "amen",
+        "followed",
+        "lights"
+      ]
+    },
+    {
+      "setting": "fish-tank",
+      "character": "wob-wob-the-robot",
+      "words": [
+        "wob",
+        "spotted",
+        "currents"
+      ]
+    },
+    {
+      "setting": "fish-tank",
+      "character": "bass-ben",
+      "words": [
+        "ben",
+        "counted",
+        "shadows"
+      ]
+    },
+    {
+      "setting": "farmyard",
+      "character": "rewind-the-cat",
+      "words": [
+        "rewind",
+        "watched",
+        "cows"
+      ]
+    },
+    {
+      "setting": "farmyard",
+      "character": "granny-boom",
+      "words": [
+        "granny",
+        "spotted",
+        "goats"
+      ]
+    },
+    {
+      "setting": "farmyard",
+      "character": "go-faster-snail",
+      "words": [
+        "snail",
+        "counted",
+        "lambs"
+      ]
+    },
+    {
+      "setting": "farmyard",
+      "character": "the-amen-snake",
+      "words": [
+        "amen",
+        "observed",
+        "geese"
+      ]
+    },
+    {
+      "setting": "snowy-dance-floor",
+      "character": "kandi-boom",
+      "words": [
+        "kandi",
+        "played",
+        "beats"
+      ]
+    },
+    {
+      "setting": "snowy-dance-floor",
+      "character": "disco-ginge",
+      "words": [
+        "ginge",
+        "mixed",
+        "basslines"
+      ]
+    },
+    {
+      "setting": "snowy-dance-floor",
+      "character": "granny-boom",
+      "words": [
+        "granny",
+        "rehearsed",
+        "loops"
+      ]
+    },
+    {
+      "setting": "snowy-dance-floor",
+      "character": "wob-wob-the-robot",
+      "words": [
+        "wob",
+        "recorded",
+        "tracks"
+      ]
+    },
+    {
+      "setting": "pond",
+      "character": "flava-fish",
+      "words": [
+        "flava",
+        "watched",
+        "shadows"
+      ]
+    },
+    {
+      "setting": "pond",
+      "character": "the-amen-snake",
+      "words": [
+        "amen",
+        "spotted",
+        "reflections"
+      ]
+    },
+    {
+      "setting": "pond",
+      "character": "carlos-the-bat",
+      "words": [
+        "carlos",
+        "counted",
+        "beetles"
+      ]
+    },
+    {
+      "setting": "pond",
+      "character": "go-faster-snail",
+      "words": [
+        "snail",
+        "followed",
+        "frogs"
+      ]
+    },
+    {
+      "setting": "moon",
+      "character": "bass-ben",
+      "words": [
+        "ben",
+        "spotted",
+        "meteors"
+      ]
+    },
+    {
+      "setting": "moon",
+      "character": "wob-wob-the-robot",
+      "words": [
+        "wob",
+        "studied",
+        "constellations"
+      ]
+    },
+    {
+      "setting": "moon",
+      "character": "carlos-the-bat",
+      "words": [
+        "carlos",
+        "observed",
+        "stars"
+      ]
+    },
+    {
+      "setting": "moon",
+      "character": "disco-ginge",
+      "words": [
+        "ginge",
+        "counted",
+        "craters"
+      ]
+    },
+    {
+      "setting": "london-bridge",
+      "character": "rewind-the-cat",
+      "words": [
+        "rewind",
+        "watched",
+        "gulls"
+      ]
+    },
+    {
+      "setting": "london-bridge",
+      "character": "kandi-boom",
+      "words": [
+        "kandi",
+        "spotted",
+        "boats"
+      ]
+    },
+    {
+      "setting": "london-bridge",
+      "character": "granny-boom",
+      "words": [
+        "granny",
+        "counted",
+        "barges"
+      ]
+    },
+    {
+      "setting": "london-bridge",
+      "character": "go-faster-snail",
+      "words": [
+        "snail",
+        "observed",
+        "ferries"
+      ]
+    }
+  ]
+}
