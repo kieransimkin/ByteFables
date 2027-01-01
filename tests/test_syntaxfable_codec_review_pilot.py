@@ -106,6 +106,26 @@ class ReviewPilotTests(unittest.TestCase):
         groups=m.select(panel,ledger,catalogue)
         self.assertEqual(len(groups),80)
         self.assertTrue(all(s['index']<4 for v in groups.values() for s in v['slots']))
+        panel_raw=m.canonical(panel)
+        scores_raw=m.canonical(dict(schema='BFL-syntaxfable-codec-panel-scores/1',
+            panelSha256=m.sha(panel_raw),selectedModel=None,humanAcceptabilityMeasured=False,
+            arms=[f'arm-{i}' for i in range(24)],rows=[{}]*640))
+        audit_raw=m.canonical(dict(schema='BFL-syntaxfable-codec-panel-audit/1',
+            panelSha256=m.sha(panel_raw),reportSha256=m.sha(scores_raw),
+            scoreArithmeticMatched=True,sourceRowsMatched=640,finiteScoreChecks=15360,
+            armModelWidthSummaries=480,pairedSummaries=960,proxyCorrelations=144))
+        hosted=dict(panelSha256=m.sha(panel_raw),reportSha256=m.sha(scores_raw),auditSha256=m.sha(audit_raw))
+        plan=m.canonical(dict(schema='BFL-codec-review-analysis/1'))
+        receipt=m.readiness(panel_raw,scores_raw,audit_raw,hosted,ledger,catalogue,self.rubric,plan)
+        self.assertTrue(receipt['technicalInputsVerified'])
+        self.assertFalse(receipt['approvalGranted'])
+        self.assertFalse(receipt['packetGenerated'])
+        self.assertFalse(receipt['ratingsCollected'])
+        self.assertEqual(receipt['distinctPilotStories'],80)
+        with self.assertRaises(ValueError):
+            m.approval_check(receipt['approvalTemplate'],receipt['scope'])
+        with self.assertRaisesRegex(ValueError,'Exact audited public artifacts'):
+            m.readiness(panel_raw,scores_raw+b' ',audit_raw,hosted,ledger,catalogue,self.rubric,plan)
         panel['rows'][-1]=panel['rows'][0]
         with self.assertRaises(ValueError):
             m.select(panel,ledger,catalogue)
