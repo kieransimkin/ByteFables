@@ -23,6 +23,7 @@ on:
       - 'tests/glimmerfable-described-commands.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   push:
+    branches: [main]
     paths:
       - 'experiments/mnemonic/build_broad_tail_census.py'
       - 'experiments/mnemonic/glimmerfable-broad-tail-census.mjs'
@@ -45,18 +46,16 @@ on:
       - 'tests/glimmerfable-described-commands.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   workflow_dispatch:
+concurrency:
+  group: glimmerfable-entropy-branching-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
   actions: read
 jobs:
-  census:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        policy: [exact, near-phone]
-        variant: [triple-components, mixed-components, scene-components, scene-palette-control, command-components, command-portfolio]
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -112,11 +111,112 @@ jobs:
       - run: |
           mkdir -p census-results
           python experiments/mnemonic/build_broad_tail_census.py frozen-input/compound-evidence.json parent-input/extension.json parent-input/report.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json census-results/manifest.json
-      - run: |
-          extra=()
-          if [[ '${{ matrix.variant }}' == scene-* || '${{ matrix.variant }}' == command-* ]]; then extra+=(--scene-markers); fi
-          if [[ '${{ matrix.variant }}' == command-portfolio ]]; then extra+=(--conflict-portfolio); fi
-          python experiments/mnemonic/build_distinct_palette.py frozen-input/compound-evidence.json census-results/manifest.json frozen-input/minimized-mixed.genome.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json census-results/distinct-palette.json --structure-aware --all-senses "${extra[@]}" opening-input/*.genome.json
+      - name: Build shared lexical palettes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for palette in base scene portfolio; do
+            extra=()
+            if [[ "$palette" != base ]]; then extra+=(--scene-markers); fi
+            if [[ "$palette" == portfolio ]]; then extra+=(--conflict-portfolio); fi
+            /usr/bin/time -v -o "census-results/$palette-resource-usage.txt" python experiments/mnemonic/build_distinct_palette.py frozen-input/compound-evidence.json census-results/manifest.json frozen-input/minimized-mixed.genome.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json "census-results/$palette-palette.json" --structure-aware --all-senses "${extra[@]}" opening-input/*.genome.json
+          done
+      - name: Bundle exact qualification inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification-inputs/{frozen-input,grounded-input,action-input,opening-input,census-results}
+          cp frozen-input/{minimized-mixed.genome.json,compound-evidence.json} qualification-inputs/frozen-input/
+          cp grounded-input/lexicon.json qualification-inputs/grounded-input/
+          cp action-input/action-anchors.json qualification-inputs/action-input/
+          cp opening-input/*.genome.json qualification-inputs/opening-input/
+          cp census-results/{manifest.json,*-palette.json,*-resource-usage.txt} qualification-inputs/census-results/
+          (
+            cd qualification-inputs
+            find . -type f -print0 | sort -z | xargs -0 sha256sum > ../qualification-inputs.sha256
+            mv ../qualification-inputs.sha256 SHA256SUMS
+          )
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-branching-inputs
+          path: qualification-inputs/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: glimmerfable-branching-preparation-diagnostics
+          path: census-results/
+          if-no-files-found: warn
+          retention-days: 90
+  census:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: triple-components
+            policy: exact
+            palette: base
+          - variant: triple-components
+            policy: near-phone
+            palette: base
+          - variant: mixed-components
+            policy: exact
+            palette: base
+          - variant: mixed-components
+            policy: near-phone
+            palette: base
+          - variant: scene-components
+            policy: exact
+            palette: scene
+          - variant: scene-components
+            policy: near-phone
+            palette: scene
+          - variant: scene-palette-control
+            policy: exact
+            palette: scene
+          - variant: scene-palette-control
+            policy: near-phone
+            palette: scene
+          - variant: command-components
+            policy: exact
+            palette: scene
+          - variant: command-components
+            policy: near-phone
+            palette: scene
+          - variant: command-portfolio
+            policy: exact
+            palette: portfolio
+          - variant: command-portfolio
+            policy: near-phone
+            palette: portfolio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-branching-inputs
+          path: qualification-inputs
+      - name: Verify and stage exact shared inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd qualification-inputs && sha256sum --strict --check SHA256SUMS)
+          cp -r qualification-inputs/{frozen-input,grounded-input,action-input,opening-input} .
+          mkdir -p census-results
+          cp qualification-inputs/census-results/manifest.json census-results/
+          cp "qualification-inputs/census-results/${{ matrix.palette }}-palette.json" census-results/distinct-palette.json
+          cp "qualification-inputs/census-results/${{ matrix.palette }}-resource-usage.txt" census-results/palette-resource-usage.txt
+          cp qualification-inputs/SHA256SUMS census-results/shared-inputs.sha256
+      - name: Qualify deterministic branching candidate
+        shell: bash
+        run: |
+          set -euo pipefail
           /usr/bin/time -v -o census-results/resource-usage.txt node experiments/mnemonic/glimmerfable-branching-qualification.mjs frozen-input/minimized-mixed.genome.json grounded-input/lexicon.json action-input/action-anchors.json frozen-input/compound-evidence.json census-results/manifest.json census-results/distinct-palette.json opening-input census-results/qualification ${{ matrix.policy }} ${{ matrix.variant }}
       - uses: actions/upload-artifact@v4
         if: always()
