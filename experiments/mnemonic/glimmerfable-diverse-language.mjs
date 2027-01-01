@@ -6,6 +6,8 @@ export function diverseLanguage(resource,{maxStates=160}={}){
  assert.ok(Number.isInteger(maxStates)&&maxStates>=1&&maxStates<=160);
  assert.equal(resource.stories.length,1);
  const story=resource.stories[0],states=story.states;
+ assert.ok(states.length>0&&states.length<=160);
+ assert.ok(!states[0].accept&&states.every(s=>s.edges.every(e=>Number.isInteger(e.to)&&e.to>0&&e.to<states.length)),'Opening state must not be revisited');
  const SAT=FAMILIES.length+1,product=[],keys=new Map(),todo=[];
  const add=(base,seen)=>{
   const key=base+':'+seen;
