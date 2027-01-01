@@ -74,6 +74,7 @@ export function branchingCounts(opening,radices,max=512){
  return {total:d.map((_,w)=>opening[0]*(d[w-2]??0n)+opening[1]*(d[w-3]??0n)),patterns:patterns.map((_,w)=>(opening[0]>0n?patterns[w-2]??0n:0n)+(opening[1]>0n?patterns[w-3]??0n:0n))};
 }
 export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed=false,sceneProjection=null}={}){
+ assert.ok(!sceneProjection||mixed&&typeof sceneProjection==='function');
  const root=built.resource.stories[0].states[0],ids=new Set(root.edges.map(e=>e.grammar));
  const openings=built.resource.sentences.filter(s=>ids.has(s.id));
  // Prevent an optional third opening word from also starting a tail.
