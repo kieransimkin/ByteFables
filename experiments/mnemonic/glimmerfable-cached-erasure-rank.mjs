@@ -5,9 +5,8 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {compileGenome} from './functional-genome.mjs';
 import {createErasureRecovery,createExtendedErasureRecovery,EXTENDED_ERASURE_LIMIT,CENSUS_LIMIT} from './stateful-parity-erasure.mjs';
-import {createCachedExtendedErasureRecovery,createCachedParityDecoder} from './stateful-parity-cached-decoder.mjs';
+import {createCachedExtendedErasureRecovery} from './stateful-parity-cached-decoder.mjs';
 import {canonicalParity} from './stateful-parity-lexical-recovery.mjs';
-import {createErasureIndex} from './stateful-parity-erasure.mjs';
 import {classify} from './glimmerfable-width-bound-lexical-recovery.mjs';
 import {DOMAIN as FIXTURE_DOMAIN} from './glimmerfable-local-scene-density.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -24,7 +23,7 @@ for(const arm of report.results){
  assert.equal(c.id,arm.id);
  const rows=[];
  for(const size of [32,33]){
-  const r=createErasureRecovery(genome,size),extended=createExtendedErasureRecovery(genome,size),cached=createCachedExtendedErasureRecovery(genome,size),decoder=createCachedParityDecoder(genome,size),index=createErasureIndex(genome.resources,r.wordCount);
+  const r=createErasureRecovery(genome,size),extended=createExtendedErasureRecovery(genome,size),cached=createCachedExtendedErasureRecovery(genome,size);
   assert.equal(r.wordCount,extended.wordCount);assert.equal(cached.wordCount,r.wordCount);
   const witnesses=arm.witnesses.filter(w=>w.size===size&&w.index<2);
   assert.deepEqual(witnesses.map(w=>w.index),Array.from({length:2},(_,i)=>i));
@@ -48,8 +47,8 @@ for(const arm of report.results){
      // searches, including candidates beyond the ambiguity early stop.
      let compared=0;
      if(mode==='known-position'&&census.exact&&census.count<=EXTENDED_ERASURE_LIMIT){
-      const session=decoder.session(),seen=new Set();
-      for(const ws of index.insertions(erased,options.position)){
+      const session=cached.session(),seen=new Set();
+      for(const ws of cached.insertions(erased,options.position)){
        const key=ws.join(' ');if(seen.has(key))continue;seen.add(key);
        assert.ok(seen.size<=EXTENDED_ERASURE_LIMIT);
        assert.deepEqual(session.decodeWords(ws),c.run('decode',[canonicalParity(ws,r.wordCount)]).value);
