@@ -1,0 +1,79 @@
+{
+  "schema": "BFL-bass-ben-compact-scene-captions/1",
+  "status": "authored-research-draft",
+  "provenance": "Editorial scene labels for the existing eight inventory-backed setting identifiers. These are mnemonic captions, not canonical place names or statements of character behaviour.",
+  "groups": [
+    {
+      "setting": "kitchen-disco",
+      "cues": [
+        "kitchen",
+        "galley",
+        "pantry",
+        "cookhouse"
+      ]
+    },
+    {
+      "setting": "drusillas-zoo",
+      "cues": [
+        "zoo",
+        "menagerie",
+        "safari",
+        "aviary"
+      ]
+    },
+    {
+      "setting": "fish-tank",
+      "cues": [
+        "aquarium",
+        "fishtank",
+        "fishbowl",
+        "tank"
+      ]
+    },
+    {
+      "setting": "farmyard",
+      "cues": [
+        "farmyard",
+        "barnyard",
+        "farm",
+        "stable"
+      ]
+    },
+    {
+      "setting": "snowy-dance-floor",
+      "cues": [
+        "dancefloor",
+        "ballroom",
+        "disco",
+        "rink"
+      ]
+    },
+    {
+      "setting": "pond",
+      "cues": [
+        "pond",
+        "lagoon",
+        "lilypond",
+        "pool"
+      ]
+    },
+    {
+      "setting": "moon",
+      "cues": [
+        "moon",
+        "luna",
+        "moonscape",
+        "crater"
+      ]
+    },
+    {
+      "setting": "london-bridge",
+      "cues": [
+        "bridge",
+        "viaduct",
+        "overpass",
+        "crossing"
+      ]
+    }
+  ]
+}

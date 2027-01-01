@@ -1,0 +1,55 @@
+name: GlimmerFable compact scene openings
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-compact-scene-openings.mjs'
+      - 'tests/glimmerfable-compact-scene-openings.test.mjs'
+      - 'experiments/mnemonic/bass-ben-compact-scene-captions-v1.json'
+      - 'experiments/mnemonic/glimmerfable-balanced-scene-density.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-compact-scene-openings.yml'
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-compact-scene-openings.mjs'
+      - 'tests/glimmerfable-compact-scene-openings.test.mjs'
+      - 'experiments/mnemonic/bass-ben-compact-scene-captions-v1.json'
+      - 'experiments/mnemonic/glimmerfable-balanced-scene-density.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-compact-scene-openings.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        bits: [8, 16, 24, 32]
+        balance: [unbalanced, proportional]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/glimmerfable-compact-scene-openings.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-grounded-density-32
+          path: grounded-input
+          run-id: '53127815784'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/glimmerfable-compact-scene-openings.mjs frozen-input/minimized-mixed.genome.json grounded-input/lexicon.json opening-results ${{ matrix.bits }} ${{ matrix.balance }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-compact-scene-openings-${{ matrix.bits }}-${{ matrix.balance }}
+          path: opening-results/
+          if-no-files-found: warn
+          retention-days: 90
