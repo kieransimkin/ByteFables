@@ -1,0 +1,50 @@
+{
+  "schema": "BFL-syntaxfable-sad-protocol/1",
+  "dataset": {
+    "repository": "https://github.com/tjuzek/sad",
+    "commit": "c153b6ac7bf6917183dd7d36ed7622ebc6e7fd66",
+    "path": "Syntactic_acceptability_dataset_preview.tsv",
+    "gitBlob": "b38fb571223438f07ff1006cc808422f44ccf20f",
+    "expectedRows": 1000,
+    "expectedJournalRows": 500,
+    "journalSource": "linguistic_journal_jh",
+    "columns": [
+      "id",
+      "grammaticality",
+      "meanRating",
+      "normalizedRating",
+      "publishedBinaryRating",
+      "source",
+      "text"
+    ],
+    "header": false
+  },
+  "training": {
+    "commit": "dd095d3646ed05a315280aaa8ed4ec84ba435b3e",
+    "gitBlob": "d5722199f4dae228941f31c3bbadc00feb0ede93",
+    "rows": 8551
+  },
+  "historicalChallenge": {
+    "commit": "3e56b06fcabca9b30822fc66435fca6b1aa40bb1",
+    "pairs": 67000
+  },
+  "comparatorLedger": "syntaxfable-factorized-morphology-hosted-summary-v1.json",
+  "primary": "journalWithoutTrainOrBlimpOverlap.spearmanMeanRating",
+  "secondary": [
+    "grammaticalityAuc",
+    "normalizedRatingSpearman",
+    "publishedRuleBinaryAcceptabilityAuc",
+    "journalAll",
+    "exactDuplicateSensitivity"
+  ],
+  "eligibility": "Journal source only; exclude any exact normalized CoLA training or either-side BLiMP match; retain within-SAD duplicate rows in primary, report duplicate counts and sensitivity retaining smallest ID per normalized sentence.",
+  "rankTies": "Exact numeric equality receives average ranks; Pearson correlation of midranks; undefined on constant inputs, no artificial zero. Human mean decimal values parsed exactly. No calibration or fitting on SAD.",
+  "binaryRule": "Use normalized rating greater than 0.5 as positive, less as negative; exact 0.5 uses literature grammaticality, as documented in SAD paper section 3.2. Published binary field if present is checked and disagreement reported, never used for primary.",
+  "scope": {
+    "sadFitted": false,
+    "selectedModel": null,
+    "humanMemorabilityMeasured": false,
+    "developmentRead": false
+  },
+  "disclosure": "Header-only retrieval returned one data record, also shown in published Table 1; no model scores or remaining judgments inspected. Dataset public, external parser pretraining overlap unknown. Do not redistribute original source sentences."
+}
