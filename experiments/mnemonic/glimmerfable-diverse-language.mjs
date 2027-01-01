@@ -1,6 +1,7 @@
 // Require at least two different continuation families without prescribing
 // an order, template or additional encoded selector. Preserve the base states.
 import assert from 'node:assert/strict';
+import {compileCountedGrammar} from './counted-grammar.mjs';
 import {structuralFamily,FAMILIES} from './glimmerfable-structural-capacity.mjs';
 export function diverseLanguage(resource,{maxStates=160}={}){
  assert.ok(Number.isInteger(maxStates)&&maxStates>=1&&maxStates<=160);
@@ -8,6 +9,10 @@ export function diverseLanguage(resource,{maxStates=160}={}){
  const story=resource.stories[0],states=story.states;
  assert.ok(states.length>0&&states.length<=160);
  assert.ok(!states[0].accept&&states.every(s=>s.edges.every(e=>Number.isInteger(e.to)&&e.to>0&&e.to<states.length)),'Opening state must not be revisited');
+ // A story-edge monitor cannot distinguish different families within
+ // one grammar edge. Refuse rather than mislabel a recovered pair.
+ const actor=resource.sentences.find(s=>s.id==='branching-described-actor-events');
+ if(actor&&compileCountedGrammar(actor.id,actor.graph).rows.some(r=>r.words===2))return {resource:null,reason:'width-dependent-family-monitor'};
  const SAT=FAMILIES.length+1,product=[],keys=new Map(),todo=[];
  const add=(base,seen)=>{
   const key=base+':'+seen;
