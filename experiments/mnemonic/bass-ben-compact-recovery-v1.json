@@ -1,0 +1,247 @@
+{
+  "schema": "BFL-bass-ben-compact-recovery/1",
+  "status": "authored-research-draft",
+  "provenance": "Lossless controlled-language surface rewrite of parent event and ending choices. Each participial adjective is editorial, preserving its corresponding failed object; not a claim of canon or equal human memorability.",
+  "scenes": [
+    {
+      "id": "kitchen-disco",
+      "adjectives": [
+        {
+          "obstacle": "speakers",
+          "failure": "failed",
+          "adjective": "failed"
+        },
+        {
+          "obstacle": "cables",
+          "failure": "snapped",
+          "adjective": "snapped"
+        },
+        {
+          "obstacle": "mixers",
+          "failure": "broke",
+          "adjective": "broken"
+        },
+        {
+          "obstacle": "decks",
+          "failure": "jammed",
+          "adjective": "jammed"
+        }
+      ],
+      "closing": [
+        "the",
+        "music",
+        "played"
+      ]
+    },
+    {
+      "id": "drusillas-zoo",
+      "adjectives": [
+        {
+          "obstacle": "baskets",
+          "failure": "broke",
+          "adjective": "broken"
+        },
+        {
+          "obstacle": "paths",
+          "failure": "flooded",
+          "adjective": "flooded"
+        },
+        {
+          "obstacle": "gates",
+          "failure": "jammed",
+          "adjective": "jammed"
+        },
+        {
+          "obstacle": "boxes",
+          "failure": "collapsed",
+          "adjective": "collapsed"
+        }
+      ],
+      "closing": [
+        "the",
+        "mangoes",
+        "arrived"
+      ]
+    },
+    {
+      "id": "fish-tank",
+      "adjectives": [
+        {
+          "obstacle": "pumps",
+          "failure": "stopped",
+          "adjective": "stalled"
+        },
+        {
+          "obstacle": "hoses",
+          "failure": "leaked",
+          "adjective": "leaking"
+        },
+        {
+          "obstacle": "filters",
+          "failure": "clogged",
+          "adjective": "clogged"
+        },
+        {
+          "obstacle": "valves",
+          "failure": "jammed",
+          "adjective": "jammed"
+        }
+      ],
+      "closing": [
+        "the",
+        "bubbles",
+        "rose"
+      ]
+    },
+    {
+      "id": "farmyard",
+      "adjectives": [
+        {
+          "obstacle": "troughs",
+          "failure": "broke",
+          "adjective": "broken"
+        },
+        {
+          "obstacle": "bowls",
+          "failure": "cracked",
+          "adjective": "cracked"
+        },
+        {
+          "obstacle": "gates",
+          "failure": "jammed",
+          "adjective": "jammed"
+        },
+        {
+          "obstacle": "buckets",
+          "failure": "leaked",
+          "adjective": "leaking"
+        }
+      ],
+      "closing": [
+        "breakfast",
+        "was",
+        "served"
+      ]
+    },
+    {
+      "id": "snowy-dance-floor",
+      "adjectives": [
+        {
+          "obstacle": "heaters",
+          "failure": "failed",
+          "adjective": "failed"
+        },
+        {
+          "obstacle": "windows",
+          "failure": "cracked",
+          "adjective": "cracked"
+        },
+        {
+          "obstacle": "blankets",
+          "failure": "tore",
+          "adjective": "torn"
+        },
+        {
+          "obstacle": "doors",
+          "failure": "jammed",
+          "adjective": "jammed"
+        }
+      ],
+      "closing": [
+        "everyone",
+        "felt",
+        "warm"
+      ]
+    },
+    {
+      "id": "pond",
+      "adjectives": [
+        {
+          "obstacle": "spells",
+          "failure": "faded",
+          "adjective": "faded"
+        },
+        {
+          "obstacle": "charms",
+          "failure": "broke",
+          "adjective": "broken"
+        },
+        {
+          "obstacle": "runes",
+          "failure": "vanished",
+          "adjective": "vanished"
+        },
+        {
+          "obstacle": "wands",
+          "failure": "cracked",
+          "adjective": "cracked"
+        }
+      ],
+      "closing": [
+        "the",
+        "rain",
+        "fell"
+      ]
+    },
+    {
+      "id": "moon",
+      "adjectives": [
+        {
+          "obstacle": "lamps",
+          "failure": "failed",
+          "adjective": "failed"
+        },
+        {
+          "obstacle": "batteries",
+          "failure": "drained",
+          "adjective": "drained"
+        },
+        {
+          "obstacle": "switches",
+          "failure": "jammed",
+          "adjective": "jammed"
+        },
+        {
+          "obstacle": "wires",
+          "failure": "snapped",
+          "adjective": "snapped"
+        }
+      ],
+      "closing": [
+        "the",
+        "lights",
+        "shone"
+      ]
+    },
+    {
+      "id": "london-bridge",
+      "adjectives": [
+        {
+          "obstacle": "beams",
+          "failure": "cracked",
+          "adjective": "cracked"
+        },
+        {
+          "obstacle": "bolts",
+          "failure": "loosened",
+          "adjective": "loose"
+        },
+        {
+          "obstacle": "railings",
+          "failure": "broke",
+          "adjective": "broken"
+        },
+        {
+          "obstacle": "supports",
+          "failure": "shifted",
+          "adjective": "shifted"
+        }
+      ],
+      "closing": [
+        "the",
+        "bridge",
+        "reopened"
+      ]
+    }
+  ]
+}
