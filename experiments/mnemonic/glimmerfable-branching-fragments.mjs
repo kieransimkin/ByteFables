@@ -8,9 +8,10 @@ import {resourceSize} from './glimmerfable-syllable-budget.mjs';
 import {sceneMarkers,sceneEventGraph,inspectSceneEvent} from './glimmerfable-scene-fragments.mjs';
 import {describedCommands} from './glimmerfable-described-commands.mjs';
 import {debtCounts,inspectDebt,targetGate} from './glimmerfable-branching-debt.mjs';
+import {subjectTokenCost,namedComponentMass} from './glimmerfable-named-subjects.mjs';
 import {XL_RESOURCE_LIMITS} from './functional-genome.mjs';
 export const TARGET_WORDS=21;
-export function projectEvent(graph,anchors,scores,syllables,cap,floor,widths=[3],pairCap=cap){
+export function projectEvent(graph,anchors,scores,syllables,cap,floor,widths=[3],pairCap=cap,namedSubjects=new Map()){
  assert.ok(widths.length&&widths.every(w=>w===2||w===3));
  const nodes={},memo=new Map(),intern=new Map();
  function visit(id,depth,left,hit){
@@ -20,8 +21,8 @@ export function projectEvent(graph,anchors,scores,syllables,cap,floor,widths=[3]
   if(depth<Math.max(...widths))for(const e of n.edges){
    const partitions=new Map();
    for(const w of e.words){
-    const k=syllables.get(w);
-    if(!scores.has(w)||scores.get(w)<floor||!Number.isInteger(k)||k<1||k>3||k>left)continue;
+    const k=subjectTokenCost(w,depth,scores,syllables,floor,namedSubjects);
+    if(k===null||k>left)continue;
     const next=JSON.stringify([left-k,hit||anchors.has(w)]);
     if(!partitions.has(next))partitions.set(next,[]);
     partitions.get(next).push(w);
@@ -75,7 +76,7 @@ export function branchingCounts(opening,radices,max=512){
  }
  return {total:d.map((_,w)=>opening[0]*(d[w-2]??0n)+opening[1]*(d[w-3]??0n)),patterns:patterns.map((_,w)=>(opening[0]>0n?patterns[w-2]??0n:0n)+(opening[1]>0n?patterns[w-3]??0n:0n))};
 }
-export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed=false,sceneProjection=null,commandProjection=null,adaptive=false,targetAdaptive=false}={}){
+export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed=false,sceneProjection=null,commandProjection=null,adaptive=false,targetAdaptive=false,namedSubjects=new Map()}={}){
  assert.ok(!targetAdaptive||adaptive);
  assert.ok(!sceneProjection||mixed&&typeof sceneProjection==='function');
  assert.ok(!commandProjection||mixed&&typeof commandProjection==='function');
@@ -90,12 +91,14 @@ export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,
  const banned=new Set([...reserved,...connectors,...markers]);
  const filterRoot=(g,keep)=>pruneLanguage({start:g.start,nodes:{...g.nodes,[g.start]:{...g.nodes[g.start],edges:g.nodes[g.start].edges.map(e=>({...e,words:e.words.filter(keep)})).filter(e=>e.words.length)}}});
  const triples=[];
+ let namedMass=namedComponentMass(null,namedSubjects);
  for(const s of openings){
   const g=filterRoot(s.graph,w=>!banned.has(w));
   if(!g)continue;
   const eventScores=mixed?new Map([...scores].filter(([w])=>!connectors.includes(w)&&!markers.includes(w))):scores;
-  const t=projectEvent(g,anchors,eventScores,syllables,cap+2,floor,mixed&&s.id==='character-first'?[2,3]:[3],cap);
+  const t=projectEvent(g,anchors,eventScores,syllables,cap+2,floor,mixed&&s.id==='character-first'?[2,3]:[3],cap,s.id==='character-first'?namedSubjects:new Map());
   if(t)triples.push(t);
+  if(s.id==='character-first')namedMass=namedComponentMass(t,namedSubjects);
  }
  const components=componentRadices(triples),componentReceipt=components.map(([w,n])=>[w,String(n)]);
  if(mixed&&(!connectors.length||components.length!==2))return {resource:null,reason:!connectors.length?'no-screened-connectives':'missing-mixed-event-components',connectors,componentRadices:componentReceipt};
@@ -193,7 +196,7 @@ export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,
   if(targetReceipt){assert.equal(String(debtResult.total[21]),targetReceipt.selected.capacity21);assert.equal(String(debtResult.total[22]),targetReceipt.selected.capacity22);}
  }else states=[root,{accept:true,edges:tails.map(s=>edge(s,1))}];
  const resource={sentences:[...openings,...tails],stories:[{id:'story',states}]};
- const size=resourceSize(resource),receipt={size,connectors,markers,sceneReceipt,commandReceipt,mixed,adaptive,targetAdaptive,targetReceipt,gate,componentRadices:componentReceipt,radices:adaptive?null:radices.map(([w,n])=>[w,String(n)]),maxTransitions:Math.max(...states.map(s=>s.edges.length))};
+ const size=resourceSize(resource),receipt={size,connectors,markers,sceneReceipt,commandReceipt,mixed,adaptive,targetAdaptive,targetReceipt,gate,componentRadices:componentReceipt,namedComponentMass:Object.fromEntries(Object.entries(namedMass).map(([w,ns])=>[w,ns.map(String)])),radices:adaptive?null:radices.map(([w,n])=>[w,String(n)]),maxTransitions:Math.max(...states.map(s=>s.edges.length))};
  if(resource.sentences.length>160||receipt.maxTransitions>16||size.tokenOccurrences>XL_RESOURCE_LIMITS.tokenOccurrences||size.jsonChars>XL_RESOURCE_LIMITS.jsonChars)return {resource:null,reason:'branching-resource-budget',...receipt};
  if(mixed){
   const expected=compoundComponentCounts(components,connectors.length,TARGET_WORDS);
