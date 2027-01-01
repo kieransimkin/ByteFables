@@ -1,0 +1,39 @@
+name: GlimmerFable character actions
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/bass-ben-*.json'
+      - 'experiments/mnemonic/glimmerfable-universe-*.mjs'
+      - 'experiments/mnemonic/glimmerfable-character-*.mjs'
+      - 'experiments/mnemonic/glimmerfable-bass-ben-*.mjs'
+      - 'experiments/mnemonic/verify-glimmerfable-*.py'
+      - 'experiments/mnemonic/functional-*.mjs'
+      - 'experiments/mnemonic/grammar-language-policy.mjs'
+      - 'experiments/mnemonic/counted-grammar.mjs'
+      - 'tests/glimmerfable-universe-*.test.mjs'
+      - 'tests/glimmerfable-character-*.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-character-interactions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/glimmerfable-universe-coverage.test.mjs tests/glimmerfable-character-interactions.test.mjs
+      - run: node experiments/mnemonic/glimmerfable-character-interactions.mjs universe-results
+      - run: python experiments/mnemonic/verify-glimmerfable-character-interactions.py universe-results > universe-results/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-character-interactions
+          path: universe-results/
+          if-no-files-found: warn
