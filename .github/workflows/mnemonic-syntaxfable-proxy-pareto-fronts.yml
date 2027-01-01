@@ -1,0 +1,46 @@
+name: SyntaxFable public proxy Pareto fronts
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-proxy-pareto-fronts.py'
+      - 'experiments/mnemonic/verify-syntaxfable-proxy-pareto-fronts.py'
+      - 'tests/test_syntaxfable_proxy_pareto_fronts.py'
+      - 'docs/research-paper/syntaxfable-proxy-tradeoffs-hosted-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-proxy-pareto-fronts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pareto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_proxy_pareto_fronts.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-panel
+          path: public-input
+          run-id: 53085797704
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-proxy-tradeoffs
+          path: tradeoff-input
+          run-id: 53092961341
+          github-token: ${{ github.token }}
+      - name: Calculate finite-panel Pareto fronts
+        run: python experiments/mnemonic/syntaxfable-proxy-pareto-fronts.py public-input/syntaxfable-codec-panel-scores.json tradeoff-input/syntaxfable-proxy-tradeoffs.json > syntaxfable-proxy-pareto-fronts.json
+      - name: Independently audit graph depths and top-set accounting
+        run: python experiments/mnemonic/verify-syntaxfable-proxy-pareto-fronts.py syntaxfable-proxy-pareto-fronts.json public-input/syntaxfable-codec-panel-scores.json tradeoff-input/syntaxfable-proxy-tradeoffs.json > syntaxfable-proxy-pareto-fronts-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-proxy-pareto-fronts
+          path: |
+            syntaxfable-proxy-pareto-fronts.json
+            syntaxfable-proxy-pareto-fronts-audit.json
+          if-no-files-found: error
