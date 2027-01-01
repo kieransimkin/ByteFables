@@ -15,7 +15,7 @@ const match=(value,name,success,failure)=>({op:'matchOption',value,name,some:suc
 const fn=(name,params,returns,body)=>({name,params:params.map(([name,type])=>({name,type})),returns,body});
 const opt=t=>['option',t];
 export function makeSeed({mode='absurd',filter='conditional',maxWords=9,mapping='direct',checkBytes=4}={}){
- if(!MODES.includes(mode)||!FILTERS.includes(filter)||!MAPPINGS.includes(mapping)||!Number.isSafeInteger(maxWords)||maxWords<3||maxWords>9||![1,2,4,8].includes(checkBytes))throw Error('Invalid seed genes');
+ if(!MODES.includes(mode)||!FILTERS.includes(filter)||!MAPPINGS.includes(mapping)||!Number.isSafeInteger(maxWords)||maxWords<3||maxWords>9||![1,2,3,4,8].includes(checkBytes))throw Error('Invalid seed genes');
  const styles=mode==='absurd'||mode==='diligent'?[mode]:['absurd','diligent'];
  const sentences=styles.map(s=>({id:s,graph:filter==='conditional'?graphDefinition(s+'-conditional-en-gb'):pronunciationGraph(s,filter)}));
  const edge=(grammar,to)=>({grammar,to,maxWords});
