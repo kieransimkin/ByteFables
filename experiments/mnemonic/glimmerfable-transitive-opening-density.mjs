@@ -96,7 +96,7 @@ export function openingRequirement(capacity,opening,target){
  const factor=capacity/opening,required=(target+factor-1n)/factor;
  return {required,additional:required>opening?required-opening:0n};
 }
-function qualify(parent,record,pools){
+export function qualify(parent,record,pools){
  const original=compileGenome(parent);assert.equal(original.id,record.id);
  const oldCert=verifyConstruction(parent);assert.equal(oldCert.status,'construction-verified');assert.equal(oldCert.checksumBits,16);
  assert.deepEqual(oldCert.sizes.map(s=>s.maxWords),record.schedule);
