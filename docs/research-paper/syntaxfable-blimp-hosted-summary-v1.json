@@ -1,0 +1,401 @@
+{
+  "schema": "BFL-syntaxfable-blimp-hosted-summary/1",
+  "workflowRun": 53081519167,
+  "artifactId": 18377493411,
+  "sourceCommit": "3de6c2e501443d9efca9b4c10092ed70a2580d68",
+  "artifactSha256": "7a767f7e1725a163dd153bce64e31cfb79e6aca2c442e43c7166336fd9870bd1",
+  "reportSha256": "9a1b60d17b309340e790d735eda3b0059d66d1407088341fc8304e073c77cadf",
+  "auditSha256": "fc88a6e6f4a7932d9d6f4fc7850ba2de4fe8ef121e3abb53af7acc8f77e840d3",
+  "pairedSha256": "cf1ae330f581bf1c4c1f62580c96f7ee3e0a8e02421dde62cf1e83e22d39af5d",
+  "environmentSha256": "bd9dbeac0fd568dad4394fd4fb93d0d03e0e64a1df15d2d5849b48b8d92082df",
+  "sourceMetadataSha256": "e52019e1179babcb31d0f19802981a069faf738040ea58787f10737901d9c732",
+  "integerProjectionSha256": "d99a282e6e56c7a56f5388822f8ef85c322b04efa62bb49a0b62927545b50758",
+  "blimpCommit": "3e56b06fcabca9b30822fc66435fca6b1aa40bb1",
+  "trainingBlob": "d5722199f4dae228941f31c3bbadc00feb0ede93",
+  "parserFeatureSha256": "dfc23f28f635c79ac8548952f4c91c2e00ce55d2dcc65e65af020b3af0d4c719",
+  "coarseFeatureSha256": "04593cba1922c348dc1866a4eddf167b1006d3028a2dd69eb85963f389193aea",
+  "paradigms": 67,
+  "pairs": 67000,
+  "excludedTrainOverlap": 0,
+  "rawIdentical": 7,
+  "normalizedIdentical": 7,
+  "pairArmChecks": 1340000,
+  "paradigmMatrixChecks": 25460,
+  "aggregateMatrixChecks": 11400,
+  "aggregateArmChecks": 1200,
+  "primary": "withoutTrainOverlap.macroStrictAccuracy",
+  "summary": {
+    "class-bigram": {
+      "correct": 25654,
+      "incorrect": 23106,
+      "tied": 18240,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.3828955223880597,
+      "macroTieHalfAccuracy": 0.5190149253731343
+    },
+    "class-plus-skip": {
+      "correct": 24637,
+      "incorrect": 25307,
+      "tied": 17056,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.36771641791044773,
+      "macroTieHalfAccuracy": 0.495
+    },
+    "class-plus-trigram": {
+      "correct": 24736,
+      "incorrect": 25206,
+      "tied": 17058,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.3691940298507463,
+      "macroTieHalfAccuracy": 0.49649253731343285
+    },
+    "class-structure": {
+      "correct": 24444,
+      "incorrect": 25500,
+      "tied": 17056,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.3648358208955224,
+      "macroTieHalfAccuracy": 0.4921194029850746
+    },
+    "coarse-morph": {
+      "correct": 33196,
+      "incorrect": 21846,
+      "tied": 11958,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.4954626865671642,
+      "macroTieHalfAccuracy": 0.5847014925373134
+    },
+    "coarse-pos": {
+      "correct": 18371,
+      "incorrect": 14127,
+      "tied": 34502,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.27419402985074626,
+      "macroTieHalfAccuracy": 0.5316716417910448
+    },
+    "combined": {
+      "correct": 34127,
+      "incorrect": 28945,
+      "tied": 3928,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.5093582089552239,
+      "macroTieHalfAccuracy": 0.5386716417910448
+    },
+    "combined-coarse": {
+      "correct": 34226,
+      "incorrect": 29902,
+      "tied": 2872,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.5108358208955224,
+      "macroTieHalfAccuracy": 0.5322686567164179
+    },
+    "combined-coarse-morph": {
+      "correct": 36771,
+      "incorrect": 28162,
+      "tied": 2067,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.5488208955223881,
+      "macroTieHalfAccuracy": 0.5642462686567165
+    },
+    "combined-dependency": {
+      "correct": 34668,
+      "incorrect": 30520,
+      "tied": 1812,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.5174328358208955,
+      "macroTieHalfAccuracy": 0.530955223880597
+    },
+    "combined-parser": {
+      "correct": 36013,
+      "incorrect": 29181,
+      "tied": 1806,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.5375074626865671,
+      "macroTieHalfAccuracy": 0.5509850746268656
+    },
+    "combined-pos": {
+      "correct": 35725,
+      "incorrect": 29189,
+      "tied": 2086,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.5332089552238806,
+      "macroTieHalfAccuracy": 0.5487761194029851
+    },
+    "combined-structure": {
+      "correct": 33170,
+      "incorrect": 30188,
+      "tied": 3642,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.49507462686567166,
+      "macroTieHalfAccuracy": 0.5222537313432836
+    },
+    "constant": {
+      "correct": 0,
+      "incorrect": 0,
+      "tied": 67000,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0,
+      "macroTieHalfAccuracy": 0.5
+    },
+    "dependency-edges": {
+      "correct": 23243,
+      "incorrect": 21685,
+      "tied": 22072,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.346910447761194,
+      "macroTieHalfAccuracy": 0.5116268656716418
+    },
+    "lexical-bigram": {
+      "correct": 30374,
+      "incorrect": 26520,
+      "tied": 10106,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.45334328358208953,
+      "macroTieHalfAccuracy": 0.5287611940298508
+    },
+    "pos-bigram": {
+      "correct": 23493,
+      "incorrect": 19896,
+      "tied": 23611,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.3506417910447761,
+      "macroTieHalfAccuracy": 0.5268432835820895
+    },
+    "pos-dependency": {
+      "correct": 26444,
+      "incorrect": 19715,
+      "tied": 20841,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.3946865671641791,
+      "macroTieHalfAccuracy": 0.5502164179104477
+    },
+    "pos-sequence": {
+      "correct": 24945,
+      "incorrect": 18621,
+      "tied": 23434,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.3723134328358209,
+      "macroTieHalfAccuracy": 0.5471940298507463
+    },
+    "pos-trigram": {
+      "correct": 24804,
+      "incorrect": 18717,
+      "tied": 23479,
+      "pairs": 67000,
+      "macroStrictAccuracy": 0.3702089552238806,
+      "macroTieHalfAccuracy": 0.5454253731343284
+    }
+  },
+  "selectedContrasts": [
+    {
+      "arm": "combined-coarse-morph",
+      "control": "combined-pos",
+      "matrix": [
+        24320,
+        4,
+        3838,
+        0,
+        2067,
+        0,
+        4869,
+        15,
+        31887
+      ],
+      "armOnlyCorrect": 4884,
+      "controlOnlyCorrect": 3838,
+      "better": 37,
+      "worse": 29,
+      "tied": 1
+    },
+    {
+      "arm": "combined-coarse-morph",
+      "control": "combined-structure",
+      "matrix": [
+        23703,
+        489,
+        3970,
+        0,
+        2067,
+        0,
+        6485,
+        1086,
+        29200
+      ],
+      "armOnlyCorrect": 7571,
+      "controlOnlyCorrect": 3970,
+      "better": 47,
+      "worse": 19,
+      "tied": 1
+    },
+    {
+      "arm": "combined-parser",
+      "control": "combined-pos",
+      "matrix": [
+        27226,
+        133,
+        1822,
+        0,
+        1806,
+        0,
+        1963,
+        147,
+        33903
+      ],
+      "armOnlyCorrect": 2110,
+      "controlOnlyCorrect": 1822,
+      "better": 36,
+      "worse": 30,
+      "tied": 1
+    },
+    {
+      "arm": "combined-pos",
+      "control": "combined-structure",
+      "matrix": [
+        24905,
+        648,
+        3636,
+        0,
+        2086,
+        0,
+        5283,
+        908,
+        29534
+      ],
+      "armOnlyCorrect": 6191,
+      "controlOnlyCorrect": 3636,
+      "better": 39,
+      "worse": 22,
+      "tied": 6
+    }
+  ],
+  "limitations": "Independent score arithmetic audit, not independent model regeneration. Public generated challenge, unknown parser pretraining overlap, no statistical superiority, model selection or human-memory evidence.",
+  "rankComparison": {
+    "excluded": [
+      "constant"
+    ],
+    "arms": 19,
+    "method": "Descending ordinal ranks (all values distinct within each metric); Spearman descriptive association only.",
+    "correlations": {
+      "colaMacroVsBlimpStrict": 0.6350877192982456,
+      "colaMacroVsBlimpHalfTie": 0.7298245614035088,
+      "colaWeightedVsBlimpStrict": 0.6280701754385964,
+      "colaWeightedVsBlimpHalfTie": 0.7771929824561403
+    },
+    "ranks": {
+      "class-bigram": {
+        "colaMacro": 18,
+        "colaWeighted": 17,
+        "blimpStrict": 11,
+        "blimpHalfTie": 15
+      },
+      "class-plus-skip": {
+        "colaMacro": 15,
+        "colaWeighted": 13,
+        "blimpStrict": 15,
+        "blimpHalfTie": 18
+      },
+      "class-plus-trigram": {
+        "colaMacro": 17,
+        "colaWeighted": 18,
+        "blimpStrict": 14,
+        "blimpHalfTie": 17
+      },
+      "class-structure": {
+        "colaMacro": 16,
+        "colaWeighted": 15,
+        "blimpStrict": 16,
+        "blimpHalfTie": 19
+      },
+      "coarse-morph": {
+        "colaMacro": 11,
+        "colaWeighted": 1,
+        "blimpStrict": 7,
+        "blimpHalfTie": 1
+      },
+      "coarse-pos": {
+        "colaMacro": 13,
+        "colaWeighted": 16,
+        "blimpStrict": 19,
+        "blimpHalfTie": 10
+      },
+      "combined": {
+        "colaMacro": 12,
+        "colaWeighted": 11,
+        "blimpStrict": 6,
+        "blimpHalfTie": 8
+      },
+      "combined-coarse": {
+        "colaMacro": 4,
+        "colaWeighted": 8,
+        "blimpStrict": 5,
+        "blimpHalfTie": 9
+      },
+      "combined-coarse-morph": {
+        "colaMacro": 5,
+        "colaWeighted": 2,
+        "blimpStrict": 1,
+        "blimpHalfTie": 2
+      },
+      "combined-dependency": {
+        "colaMacro": 8,
+        "colaWeighted": 10,
+        "blimpStrict": 4,
+        "blimpHalfTie": 11
+      },
+      "combined-parser": {
+        "colaMacro": 2,
+        "colaWeighted": 5,
+        "blimpStrict": 2,
+        "blimpHalfTie": 3
+      },
+      "combined-pos": {
+        "colaMacro": 1,
+        "colaWeighted": 3,
+        "blimpStrict": 3,
+        "blimpHalfTie": 5
+      },
+      "combined-structure": {
+        "colaMacro": 9,
+        "colaWeighted": 9,
+        "blimpStrict": 8,
+        "blimpHalfTie": 14
+      },
+      "dependency-edges": {
+        "colaMacro": 19,
+        "colaWeighted": 19,
+        "blimpStrict": 18,
+        "blimpHalfTie": 16
+      },
+      "lexical-bigram": {
+        "colaMacro": 14,
+        "colaWeighted": 14,
+        "blimpStrict": 9,
+        "blimpHalfTie": 12
+      },
+      "pos-bigram": {
+        "colaMacro": 7,
+        "colaWeighted": 4,
+        "blimpStrict": 17,
+        "blimpHalfTie": 13
+      },
+      "pos-dependency": {
+        "colaMacro": 6,
+        "colaWeighted": 7,
+        "blimpStrict": 10,
+        "blimpHalfTie": 4
+      },
+      "pos-sequence": {
+        "colaMacro": 3,
+        "colaWeighted": 6,
+        "blimpStrict": 12,
+        "blimpHalfTie": 6
+      },
+      "pos-trigram": {
+        "colaMacro": 10,
+        "colaWeighted": 12,
+        "blimpStrict": 13,
+        "blimpHalfTie": 7
+      }
+    }
+  }
+}
