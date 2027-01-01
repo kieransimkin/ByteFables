@@ -1,0 +1,54 @@
+name: GlimmerFable stateful erasure
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/stateful-word-layout.mjs'
+      - 'experiments/mnemonic/stateful-parity-erasure.mjs'
+      - 'experiments/mnemonic/glimmerfable-width-bound-lexical-recovery.mjs'
+      - 'experiments/mnemonic/stateful-parity-lexical-recovery.mjs'
+      - 'experiments/mnemonic/compact23-lexical-recovery.mjs'
+      - 'experiments/mnemonic/glimmerfable-stateful-erasure.mjs'
+      - 'tests/stateful-parity-erasure.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-stateful-erasure.yml'
+  push:
+    paths:
+      - 'experiments/mnemonic/stateful-word-layout.mjs'
+      - 'experiments/mnemonic/stateful-parity-erasure.mjs'
+      - 'experiments/mnemonic/glimmerfable-width-bound-lexical-recovery.mjs'
+      - 'experiments/mnemonic/stateful-parity-lexical-recovery.mjs'
+      - 'experiments/mnemonic/compact23-lexical-recovery.mjs'
+      - 'experiments/mnemonic/glimmerfable-stateful-erasure.mjs'
+      - 'tests/stateful-parity-erasure.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-stateful-erasure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        bits: [8, 16, 24, 32]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/stateful-parity-erasure.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-syllable-budget-${{ matrix.bits }}
+          path: syllable-input
+          run-id: '53150102812'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/glimmerfable-stateful-erasure.mjs syllable-input stateful-erasure.json ${{ matrix.bits }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-stateful-erasure-${{ matrix.bits }}
+          path: stateful-erasure.json
+          if-no-files-found: warn
+          retention-days: 90
