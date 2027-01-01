@@ -89,6 +89,8 @@ export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,
   const t=projectEvent(g,anchors,eventScores,syllables,cap+2,floor,mixed&&s.id==='character-first'?[2,3]:[3],cap);
   if(t)triples.push(t);
  }
+ const components=componentRadices(triples),componentReceipt=components.map(([w,n])=>[w,String(n)]);
+ if(mixed&&(!connectors.length||components.length!==2))return {resource:null,reason:!connectors.length?'no-screened-connectives':'missing-mixed-event-components',connectors,componentRadices:componentReceipt};
  const compound=mixed?mixedCompoundEvents(triples,connectors):compoundEvents(triples,connectors),tripleRoots=new Set(compound?compound.nodes[compound.start].edges.flatMap(e=>e.words):[]);
  if(!compound)return {resource:null,reason:'no-representable-event-language',connectors};
  const pairs=[];
@@ -101,10 +103,10 @@ export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,
  for(const s of tails)for(const row of compileCountedGrammar(s.id,s.graph).rows)byLength.set(row.words,(byLength.get(row.words)??0n)+row.capacity);
  const radices=[...byLength].sort((a,b)=>a[0]-b[0]);
  const resource={sentences:[...openings,...tails],stories:[{id:'story',states:[root,{accept:true,edges:tails.map(s=>({grammar:s.id,to:1,maxWords:s.id==='branching-events'?TARGET_WORDS:2}))}]}]};
- const size=resourceSize(resource),receipt={size,connectors,mixed,componentRadices:componentRadices(triples).map(([w,n])=>[w,String(n)]),radices:radices.map(([w,n])=>[w,String(n)]),maxTransitions:Math.max(root.edges.length,tails.length)};
+ const size=resourceSize(resource),receipt={size,connectors,mixed,componentRadices:componentReceipt,radices:radices.map(([w,n])=>[w,String(n)]),maxTransitions:Math.max(root.edges.length,tails.length)};
  if(resource.sentences.length>160||receipt.maxTransitions>16||size.tokenOccurrences>XL_RESOURCE_LIMITS.tokenOccurrences||size.jsonChars>XL_RESOURCE_LIMITS.jsonChars)return {resource:null,reason:'branching-resource-budget',...receipt};
  if(mixed){
-  const expected=compoundComponentCounts(componentRadices(triples),connectors.length,TARGET_WORDS);
+  const expected=compoundComponentCounts(components,connectors.length,TARGET_WORDS);
   const actual=new Map(compileCountedGrammar('branching-events',compound).rows.map(r=>[r.words,r.capacity]));
   for(let w=1;w<=TARGET_WORDS;w++)assert.equal(actual.get(w)??0n,expected[w]);
  }
@@ -147,7 +149,7 @@ export function mixedCompoundEvents(graphs,connectors,maxWords=TARGET_WORDS){
  }
  const markers=new Set(connectors);
  assert.ok(connectors.every(w=>!rootWords.has(w)));
- for(const n of Object.values(base))if(n.accept)assert.ok(n.edges.every(e=>e.words.every(w=>!markers.has(w))),'Connective overlaps a component continuation');
+ for(const n of Object.values(base))assert.ok(n.edges.every(e=>e.words.every(w=>!markers.has(w))),'Connective overlaps a component token');
  const nodes={},memo=new Map(),intern=new Map(),BUDGET=Symbol('graph-budget');
  function visit(id,left){
   const key=id+':'+left;if(memo.has(key))return memo.get(key);
