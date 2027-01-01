@@ -1,0 +1,51 @@
+{
+  "schema": "BFL-glimmerfable-theme-continuity-hosted/1",
+  "workflowRun": 53098345999,
+  "artifactId": 18385201745,
+  "artifactSha256": "3de41f0de9f210b881f3bbc575a82f2d1358cf9cd5aa01361105c4c2a0435513",
+  "reportSha256": "d1657f19ac7c30fe1453a432629af6c14b0a6cb3aa737bf8f1c04c16ecdf4c96",
+  "auditSha256": "68f5df7883d3a3e515acf0feaaebabf9dc7eb41a7d2096dccbb2664c2acea4f1",
+  "counts": {
+    "qualified": 2,
+    "capacityChecks": 8,
+    "examplePathChecks": 32,
+    "roundTrips": 56,
+    "mutations": 446,
+    "mutationAccepts": 0
+  },
+  "variants": [
+    {
+      "form": "triples",
+      "id": "f99a6b2b7be12dfe3b1bbc08381d7646c88e44fd1964cc35020cb1dabbb2d029",
+      "fileSha256": "6c5ea146f33cfa1f66ba741c5ecab95291adbf26e7f32ad317296275b944fd26",
+      "words": [
+        51,
+        54,
+        351,
+        360
+      ],
+      "themes": {
+        "records": 7,
+        "inspection": 9,
+        "laboratory": 0
+      }
+    },
+    {
+      "form": "modified",
+      "id": "a0a09ad91cbe330fde1a9db9a79f0680b35fa04c1f3bda396582e2ffe90dfdbc",
+      "fileSha256": "502c235aba2bc468459cb84deedc431e1892605a9da934b5a56469ad63180ae9",
+      "words": [
+        48,
+        49,
+        339,
+        349
+      ],
+      "themes": {
+        "records": 10,
+        "inspection": 6,
+        "laboratory": 0
+      }
+    }
+  ],
+  "limitations": "Local independent graph, capacity, genome identity and path accounting; execution and sampled mutation tests are hosted producer receipts."
+}
