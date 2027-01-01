@@ -97,8 +97,9 @@ export function fixtures(){
   return {bytes,index,payload:(sha(d)+sha(d+':extra')).slice(0,bytes*2)};
  }));
 }
-export function evaluate(mode){
- const resource=resources(mode);
+export function evaluate(mode){return evaluateResource(mode,resources(mode));}
+// Shared qualification path; callers must provide a separately audited resource.
+export function evaluateResource(mode,resource){
  const genome=makeFixedSeed({source:{...makeSeed({checkBytes:4}),resources:resource},checkBytes:4,placement:'prefix',multiplier:17,spread:true});
  const c=compileGenome(genome),certificate=verifyConstruction(genome),language=qualifyLanguage(genome,'open');
  const schedule=SIZES.map(size=>Number(c.run('wordsFor',[BigInt(size)]).value));
