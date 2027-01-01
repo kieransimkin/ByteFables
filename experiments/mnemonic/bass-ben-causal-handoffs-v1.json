@@ -1,0 +1,279 @@
+{
+  "schema": "BFL-bass-ben-causal-handoffs/1",
+  "status": "authored-research-draft",
+  "provenance": "Fictional resource handoffs; source scenes, resource acquisition and destination uses are editorial and not verified canon. Each directed trip has its own resource. Resource names are singular tokens; no real-world travel or activity instruction.",
+  "handoffs": [
+    {
+      "from": "kitchen-disco",
+      "to": "snowy-dance-floor",
+      "resource": "oil",
+      "acquire": "collected",
+      "actions": [
+        [
+          "fuel",
+          "lanterns"
+        ],
+        [
+          "light",
+          "lamps"
+        ],
+        [
+          "illuminate",
+          "windows"
+        ],
+        [
+          "brighten",
+          "pathways"
+        ]
+      ],
+      "adverbs": [
+        "carefully",
+        "patiently",
+        "skilfully",
+        "steadily",
+        "eagerly",
+        "gently",
+        "slowly",
+        "successfully"
+      ]
+    },
+    {
+      "from": "snowy-dance-floor",
+      "to": "kitchen-disco",
+      "resource": "recipes",
+      "acquire": "collected",
+      "actions": [
+        [
+          "bake",
+          "cupcakes"
+        ],
+        [
+          "prepare",
+          "biscuits"
+        ],
+        [
+          "make",
+          "pastries"
+        ],
+        [
+          "bake",
+          "donuts"
+        ]
+      ],
+      "adverbs": [
+        "carefully",
+        "patiently",
+        "skilfully",
+        "steadily",
+        "eagerly",
+        "gently",
+        "slowly",
+        "successfully"
+      ]
+    },
+    {
+      "from": "drusillas-zoo",
+      "to": "pond",
+      "resource": "pears",
+      "acquire": "saved",
+      "actions": [
+        [
+          "attract",
+          "ducks"
+        ],
+        [
+          "lure",
+          "ducks"
+        ],
+        [
+          "guide",
+          "ducks"
+        ],
+        [
+          "tempt",
+          "ducks"
+        ]
+      ],
+      "adverbs": [
+        "carefully",
+        "patiently",
+        "skilfully",
+        "steadily",
+        "eagerly",
+        "gently",
+        "slowly",
+        "successfully"
+      ]
+    },
+    {
+      "from": "pond",
+      "to": "drusillas-zoo",
+      "resource": "baskets",
+      "acquire": "collected",
+      "actions": [
+        [
+          "carry",
+          "mangoes"
+        ],
+        [
+          "deliver",
+          "bananas"
+        ],
+        [
+          "transport",
+          "pears"
+        ],
+        [
+          "distribute",
+          "fruit"
+        ]
+      ],
+      "adverbs": [
+        "carefully",
+        "patiently",
+        "skilfully",
+        "steadily",
+        "eagerly",
+        "gently",
+        "slowly",
+        "successfully"
+      ]
+    },
+    {
+      "from": "fish-tank",
+      "to": "moon",
+      "resource": "drums",
+      "acquire": "packed",
+      "actions": [
+        [
+          "perform",
+          "rhythms"
+        ],
+        [
+          "play",
+          "music"
+        ],
+        [
+          "accompany",
+          "musicians"
+        ],
+        [
+          "produce",
+          "beats"
+        ]
+      ],
+      "adverbs": [
+        "carefully",
+        "patiently",
+        "skilfully",
+        "steadily",
+        "eagerly",
+        "gently",
+        "slowly",
+        "successfully"
+      ]
+    },
+    {
+      "from": "moon",
+      "to": "fish-tank",
+      "resource": "fiddles",
+      "acquire": "packed",
+      "actions": [
+        [
+          "perform",
+          "melodies"
+        ],
+        [
+          "play",
+          "music"
+        ],
+        [
+          "create",
+          "tunes"
+        ],
+        [
+          "accompany",
+          "rhythms"
+        ]
+      ],
+      "adverbs": [
+        "carefully",
+        "patiently",
+        "skilfully",
+        "steadily",
+        "eagerly",
+        "gently",
+        "slowly",
+        "successfully"
+      ]
+    },
+    {
+      "from": "farmyard",
+      "to": "london-bridge",
+      "resource": "ropes",
+      "acquire": "collected",
+      "actions": [
+        [
+          "hoist",
+          "beams"
+        ],
+        [
+          "lift",
+          "supports"
+        ],
+        [
+          "position",
+          "railings"
+        ],
+        [
+          "raise",
+          "arches"
+        ]
+      ],
+      "adverbs": [
+        "carefully",
+        "patiently",
+        "skilfully",
+        "steadily",
+        "eagerly",
+        "gently",
+        "slowly",
+        "successfully"
+      ]
+    },
+    {
+      "from": "london-bridge",
+      "to": "farmyard",
+      "resource": "bells",
+      "acquire": "collected",
+      "actions": [
+        [
+          "summon",
+          "sheep"
+        ],
+        [
+          "attract",
+          "sheep"
+        ],
+        [
+          "guide",
+          "sheep"
+        ],
+        [
+          "call",
+          "sheep"
+        ]
+      ],
+      "adverbs": [
+        "carefully",
+        "patiently",
+        "skilfully",
+        "steadily",
+        "eagerly",
+        "gently",
+        "slowly",
+        "successfully"
+      ]
+    }
+  ]
+}
