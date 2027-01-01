@@ -408,6 +408,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Cascading vocabulary exchange sweeps (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) refreshes live single-blocker buckets after productive sweeps, with at most three sweeps sharing the original pair-check and capacity-evaluation budgets. Ten focused tests passed in the extracted-selector harness. A synthetic fixture increased the two projected masses from three after one sweep to four after two productive sweeps, retaining all hard exclusions and occupied roles. Corpus gains, resource costs and qualified word schedules remain unverified.
 
+**Capacity-improving one-for-one substitutions (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) adds a capacity-strict substitution phase on stalled growth sweeps, sharing all prior check budgets and retaining both quality constraints and protected roles. Two new focused tests passed locally with extracted selector functions and hash-matched optimizer/counter modules. One synthetic fixture doubles both pair-mass proxies without adding vocabulary; another unlocks later cardinality growth, improving both masses from two to four. These are synthetic engineering checks, not a qualified encoding schedule or human recall result; full hosted and corpus qualification remain outstanding.
+
 
 ## References
 
