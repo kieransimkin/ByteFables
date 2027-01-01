@@ -20,6 +20,7 @@ import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
 import {buildBranching,inspectBranching,splitEventComponents,TARGET_WORDS} from './glimmerfable-branching-fragments.mjs';
 import {vocabularyBound} from './glimmerfable-described-commands.mjs';
 import {diverseLanguage,auditDiversePath,schedulePreserved} from './glimmerfable-diverse-language.mjs';
+import {openingLabels,identifyOpening,universeOpeningReceipt} from './glimmerfable-opening-universe-audit.mjs';
 import {structuralReceipt,structuralFamily,FAMILIES} from './glimmerfable-structural-capacity.mjs';
 import {inspectDebt} from './glimmerfable-branching-debt.mjs';
 import {inspectSceneEvent} from './glimmerfable-scene-fragments.mjs';
@@ -44,7 +45,7 @@ export function filterOpenings(parent,allowed){
  const stories=parent.stories.map((s,i)=>i===0?{...s,states:s.states.map((st,j)=>j===0?{...st,edges:st.edges.filter(e=>kept.has(e.grammar))}:st)}:s);
  return {parent:{sentences,stories},receipts};
 }
-function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,groups,connectors,mixed,markers,gate,requireDiversity=false){
+function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,groups,connectors,mixed,markers,gate,universe,requireDiversity=false){
  const schedule=minimumSchedule(w=>total[w]??0n,16);
  const genome=makeFixedSeed({source:{...makeSeed(),schema:XL_SCHEMA,resources:resource},checkBytes:2,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
  const c=compileGenome(genome),cert=verifyConstruction(genome),proof=proveSegmentation(wordMachine(resource));
@@ -54,7 +55,7 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
  assert.ok([...vocabulary].every(w=>allowed.has(w)));
  const layout=createStatefulWordLayout(genome),trace=traceFor(resource),witnesses=[],openingForms={},groupHits=Object.fromEntries(groups.map(g=>[g.id,0]));
  const memberships=groups.map(g=>({id:g.id,first:new Set(g.first),second:new Set(g.second)}));
- let canonical=0,wordsOnly=0,tailClauses=0;const structurePatterns={},widthCounts={},eventComponentPatterns={},familyCounts={},emittedFamilyPatterns={},emittedFragmentCounts={},groundingDebt={borrowed:0,repaid:0,ungrounded:0};
+ let canonical=0,wordsOnly=0,tailClauses=0;const structurePatterns={},widthCounts={},eventComponentPatterns={},familyCounts={},emittedFamilyPatterns={},emittedFragmentCounts={},emittedUniverse={},groundingDebt={borrowed:0,repaid:0,ungrounded:0};
  for(const size of SIZES){
   const fixtures=['00'.repeat(size),'ff'.repeat(size),...Array.from({length:size<=33?64:1},(_,i)=>Array.from({length:Math.ceil(size/32)},(_,j)=>sha(DOMAIN+':'+size+':'+i+':'+j)).join('').slice(0,size*2))];
   for(const [index,payload] of fixtures.entries()){
@@ -83,13 +84,17 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
     const families=emittedFamilyPatterns[size]??={};families[familyKey]=(families[familyKey]??0)+1;
     const fragmentCounts=emittedFragmentCounts[size]??={};fragmentCounts[tails.length]=(fragmentCounts[tails.length]??0)+1;
     for(const ws of [op,...tails])widthCounts[ws.length]=(widthCounts[ws.length]??0)+1;
+    const role=identifyOpening(path[0],op,universe);
+    const roles=emittedUniverse[size]??={characters:{},settings:{},unknownCharacter:0,unassignedSetting:0};
+    if(role.character)roles.characters[role.character]=(roles.characters[role.character]??0)+1;else roles.unknownCharacter++;
+    if(role.setting)roles.settings[role.setting]=(roles.settings[role.setting]??0)+1;else roles.unassignedSetting++;
     const key=path[0]+':'+op.length;openingForms[key]=(openingForms[key]??0)+1;
     for(const ws of tails){tailClauses++;if(ws.length===2)for(const g of memberships)if(g.first.has(ws[0])&&g.second.has(ws[1]))groupHits[g.id]++;}
     if(index>=2)witnesses.push({size,index:index-2,text:e.value,textSha256:sha(e.value),opening:path[0]});
    }
   }
  }
- return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,emittedFamilyPatterns,emittedFragmentCounts,groundingDebt,groupHits,witnesses};
+ return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,emittedFamilyPatterns,emittedFragmentCounts,emittedUniverse,groundingDebt,groupHits,witnesses};
 }
 function main(){
  const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant));
@@ -111,6 +116,9 @@ function main(){
  for(const [w,entry] of Object.entries(a.rejected)){assert.ok(!allowed.has(w));assert.ok(entry.with===null||allowed.has(entry.with));}
  const paletteBounds=[vocabularyBound(allowed.size,16,256,21),vocabularyBound(allowed.size,16,264,22)];
  const full=pairGraph(graph),anchors=expandAnchors(tokenSet(lex,255),pack,'troponym'),scores=new Map([...frequencyScores(ev)].filter(([w])=>allowed.has(w))),syllables=syllableScores(ev),groups=[...m.groups,...d.newGroups];
+ const universeInputs=['bass-ben-universe-inventory-v1.json','bass-ben-universe-scenes-v1.json','bass-ben-compact-scene-captions-v1.json'].map(name=>({name,raw:readFileSync(new URL('./'+name,import.meta.url))}));
+ const universe=openingLabels(...universeInputs.map(x=>JSON.parse(x.raw)));
+ const universeSources=universeInputs.map(x=>({name:x.name,sha256:sha(x.raw)}));
  mkdirSync(out,{recursive:true});const results=[];
  for(const [mode,id] of Object.entries(IDS)){
   if(mode!=='four-of-ten')continue;
@@ -121,7 +129,7 @@ function main(){
    const u=projectedMass(full,groups,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
    const base={policy,strategy,variant,mode,cap,floor,parentId:id,openingCoverage:coverage,openingReceipts:receipts,anchoredPairs:String(u.A),fullPairs:String(u.F)};
    if(!coverage||!u.A||!u.F){results.push({...base,status:'capacity-infeasible'});continue;}
-   let structuralMass=null;
+   let structuralMass=null,openingUniverse=null;
    try{
     let built=materializeProjected(parent,u,mode,{limits:XL_RESOURCE_LIMITS});
     if(!built.resource){const {resource,total,...receipt}=built;results.push({...base,status:'representation-refused',...receipt});continue;}
@@ -143,10 +151,11 @@ function main(){
     // Report target-width mass even if the encoder needs a longer schedule.
     const predicted=minimumSchedule(w=>total[w]??0n,16);
     structuralMass=structuralReceipt(resource,total,[21,22,...predicted.slice(0,2).filter(w=>w<=64)]);
-    const {genome,...q}=qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate);
+    openingUniverse=universeOpeningReceipt(resource,total,[21,22,...predicted.slice(0,2).filter(w=>w<=64)],universe);
+    const {genome,...q}=qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate,universe);
     const primary=q.schedule.slice(0,2);
     writeFileSync(join(out,q.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
-    const record={...base,status:'qualified',...receipt,...q,structuralMass,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))};
+    const record={...base,status:'qualified',...receipt,...q,structuralMass,openingUniverse,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))};
     results.push(record);
     // Only the strongest adaptive comparator gets the diversity frontier.
     // Keep the original result and only qualify a new candidate if every
@@ -164,19 +173,19 @@ function main(){
        if(preserved){
         const restrictedAudit=structuralReceipt(restricted,restrictedTotal,[21,22,...primary.filter(w=>w<=64)]);
         assert.ok(restrictedAudit.every(row=>row.total===row.diverse));
-        const {genome:diverseGenome,...dq}=qualify(restricted,restrictedTotal,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate,true);
+        const {genome:diverseGenome,...dq}=qualify(restricted,restrictedTotal,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate,universe,true);
         assert.deepEqual(dq.schedule,q.schedule);
         assert.notEqual(dq.id,q.id);
         writeFileSync(join(out,dq.id+'.genome.json'),JSON.stringify(diverseGenome)+'\n',{flag:'wx'});
-        record.diversity={...record.diversity,status:'qualified',...dq,structuralMass:restrictedAudit};
+        record.diversity={...record.diversity,status:'qualified',...dq,structuralMass:restrictedAudit,openingUniverse:universeOpeningReceipt(restricted,restrictedTotal,[21,22,...primary.filter(w=>w<=64)],universe)};
        }
       }
      }catch(e){record.diversity={...record.diversity,status:'rejected',error:String(e.stack??e).slice(0,3000)};}
     }
-   }catch(e){results.push({...base,status:'rejected',structuralMass,error:String(e.stack??e).slice(0,3000)});}
+   }catch(e){results.push({...base,status:'rejected',structuralMass,openingUniverse,error:String(e.stack??e).slice(0,3000)});}
   }
  }
- const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,strategy,variant,targetWords:TARGET_WORDS,paletteBounds,portfolio:a.portfolio??null,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Deterministic mixed-width rank space; 21/22 is a target, not a guaranteed schedule. All tokens are screened; lexical evidence and contextual review remain incomplete. Width patterns are theoretical accepted patterns and sampled emitted patterns, not proof every pattern appears in the checksum-constrained image.'};
+ const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,strategy,variant,targetWords:TARGET_WORDS,universeSources,paletteBounds,portfolio:a.portfolio??null,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Deterministic mixed-width rank space; 21/22 is a target, not a guaranteed schedule. All tokens are screened; lexical evidence and contextual review remain incomplete. Width patterns are theoretical accepted patterns and sampled emitted patterns, not proof every pattern appears in the checksum-constrained image.'};
  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
  console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>{if(!r.diversity)return r;const {certificate:dc,witnesses:dw,...diversity}=r.diversity;return {...r,diversity};})},null,2));
  assert.ok(results.every(r=>r.status!=='rejected'&&r.diversity?.status!=='rejected'),'Inspect rejected whole-story arms');
