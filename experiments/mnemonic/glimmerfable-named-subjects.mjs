@@ -31,3 +31,22 @@ export function auditComponent(words,event,scores,syllables,floor,namedSubjects)
  }
  return cost;
 }
+
+// Count role-specific component alternatives without enumerating their words.
+// Only the first word of a character-first event is a subject.
+export function namedComponentMass(graph,namedSubjects){
+ const out=Object.fromEntries([...namedSubjects.keys()].sort().map(w=>[w,[0n,0n]]));
+ if(!graph)return out;
+ const memo=new Map();
+ function suffix(id,left){
+  const key=id+':'+left;
+  if(memo.has(key))return memo.get(key);
+  const node=graph.nodes[id];
+  const n=left===0?BigInt(node.accept):node.edges.reduce((sum,e)=>sum+BigInt(e.words.length)*suffix(e.to,left-1),0n);
+  memo.set(key,n);return n;
+ }
+ for(const e of graph.nodes[graph.start].edges)for(const w of e.words)if(Object.hasOwn(out,w)){
+  out[w][0]+=suffix(e.to,1);out[w][1]+=suffix(e.to,2);
+ }
+ return out;
+}
