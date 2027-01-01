@@ -1,0 +1,79 @@
+{
+  "schema": "BFL-bass-ben-journeys/1",
+  "status": "authored-research-draft",
+  "provenance": "Invented bidirectional setting pairs based on shared membership in the pinned scene inventory. The shared protagonist completes both goals; no claim of canonical travel or real geography.",
+  "routes": [
+    {
+      "from": "kitchen-disco",
+      "to": "snowy-dance-floor",
+      "character": "kandi-boom",
+      "destination": [
+        "snowy",
+        "dancefloor"
+      ]
+    },
+    {
+      "from": "snowy-dance-floor",
+      "to": "kitchen-disco",
+      "character": "kandi-boom",
+      "destination": [
+        "kitchen",
+        "disco"
+      ]
+    },
+    {
+      "from": "drusillas-zoo",
+      "to": "pond",
+      "character": "carlos-the-bat",
+      "destination": [
+        "the",
+        "pond"
+      ]
+    },
+    {
+      "from": "pond",
+      "to": "drusillas-zoo",
+      "character": "carlos-the-bat",
+      "destination": [
+        "drusillas",
+        "zoo"
+      ]
+    },
+    {
+      "from": "fish-tank",
+      "to": "moon",
+      "character": "wob-wob-the-robot",
+      "destination": [
+        "the",
+        "moon"
+      ]
+    },
+    {
+      "from": "moon",
+      "to": "fish-tank",
+      "character": "wob-wob-the-robot",
+      "destination": [
+        "fish",
+        "tank"
+      ]
+    },
+    {
+      "from": "farmyard",
+      "to": "london-bridge",
+      "character": "granny-boom",
+      "destination": [
+        "london",
+        "bridge"
+      ]
+    },
+    {
+      "from": "london-bridge",
+      "to": "farmyard",
+      "character": "granny-boom",
+      "destination": [
+        "the",
+        "farmyard"
+      ]
+    }
+  ]
+}
