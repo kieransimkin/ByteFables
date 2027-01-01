@@ -6,6 +6,7 @@ on:
       - 'experiments/mnemonic/glimmerfable-broad-tail-census.mjs'
       - 'tests/glimmerfable-broad-tail-census.test.mjs'
       - 'experiments/mnemonic/build_distinct_palette.py'
+      - 'experiments/mnemonic/distinct_palette_portfolio.py'
       - 'experiments/mnemonic/glimmerfable-distinct-palette-census.mjs'
       - 'tests/test_distinct_palette.py'
       - 'experiments/mnemonic/glimmerfable-whole-story-palette.mjs'
@@ -27,6 +28,7 @@ on:
       - 'experiments/mnemonic/glimmerfable-broad-tail-census.mjs'
       - 'tests/glimmerfable-broad-tail-census.test.mjs'
       - 'experiments/mnemonic/build_distinct_palette.py'
+      - 'experiments/mnemonic/distinct_palette_portfolio.py'
       - 'experiments/mnemonic/glimmerfable-distinct-palette-census.mjs'
       - 'tests/test_distinct_palette.py'
       - 'experiments/mnemonic/glimmerfable-whole-story-palette.mjs'
@@ -54,7 +56,7 @@ jobs:
       fail-fast: false
       matrix:
         policy: [exact, near-phone]
-        variant: [triple-components, mixed-components, scene-components, scene-palette-control, command-components]
+        variant: [triple-components, mixed-components, scene-components, scene-palette-control, command-components, command-portfolio]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -112,7 +114,8 @@ jobs:
           python experiments/mnemonic/build_broad_tail_census.py frozen-input/compound-evidence.json parent-input/extension.json parent-input/report.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json census-results/manifest.json
       - run: |
           extra=()
-          if [[ '${{ matrix.variant }}' == scene-* || '${{ matrix.variant }}' == command-components ]]; then extra+=(--scene-markers); fi
+          if [[ '${{ matrix.variant }}' == scene-* || '${{ matrix.variant }}' == command-* ]]; then extra+=(--scene-markers); fi
+          if [[ '${{ matrix.variant }}' == command-portfolio ]]; then extra+=(--conflict-portfolio); fi
           python experiments/mnemonic/build_distinct_palette.py frozen-input/compound-evidence.json census-results/manifest.json frozen-input/minimized-mixed.genome.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json census-results/distinct-palette.json --structure-aware --all-senses "${extra[@]}" opening-input/*.genome.json
           /usr/bin/time -v -o census-results/resource-usage.txt node experiments/mnemonic/glimmerfable-branching-qualification.mjs frozen-input/minimized-mixed.genome.json grounded-input/lexicon.json action-input/action-anchors.json frozen-input/compound-evidence.json census-results/manifest.json census-results/distinct-palette.json opening-input census-results/qualification ${{ matrix.policy }} ${{ matrix.variant }}
       - uses: actions/upload-artifact@v4
