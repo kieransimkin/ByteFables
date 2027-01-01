@@ -129,11 +129,12 @@ def exercise_pipeline(browser, embedded=False):
                 if i < 4:
                     groups[digest] = dict(text=text, slots=[slot])
     rubric = fixture()['rubric']
-    approval = dict(schema='BFL-codec-review-approval/1', panelSha256='a'*64,
-        rubricSha256=pilot.sha(pilot.canonical(rubric)), ownerApproved=True,
+    approval = dict(schema='BFL-codec-review-approval/2', panelSha256='a'*64,
+        rubricSha256=pilot.sha(pilot.canonical(rubric)), scoreReportSha256='b'*64,
+        analysisPlanSha256='c'*64, ownerApproved=True,
         consentProcessApproved=True, governanceApproved=True,
         screeningPolicy='include-all-or-stop', approvalReference='FABRICATED TEST ONLY')
-    packet, manifest = pilot.make_packet(groups, b'f'*32, 'a'*64, rubric, approval)
+    packet, manifest = pilot.make_packet(groups, b'f'*32, 'a'*64, rubric, approval, 'b'*64, 'c'*64)
     assert len(packet['items']) == 80
     targets = {(models[0],32,0):1, (models[2],32,0):4,
                (models[1],33,0):2, (models[3],33,0):5}

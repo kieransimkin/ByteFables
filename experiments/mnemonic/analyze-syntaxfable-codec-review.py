@@ -126,7 +126,8 @@ def main():
     plan_raw=(DOC/'syntaxfable-codec-review-analysis-v1.json').read_bytes()
     p.need(json.loads(plan_raw)['schema']=='BFL-codec-review-analysis/1','Analysis version')
     groups=p.select(panel,ledger,catalogue)
-    packet,manifest=p.make_packet(groups,a.key.read_bytes(),p.sha(raw),rubric,read(a.approval))
+    packet,manifest=p.make_packet(groups,a.key.read_bytes(),p.sha(raw),rubric,read(a.approval),
+                                 p.sha(score_raw),p.sha(plan_raw))
     p.need(read(a.original)==packet and read(a.manifest)==manifest,'Original presentation or mapping changed')
     joined=p.read_packet(read(a.response),packet,manifest)
     summary=summarize(joined,scores['rows'],[v['id'] for v in panel['models']],scores['arms'])
