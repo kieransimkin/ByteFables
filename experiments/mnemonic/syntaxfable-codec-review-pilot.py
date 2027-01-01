@@ -147,9 +147,42 @@ def private_write(path,data):
         f.write('\n')
 
 
+def readiness(panel_raw,score_raw,audit_raw,hosted,ledger,catalogue,rubric,plan_raw):
+    need(sha(panel_raw)==hosted['panelSha256'] and
+         sha(score_raw)==hosted['reportSha256'] and sha(audit_raw)==hosted['auditSha256'],
+         'Exact audited public artifacts required')
+    panel,scores,audit=map(json.loads,(panel_raw,score_raw,audit_raw))
+    need(json.loads(plan_raw)['schema']=='BFL-codec-review-analysis/1','Analysis version')
+    need(scores['schema']=='BFL-syntaxfable-codec-panel-scores/1' and
+         scores['panelSha256']==sha(panel_raw) and scores['selectedModel'] is None and
+         scores['humanAcceptabilityMeasured'] is False,'Score scope')
+    need(audit['schema']=='BFL-syntaxfable-codec-panel-audit/1' and
+         audit['reportSha256']==sha(score_raw) and audit['panelSha256']==sha(panel_raw) and
+         audit['scoreArithmeticMatched'] is True,'Audit scope')
+    groups=select(panel,ledger,catalogue)
+    need(len(groups)==80,'Analysis v1 requires 80 distinct stories')
+    need(len(scores['arms'])==len(set(scores['arms']))==24 and len(scores['rows'])==640,
+         'Score coverage')
+    need(audit['sourceRowsMatched']==640 and audit['finiteScoreChecks']==15360 and
+         audit['armModelWidthSummaries']==480 and audit['pairedSummaries']==960 and
+         audit['proxyCorrelations']==144,'Audit coverage')
+    scope=review_scope(sha(panel_raw),rubric,sha(score_raw),sha(plan_raw))
+    return dict(schema='BFL-codec-review-readiness/1',scope=scope,
+        auditSha256=sha(audit_raw),panelStories=640,pilotSlots=80,distinctPilotStories=80,
+        scoringArms=24,technicalInputsVerified=True,approvalGranted=False,
+        packetGenerated=False,ratingsCollected=False,
+        approvalTemplate=dict(schema='BFL-codec-review-approval/2',**scope,
+            ownerApproved=False,consentProcessApproved=False,governanceApproved=False,
+            screeningPolicy='include-all-or-stop',approvalReference=''),
+        limitations='Technical readiness only; obtain actual approvals, consent and screening before use.')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='command',required=True)
+    preflight=sub.add_parser('preflight')
+    for name in ('panel','scores','audit'):
+        preflight.add_argument(name,type=Path)
     create=sub.add_parser('prepare')
     for name in ('panel','key','approval','output'):
         create.add_argument(name,type=Path)
@@ -157,6 +190,14 @@ def main():
     for name in ('panel','key','approval','response','original','manifest','output'):
         check.add_argument(name,type=Path)
     a=p.parse_args()
+    if a.command=='preflight':
+        read=lambda name: json.loads((DOC/name).read_bytes())
+        receipt=readiness(a.panel.read_bytes(),a.scores.read_bytes(),a.audit.read_bytes(),
+            read('syntaxfable-codec-panel-hosted-v1.json'),read('fixed-fitness-panel-results-v1.json'),
+            read('model-catalogue-v1.json'),read('syntaxfable-codec-review-rubric-v1.json'),
+            (DOC/'syntaxfable-codec-review-analysis-v1.json').read_bytes())
+        print(json.dumps(receipt,indent=2,sort_keys=True))
+        return
     if a.command in ('prepare','validate'):
         raw=a.panel.read_bytes()
         hosted=json.loads((DOC/'syntaxfable-codec-panel-hosted-v1.json').read_bytes())
