@@ -1,0 +1,46 @@
+name: GlimmerFable archived priority profiles
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-priority-profiles.py'
+      - 'experiments/mnemonic/verify-glimmerfable-priority-profiles.py'
+      - 'tests/test_glimmerfable_priority_profiles.py'
+      - 'docs/research-paper/syntaxfable-proxy-pareto-fronts-hosted-v1.json'
+      - '.github/workflows/mnemonic-glimmerfable-priority-profiles.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_glimmerfable_priority_profiles.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-panel
+          path: public-input
+          run-id: 53085797704
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-proxy-pareto-fronts
+          path: pareto-input
+          run-id: 53093771056
+          github-token: ${{ github.token }}
+      - name: Calculate exact priority profiles
+        run: python experiments/mnemonic/glimmerfable-priority-profiles.py public-input/syntaxfable-codec-panel-scores.json pareto-input/syntaxfable-proxy-pareto-fronts.json > glimmerfable-priority-profiles.json
+      - name: Audit profile winners and objective summaries
+        run: python experiments/mnemonic/verify-glimmerfable-priority-profiles.py glimmerfable-priority-profiles.json public-input/syntaxfable-codec-panel-scores.json pareto-input/syntaxfable-proxy-pareto-fronts.json > glimmerfable-priority-profiles-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-priority-profiles
+          path: |
+            glimmerfable-priority-profiles.json
+            glimmerfable-priority-profiles-audit.json
+          if-no-files-found: error
