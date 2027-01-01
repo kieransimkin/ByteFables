@@ -23,8 +23,8 @@ test('exact schedules and conservative resource ceilings',()=>{
  // Full resource may hit the earlier JSON-size guard. Exercise the count
  // guard separately with a small, otherwise valid resource roster.
  assert.throws(()=>compileGenome({...source,resources:r}),/Genome exceeds 1 MB|Resource count exceeded/);
- const small=structuredClone(source.resources);
- while(small.sentences.length<17)small.sentences.push({...small.sentences[0],id:'guard-'+small.sentences.length});
+ const graph={start:'root',nodes:{root:{accept:false,edges:[{words:['word'],to:'end'}]},end:{accept:true,edges:[]}}};
+ const small={sentences:Array.from({length:17},(_,i)=>({id:'guard-'+i,graph})),stories:[{id:'story',states:[{accept:false,edges:[{grammar:'guard-0',to:1,maxWords:1}]},{accept:true,edges:[]}]}]};
  assert.throws(()=>compileGenome({...source,resources:small}),/Resource count exceeded/);
  assert.ok(compileGenome({...source,schema:LARGE_SCHEMA,resources:r}));
 });
