@@ -130,3 +130,31 @@ test('extended erasure is explicit, bounded and equivalent to exhaustive canonic
  const hint={prefix:words[0],length:words[0].length};
  assert.deepEqual(extended.recover(text,{position:0,hint}),standard.recover(text,{position:0,hint}));
 });
+
+test('leftmost-run enumeration equals ordered Set deduplication, with hints and fixed positions',()=>{
+ const vocabulary=['ben','cat','dog','red','blue'];
+ const trace=traceFor(resource);
+ for(const n of [4,5,6,7]){
+  const index=createErasureIndex(resource,n);
+  // Exhaust the reduced alphabet panel, including repeated adjacent words.
+  for(let k=0;k<3**(n-1);k++){
+   let x=k;const words=Array.from({length:n-1},()=>{const w=['cat','red','ben'][x%3];x=Math.floor(x/3);return w;});
+   for(const hint of [null,{prefix:'c'},{length:3}]){
+    const expected=[...new Set([...index.insertions(words,null,hint)].map(ws=>ws.join(' ')))];
+    const actual=[...index.distinctInsertions(words,null,hint)].map(ws=>ws.join(' '));
+    assert.deepEqual(actual,expected);
+    for(const pos of [0,n-1]){
+     assert.deepEqual([...index.distinctInsertions(words,pos,hint)],[...index.insertions(words,pos,hint)]);
+    }
+   }
+  }
+ }
+ // A known position must not be suppressed even if the preceding word
+ // equals the inserted word. A simple repeated-token grammar exercises
+ // this case directly.
+ const g=pair(['cat'],['cat']),res={sentences:[{id:'pair',graph:g}],stories:[{id:'story',states:[{accept:false,edges:[{grammar:'pair',to:1,maxWords:2}]},{accept:true,edges:[{grammar:'pair',to:1,maxWords:2}]}]}]};
+ const index=createErasureIndex(res,4),words=['cat','cat','cat'];
+ assert.equal([...index.insertions(words)].length,4);
+ assert.equal([...index.distinctInsertions(words)].length,1);
+ assert.deepEqual([...index.distinctInsertions(words,3)],[['cat','cat','cat','cat']]);
+});

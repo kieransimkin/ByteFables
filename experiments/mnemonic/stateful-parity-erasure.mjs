@@ -52,7 +52,8 @@ export function createErasureIndex(resource,wordCount){
   return hits.length?hits[0].to:null;
  }
  function valid(words){return Array.isArray(words)&&words.length===wordCount-1&&words.every(w=>typeof w==='string'&&TOKEN.test(w));}
- function* insertions(words,position=null,hint=null){
+ function* insertions(words,position=null,hint=null,{distinct=false}={}){
+  assert.equal(typeof distinct,'boolean');
   const matches=compileHint(hint);
   assert.ok(valid(words),'Invalid erased tokens');
   assert.ok(position===null||Number.isInteger(position)&&position>=0&&position<wordCount,'Invalid erasure position');
@@ -74,10 +75,16 @@ export function createErasureIndex(resource,wordCount){
     for(const edge of g.nodes.get(node).edges){
      const dest=walk(g,edge.to,after);
      if(dest===undefined||!g.nodes.get(dest).accept)continue;
-     for(const w of edge.words)if(matches(w))yield [...words.slice(0,pos),w,...words.slice(pos)];
+     // Inserting the same token anywhere in an adjacent run of that
+     // token produces the same sequence. With unknown position, retain
+     // only the leftmost insertion. A known position is never shifted.
+     for(const w of edge.words)if(matches(w)&&(!distinct||position!==null||pos===0||words[pos-1]!==w))yield [...words.slice(0,pos),w,...words.slice(pos)];
     }
    }
   }
+ }
+ function* distinctInsertions(words,position=null,hint=null){
+  yield* insertions(words,position,hint,{distinct:true});
  }
  function census(words,{position=null,limit=CENSUS_LIMIT,hint=null}={}){
   assert.ok(Number.isInteger(limit)&&limit>=1&&limit<=CENSUS_LIMIT);
@@ -89,7 +96,7 @@ export function createErasureIndex(resource,wordCount){
   }
   return {count:seen.size,exact:true};
  }
- return Object.freeze({insertions,census,wordCount});
+ return Object.freeze({insertions,distinctInsertions,census,wordCount});
 }
 function makeErasureRecovery(genome,size,maxCandidates,ceiling){
  assert.ok([32,33].includes(size));
