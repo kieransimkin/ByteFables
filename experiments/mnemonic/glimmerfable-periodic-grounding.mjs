@@ -55,6 +55,31 @@ export function periodicCounts(anchored,full,period,max=512){
  }
  return rows;
 }
+// Exact one-axis capacity targets for a fixed opening and word budget.
+// These are cardinality requirements, not a proposal to invent lexical rows.
+export function densityFrontier(opening,tail,words,targetBits){
+ assert.ok(typeof opening==='bigint'&&opening>0n&&tail.length===2&&tail.every(n=>typeof n==='bigint'&&n>0n));
+ assert.ok(Number.isInteger(words)&&words>=6&&words<=64&&Number.isInteger(targetBits)&&targetBits>=1&&targetBits<=2304);
+ const target=1n<<BigInt(targetBits),remaining=words-3;
+ const count=([a,b])=>{
+  const d=[1n];for(let w=1;w<=remaining;w++)d.push(a*at(d,w-2)+b*at(d,w-3));
+  return opening*d[remaining];
+ };
+ const threshold=i=>{
+  const f=n=>count(i===0?[n,tail[1]]:[tail[0],n]);
+  // No pair occurs in a three-word tail, for example.
+  const possible=i===0?remaining>=2&&(remaining%2===0||remaining>=5):remaining>=3&&(remaining%3===0||remaining>=5);
+  if(!possible)return f(0n)>=target?'0':null;
+  if(f(0n)>=target)return '0';
+  let lo=0n,hi=tail[i];
+  while(f(hi)<target)hi*=2n;
+  while(hi-lo>1n){const m=(hi+lo)/2n;if(f(m)>=target)hi=m;else lo=m;}
+  return hi.toString();
+ };
+ const capacity=count(tail);
+ return {words,targetBits,opening:opening.toString(),capacity:capacity.toString(),floorBits:capacity.toString(2).length-1,
+  minimumPairsWithTriplesFixed:threshold(0),minimumTriplesWithPairsFixed:threshold(1)};
+}
 export function buildResources(parent,fullGraph,period){
  assert.ok(PERIODS.includes(period));
  if(period===1)return parent.resource;
@@ -121,7 +146,8 @@ function qualify(built,policy,bits){
  const distribution=[32,33].map((size,i)=>({size,words:schedule[i],settings:shares(built.byBranch,schedule[i]).map((r,j)=>({setting:CAPTIONS.groups[j].setting,...r}))}));
  assert.ok(distribution.every(d=>d.settings.every(s=>s.ppm===125000)));
  const capacityFloorBits=Object.fromEntries([21,22,23,24,25].map(w=>[w,{actual:built.total[w].toString(2).length-1,unrestricted:built.upper[w].toString(2).length-1}]));
- return {policy,period:built.period,genome,id:c.id,certificate:cert,schedule,baseline,unrestrictedLowerBound,capacityFloorBits,observed,distribution,witnesses,openingRadices:built.openingRadices.map(String),anchoredRadices:built.globalRadices.map(String),fullRadices:built.fullRadices.map(String)};
+ const frontier=densityFrontier(8n*built.openingRadices[1],built.fullRadices,22,256+bits);
+ return {policy,period:built.period,frontier,genome,id:c.id,certificate:cert,schedule,baseline,unrestrictedLowerBound,capacityFloorBits,observed,distribution,witnesses,openingRadices:built.openingRadices.map(String),anchoredRadices:built.globalRadices.map(String),fullRadices:built.fullRadices.map(String)};
 }
 function main(){
  const [input,lexPath,out,width]=process.argv.slice(2),bits=Number(width);assert.ok(input&&lexPath&&out&&WIDTHS.includes(bits));
