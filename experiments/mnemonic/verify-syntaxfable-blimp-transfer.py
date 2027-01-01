@@ -16,6 +16,14 @@ ARMS={'class-bigram','lexical-bigram','combined','class-plus-trigram',
       'combined-pos','combined-dependency','pos-bigram','pos-trigram',
       'coarse-pos','coarse-morph','combined-coarse','combined-coarse-morph'}
 TOL=1e-12
+FIELDS={'morphology','syntax','syntax-semantics','semantics'}
+
+
+def canonical_field(value):
+    need(isinstance(value,str),'Field type')
+    field={'syntax_semantics':'syntax-semantics'}.get(value,value)
+    need(field in FIELDS,'Unknown field')
+    return field
 
 
 def need(ok,message):
@@ -81,6 +89,7 @@ def verify(report,root,train):
     paths=sorted((root/'data').glob('*.jsonl'))
     paradigms=report['paradigms']
     need(len(paths)==len(paradigms)==67,'Paradigm coverage')
+    manifest=[]
     pair_checks=0
     overlaps=0
     identical=0
@@ -90,13 +99,16 @@ def verify(report,root,train):
                       key=lambda r:int(r['pairID']))
         need(p['uid']==path.stem and p['dataSha256']==sha(data) and
              len(source)==len(p['rows'])==p['pairs']==1000,'Paradigm identity')
+        need(canonical_field(p['sourceField'])==p['field'],'Canonical field')
+        manifest.append({k:p[k] for k in ('uid','sourceField','field','category','dataSha256','pairs')})
         counts={s:{a:Counter() for a in ARMS} for s in ('all','withoutTrainOverlap')}
         excluded=same=0
         for i,(r,x) in enumerate(zip(p['rows'],source,strict=True)):
             good,bad=x['sentence_good'],x['sentence_bad']
             gn,bn=normalized(good),normalized(bad)
             overlap=gn in train_texts or bn in train_texts
-            need(x['UID']==p['uid'] and x['field']==p['field'] and
+            need(x['UID']==p['uid'] and x['field']==p['sourceField'] and
+                 canonical_field(x['field'])==p['field'] and
                  x['linguistics_term']==p['category'] and int(x['pairID'])==r['pairID']==i and
                  r['goodSha256']==sha(good.encode()) and r['badSha256']==sha(bad.encode()) and
                  r['trainOverlap'] is overlap and r['normalizedIdentical'] is (gn==bn),'Pair identity')
@@ -120,6 +132,8 @@ def verify(report,root,train):
         for s,arms in counts.items():
             equal(p[s],{a:metrics(*(c[k] for k in ('correct','incorrect','tied')))
                         for a,c in arms.items()})
+    need(report['preflightManifest']==manifest,'Preflight manifest mismatch')
+    need({p['field'] for p in paradigms}==FIELDS,'Field coverage')
     subsets=('all','withoutTrainOverlap')
     agg=lambda ps:{s:{a:totals(ps,a,s) for a in ARMS} for s in subsets}
     equal(report['summary'],agg(paradigms))
@@ -130,7 +144,7 @@ def verify(report,root,train):
     need(pair_checks==1340000,'Pair-arm coverage')
     return dict(schema='BFL-syntaxfable-blimp-audit/1',paradigms=67,pairs=67000,
                 pairArmChecks=pair_checks,excludedTrainOverlap=overlaps,
-                normalizedIdentical=identical,sourceIdentityMatched=True,
+                normalizedIdentical=identical,sourceIdentityMatched=True,preflightManifestMatched=True,
                 scoreArithmeticMatched=True,groupAggregatesMatched=True,
                 limitations='Source and score arithmetic audit, not independent regeneration of model scores.')
 
