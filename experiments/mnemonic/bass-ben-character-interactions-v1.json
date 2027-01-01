@@ -1,0 +1,223 @@
+{
+  "schema": "BFL-bass-ben-character-interactions/1",
+  "status": "authored-research-draft",
+  "provenance": "New proposed interactions between existing scene participants; no asserted canonical relationship. Scene-specific verb lists, same eight adverbs, directed distinct participants.",
+  "scenes": [
+    {
+      "id": "kitchen-disco",
+      "verbs": [
+        "encouraged",
+        "surprised",
+        "amused",
+        "entertained",
+        "invited",
+        "applauded",
+        "cheered",
+        "congratulated",
+        "welcomed",
+        "helped",
+        "joined",
+        "challenged"
+      ],
+      "adverbs": [
+        "warmly",
+        "cheerfully",
+        "gently",
+        "playfully",
+        "eagerly",
+        "kindly",
+        "quietly",
+        "enthusiastically"
+      ]
+    },
+    {
+      "id": "drusillas-zoo",
+      "verbs": [
+        "thanked",
+        "encouraged",
+        "surprised",
+        "amused",
+        "invited",
+        "welcomed",
+        "helped",
+        "joined",
+        "reassured",
+        "consulted",
+        "guided",
+        "accompanied"
+      ],
+      "adverbs": [
+        "warmly",
+        "cheerfully",
+        "gently",
+        "playfully",
+        "eagerly",
+        "kindly",
+        "quietly",
+        "enthusiastically"
+      ]
+    },
+    {
+      "id": "fish-tank",
+      "verbs": [
+        "thanked",
+        "encouraged",
+        "surprised",
+        "amused",
+        "entertained",
+        "invited",
+        "helped",
+        "joined",
+        "reassured",
+        "comforted",
+        "guided",
+        "accompanied"
+      ],
+      "adverbs": [
+        "warmly",
+        "cheerfully",
+        "gently",
+        "playfully",
+        "eagerly",
+        "kindly",
+        "quietly",
+        "enthusiastically"
+      ]
+    },
+    {
+      "id": "farmyard",
+      "verbs": [
+        "thanked",
+        "encouraged",
+        "surprised",
+        "amused",
+        "welcomed",
+        "helped",
+        "joined",
+        "reassured",
+        "comforted",
+        "consulted",
+        "guided",
+        "accompanied"
+      ],
+      "adverbs": [
+        "warmly",
+        "cheerfully",
+        "gently",
+        "playfully",
+        "eagerly",
+        "kindly",
+        "quietly",
+        "enthusiastically"
+      ]
+    },
+    {
+      "id": "snowy-dance-floor",
+      "verbs": [
+        "encouraged",
+        "surprised",
+        "amused",
+        "entertained",
+        "invited",
+        "applauded",
+        "cheered",
+        "congratulated",
+        "welcomed",
+        "helped",
+        "joined",
+        "challenged"
+      ],
+      "adverbs": [
+        "warmly",
+        "cheerfully",
+        "gently",
+        "playfully",
+        "eagerly",
+        "kindly",
+        "quietly",
+        "enthusiastically"
+      ]
+    },
+    {
+      "id": "pond",
+      "verbs": [
+        "thanked",
+        "encouraged",
+        "surprised",
+        "amused",
+        "invited",
+        "helped",
+        "joined",
+        "reassured",
+        "comforted",
+        "consulted",
+        "guided",
+        "accompanied"
+      ],
+      "adverbs": [
+        "warmly",
+        "cheerfully",
+        "gently",
+        "playfully",
+        "eagerly",
+        "kindly",
+        "quietly",
+        "enthusiastically"
+      ]
+    },
+    {
+      "id": "moon",
+      "verbs": [
+        "thanked",
+        "encouraged",
+        "surprised",
+        "amused",
+        "entertained",
+        "helped",
+        "joined",
+        "challenged",
+        "reassured",
+        "consulted",
+        "guided",
+        "accompanied"
+      ],
+      "adverbs": [
+        "warmly",
+        "cheerfully",
+        "gently",
+        "playfully",
+        "eagerly",
+        "kindly",
+        "quietly",
+        "enthusiastically"
+      ]
+    },
+    {
+      "id": "london-bridge",
+      "verbs": [
+        "thanked",
+        "encouraged",
+        "surprised",
+        "amused",
+        "invited",
+        "welcomed",
+        "helped",
+        "joined",
+        "reassured",
+        "consulted",
+        "guided",
+        "accompanied"
+      ],
+      "adverbs": [
+        "warmly",
+        "cheerfully",
+        "gently",
+        "playfully",
+        "eagerly",
+        "kindly",
+        "quietly",
+        "enthusiastically"
+      ]
+    }
+  ]
+}
