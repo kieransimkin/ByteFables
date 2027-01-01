@@ -8,6 +8,19 @@ import {canonicalParity,createParityRecovery} from './stateful-parity-lexical-re
 import {normalizeLexicalText,MAX_REPAIR_CANDIDATES} from './compact23-lexical-recovery.mjs';
 const TOKEN=/^[a-z]{1,64}$/;
 export const CENSUS_LIMIT=100000;
+// Explicit remembered facts about the missing token. Never infer hints
+// from a checksum or silently relax a supplied constraint.
+export function compileHint(hint=null){
+ if(hint===null)return ()=>true;
+ assert.ok(hint&&typeof hint==='object'&&!Array.isArray(hint));
+ assert.ok(Object.keys(hint).every(k=>['prefix','suffix','length'].includes(k)),'Unknown erasure hint');
+ const {prefix='',suffix='',length=null}=hint;
+ assert.ok(typeof prefix==='string'&&/^[a-z]{0,64}$/.test(prefix),'Invalid prefix');
+ assert.ok(typeof suffix==='string'&&/^[a-z]{0,64}$/.test(suffix),'Invalid suffix');
+ assert.ok(length===null||Number.isInteger(length)&&length>=1&&length<=64,'Invalid length');
+ assert.ok(length===null||prefix.length<=length&&suffix.length<=length,'Inconsistent hint length');
+ return w=>w.startsWith(prefix)&&w.endsWith(suffix)&&(length===null||w.length===length);
+}
 export function createErasureIndex(resource,wordCount){
  assert.ok(Number.isInteger(wordCount)&&wordCount>=4&&wordCount<=64);
  const story=resource.stories.find(s=>s.id==='story');assert.ok(story);
@@ -38,7 +51,8 @@ export function createErasureIndex(resource,wordCount){
   return hits.length?hits[0].to:null;
  }
  function valid(words){return Array.isArray(words)&&words.length===wordCount-1&&words.every(w=>typeof w==='string'&&TOKEN.test(w));}
- function* insertions(words,position=null){
+ function* insertions(words,position=null,hint=null){
+  const matches=compileHint(hint);
   assert.ok(valid(words),'Invalid erased tokens');
   assert.ok(position===null||Number.isInteger(position)&&position>=0&&position<wordCount,'Invalid erasure position');
   const positions=position===null?Array.from({length:wordCount},(_,i)=>i):[position];
@@ -59,15 +73,15 @@ export function createErasureIndex(resource,wordCount){
     for(const edge of g.nodes.get(node).edges){
      const dest=walk(g,edge.to,after);
      if(dest===undefined||!g.nodes.get(dest).accept)continue;
-     for(const w of edge.words)yield [...words.slice(0,pos),w,...words.slice(pos)];
+     for(const w of edge.words)if(matches(w))yield [...words.slice(0,pos),w,...words.slice(pos)];
     }
    }
   }
  }
- function census(words,{position=null,limit=CENSUS_LIMIT}={}){
+ function census(words,{position=null,limit=CENSUS_LIMIT,hint=null}={}){
   assert.ok(Number.isInteger(limit)&&limit>=1&&limit<=CENSUS_LIMIT);
   const seen=new Set();
-  for(const ws of insertions(words,position)){
+  for(const ws of insertions(words,position,hint)){
    const key=ws.join(' ');if(seen.has(key))continue;
    if(seen.size===limit)return {count:limit+1,exact:false};
    seen.add(key);
@@ -84,11 +98,11 @@ export function createErasureRecovery(genome,size,{maxCandidates=MAX_REPAIR_CAND
  // Reuse the certified adapter's structural and schedule checks.
  const {wordCount}=createParityRecovery(genome).forSize(size);
  const index=createErasureIndex(genome.resources,wordCount);
- function recover(text,{position=null}={}){
+ function recover(text,{position=null,hint=null}={}){
   const normalized=normalizeLexicalText(text);
   if(normalized===null||normalized.split(' ').length!==wordCount-1)return {status:'invalid',examinedCandidates:0};
   const candidates=new Set();
-  for(const ws of index.insertions(normalized.split(' '),position)){
+  for(const ws of index.insertions(normalized.split(' '),position,hint)){
    const key=ws.join(' ');if(candidates.has(key))continue;
    if(candidates.size===maxCandidates)return {status:'budget',examinedCandidates:0,candidateLowerBound:maxCandidates+1};
    candidates.add(key);
