@@ -39,6 +39,38 @@ class TransferTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.load_paradigm(p,2)
 
+    def test_publisher_field_alias_preserves_raw_data(self):
+        audit_path=path.with_name('verify-syntaxfable-blimp-transfer.py')
+        audit_spec=importlib.util.spec_from_file_location('audit',audit_path)
+        audit=importlib.util.module_from_spec(audit_spec)
+        audit_spec.loader.exec_module(audit)
+        for raw,canonical in [('syntax_semantics','syntax-semantics'),
+                              ('syntax-semantics','syntax-semantics'),
+                              ('syntax','syntax'),('semantics','semantics'),
+                              ('morphology','morphology')]:
+            self.assertEqual(m.canonical_field(raw),canonical)
+            self.assertEqual(audit.canonical_field(raw),canonical)
+        for raw in ('syntax/semantics','unknown',None,[]):
+            with self.assertRaises(ValueError):
+                m.canonical_field(raw)
+            with self.assertRaises(ValueError):
+                audit.canonical_field(raw)
+        row=dict(UID='fixture',field='syntax_semantics',linguistics_term='binding',
+                 sentence_good='Cats sleep.',sentence_bad='Cats sleeps.',pairID='0')
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'fixture.jsonl'
+            p.write_text(json.dumps(row))
+            records,sha=m.load_paradigm(p,1)
+            self.assertEqual(records[0]['field'],'syntax_semantics')
+            self.assertEqual(sha,m.digest(p.read_bytes()))
+
+    def test_preflight_reports_offending_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'bad.jsonl'
+            p.write_text('{}')
+            with self.assertRaisesRegex(ValueError,'bad.jsonl'):
+                m.preflight([p])
+
     def test_model_score_has_no_test_label_input(self):
         result=m.scores('Cats sleep.',{'pos-sequence':['p:^ NNS','q:missing']},
                         {'pos-sequence':{'p:^ NNS':2.}})
