@@ -1,0 +1,46 @@
+name: SyntaxFable public codec omission sensitivity
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-codec-omission-sensitivity.py'
+      - 'experiments/mnemonic/verify-syntaxfable-codec-omission-sensitivity.py'
+      - 'tests/test_syntaxfable_codec_omission_sensitivity.py'
+      - 'docs/research-paper/syntaxfable-codec-contributions-hosted-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-codec-omission-sensitivity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_codec_omission_sensitivity.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-contributions
+          path: contribution-input
+          run-id: 53090007128
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-panel
+          path: public-input
+          run-id: 53085797704
+          github-token: ${{ github.token }}
+      - name: Analyze fixed-weight omission sensitivity
+        run: python experiments/mnemonic/syntaxfable-codec-omission-sensitivity.py contribution-input/syntaxfable-codec-contributions.json public-input/syntaxfable-codec-panel-scores.json > syntaxfable-codec-omission-sensitivity.json
+      - name: Independently audit rank and paired transition arithmetic
+        run: python experiments/mnemonic/verify-syntaxfable-codec-omission-sensitivity.py syntaxfable-codec-omission-sensitivity.json contribution-input/syntaxfable-codec-contributions.json public-input/syntaxfable-codec-panel-scores.json > syntaxfable-codec-omission-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-codec-omission-sensitivity
+          path: |
+            syntaxfable-codec-omission-sensitivity.json
+            syntaxfable-codec-omission-audit.json
+          if-no-files-found: error

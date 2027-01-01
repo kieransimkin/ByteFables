@@ -1,0 +1,21 @@
+{
+  "schema": "BFL-syntaxfable-codec-contributions-hosted/1",
+  "workflowRun": 53090007128,
+  "artifactId": 18381254985,
+  "artifactSha256": "2e18474f12eb2a7949d3c3e71b2aa0f9d48b3a9df531d31fd9022b181c899c73",
+  "reportSha256": "607e1cdda539e4ea7d0d5b498e94ce1dba1c11e0fcda8b0336cbadbb14becfa0",
+  "auditSha256": "90bdeeb0e984ef158200a7a08473e23fbc7d1ab207ff86267b08b7a109152855",
+  "environmentSha256": "bd9dbeac0fd568dad4394fd4fb93d0d03e0e64a1df15d2d5849b48b8d92082df",
+  "summaryCanonicalSha256": "19913a01c6717cd651370b6543926f2ad2cd968edb6b2ead5c9d4e83d3afeb28",
+  "coverageIntegerProjectionSha256": "f4cdaae721ae6370236778a3e76259d24e3cd6f76866dd74637bd28d02355487",
+  "coverageSummarySha256": "728144f94d00dc215d47538c5dcb2783ae021d2b65146ebc1a0764f3dfdde75d",
+  "scoreReportSha256": "f89f7bca88290214cc2a5332f14eff06607ac0bc36ea9d1dcd1b4c2662f78c35",
+  "counts": {
+    "rows": 640,
+    "scoreReplayChecks": 15360,
+    "rowNamespaceChecks": 56960,
+    "groupArmChecks": 506,
+    "groupNamespaceChecks": 1958
+  },
+  "limitations": "Reconciled emitted support counts, score and omission arithmetic, not independent feature extraction or causal importance."
+}
