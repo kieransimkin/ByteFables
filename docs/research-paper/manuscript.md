@@ -410,6 +410,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Capacity-improving one-for-one substitutions (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) adds a capacity-strict substitution phase on stalled growth sweeps, sharing all prior check budgets and retaining both quality constraints and protected roles. Two new focused tests passed locally with extracted selector functions and hash-matched optimizer/counter modules. One synthetic fixture doubles both pair-mass proxies without adding vocabulary; another unlocks later cardinality growth, improving both masses from two to four. These are synthetic engineering checks, not a qualified encoding schedule or human recall result; full hosted and corpus qualification remain outstanding.
 
+**Capacity-aware candidate ranking (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) ranks capped exchange candidates by exact single-insertion gains at both quality settings, using root/suffix signatures and a sweep-start snapshot. Live exchange guards remain authoritative. Two focused local checks passed using hash-matched optimiser and counter modules: 1024 insertions across 256 subsets agree with complete recounts, and a synthetic capped-bucket comparator doubles both projected masses at unchanged vocabulary and full-evaluation count. Real-corpus speed and capacity, hosted qualification and mnemonic schedules remain unverified.
+
 
 ## References
 
