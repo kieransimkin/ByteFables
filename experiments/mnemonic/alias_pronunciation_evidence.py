@@ -39,4 +39,6 @@ def pinned_cmu():
     from importlib.metadata import version
     assert version("cmudict")=="1.1.3"
     raw=cmudict.dict_string().encode("utf-8")
-    return cmudict.dict(), {"package":"cmudict","version":"1.1.3","dictionaryTextSha256":sha256(raw).hexdigest()}
+    digest=sha256(raw).hexdigest()
+    assert digest=="81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
+    return cmudict.dict(), {"package":"cmudict","version":"1.1.3","dictionaryTextSha256":digest}
