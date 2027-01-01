@@ -1,0 +1,66 @@
+{
+  "schema": "BFL-syntaxfable-proxy-pareto-fronts-hosted/1",
+  "workflowRun": 53093771056,
+  "artifactId": 18382947828,
+  "artifactSha256": "74b38aba6e7ec00a810d9bf29b6a29c868546fb1e14b73a261fdb3e29d1b5bb3",
+  "reportSha256": "a3c0a7938436a20b4c4d129c2744643cde8389789efff0b9847c142a1bbefbb5",
+  "auditSha256": "936b4721783aba811db6c320ddce2d4cd90ab8cb89d62ca22844adbbc5b67207",
+  "summaryCanonicalSha256": "88b17c72f1b42c02ee1cc1943c78bd373e9c7335364395553b1616b3d0cf8d15",
+  "scoreReportSha256": "f89f7bca88290214cc2a5332f14eff06607ac0bc36ea9d1dcd1b4c2662f78c35",
+  "tradeoffReportSha256": "7842fa7892a4c477469b647f9adfcaab8ac3968dfb624652b0eca375c4ffeb75",
+  "counts": {
+    "fixtureChecks": 64,
+    "dominancePairChecks": 2880,
+    "layerSlotChecks": 640,
+    "armFixtureChecks": 1536,
+    "armWidthChecks": 48
+  },
+  "widths": {
+    "32": {
+      "frontMemberships": 130,
+      "frontHistogram": [
+        0,
+        7,
+        3,
+        9,
+        10,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "dominancePairs": 490,
+      "directionDisagreements": 0,
+      "topFrontFraction": {
+        "dependencyEdges": 0.59375,
+        "combined": 0.46875,
+        "constant": 0.40625
+      }
+    },
+    "33": {
+      "frontMemberships": 126,
+      "frontHistogram": [
+        2,
+        3,
+        10,
+        3,
+        10,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "dominancePairs": 479,
+      "directionDisagreements": 0,
+      "topFrontFraction": {
+        "coarsePos": 0.59375,
+        "factorMorphEdge": 0.5625,
+        "combined": 0.40625,
+        "constant": 0.39375
+      }
+    }
+  },
+  "limitations": "Independent local NumPy recomputation from exact archived scores, finite-panel proxy objectives only."
+}
