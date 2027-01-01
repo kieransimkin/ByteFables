@@ -1,0 +1,255 @@
+{
+  "schema": "BFL-syntaxfable-factorized-morphology-hosted-summary/1",
+  "workflowRun": 53083189820,
+  "artifactId": 18378637208,
+  "sourceCommit": "d94b5bc2e9350b1ba0baafd5d353ae69c4191432",
+  "artifactSha256": "658ad9e792892b9b1ddc6a287bc1bb61ada0d74bf0d55d3c9a8733c77a2bf4a5",
+  "reportSha256": "b37b6e9287f7e52e8dd0a6e56c0242dbf4427e08c5d699a23b020562d30f546f",
+  "auditSha256": "aad7e7f0d59dcb9d99fa17b9879b1367682d27a8a794294bbe87263652df3473",
+  "environmentSha256": "bd9dbeac0fd568dad4394fd4fb93d0d03e0e64a1df15d2d5849b48b8d92082df",
+  "parserFeatureSha256": "dfc23f28f635c79ac8548952f4c91c2e00ce55d2dcc65e65af020b3af0d4c719",
+  "coarseFeatureSha256": "04593cba1922c348dc1866a4eddf167b1006d3028a2dd69eb85963f389193aea",
+  "factorFeatureSha256": "6aa09ce8458e6e3b07bf73438e32c592a43418bf69e2db2bf34701628fe2d410",
+  "foldIntegerCountsSha256": "c367375dabcadd9adf5058368362dcf0f488121456d916dbc26600b8f2720fec",
+  "sources": 17,
+  "heldRows": 8551,
+  "foldArmChecks": 408,
+  "pairComparisons": 40488120,
+  "pairedSummaryChecks": 56,
+  "summary": {
+    "class-bigram": {
+      "concordant": 891138,
+      "discordant": 794540,
+      "tied": 1327,
+      "macroAuc": 0.5279564373174632,
+      "withinSourcePairWeightedAuc": 0.5286300277711091
+    },
+    "class-plus-skip": {
+      "concordant": 906799,
+      "discordant": 778943,
+      "tied": 1263,
+      "macroAuc": 0.5473540673349981,
+      "withinSourcePairWeightedAuc": 0.5378943749425757
+    },
+    "class-plus-trigram": {
+      "concordant": 890698,
+      "discordant": 795044,
+      "tied": 1263,
+      "macroAuc": 0.5394364131942906,
+      "withinSourcePairWeightedAuc": 0.5283502419969117
+    },
+    "class-structure": {
+      "concordant": 898182,
+      "discordant": 787560,
+      "tied": 1263,
+      "macroAuc": 0.5468770900926977,
+      "withinSourcePairWeightedAuc": 0.5327865062640597
+    },
+    "coarse-morph": {
+      "concordant": 931266,
+      "discordant": 753327,
+      "tied": 2412,
+      "macroAuc": 0.5571291097953308,
+      "withinSourcePairWeightedAuc": 0.5527381365200459
+    },
+    "coarse-pos": {
+      "concordant": 895358,
+      "discordant": 785856,
+      "tied": 5791,
+      "macroAuc": 0.5528103646624789,
+      "withinSourcePairWeightedAuc": 0.5324545570404355
+    },
+    "combined": {
+      "concordant": 914150,
+      "discordant": 772767,
+      "tied": 88,
+      "macroAuc": 0.5559163010608015,
+      "withinSourcePairWeightedAuc": 0.5419035509675431
+    },
+    "combined-coarse": {
+      "concordant": 919620,
+      "discordant": 767317,
+      "tied": 68,
+      "macroAuc": 0.5706853216178925,
+      "withinSourcePairWeightedAuc": 0.5451400558978782
+    },
+    "combined-coarse-morph": {
+      "concordant": 932275,
+      "discordant": 754666,
+      "tied": 64,
+      "macroAuc": 0.5696793963409827,
+      "withinSourcePairWeightedAuc": 0.5526403300523709
+    },
+    "combined-dependency": {
+      "concordant": 914915,
+      "discordant": 772028,
+      "tied": 62,
+      "macroAuc": 0.5635548266452607,
+      "withinSourcePairWeightedAuc": 0.5423493113535526
+    },
+    "combined-parser": {
+      "concordant": 928070,
+      "discordant": 758873,
+      "tied": 62,
+      "macroAuc": 0.5759346439717741,
+      "withinSourcePairWeightedAuc": 0.5501471542763655
+    },
+    "combined-pos": {
+      "concordant": 931079,
+      "discordant": 755862,
+      "tied": 64,
+      "macroAuc": 0.5762908838833178,
+      "withinSourcePairWeightedAuc": 0.5519313813533451
+    },
+    "combined-structure": {
+      "concordant": 915101,
+      "discordant": 771822,
+      "tied": 82,
+      "macroAuc": 0.5628749132386348,
+      "withinSourcePairWeightedAuc": 0.5424654935818211
+    },
+    "constant": {
+      "concordant": 0,
+      "discordant": 0,
+      "tied": 1687005,
+      "macroAuc": 0.5,
+      "withinSourcePairWeightedAuc": 0.5
+    },
+    "dependency-edges": {
+      "concordant": 866649,
+      "discordant": 817091,
+      "tied": 3265,
+      "macroAuc": 0.5265193223001795,
+      "withinSourcePairWeightedAuc": 0.5146881603788963
+    },
+    "lexical-bigram": {
+      "concordant": 906925,
+      "discordant": 779828,
+      "tied": 252,
+      "macroAuc": 0.5498961286322104,
+      "withinSourcePairWeightedAuc": 0.5376694200669233
+    },
+    "pos-bigram": {
+      "concordant": 926988,
+      "discordant": 756506,
+      "tied": 3511,
+      "macroAuc": 0.5677757119104098,
+      "withinSourcePairWeightedAuc": 0.5505280067338271
+    },
+    "pos-dependency": {
+      "concordant": 919552,
+      "discordant": 764379,
+      "tied": 3074,
+      "macroAuc": 0.5687179579360655,
+      "withinSourcePairWeightedAuc": 0.545990675783415
+    },
+    "pos-sequence": {
+      "concordant": 924686,
+      "discordant": 758822,
+      "tied": 3497,
+      "macroAuc": 0.5710102566131212,
+      "withinSourcePairWeightedAuc": 0.5491593089528484
+    },
+    "pos-trigram": {
+      "concordant": 907630,
+      "discordant": 775872,
+      "tied": 3503,
+      "macroAuc": 0.5600140297347554,
+      "withinSourcePairWeightedAuc": 0.5390508623270234
+    },
+    "combined-factor-edge": {
+      "concordant": 929316,
+      "discordant": 757627,
+      "tied": 62,
+      "macroAuc": 0.5643611331434749,
+      "withinSourcePairWeightedAuc": 0.5508857412989292
+    },
+    "combined-factor-sequence": {
+      "concordant": 940804,
+      "discordant": 746137,
+      "tied": 64,
+      "macroAuc": 0.5703917040154167,
+      "withinSourcePairWeightedAuc": 0.5576960352814604
+    },
+    "factor-morph-edge": {
+      "concordant": 871703,
+      "discordant": 812417,
+      "tied": 2885,
+      "macroAuc": 0.530743581836275,
+      "withinSourcePairWeightedAuc": 0.51757137649266
+    },
+    "factor-morph-sequence": {
+      "concordant": 926681,
+      "discordant": 757242,
+      "tied": 3082,
+      "macroAuc": 0.5622357648425513,
+      "withinSourcePairWeightedAuc": 0.5502188790193272
+    }
+  },
+  "coverage": {
+    "x": {
+      "known": 177574,
+      "total": 178324
+    },
+    "y": {
+      "known": 214242,
+      "total": 225053
+    },
+    "z": {
+      "known": 151125,
+      "total": 154155
+    }
+  },
+  "selectedContrasts": [
+    {
+      "arm": "combined-factor-sequence",
+      "control": "combined-coarse-morph",
+      "improved": 11,
+      "worsened": 6,
+      "tied": 0,
+      "macroDelta": 0.0007123076744340448
+    },
+    {
+      "arm": "combined-factor-sequence",
+      "control": "combined-pos",
+      "improved": 11,
+      "worsened": 6,
+      "tied": 0,
+      "macroDelta": -0.005899179867901015
+    },
+    {
+      "arm": "combined-factor-edge",
+      "control": "combined-coarse-morph",
+      "improved": 10,
+      "worsened": 7,
+      "tied": 0,
+      "macroDelta": -0.005318263197507781
+    },
+    {
+      "arm": "factor-morph-sequence",
+      "control": "coarse-morph",
+      "improved": 9,
+      "worsened": 8,
+      "tied": 0,
+      "macroDelta": 0.005106655047220534
+    },
+    {
+      "arm": "factor-morph-edge",
+      "control": "coarse-morph",
+      "improved": 4,
+      "worsened": 13,
+      "tied": 0,
+      "macroDelta": -0.02638552795905581
+    }
+  ],
+  "sourceOmission": {
+    "macroWinnerCounts": {
+      "combined-parser": 3,
+      "combined-pos": 14
+    },
+    "pairWeightedWinnerCounts": {
+      "combined-factor-sequence": 17
+    }
+  },
+  "limitations": "Independent arithmetic from hosted row scores, not independent parser regeneration or independent external confirmation; omission counts are hosted descriptive aggregation, no refit or inference."
+}

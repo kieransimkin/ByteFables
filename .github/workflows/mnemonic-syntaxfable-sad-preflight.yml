@@ -1,0 +1,38 @@
+name: SyntaxFable SAD metadata preflight
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-sad-preflight.py'
+      - 'tests/test_syntaxfable_sad_preflight.py'
+      - 'docs/research-paper/syntaxfable-sad-protocol-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-sad-preflight.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_sad_preflight.py -v
+      - name: Retrieve pinned SAD and CoLA training bytes
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/tjuzek/sad/c153b6ac7bf6917183dd7d36ed7622ebc6e7fd66/Syntactic_acceptability_dataset_preview.tsv -o sad.tsv
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw/in_domain_train.tsv -o train.tsv
+      - name: Retrieve historical BLiMP revision for overlap screen only
+        run: |
+          git init blimp
+          git -C blimp remote add origin https://github.com/alexwarstadt/blimp.git
+          git -C blimp fetch --depth 1 origin 3e56b06fcabca9b30822fc66435fca6b1aa40bb1
+          git -C blimp checkout --detach FETCH_HEAD
+      - name: Metadata-only preflight (no scoring)
+        run: python experiments/mnemonic/syntaxfable-sad-preflight.py sad.tsv train.tsv blimp > syntaxfable-sad-preflight.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-sad-preflight
+          path: syntaxfable-sad-preflight.json
+          if-no-files-found: error
