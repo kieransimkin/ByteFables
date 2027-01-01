@@ -1,0 +1,39 @@
+{
+  "schema": "BFL-bass-ben-compact-destinations/1",
+  "status": "authored-research-draft",
+  "provenance": "Two-word destination purpose phrases paraphrase the existing editorial episode goals. They are not new verified canon. A purpose expresses an intended goal, not an assertion about the initial world state.",
+  "purposes": {
+    "kitchen-disco": [
+      "for",
+      "snacks"
+    ],
+    "drusillas-zoo": [
+      "for",
+      "fruit"
+    ],
+    "fish-tank": [
+      "for",
+      "music"
+    ],
+    "farmyard": [
+      "seeking",
+      "sheep"
+    ],
+    "snowy-dance-floor": [
+      "for",
+      "lighting"
+    ],
+    "pond": [
+      "seeking",
+      "ducks"
+    ],
+    "moon": [
+      "for",
+      "instruments"
+    ],
+    "london-bridge": [
+      "for",
+      "rebuilding"
+    ]
+  }
+}
