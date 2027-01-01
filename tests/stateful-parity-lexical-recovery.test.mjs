@@ -56,3 +56,36 @@ test('deterministic mutation panel and failure classification',()=>{
  assert.equal(classify({status:'payload-ambiguous'},'aa'),'payload-ambiguous');
  assert.throws(()=>classify({status:'budget',payload:'aa'},'aa'));
 });
+
+test('explicit surplus correction checks the union of joins and deletions before acceptance',()=>{
+ const vocabulary=['cat','dog','do','g'];
+ const inspect=text=>text==='cat dog'?{status:'unique-payload',payload:'aa',parseCount:1}:text==='cat do'?{status:'unique-payload',payload:'bb',parseCount:1}:{status:'invalid',parseCount:0};
+ const options={vocabulary,inspect,wordCount:2,payloadBytes:1};
+ const standard=createLexicalRecovery(options),surplus=createLexicalRecovery({...options,allowExtraWordDeletion:true});
+ assert.equal(standard.recover('cat do g').payload,'aa');
+ assert.equal(surplus.recover('cat do g').status,'payload-ambiguous');
+ assert.equal(standard.recover('cat unknown dog').status,'no-valid-payload');
+ assert.equal(surplus.recover('cat unknown dog').payload,'aa');
+ assert.equal(surplus.recover('cat cat dog').payload,'aa');
+ assert.equal(surplus.recover('cat dog').status,'normalized-payload');
+ assert.equal(surplus.recover('cat unknown dog',{allowRepair:false}).status,'no-valid-payload');
+ assert.equal(createLexicalRecovery({...options,allowExtraWordDeletion:true,maxCandidates:1}).recover('cat do g').status,'budget');
+ assert.throws(()=>createLexicalRecovery({...options,allowExtraWordDeletion:'yes'}));
+});
+test('width-bound surplus opt-in retains both primary widths and repairs an unrelated extra word',()=>{
+ const tokens=Array.from({length:512},(_,i)=>'w'+String.fromCharCode(97+Math.floor(i/26))+String.fromCharCode(97+i%26));
+ const graph={start:'a',nodes:{a:{accept:false,edges:[{words:tokens,to:'b'}]},b:{accept:false,edges:[{words:tokens,to:'c'}]},c:{accept:true,edges:[]}}};
+ const resource={sentences:[{id:'pair',graph}],stories:[{id:'story',states:[{accept:false,edges:[{grammar:'pair',to:1,maxWords:2}]},{accept:true,edges:[{grammar:'pair',to:1,maxWords:2}]}]}]};
+ const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:resource},checkBytes:4,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+ const c=compileGenome(genome),adapter=createParityRecovery(genome);
+ for(const size of [32,33]){
+  const payload='ab'.repeat(size),words=c.run('encode',[payload]).value.value.replaceAll('.','').toLowerCase().split(' ');
+  const damaged=[...words.slice(0,2),'unknown',...words.slice(2)].join(' ');
+  const standard=adapter.forSize(size),surplus=adapter.forSize(size,{surplusRepair:true});
+  assert.equal(standard.recover(damaged).status,'no-valid-payload');
+  assert.equal(surplus.recover(damaged).payload,payload);
+  assert.equal(surplus.recover(words.join(' ')).payload,payload);
+  assert.equal(surplus.recover(damaged,{allowRepair:false}).status,'no-valid-payload');
+ }
+ assert.throws(()=>adapter.forSize(32,{surplusRepair:1}));
+});
