@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {exclusiveEvents,eventCounts,reserveEventSlot,verifyEventTrace} from '../experiments/mnemonic/glimmerfable-event-quota.mjs';
+import {exclusiveEvents,eventCounts,reserveEventSlot,verifyEventTrace,reserveCommandSlot,verifyCommandTrace} from '../experiments/mnemonic/glimmerfable-event-quota.mjs';
 import {projectedMass} from '../experiments/mnemonic/glimmerfable-broad-tail-census.mjs';
 import {materializeProjected} from '../experiments/mnemonic/glimmerfable-direct-tail-materialization.mjs';
 import {traceFor} from '../experiments/mnemonic/glimmerfable-bass-ben-stories.mjs';
@@ -38,4 +38,29 @@ test('prefix recurrence includes event after the first anchor; trace audit fails
  assert.deepEqual(eventCounts([1n,1n],[2n,5n,1n,3n],3n,12).filter((_,i)=>i%2===0),[0n,1n,2n,6n,6n,66n,330n]);
  assert.throws(()=>verifyEventTrace(['opening','anchor','ordinary']));
  assert.equal(verifyEventTrace(['opening','anchor','quota-event-0','gate','tail','tail','anchor','quota-event-1']),2);
+});
+
+test('both quota slots preserve exact counts and disjoint surface families',()=>{
+ const commands=[{id:'command',first:['ring'],second:['bell','drum']}];
+ scores.set('ring',400);syllables.set('ring',1);
+ const u=project([...desc,...events,...commands]),built=materializeProjected(parent,u,'four-of-ten');
+ const e=reserveEventSlot(built,exclusiveEvents(project(events),project([...desc,...commands]),u));
+ const q=reserveCommandSlot({...built,...e},exclusiveEvents(project(commands),project([...desc,...events]),u));
+ assert.equal(q.reason,null);assert.equal(q.commandPairs,'2');
+ assert.equal(q.total[10],e.total[10]);assert.ok(q.total[12]<e.total[12]);
+ assert.equal(proveSegmentation(wordMachine(q.resource)).status,'unambiguous');
+ const trace=traceFor(q.resource),s='Ben danced. Cat bell. Cat jumped. Cat bell. Cat bell. ';
+ assert.ok(trace(s+'Ring bell.'));
+ assert.equal(verifyCommandTrace(trace(s+'Ring bell.')),1);
+ assert.equal(verifyEventTrace(trace(s+'Ring bell.')),1);
+ assert.ok(!trace(s+'Cat bell.'));
+ assert.equal(verifyCommandTrace(trace(s.trimEnd())),0);
+ assert.throws(()=>verifyCommandTrace(['opening','anchor','quota-event-0','gate','tail','ordinary']));
+ assert.equal(reserveCommandSlot({...built,...e},{rows:new Map(),mass:0n,partitions:0}).reason,'no-exclusive-commands');
+});
+test('command mass replaces only the complete five-pair cycle factor',()=>{
+ const ordinary=eventCounts([1n,1n],[2n,5n,1n,3n],3n,22);
+ const q=eventCounts([1n,1n],[2n,5n,1n,3n],3n,22,2n);
+ assert.deepEqual(q.slice(0,12),ordinary.slice(0,12));
+ assert.equal(q[12],132n);assert.equal(q[22],132n**2n);
 });

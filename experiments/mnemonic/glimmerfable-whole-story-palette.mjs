@@ -17,7 +17,7 @@ import {frequencyScores,EVIDENCE_SHA} from './glimmerfable-frequency-floor.mjs';
 import {syllableScores} from './glimmerfable-syllable-budget.mjs';
 import {BASE_ID,minimumSchedule} from './checksum-width-ablation.mjs';
 import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
-import {exclusiveEvents,reserveEventSlot,verifyEventTrace} from './glimmerfable-event-quota.mjs';
+import {exclusiveEvents,reserveEventSlot,verifyEventTrace,reserveCommandSlot,verifyCommandTrace} from './glimmerfable-event-quota.mjs';
 import {materializeProjected} from './glimmerfable-direct-tail-materialization.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
 import {createStatefulWordLayout} from './stateful-word-layout.mjs';
@@ -50,12 +50,13 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
  assert.ok([...vocabulary].every(w=>allowed.has(w)));
  const layout=createStatefulWordLayout(genome),trace=traceFor(resource),witnesses=[],openingForms={},groupHits=Object.fromEntries(groups.map(g=>[g.id,0]));
  const memberships=groups.map(g=>({id:g.id,first:new Set(g.first),second:new Set(g.second)}));
- let canonical=0,wordsOnly=0,tailClauses=0,requiredEventClauses=0;
+ let canonical=0,wordsOnly=0,tailClauses=0,requiredEventClauses=0,requiredCommandClauses=0;
  for(const size of SIZES){
   const fixtures=['00'.repeat(size),'ff'.repeat(size),...Array.from({length:size<=33?64:1},(_,i)=>Array.from({length:Math.ceil(size/32)},(_,j)=>sha(DOMAIN+':'+size+':'+i+':'+j)).join('').slice(0,size*2))];
   for(const [index,payload] of fixtures.entries()){
    const e=c.run('encode',[payload]).value;assert.equal(e.tag,'some');const path=trace(e.value);assert.ok(path);
-   const eventCount=variant==='event-quota'?verifyEventTrace(path):0;
+   const eventCount=variant!=='ordinary'?verifyEventTrace(path):0;
+   const commandCount=variant==='event-command-quota'?verifyCommandTrace(path):0;
    assert.equal(e.value.split(' ').length,schedule[SIZES.indexOf(size)]);assert.deepEqual(c.run('decode',[e.value]).value,{tag:'some',value:payload});canonical++;
    const [op,...tails]=e.value.slice(0,-1).toLowerCase().split('. ').map(s=>s.split(' '));
    assert.ok([2,3].includes(op.length));assert.ok(op.every(w=>allowed.has(w)));
@@ -63,17 +64,17 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
    assert.ok(tails.filter(ws=>ws.some(w=>anchors.has(w))).length>=requiredAnchors(mode,tails.length));
    if(size<=33){
     const result=layout.inspect(e.value.replaceAll('.',''));assert.equal(result.status,'unique-payload');assert.equal(result.parseCount,1);assert.equal(result.payload,payload);wordsOnly++;
-    requiredEventClauses+=eventCount;
+    requiredEventClauses+=eventCount;requiredCommandClauses+=commandCount;
     const key=path[0]+':'+op.length;openingForms[key]=(openingForms[key]??0)+1;
     for(const [a,b] of tails){tailClauses++;for(const g of memberships)if(g.first.has(a)&&g.second.has(b))groupHits[g.id]++;}
     if(index>=2)witnesses.push({size,index:index-2,text:e.value,textSha256:sha(e.value),opening:path[0]});
    }
   }
  }
- return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,requiredEventClauses,groupHits,witnesses};
+ return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,requiredEventClauses,requiredCommandClauses,groupHits,witnesses};
 }
 function main(){
- const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='ordinary']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['ordinary','event-quota'].includes(variant));
+ const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='ordinary']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['ordinary','event-quota','event-command-quota'].includes(variant));
  const raw=readFileSync(frozenPath),frozen=JSON.parse(raw),graph=frozen.resources.sentences[0].graph;assert.equal(compileGenome(frozen).id,BASE_ID);
  const lex=JSON.parse(readFileSync(lexPath)),pack=JSON.parse(readFileSync(anchorPath));validateLexicon(lex,graph);validateActionAnchors(pack,graph);assert.equal(pack.baseSha256,sha(raw));
  const evRaw=readFileSync(evidencePath),ev=JSON.parse(evRaw);assert.equal(sha(evRaw),EVIDENCE_SHA);
@@ -88,7 +89,7 @@ function main(){
  const full=pairGraph(graph),anchors=expandAnchors(tokenSet(lex,255),pack,'troponym'),scores=new Map([...frequencyScores(ev)].filter(([w])=>allowed.has(w))),syllables=syllableScores(ev),groups=[...m.groups,...d.newGroups];
  mkdirSync(out,{recursive:true});const results=[];
  for(const [mode,id] of Object.entries(IDS)){
-  if(variant==='event-quota'&&mode!=='four-of-ten')continue;
+  if(variant!=='ordinary'&&mode!=='four-of-ten')continue;
   const pRaw=readFileSync(join(openingDir,id+'.genome.json')),p=JSON.parse(pRaw);assert.ok(d.openingSha256.includes(sha(pRaw)));assert.equal(compileGenome(p).id,id);
   const {parent,receipts}=filterOpenings(p.resources,allowed);
   const coverage=receipts.filter(r=>r.after.some(x=>x!=='0')).length;
@@ -99,7 +100,7 @@ function main(){
    try{
     let built=materializeProjected(parent,u,mode,{limits:XL_RESOURCE_LIMITS});
     if(!built.resource){const {resource,total,...receipt}=built;results.push({...base,status:'representation-refused',...receipt});continue;}
-    if(variant==='event-quota'){
+    if(variant!=='ordinary'){
      const eventGroups=d.newGroups.filter(g=>g.id.endsWith('-past-event')),blockedGroups=[...m.groups,...d.newGroups.filter(g=>!g.id.endsWith('-past-event'))];
      const empty={start:'r',nodes:{r:{accept:false,edges:[]}}};
      const event=projectedMass(empty,eventGroups,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
@@ -107,6 +108,14 @@ function main(){
      const only=exclusiveEvents(event,blocked,u),restricted=reserveEventSlot(built,only);
      const {resource:oldResource,total:oldTotal,...oldReceipt}=built;
      built={...oldReceipt,...restricted};
+     if(built.resource&&variant==='event-command-quota'){
+      const commandGroups=d.newGroups.filter(g=>g.id.endsWith('-command')),nonCommand=[...m.groups,...d.newGroups.filter(g=>!g.id.endsWith('-command'))];
+      const command=projectedMass(empty,commandGroups,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
+      const forbidden=projectedMass(full,nonCommand,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
+      const commands=exclusiveEvents(command,forbidden,u),next=reserveCommandSlot(built,commands);
+      const {resource:eventResource,total:eventTotal,...eventReceipt}=built;
+      built={...eventReceipt,...next};
+     }
     }
     const {resource,total,...receipt}=built;
     if(!resource){results.push({...base,status:'representation-refused',...receipt});continue;}
