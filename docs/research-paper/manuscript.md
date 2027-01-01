@@ -382,6 +382,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Target-aware adaptive partition (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) now compares bounded exact-ratio threshold partitions against the inherited pair-only gate using the actual variable-width recurrence. Maximize the weaker normalized 21/22-word capacity with the 16-bit checksum retained, and independently check materialized counts and all recovery gates. Four focused recurrence/optimiser tests passed in a V8 harness; compiled and hosted qualification remain pending. The heuristic does not establish globally optimal capacity.
 
+**Structural family rank mass (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) introduces exact finite-state counts by family presence and fragment number, separately from emitted recovery-fixture histograms. This distinguishes nominal grammatical availability from rank-space dominance without changing the grammar or adding qualification arms. Three focused tests, including compiled grammar and exhaustive enumeration controls, passed in a V8 harness; real-corpus measurements remain pending. Rank mass is not a probability measure over the checksum-constrained encoder image.
+
 
 ## References
 
