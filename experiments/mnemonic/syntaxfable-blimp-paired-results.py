@@ -49,7 +49,7 @@ def verify_receipt(report,receipt,report_sha):
     need(receipt['paradigms']==67 and receipt['pairs']==67000 and
          receipt['pairArmChecks']==1340000 and
          all(receipt[k] is True for k in ('sourceIdentityMatched','preflightManifestMatched',
-               'scoreArithmeticMatched','groupAggregatesMatched')),'Incomplete source audit')
+               'scoreArithmeticMatched','groupAggregatesMatched','sourceMetadataMatched')),'Incomplete source audit')
     need(len(report['paradigms'])==67 and
          len({p['uid'] for p in report['paradigms']})==67 and
          sum(p['pairs'] for p in report['paradigms'])==67000,'Paradigm coverage')
@@ -147,10 +147,10 @@ def project(report,receipt,report_sha,receipt_sha):
         reportSha256=report_sha,auditSha256=receipt_sha,sourceAudit=receipt,
         primary=report['primary'],arms=list(ARMS),outcomeOrder=list(OUTCOMES),
         provenance={k:report[k] for k in ('blimpCommit','corpusCommit','trainingBlob','trainingRows',
-             'parserFeatureSha256','coarseFeatureSha256','parser','vocabularySizes')},
-        summary=report['summary'],byCategory=report['byCategory'],byField=report['byField'],
+             'parserFeatureSha256','coarseFeatureSha256','sourceMetadataSha256','parser','vocabularySizes')},
+        summary=report['summary'],byCategory=report['byCategory'],bySourceCategory=report['bySourceCategory'],byField=report['byField'],
         preflightManifest=report['preflightManifest'],paradigms=paradigms,
-        contrasts=contrasts,contrastsByCategory=groups('category'),contrastsByField=groups('field'),
+        contrasts=contrasts,contrastsByCategory=groups('category'),contrastsBySourceCategory=groups('sourceCategory'),contrastsByField=groups('field'),
         selectedModel=None,developmentRead=False,challengeFitted=False,humanMemorabilityMeasured=False,
         limitations='Post hoc descriptive paired outcomes on the fixed public challenge; no statistical significance, independent model regeneration or selection.')
 
