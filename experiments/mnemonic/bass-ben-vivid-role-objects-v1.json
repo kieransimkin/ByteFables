@@ -1,0 +1,777 @@
+{
+  "schema": "BFL-bass-ben-vivid-role-objects/1",
+  "status": "authored-research-draft",
+  "provenance": "Editorial role-specific verb-object groups, inspired by existing character identities; not new verified song events. All groups permit inherited optional manner adverbs; individual combinations not human-rated.",
+  "roles": [
+    {
+      "character": "bass-ben",
+      "frames": [
+        {
+          "verbs": [
+            "struck",
+            "pounded",
+            "thumped",
+            "hit"
+          ],
+          "objects": [
+            "drums",
+            "bongos",
+            "congas",
+            "cymbals",
+            "gongs",
+            "tambourines",
+            "cowbells",
+            "toms"
+          ]
+        },
+        {
+          "verbs": [
+            "looped",
+            "remixed",
+            "sequenced",
+            "programmed"
+          ],
+          "objects": [
+            "beats",
+            "rhythms",
+            "melodies",
+            "basslines",
+            "grooves",
+            "tracks",
+            "samples",
+            "patterns"
+          ]
+        },
+        {
+          "verbs": [
+            "tuned",
+            "adjusted",
+            "calibrated",
+            "tweaked"
+          ],
+          "objects": [
+            "synths",
+            "mixers",
+            "keyboards",
+            "samplers",
+            "amplifiers",
+            "sequencers",
+            "decks",
+            "pedals"
+          ]
+        },
+        {
+          "verbs": [
+            "connected",
+            "disconnected",
+            "plugged",
+            "unplugged"
+          ],
+          "objects": [
+            "cables",
+            "leads",
+            "microphones",
+            "headphones",
+            "speakers",
+            "amplifiers",
+            "keyboards",
+            "samplers"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "kandi-boom",
+      "frames": [
+        {
+          "verbs": [
+            "choreographed",
+            "devised",
+            "refined",
+            "perfected"
+          ],
+          "objects": [
+            "routines",
+            "dances",
+            "steps",
+            "moves",
+            "shuffles",
+            "spins",
+            "twirls",
+            "sequences"
+          ]
+        },
+        {
+          "verbs": [
+            "donned",
+            "wore",
+            "modelled",
+            "adjusted"
+          ],
+          "objects": [
+            "costumes",
+            "jackets",
+            "skirts",
+            "scarves",
+            "hats",
+            "gloves",
+            "headbands",
+            "waistcoats"
+          ]
+        },
+        {
+          "verbs": [
+            "balanced",
+            "juggled",
+            "tossed",
+            "caught"
+          ],
+          "objects": [
+            "hoops",
+            "ribbons",
+            "balls",
+            "batons",
+            "beanbags",
+            "scarves",
+            "balloons",
+            "rings"
+          ]
+        },
+        {
+          "verbs": [
+            "lifted",
+            "lowered",
+            "raised",
+            "extended"
+          ],
+          "objects": [
+            "arms",
+            "hands",
+            "elbows",
+            "legs",
+            "knees",
+            "feet",
+            "wrists",
+            "shoulders"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "disco-ginge",
+      "frames": [
+        {
+          "verbs": [
+            "donned",
+            "wore",
+            "modelled",
+            "adjusted"
+          ],
+          "objects": [
+            "costumes",
+            "jackets",
+            "scarves",
+            "hats",
+            "gloves",
+            "sunglasses",
+            "waistcoats",
+            "headbands"
+          ]
+        },
+        {
+          "verbs": [
+            "buffed",
+            "burnished",
+            "wiped",
+            "cleaned"
+          ],
+          "objects": [
+            "mirrors",
+            "globes",
+            "ornaments",
+            "glasses",
+            "bracelets",
+            "buckles",
+            "trophies",
+            "sequins"
+          ]
+        },
+        {
+          "verbs": [
+            "attached",
+            "fastened",
+            "pinned",
+            "clipped"
+          ],
+          "objects": [
+            "badges",
+            "brooches",
+            "ribbons",
+            "tassels",
+            "charms",
+            "ornaments",
+            "feathers",
+            "sequins"
+          ]
+        },
+        {
+          "verbs": [
+            "unfurled",
+            "folded",
+            "draped",
+            "spread"
+          ],
+          "objects": [
+            "curtains",
+            "banners",
+            "fabrics",
+            "scarves",
+            "shawls",
+            "sheets",
+            "flags",
+            "cloths"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "rewind-the-cat",
+      "frames": [
+        {
+          "verbs": [
+            "sniffed",
+            "smelled",
+            "scented",
+            "investigated"
+          ],
+          "objects": [
+            "leaves",
+            "flowers",
+            "feathers",
+            "blankets",
+            "baskets",
+            "cushions",
+            "carpets",
+            "rugs"
+          ]
+        },
+        {
+          "verbs": [
+            "batted",
+            "swatted",
+            "pawed",
+            "nudged"
+          ],
+          "objects": [
+            "balls",
+            "feathers",
+            "toys",
+            "ribbons",
+            "bells",
+            "marbles",
+            "tassels",
+            "pompoms"
+          ]
+        },
+        {
+          "verbs": [
+            "licked",
+            "lapped",
+            "sipped",
+            "drank"
+          ],
+          "objects": [
+            "water",
+            "broth",
+            "gravy",
+            "cream",
+            "juice",
+            "milk",
+            "soup",
+            "smoothies"
+          ]
+        },
+        {
+          "verbs": [
+            "clawed",
+            "scratched",
+            "shredded",
+            "tore"
+          ],
+          "objects": [
+            "paper",
+            "cardboard",
+            "cushions",
+            "curtains",
+            "rugs",
+            "blankets",
+            "mats",
+            "boxes"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "wob-wob-the-robot",
+      "frames": [
+        {
+          "verbs": [
+            "repaired",
+            "fixed",
+            "restored",
+            "rebuilt"
+          ],
+          "objects": [
+            "radios",
+            "clocks",
+            "robots",
+            "speakers",
+            "mixers",
+            "monitors",
+            "keyboards",
+            "motors"
+          ]
+        },
+        {
+          "verbs": [
+            "uploaded",
+            "downloaded",
+            "transmitted",
+            "received"
+          ],
+          "objects": [
+            "files",
+            "signals",
+            "messages",
+            "images",
+            "recordings",
+            "packets",
+            "datasets",
+            "logs"
+          ]
+        },
+        {
+          "verbs": [
+            "assembled",
+            "soldered",
+            "installed",
+            "replaced"
+          ],
+          "objects": [
+            "circuits",
+            "sensors",
+            "switches",
+            "connectors",
+            "boards",
+            "wires",
+            "terminals",
+            "modules"
+          ]
+        },
+        {
+          "verbs": [
+            "calculated",
+            "computed",
+            "estimated",
+            "predicted"
+          ],
+          "objects": [
+            "trajectories",
+            "timings",
+            "frequencies",
+            "distances",
+            "velocities",
+            "durations",
+            "angles",
+            "intervals"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "the-amen-snake",
+      "frames": [
+        {
+          "verbs": [
+            "encircled",
+            "embraced",
+            "hugged",
+            "gripped"
+          ],
+          "objects": [
+            "branches",
+            "reeds",
+            "sticks",
+            "vines",
+            "ropes",
+            "poles",
+            "twigs",
+            "stems"
+          ]
+        },
+        {
+          "verbs": [
+            "sniffed",
+            "scented",
+            "smelled",
+            "investigated"
+          ],
+          "objects": [
+            "flowers",
+            "leaves",
+            "herbs",
+            "blossoms",
+            "berries",
+            "mushrooms",
+            "grasses",
+            "seeds"
+          ]
+        },
+        {
+          "verbs": [
+            "fashioned",
+            "formed",
+            "shaped",
+            "sculpted"
+          ],
+          "objects": [
+            "loops",
+            "spirals",
+            "curves",
+            "coils",
+            "knots",
+            "circles",
+            "rings",
+            "arches"
+          ]
+        },
+        {
+          "verbs": [
+            "tapped",
+            "nudged",
+            "pushed",
+            "rolled"
+          ],
+          "objects": [
+            "pebbles",
+            "balls",
+            "beads",
+            "shells",
+            "seeds",
+            "berries",
+            "marbles",
+            "stones"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "flava-fish",
+      "frames": [
+        {
+          "verbs": [
+            "blew",
+            "expelled",
+            "released",
+            "produced"
+          ],
+          "objects": [
+            "bubbles",
+            "streams",
+            "jets",
+            "ripples",
+            "waves",
+            "currents",
+            "droplets",
+            "foam"
+          ]
+        },
+        {
+          "verbs": [
+            "dodged",
+            "avoided",
+            "evaded",
+            "bypassed"
+          ],
+          "objects": [
+            "rocks",
+            "reeds",
+            "pebbles",
+            "shells",
+            "plants",
+            "nets",
+            "branches",
+            "obstacles"
+          ]
+        },
+        {
+          "verbs": [
+            "gobbled",
+            "tasted",
+            "ate",
+            "sampled"
+          ],
+          "objects": [
+            "algae",
+            "flakes",
+            "pellets",
+            "crumbs",
+            "seeds",
+            "greens",
+            "morsels",
+            "snacks"
+          ]
+        },
+        {
+          "verbs": [
+            "nudged",
+            "pushed",
+            "bumped",
+            "tapped"
+          ],
+          "objects": [
+            "pebbles",
+            "shells",
+            "stones",
+            "beads",
+            "balls",
+            "toys",
+            "marbles",
+            "ornaments"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "granny-boom",
+      "frames": [
+        {
+          "verbs": [
+            "baked",
+            "cooked",
+            "prepared",
+            "served"
+          ],
+          "objects": [
+            "cakes",
+            "biscuits",
+            "pastries",
+            "buns",
+            "muffins",
+            "pancakes",
+            "scones",
+            "pies"
+          ]
+        },
+        {
+          "verbs": [
+            "knitted",
+            "crocheted",
+            "stitched",
+            "sewed"
+          ],
+          "objects": [
+            "scarves",
+            "hats",
+            "blankets",
+            "gloves",
+            "socks",
+            "jumpers",
+            "cardigans",
+            "shawls"
+          ]
+        },
+        {
+          "verbs": [
+            "told",
+            "recounted",
+            "narrated",
+            "related"
+          ],
+          "objects": [
+            "stories",
+            "tales",
+            "adventures",
+            "anecdotes",
+            "memories",
+            "legends",
+            "fables",
+            "jokes"
+          ]
+        },
+        {
+          "verbs": [
+            "watered",
+            "planted",
+            "tended",
+            "cultivated"
+          ],
+          "objects": [
+            "flowers",
+            "herbs",
+            "roses",
+            "tulips",
+            "seedlings",
+            "plants",
+            "vegetables",
+            "shrubs"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "carlos-the-bat",
+      "frames": [
+        {
+          "verbs": [
+            "peeled",
+            "sliced",
+            "chopped",
+            "diced"
+          ],
+          "objects": [
+            "mangoes",
+            "bananas",
+            "pears",
+            "apples",
+            "peaches",
+            "plums",
+            "melons",
+            "pineapples"
+          ]
+        },
+        {
+          "verbs": [
+            "crunched",
+            "chewed",
+            "swallowed",
+            "devoured"
+          ],
+          "objects": [
+            "apples",
+            "pears",
+            "mangoes",
+            "bananas",
+            "peaches",
+            "plums",
+            "berries",
+            "grapes"
+          ]
+        },
+        {
+          "verbs": [
+            "grasped",
+            "seized",
+            "grabbed",
+            "caught"
+          ],
+          "objects": [
+            "branches",
+            "twigs",
+            "vines",
+            "stems",
+            "ropes",
+            "ribbons",
+            "balls",
+            "hoops"
+          ]
+        },
+        {
+          "verbs": [
+            "avoided",
+            "dodged",
+            "bypassed",
+            "evaded"
+          ],
+          "objects": [
+            "branches",
+            "trees",
+            "vines",
+            "nets",
+            "poles",
+            "fences",
+            "obstacles",
+            "bushes"
+          ]
+        }
+      ]
+    },
+    {
+      "character": "go-faster-snail",
+      "frames": [
+        {
+          "verbs": [
+            "climbed",
+            "scaled",
+            "ascended",
+            "descended"
+          ],
+          "objects": [
+            "slopes",
+            "hills",
+            "ramps",
+            "ridges",
+            "mounds",
+            "banks",
+            "steps",
+            "inclines"
+          ]
+        },
+        {
+          "verbs": [
+            "dragged",
+            "towed",
+            "hauled",
+            "pulled"
+          ],
+          "objects": [
+            "wagons",
+            "carts",
+            "sledges",
+            "trailers",
+            "loads",
+            "crates",
+            "baskets",
+            "boxes"
+          ]
+        },
+        {
+          "verbs": [
+            "overtook",
+            "passed",
+            "outpaced",
+            "outran"
+          ],
+          "objects": [
+            "snails",
+            "slugs",
+            "beetles",
+            "ants",
+            "worms",
+            "caterpillars",
+            "woodlice",
+            "tortoises"
+          ]
+        },
+        {
+          "verbs": [
+            "polished",
+            "buffed",
+            "cleaned",
+            "scrubbed"
+          ],
+          "objects": [
+            "shells",
+            "trophies",
+            "medals",
+            "badges",
+            "pebbles",
+            "stones",
+            "ornaments",
+            "mirrors"
+          ]
+        }
+      ]
+    }
+  ]
+}
