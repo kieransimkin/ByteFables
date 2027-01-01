@@ -396,6 +396,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Described plural-actor events (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) records reproducible near-phone mixed controls at 26/27 words and adds a matched adjective–plural-actor–past-action language via a natural join of screened pair projections. Exact grouped counts, grounding, syllable and resource gates remain active. New adjective roots compete with pair choices, so net capacity is measured rather than assumed. Three focused tests passed in a V8 harness; hosted qualification remains pending.
 
+**Prefix-disjoint grounded pair recovery (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) restores grounded two-word choices sharing an actor-event root only when their second token cannot begin a triple at that root. The conditional superset retains all original events and grounding states, checks exact nondecreasing capacities, and reruns full qualification. Two focused tests including a finite-state all-length segmentation proof passed in a V8 harness; actual corpus gain remains pending. The existing edge-level diversity monitor is not applied to mixed-family edges.
+
 
 ## References
 
