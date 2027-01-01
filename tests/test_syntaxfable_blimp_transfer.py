@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 path=Path(__file__).resolve().parents[1]/'experiments/mnemonic/syntaxfable-blimp-transfer.py'
 spec=importlib.util.spec_from_file_location('transfer',path)
@@ -70,6 +71,22 @@ class TransferTests(unittest.TestCase):
             p.write_text('{}')
             with self.assertRaisesRegex(ValueError,'bad.jsonl'):
                 m.preflight([p])
+
+    def test_full_preflight_manifest_and_coverage(self):
+        paths=[Path(f'fixture-{i:02d}.jsonl') for i in range(67)]
+        fields=['syntax','morphology','semantics','syntax_semantics']
+        def loader(p):
+            i=paths.index(p)
+            return ([dict(field=fields[i%4],linguistics_term=f'category-{i%12}')]*1000,
+                    'a'*64)
+        with patch.object(m,'load_paradigm',side_effect=loader):
+            manifest=m.preflight(paths)
+            self.assertEqual(len(manifest),67)
+            self.assertEqual(sum(x['pairs'] for x in manifest),67000)
+            self.assertEqual(manifest[3]['sourceField'],'syntax_semantics')
+            self.assertEqual(manifest[3]['field'],'syntax-semantics')
+            with self.assertRaisesRegex(ValueError,'Challenge coverage'):
+                m.preflight(paths[:-1])
 
     def test_model_score_has_no_test_label_input(self):
         result=m.scores('Cats sleep.',{'pos-sequence':['p:^ NNS','q:missing']},
