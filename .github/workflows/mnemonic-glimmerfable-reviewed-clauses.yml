@@ -1,0 +1,41 @@
+name: GlimmerFable reviewed clause constructions
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-reviewed-clauses.mjs'
+      - 'experiments/mnemonic/verify-glimmerfable-reviewed-clauses.py'
+      - 'experiments/mnemonic/functional-*.mjs'
+      - 'experiments/mnemonic/reviewed-source.mjs'
+      - 'experiments/mnemonic/source-review-v1.json'
+      - 'experiments/mnemonic/dense-*.mjs'
+      - 'experiments/mnemonic/conditional-profiles.mjs'
+      - 'experiments/mnemonic/counted-grammar.mjs'
+      - 'experiments/mnemonic/grammar-language-policy.mjs'
+      - 'tests/glimmerfable-reviewed-clauses.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-reviewed-clauses.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reviewed-clauses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/glimmerfable-reviewed-clauses.test.mjs
+      - name: Construct new exact-length reviewed clause variants and qualify public fixtures
+        run: node experiments/mnemonic/glimmerfable-reviewed-clauses.mjs reviewed-clause-results
+      - name: Independently audit capacities and example paths
+        run: python experiments/mnemonic/verify-glimmerfable-reviewed-clauses.py reviewed-clause-results > reviewed-clause-results/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-reviewed-clauses
+          path: reviewed-clause-results/
+          if-no-files-found: warn
