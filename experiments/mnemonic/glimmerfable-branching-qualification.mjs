@@ -86,8 +86,8 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
  return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,groundingDebt,groupHits,witnesses};
 }
 function main(){
- const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio'].includes(variant));
- const mixed=variant!=='triple-components',scene=['scene-components','command-components','command-portfolio','adaptive-portfolio'].includes(variant),scenePalette=scene||variant==='scene-palette-control',command=['command-components','command-portfolio','adaptive-portfolio'].includes(variant),adaptive=variant==='adaptive-portfolio';
+ const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant));
+ const mixed=variant!=='triple-components',scene=['scene-components','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant),scenePalette=scene||variant==='scene-palette-control',command=['command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant),adaptive=['adaptive-portfolio','target-adaptive-portfolio'].includes(variant),targetAdaptive=variant==='target-adaptive-portfolio';
  const raw=readFileSync(frozenPath),frozen=JSON.parse(raw),graph=frozen.resources.sentences[0].graph;assert.equal(compileGenome(frozen).id,BASE_ID);
  const lex=JSON.parse(readFileSync(lexPath)),pack=JSON.parse(readFileSync(anchorPath));validateLexicon(lex,graph);validateActionAnchors(pack,graph);assert.equal(pack.baseSha256,sha(raw));
  const evRaw=readFileSync(evidencePath),ev=JSON.parse(evRaw);assert.equal(sha(evRaw),EVIDENCE_SHA);
@@ -99,7 +99,7 @@ function main(){
  const a=d.arms.find(a=>a.mode===policy),allowed=new Set(a.allowed),strategy=d.strategy??'frequency';
  assert.ok(['frequency','structure-aware','conflict-portfolio'].includes(strategy));
  if(strategy!=='frequency')assert.equal(a.strategy,strategy);
- if(['command-portfolio','adaptive-portfolio'].includes(variant))assert.equal(strategy,'conflict-portfolio');
+ if(['command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant))assert.equal(strategy,'conflict-portfolio');
  if(strategy==='conflict-portfolio')assert.ok(a.portfolio&&allowed.size>=a.portfolio.baselineWords);
  assert.equal(allowed.size,a.allowed.length);assert.equal(allowed.size+Object.keys(a.rejected).length,d.inputWords);
  for(const [w,entry] of Object.entries(a.rejected)){assert.ok(!allowed.has(w));assert.ok(entry.with===null||allowed.has(entry.with));}
@@ -130,7 +130,7 @@ function main(){
      assert.equal(commands.length,1);
      return {commands:projectedMass(empty,commands,anchors,scores,syllables,cap,floor,{retainLanguages:true}),descriptions:projectedMass(empty,sceneGroups,anchors,scores,syllables,cap,floor,{retainLanguages:true})};
     }:null;
-    const next=buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed,sceneProjection,commandProjection,adaptive});
+    const next=buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed,sceneProjection,commandProjection,adaptive,targetAdaptive});
     if(!next.resource){results.push({...base,status:'representation-refused',...next});continue;}
     const {resource,total,patterns,...receipt}=next;
     const {genome,...q}=qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate);

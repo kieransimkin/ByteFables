@@ -215,6 +215,12 @@ jobs:
           - variant: adaptive-portfolio
             policy: near-phone
             palette: portfolio
+          - variant: target-adaptive-portfolio
+            policy: exact
+            palette: portfolio
+          - variant: target-adaptive-portfolio
+            policy: near-phone
+            palette: portfolio
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
