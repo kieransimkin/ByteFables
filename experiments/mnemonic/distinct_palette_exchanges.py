@@ -3,9 +3,13 @@ from collections import defaultdict
 from itertools import combinations
 
 def improve_palette(words, records, strict, kept, slots, priority, select, near_keys, deletion_keys,
-                    max_candidates=24, max_checks=200000):
+                    max_candidates=24, max_checks=200000, pair_mass=None, max_mass_checks=128):
     assert 2 <= max_candidates <= 64 and 1 <= max_checks <= 1000000
+    assert 1 <= max_mass_checks <= 1024
     current=set(kept)
+    current_mass=pair_mass(current) if pair_mass is not None else None
+    mass_checks=mass_refusals=0
+    mass_budget_exhausted=False
     features={}
     for w in sorted(set(words)):
         row=records[w]
@@ -66,23 +70,36 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
                 break
             checks+=1
             if not critical <= membership[x]|membership[y] or not compatible(x,y):continue
+            if pair_mass is not None:
+                if mass_checks>=max_mass_checks:
+                    mass_budget_exhausted=True
+                    break
+                mass_checks+=1
+                proposed=pair_mass((current-{old})|{x,y})
+                if any(a<b for a,b in zip(proposed,current_mass)):
+                    mass_refusals+=1
+                    continue
+                current_mass=proposed
             remove(old);current.remove(old)
             insert(x);insert(y);current.update((x,y))
             exchanges.append({"removed":old,"added":[x,y]})
             break
-        if exhausted:break
+        if exhausted or mass_budget_exhausted:break
     # Refill the complete original pool. The supplied selector remains
     # authoritative for every conflict and all final rejection witnesses.
     # Alias-priority wrappers can alter this ordering; refuse any result
     # which does not retain the verified exchanged set.
     priority2={w:int(w in current) for w in words}
     final,rejected=select(words,records,strict,priority2)
+    mass_receipt={"massChecks":mass_checks,"massRefusals":mass_refusals,
+                  "massCheckBudget":max_mass_checks if pair_mass is not None else None,
+                  "massCheckBudgetExhausted":mass_budget_exhausted}
     if not current<=set(final):
-        return None,None,{"status":"refused-refill-order","exchanges":len(exchanges),"checks":checks}
+        return None,None,{"status":"refused-refill-order","exchanges":len(exchanges),"checks":checks,**mass_receipt}
     verified,unexpected=select(final,records,strict)
     assert verified==final and not unexpected
     assert len(final)>=len(kept)+len(exchanges)
     assert required<={s for w in final for s in membership[w]}
     return final,rejected,{"status":"complete","initialWords":len(kept),"finalWords":len(final),
         "exchanges":len(exchanges),"refilled":len(final)-len(current),"checks":checks,
-        "truncatedBuckets":truncated,"checkBudgetExhausted":exhausted,"examples":exchanges[:16]}
+        "truncatedBuckets":truncated,"checkBudgetExhausted":exhausted,"examples":exchanges[:16],**mass_receipt}

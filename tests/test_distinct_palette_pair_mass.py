@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"/"mnemonic"))
 from distinct_palette_pair_mass import PairMass
 from distinct_palette_portfolio import select_portfolio
+from distinct_palette_exchanges import improve_palette
 from build_distinct_palette import select_distinct, near_keys, deletion_keys
 
 class PairMassTests(unittest.TestCase):
@@ -39,7 +40,34 @@ class PairMassTests(unittest.TestCase):
         self.assertEqual(kept,["bell","hub"])
         self.assertEqual(receipt["baselineGroupPairMass"],(1,1))
         self.assertEqual(receipt["selectedGroupPairMass"],(1,1))
-        self.assertEqual(receipt["exchange"]["status"],"refused-pair-mass-regression")
+        self.assertEqual(receipt["exchange"]["massRefusals"],1)
+        self.assertEqual(receipt["exchange"]["exchanges"],0)
         self.assertEqual(select_distinct(kept,rows)[1],{})
+
+    def test_individual_guard_keeps_good_exchange_and_refuses_bad_one(self):
+        def rec(senses,phone):
+            return {"senses":set(senses),"lemmas":set(),"phones":{(phone,)},"zipf":4}
+        rows={"a-hub":rec(["a","b"],"AH"),"a-leaf":rec(["a"],"L"),
+              "a-branch":rec(["b"],"B"),"z-hub":rec(["c","d"],"Z"),
+              "z-leaf":rec(["c"],"T"),"z-branch":rec(["d"],"D"),
+              "bell":rec(["e"],"EH")}
+        evidence={w:{"zipf":4,"syllables":1} for w in rows}
+        q=PairMass([{"first":["a-hub","z-hub","z-leaf","z-branch"],"second":["bell"]}],evidence)
+        original=["a-hub","bell","z-hub"]
+        def run(limit):
+            return improve_palette(rows,rows,False,original,{}, {},
+                select_distinct,near_keys,deletion_keys,pair_mass=q,max_mass_checks=limit)
+        kept,removed,receipt=run(128)
+        self.assertEqual(kept,["a-hub","bell","z-branch","z-leaf"])
+        self.assertEqual(q(original),(2,2))
+        self.assertEqual(q(kept),(3,3))
+        self.assertEqual(receipt["exchanges"],1)
+        self.assertEqual(receipt["massRefusals"],1)
+        self.assertEqual(receipt["massChecks"],2)
+        self.assertEqual(select_distinct(kept,rows)[1],{})
+        capped,_,receipt=run(1)
+        self.assertEqual(capped,original)
+        self.assertTrue(receipt["massCheckBudgetExhausted"])
+        self.assertEqual(receipt["massChecks"],1)
 
 if __name__=="__main__":unittest.main()
