@@ -1,0 +1,20 @@
+# Locally linked cause-and-response events — 1 January 2027
+
+## Scope
+
+Extend the scene-locked interaction arm from merged PR #302, retaining the ten known character IDs, eight inventoried settings, every prior clause, checksum and matched public fixture panel. Add four editorial trigger/response classes: alarm, delight, summons and puzzlement. Each has two trigger verbs and four compatible response verbs. A six-word sentence encodes a distinct in-scene initiator, trigger, affected character, fixed connective "so", repeated affected character and a response from the same class. The grammar enforces local actor identity and verb compatibility; it neither plans a whole narrative nor proves a causal world-state transition. For comparison, Riedl and Young's IPOCL planner reasons over actions, causal links and character intentions [135]. This experiment is a much narrower formal-language construction. The authored pairings are proposals, not canon or validated character behaviour. The complete universe inventory and human memorability remain unresolved.
+
+Illustrative accepted sentence: "Ben startled kandi so kandi flinched." Canonical surface casing follows the existing codec (sentence-initial capital only). "Ben startled kandi so granny flinched." is rejected by the linked-event grammar because the responder is not the affected character.
+
+## Exact capacity prediction
+
+Each scene has 400 triples and 3,200 quadruples from the parent arm, plus 4 × 3 × 4 × 2 × 4 = 384 six-word linked clauses. The first two factors count distinct ordered scene actors, the next three count trigger classes, trigger verbs and responses. Across eight scenes there are 3,072 linked clauses. With D(0)=1, D(w<0)=0, D(w)=400D(w-3)+3200D(w-4)+384D(w-6), total exact story capacity is 8D(W-4) at word count W≥4. Independent integer recurrence predicts 95, 97, 657 and 677 words at 32, 33, 256 and 264 payload bytes respectively, including the 32-bit checksum: unchanged from the interaction arm. The added events are optional; zero or rare actual use remains possible and must be measured rather than inferred from capacity.
+
+## Qualification
+
+Three regression tests cover the full 3,072 linked-language witnesses, wrong responder, self-target and incompatible response rejection, parent count retention, exact predicted schedules, source collisions and identical public fixtures. The construction evaluator and matched 128-fixture witness panel check exact recovery; separate Python enumeration and integer auditing verify the grammar, capacity and recorded cause-response use, alongside prior scene and interaction coverage. Record both count of linked clauses and count of stories containing them. The auditor does not independently execute the codec. The previous PR's checks were still queued/running on first inspection, and no archived report was independently retrieved. New hosted results and figure rendering pending. No promotion or change to frozen codec identities.
+
+## Dated source register
+
+1 January 2027: repository parent 1aa85d122c9e9ddc98e43022aee60c0037c82fd3, interaction grammar, scene and role inventories, counted grammar and matched witness code. New cause-response inventory is editorial draft material. Search query "Riedl Young narrative planning balancing plot character 2010 causal plot character intentionality JAIR" returned the author-hosted article excerpts (Mark Owen Riedl and Robert Michael Young, *Narrative Planning: Balancing Plot and Character*, JAIR 39, 2010, DOI 10.1613/jair.2989, https://faculty.cc.gatech.edu/~riedl/pubs/jair.pdf), abstract duplicate https://arxiv.org/abs/1401.3841 and bibliographic mirror https://mlanthology.org/jair/2010/riedl2010jair-narrative/. Reviewed excerpts/abstract, not complete article; support the distinction between local templates and planning with causal links/intentions. Existing manuscript reference [135]. UKY and SciSpace mirrors duplicate the same article; author-hosted 2004 AAMAS paper surfaced but was not used for additional claims. No human participant data or novelty claim.
+
