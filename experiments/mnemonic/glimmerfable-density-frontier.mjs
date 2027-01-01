@@ -156,6 +156,23 @@ export function screen(dense,bits,pack=SUBJECTS){
  }
  return candidates;
 }
+// Controlled sensitivity: retain the full-form opening and character
+// polynomials, vary only the per-setting two-word tail count. This is a
+// capacity requirement, not a claim that such clauses already exist.
+export function minimumThemedTailPairs(bits,words=30){
+ assert.ok(WIDTHS.includes(bits)&&Number.isInteger(words)&&words>=6&&words<=30);
+ const S=[0n,0n,128n,1536n],R=[0n,0n,96n,1280n],target=1n<<BigInt(256+bits);
+ function capacity(pairs){
+  const d=[1n];
+  for(let w=1;w<=words;w++)d.push((d[w-2]??0n)*pairs+(d[w-3]??0n)*2816n);
+  let n=0n;for(const a of [2,3])for(const b of [2,3])n+=8n*S[a]*R[b]*(d[words-a-b]??0n);
+  return n;
+ }
+ let lo=224n,hi=lo;
+ while(capacity(hi)<target)hi*=2n;
+ while(lo<hi){const mid=(lo+hi)/2n;if(capacity(mid)>=target)hi=mid;else lo=mid+1n;}
+ return lo;
+}
 function qualityOrder(a,b){return a.schedule[0]-b.schedule[0]||a.schedule[1]-b.schedule[1]||b.forms.length-a.forms.length||a.mask-b.mask;}
 const sample=(size,i)=>Array.from({length:Math.ceil(size/32)},(_,j)=>sha(DOMAIN+':'+size+':'+i+':'+j)).join('').slice(0,size*2);
 function inspect(text,trace){
@@ -204,7 +221,7 @@ function main(){
   if(!best.fits){excluded.push({...best,reason:'30/31-word gate failed'});continue;}
   qualified.push(qualify(graph,best,bits,out));
  }
- const report={schema:DOMAIN,checksumBits:bits,baseId:BASE_ID,baseSha256:sha(raw),subjectSha256:sha(subjectRaw),denseCounts:dense.map(String),candidates,qualified,excluded,productionApproved:false,finalModelEligible:false,limitations:'Exhaustive finite founder screen, not a genetic search yet. Generic clauses remain generic; repeated clauses and punctuation required. No human recall or verified canon claim.'};
+ const report={schema:DOMAIN,checksumBits:bits,baseId:BASE_ID,baseSha256:sha(raw),subjectSha256:sha(subjectRaw),denseCounts:dense.map(String),requiredThemedTailPairsAt30:minimumThemedTailPairs(bits).toString(),candidates,qualified,excluded,productionApproved:false,finalModelEligible:false,limitations:'Exhaustive finite founder screen, not a genetic search yet. Generic clauses remain generic; repeated clauses and punctuation required. No human recall or verified canon claim.'};
  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
  console.log(JSON.stringify({...report,qualified:qualified.map(({rows,...x})=>x)},null,2));
 }
