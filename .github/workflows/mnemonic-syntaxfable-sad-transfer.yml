@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/syntaxfable-sad-transfer.py'
+      - 'experiments/mnemonic/verify-syntaxfable-sad-hosted-summary.py'
+      - 'tests/test_syntaxfable_sad_hosted_summary.py'
+      - 'docs/research-paper/syntaxfable-sad-hosted-summary-v1.json'
+      - 'docs/research-paper/syntaxfable-blimp-hosted-summary-v1.json'
       - 'experiments/mnemonic/verify-syntaxfable-sad-transfer.py'
       - 'experiments/mnemonic/syntaxfable-sad-preflight.py'
       - 'tests/test_syntaxfable_sad_transfer.py'
@@ -46,6 +50,7 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_syntaxfable_sad_transfer.py -v
       - run: python -m unittest discover -s tests -p test_syntaxfable_sad_preflight.py -v
+      - run: python -m unittest discover -s tests -p test_syntaxfable_sad_hosted_summary.py -v
       - name: Download and verify official model wheel
         run: |
           curl --fail --silent --show-error --location --retry 3 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl -o en_core_web_sm-3.8.0-py3-none-any.whl
@@ -85,12 +90,15 @@ jobs:
         run: python experiments/mnemonic/syntaxfable-sad-transfer.py sad.tsv in_domain_train.tsv blimp --model-wheel en_core_web_sm-3.8.0-py3-none-any.whl > syntaxfable-sad-transfer.json
       - name: Audit source identity and all metrics independently
         run: python experiments/mnemonic/verify-syntaxfable-sad-transfer.py syntaxfable-sad-transfer.json sad.tsv in_domain_train.tsv blimp > syntaxfable-sad-audit.json
+      - name: Reconcile historical SAD counts and rankings
+        run: python experiments/mnemonic/verify-syntaxfable-sad-hosted-summary.py syntaxfable-sad-transfer.json syntaxfable-sad-audit.json > syntaxfable-sad-replay-audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: syntaxfable-sad-transfer
           path: |
             syntaxfable-sad-transfer.json
             syntaxfable-sad-audit.json
+            syntaxfable-sad-replay-audit.json
             syntaxfable-parser-environment.txt
           if-no-files-found: error
       - name: Retain environment if evaluation fails
