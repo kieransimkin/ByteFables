@@ -17,8 +17,9 @@ function timeUsage(path){
  };
 }
 function arm(dir,control){
- const dataDir=existsSync(join(dir,'report.json'))?dir:join(dir,'census-results');
- const report=json(join(dataDir,'report.json'));
+ const dataDir=existsSync(join(dir,'census-results'))?join(dir,'census-results'):dir;
+ const reportPath=existsSync(join(dataDir,'qualification','report.json'))?join(dataDir,'qualification','report.json'):join(dataDir,'report.json');
+ const report=json(reportPath);
  const expectedVariant=control==='pair-only'?'actor-adaptive-pair-only-portfolio':'actor-adaptive-portfolio';
  assert.equal(report.variant,expectedVariant);
  assert.equal(report.strategy,'conflict-portfolio');
