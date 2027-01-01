@@ -70,7 +70,7 @@ def select_portfolio(words, records, strict, priority, slots, select, near_keys,
             best=(name,kept,removed)
             best_score=score
     name,kept,removed=best
-    improved,updated,exchange=improve_palette(words,records,strict,kept,slots,priority,select,near_keys,deletion_keys)
+    improved,updated,exchange=improve_palette(words,records,strict,kept,slots,priority,select,near_keys,deletion_keys,pair_mass=pair_mass)
     before_mass=pair_mass(kept) if pair_mass is not None else None
     if improved is not None:
         after_mass=pair_mass(improved) if pair_mass is not None else None
