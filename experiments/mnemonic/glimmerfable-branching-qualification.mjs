@@ -104,8 +104,8 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
  return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,emittedFamilyPatterns,emittedFragmentCounts,emittedUniverse,emittedNamedSubjects,groundingDebt,groupHits,witnesses};
 }
 function main(){
- const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant));
- const mixed=variant!=='triple-components',scene=['scene-components','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),scenePalette=scene||variant==='scene-palette-control',command=['command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),adaptive=['adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),targetAdaptive=['target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),actorEvents=variant==='actor-adaptive-portfolio';
+ const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio','actor-adaptive-pair-only-portfolio'].includes(variant));
+ const mixed=variant!=='triple-components',scene=['scene-components','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),scenePalette=scene||variant==='scene-palette-control',command=['command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),adaptive=['adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio','actor-adaptive-pair-only-portfolio'].includes(variant),targetAdaptive=['target-adaptive-portfolio','actor-adaptive-portfolio','actor-adaptive-pair-only-portfolio'].includes(variant),actorEvents=['actor-adaptive-portfolio','actor-adaptive-pair-only-portfolio'].includes(variant);
  const raw=readFileSync(frozenPath),frozen=JSON.parse(raw),graph=frozen.resources.sentences[0].graph;assert.equal(compileGenome(frozen).id,BASE_ID);
  const lex=JSON.parse(readFileSync(lexPath)),pack=JSON.parse(readFileSync(anchorPath));validateLexicon(lex,graph);validateActionAnchors(pack,graph);assert.equal(pack.baseSha256,sha(raw));
  const evRaw=readFileSync(evidencePath),ev=JSON.parse(evRaw);assert.equal(sha(evRaw),EVIDENCE_SHA);
@@ -114,10 +114,18 @@ function main(){
  assert.ok(d.openingSha256?.length===2&&d.openingWords?.length);
  assert.equal(d.sensePolicy,'all-attested');
  if(scenePalette)assert.equal(d.sceneMarkerPolicy,'screened-prepositions-v1');
+  if(variant==='actor-adaptive-pair-only-portfolio'){
+   assert.equal(d.candidateRankingControl,'pair-only');
+   assert.equal(d.candidateRankingGuard,'four-dimensional');
+  }
+  if(variant==='actor-adaptive-portfolio'){
+   assert.equal(d.candidateRankingControl,'four-dimensional');
+   assert.equal(d.candidateRankingGuard,'four-dimensional');
+  }
  const a=d.arms.find(a=>a.mode===policy),allowed=new Set(a.allowed),strategy=d.strategy??'frequency';
  assert.ok(['frequency','structure-aware','conflict-portfolio'].includes(strategy));
  if(strategy!=='frequency')assert.equal(a.strategy,strategy);
- if(['command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant))assert.equal(strategy,'conflict-portfolio');
+ if(['command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio','actor-adaptive-pair-only-portfolio'].includes(variant))assert.equal(strategy,'conflict-portfolio');
  if(strategy==='conflict-portfolio')assert.ok(a.portfolio&&allowed.size>=a.portfolio.baselineWords);
  assert.equal(allowed.size,a.allowed.length);assert.equal(allowed.size+Object.keys(a.rejected).length,d.inputWords);
  for(const [w,entry] of Object.entries(a.rejected)){assert.ok(!allowed.has(w));assert.ok(entry.with===null||allowed.has(entry.with));}
@@ -135,7 +143,7 @@ function main(){
   const coverage=receipts.filter(r=>r.after.some(x=>x!=='0')).length;
   for(const [cap,floor] of [[6,250],[5,253]]){
    const u=projectedMass(full,groups,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
-   const base={policy,strategy,variant,mode,cap,floor,parentId:id,openingCoverage:coverage,openingReceipts:receipts,anchoredPairs:String(u.A),fullPairs:String(u.F)};
+   const base={policy,strategy,variant,candidateRankingControl:d.candidateRankingControl??null,candidateRankingGuard:d.candidateRankingGuard??null,mode,cap,floor,parentId:id,openingCoverage:coverage,openingReceipts:receipts,anchoredPairs:String(u.A),fullPairs:String(u.F)};
    if(!coverage||!u.A||!u.F){results.push({...base,status:'capacity-infeasible'});continue;}
    let structuralMass=null,openingUniverse=null,capacityGap=null;
    try{
@@ -231,7 +239,7 @@ function main(){
    }catch(e){results.push({...base,status:'rejected',structuralMass,openingUniverse,capacityGap,error:String(e.stack??e).slice(0,3000)});}
   }
  }
- const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,strategy,variant,targetWords:TARGET_WORDS,namedSubjectPolicy:'screened-character-root-only-v1',namedSubjectSyllables:Object.fromEntries(namedSubjects),universeSources,aliasPolicy:d.aliasPolicy??null,aliasPronunciationEvidence:d.aliasPronunciationEvidence??null,aliasEvidence:a.aliasEvidence??null,paletteBounds,portfolio:a.portfolio??null,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Deterministic mixed-width rank space; 21/22 is a target, not a guaranteed schedule. All tokens are screened; lexical evidence and contextual review remain incomplete. Width patterns are theoretical accepted patterns and sampled emitted patterns, not proof every pattern appears in the checksum-constrained image.'};
+ const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),candidateRankingControl:d.candidateRankingControl??null,candidateRankingGuard:d.candidateRankingGuard??null,paletteInputs:{evidenceSha256:d.evidenceSha256,manifestSha256:d.manifestSha256,frozenSha256:d.frozenSha256,rolePolicySha256:d.rolePolicySha256,scenePolicySha256:d.scenePolicySha256,openingSha256:d.openingSha256,wordnetVersion:d.wordnetVersion,inputWords:d.inputWords},policy,strategy,variant,targetWords:TARGET_WORDS,namedSubjectPolicy:'screened-character-root-only-v1',namedSubjectSyllables:Object.fromEntries(namedSubjects),universeSources,aliasPolicy:d.aliasPolicy??null,aliasPronunciationEvidence:d.aliasPronunciationEvidence??null,aliasEvidence:a.aliasEvidence??null,paletteBounds,portfolio:a.portfolio??null,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Deterministic mixed-width rank space; 21/22 is a target, not a guaranteed schedule. All tokens are screened; lexical evidence and contextual review remain incomplete. Width patterns are theoretical accepted patterns and sampled emitted patterns, not proof every pattern appears in the checksum-constrained image.'};
  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
  console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>{for(const k of ['diversity','prefixRestoration'])if(r[k]){const {certificate:dc,witnesses:dw,...summary}=r[k];r[k]=summary;}return r;})},null,2));
  assert.ok(results.every(r=>r.status!=='rejected'&&r.diversity?.status!=='rejected'&&r.prefixRestoration?.status!=='rejected'),'Inspect rejected whole-story arms');
