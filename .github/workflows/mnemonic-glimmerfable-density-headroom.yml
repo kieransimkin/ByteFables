@@ -1,0 +1,56 @@
+name: GlimmerFable density headroom
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-density-headroom.mjs'
+      - 'tests/glimmerfable-density-headroom.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-density-headroom.yml'
+  push:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-density-headroom.mjs'
+      - 'tests/glimmerfable-density-headroom.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-density-headroom.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/glimmerfable-density-headroom.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-syllable-budget-8
+          path: density-input/8
+          run-id: '53150102812'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-syllable-budget-16
+          path: density-input/16
+          run-id: '53150102812'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-syllable-budget-24
+          path: density-input/24
+          run-id: '53150102812'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-syllable-budget-32
+          path: density-input/32
+          run-id: '53150102812'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/glimmerfable-density-headroom.mjs density-input density-headroom.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-density-headroom
+          path: density-headroom.json
+          retention-days: 90
