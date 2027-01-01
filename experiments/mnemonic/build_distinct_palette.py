@@ -20,7 +20,7 @@ def select_distinct(words, records, strict=False):
     Only selected words populate indexes; no transitive synonym clustering.
     """
     selected, rejected = [], {}
-    indexes = {k:{} for k in ("sense","lemma","phone","near","deletion")}
+    indexes = {k:{} for k in ("sense","lemma","phone","similar","near","deletion")}
     for w in sorted(words,key=lambda w:(-records[w]["zipf"],w)):
         row=records[w]
         if not row["phones"] or not row["senses"]:
@@ -31,6 +31,10 @@ def select_distinct(words, records, strict=False):
         for k in ("sense","lemma","phone"):
             for x in features[k]:
                 if x in indexes[k]:matches.append((k,indexes[k][x]))
+        for x in row.get("similar",()):
+            if x in indexes["sense"]:matches.append(("direct-adjective-similarity",indexes["sense"][x]))
+        for x in features["sense"]:
+            if x in indexes["similar"]:matches.append(("direct-adjective-similarity",indexes["similar"][x]))
         if strict:
             for seq in features["phone"]:
                 for x in near_keys(seq):
@@ -45,6 +49,7 @@ def select_distinct(words, records, strict=False):
         selected.append(w)
         for k in ("sense","lemma","phone"):
             for x in features[k]:indexes[k][x]=w
+        for x in row.get("similar",()):indexes["similar"].setdefault(x,w)
         if strict:
             for seq in features["phone"]:
                 for x in near_keys(seq):indexes["near"].setdefault(x,w)
@@ -91,16 +96,17 @@ def build(evidence, manifest, frozen, roles, scene, wordnet):
     records={}
     for w in sorted(words):
         e=evidence["words"].get(w,{})
-        senses,lemmas=set(),set()
+        senses,lemmas,similar=set(),set(),set()
         for pos in ("n","v","a","r"):
             lemma=wordnet.morphy(w,pos)
             ss=wordnet.synsets(w,pos=pos)
             if lemma and ss:
                 lemmas.add(pos+":"+lemma)
                 senses.add(ss[0].name())
-        phones={tuple(p.split()) for p in e.get("phones",[]) if isinstance(p,str) and p.split()}
+                if pos=="a":similar.update(s.name() for s in ss[0].similar_tos())
+        phones={tuple(p.split()) for p in (e.get("phones") or []) if isinstance(p,str) and p.split()}
         z=e.get("zipf",0)
-        records[w]={"zipf":z if isinstance(z,(float,int)) else 0,"senses":senses,"lemmas":lemmas,"phones":phones}
+        records[w]={"zipf":z if isinstance(z,(float,int)) else 0,"senses":senses,"lemmas":lemmas,"phones":phones,"similar":similar}
     arms=[]
     for strict in (False,True):
         selected,rejected=select_distinct(words,records,strict)
