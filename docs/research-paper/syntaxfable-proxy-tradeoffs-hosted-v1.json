@@ -1,0 +1,88 @@
+{
+  "schema": "BFL-syntaxfable-proxy-tradeoffs-hosted/1",
+  "workflowRun": 53092961341,
+  "artifactId": 18382018853,
+  "artifactSha256": "69b12d6f49fe94a7bff9506c79bda92eda067595582cbdaaaf96c8023500d772",
+  "reportSha256": "7842fa7892a4c477469b647f9adfcaab8ac3968dfb624652b0eca375c4ffeb75",
+  "auditSha256": "6a9cb5df2b06ede86db362ec892a9865eca24df86f6421ba1242224a9e54a0eb",
+  "summaryCanonicalSha256": "dbf00696aceebc1ed56d2c4b1da4504c842c5369dc86247e14b6f2d2f1d97252",
+  "scoreReportSha256": "f89f7bca88290214cc2a5332f14eff06607ac0bc36ea9d1dcd1b4c2662f78c35",
+  "counts": {
+    "groupChecks": 36,
+    "pairChecks": 4928,
+    "signalPairChecks": 118272,
+    "patternDirectionCells": 69984
+  },
+  "categories": {
+    "32": {
+      "allMatchedPairs": {
+        "all_tied": 0,
+        "conflict": 950,
+        "nonconflicting_with_ties": 125,
+        "unanimous": 365
+      },
+      "baselineFinalistPairs": {
+        "all_tied": 0,
+        "conflict": 340,
+        "nonconflicting_with_ties": 32,
+        "unanimous": 140
+      }
+    },
+    "33": {
+      "allMatchedPairs": {
+        "all_tied": 0,
+        "conflict": 961,
+        "nonconflicting_with_ties": 177,
+        "unanimous": 302
+      },
+      "baselineFinalistPairs": {
+        "all_tied": 0,
+        "conflict": 326,
+        "nonconflicting_with_ties": 61,
+        "unanimous": 125
+      }
+    }
+  },
+  "unanimousIllustrative": {
+    "32": {
+      "combined": [
+        196,
+        169,
+        0
+      ],
+      "combined-factor-edge": [
+        184,
+        181,
+        0
+      ],
+      "factor-morph-edge": [
+        206,
+        159,
+        0
+      ]
+    },
+    "33": {
+      "combined": [
+        150,
+        152,
+        0
+      ],
+      "combined-factor-edge": [
+        192,
+        110,
+        0
+      ],
+      "factor-morph-edge": [
+        202,
+        100,
+        0
+      ]
+    }
+  },
+  "unanimousColumns": [
+    "agree",
+    "oppose",
+    "tied"
+  ],
+  "limitations": "Independent NumPy arithmetic on archived related stories; no human outcomes, no selection."
+}
