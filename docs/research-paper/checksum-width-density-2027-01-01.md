@@ -1,0 +1,28 @@
+# Checksum-width and density-first qualification — 1 January 2027
+
+## Motivation and scope
+
+The user requested a near-BIP39 GlimmerFable rather than the existing 83/85-word adventure. BIP39 [1] encodes 256 entropy bits and eight checksum bits in 24 words. It does not define a 264-bit entropy payload. The four ByteFables comparison widths are 8, 16, 24 and 32 checksum bits; the existing 32-bit default, frozen NubFable genome and historical results are preserved. The checksum is a truncated, genome-domain-separated SHA-256 value, not authentication or protection from malicious alteration. All new research variants have distinct genome identities. No real secrets or human participant data.
+
+## Matched experiment
+
+Freeze the grammar, mapping multiplier, placement, rank-family and payload fixtures of the previously qualified 23-word NubFable. Vary only checksum width and the minimum distinct word schedule required to fit each frame. Regenerate the complete AST and verify construction against independently counted capacity; refuse a mismatching baseline identity. Explicit opt-in is required to instantiate either words-only layout with a non-default checksum. At 32 bits, require exact equality to the original frozen genome. Test primary widths with 256 paired synthetic payloads each, strict segmentation and exhaustive bounded payload-unique recovery, canonical clause substitution/transposition, flattened word substitution/transposition/deletion/insertion and flattened clause mutations. Record rejected, accepted-same and accepted-wrong separately; ambiguity and budget failures are not successes. Also test 512 independently sampled tags on grammar-valid aligned frames per primary width, independently compute the expected truncated SHA-256, and compare actual acceptance. All four payload widths receive canonical boundary roundtrips. CI runs one job per checksum width; results are not yet observed. The frame test measures tag matches, not the rate of all real user errors; structured errors may behave differently.
+
+The compact layout enumerates every candidate up to its existing 1,024-parse budget, returning a payload only if exactly one distinct payload survives. A random incorrect candidate has approximately 2^-b tag acceptance probability under a random-oracle model; a union bound for k alternate candidates is min(1,k/2^b), not a guarantee of intended recovery. For example, 264 alternate candidates at eight bits give a vacuous bound, whereas 264/2^32 is about 6.15e-8. Actual candidate counts are measured. Candidate selection, grammar, rank gaps, and ambiguous parses are distinguished. The small experiment cannot establish rare-error safety, especially at 24 and 32 bits. No checksum width is selected for production.
+
+## Density limits
+
+Apply the same four widths to the existing vivid-role adventure grammar with unchanged mandatory plot, capacity formula and scene/character inventory. Exact integer recurrence predicts:
+
+| Checksum bits | 256-bit payload words | 264-bit payload words |
+|---:|---:|---:|
+| 8 | 79 | 80 |
+| 16 | 80 | 82 |
+| 24 | 82 | 83 |
+| 32 | 83 | 85 |
+
+The mandatory 32 words alone exceed the 24–30-word objective. Even a zero-checksum variant could not achieve 24 words in this construction. The next architecture must jointly encode scene, narrative action, and grammatical structure, rather than append a full plot to the payload. Candidate directions: use the already dense NubFable 2/3-word grammar as a control; enumerate disjoint variable-length clause structures with shared semantic context; introduce broad non-character subject/object vocabularies from the Bass Ben setting; encode scene and character choices as part of the rank, not redundant prefixes; calculate capacity before expensive experiments. At 24 words, 264 frame bits require 11 bits/word, 288 frame bits require 12. A dense grammar must trade linguistic restrictions against available count. No inference that any proposed structure is attainable or human-memorable without counting and qualification. A near-BIP39 control with a redundant cue would not satisfy the final full-universe narrative requirement. Preserve the full adventure as a baseline.
+
+## Source register
+
+2027-01-01. Pinned ByteFables main 1a260e1206ad80fe5d07225f9b9a74276773c3ff, AGENTS.md, functional founders, certificate, mixed layout, payload-unique layout, weighted permutation and vivid-role resources; Compact23 frozen artifact lineage run 51981473040 (artifact download pending new CI), previous compact recovery manuscript evidence. These support the implementation choices and calculations; prior results are not new observations. Existing references [1] and [2] remain unchanged. BIP39 specification [1], Palatinus et al. (2013), https://bitcoin.org/bip/39/ (web search extract, retrieved today) explicitly supports 256+8 bits and 24 words. Search queries: "BIP39 mnemonic 256 entropy 24 words checksum 8 bits specification"; "enumerative coding constrained language Cover enumerative source encoding 1973"; "mnemonic sentences high entropy password generation grammatical sentences word list entropy memorability". Search returned BIP39 mirrors, secondary explanations and Kävrestad et al., 2020, *Constructing secure and memorable passwords*, DOI 10.1108/ICS-07-2019-0077 (abstract/extract only; not used, different threat model and no directly comparable entropy/recall experiment). Cover [2] is an existing manuscript reference, not newly retrieved full text. Rank-limited search, not systematic review. No new novelty or human-recall claims. Hosted execution and figure rendering pending.
