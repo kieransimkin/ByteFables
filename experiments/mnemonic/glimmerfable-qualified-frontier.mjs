@@ -52,7 +52,8 @@ function checkedRows(rows,arm,expected){
  const witnesses=new Map(arm.witnesses.map(w=>[w.size+'/'+w.index,w.textSha256]));
  const seen=new Set();
  for(const row of rows){
-  assert.equal(row.originalSha256??row.textSha256,witnesses.get(row.size+'/'+row.index));
+  const digest=witnesses.get(row.size+'/'+row.index);assert.match(digest??'',/^[0-9a-f]{64}$/);
+  assert.equal(row.originalSha256??row.textSha256,digest);
   const k=[row.size,row.index,row.kind,row.profile,row.location,row.mode,row.hintKind].join('/');
   assert.ok(!seen.has(k),'Duplicate evidence row');seen.add(k);
  }
@@ -73,15 +74,19 @@ export function compare(root){
    const digests=new Set(Object.values(evidence).map(r=>r.genomeSha256));assert.equal(digests.size,1);
    for(const size of SIZES){
     const lexical=checkedRows(evidence.lexical.rows.filter(r=>r.size===size&&r.profile==='grammar-pruned'),arm,112);
+    const kinds=['letter-deletion','letter-substitution','letter-transposition','word-split','word-join','adjacent-word-swap','adjacent-clause-swap'];
+    assert.deepEqual(lexical.map(r=>r.index+'/'+r.kind).sort(),Array.from({length:16},(_,i)=>kinds.map(k=>i+'/'+k)).flat().sort());
     const known=checkedRows(evidence.extended.rows.filter(r=>r.size===size&&r.mode==='known-position'&&r.location==='tail'),arm,2);
     const unknown=checkedRows(evidence.streamed.rows.filter(r=>r.size===size&&r.mode==='unknown-position'&&r.location==='tail'),arm,2);
     const priorUnknown=checkedRows(evidence.extended.rows.filter(r=>r.size===size&&r.mode==='unknown-position'&&r.location==='tail'),arm,2);
+    for(const panel of [known,unknown,priorUnknown])assert.deepEqual(panel.map(r=>r.index).sort(),[0,1]);
     for(const r of unknown){
      const old=priorUnknown.find(x=>x.index===r.index);
      assert.ok(old);assert.equal(old.erasedSha256,r.erasedSha256);assert.equal(old.outcome,r.baselineOutcome);
      assert.deepEqual(old.census,r.census);
     }
     const hints=checkedRows(evidence.hints.rows.filter(r=>r.size===size&&r.mode==='known-position'&&r.location==='tail'&&r.hintKind==='two-initials'),arm,8);
+    assert.deepEqual(hints.map(r=>r.index).sort(),[0,1,2,3,4,5,6,7]);
     const scores={lexical:tally(lexical,112),knownErasure:tally(known,2),unknownErasure:tally(unknown,2),hintedErasure:tally(hints,8)};
     const o=arm.observed.find(r=>r.size===size);assert.ok(o&&o.tailClauses>0);
     const words=arm.schedule[SIZES.indexOf(size)];
