@@ -1,5 +1,6 @@
 """Bounded deterministic selection-order portfolio; conflict rules are unchanged."""
 from collections import Counter
+from distinct_palette_exchanges import improve_palette
 
 def conflict_pressure(words, records, strict, near_keys, deletion_keys):
     """Count feature incidences, not distinct conflicting neighbours.
@@ -62,7 +63,10 @@ def select_portfolio(words, records, strict, priority, slots, select, near_keys,
         receipts.append({"ordering":name,"kept":len(kept),"occupiedSlots":len(present),"lostBaselineSlots":lost,"roleWeight":metrics(kept)[1]})
         if not lost and metrics(kept)>metrics(best[1]):best=(name,kept,removed)
     name,kept,removed=best
+    improved,updated,exchange=improve_palette(words,records,strict,kept,slots,priority,select,near_keys,deletion_keys)
+    if improved is not None:
+        kept,removed=improved,updated
     verified,unexpected=select(kept,records,strict)
     assert verified==kept and not unexpected
     assert len(kept)>=len(baseline) and required<=occupied(set(kept))
-    return kept,removed,{"selectedOrdering":name,"baselineWords":len(baseline),"requiredSlots":sorted(required),"candidates":receipts,"pressureMax":max(pressure.values(),default=0)}
+    return kept,removed,{"selectedOrdering":name,"baselineWords":len(baseline),"requiredSlots":sorted(required),"candidates":receipts,"pressureMax":max(pressure.values(),default=0),"exchange":exchange}
