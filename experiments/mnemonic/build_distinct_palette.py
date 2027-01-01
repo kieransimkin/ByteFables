@@ -1,0 +1,125 @@
+"""Distinct lexical palette and structurally varied pair research controls."""
+import json
+import sys
+from pathlib import Path
+from functools import lru_cache
+from nltk.corpus import wordnet as wn
+from build_compact_clauses import WORD, MODALS, EXCLUDED, CLASSES
+from build_valency_packs import FLAG
+from build_frame_screened_openings import EVIDENCE_SHA, sha, tense
+
+def deletion_keys(seq):
+    return {seq[:i]+seq[i+1:] for i in range(len(seq))}
+
+def near_keys(seq):
+    # Substitution at a fixed position; insert/delete handled separately.
+    return {seq[:i]+("*",)+seq[i+1:] for i in range(len(seq))}
+
+def select_distinct(words, records, strict=False):
+    """Deterministic maximal independent set under explicit conflict rules.
+    Only selected words populate indexes; no transitive synonym clustering.
+    """
+    selected, rejected = [], {}
+    indexes = {k:{} for k in ("sense","lemma","phone","near","deletion")}
+    for w in sorted(words,key=lambda w:(-records[w]["zipf"],w)):
+        row=records[w]
+        if not row["phones"] or not row["senses"]:
+            rejected[w]={"reason":"missing-evidence","with":None}
+            continue
+        features={k:set(row[k+"s"]) for k in ("sense","lemma","phone")}
+        # Include direct adjective similarity links via explicit symmetric
+        # adjacency, without treating entire adjective clusters as identical.
+        matches=[]
+        for k in ("sense","lemma","phone"):
+            for x in features[k]:
+                if x in indexes[k]:matches.append((k,indexes[k][x]))
+        if strict:
+            for seq in features["phone"]:
+                for x in near_keys(seq):
+                    if x in indexes["near"]:matches.append(("one-phone-substitution",indexes["near"][x]))
+                for x in deletion_keys(seq):
+                    if x in indexes["phone"]:matches.append(("one-phone-deletion",indexes["phone"][x]))
+                if seq in indexes["deletion"]:matches.append(("one-phone-insertion",indexes["deletion"][seq]))
+        if matches:
+            kind,other=min(matches)
+            rejected[w]={"reason":kind,"with":other}
+            continue
+        selected.append(w)
+        for k in ("sense","lemma","phone"):
+            for x in features[k]:indexes[k][x]=w
+        if strict:
+            for seq in features["phone"]:
+                for x in near_keys(seq):indexes["near"].setdefault(x,w)
+                for x in deletion_keys(seq):indexes["deletion"].setdefault(x,w)
+    return sorted(selected),rejected
+
+def build(evidence, manifest, frozen, roles, scene, wordnet):
+    excluded=MODALS|EXCLUDED|set(roles["extraExclude"])|set(scene["exclude"])
+    @lru_cache(maxsize=None)
+    def allowed(w):
+        return bool(w and WORD.fullmatch(w) and w not in excluded and not any(FLAG.search(s.definition()) for s in wordnet.synsets(w)))
+    nouns={}
+    for a in manifest["audit"]:
+        nouns.update(a["second"])
+    animate=sorted(w for w,r in nouns.items() if r["lexname"] in {"noun.person","noun.animal"})
+    objects=sorted(w for w,r in nouns.items() if r["lexname"] not in {"noun.person","noun.animal"})
+    past_animate,past_object,command_animate,command_object=[],[],[],[]
+    for w,e in sorted(evidence["words"].items()):
+        z,syll=e.get("zipf"),e.get("syllables")
+        if not isinstance(z,(int,float)) or z<2.5 or not isinstance(syll,int) or not 1<=syll<=3 or not allowed(w):continue
+        lemma=wordnet.morphy(w,"v")
+        if not allowed(lemma):continue
+        ss,ws=wordnet.synsets(lemma,pos="v"),wordnet.synsets(w,pos="v")
+        if not ss or not ws or ss[0]!=ws[0] or ss[0].lexname() not in CLASSES:continue
+        frames={f for l in ss[0].lemmas() if l.name()==lemma for f in l.frame_ids()}
+        if tense(w,lemma)=="past":
+            if 2 in frames:past_animate.append(w)
+            if 1 in frames:past_object.append(w)
+        if w==lemma:
+            if 9 in frames:command_animate.append(w)
+            if 8 in frames:command_object.append(w)
+    def cap(ws):return sorted(sorted(set(ws),key=lambda w:(-evidence["words"][w]["zipf"],w))[:6000])
+    proposed=[
+        ("animate-past-event",animate,past_animate),
+        ("object-past-event",objects,past_object),
+        ("animate-object-command",command_animate,animate),
+        ("concrete-object-command",command_object,objects)]
+    new=[{"id":name,"first":cap(a),"second":cap(b)} for name,a,b in proposed if a and b]
+    assert new
+    words={w for g in manifest["groups"]+new for side in ("first","second") for w in g[side]}
+    # Conservatively include all frozen source tokens. The JS census
+    # independently projects the exact two-word language.
+    words.update(w for s in frozen["resources"]["sentences"] for n in s["graph"]["nodes"].values() for e in n["edges"] for w in e["words"])
+    records={}
+    for w in sorted(words):
+        e=evidence["words"].get(w,{})
+        senses,lemmas=set(),set()
+        for pos in ("n","v","a","r"):
+            lemma=wordnet.morphy(w,pos)
+            ss=wordnet.synsets(w,pos=pos)
+            if lemma and ss:
+                lemmas.add(pos+":"+lemma)
+                senses.add(ss[0].name())
+        phones={tuple(p.split()) for p in e.get("phones",[]) if isinstance(p,str) and p.split()}
+        z=e.get("zipf",0)
+        records[w]={"zipf":z if isinstance(z,(float,int)) else 0,"senses":senses,"lemmas":lemmas,"phones":phones}
+    arms=[]
+    for strict in (False,True):
+        selected,rejected=select_distinct(words,records,strict)
+        arms.append({"mode":"near-phone" if strict else "exact","allowed":selected,"rejected":rejected})
+    return new,arms,len(words)
+
+def main():
+    evidence_path,manifest_path,frozen_path,roles_path,scene_path,out=sys.argv[1:]
+    raw=Path(evidence_path).read_bytes();mraw=Path(manifest_path).read_bytes();fraw=Path(frozen_path).read_bytes()
+    assert sha(raw)==EVIDENCE_SHA and wn.get_version()=="3.0"
+    evidence,manifest,frozen=map(json.loads,[raw,mraw,fraw])
+    assert manifest["schema"]=="BFL-broad-tail-census/1" and manifest["evidenceSha256"]==EVIDENCE_SHA
+    assert len(manifest["groups"])==24
+    roles,scene=[json.loads(Path(p).read_bytes()) for p in (roles_path,scene_path)]
+    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn)
+    result={"schema":"BFL-distinct-palette/1","evidenceSha256":EVIDENCE_SHA,"manifestSha256":sha(mraw),"frozenSha256":sha(fraw),"wordnetVersion":"3.0","inputWords":count,"newGroups":new,"arms":arms,"limitations":"Global tail-vocabulary exclusion is a conservative proxy, not contextual synonym judgment. Primary senses and CMU pronunciation variants miss many confusions; broad frame classes are not reviewed narrative semantics."}
+    Path(out).write_text(json.dumps(result,sort_keys=True,separators=(",",":"))+"\n")
+    print(json.dumps({"inputWords":count,"newGroups":[{"id":g["id"],"first":len(g["first"]),"second":len(g["second"])} for g in new],"arms":[{"mode":a["mode"],"kept":len(a["allowed"]),"removed":len(a["rejected"])} for a in arms]},indent=2))
+if __name__=="__main__":
+    main()
