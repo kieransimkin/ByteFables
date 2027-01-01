@@ -1,18 +1,25 @@
 """Add only evidenced missing pronunciation variants for authored opening aliases.
 
-Do not assign artificial senses, frequency scores or phonetic guesses.
+Use established character identities as additional proper-name semantics;
+retain all existing WordNet senses. Do not invent frequency scores.
 The caller still applies the unchanged hard lexical conflict selector.
 """
 import re
 from hashlib import sha256
 
-def supplement_alias_phones(records, aliases, dictionary):
+def supplement_alias_phones(records, aliases, dictionary, owner=None):
+    owner=owner or {}
+    assert set(owner)<=set(aliases)
+    assert len(set(aliases.values()))==len(aliases)
     receipt={}
-    for word in sorted(set(aliases)):
+    for word in sorted(aliases):
         row=records.get(word)
         if row is None:
             receipt[word]={"status":"not-in-input"}
             continue
+        character=aliases[word]
+        assert character
+        row["senses"].add("bass-ben-character:"+character)
         prior=bool(row["phones"])
         supplied=False
         if not prior:
@@ -22,7 +29,20 @@ def supplement_alias_phones(records, aliases, dictionary):
             if variants:
                 row["phones"]=variants
                 supplied=True
-        receipt[word]={"status":"supplemented" if supplied else "frozen-phones" if prior else "missing-pronunciation",
+        if word in owner:
+            entry=owner[word]
+            assert entry["character"]==character
+            variants={tuple(p.split()) for p in entry["primary"]+entry.get("screenOnly",[])}
+            assert variants and all(seq and all(re.fullmatch(r"[A-Z]+", p) for p in seq) for seq in variants)
+            row["phones"].update(variants)
+            for comparison in entry.get("comparisonWords",[]):
+                if comparison in records:
+                    records[comparison]["phones"].update(variants)
+                    row["phones"].update(records[comparison]["phones"])
+            supplied=True
+        receipt[word]={"status":"owner-confirmed" if word in owner else "supplemented" if supplied else "frozen-phones" if prior else "missing-pronunciation",
+                       "character":character,
+                       "ownerPronunciation":owner.get(word),
                        "phones":[" ".join(p) for p in sorted(row["phones"])],
                        "hasSemanticEvidence":bool(row["senses"]),
                        "hasPronunciation":bool(row["phones"])}
