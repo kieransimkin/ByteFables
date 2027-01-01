@@ -1,0 +1,21 @@
+name: SyntaxFable review pilot fixtures
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-codec-review-pilot.py'
+      - 'tests/test_syntaxfable_codec_review_pilot.py'
+      - 'docs/research-paper/syntaxfable-codec-review-rubric-v1.json'
+      - 'docs/research-paper/syntaxfable-codec-panel-hosted-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-codec-review-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_codec_review_pilot.py -v
