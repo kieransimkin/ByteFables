@@ -4,7 +4,7 @@ from itertools import combinations
 
 def improve_palette(words, records, strict, kept, slots, priority, select, near_keys, deletion_keys,
                     max_candidates=24, max_checks=200000, pair_mass=None, max_mass_checks=128, max_sweeps=3,
-                    allow_substitutions=True):
+                    allow_substitutions=True, rank_capacity=True):
     assert 2 <= max_candidates <= 64 and 1 <= max_checks <= 1000000
     assert 1 <= max_mass_checks <= 1024
     assert 1 <= max_sweeps <= 8
@@ -60,6 +60,8 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
     sweep_counts=[]
     substitutions=[]; substitution_refusals=0; substitution_checks=0
     sweep_substitutions=[]
+    ranked_sweeps=[]
+    potential_fn=getattr(pair_mass,"candidate_potential",None) if rank_capacity else None
     for _ in range(max_sweeps):
         if checks>=max_checks or (pair_mass is not None and mass_checks>=max_mass_checks):
             exhausted=checks>=max_checks
@@ -70,9 +72,14 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
         for w in sorted(set(features)-current):
             hits=blockers(w)
             if len(hits)==1:buckets[next(iter(hits))].append(w)
+        potential=potential_fn(current) if potential_fn is not None and buckets else None
+        ranked_sweeps.append(potential is not None)
+        def candidate_key(w):
+            a,b=potential.get(w,(0,0)) if potential is not None else (0,0)
+            return (-(a+1)*(b+1),-priority.get(w,0),-records[w]["zipf"],w)
         for old in sorted(buckets):
             if old not in current:continue
-            candidates=sorted(buckets[old],key=lambda w:(-priority.get(w,0),-records[w]["zipf"],w))
+            candidates=sorted(buckets[old],key=candidate_key)
             if len(candidates)>max_candidates:truncated+=1
             candidates=[w for w in candidates[:max_candidates] if w not in current and blockers(w)=={old}]
             critical={s for s in membership[old] if occupied[s]==1}
@@ -106,7 +113,7 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
                 and not exhausted and not mass_budget_exhausted):
             for old in sorted(buckets):
                 if old not in current:continue
-                candidates=sorted(buckets[old],key=lambda w:(-priority.get(w,0),-records[w]["zipf"],w))
+                candidates=sorted(buckets[old],key=candidate_key)
                 for x in candidates[:max_candidates]:
                     if checks>=max_checks:
                         exhausted=True
@@ -144,7 +151,9 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
                   "sweepBudgetReached":len(sweep_counts)==max_sweeps and bool(sweep_counts[-1] or sweep_substitutions[-1]),
                   "substitutions":len(substitutions),"substitutionChecks":substitution_checks,
                   "substitutionRefusals":substitution_refusals,"sweepSubstitutions":sweep_substitutions,
-                  "substitutionExamples":substitutions[:16]}
+                  "substitutionExamples":substitutions[:16],
+                  "candidateRanking":"single-insertion-pair-product-v1" if potential_fn is not None else "role-frequency",
+                  "capacityRankedSweeps":ranked_sweeps}
     if not current<=set(final):
         return None,None,{"status":"refused-refill-order","exchanges":len(exchanges),"checks":checks,**mass_receipt}
     verified,unexpected=select(final,records,strict)
