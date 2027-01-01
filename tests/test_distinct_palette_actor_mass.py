@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"/"mnemonic"))
 from distinct_palette_actor_mass import ActorPairMass
+from distinct_palette_pair_mass import PairMass
 from distinct_palette_exchanges import improve_palette
 from distinct_palette_portfolio import select_portfolio
 from build_distinct_palette import select_distinct, near_keys, deletion_keys
@@ -79,5 +80,58 @@ class ActorMassTests(unittest.TestCase):
         self.assertTrue(any(c["projectedGroupPairMass"]==(5,5) and not c["admissible"]
                             and not c["lostBaselineSlots"] for c in receipt["candidates"]))
 
+
+    def test_candidate_potential_matches_exact_pair_and_actor_insertions(self):
+        groups=[{"id":"broad-adjectival-plural","first":["a","a","b","c"],"second":["b","d","e","f"]},
+                {"id":"animate-past-event","first":["b","d","e","g"],"second":["a","c","d","h"]}]
+        evidence={w:{"zipf":z,"syllables":n} for w,z,n in
+                  [("a",2.50,1),("b",4,3),("c",4,2),("d",4,3),
+                   ("e",2.53,1),("f",4,2),("g",4,1),("h",4,3)]}
+        q=ActorPairMass(groups,evidence)
+        words=sorted(evidence)
+        for mask in range(1<<len(words)):
+            kept={w for i,w in enumerate(words) if mask&(1<<i)}
+            baseline=q(kept)
+            scores=q.candidate_potential(kept)
+            self.assertIsNotNone(scores)
+            self.assertEqual(set(scores),set(words)-kept)
+            for w in set(words)-kept:
+                expected=tuple(a-b for a,b in zip(q(kept|{w}),baseline))
+                self.assertEqual(scores[w],expected)
+
+    def test_actor_triple_gain_changes_capped_candidate_order(self):
+        def rec(senses,phone):
+            return {"senses":set(senses),"lemmas":set(),"phones":{(phone,)},"zipf":4}
+        rows={"old":rec({"s1","s2"},"OW"),"low-a":rec({"s1"},"LA"),
+              "low-b":rec({"s2"},"LB"),"rich-a":rec({"s1"},"RA"),
+              "rich-b":rec({"s2"},"RB"),"adjective":rec({"adj"},"ADJ"),
+              "action":rec({"act"},"ACT"),"bell":rec({"bell"},"BEL")}
+        groups=[{"id":"broad-adjectival-plural","first":["adjective"],
+                 "second":["old","rich-a","rich-b"]},
+                {"id":"animate-past-event","first":["old","rich-a","rich-b"],
+                 "second":["action"]}]
+        groups.extend({"id":"low-pair-"+str(i),"first":["low-a","low-b"],"second":["bell"]}
+                      for i in range(4))
+        evidence={w:{"zipf":4,"syllables":1} for w in rows}
+        pair=PairMass(groups,evidence)
+        actor=ActorPairMass(groups,evidence)
+        initial=["adjective","old","action","bell"]
+        priority={"low-a":100,"low-b":90}
+        def run(counter):
+            return improve_palette(rows,rows,False,initial,{},priority,
+                select_distinct,near_keys,deletion_keys,max_candidates=2,
+                max_mass_checks=1,max_sweeps=1,allow_substitutions=False,
+                pair_mass=counter)
+        pair_kept,_,pair_receipt=run(pair)
+        actor_kept,_,actor_receipt=run(actor)
+        self.assertEqual(set(pair_kept),{"adjective","action","bell","low-a","low-b"})
+        self.assertEqual(set(actor_kept),{"adjective","action","bell","rich-a","rich-b"})
+        self.assertEqual(actor(pair_kept)[2:],(0,0))
+        self.assertEqual(actor(actor_kept)[2:],(2,2))
+        self.assertEqual(pair_receipt["candidateRanking"],"single-insertion-pair-product-v1")
+        self.assertEqual(actor_receipt["candidateRanking"],"single-insertion-all-capacities-product-v2")
+        self.assertEqual(actor_receipt["candidateRankingDimensions"],[4])
+        self.assertEqual(actor_receipt["massChecks"],1)
+        self.assertEqual(select_distinct(actor_kept,rows)[1],{})
 
 if __name__=="__main__":unittest.main()
