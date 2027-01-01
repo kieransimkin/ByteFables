@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createErasureIndex,createErasureRecovery,compileHint} from '../experiments/mnemonic/stateful-parity-erasure.mjs';
+import {createErasureIndex,createErasureRecovery,createExtendedErasureRecovery,EXTENDED_ERASURE_LIMIT,compileHint} from '../experiments/mnemonic/stateful-parity-erasure.mjs';
 import {canonicalParity} from '../experiments/mnemonic/stateful-parity-lexical-recovery.mjs';
 import {traceFor} from '../experiments/mnemonic/glimmerfable-bass-ben-stories.mjs';
 import {compileGenome,LARGE_SCHEMA} from '../experiments/mnemonic/functional-genome.mjs';
@@ -100,4 +100,33 @@ test('hint can make an otherwise over-budget erasure uniquely enumerable',()=>{
  assert.deepEqual(r.census(erased,{position:0,hint}),{count:1,exact:true});
  assert.deepEqual(r.recover(erased.join(' '),{position:0,hint}),{status:'repaired-payload',payload,examinedCandidates:1,candidateCount:1});
  assert.equal(r.recover(erased.join(' '),{position:0,hint:{prefix:'zzz'}}).status,'no-valid-payload');
+});
+
+test('extended erasure is explicit, bounded and equivalent to exhaustive canonical decoding',()=>{
+ const tokens=Array.from({length:512},(_,i)=>'w'+String.fromCharCode(97+Math.floor(i/26))+String.fromCharCode(97+i%26));
+ const g=pair(tokens,tokens);
+ const res={sentences:[{id:'pair',graph:g}],stories:[{id:'story',states:[{accept:false,edges:[{grammar:'pair',to:1,maxWords:2}]},{accept:true,edges:[{grammar:'pair',to:1,maxWords:2}]}]}]};
+ const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:res},checkBytes:4,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+ const c=compileGenome(genome),payload='ab'.repeat(32),standard=createErasureRecovery(genome,32);
+ assert.throws(()=>createErasureRecovery(genome,32,{maxCandidates:257}));
+ assert.throws(()=>createExtendedErasureRecovery(genome,32,{maxCandidates:EXTENDED_ERASURE_LIMIT+1}));
+ const words=c.run('encode',[payload]).value.value.replaceAll('.','').toLowerCase().split(' '),erased=words.slice(1),text=erased.join(' ');
+ assert.equal(standard.recover(text,{position:0}).status,'budget');
+ const narrow=createExtendedErasureRecovery(genome,32,{maxCandidates:511});
+ assert.deepEqual(narrow.recover(text,{position:0}),{status:'budget',examinedCandidates:0,candidateLowerBound:512});
+ const valid=new Set(tokens.flatMap(w=>{
+  const decoded=c.run('decode',[canonicalParity([w,...erased],words.length)]).value;
+  return decoded.tag==='some'?[decoded.value]:[];
+ }));
+ assert.ok(valid.has(payload));
+ const extended=createExtendedErasureRecovery(genome,32,{maxCandidates:512});
+ const actual=extended.recover(text,{position:0});
+ assert.equal(actual.candidateCount,512);
+ if(valid.size===1){
+  assert.equal(actual.status,'repaired-payload');assert.equal(actual.payload,payload);assert.equal(actual.examinedCandidates,512);
+ }else{
+  assert.equal(actual.status,'payload-ambiguous');assert.ok(!Object.hasOwn(actual,'payload'));
+ }
+ const hint={prefix:words[0],length:words[0].length};
+ assert.deepEqual(extended.recover(text,{position:0,hint}),standard.recover(text,{position:0,hint}));
 });

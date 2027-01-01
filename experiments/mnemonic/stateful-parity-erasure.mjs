@@ -8,6 +8,7 @@ import {canonicalParity,createParityRecovery} from './stateful-parity-lexical-re
 import {normalizeLexicalText,MAX_REPAIR_CANDIDATES} from './compact23-lexical-recovery.mjs';
 const TOKEN=/^[a-z]{1,64}$/;
 export const CENSUS_LIMIT=100000;
+export const EXTENDED_ERASURE_LIMIT=16384;
 // Explicit remembered facts about the missing token. Never infer hints
 // from a checksum or silently relax a supplied constraint.
 export function compileHint(hint=null){
@@ -90,9 +91,9 @@ export function createErasureIndex(resource,wordCount){
  }
  return Object.freeze({insertions,census,wordCount});
 }
-export function createErasureRecovery(genome,size,{maxCandidates=MAX_REPAIR_CANDIDATES}={}){
+function makeErasureRecovery(genome,size,maxCandidates,ceiling){
  assert.ok([32,33].includes(size));
- assert.ok(Number.isInteger(maxCandidates)&&maxCandidates>=1&&maxCandidates<=MAX_REPAIR_CANDIDATES);
+ assert.ok(Number.isInteger(maxCandidates)&&maxCandidates>=1&&maxCandidates<=ceiling);
  const c=compileGenome(genome),cert=verifyConstruction(genome);
  assert.equal(cert.status,'construction-verified');
  // Reuse the certified adapter's structural and schedule checks.
@@ -117,4 +118,12 @@ export function createErasureRecovery(genome,size,{maxCandidates=MAX_REPAIR_CAND
   return valid.size?{status:'repaired-payload',payload:[...valid][0],examinedCandidates:examined,candidateCount:candidates.size}:{status:'no-valid-payload',examinedCandidates:examined,candidateCount:candidates.size};
  }
  return Object.freeze({wordCount,census:index.census,recover});
+}
+export function createErasureRecovery(genome,size,{maxCandidates=MAX_REPAIR_CANDIDATES}={}){
+ return makeErasureRecovery(genome,size,maxCandidates,MAX_REPAIR_CANDIDATES);
+}
+// Separate explicit local research route. Neither normal decoding nor the
+// standard erasure helper inherits this larger work allowance.
+export function createExtendedErasureRecovery(genome,size,{maxCandidates=EXTENDED_ERASURE_LIMIT}={}){
+ return makeErasureRecovery(genome,size,maxCandidates,EXTENDED_ERASURE_LIMIT);
 }
