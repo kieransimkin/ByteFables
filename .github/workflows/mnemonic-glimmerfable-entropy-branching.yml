@@ -12,6 +12,8 @@ on:
       - 'experiments/mnemonic/distinct_palette_exchanges.py'
       - 'tests/test_distinct_palette_exchanges.py'
       - 'experiments/mnemonic/distinct_palette_pair_mass.py'
+      - 'experiments/mnemonic/distinct_palette_actor_mass.py'
+      - 'tests/test_distinct_palette_actor_mass.py'
       - 'tests/test_distinct_palette_pair_mass.py'
       - 'tests/test_pair_mass_bitsets.py'
       - 'experiments/mnemonic/glimmerfable-distinct-palette-census.mjs'
@@ -64,6 +66,8 @@ on:
       - 'experiments/mnemonic/distinct_palette_exchanges.py'
       - 'tests/test_distinct_palette_exchanges.py'
       - 'experiments/mnemonic/distinct_palette_pair_mass.py'
+      - 'experiments/mnemonic/distinct_palette_actor_mass.py'
+      - 'tests/test_distinct_palette_actor_mass.py'
       - 'tests/test_distinct_palette_pair_mass.py'
       - 'tests/test_pair_mass_bitsets.py'
       - 'experiments/mnemonic/glimmerfable-distinct-palette-census.mjs'
@@ -157,6 +161,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_distinct_palette.py
       - run: python -m unittest discover -s tests -p test_distinct_palette_exchanges.py
       - run: python -m unittest discover -s tests -p test_distinct_palette_pair_mass.py
+      - run: python -m unittest discover -s tests -p test_distinct_palette_actor_mass.py
       - run: python -m unittest discover -s tests -p test_pair_mass_bitsets.py
       - run: python -m unittest discover -s tests -p test_alias_pronunciation_evidence.py
       - name: Acquire checksum-pinned WordNet

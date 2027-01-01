@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from functools import lru_cache
 from distinct_palette_portfolio import select_portfolio
-from distinct_palette_pair_mass import PairMass
+from distinct_palette_actor_mass import ActorPairMass
 from alias_pronunciation_evidence import supplement_alias_phones, alias_outcomes, pinned_cmu, alias_priority
 from nltk.corpus import wordnet as wn
 from build_compact_clauses import WORD, MODALS, EXCLUDED, CLASSES
@@ -180,7 +180,7 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
     def select_with_alias_priority(words, records, strict=False, priority=None):
         ranked=alias_priority(words,priority,protected)
         return select_distinct(words,records,strict,ranked)
-    pair_mass=PairMass(manifest['groups']+new,evidence['words']) if strategy=='conflict-portfolio' else None
+    pair_mass=ActorPairMass(manifest['groups']+new,evidence['words']) if strategy=='conflict-portfolio' else None
     for strict in (False,True):
         portfolio=None
         if strategy=='conflict-portfolio':

@@ -1,5 +1,6 @@
 """Bounded deterministic selection-order portfolio; conflict rules are unchanged."""
 from collections import Counter
+from math import prod
 from distinct_palette_exchanges import improve_palette
 
 def conflict_pressure(words, records, strict, near_keys, deletion_keys):
@@ -43,6 +44,10 @@ def select_portfolio(words, records, strict, priority, slots, select, near_keys,
         return {k for k,v in slots.items() if v.intersection(kept)}
     required=occupied(set(baseline))
     baseline_mass=pair_mass(baseline) if pair_mass is not None else None
+    def pair_part(masses):
+        return masses[:2] if masses is not None else None
+    def actor_part(masses):
+        return masses[2:] if masses is not None and len(masses)>2 else None
     def metrics(kept):
         s=set(kept)
         return len(kept),sum(priority.get(w,0) for w in kept),len(occupied(s))
@@ -64,8 +69,8 @@ def select_portfolio(words, records, strict, priority, slots, select, near_keys,
         lost=sorted(required-present)
         masses=pair_mass(kept) if pair_mass is not None else None
         admissible=not lost and len(kept)>=len(baseline) and (masses is None or all(x>=y for x,y in zip(masses,baseline_mass)))
-        score=metrics(kept) if masses is None else ((masses[0]+1)*(masses[1]+1),*metrics(kept))
-        receipts.append({"ordering":name,"kept":len(kept),"occupiedSlots":len(present),"lostBaselineSlots":lost,"roleWeight":metrics(kept)[1],"projectedGroupPairMass":masses,"admissible":admissible})
+        score=metrics(kept) if masses is None else (prod(m+1 for m in masses),*metrics(kept))
+        receipts.append({"ordering":name,"kept":len(kept),"occupiedSlots":len(present),"lostBaselineSlots":lost,"roleWeight":metrics(kept)[1],"projectedGroupPairMass":pair_part(masses),"projectedActorTripleMass":actor_part(masses),"admissible":admissible})
         if admissible and (best_score is None or score>best_score):
             best=(name,kept,removed)
             best_score=score
@@ -75,12 +80,13 @@ def select_portfolio(words, records, strict, priority, slots, select, near_keys,
     if improved is not None:
         after_mass=pair_mass(improved) if pair_mass is not None else None
         accepted=after_mass is None or all(x>=y for x,y in zip(after_mass,before_mass))
-        exchange.update({"accepted":accepted,"beforeGroupPairMass":before_mass,"afterGroupPairMass":after_mass})
+        exchange.update({"accepted":accepted,"beforeGroupPairMass":pair_part(before_mass),"afterGroupPairMass":pair_part(after_mass),"beforeActorTripleMass":actor_part(before_mass),"afterActorTripleMass":actor_part(after_mass)})
         if accepted:
             kept,removed=improved,updated
         else:
-            exchange["status"]="refused-pair-mass-regression"
+            exchange["status"]="refused-capacity-regression"
     verified,unexpected=select(kept,records,strict)
     assert verified==kept and not unexpected
     assert len(kept)>=len(baseline) and required<=occupied(set(kept))
-    return kept,removed,{"selectedOrdering":name,"baselineWords":len(baseline),"requiredSlots":sorted(required),"candidates":receipts,"pressureMax":max(pressure.values(),default=0),"exchange":exchange,"pairMassPolicy":"group-union-frequency-syllable-v1" if pair_mass is not None else None,"baselineGroupPairMass":baseline_mass,"selectedGroupPairMass":pair_mass(kept) if pair_mass is not None else None}
+    final_mass=pair_mass(kept) if pair_mass is not None else None
+    return kept,removed,{"selectedOrdering":name,"baselineWords":len(baseline),"requiredSlots":sorted(required),"candidates":receipts,"pressureMax":max(pressure.values(),default=0),"exchange":exchange,"pairMassPolicy":"group-union-frequency-syllable-v1" if pair_mass is not None else None,"baselineGroupPairMass":pair_part(baseline_mass),"selectedGroupPairMass":pair_part(final_mass),"actorTripleMassPolicy":"described-plural-actor-join-pre-grounding-v1" if actor_part(baseline_mass) is not None else None,"baselineActorTripleMass":actor_part(baseline_mass),"selectedActorTripleMass":actor_part(final_mass)}
