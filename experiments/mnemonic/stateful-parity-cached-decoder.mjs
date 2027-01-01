@@ -105,5 +105,5 @@ export function createCachedExtendedErasureRecovery(genome,size,{maxCandidates=E
   }
   return done(valid.size?{status:'repaired-payload',payload:[...valid][0],examinedCandidates:examined,candidateCount:candidates.size}:{status:'no-valid-payload',examinedCandidates:examined,candidateCount:candidates.size});
  }
- return Object.freeze({wordCount,recover});
+ return Object.freeze({wordCount,recover,session:decoder.session,insertions:index.insertions});
 }
