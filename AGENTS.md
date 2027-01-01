@@ -26,6 +26,10 @@ Use only synthetic public fixtures; do not collect real secrets or commit partic
 
 - Prefer publication-quality quantitative charts for measured research outcomes. Use pie or donut charts for nonnegative, mutually exclusive components of a meaningful whole, including explicit zero categories; use signed bars, paired plots or labelled matrices for independent metrics, negative deltas and cross-width comparisons. Do not present independent proxy percentages as slices of a pie. Label units, denominators, source run/ledger, comparators, limitations and uncertainty when available. Preserve all relevant arms and unfavorable results rather than selecting visually convenient subsets. Generate measured figures deterministically from committed ledgers whenever practical and provide a reproducibility check.
 
+## GlimmerFable creative universe
+
+- Use Bass Ben & Friends as the preferred universe for new GlimmerFable narrative themes, cast and imagery. Preserve existing administrative, engineering and laboratory constructions as immutable experimental controls; do not extend those generic themes as the default creative direction. Start with Bass Ben, Carlos the bat and Go-faster snail. Distinguish established user-provided character details from newly authored experimental scenes and vocabulary. Do not present invented lore as established canon. Keep new source packs versioned and source-provenanced; separately qualify recovery, word counts and narrative evidence. Do not modify frozen codec IDs or claim that themed stories are human-validated memorability improvements.
+
 ## Model naming (mandatory)
 
 - Every internally developed ByteFables model or codec family must have a meaningful name ending in the exact suffix `Fable`. Choose a concise prefix that fits the established Synsphere phraseology and identifies the model's primary purpose, capability or optimisation goal. Prefer a distinctive, purpose-led compound over arbitrary names, generic numbering or unrelated codenames.
