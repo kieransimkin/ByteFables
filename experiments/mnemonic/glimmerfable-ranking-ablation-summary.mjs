@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -17,7 +17,8 @@ function timeUsage(path){
  };
 }
 function arm(dir,control){
- const report=json(join(dir,'report.json'));
+ const dataDir=existsSync(join(dir,'report.json'))?dir:join(dir,'census-results');
+ const report=json(join(dataDir,'report.json'));
  const expectedVariant=control==='pair-only'?'actor-adaptive-pair-only-portfolio':'actor-adaptive-portfolio';
  assert.equal(report.variant,expectedVariant);
  assert.equal(report.strategy,'conflict-portfolio');
@@ -46,8 +47,8 @@ function arm(dir,control){
  }));
  return {
   report,portfolio,exchange,results,
-  paletteBuildResources:timeUsage(join(dir,'palette-resource-usage.txt')),
-  qualificationResources:timeUsage(join(dir,'resource-usage.txt'))
+  paletteBuildResources:timeUsage(join(dataDir,'palette-resource-usage.txt')),
+  qualificationResources:timeUsage(join(dataDir,'resource-usage.txt'))
  };
 }
 function resultMap(a){
