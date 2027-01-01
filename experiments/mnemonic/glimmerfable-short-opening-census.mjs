@@ -34,11 +34,15 @@ export function planOpenings({used,cuePool,captionRows,requirements:req,scores})
  const candidates=[...captionRows].filter(([w,ws])=>!reserved.has(w)&&ws.length);
  candidates.sort((a,b)=>b[1].length-a[1].length||(a[0]<b[0]?-1:a[0]>b[0]?1:0));
  const maxCaptions=candidates.reduce((n,[,ws])=>n+BigInt(ws.length),0n);
- let count=0n;const captions=[];
+ let count=0n;const captions=[],checked=new Set();
  for(const [word,ws] of candidates){
   if(count>=req.captions)break;
-  assert.equal(new Set(ws).size,ws.length);assert.ok(!reserved.has(word));reserved.add(word);
-  captions.push({word,suffix:ws});count+=BigInt(ws.length);
+  if(!checked.has(ws)){assert.equal(new Set(ws).size,ws.length);checked.add(ws);}
+  assert.ok(!reserved.has(word));reserved.add(word);
+  // Store only the chosen roots and counts. Reconstruct suffixes from
+  // the pinned manifest and projection rather than duplicating millions
+  // of tokens in the report, especially for infeasible stronger tags.
+  captions.push({word,suffixCount:ws.length});count+=BigInt(ws.length);
  }
  return {cues,captions,cueCapacity:String(cues.length),captionCapacity:String(count),maxCues:String(maxCues),maxCaptions:String(maxCaptions),lostCaptionCapacity:String(cues.reduce((n,w)=>n+cost(w),0n)),feasible:BigInt(cues.length)>=req.cues&&count>=req.captions};
 }
