@@ -602,6 +602,14 @@ All numeric results are linked to the public research implementation and CI arti
 
 [119] Katz, S. M. (1987). Estimation of probabilities from sparse data for the language model component of a speech recognizer. IEEE Transactions on Acoustics, Speech, and Signal Processing, 35(3), 400–401. https://doi.org/10.1109/TASSP.1987.1165125
 
+[120] Goldberg, Y., & Orwant, J. (2013). A Dataset of Syntactic-Ngrams over Time from a Very Large Corpus of English Books. *SEM, 241–247. https://aclanthology.org/S13-1035/
+
+[121] Sidorov, G., Gupta, A., Tozer, M., Catala, D., Catena, A., & Fuentes, S. (2013). Rule-based System for Automatic Grammar Correction Using Syntactic N-grams for English Language Learning (L2). CoNLL Shared Task, 96–101. https://aclanthology.org/W13-3613/
+
+[122] Explosion. (2024). spaCy English pipeline en_core_web_sm, version 3.8.0. MIT model package. https://github.com/explosion/spacy-models/releases/tag/en_core_web_sm-3.8.0 (accessed 1 January 2027).
+
+[123] Explosion. (2025). spaCy, version 3.8.7. Python package. https://pypi.org/project/spacy/3.8.7/ (accessed 1 January 2027).
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1655,6 +1663,12 @@ The [fixed soft interpolation experiment](syntaxfable-soft-interpolation-2027-01
 The [fixed structural experiment](syntaxfable-structural-features-2027-01-01.md) extends the existing class sequence with contiguous triples and ordered distance-two pairs, retaining the count estimator, vocabulary threshold and fold protocol. Class n-grams have established sparsity/precision trade-offs [118]; these deterministic classes are not learned clusters, POS tags or dependency parses. Independent execution reproduces all 68 control records. Source-macro AUROC is .539436 for class plus trigrams, .547354 for class plus skip pairs, .546877 for class plus both, and .562875 for combined count plus both. The matched combined control is .555916; the extended combined arm improves ten of 17 groups and worsens seven (macro delta +.006959, pair-weighted delta +.000562). The [independent ledger](syntaxfable-structural-features-independent-summary-v1.json) preserves all eight arms and coverage counts. Richer features are a useful exploratory direction, not a demonstrated causal mechanism or independent improvement: score normalization and feature space both change, and these source folds are repeatedly reused. Native execution, regression tests and rendering pending. No promotion, codec or scorer change, development read or human-memory claim.
 
 ![Figure R128. Measured source-macro and pair-weighted AUROC across the eight structural and control arms.](figures/syntaxfable-structural-features.svg)
+
+### Frozen POS and dependency features (Figure R129; planned evaluation)
+
+The [fixed parser experiment](syntaxfable-parser-features-2027-01-01.md) compares predicted fine-grained POS bigrams/trigrams, directed labeled dependency edges and roots, their union, and their union added to combined-structure. Dependency fragments and syntactic n-grams are established representations [120,121]; we use the pinned externally pretrained spaCy pipeline [122,123], not gold syntax. The official model wheel hash is checked before installation, the resolved environment recorded, and parser-only feature sequences hashed. Existing eight structural control arms must reproduce before extending them; all eight prior #258–259 workflow checks passed. Parsing sees text only; training-only vocabularies and source exclusions remain unchanged. Pretraining overlap is unknown, parser tokenization differs, and parser predictions can be unreliable on unacceptable text. No measured parser result, model selection, deployment, development read, human-memory inference or codec change. Native evaluation, tests and rendering pending.
+
+![Figure R129. Illustrative distinction between linear POS features and directed dependency features, not an actual parser prediction.](figures/syntaxfable-parser-features.svg)
 
 **Hosted execution reconciliation (30 December 2026).** Original Node workflow 52849502139 succeeded; downloaded artifact 18281753572 and independently verified its ZIP SHA-256 974fe0f66a50810b3166211f2f455f418061d0a9e04e170486e57e053a54cedc. All pooled AUROCs agree exactly except the standalone class-direction out-of-domain arm: 0.4900345260514752 hosted versus 0.4900432447513427 adapter, a single concordant-to-tied count change among 57,348 pairs, isolated to swb04 in the source summaries. Near-tie sensitivity is consistent with numerical rounding, but exact causation and pair identity are unproven. All 300 pooled/source/arm/scope exact AUC count records reconcile independently with the hosted row scores. The [reconciliation record](glimmerfable-external-acceptability-hosted-reconciliation-2026-12-30.md) preserves both historical outputs, adds an explicit narrow hosted expectation and reports near-tie sensitivity separately. Updated regression and hosted consistency checks remain pending. The near-chance transfer finding and Figure R117's rounded values are unchanged.
 
