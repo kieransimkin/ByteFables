@@ -46,9 +46,9 @@ export function resolvePayloads(words,rows,decode,{maxParses=MAX_PARSES}={}){
  if(valid.size===1)return {status:'unique-payload',...counts,payload:valid.values().next().value};
  return {status:valid.size?'payload-ambiguous':'no-valid-payload',...counts};
 }
-export function createPayloadUniqueWordLayout(genome,{maxParses=MAX_PARSES}={}){
+export function createPayloadUniqueWordLayout(genome,{maxParses=MAX_PARSES,checksumBits=32}={}){
  const cert=verifyConstruction(genome);
- if(cert.status!=='construction-verified'||cert.checksumBits!==32||cert.scheme!=='mixed-width-distinct-permutation+spread'||genome.resources.sentences.length!==1||cert.shortWords!==2||cert.longWords!==3)throw Error('Certified two/three-word mixed construction required');
+ if(cert.status!=='construction-verified'||![8,16,24,32].includes(checksumBits)||cert.checksumBits!==checksumBits||cert.scheme!=='mixed-width-distinct-permutation+spread'||genome.resources.sentences.length!==1||cert.shortWords!==2||cert.longWords!==3)throw Error('Certified two/three-word mixed construction required');
  if(!Number.isSafeInteger(maxParses)||maxParses<1||maxParses>MAX_PARSES)throw Error('Invalid parse budget');
  const s=genome.resources.sentences[0],rows=compileCountedGrammar(s.id,s.graph).rows.filter(r=>r.words===2||r.words===3);
  const allowed=new Set(cert.sizes.map(s=>s.maxWords)),c=compileGenome(genome);

@@ -50,7 +50,7 @@ export function makeFixedSeed({mode='absurd',filter='conditional',maxWords=9,che
 }
 export function makeExactLengthProgram({wordSchedule,checkBytes=4,multiplier=1,placement='suffix',spread=false,capacities=null}={}){
  validateSchedule(wordSchedule);
- if(![1,2,4,8].includes(checkBytes)||![1,5,17,65537].includes(multiplier)||!['prefix','suffix'].includes(placement)||typeof spread!=='boolean')throw Error('Invalid fixed genes');
+ if(![1,2,3,4,8].includes(checkBytes)||![1,5,17,65537].includes(multiplier)||!['prefix','suffix'].includes(placement)||typeof spread!=='boolean')throw Error('Invalid fixed genes');
  const targets=SIZES.map(size=>1n<<BigInt(8*(size+checkBytes)));
  const rows=SIZES.map((size,i)=>({size,words:wordSchedule[i],target:targets[i],inv:inverseOdd(BigInt(multiplier),targets[i])}));
  const wordsFor=fn('wordsFor',[['size','nat']],'nat',table('size',rows.map(r=>[r.size,n(r.words)]),n(0)));
@@ -266,7 +266,7 @@ export function makeDistinctProgram({blockWords,digitSchedule,placement='suffix'
 function mixedWidths(shortWords,longWords){
  if(!Number.isSafeInteger(shortWords)||!Number.isSafeInteger(longWords)||shortWords<2||longWords<=shortWords||longWords>6)throw Error('Invalid mixed scene widths');
 }
-export function makeMixedDistinctSeed({source,shortWords=4,longWords=5,multiplier=1,placement='prefix'}={}){
+export function makeMixedDistinctSeed({source,shortWords=4,longWords=5,multiplier=1,placement='prefix',checkBytes=4}={}){
  mixedWidths(shortWords,longWords);
  if(!source)throw Error('Mixed construction requires explicit frozen resources');
  const base=sourceBase(makeSeed(),source);
@@ -275,16 +275,17 @@ export function makeMixedDistinctSeed({source,shortWords=4,longWords=5,multiplie
  const probe=compileGenome(base),A=probe.exactBounds('story',BigInt(shortWords)).capacity,B=probe.exactBounds('story',BigInt(longWords)).capacity;
  const schedule=[];let words=0;
  for(const size of SIZES){
-  const T=1n<<BigInt(8*(size+4));
+  const T=1n<<BigInt(8*(size+checkBytes));
   do{if(++words>1024)throw Error('No mixed distinct word schedule');}
   while(weightedDistinctCapacity(A,B,shortWords,longWords,words)<T);
   schedule.push(words);
  }
- return {...base,program:makeMixedDistinctProgram({wordSchedule:schedule,shortWords,longWords,multiplier,placement})};
+ return {...base,program:makeMixedDistinctProgram({wordSchedule:schedule,shortWords,longWords,multiplier,placement,checkBytes})};
 }
-export function makeMixedDistinctProgram({wordSchedule,shortWords=4,longWords=5,multiplier=1,placement='prefix'}={}){
+export function makeMixedDistinctProgram({wordSchedule,shortWords=4,longWords=5,multiplier=1,placement='prefix',checkBytes=4}={}){
  validateSchedule(wordSchedule);mixedWidths(shortWords,longWords);
- const program=makeExactLengthProgram({wordSchedule,checkBytes:4,multiplier,placement,spread:true});
+ if(![1,2,3,4].includes(checkBytes))throw Error('Invalid mixed checksum width');
+ const program=makeExactLengthProgram({wordSchedule,checkBytes,multiplier,placement,spread:true});
  // Replace only the three exact-story rank primitives with the typed
  // wrappers below. Their signatures after the story ID are identical.
  const replacements={storyExactCapacity:'mixCapacity',storyExactRank:'mixRank',storyExactUnrank:'mixUnrank'};

@@ -19,9 +19,9 @@ export function uniqueSegmentation(words,rows){
  }
  return {status:'unique',canonical:clauses.join(' ')};
 }
-export function createMixedWordLayout(genome){
+export function createMixedWordLayout(genome,{checksumBits=32}={}){
  const cert=verifyConstruction(genome);
- if(cert.status!=='construction-verified'||cert.checksumBits!==32||cert.scheme!=='mixed-width-distinct-permutation+spread'||genome.resources.sentences.length!==1)throw Error('Certified single-grammar mixed construction required');
+ if(cert.status!=='construction-verified'||![8,16,24,32].includes(checksumBits)||cert.checksumBits!==checksumBits||cert.scheme!=='mixed-width-distinct-permutation+spread'||genome.resources.sentences.length!==1)throw Error('Certified single-grammar mixed construction required');
  const s=genome.resources.sentences[0],rows=compileCountedGrammar(s.id,s.graph).rows.filter(r=>r.words===cert.shortWords||r.words===cert.longWords);
  const allowed=new Set(cert.sizes.map(s=>s.maxWords)),c=compileGenome(genome);
  function inspect(text){
