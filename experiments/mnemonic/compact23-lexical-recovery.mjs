@@ -41,10 +41,11 @@ export function loadHomophoneIndex(manifest,vocabulary){
 }
 // All candidates are enumerated before accepting any repair. Exactly one
 // edit operation; no semantic substitutions or combinations of edits.
-export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes,homophoneManifest=null,grammarRepair=null,maxCandidates=MAX_REPAIR_CANDIDATES,maxTotalParses=MAX_REPAIR_PARSES}){
+export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes,homophoneManifest=null,grammarRepair=null,candidateAccepts=null,maxCandidates=MAX_REPAIR_CANDIDATES,maxTotalParses=MAX_REPAIR_PARSES}){
  assert.ok(vocabulary&&typeof vocabulary[Symbol.iterator]==='function');
  assert.equal(typeof inspect,'function');
- assert.ok(Number.isInteger(wordCount)&&wordCount>=2&&wordCount<=24);
+ assert.ok(candidateAccepts===null||typeof candidateAccepts==='function');
+ assert.ok(Number.isInteger(wordCount)&&wordCount>=2&&wordCount<=64);
  assert.ok(Number.isInteger(payloadBytes)&&payloadBytes>=1&&payloadBytes<=33);
  assert.ok(Number.isInteger(maxCandidates)&&maxCandidates>=1&&maxCandidates<=MAX_REPAIR_CANDIDATES);
  assert.ok(Number.isInteger(maxTotalParses)&&maxTotalParses>=1&&maxTotalParses<=MAX_REPAIR_PARSES);
@@ -94,6 +95,7 @@ export function createLexicalRecovery({vocabulary,inspect,wordCount,payloadBytes
    // Proven impossible grammatical sequences cannot contain a valid payload.
    // Only v4 changes the candidate accounting; older profiles stay identical.
    if(grammarAware&&!grammarRepair.accepts(ws))return;
+   if(candidateAccepts&&!candidateAccepts(ws))return;
    if(candidates.size>=maxCandidates){overflow=true;return;}
    candidates.set(seq,new Set([kind]));
   }
