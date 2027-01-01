@@ -20,6 +20,14 @@ FIELDS={'morphology','syntax','syntax-semantics','semantics'}
 TOL=1e-12
 
 
+def canonical_field(value):
+    # The README uses a hyphen; the pinned JSONL uses an underscore.
+    b.need(isinstance(value,str),'Field type')
+    result='syntax-semantics' if value=='syntax_semantics' else value
+    b.need(result in FIELDS,f'Unknown BLiMP field: {value!r}')
+    return result
+
+
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
@@ -32,9 +40,10 @@ def load_paradigm(path, expected=1000):
     terms=set()
     fields=set()
     for r in records:
-        b.need(r['UID']==path.stem,'Paradigm UID')
-        b.need(r['field'] in FIELDS and isinstance(r['linguistics_term'],str)
-               and bool(r['linguistics_term']),'Paradigm metadata')
+        b.need(r['UID']==path.stem,f'{path.stem}: Paradigm UID')
+        canonical_field(r['field'])
+        b.need(isinstance(r['linguistics_term'],str) and bool(r['linguistics_term']),
+               f'{path.stem}: Paradigm metadata')
         for key in ('sentence_good','sentence_bad'):
             b.need(isinstance(r[key],str) and bool(r[key].strip()),'Sentence')
         b.need(r['sentence_good']!=r['sentence_bad'],'Identical raw pair')
@@ -57,6 +66,23 @@ def check_checkout(root):
     paths=sorted((root/'data').glob('*.jsonl'))
     b.need(len(paths)==67,'Expected 67 paradigms')
     return paths
+
+
+def preflight(paths):
+    """Check the complete challenge schema before computing any challenge scores."""
+    manifest=[]
+    for path in paths:
+        try:
+            records,sha=load_paradigm(path)
+        except (ValueError,KeyError,TypeError) as exc:
+            raise ValueError(f'{path.name}: {exc}') from exc
+        manifest.append(dict(uid=path.stem,sourceField=records[0]['field'],
+            field=canonical_field(records[0]['field']),category=records[0]['linguistics_term'],
+            dataSha256=sha,pairs=len(records)))
+    b.need(len(manifest)==67 and sum(p['pairs'] for p in manifest)==67000,'Challenge coverage')
+    b.need(len({p['category'] for p in manifest})==12 and {p['field'] for p in manifest}==FIELDS,
+           'Challenge metadata coverage')
+    return manifest
 
 
 def feature_digests(cache):
@@ -123,9 +149,11 @@ def aggregate(paradigms,subset):
 
 
 def evaluate(paths,models,nlp,train_texts):
+    manifest=preflight(paths)
     paradigms=[]
-    for path in paths:
+    for path,meta in zip(paths,manifest,strict=True):
         records,sha=load_paradigm(path)
+        b.need(sha==meta['dataSha256'],'Challenge file changed after preflight')
         # Parser receives text only. Dummy labels are never used in fitting.
         texts=[('external',0,r[key]) for r in records for key in ('sentence_good','sentence_bad')]
         cache=g.ab.extend_cache(texts,g.cache_features(texts,nlp))
@@ -139,8 +167,7 @@ def evaluate(paths,models,nlp,train_texts):
                 goodScores=scores(good,cache[2*i],models),
                 badScores=scores(bad,cache[2*i+1],models)))
         distinct=[r for r in rows if not r['trainOverlap']]
-        paradigms.append(dict(uid=path.stem,field=records[0]['field'],
-            category=records[0]['linguistics_term'],dataSha256=sha,pairs=len(rows),
+        paradigms.append(dict(**meta,
             excludedTrainOverlap=len(rows)-len(distinct),
             normalizedIdentical=sum(r['normalizedIdentical'] for r in rows),
             all=pair_counts(rows),withoutTrainOverlap=pair_counts(distinct),rows=rows))
@@ -150,7 +177,7 @@ def evaluate(paths,models,nlp,train_texts):
     group=lambda key:{k:{s:aggregate([p for p in paradigms if p[key]==k],s)
                          for s in ('all','withoutTrainOverlap')}
                       for k in sorted({p[key] for p in paradigms})}
-    return dict(paradigms=paradigms,summary={s:aggregate(paradigms,s) for s in ('all','withoutTrainOverlap')},
+    return dict(paradigms=paradigms,preflightManifest=manifest,summary={s:aggregate(paradigms,s) for s in ('all','withoutTrainOverlap')},
                 byCategory=group('category'),byField=group('field'))
 
 
