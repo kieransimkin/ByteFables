@@ -146,24 +146,29 @@ def main():
     for name in ('panel','key','approval','output'):
         create.add_argument(name,type=Path)
     check=sub.add_parser('validate')
-    for name in ('response','original','manifest','output'):
+    for name in ('panel','key','approval','response','original','manifest','output'):
         check.add_argument(name,type=Path)
     a=p.parse_args()
-    if a.command=='prepare':
+    if a.command in ('prepare','validate'):
         raw=a.panel.read_bytes()
+        hosted=json.loads((DOC/'syntaxfable-codec-panel-hosted-v1.json').read_bytes())
+        need(sha(raw)==hosted['panelSha256'],'Exact audited public panel required')
         panel=json.loads(raw)
         ledger=json.loads((DOC/'fixed-fitness-panel-results-v1.json').read_bytes())
         catalogue=json.loads((DOC/'model-catalogue-v1.json').read_bytes())
         rubric=json.loads((DOC/'syntaxfable-codec-review-rubric-v1.json').read_bytes())
         groups=select(panel,ledger,catalogue)
         packet,manifest=make_packet(groups,a.key.read_bytes(),sha(raw),rubric,json.loads(a.approval.read_bytes()))
-        a.output.mkdir(mode=0o700,parents=False,exist_ok=False)
-        private_write(a.output/'reviewer-packet.json',packet)
-        private_write(a.output/'private-manifest.json',manifest)
-    else:
-        joined=read_packet(*(json.loads(v.read_bytes()) for v in (a.response,a.original,a.manifest)))
-        private_write(a.output,dict(schema='BFL-codec-review-private-joined/1',items=joined,
-                    limitations='Unverified reviewer declaration; no identity, approval or consent proof. No analysis or submission.'))
+        if a.command=='prepare':
+            a.output.mkdir(mode=0o700,parents=False,exist_ok=False)
+            private_write(a.output/'reviewer-packet.json',packet)
+            private_write(a.output/'private-manifest.json',manifest)
+        else:
+            need(json.loads(a.original.read_bytes())==packet,'Original packet differs from rederived presentation')
+            need(json.loads(a.manifest.read_bytes())==manifest,'Private manifest differs from rederived slot mapping')
+            joined=read_packet(json.loads(a.response.read_bytes()),packet,manifest)
+            private_write(a.output,dict(schema='BFL-codec-review-private-joined/1',items=joined,
+                        limitations='Unverified reviewer declaration; no identity, approval or consent proof. No analysis or submission.'))
 
 
 if __name__=='__main__':
