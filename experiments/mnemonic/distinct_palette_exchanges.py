@@ -5,7 +5,7 @@ from math import prod
 
 def improve_palette(words, records, strict, kept, slots, priority, select, near_keys, deletion_keys,
                     max_candidates=24, max_checks=200000, pair_mass=None, max_mass_checks=128, max_sweeps=3,
-                    allow_substitutions=True, rank_capacity=True):
+                    allow_substitutions=True, rank_capacity=True, ranking_mass=None):
     assert 2 <= max_candidates <= 64 and 1 <= max_checks <= 1000000
     assert 1 <= max_mass_checks <= 1024
     assert 1 <= max_sweeps <= 8
@@ -63,7 +63,8 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
     sweep_substitutions=[]
     ranked_sweeps=[]
     ranking_dimensions=[]
-    potential_fn=getattr(pair_mass,"candidate_potential",None) if rank_capacity else None
+    ranking_counter=ranking_mass if ranking_mass is not None else pair_mass
+    potential_fn=getattr(ranking_counter,"candidate_potential",None) if rank_capacity else None
     for _ in range(max_sweeps):
         if checks>=max_checks or (pair_mass is not None and mass_checks>=max_mass_checks):
             exhausted=checks>=max_checks
@@ -150,6 +151,7 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
     final,rejected=select(words,records,strict,priority2)
     mass_receipt={"massChecks":mass_checks,"massRefusals":mass_refusals,
                   "massCheckBudget":max_mass_checks if pair_mass is not None else None,
+                  "candidateCap":max_candidates,
                   "massCheckBudgetExhausted":mass_budget_exhausted,
                   "sweepBudget":max_sweeps,"sweepExchanges":sweep_counts,
                   "sweepBudgetReached":len(sweep_counts)==max_sweeps and bool(sweep_counts[-1] or sweep_substitutions[-1]),
@@ -160,6 +162,10 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
                                       else "single-insertion-pair-product-v1" if any(n==2 for n in ranking_dimensions)
                                       else "role-frequency"),
                   "candidateRankingDimensions":ranking_dimensions,
+                  "candidateRankingScope":("all-capacities" if any(n>2 for n in ranking_dimensions)
+                                           else "pair-only" if any(n==2 for n in ranking_dimensions)
+                                           else "role-frequency"),
+                  "liveCapacityDimensions":len(current_mass) if current_mass is not None else 0,
                   "capacityRankedSweeps":ranked_sweeps}
     if not current<=set(final):
         return None,None,{"status":"refused-refill-order","exchanges":len(exchanges),"checks":checks,**mass_receipt}
@@ -168,5 +174,5 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
     assert len(final)>=len(kept)+len(exchanges)
     assert required<={s for w in final for s in membership[w]}
     return final,rejected,{"status":"complete","initialWords":len(kept),"finalWords":len(final),
-        "exchanges":len(exchanges),"refilled":len(final)-len(current),"checks":checks,
+        "exchanges":len(exchanges),"refilled":len(final)-len(current),"checks":checks,"checkBudget":max_checks,
         "truncatedBuckets":truncated,"checkBudgetExhausted":exhausted,"examples":exchanges[:16],**mass_receipt}

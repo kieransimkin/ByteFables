@@ -6,6 +6,7 @@ from pathlib import Path
 from functools import lru_cache
 from distinct_palette_portfolio import select_portfolio
 from distinct_palette_actor_mass import ActorPairMass
+from distinct_palette_pair_mass import PairMass
 from alias_pronunciation_evidence import supplement_alias_phones, alias_outcomes, pinned_cmu, alias_priority
 from nltk.corpus import wordnet as wn
 from build_compact_clauses import WORD, MODALS, EXCLUDED, CLASSES
@@ -104,7 +105,7 @@ def opening_slot_sets(resources):
                 todo.append((edge["to"],depth+1))
     return result
 
-def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency", all_senses=False, scene_markers=False, alias_dictionary=None, alias_tokens=(), alias_receipt=None, owner_pronunciations=None):
+def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency", all_senses=False, scene_markers=False, alias_dictionary=None, alias_tokens=(), alias_receipt=None, owner_pronunciations=None, pair_only_ranking_control=False):
     assert strategy in ("frequency","structure-aware","conflict-portfolio")
     excluded=MODALS|EXCLUDED|set(roles["extraExclude"])|set(scene["exclude"])
     @lru_cache(maxsize=None)
@@ -181,6 +182,7 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
         ranked=alias_priority(words,priority,protected)
         return select_distinct(words,records,strict,ranked)
     pair_mass=ActorPairMass(manifest['groups']+new,evidence['words']) if strategy=='conflict-portfolio' else None
+    ranking_mass=PairMass(manifest['groups']+new,evidence['words']) if strategy=='conflict-portfolio' and pair_only_ranking_control else None
     for strict in (False,True):
         portfolio=None
         if strategy=='conflict-portfolio':
@@ -188,7 +190,7 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
             slots.update({'opening:'+k:set(v) for k,v in (opening_slots or {}).items()})
             slots['connectives']={'then','before','while'}
             slots.update({'protected-alias:'+w:{w} for w in protected})
-            selected,rejected,portfolio=select_portfolio(words,records,strict,priority,slots,select_with_alias_priority,near_keys,deletion_keys,pair_mass=pair_mass)
+            selected,rejected,portfolio=select_portfolio(words,records,strict,priority,slots,select_with_alias_priority,near_keys,deletion_keys,pair_mass=pair_mass,ranking_mass=ranking_mass)
         else:
             selected,rejected=select_with_alias_priority(words,records,strict,priority)
         # Recheck every survivor with the unchanged frequency-order hard
@@ -212,7 +214,9 @@ def main():
     all_senses='--all-senses' in args
     scene_markers='--scene-markers' in args
     supplement='--supplement-opening-phones' in args
-    args=[a for a in args if a not in ('--structure-aware','--all-senses','--scene-markers','--conflict-portfolio','--supplement-opening-phones')]
+    pair_only_ranking_control='--pair-only-ranking-control' in args
+    assert not pair_only_ranking_control or strategy=='conflict-portfolio'
+    args=[a for a in args if a not in ('--structure-aware','--all-senses','--scene-markers','--conflict-portfolio','--supplement-opening-phones','--pair-only-ranking-control')]
     evidence_path,manifest_path,frozen_path,roles_path,scene_path,out,*opening_paths=args
     raw=Path(evidence_path).read_bytes();mraw=Path(manifest_path).read_bytes();fraw=Path(frozen_path).read_bytes()
     assert sha(raw)==EVIDENCE_SHA and wn.get_version()=="3.0"
@@ -238,8 +242,8 @@ def main():
         alias_dictionary,alias_receipt=pinned_cmu()
         alias_receipt["aliasPackSha256"]=sha(alias_raw)
         alias_receipt["ownerPronunciationsSha256"]=sha(owner_raw)
-    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words,opening_slots,strategy,all_senses,scene_markers,alias_dictionary,alias_tokens,alias_receipt,owner_pronunciations)
-    result={"schema":"BFL-distinct-palette/1","evidenceSha256":EVIDENCE_SHA,"manifestSha256":sha(mraw),"frozenSha256":sha(fraw),"wordnetVersion":"3.0","inputWords":count,"newGroups":new,"arms":arms,"limitations":"Global tail-vocabulary exclusion is a conservative proxy, not contextual synonym judgment. Primary senses and CMU pronunciation variants miss many confusions; broad frame classes are not reviewed narrative semantics."}
+    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words,opening_slots,strategy,all_senses,scene_markers,alias_dictionary,alias_tokens,alias_receipt,owner_pronunciations,pair_only_ranking_control)
+    result={"schema":"BFL-distinct-palette/1","evidenceSha256":EVIDENCE_SHA,"manifestSha256":sha(mraw),"frozenSha256":sha(fraw),"wordnetVersion":"3.0","rolePolicySha256":sha(Path(roles_path).read_bytes()),"scenePolicySha256":sha(Path(scene_path).read_bytes()),"candidateRankingControl":"pair-only" if pair_only_ranking_control else "four-dimensional" if strategy=="conflict-portfolio" else "not-applicable","candidateRankingGuard":"four-dimensional" if strategy=="conflict-portfolio" else "not-applicable","inputWords":count,"newGroups":new,"arms":arms,"limitations":"Global tail-vocabulary exclusion is a conservative proxy, not contextual synonym judgment. Primary senses and CMU pronunciation variants miss many confusions; broad frame classes are not reviewed narrative semantics."}
     if strategy!='frequency':result['strategy']=strategy
     if all_senses:result['sensePolicy']='all-attested'
     if scene_markers:result['sceneMarkerPolicy']='screened-prepositions-v1'
