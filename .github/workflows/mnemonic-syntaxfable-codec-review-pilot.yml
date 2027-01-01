@@ -6,6 +6,8 @@ on:
       - 'experiments/mnemonic/codec-review.html'
       - 'tests/codec-review-interface.test.mjs'
       - 'docs/research-paper/syntaxfable-codec-review-analysis-v1.json'
+      - 'experiments/mnemonic/analyze-syntaxfable-codec-review.py'
+      - 'tests/test_syntaxfable_codec_review_analysis.py'
       - 'tests/test_syntaxfable_codec_review_pilot.py'
       - 'docs/research-paper/syntaxfable-codec-review-rubric-v1.json'
       - 'docs/research-paper/syntaxfable-codec-panel-hosted-v1.json'
@@ -26,3 +28,4 @@ jobs:
           node-version: '22'
       - run: node --test tests/codec-review-interface.test.mjs
       - run: python -m unittest discover -s tests -p test_syntaxfable_codec_review_pilot.py -v
+      - run: python -m unittest discover -s tests -p test_syntaxfable_codec_review_analysis.py -v
