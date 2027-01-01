@@ -38,14 +38,14 @@ function literalNat(x){
  if(x?.op!=='nat'||typeof x.value!=='string'||! /^(?:0|[1-9][0-9]*)$/.test(x.value)||x.value.length>4)throw Error('Nonliteral construction parameter');
  return Number(x.value);
 }
-function literalSchedule(program,name){
+function literalSchedule(program,name,{big=false}={}){
  let body=program.functions.find(f=>f.name===name)?.body;
  const values=[];
  for(const size of SIZES){
   if(body?.op!=='if'||body.test?.op!=='prim'||body.test.name!=='natEq'||body.test.args?.[0]?.op!=='var'||body.test.args[0].name!=='size'||literalNat(body.test.args[1])!==size)throw Error('Nonliteral schedule');
-  values.push(literalNat(body.then));body=body.else;
+  if(big){const x=body.then;if(x?.op!=='nat'||typeof x.value!=='string'||! /^[1-9][0-9]{0,2465}$/.test(x.value))throw Error('Nonliteral capacity');values.push(x.value);}else values.push(literalNat(body.then));body=body.else;
  }
- if(literalNat(body)!==0)throw Error('Nonliteral schedule default');
+ if(literalNat(body)!==(big?1:0))throw Error('Nonliteral schedule default');
  return values;
 }
 function resourcePattern(program,key){
@@ -72,9 +72,9 @@ function resourcePattern(program,key){
    return null;
   }
   if(has('wordsFor')&&has('unmapRank')){
-   const wordSchedule=literalSchedule(program,'wordsFor');
-   for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix'])for(const spread of [false,true]){
-    if(programKey(makeExactLengthProgram({wordSchedule,checkBytes:4,multiplier,placement,spread}))===key)return {family:'exact-length',checkBytes:4};
+   const wordSchedule=literalSchedule(program,'wordsFor'),capacities=has('capacityFor')?literalSchedule(program,'capacityFor',{big:true}):null;
+   for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix'])for(const spread of capacities===null?[false,true]:[true]){
+    if(programKey(makeExactLengthProgram({wordSchedule,checkBytes:4,multiplier,placement,spread,capacities}))===key)return {family:'exact-length',checkBytes:4,...(capacities?{literalCapacity:true}:{})};
    }
   }
   if(has('blockWords')&&has('digitsFor')){
@@ -173,7 +173,7 @@ export function verifyConstruction(genome){
    const rows=[],used=new Set();
    for(const size of SIZES){
     const words=c.run('wordsFor',[BigInt(size)]).value,limit=target(size),bound=c.exactBounds('story',words);
-    if(used.has(words)||c.run('sizeFor',[words]).value!==BigInt(size)||bound.capacity<limit||!safe(bound,(limit+bound.capacity)**2n))return unproved('Exact-length schedule has insufficient or overlapping capacity');
+    if(used.has(words)||c.run('sizeFor',[words]).value!==BigInt(size)||bound.capacity<limit||(pattern.literalCapacity&&c.run('capacityFor',[BigInt(size)]).value!==bound.capacity)||!safe(bound,(limit+bound.capacity)**2n))return unproved('Exact-length schedule has insufficient or overlapping capacity');
     used.add(words);rows.push({size,maxWords:Number(words),capacity:bound.capacity.toString(),frameCount:limit.toString()});
    }
    return verified(pattern,'exact-length+affine-bijection+optional-spread',{sizes:rows,maxWords:Math.max(...rows.map(r=>r.maxWords))});
