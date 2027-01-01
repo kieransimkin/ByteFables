@@ -119,4 +119,28 @@ class PairMassTests(unittest.TestCase):
         self.assertEqual(q(kept),(2,0))
         self.assertEqual(run()[0],initial)
 
+    def test_substitution_unlocks_later_cardinality_growth(self):
+        def rec(senses,phone):
+            return {"senses":set(senses),"lemmas":set(),"phones":{(phone,)},"zipf":4}
+        rows={"a-old":rec(["a","c"],"AH"),"a-new":rec(["a"],"N"),
+              "z-hub":rec(["d","e"],"Z"),"z-leaf":rec(["c","d"],"L"),
+              "z-branch":rec(["e"],"B"),"bell":rec(["f"],"EH"),
+              "drum":rec(["g"],"D")}
+        q=PairMass([{"first":sorted(set(rows)-{"bell","drum"}),"second":["bell"]},
+                    {"first":["a-new"],"second":["drum"]}],
+                   {w:{"zipf":4,"syllables":1} for w in rows})
+        initial=["a-old","bell","drum","z-hub"]
+        def run(**kwargs):
+            return improve_palette(rows,rows,False,initial,{}, {},
+                select_distinct,near_keys,deletion_keys,pair_mass=q,**kwargs)
+        control,_,_=run(allow_substitutions=False)
+        self.assertEqual(control,initial)
+        kept,_,r=run()
+        self.assertEqual(kept,["a-new","bell","drum","z-branch","z-leaf"])
+        self.assertEqual(r["sweepSubstitutions"],[1,0,0])
+        self.assertEqual(r["sweepExchanges"],[0,1,0])
+        self.assertEqual(q(initial),(2,2))
+        self.assertEqual(q(kept),(4,4))
+        self.assertEqual(select_distinct(kept,rows)[1],{})
+
 if __name__=="__main__":unittest.main()
