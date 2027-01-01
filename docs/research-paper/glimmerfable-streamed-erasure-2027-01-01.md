@@ -2,15 +2,16 @@
 
 ## Parent evidence
 
-Merged [#357](https://github.com/kieransimkin/ByteFables/pull/357), main 569ea5c4379b2075571d40a5a15185c1b3d70f51. At inspection of [PR cached-rank run 53155170537](https://github.com/kieransimkin/ByteFables/actions/runs/53155170537), the 16-, 24- and 32-bit jobs (164603052275, 164603052117, 164603052311) passed; eight-bit job 164603052371 was still running. General Tests and main rerun not confirmed complete. Inspected completed job summaries:
+Merged [#357](https://github.com/kieransimkin/ByteFables/pull/357), main 569ea5c4379b2075571d40a5a15185c1b3d70f51. All four [PR cached-rank jobs](https://github.com/kieransimkin/ByteFables/actions/runs/53155170537) passed (8: 164603052371, 16: 164603052275, 24: 164603052117, 32: 164603052311). General Tests and main rerun not confirmed complete. Inspected completed job summaries:
 
 | Checksum | Canonical elapsed ms | Cached elapsed ms | Candidate comparisons |
 |---|---:|---:|---:|
+| 8 | 4643.49 | 1169.98 | 82152 |
 | 16 | 8386.94 | 1534.35 | 66020 |
 | 24 | 5728.06 | 935.75 | 52339 |
 | 32 | 7071.07 | 1328.83 | 85539 |
 
-All compared candidates agreed with the canonical interpreter in the completed jobs; all matched recovery outcomes agreed. Times are total observed search times in the hosted experiment, not controlled latency measurements. Artifact bytes not independently downloaded.
+All 286,050 compared candidates agreed with the canonical interpreter in the completed jobs; all matched recovery outcomes agreed. Times are total observed search times in the hosted experiment, not controlled latency measurements. Artifact bytes not independently downloaded.
 
 Parent #356 had 37/64 unknown-position tail trials over the 16,384-candidate ceiling across the four checksum widths; the existing Set-based recovery holds full candidate strings until its bounded enumeration completes. This experiment targets the remaining candidate-volume limitation, not checksum ambiguity.
 
