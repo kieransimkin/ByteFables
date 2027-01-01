@@ -19,6 +19,7 @@ import {BASE_ID,minimumSchedule} from './checksum-width-ablation.mjs';
 import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
 import {buildBranching,inspectBranching,splitEventComponents,TARGET_WORDS} from './glimmerfable-branching-fragments.mjs';
 import {namedSubjectSyllables,auditComponent} from './glimmerfable-named-subjects.mjs';
+import {gapReceipt} from './glimmerfable-capacity-gap.mjs';
 import {vocabularyBound} from './glimmerfable-described-commands.mjs';
 import {diverseLanguage,auditDiversePath,schedulePreserved} from './glimmerfable-diverse-language.mjs';
 import {openingLabels,identifyOpening,universeOpeningReceipt} from './glimmerfable-opening-universe-audit.mjs';
@@ -135,7 +136,7 @@ function main(){
    const u=projectedMass(full,groups,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
    const base={policy,strategy,variant,mode,cap,floor,parentId:id,openingCoverage:coverage,openingReceipts:receipts,anchoredPairs:String(u.A),fullPairs:String(u.F)};
    if(!coverage||!u.A||!u.F){results.push({...base,status:'capacity-infeasible'});continue;}
-   let structuralMass=null,openingUniverse=null;
+   let structuralMass=null,openingUniverse=null,capacityGap=null;
    try{
     let built=materializeProjected(parent,u,mode,{limits:XL_RESOURCE_LIMITS});
     if(!built.resource){const {resource,total,...receipt}=built;results.push({...base,status:'representation-refused',...receipt});continue;}
@@ -154,6 +155,7 @@ function main(){
     const next=buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed,sceneProjection,commandProjection,adaptive,targetAdaptive,namedSubjects});
     if(!next.resource){results.push({...base,status:'representation-refused',...next});continue;}
     const {resource,total,patterns,...receipt}=next;
+    capacityGap=gapReceipt(resource,total,u.F);
     // Report target-width mass even if the encoder needs a longer schedule.
     const predicted=minimumSchedule(w=>total[w]??0n,16);
     structuralMass=structuralReceipt(resource,total,[21,22,...predicted.slice(0,2).filter(w=>w<=64)]);
@@ -161,7 +163,7 @@ function main(){
     const {genome,...q}=qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate,universe,namedSubjects);
     const primary=q.schedule.slice(0,2);
     writeFileSync(join(out,q.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
-    const record={...base,status:'qualified',...receipt,...q,structuralMass,openingUniverse,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))};
+    const record={...base,status:'qualified',...receipt,...q,structuralMass,openingUniverse,capacityGap,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))};
     results.push(record);
     // Only the strongest adaptive comparator gets the diversity frontier.
     // Keep the original result and only qualify a new candidate if every
@@ -188,7 +190,7 @@ function main(){
       }
      }catch(e){record.diversity={...record.diversity,status:'rejected',error:String(e.stack??e).slice(0,3000)};}
     }
-   }catch(e){results.push({...base,status:'rejected',structuralMass,openingUniverse,error:String(e.stack??e).slice(0,3000)});}
+   }catch(e){results.push({...base,status:'rejected',structuralMass,openingUniverse,capacityGap,error:String(e.stack??e).slice(0,3000)});}
   }
  }
  const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,strategy,variant,targetWords:TARGET_WORDS,namedSubjectPolicy:'screened-character-root-only-v1',namedSubjectSyllables:Object.fromEntries(namedSubjects),universeSources,aliasPolicy:d.aliasPolicy??null,aliasPronunciationEvidence:d.aliasPronunciationEvidence??null,aliasEvidence:a.aliasEvidence??null,paletteBounds,portfolio:a.portfolio??null,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Deterministic mixed-width rank space; 21/22 is a target, not a guaranteed schedule. All tokens are screened; lexical evidence and contextual review remain incomplete. Width patterns are theoretical accepted patterns and sampled emitted patterns, not proof every pattern appears in the checksum-constrained image.'};
