@@ -384,6 +384,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Structural family rank mass (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) introduces exact finite-state counts by family presence and fragment number, separately from emitted recovery-fixture histograms. This distinguishes nominal grammatical availability from rank-space dominance without changing the grammar or adding qualification arms. Three focused tests, including compiled grammar and exhaustive enumeration controls, passed in a V8 harness; real-corpus measurements remain pending. Rank mass is not a probability measure over the checksum-constrained encoder image.
 
+**Capacity-preserving diversity frontier (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) constructs a product automaton requiring two distinct continuation families in any order, retaining all original grounding obligations. Exact restricted counts are compared with independent family-rank masses. An additional candidate is qualified only if all supported payload sizes retain their word schedules and all existing gates pass. No new matrix arms or automatic promotion. Three focused tests passed in a V8 harness; corpus-level capacity and qualification remain pending.
+
 
 ## References
 
