@@ -143,4 +143,33 @@ class PairMassTests(unittest.TestCase):
         self.assertEqual(q(kept),(4,4))
         self.assertEqual(select_distinct(kept,rows)[1],{})
 
+    def test_capacity_rank_reaches_candidate_beyond_original_cap(self):
+        def rec(sense,phone,z):
+            return {"senses":{sense},"lemmas":set(),"phones":{(phone,)},"zipf":z}
+        rows={"old":rec("x","OW",9),"low-a":rec("x","L",8),
+              "low-b":rec("x","B",7),"rich":rec("x","R",4),
+              "bell":rec("y","EH",4),"drum":rec("z","D",4)}
+        q=PairMass([{"first":["old","low-a","low-b","rich"],"second":["bell"]},
+                    {"first":["rich"],"second":["drum"]}],
+                   {w:{"zipf":4,"syllables":1} for w in rows})
+        initial=["bell","drum","old"]
+        priority={"low-a":100,"low-b":99}
+        def run(pool,**kwargs):
+            return improve_palette(pool,rows,False,initial,{},priority,
+                select_distinct,near_keys,deletion_keys,pair_mass=q,
+                max_candidates=2,max_mass_checks=1,**kwargs)
+        control,_,r=run(rows,rank_capacity=False)
+        self.assertEqual(control,initial)
+        self.assertEqual(r["capacityRankedSweeps"],[False])
+        kept,rejected,r=run(rows)
+        self.assertEqual(kept,["bell","drum","rich"])
+        self.assertEqual(q(kept),(2,2))
+        self.assertEqual(q(control),(1,1))
+        self.assertEqual(r["massChecks"],1)
+        self.assertEqual(r["substitutions"],1)
+        self.assertEqual(r["capacityRankedSweeps"],[True])
+        self.assertEqual(select_distinct(kept,rows)[1],{})
+        self.assertEqual(rejected["old"]["with"],"rich")
+        self.assertEqual(run(list(reversed(rows)))[0],kept)
+
 if __name__=="__main__":unittest.main()
