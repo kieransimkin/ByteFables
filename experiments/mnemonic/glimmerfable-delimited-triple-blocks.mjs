@@ -1,7 +1,7 @@
 // Optional two-triple blocks in a parity-delimited tail. Public research only.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {compileCountedGrammar} from './counted-grammar.mjs';
@@ -16,7 +16,7 @@ import {pruneLanguage} from './grammar-language-policy.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
 import {createStatefulWordLayout} from './stateful-word-layout.mjs';
 import {audit as finiteAudit,inspect as finiteInspect} from './glimmerfable-finite-action-openings.mjs';
-import {audit as parityAudit,pairGraph} from './glimmerfable-parity-delimited-tails.mjs';
+import {audit as parityAudit} from './glimmerfable-parity-delimited-tails.mjs';
 import {POLICIES,sumCounts,DOMAIN as FIXTURE_DOMAIN} from './glimmerfable-local-scene-density.mjs';
 export const DOMAIN='BFL-glimmerfable-delimited-triple-blocks/1';
 export const MODES=Object.freeze(['quarter-percent','one-percent']);
@@ -97,7 +97,7 @@ export function audit(graph,lex,policy,mode){
  const resource={sentences,stories:[{id:'story',states}]};
  const byBranch=parent.subjects.map(()=>blockCounts(parent.openingRadices,A,full,P,T,U)),total=sumCounts(byBranch);
  assert.deepEqual(counts(resource,512),total);
- return {...parent,mode,resource,byBranch,total,baselineTotal:control.total,selected:{roots:[...roots].sort(),lost:String(lost),gained:String(gained),budget:String(budget),full:String(full),second:String(U)}};
+ return {...parent,mode,resource,byBranch,total,baselineTotal:control.total,selected:{roots:[...roots].sort(),lost:String(lost),gained:String(gained),budget:String(budget),full:String(full),second:String(U),completeBlockTripleMass:String(T*U),completeBlockPairMass:String(P*full*full)}};
 }
 export function inspect(text,built,trace=traceFor(built.resource)){
  const clauses=text.slice(0,-1).split('. '),path=trace(text);assert.ok(path&&path.length===clauses.length);
@@ -145,7 +145,7 @@ function qualify(built,policy,bits){
   const ws=witnesses.filter(x=>x.size===size);assert.equal(ws.length,64);
   return {size,witnesses:64,characters:unique(ws.map(x=>x.character)),settings:unique(ws.map(x=>x.setting)),openingCounts:{two:ws.filter(x=>x.openingWords===2).length,three:ws.filter(x=>x.openingWords===3).length},tripleBlocks:ws.reduce((n,x)=>n+x.tripleBlocks,0),storiesWithTriples:ws.filter(x=>x.tripleBlocks>0).length,tailClauses:ws.reduce((n,x)=>n+x.tailClauses,0),required:ws.reduce((n,x)=>n+x.required,0),anchored:ws.reduce((n,x)=>n+x.anchored,0)};
  });
- return {policy,mode:built.mode,rootSelection:built.selected,genome,id:c.id,certificate:cert,proof,schedule,baseline,observed,witnesses,openingRadices:built.openingRadices.map(String),anchoredPairs:String(built.globalRadices[0]),fullPairs:String(built.fullRadices[0])};
+ return {policy,mode:built.mode,rootSelection:built.selected,capacity22:built.total[22].toString(),genome,id:c.id,certificate:cert,proof,schedule,baseline,observed,witnesses,openingRadices:built.openingRadices.map(String),anchoredPairs:String(built.globalRadices[0]),fullPairs:String(built.fullRadices[0])};
 }
 function main(){
  const [input,lexPath,out,width]=process.argv.slice(2),bits=Number(width);assert.ok(input&&lexPath&&out&&WIDTHS.includes(bits));
@@ -155,7 +155,8 @@ function main(){
  for(const policy of POLICIES)for(const mode of MODES){
   try{
    const built=audit(graph,lex,policy,mode),{genome,...row}=qualify(built,policy,bits);
-   writeFileSync(join(out,row.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
+   const target=join(out,row.id+'.genome.json'),bytes=JSON.stringify(genome)+'\n';
+   if(existsSync(target))assert.equal(readFileSync(target,'utf8'),bytes);else writeFileSync(target,bytes,{flag:'wx'});
    results.push({...row,status:'canonical-and-words-only-passed'});
   }catch(e){results.push({policy,mode,status:'rejected',reason:String(e.message).slice(0,500)});}
  }
