@@ -14,7 +14,7 @@ export function materializeProjected(parent,u,mode,{rootLimit=256}={}){
  assert.ok(Number.isInteger(rootLimit)&&rootLimit>=1&&rootLimit<=256);
  assert.ok(u.languages instanceof Map);
  const g=optimiseGates(u.fullRows,u.anchoredRows),mass=[g.A,g.F,g.H,g.M],masks=new Map(),logical=IDS.map(()=>new Map());
- const decoded=new Map();
+ const decoded=new Map(),subsetChecks=new Map();
  function suffix(s){
   if(!decoded.has(s)){
    const a=JSON.parse(s);
@@ -27,7 +27,12 @@ export function materializeProjected(parent,u,mode,{rootLimit=256}={}){
  for(const [w,{full,anchored}] of u.languages){
   assert.match(w,/^[a-z]{1,64}$/);assert.ok(g.early.has(w)!==g.defer.has(w));
   const f=suffix(full);
-  if(anchored){const set=new Set(f);assert.ok(suffix(anchored).every(x=>set.has(x)));}
+  if(anchored){
+   if(!subsetChecks.has(full))subsetChecks.set(full,new Set());
+   if(!subsetChecks.get(full).has(anchored)){
+    const set=new Set(f);assert.ok(suffix(anchored).every(x=>set.has(x)));subsetChecks.get(full).add(anchored);
+   }
+  }
   const signatures=[anchored,full,g.early.has(w)?anchored:null,g.defer.has(w)?full:null];
   const variants=new Map();
   for(const [i,s] of signatures.entries())if(s){
