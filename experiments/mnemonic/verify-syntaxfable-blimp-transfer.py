@@ -93,6 +93,7 @@ def verify(report,root,train):
     pair_checks=0
     overlaps=0
     identical=0
+    raw_identical=0
     for p,path in zip(paradigms,paths,strict=True):
         data=path.read_bytes()
         source=sorted([json.loads(line) for line in data.splitlines() if line.strip()],
@@ -100,9 +101,9 @@ def verify(report,root,train):
         need(p['uid']==path.stem and p['dataSha256']==sha(data) and
              len(source)==len(p['rows'])==p['pairs']==1000,'Paradigm identity')
         need(canonical_field(p['sourceField'])==p['field'],'Canonical field')
-        manifest.append({k:p[k] for k in ('uid','sourceField','field','category','dataSha256','pairs')})
+        manifest.append({k:p[k] for k in ('uid','sourceField','field','category','dataSha256','pairs','rawIdentical')})
         counts={s:{a:Counter() for a in ARMS} for s in ('all','withoutTrainOverlap')}
-        excluded=same=0
+        excluded=same=raw_same=0
         for i,(r,x) in enumerate(zip(p['rows'],source,strict=True)):
             good,bad=x['sentence_good'],x['sentence_bad']
             gn,bn=normalized(good),normalized(bad)
@@ -111,13 +112,17 @@ def verify(report,root,train):
                  canonical_field(x['field'])==p['field'] and
                  x['linguistics_term']==p['category'] and int(x['pairID'])==r['pairID']==i and
                  r['goodSha256']==sha(good.encode()) and r['badSha256']==sha(bad.encode()) and
-                 r['trainOverlap'] is overlap and r['normalizedIdentical'] is (gn==bn),'Pair identity')
+                 r['trainOverlap'] is overlap and r['rawIdentical'] is (good==bad) and
+                 r['normalizedIdentical'] is (gn==bn),'Pair identity')
             excluded+=overlap
             same+=gn==bn
+            raw_same+=good==bad
             for key in ('goodScores','badScores'):
                 need(set(r[key])==ARMS and r[key]['constant']==0 and
                      all(type(v) in (int,float) and math.isfinite(v) for v in r[key].values()),
                      'Score vector')
+            if good==bad:
+                need(r['goodScores']==r['badScores'],'Identical inputs must have identical scores')
             for a in ARMS:
                 gap=r['goodScores'][a]-r['badScores'][a]
                 k='correct' if gap>TOL else 'incorrect' if gap< -TOL else 'tied'
@@ -127,8 +132,10 @@ def verify(report,root,train):
                 pair_checks+=1
         equal(p['excludedTrainOverlap'],excluded)
         equal(p['normalizedIdentical'],same)
+        equal(p['rawIdentical'],raw_same)
         overlaps+=excluded
         identical+=same
+        raw_identical+=raw_same
         for s,arms in counts.items():
             equal(p[s],{a:metrics(*(c[k] for k in ('correct','incorrect','tied')))
                         for a,c in arms.items()})
@@ -144,7 +151,7 @@ def verify(report,root,train):
     need(pair_checks==1340000,'Pair-arm coverage')
     return dict(schema='BFL-syntaxfable-blimp-audit/1',paradigms=67,pairs=67000,
                 pairArmChecks=pair_checks,excludedTrainOverlap=overlaps,
-                normalizedIdentical=identical,sourceIdentityMatched=True,preflightManifestMatched=True,
+                normalizedIdentical=identical,rawIdentical=raw_identical,sourceIdentityMatched=True,preflightManifestMatched=True,
                 scoreArithmeticMatched=True,groupAggregatesMatched=True,
                 limitations='Source and score arithmetic audit, not independent regeneration of model scores.')
 
