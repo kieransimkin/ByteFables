@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"/"mnemonic"))
-from build_distinct_palette import select_distinct
+from build_distinct_palette import select_distinct, role_priorities, opening_slot_sets
 
 def rec(zipf,sense,lemma,phones):
     return {"zipf":zipf,"senses":{sense},"lemmas":{lemma},"phones":{tuple(p.split()) for p in phones}}
@@ -41,6 +41,34 @@ class DistinctPalette(unittest.TestCase):
     def test_nontransitive_conflicts_do_not_collapse_independent_choices(self):
         rows={"alpha":rec(6,"a","a",["A B"]),"beta":rec(5,"b","b",["A B","B C"]),"gamma":rec(4,"c","c",["B C"])}
         self.assertEqual(select_distinct(rows,rows)[0],["alpha","gamma"])
+
+    def test_structure_priority_preserves_rare_slot_without_allowing_conflict(self):
+        rows={"night":rec(6,"night","night",["N AY T"]),
+              "knight":rec(4,"knight","knight",["N AY T"]),
+              "drum":rec(5,"drum","drum",["D R AH M"]),
+              "bell":rec(5,"bell","bell",["B EH L"])}
+        groups=[{"id":"common","first":["night","drum","bell"],"second":["drum","bell"]}]
+        weights=role_priorities(groups,{"scene:0":{"knight"}},rows)
+        self.assertGreater(weights["knight"],weights["night"])
+        self.assertEqual(select_distinct(rows,rows)[0],["bell","drum","night"])
+        kept,rejected=select_distinct(rows,rows,priority=weights)
+        self.assertEqual(kept,["bell","drum","knight"])
+        self.assertEqual(rejected["night"]["with"],"knight")
+        self.assertEqual(select_distinct(kept,rows)[1],{})
+
+    def test_missing_evidence_never_gains_a_slot_exemption(self):
+        rows={"missing":rec(9,"m","m",[]),"drum":rec(4,"d","d",["D R AH M"])}
+        weights=role_priorities([],{"rare:0":{"missing"}},rows)
+        self.assertNotIn("missing",weights)
+        self.assertEqual(select_distinct(rows,rows,True,weights)[0],["drum"])
+
+    def test_opening_slots_count_unique_tokens_at_each_reachable_depth(self):
+        graph={"start":"r","nodes":{"r":{"edges":[{"words":["ben"],"to":"m"}]},
+                "m":{"edges":[{"words":["danced"],"to":"e"},{"words":["found"],"to":"o"}]},
+                "o":{"edges":[{"words":["bell"],"to":"e"}]},"e":{"edges":[]}}}
+        resources={"sentences":[{"id":"entry","graph":graph},{"id":"tail","graph":graph}],
+                   "stories":[{"states":[{"edges":[{"grammar":"entry"}]}]}]}
+        self.assertEqual(opening_slot_sets(resources),{"entry:0":{"ben"},"entry:1":{"danced","found"},"entry:2":{"bell"}})
 
 if __name__=="__main__":
     unittest.main()
