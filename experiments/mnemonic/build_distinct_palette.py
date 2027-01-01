@@ -1,5 +1,6 @@
 """Distinct lexical palette and structurally varied pair research controls."""
 import json
+import re
 import sys
 from pathlib import Path
 from functools import lru_cache
@@ -100,7 +101,7 @@ def opening_slot_sets(resources):
                 todo.append((edge["to"],depth+1))
     return result
 
-def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency"):
+def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency", all_senses=False):
     assert strategy in ("frequency","structure-aware")
     excluded=MODALS|EXCLUDED|set(roles["extraExclude"])|set(scene["exclude"])
     @lru_cache(maxsize=None)
@@ -139,6 +140,8 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
     # independently projects the exact two-word language.
     words.update(w for s in frozen["resources"]["sentences"] for n in s["graph"]["nodes"].values() for e in n["edges"] for w in e["words"])
     words.update(opening_words)
+    if all_senses:
+        words.update(w for w in ('then','before','while') if allowed(w))
     records={}
     for w in sorted(words):
         e=evidence["words"].get(w,{})
@@ -148,9 +151,12 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
             ss=wordnet.synsets(w,pos=pos)
             if lemma and ss:
                 lemmas.add(pos+":"+lemma)
-                senses.add(ss[0].name())
-                if pos=="a":similar.update(s.name() for s in ss[0].similar_tos())
+                for sense in (ss if all_senses else ss[:1]):
+                    senses.add(sense.name())
+                    if pos=="a":similar.update(s.name() for s in sense.similar_tos())
         phones={tuple(p.split()) for p in (e.get("phones") or []) if isinstance(p,str) and p.split()}
+        if all_senses:
+            phones={tuple(re.sub(r"[012]$", "", p) for p in seq) for seq in phones}
         z=e.get("zipf",0)
         records[w]={"zipf":z if isinstance(z,(float,int)) else 0,"senses":senses,"lemmas":lemmas,"phones":phones,"similar":similar}
     arms=[]
@@ -173,7 +179,8 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
 def main():
     args=sys.argv[1:]
     strategy='structure-aware' if '--structure-aware' in args else 'frequency'
-    args=[a for a in args if a!='--structure-aware']
+    all_senses='--all-senses' in args
+    args=[a for a in args if a not in ('--structure-aware','--all-senses')]
     evidence_path,manifest_path,frozen_path,roles_path,scene_path,out,*opening_paths=args
     raw=Path(evidence_path).read_bytes();mraw=Path(manifest_path).read_bytes();fraw=Path(frozen_path).read_bytes()
     assert sha(raw)==EVIDENCE_SHA and wn.get_version()=="3.0"
@@ -187,13 +194,15 @@ def main():
         res=op['resources']; ids={e['grammar'] for e in res['stories'][0]['states'][0]['edges']}
         opening_words.update(w for s in res['sentences'] if s['id'] in ids for n in s['graph']['nodes'].values() for e in n['edges'] for w in e['words'])
         for name,ws in opening_slot_sets(res).items():opening_slots.setdefault(name,set()).update(ws)
-    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words,opening_slots,strategy)
+    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words,opening_slots,strategy,all_senses)
     result={"schema":"BFL-distinct-palette/1","evidenceSha256":EVIDENCE_SHA,"manifestSha256":sha(mraw),"frozenSha256":sha(fraw),"wordnetVersion":"3.0","inputWords":count,"newGroups":new,"arms":arms,"limitations":"Global tail-vocabulary exclusion is a conservative proxy, not contextual synonym judgment. Primary senses and CMU pronunciation variants miss many confusions; broad frame classes are not reviewed narrative semantics."}
     if strategy!='frequency':result['strategy']=strategy
+    if all_senses:result['sensePolicy']='all-attested'
     if opening_paths:
         result['openingSha256']=opening_hashes
         result['openingWords']=sorted(opening_words)
         result['limitations']='Global opening and tail lexical proxy; missing evidence excluded, including aliases. No contextual or human validation.'
+    if all_senses:result['limitations']='All attested WordNet senses and stress-normalized pronunciation variants screened; lexical evidence remains incomplete. No contextual or human validation.'
     Path(out).write_text(json.dumps(result,sort_keys=True,separators=(",",":"))+"\n")
     print(json.dumps({"inputWords":count,"newGroups":[{"id":g["id"],"first":len(g["first"]),"second":len(g["second"])} for g in new],"arms":[{"mode":a["mode"],"kept":len(a["allowed"]),"removed":len(a["rejected"])} for a in arms]},indent=2))
 if __name__=="__main__":
