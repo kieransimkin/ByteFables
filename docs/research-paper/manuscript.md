@@ -398,6 +398,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Prefix-disjoint grounded pair recovery (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) restores grounded two-word choices sharing an actor-event root only when their second token cannot begin a triple at that root. The conditional superset retains all original events and grounding states, checks exact nondecreasing capacities, and reruns full qualification. Two focused tests including a finite-state all-length segmentation proof passed in a V8 harness; actual corpus gain remains pending. The existing edge-level diversity monitor is not applied to mixed-family edges.
 
+**Bounded vocabulary exchanges (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) improves the conflict-portfolio selector with deterministic one-to-two exchanges preserving hard lexical conflicts and all occupied grammatical slots, followed by authoritative refill and recheck. Four focused Python tests passed in a local extracted-function harness. Vocabulary cardinality is nondecreasing on accepted exchanges, but compiled capacity and corpus-level improvement remain unverified.
+
 
 ## References
 
