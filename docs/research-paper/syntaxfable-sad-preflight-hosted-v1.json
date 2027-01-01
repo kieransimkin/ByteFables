@@ -1,0 +1,35 @@
+{
+  "schema": "BFL-syntaxfable-sad-preflight-hosted/1",
+  "workflowRun": 53083853864,
+  "artifactId": 18378308605,
+  "sourceCommit": "fc815720980ec679174c53fed06de95d2888143f",
+  "artifactSha256": "dda3a6b80bc0d8c6e69a654ce852bc6147d86da08fc6d1940a16baaebd3b7d1e",
+  "receiptSha256": "5c0b684380eb64b6526cf19bb65d9af9bb2848be5d604fc4bba58cdaf0a029ea",
+  "receipt": {
+    "blimpOverlap": 0,
+    "blimpUniqueNormalized": 133945,
+    "bothOverlap": 0,
+    "developmentRead": false,
+    "duplicateEligibleRows": 0,
+    "eligibleUniqueNormalized": 498,
+    "humanMemorabilityMeasured": false,
+    "journalEligible": 498,
+    "journalRows": 500,
+    "limitations": "Schema and exact normalized overlap only; no ratings, scores, source sentences or outcome summaries.",
+    "missingPublishedBinary": 1,
+    "modelScoresComputed": false,
+    "protocolSha256": "e5735866ea5bfa5c05b9bbb7ece03df02c7bd23932c862985b4abeecaef32b43",
+    "rows": 1000,
+    "sadFitted": false,
+    "sadGitBlob": "b38fb571223438f07ff1006cc808422f44ccf20f",
+    "sadSha256": "efedcdf8cadfda0cf0e55a02ddab324d6270dcbb9017feb40b553b53541f7dea",
+    "schema": "BFL-syntaxfable-sad-preflight/1",
+    "selectedModel": null,
+    "sourceCounts": {
+      "linguistic_journal_jh": 500,
+      "text_books_cola": 500
+    },
+    "trainOverlap": 2,
+    "trainingUniqueNormalized": 8510
+  }
+}
