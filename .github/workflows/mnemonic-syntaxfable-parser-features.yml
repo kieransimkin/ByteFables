@@ -1,0 +1,48 @@
+name: SyntaxFable parser features
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-parser-features.py'
+      - 'experiments/mnemonic/syntaxfable-structural-features.py'
+      - 'experiments/mnemonic/syntaxfable-acceptability-baseline.py'
+      - 'experiments/mnemonic/verify-syntaxfable-source-balanced.py'
+      - 'tests/test_syntaxfable_parser_features.py'
+      - 'docs/research-paper/syntaxfable-structural-features-independent-summary-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-parser-features.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_parser_features.py -v
+      - name: Download and verify official model wheel
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl -o en_core_web_sm-3.8.0-py3-none-any.whl
+          echo '1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85  en_core_web_sm-3.8.0-py3-none-any.whl' | sha256sum --check
+      - name: Install isolated parser
+        run: |
+          python -m pip install 'spacy==3.8.7' ./en_core_web_sm-3.8.0-py3-none-any.whl
+          python -m pip check
+          python -m pip freeze > syntaxfable-parser-environment.txt
+      - name: Retrieve pinned training partition only
+        run: curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw/in_domain_train.tsv -o in_domain_train.tsv
+      - name: Evaluate frozen parser features and matched controls
+        run: python experiments/mnemonic/syntaxfable-parser-features.py in_domain_train.tsv docs/research-paper/syntaxfable-structural-features-independent-summary-v1.json --model-wheel en_core_web_sm-3.8.0-py3-none-any.whl > syntaxfable-parser-features.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-parser-features
+          path: |
+            syntaxfable-parser-features.json
+            syntaxfable-parser-environment.txt
+          if-no-files-found: error
