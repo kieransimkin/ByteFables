@@ -71,12 +71,12 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
    const pattern=inspectBranching(path,[op,...tails],anchors,connectors,{mixed,markers,gate});
    if(gate&&size<=33){const debt=inspectDebt(path,tails,anchors,gate);for(const k of Object.keys(debt))groundingDebt[k]+=debt[k];}
    for(const [i,ws] of tails.entries()){
-    const scene=path[i+1]==='branching-scene-events',event=scene||path[i+1]==='branching-events';
+    const scene=path[i+1]==='branching-scene-events',actor=path[i+1]==='branching-described-actor-events',event=scene||path[i+1]==='branching-events';
     const clause=scene?inspectSceneEvent(ws,markers,anchors).event:ws;
     if(scene){auditComponent(ws.slice(0,1),false,scores,syllables,floor,namedSubjects);assert.ok(auditComponent(ws.slice(1,3),false,scores,syllables,floor,namedSubjects)<=cap);}
     if(event)for(const w of clause.filter(w=>connectors.includes(w)))auditComponent([w],false,scores,syllables,floor,namedSubjects);
     const components=event&&mixed?splitEventComponents(clause,connectors):event?Array.from({length:(clause.length+1)/4},(_,j)=>clause.slice(j*4,j*4+3)):[clause];
-    if(size<=33){const family=path[i+1]==='branching-described-commands'?'described-command':scene?'scene-event':event?'event':'grounded-pair';familyCounts[family]=(familyCounts[family]??0)+1;}
+    if(size<=33){const family=path[i+1]==='branching-described-commands'?'described-command':scene?'scene-event':actor?'described-actor-event':event?'event':'grounded-pair';familyCounts[family]=(familyCounts[family]??0)+1;}
     for(const component of components)assert.ok(auditComponent(component,event,scores,syllables,floor,namedSubjects)<=cap+(component.length===3?2:0));
     if(size<=33&&event){const key=components.map(c=>c.length).join('+');eventComponentPatterns[key]=(eventComponentPatterns[key]??0)+1;
      const histogram=emittedNamedSubjects[size]??=Object.fromEntries(universe.characters.map(id=>[id,0]));
@@ -103,8 +103,8 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
  return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,emittedFamilyPatterns,emittedFragmentCounts,emittedUniverse,emittedNamedSubjects,groundingDebt,groupHits,witnesses};
 }
 function main(){
- const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant));
- const mixed=variant!=='triple-components',scene=['scene-components','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant),scenePalette=scene||variant==='scene-palette-control',command=['command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant),adaptive=['adaptive-portfolio','target-adaptive-portfolio'].includes(variant),targetAdaptive=variant==='target-adaptive-portfolio';
+ const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant));
+ const mixed=variant!=='triple-components',scene=['scene-components','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),scenePalette=scene||variant==='scene-palette-control',command=['command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),adaptive=['adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),targetAdaptive=['target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant),actorEvents=variant==='actor-adaptive-portfolio';
  const raw=readFileSync(frozenPath),frozen=JSON.parse(raw),graph=frozen.resources.sentences[0].graph;assert.equal(compileGenome(frozen).id,BASE_ID);
  const lex=JSON.parse(readFileSync(lexPath)),pack=JSON.parse(readFileSync(anchorPath));validateLexicon(lex,graph);validateActionAnchors(pack,graph);assert.equal(pack.baseSha256,sha(raw));
  const evRaw=readFileSync(evidencePath),ev=JSON.parse(evRaw);assert.equal(sha(evRaw),EVIDENCE_SHA);
@@ -116,7 +116,7 @@ function main(){
  const a=d.arms.find(a=>a.mode===policy),allowed=new Set(a.allowed),strategy=d.strategy??'frequency';
  assert.ok(['frequency','structure-aware','conflict-portfolio'].includes(strategy));
  if(strategy!=='frequency')assert.equal(a.strategy,strategy);
- if(['command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant))assert.equal(strategy,'conflict-portfolio');
+ if(['command-portfolio','adaptive-portfolio','target-adaptive-portfolio','actor-adaptive-portfolio'].includes(variant))assert.equal(strategy,'conflict-portfolio');
  if(strategy==='conflict-portfolio')assert.ok(a.portfolio&&allowed.size>=a.portfolio.baselineWords);
  assert.equal(allowed.size,a.allowed.length);assert.equal(allowed.size+Object.keys(a.rejected).length,d.inputWords);
  for(const [w,entry] of Object.entries(a.rejected)){assert.ok(!allowed.has(w));assert.ok(entry.with===null||allowed.has(entry.with));}
@@ -152,7 +152,13 @@ function main(){
      assert.equal(commands.length,1);
      return {commands:projectedMass(empty,commands,anchors,scores,syllables,cap,floor,{retainLanguages:true}),descriptions:projectedMass(empty,sceneGroups,anchors,scores,syllables,cap,floor,{retainLanguages:true})};
     }:null;
-    const next=buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed,sceneProjection,commandProjection,adaptive,targetAdaptive,namedSubjects});
+    const actorProjection=actorEvents?()=>{
+     const empty={start:'r',nodes:{r:{accept:false,edges:[]}}};
+     const actions=d.newGroups.filter(g=>g.id==='animate-past-event');
+     assert.equal(actions.length,1);
+     return {descriptions:projectedMass(empty,sceneGroups,anchors,scores,syllables,cap,floor,{retainLanguages:true}),actions:projectedMass(empty,actions,anchors,scores,syllables,cap,floor,{retainLanguages:true})};
+    }:null;
+    const next=buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed,sceneProjection,commandProjection,adaptive,targetAdaptive,namedSubjects,actorProjection});
     if(!next.resource){results.push({...base,status:'representation-refused',...next});continue;}
     const {resource,total,patterns,...receipt}=next;
     capacityGap=gapReceipt(resource,total,u.F);

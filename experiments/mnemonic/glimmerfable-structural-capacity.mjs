@@ -5,7 +5,7 @@ import {compileCountedGrammar} from './counted-grammar.mjs';
 export const FAMILIES=Object.freeze(['pair','event','scene-event','described-command']);
 export function structuralFamily(id,state){
  if(state===0)return null;
- if(id==='branching-events')return 'event';
+ if(id==='branching-events'||id==='branching-described-actor-events')return 'event';
  if(id==='branching-scene-events')return 'scene-event';
  if(id==='branching-described-commands')return 'described-command';
  return 'pair';
