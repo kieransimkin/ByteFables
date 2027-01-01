@@ -372,6 +372,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Location-first event alternatives (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) adds a separately ranked scene-prefix plus event family, with a screened preposition, grounded adjective/plural-noun pair and existing event DAG. The exact width mass is the product of marker count, prefix mass and event width mass shifted by three words. A matched palette-only control isolates the new grammar from changes in lexical screening. All-attested synonym/homophone exclusions, exact recovery, resource budgets and the 21-word total target remain mandatory. The earlier fixed event-command exact controls qualified at 26/27 words; new scene and branching results remain pending.
 
+**Described commands and vocabulary capacity (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) adds a screened verb–adjective–object family using exact intersection of command and description languages, with resource refusal, grounding and deterministic recovery gates. Every branching report also measures the fixed-width alphabet upper bound V^W: for 21 words, at least 4,675 distinct surfaces are necessary for a punctuation-free 256-bit injective mapping, or 7,927 for the current 16-bit-checksum rank construction. These are necessary but not sufficient bounds. Four focused tests passed in a V8 harness; full hosted qualification remains pending.
+
 
 ## References
 
