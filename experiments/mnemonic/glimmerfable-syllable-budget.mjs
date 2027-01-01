@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {compileCountedGrammar} from './counted-grammar.mjs';
-import {compileGenome,LARGE_SCHEMA,SIZES} from './functional-genome.mjs';
+import {compileGenome,LARGE_SCHEMA,LARGE_RESOURCE_LIMITS,SIZES} from './functional-genome.mjs';
 import {makeSeed} from './functional-seeds.mjs';
 import {makeFixedSeed} from './functional-founders.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
@@ -24,6 +24,7 @@ import {selectFloor,filterResource} from './glimmerfable-grounded-frequency-fron
 import {audit as unifiedAudit,inspect as unifiedInspect} from './glimmerfable-unified-openings.mjs';
 import {capacityAt} from './glimmerfable-grounded-frequency-frontier.mjs';
 import {pruneLanguage} from './grammar-language-policy.mjs';
+import {minimizeGrammar,grammarSize} from './grammar-minimization.mjs';
 export {MODES};
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const at=(xs,i)=>xs[i]??0n;
@@ -93,6 +94,41 @@ export function frontier(graphs,scores,syllables,opening,words,bits,mode){
  const projected=Object.fromEntries(IDS.flatMap(id=>{const g=graphs[id]?project(graphs[id],syllables,best.cap):null;return g?[[id,g]]:[];}));
  return {rows,best,projected};
 }
+// Exact graph compaction for new candidate identities only. The original
+// qualified resource is never rewritten. At cap six, reuse its exact
+// frequency-filtered representation (all known scores are at most three).
+export function resourceSize(resource){
+ return {tokenOccurrences:resource.sentences.reduce((n,s)=>n+grammarSize(s.graph).tokens,0),jsonChars:JSON.stringify(resource).length};
+}
+export function compactTails(resource){
+ return {...resource,sentences:resource.sentences.map(s=>{
+  if(!IDS.includes(s.id))return s;
+  const reduced=minimizeGrammar(s.graph);
+  const before=grammarSize(s.graph),after=grammarSize(reduced);
+  return after.tokens<before.tokens||after.tokens===before.tokens&&after.chars<before.chars?{...s,graph:reduced}:s;
+ })};
+}
+export function selectRepresentable(rows,build,limits=LARGE_RESOURCE_LIMITS,preflight=()=>null){
+ const attempts=[];
+ for(const row of rows){
+  if(!row.feasible){attempts.push({cap:row.cap,status:'capacity-infeasible'});continue;}
+  const {resource,total,rawSize}=build(row);
+  const size=resourceSize(resource);
+  if(size.tokenOccurrences>limits.tokenOccurrences||size.jsonChars>limits.jsonChars){
+   attempts.push({cap:row.cap,status:'resource-infeasible',rawSize,size});continue;
+  }
+  // A resource-only JSON check is necessary but insufficient: the complete
+  // genome also contains the program. Check the actual compiler as well.
+  let genome;
+  try{genome=preflight(resource);}catch(error){
+   if(!/Expanded grammar token occurrence budget exceeded|Large genome exceeds 32 MB/.test(String(error.message)))throw error;
+   attempts.push({cap:row.cap,status:'resource-infeasible',rawSize,size,reason:String(error.message)});continue;
+  }
+  attempts.push({cap:row.cap,status:'selected',rawSize,size});
+  return {row,resource,total,attempts,genome};
+ }
+ throw Error('No representable feasible syllable candidate');
+}
 export function audit(graph,lex,anchorPack,extension,scores,syllables,policy,mode,bits){
  const parent=unifiedAudit(graph,lex,anchorPack,extension,scores,policy,mode,bits);
  const graphs=Object.fromEntries(parent.control.sentences.filter(s=>IDS.includes(s.id)).map(s=>[s.id,s.graph]));
@@ -100,15 +136,32 @@ export function audit(graph,lex,anchorPack,extension,scores,syllables,policy,mod
  const vocab=new Set(Object.values(graphs.unrestricted.nodes).flatMap(n=>n.edges.flatMap(e=>e.words)));
  const unknown=[...vocab].filter(w=>!syllables.has(w));
  assert.equal(unknown.length,0,'Missing tail syllable evidence');
- const {rows,best,projected}=frontier(graphs,scores,syllables,parent.openingRadices,schedule.slice(0,2),bits,mode);
- const [A,F,H,M]=best.selected.mass.map(BigInt);
- const selected={floor:best.selected.floor,A,F,H,M};
- const resource=filterResource(parent.control,projected,scores,selected);
- const total=optimalCounts(parent.openingRadices,A,F,H,M,mode);
+ const {rows,best}=frontier(graphs,scores,syllables,parent.openingRadices,schedule.slice(0,2),bits,mode);
+ assert.equal(rows.at(-1).selected.floor,parent.floor);
+ const choice=selectRepresentable(rows,row=>{
+  const [A,F,H,M]=row.selected.mass.map(BigInt),selected={floor:row.selected.floor,A,F,H,M};
+  const total=optimalCounts(parent.openingRadices,A,F,H,M,mode);
+  // Cap six cannot remove any valid tail pair. Reuse the parent's
+  // qualified graph instead of constructing a larger equivalent graph.
+  if(row.cap===6){
+   assert.deepEqual(total,parent.total);
+   const size=resourceSize(parent.resource);
+   return {resource:parent.resource,total,rawSize:size};
+  }
+  const projected=Object.fromEntries(IDS.flatMap(id=>{const g=graphs[id]?project(graphs[id],syllables,row.cap):null;return g?[[id,g]]:[];}));
+  const raw=filterResource(parent.control,projected,scores,selected);
+  const resource=compactTails(raw);
+  assert.deepEqual(counts(raw,512),total);
+  assert.deepEqual(counts(resource,512),total);
+  return {resource,total,rawSize:resourceSize(raw)};
+ },LARGE_RESOURCE_LIMITS,resource=>{
+  const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:resource},checkBytes:bits/8,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+  compileGenome(genome);return genome;
+ });
+ const {row,resource,total,attempts}=choice;
  assert.deepEqual(counts(resource,512),total);
  assert.deepEqual(minimumSchedule(w=>at(total,w),bits).slice(0,2),schedule.slice(0,2));
- assert.equal(rows.at(-1).selected.floor,parent.floor);
- return {...parent,resource,total,control:parent.resource,baselineTotal:parent.total,syllables,cap:best.cap,floor:selected.floor,syllableFrontier:rows,parentFloor:parent.floor,unknownPronunciations:unknown.length,selectedMass:best.selected.mass};
+ return {...parent,resource,total,control:parent.resource,baselineTotal:parent.total,syllables,cap:row.cap,floor:row.selected.floor,syllableFrontier:rows,parentFloor:parent.floor,unknownPronunciations:unknown.length,selectedMass:row.selected.mass,mathematicalCap:best.cap,resourceAttempts:attempts,preflightGenome:choice.genome};
 }
 export function syllableQuality(text,syllables){
  const pairs=text.slice(0,-1).toLowerCase().split('. ').slice(1).map(c=>c.split(' '));
@@ -126,7 +179,7 @@ function qualify(built,policy,bits){
  assert.deepEqual(schedule.slice(0,2),baseline.slice(0,2));
  const proof=proveSegmentation(wordMachine(built.resource));
  assert.equal(proof.status,'unambiguous',JSON.stringify(proof));
- const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:built.resource},checkBytes:bits/8,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+ const genome=built.preflightGenome;assert.ok(genome);
  const cert=verifyConstruction(genome);assert.equal(cert.status,'construction-verified');assert.equal(cert.checksumBits,bits);assert.deepEqual(cert.sizes.map(s=>s.maxWords),schedule);
  const controlGenome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:built.control},checkBytes:bits/8,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
  const control=compileGenome(controlGenome);
@@ -150,7 +203,7 @@ function qualify(built,policy,bits){
   const ws=witnesses.filter(x=>x.size===size);assert.equal(ws.length,64);
   return {size,witnesses:64,quality:summarise(ws,'quality'),controlQuality:summarise(ws,'controlQuality'),spoken:spokenSummary(ws,'spoken'),controlSpoken:spokenSummary(ws,'controlSpoken'),characters:unique(ws.map(x=>x.character)),settings:unique(ws.map(x=>x.setting)),openingCounts:{two:ws.filter(x=>x.openingWords===2).length,three:ws.filter(x=>x.openingWords===3).length},forms:Object.fromEntries(['finite-action','character-label','scene-label','character-first','scene-first'].map(f=>[f,ws.filter(x=>x.form===f).length])),earlyCount:ws.reduce((n,x)=>n+x.earlyCount,0),deferredCount:ws.reduce((n,x)=>n+x.deferredCount,0),secondWordSatisfied:ws.reduce((n,x)=>n+x.secondWordSatisfied,0),tailClauses:ws.reduce((n,x)=>n+x.tailClauses,0),required:ws.reduce((n,x)=>n+x.required,0),anchored:ws.reduce((n,x)=>n+x.anchored,0)};
  });
- return {policy,mode:built.mode,syllableFrontier:built.syllableFrontier,cap:built.cap,floor:built.floor,parentFloor:built.parentFloor,unknownPronunciations:built.unknownPronunciations,controlId:control.id,quota:built.selected.quota,labels:built.selectedLabels,capacity22:built.total[22].toString(),genome,id:c.id,certificate:cert,proof,schedule,baseline,observed,witnesses,openingRadices:built.openingRadices.map(String),anchoredPairs:built.selectedMass[0],fullPairs:built.selectedMass[1]};
+ return {policy,mode:built.mode,syllableFrontier:built.syllableFrontier,cap:built.cap,mathematicalCap:built.mathematicalCap,resourceAttempts:built.resourceAttempts,floor:built.floor,parentFloor:built.parentFloor,unknownPronunciations:built.unknownPronunciations,controlId:control.id,quota:built.selected.quota,labels:built.selectedLabels,capacity22:built.total[22].toString(),genome,id:c.id,certificate:cert,proof,schedule,baseline,observed,witnesses,openingRadices:built.openingRadices.map(String),anchoredPairs:built.selectedMass[0],fullPairs:built.selectedMass[1]};
 }
 function main(){
  const [input,lexPath,anchorPath,extensionPath,evidencePath,out,width]=process.argv.slice(2),bits=Number(width);assert.ok(input&&lexPath&&anchorPath&&extensionPath&&evidencePath&&out&&WIDTHS.includes(bits));
@@ -168,7 +221,7 @@ function main(){
    results.push({...row,status:'canonical-and-words-only-passed'});
   }catch(e){results.push({policy,mode,status:'rejected',reason:String(e.message).slice(0,500)});}
  }
- const report={schema:DOMAIN,bits,baseId:BASE_ID,baseSha256:sha(raw),lexiconSha256:sha(lexRaw),anchorPackSha256:sha(anchorRaw),extensionSha256:sha(extensionRaw),evidenceSha256:sha(evidenceRaw),results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Syllable cap minimised first and frequency floor maximised second, conditional on fixed gates and primary lengths. Syllable estimates are not measured spoken duration or human recall.'};
+ const report={schema:DOMAIN,bits,baseId:BASE_ID,baseSha256:sha(raw),lexiconSha256:sha(lexRaw),anchorPackSha256:sha(anchorRaw),extensionSha256:sha(extensionRaw),evidenceSha256:sha(evidenceRaw),results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Smallest representable cap among capacity-feasible maximal-frequency candidates, with fixed gates and primary lengths. Mathematical cap reported separately. Existing resource limits unchanged; no claim of global representation optimality or human recall.'};
  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
  console.log(JSON.stringify({bits,results:results.map(({witnesses,certificate,...r})=>r)},null,2));
  assert.ok(results.every(r=>r.status==='canonical-and-words-only-passed'),'Inspect rejected syllable budget arms');
