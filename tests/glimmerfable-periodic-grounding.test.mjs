@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {compileCountedGrammar} from '../experiments/mnemonic/counted-grammar.mjs';
 import {SUBJECTS} from '../experiments/mnemonic/glimmerfable-density-first.mjs';
 import {counts,traceFor} from '../experiments/mnemonic/glimmerfable-bass-ben-stories.mjs';
-import {shortGraph,periodicCounts,audit,inspect,PERIODS} from '../experiments/mnemonic/glimmerfable-periodic-grounding.mjs';
+import {shortGraph,periodicCounts,densityFrontier,audit,inspect,PERIODS} from '../experiments/mnemonic/glimmerfable-periodic-grounding.mjs';
 const groups=SUBJECTS.groups,words=groups.map(g=>g.cue);
 const graph={start:'r',nodes:{r:{accept:false,edges:[{words:[...words,'unknown'],to:'v'}]},v:{accept:false,edges:[{words:['danced','sang'],to:'e'}]},e:{accept:true,edges:[{words:['softly'],to:'t'}]},t:{accept:true,edges:[{words:['today'],to:'end'}]},end:{accept:true,edges:[]}}};
 const lex={groups:groups.map(g=>({setting:g.setting,strict:[g.cue],broad:[g.cue]}))};
@@ -50,4 +50,19 @@ test('periodic grammar counts, phase constraints, and equal scene shares',()=>{
    }
   }
  }
+});
+
+test('capacity frontier returns exact integer threshold on either axis',()=>{
+ const frontier=densityFrontier(1n,[3n,2n],8,6);
+ // Five tail words: pair then triple, or triple then pair (2AB).
+ assert.equal(frontier.capacity,'12');
+ assert.equal(frontier.minimumPairsWithTriplesFixed,'16');
+ assert.equal(frontier.minimumTriplesWithPairsFixed,'11');
+ const impossible=densityFrontier(1n,[3n,2n],6,6);
+ assert.equal(impossible.minimumPairsWithTriplesFixed,null);
+ assert.equal(impossible.minimumTriplesWithPairsFixed,'64');
+ const measured=densityFrontier(1048576n,[50935274n,513866552n],22,264);
+ assert.equal(measured.floorBits,256);
+ assert.equal(measured.minimumPairsWithTriplesFixed,'94032537');
+ assert.equal(measured.minimumTriplesWithPairsFixed,'59375910480');
 });
