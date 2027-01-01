@@ -1,0 +1,43 @@
+{
+  "schema": "BFL-glimmerfable-priority-profiles-hosted/1",
+  "workflowRun": 53094764007,
+  "artifactId": 18383207860,
+  "artifactSha256": "ec1d3d582d819df1f2c5377282d34e619448867796b3df77c37cdeba2680aae5",
+  "reportSha256": "d5a65903e119ac648aa81128e69007c2b4aeb8d8c30de4d536bd5813cbafcd82",
+  "auditSha256": "96897381daa51abc51e3a4bcf8e9454d3dd3e4b9dc6b1809766e8a977dd32033",
+  "summaryCanonicalSha256": "18c823ff228e035405a4b90242c6b8b591ed6ed5680f7bff252c985216c42256",
+  "scoreReportSha256": "f89f7bca88290214cc2a5332f14eff06607ac0bc36ea9d1dcd1b4c2662f78c35",
+  "counts": {
+    "poolFixtureChecks": 128,
+    "profileFixtureChecks": 3072,
+    "profileAggregateChecks": 96,
+    "firstObjectiveChecks": 16
+  },
+  "widths": {
+    "32": {
+      "all": {
+        "front3": 130,
+        "front4": 143,
+        "distinctWinners": 102
+      },
+      "glimmer": {
+        "front3": 114,
+        "front4": 114,
+        "distinctWinners": 85
+      }
+    },
+    "33": {
+      "all": {
+        "front3": 126,
+        "front4": 146,
+        "distinctWinners": 107
+      },
+      "glimmer": {
+        "front3": 122,
+        "front4": 122,
+        "distinctWinners": 88
+      }
+    }
+  },
+  "limitations": "Independent NumPy lexsort and exact broadcast dominance from archived public scores; no actual preference or human-memory measurement."
+}

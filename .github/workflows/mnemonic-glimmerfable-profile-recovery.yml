@@ -1,0 +1,70 @@
+name: GlimmerFable priority profile recovery
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-profile-recovery.mjs'
+      - 'experiments/mnemonic/verify-glimmerfable-profile-recovery.py'
+      - 'tests/glimmerfable-profile-recovery.test.mjs'
+      - 'experiments/mnemonic/functional-genome.mjs'
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'experiments/mnemonic/fixed-fitness-panel.mjs'
+      - 'docs/research-paper/glimmerfable-priority-profiles-hosted-v1.json'
+      - '.github/workflows/mnemonic-glimmerfable-profile-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/glimmerfable-profile-recovery.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: 51981473040
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: extended-input
+          run-id: 52217309784
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-fixed-candidate-panel
+          path: original-panel
+          run-id: 52218196032
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-panel
+          path: public-input
+          run-id: 53085797704
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-priority-profiles
+          path: profiles-input
+          run-id: 53094764007
+          github-token: ${{ github.token }}
+      - name: Reproduce stories and qualify explicit and cross-genome recovery
+        run: node experiments/mnemonic/glimmerfable-profile-recovery.mjs frozen-input extended-input original-panel public-input/syntaxfable-codec-panel.json profiles-input/glimmerfable-priority-profiles.json glimmerfable-profile-recovery.json
+      - name: Audit public receipt and priority profile coverage
+        run: python experiments/mnemonic/verify-glimmerfable-profile-recovery.py glimmerfable-profile-recovery.json public-input/syntaxfable-codec-panel.json profiles-input/glimmerfable-priority-profiles.json > glimmerfable-profile-recovery-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-profile-recovery
+          path: |
+            glimmerfable-profile-recovery.json
+            glimmerfable-profile-recovery-audit.json
+          if-no-files-found: error
