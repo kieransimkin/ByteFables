@@ -1,0 +1,38 @@
+{
+  "schema": "BFL-codec-review-readiness-hosted/1",
+  "workflowRun": 53088213263,
+  "artifactId": 18380714497,
+  "archiveSha256": "b41f0890310736c132300e8db85460c3db4c091a7512ed3869615b52205bd3f3",
+  "receiptSha256": "cfb416f2d48e8a36d7755a08435ebc9613b6165224f690298678723a5269c69b",
+  "receipt": {
+    "approvalGranted": false,
+    "approvalTemplate": {
+      "analysisPlanSha256": "78f7f0b88ea18249b05ec9351397dc3a0ac5ae850db06122ccbfddc467a891ce",
+      "approvalReference": "",
+      "consentProcessApproved": false,
+      "governanceApproved": false,
+      "ownerApproved": false,
+      "panelSha256": "2d27fd66508542be21bf0bc0ac2bfcb80e24127c48d55b01ce778047ad62d4a6",
+      "rubricSha256": "f8c1bb4c3f43dc65186398c21e69f2df6fef7cc318611a98491b19bffea287ab",
+      "schema": "BFL-codec-review-approval/2",
+      "scoreReportSha256": "f89f7bca88290214cc2a5332f14eff06607ac0bc36ea9d1dcd1b4c2662f78c35",
+      "screeningPolicy": "include-all-or-stop"
+    },
+    "auditSha256": "077b5206967f5775629b8ec7ca6b870b63972352b1c6905f001cfc221d921170",
+    "distinctPilotStories": 80,
+    "limitations": "Technical readiness only; obtain actual approvals, consent and screening before use.",
+    "packetGenerated": false,
+    "panelStories": 640,
+    "pilotSlots": 80,
+    "ratingsCollected": false,
+    "schema": "BFL-codec-review-readiness/1",
+    "scope": {
+      "analysisPlanSha256": "78f7f0b88ea18249b05ec9351397dc3a0ac5ae850db06122ccbfddc467a891ce",
+      "panelSha256": "2d27fd66508542be21bf0bc0ac2bfcb80e24127c48d55b01ce778047ad62d4a6",
+      "rubricSha256": "f8c1bb4c3f43dc65186398c21e69f2df6fef7cc318611a98491b19bffea287ab",
+      "scoreReportSha256": "f89f7bca88290214cc2a5332f14eff06607ac0bc36ea9d1dcd1b4c2662f78c35"
+    },
+    "scoringArms": 24,
+    "technicalInputsVerified": true
+  }
+}
