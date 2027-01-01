@@ -376,6 +376,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Conflict-pressure vocabulary selection (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) compares four deterministic selection orderings using identical hard lexical exclusions. Prefer larger mutually compatible palettes without losing baseline occupied grammatical or opening roles, and record selection receipts. Feature incidence pressure is a heuristic, not a maximum independent set proof. The matched described-command grammar tests actual capacity and recovery before adoption. Hosted results remain pending.
 
+**Shared qualification preparation (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) now prepares three screened palettes once per twelve-arm matrix, with checksummed input bundles and an early lexical-readiness report. The number of palette builds falls from twelve to three by construction, not measured runtime. All existing grammar and recovery gates remain unchanged; two focused diagnostic tests passed in a V8 harness, and hosted execution remains pending.
+
 
 ## References
 
