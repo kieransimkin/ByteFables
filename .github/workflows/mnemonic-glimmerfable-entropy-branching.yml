@@ -21,6 +21,8 @@ on:
       - 'tests/glimmerfable-scene-fragments.test.mjs'
       - 'experiments/mnemonic/glimmerfable-described-commands.mjs'
       - 'tests/glimmerfable-described-commands.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-palette-readiness.mjs'
+      - 'tests/glimmerfable-palette-readiness.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   push:
     branches: [main]
@@ -44,6 +46,8 @@ on:
       - 'tests/glimmerfable-scene-fragments.test.mjs'
       - 'experiments/mnemonic/glimmerfable-described-commands.mjs'
       - 'tests/glimmerfable-described-commands.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-palette-readiness.mjs'
+      - 'tests/glimmerfable-palette-readiness.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   workflow_dispatch:
 concurrency:
@@ -64,7 +68,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/glimmerfable-scene-fragments.test.mjs tests/glimmerfable-described-commands.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
+      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/glimmerfable-scene-fragments.test.mjs tests/glimmerfable-described-commands.test.mjs tests/glimmerfable-palette-readiness.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
@@ -121,6 +125,14 @@ jobs:
             if [[ "$palette" == portfolio ]]; then extra+=(--conflict-portfolio); fi
             /usr/bin/time -v -o "census-results/$palette-resource-usage.txt" python experiments/mnemonic/build_distinct_palette.py frozen-input/compound-evidence.json census-results/manifest.json frozen-input/minimized-mixed.genome.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json "census-results/$palette-palette.json" --structure-aware --all-senses "${extra[@]}" opening-input/*.genome.json
           done
+      - name: Report lexical readiness before grammar qualification
+        run: node experiments/mnemonic/glimmerfable-palette-readiness.mjs census-results/palette-readiness.json census-results/base-palette.json census-results/scene-palette.json census-results/portfolio-palette.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-palette-readiness
+          path: census-results/palette-readiness.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Bundle exact qualification inputs
         shell: bash
         run: |
@@ -130,7 +142,7 @@ jobs:
           cp grounded-input/lexicon.json qualification-inputs/grounded-input/
           cp action-input/action-anchors.json qualification-inputs/action-input/
           cp opening-input/*.genome.json qualification-inputs/opening-input/
-          cp census-results/{manifest.json,*-palette.json,*-resource-usage.txt} qualification-inputs/census-results/
+          cp census-results/{manifest.json,palette-readiness.json,*-palette.json,*-resource-usage.txt} qualification-inputs/census-results/
           (
             cd qualification-inputs
             find . -type f -print0 | sort -z | xargs -0 sha256sum > ../qualification-inputs.sha256
