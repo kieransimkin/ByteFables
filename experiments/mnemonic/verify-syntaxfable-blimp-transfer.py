@@ -21,9 +21,13 @@ FIELDS={'morphology','syntax','syntax-semantics','semantics'}
 
 def canonical_field(value):
     need(isinstance(value,str),'Field type')
-    field={'syntax_semantics':'syntax-semantics'}.get(value,value)
+    field={'syntax_semantics':'syntax-semantics','syntax/semantics':'syntax-semantics'}.get(value,value)
     need(field in FIELDS,'Unknown field')
     return field
+
+
+def canonical_category(value):
+    return {'s-selection':'argument_structure'}.get(value,value)
 
 
 def need(ok,message):
@@ -68,7 +72,12 @@ def totals(paradigms,arm,subset):
     return r
 
 
-def verify(report,root,train):
+def verify(report,root,train,source_metadata):
+    metadata_raw=source_metadata.read_bytes()
+    metadata=json.loads(metadata_raw)
+    need(metadata['schema']=='BFL-syntaxfable-blimp-source-metadata/1' and
+         metadata['blimpCommit']==COMMIT and report['sourceMetadataSha256']==sha(metadata_raw),
+         'Source metadata identity')
     raw=train.read_bytes()
     need(hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==TRAIN_BLOB,'Training identity')
     train_rows=[line.split('\t') for line in raw.decode().splitlines() if line]
@@ -101,7 +110,8 @@ def verify(report,root,train):
         need(p['uid']==path.stem and p['dataSha256']==sha(data) and
              len(source)==len(p['rows'])==p['pairs']==1000,'Paradigm identity')
         need(canonical_field(p['sourceField'])==p['field'],'Canonical field')
-        manifest.append({k:p[k] for k in ('uid','sourceField','field','category','dataSha256','pairs','rawIdentical')})
+        need(canonical_category(p['sourceCategory'])==p['category'],'Canonical category')
+        manifest.append({k:p[k] for k in ('uid','sourceField','field','sourceCategory','category','dataSha256','pairs','rawIdentical')})
         counts={s:{a:Counter() for a in ARMS} for s in ('all','withoutTrainOverlap')}
         excluded=same=raw_same=0
         for i,(r,x) in enumerate(zip(p['rows'],source,strict=True)):
@@ -110,7 +120,8 @@ def verify(report,root,train):
             overlap=gn in train_texts or bn in train_texts
             need(x['UID']==p['uid'] and x['field']==p['sourceField'] and
                  canonical_field(x['field'])==p['field'] and
-                 x['linguistics_term']==p['category'] and int(x['pairID'])==r['pairID']==i and
+                 x['linguistics_term']==p['sourceCategory'] and
+                 canonical_category(x['linguistics_term'])==p['category'] and int(x['pairID'])==r['pairID']==i and
                  r['goodSha256']==sha(good.encode()) and r['badSha256']==sha(bad.encode()) and
                  r['trainOverlap'] is overlap and r['rawIdentical'] is (good==bad) and
                  r['normalizedIdentical'] is (gn==bn),'Pair identity')
@@ -140,11 +151,14 @@ def verify(report,root,train):
             equal(p[s],{a:metrics(*(c[k] for k in ('correct','incorrect','tied')))
                         for a,c in arms.items()})
     need(report['preflightManifest']==manifest,'Preflight manifest mismatch')
+    keys=('uid','sourceField','sourceCategory','pairs','rawIdentical')
+    need([{k:p[k] for k in keys} for p in manifest]==metadata['paradigms'],
+         'Independent metadata ledger mismatch')
     need({p['field'] for p in paradigms}==FIELDS,'Field coverage')
     subsets=('all','withoutTrainOverlap')
     agg=lambda ps:{s:{a:totals(ps,a,s) for a in ARMS} for s in subsets}
     equal(report['summary'],agg(paradigms))
-    for k,field,expected in (('byCategory','category',12),('byField','field',4)):
+    for k,field,expected in (('byCategory','category',12),('bySourceCategory','sourceCategory',13),('byField','field',4)):
         groups=sorted({p[field] for p in paradigms})
         need(len(groups)==expected,'Group count')
         equal(report[k],{g:agg([p for p in paradigms if p[field]==g]) for g in groups})
@@ -152,7 +166,7 @@ def verify(report,root,train):
     return dict(schema='BFL-syntaxfable-blimp-audit/1',paradigms=67,pairs=67000,
                 pairArmChecks=pair_checks,excludedTrainOverlap=overlaps,
                 normalizedIdentical=identical,rawIdentical=raw_identical,sourceIdentityMatched=True,preflightManifestMatched=True,
-                scoreArithmeticMatched=True,groupAggregatesMatched=True,
+                scoreArithmeticMatched=True,groupAggregatesMatched=True,sourceMetadataMatched=True,
                 limitations='Source and score arithmetic audit, not independent regeneration of model scores.')
 
 
@@ -161,8 +175,9 @@ if __name__=='__main__':
     p.add_argument('report',type=Path)
     p.add_argument('blimp_checkout',type=Path)
     p.add_argument('train_tsv',type=Path)
+    p.add_argument('--source-metadata',type=Path,required=True)
     args=p.parse_args()
     raw=args.report.read_bytes()
-    result=verify(json.loads(raw),args.blimp_checkout,args.train_tsv)
+    result=verify(json.loads(raw),args.blimp_checkout,args.train_tsv,args.source_metadata)
     result['reportSha256']=sha(raw)
     print(json.dumps(result,sort_keys=True,indent=2))
