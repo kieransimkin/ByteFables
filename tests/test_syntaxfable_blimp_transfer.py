@@ -77,7 +77,8 @@ class TransferTests(unittest.TestCase):
         fields=['syntax','morphology','semantics','syntax_semantics']
         def loader(p):
             i=paths.index(p)
-            return ([dict(field=fields[i%4],linguistics_term=f'category-{i%12}')]*1000,
+            return ([dict(field=fields[i%4],linguistics_term=f'category-{i%12}',
+                          sentence_good='Cats sleep.',sentence_bad='Cats sleeps.')]*1000,
                     'a'*64)
         with patch.object(m,'load_paradigm',side_effect=loader):
             manifest=m.preflight(paths)
@@ -87,6 +88,26 @@ class TransferTests(unittest.TestCase):
             self.assertEqual(manifest[3]['field'],'syntax-semantics')
             with self.assertRaisesRegex(ValueError,'Challenge coverage'):
                 m.preflight(paths[:-1])
+
+    def test_identical_source_pair_retained_and_tied(self):
+        row=dict(UID='fixture',field='syntax',linguistics_term='argument_structure',
+                 sentence_good='Cats sleep.',sentence_bad='Cats sleep.',pairID='0')
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'fixture.jsonl'
+            p.write_text(json.dumps(row))
+            records,sha=m.load_paradigm(p,1)
+            self.assertEqual(records,[row])
+            self.assertEqual(sha,m.digest(p.read_bytes()))
+        models={'pos-sequence':{'p:one':1.,'p:two':2.}}
+        a,b=m.pair_scores('same','same',{'pos-sequence':['p:one']},
+                          {'pos-sequence':['p:two']},models)
+        self.assertEqual(a,b)
+        self.assertIsNot(a,b)
+        for arm in a:
+            self.assertEqual(m.outcome(a[arm],b[arm]),'tied')
+        a,b=m.pair_scores('one','two',{'pos-sequence':['p:one']},
+                          {'pos-sequence':['p:two']},models)
+        self.assertEqual(m.outcome(a['pos-sequence'],b['pos-sequence']),'incorrect')
 
     def test_model_score_has_no_test_label_input(self):
         result=m.scores('Cats sleep.',{'pos-sequence':['p:^ NNS','q:missing']},
