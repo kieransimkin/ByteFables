@@ -58,3 +58,18 @@ test('exact-length product agrees with independent exhaustive segmentation on sm
   }
  }
 });
+
+test('one-word accepting prefix can conflict with a two-word clause',()=>{
+ const g={start:'r',nodes:{r:{accept:false,edges:[{words:['one'],to:'m'}]},m:{accept:true,edges:[{words:['one'],to:'e'}]},e:{accept:true,edges:[]}}};
+ const r=resource(g);r.stories[0].states[0].edges[0].maxWords=2;
+ const p=proveSegmentation(wordMachine(r));
+ assert.equal(p.status,'ambiguous');assert.equal(p.witness.words.length,2);
+ assert.deepEqual(new Set([p.witness.first,p.witness.second]),new Set(['One. One.','One one.']));
+ const trace=traceFor(r);assert.ok(trace(p.witness.first));assert.ok(trace(p.witness.second));
+});
+test('disjoint singleton and pair openings followed by pair tails are unambiguous',()=>{
+ const one={start:'r',nodes:{r:{accept:false,edges:[{words:['cue'],to:'e'}]},e:{accept:true,edges:[]}}};
+ const pair={start:'r',nodes:{r:{accept:false,edges:[{words:['one','two'],to:'m'}]},m:{accept:false,edges:[{words:['cue','one'],to:'e'}]},e:{accept:true,edges:[]}}};
+ const r={sentences:[{id:'cue',graph:one},{id:'pair',graph:pair}],stories:[{id:'story',states:[{accept:false,edges:[{grammar:'cue',to:1,maxWords:1},{grammar:'pair',to:1,maxWords:2}]},{accept:true,edges:[{grammar:'pair',to:1,maxWords:2}]}]}]};
+ assert.equal(proveSegmentation(wordMachine(r)).status,'unambiguous');
+});

@@ -26,11 +26,11 @@ export function wordMachine(resource){
  }
  function expand(id,from,index,node,depth){
   const e=story.states[from].edges[index],g=graphs.get(e.grammar);
-  assert.ok(e.maxWords>=2&&e.maxWords<=3&&g&&g.nodes[node]);
+  assert.ok(e.maxWords>=1&&e.maxWords<=3&&g&&g.nodes[node]);
   for(const edge of g.nodes[node].edges){
    const d=depth+1,target=g.nodes[edge.to];assert.ok(target);
    if(d>e.maxWords)continue;
-   if(target.accept&&d>=2)states[id].edges.push({words:edge.words,to:e.to});
+   if(target.accept&&d>=1)states[id].edges.push({words:edge.words,to:e.to});
    if(d<e.maxWords&&target.edges.length)states[id].edges.push({words:edge.words,to:interior(from,index,edge.to,d)});
   }
  }
@@ -39,7 +39,7 @@ export function wordMachine(resource){
   for(const [index,e] of s.edges.entries()){
    const graph=graphs.get(e.grammar);assert.ok(graph);
    const rows=compileCountedGrammar(e.grammar,graph).rows.filter(r=>r.words<=e.maxWords);
-   assert.ok(rows.length&&rows.every(r=>[2,3].includes(r.words)));
+   assert.ok(rows.length&&rows.every(r=>[1,2,3].includes(r.words)));
    assert.ok(Number.isInteger(e.to)&&e.to>=0&&e.to<story.states.length);
    for(const edge of graph.nodes[graph.start].edges)for(const w of edge.words){
     assert.ok(!seen.has(w),'Overlapping story roots');seen.add(w);
