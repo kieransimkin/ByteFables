@@ -1,0 +1,40 @@
+name: SyntaxFable public proxy tradeoffs
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-proxy-tradeoffs.py'
+      - 'experiments/mnemonic/verify-syntaxfable-proxy-tradeoffs.py'
+      - 'tests/test_syntaxfable_proxy_tradeoffs.py'
+      - 'docs/research-paper/syntaxfable-codec-panel-hosted-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-proxy-tradeoffs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tradeoffs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_proxy_tradeoffs.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-panel
+          path: public-input
+          run-id: 53085797704
+          github-token: ${{ github.token }}
+      - name: Measure proxy conflicts and conditional agreement
+        run: python experiments/mnemonic/syntaxfable-proxy-tradeoffs.py public-input/syntaxfable-codec-panel-scores.json > syntaxfable-proxy-tradeoffs.json
+      - name: Independently audit all matched direction counts
+        run: python experiments/mnemonic/verify-syntaxfable-proxy-tradeoffs.py syntaxfable-proxy-tradeoffs.json public-input/syntaxfable-codec-panel-scores.json > syntaxfable-proxy-tradeoffs-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-proxy-tradeoffs
+          path: |
+            syntaxfable-proxy-tradeoffs.json
+            syntaxfable-proxy-tradeoffs-audit.json
+          if-no-files-found: error
