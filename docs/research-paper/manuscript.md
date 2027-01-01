@@ -402,6 +402,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Capacity-aware vocabulary portfolio (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) adds exact deduplicated group-pair mass at both quality settings to portfolio selection and exchange acceptance. The selected vocabulary preserves the structure-aware baseline's cardinality and occupied roles, and neither projected group-pair mass may decrease. Six focused Python tests passed in a local extracted-function harness. Historical screened palettes were measured retrospectively; the proxy omits grounding and other story constraints and is not a qualified encoding capacity. New corpus outcomes remain pending.
 
+**Individually guarded vocabulary exchanges (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) checks both existing group-pair mass proxies before each one-to-two exchange, preserving earlier accepted improvements when another exchange is refused. A separate 128-evaluation budget bounds additional work. Seven focused tests passed in an extracted-selector harness; a synthetic fixture increased both proxy masses from two to three while refusing an unrelated harmful exchange. This is not evidence of a corpus-level capacity gain or a shorter qualified mnemonic. The final hard screen and whole-portfolio mass guard remain unchanged.
+
 
 ## References
 
