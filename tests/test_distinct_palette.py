@@ -2,7 +2,8 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"/"mnemonic"))
-from build_distinct_palette import select_distinct, role_priorities, opening_slot_sets
+from build_distinct_palette import select_distinct, role_priorities, opening_slot_sets, near_keys, deletion_keys
+from distinct_palette_portfolio import conflict_pressure, select_portfolio
 
 def rec(zipf,sense,lemma,phones):
     return {"zipf":zipf,"senses":{sense},"lemmas":{lemma},"phones":{tuple(p.split()) for p in phones}}
@@ -69,6 +70,42 @@ class DistinctPalette(unittest.TestCase):
         resources={"sentences":[{"id":"entry","graph":graph},{"id":"tail","graph":graph}],
                    "stories":[{"states":[{"edges":[{"grammar":"entry"}]}]}]}
         self.assertEqual(opening_slot_sets(resources),{"entry:0":{"ben"},"entry:1":{"danced","found"},"entry:2":{"bell"}})
+
+
+    def test_portfolio_avoids_hub_without_relaxing_synonym_exclusion(self):
+        rows={"hub":rec(9,"a","hub",["HH AH B"]),
+              "left":rec(4,"a","left",["L EH F T"]),
+              "right":rec(4,"b","right",["R AY T"])}
+        rows["hub"]["senses"].add("b")
+        chosen,rejected,receipt=select_portfolio(rows,rows,False,{},{"scene":set(rows)},select_distinct,near_keys,deletion_keys)
+        self.assertEqual(chosen,["left","right"])
+        self.assertEqual(receipt["baselineWords"],1)
+        self.assertEqual(receipt["selectedOrdering"],"low-pressure")
+        self.assertEqual(select_distinct(chosen,rows)[1],{})
+        self.assertIn("hub",rejected)
+
+    def test_portfolio_does_not_abandon_an_occupied_role(self):
+        rows={"hub":rec(9,"a","hub",["HH AH B"]),
+              "left":rec(4,"a","left",["L EH F T"]),
+              "right":rec(4,"b","right",["R AY T"])}
+        rows["hub"]["senses"].add("b")
+        chosen,_,receipt=select_portfolio(rows,rows,False,{},{"opening":{"hub"}},select_distinct,near_keys,deletion_keys)
+        self.assertEqual(chosen,["hub"])
+        self.assertEqual(receipt["selectedOrdering"],"structure-aware")
+        self.assertIn("opening",next(c for c in receipt["candidates"] if c["ordering"]=="low-pressure")["lostBaselineSlots"])
+
+    def test_pressure_includes_near_phones_but_excludes_unknown_evidence(self):
+        rows={"cat":rec(6,"cat","cat",["K AE T"]),
+              "bat":rec(5,"bat","bat",["B AE T"]),
+              "at":rec(4,"at","at",["AE T"]),
+              "unknown":rec(8,"unknown","unknown",[])}
+        self.assertEqual(conflict_pressure(rows,rows,False,near_keys,deletion_keys),{"at":0,"bat":0,"cat":0})
+        pressure=conflict_pressure(rows,rows,True,near_keys,deletion_keys)
+        self.assertTrue(all(p>0 for p in pressure.values()))
+        self.assertNotIn("unknown",pressure)
+        chosen,rejected,_=select_portfolio(rows,rows,True,{}, {},select_distinct,near_keys,deletion_keys)
+        self.assertEqual(select_distinct(chosen,rows,True)[1],{})
+        self.assertEqual(rejected["unknown"]["reason"],"missing-evidence")
 
 if __name__=="__main__":
     unittest.main()

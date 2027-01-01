@@ -4,6 +4,7 @@ import re
 import sys
 from pathlib import Path
 from functools import lru_cache
+from distinct_palette_portfolio import select_portfolio
 from nltk.corpus import wordnet as wn
 from build_compact_clauses import WORD, MODALS, EXCLUDED, CLASSES
 from build_valency_packs import FLAG
@@ -102,7 +103,7 @@ def opening_slot_sets(resources):
     return result
 
 def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency", all_senses=False, scene_markers=False):
-    assert strategy in ("frequency","structure-aware")
+    assert strategy in ("frequency","structure-aware","conflict-portfolio")
     excluded=MODALS|EXCLUDED|set(roles["extraExclude"])|set(scene["exclude"])
     @lru_cache(maxsize=None)
     def allowed(w):
@@ -165,15 +166,23 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
         z=e.get("zipf",0)
         records[w]={"zipf":z if isinstance(z,(float,int)) else 0,"senses":senses,"lemmas":lemmas,"phones":phones,"similar":similar}
     arms=[]
-    priority = role_priorities(manifest["groups"]+new, opening_slots or {}, records) if strategy=="structure-aware" else {}
+    priority = role_priorities(manifest["groups"]+new, opening_slots or {}, records) if strategy!="frequency" else {}
     for strict in (False,True):
-        selected,rejected=select_distinct(words,records,strict,priority)
+        portfolio=None
+        if strategy=='conflict-portfolio':
+            slots={g['id']+':'+side:set(g[side]) for g in manifest['groups']+new for side in ('first','second')}
+            slots.update({'opening:'+k:set(v) for k,v in (opening_slots or {}).items()})
+            slots['connectives']={'then','before','while'}
+            selected,rejected,portfolio=select_portfolio(words,records,strict,priority,slots,select_distinct,near_keys,deletion_keys)
+        else:
+            selected,rejected=select_distinct(words,records,strict,priority)
         # Recheck every survivor with the unchanged frequency-order hard
         # screen; ordering cannot make a conflict legal.
         verified,unexpected=select_distinct(selected,records,strict)
         assert verified==selected and not unexpected
         arm={"mode":"near-phone" if strict else "exact","allowed":selected,"rejected":rejected}
-        if strategy=="structure-aware":
+        if portfolio is not None:arm["portfolio"]=portfolio
+        if strategy!="frequency":
             arm["strategy"]=strategy
             kept=set(selected)
             arm["roleCoverage"]={g["id"]:{side:len(kept & set(g[side])) for side in ("first","second")} for g in manifest["groups"]+new}
@@ -183,10 +192,10 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
 
 def main():
     args=sys.argv[1:]
-    strategy='structure-aware' if '--structure-aware' in args else 'frequency'
+    strategy='conflict-portfolio' if '--conflict-portfolio' in args else 'structure-aware' if '--structure-aware' in args else 'frequency'
     all_senses='--all-senses' in args
     scene_markers='--scene-markers' in args
-    args=[a for a in args if a not in ('--structure-aware','--all-senses','--scene-markers')]
+    args=[a for a in args if a not in ('--structure-aware','--all-senses','--scene-markers','--conflict-portfolio')]
     evidence_path,manifest_path,frozen_path,roles_path,scene_path,out,*opening_paths=args
     raw=Path(evidence_path).read_bytes();mraw=Path(manifest_path).read_bytes();fraw=Path(frozen_path).read_bytes()
     assert sha(raw)==EVIDENCE_SHA and wn.get_version()=="3.0"
