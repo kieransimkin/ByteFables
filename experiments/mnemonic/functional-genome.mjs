@@ -17,8 +17,8 @@ function fields(x,keys){
  if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).length!==keys.length||keys.some(k=>!Object.hasOwn(x,k)))fault('schema','Expected '+keys.join(','));
 }
 function resources(spec,resourceLimits=null){
- const sentenceLimit=resourceLimits===LARGE_RESOURCE_LIMITS?32:16;
- const stateLimit=resourceLimits===LARGE_RESOURCE_LIMITS?32:16;
+ const sentenceLimit=resourceLimits===LARGE_RESOURCE_LIMITS?96:16;
+ const stateLimit=resourceLimits===LARGE_RESOURCE_LIMITS?96:16;
  let tokenOccurrences=0;
  fields(spec,['sentences','stories']);
  if(!Array.isArray(spec.sentences)||!Array.isArray(spec.stories)||spec.sentences.length>sentenceLimit||spec.stories.length>16)fault('schema','Resource count exceeded');
