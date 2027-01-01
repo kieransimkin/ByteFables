@@ -1,0 +1,479 @@
+{
+  "schema": "BFL-bass-ben-density-subjects/1",
+  "status": "authored-research-draft",
+  "provenance": "Editorial subject groups inspired by the existing eight scene inventory. Not assertions of canon, zoological inventories or observed behaviour. The cross-products are thematic proposals, not individually rated valency judgments.",
+  "scenes": [
+    {
+      "id": "kitchen-disco",
+      "subjects": [
+        "drums",
+        "bongos",
+        "congas",
+        "cymbals",
+        "gongs",
+        "tambourines",
+        "cowbells",
+        "mixers",
+        "decks",
+        "turntables",
+        "speakers",
+        "amplifiers",
+        "samplers",
+        "keyboards",
+        "synths",
+        "microphones"
+      ],
+      "intransitive": [
+        "rattled",
+        "resonated",
+        "clattered",
+        "vibrated",
+        "echoed",
+        "boomed",
+        "pulsed",
+        "throbbed"
+      ],
+      "transitive": [
+        "played",
+        "amplified",
+        "broadcast",
+        "produced"
+      ],
+      "objects": [
+        "beats",
+        "rhythms",
+        "basslines",
+        "melodies",
+        "grooves",
+        "tunes",
+        "tracks",
+        "loops"
+      ],
+      "adjectives": [
+        "funky",
+        "bouncy",
+        "jazzy",
+        "groovy"
+      ],
+      "adverbs": [
+        "loudly",
+        "softly",
+        "briskly",
+        "merrily"
+      ]
+    },
+    {
+      "id": "drusillas-zoo",
+      "subjects": [
+        "bats",
+        "lemurs",
+        "meerkats",
+        "monkeys",
+        "penguins",
+        "otters",
+        "capybaras",
+        "alpacas",
+        "parrots",
+        "cockatoos",
+        "lorikeets",
+        "tamarins",
+        "tortoises",
+        "iguanas",
+        "flamingos",
+        "wallabies"
+      ],
+      "intransitive": [
+        "scampered",
+        "wandered",
+        "gathered",
+        "chirped",
+        "shuffled",
+        "leapt",
+        "rested",
+        "frolicked"
+      ],
+      "transitive": [
+        "spotted",
+        "examined",
+        "watched",
+        "approached"
+      ],
+      "objects": [
+        "mangoes",
+        "bananas",
+        "pears",
+        "branches",
+        "blossoms",
+        "leaves",
+        "trees",
+        "vines"
+      ],
+      "adjectives": [
+        "curious",
+        "sleepy",
+        "cheeky",
+        "lively"
+      ],
+      "adverbs": [
+        "eagerly",
+        "quietly",
+        "gently",
+        "playfully"
+      ]
+    },
+    {
+      "id": "fish-tank",
+      "subjects": [
+        "goldfish",
+        "guppies",
+        "tetras",
+        "minnows",
+        "mollies",
+        "angelfish",
+        "clownfish",
+        "seahorses",
+        "sticklebacks",
+        "crabs",
+        "shrimps",
+        "lobsters",
+        "eels",
+        "catfish",
+        "jellyfish",
+        "rays"
+      ],
+      "intransitive": [
+        "swam",
+        "drifted",
+        "glided",
+        "dived",
+        "floated",
+        "darted",
+        "bobbed",
+        "submerged"
+      ],
+      "transitive": [
+        "followed",
+        "spotted",
+        "watched",
+        "avoided"
+      ],
+      "objects": [
+        "bubbles",
+        "ripples",
+        "pebbles",
+        "shells",
+        "currents",
+        "reflections",
+        "shadows",
+        "plants"
+      ],
+      "adjectives": [
+        "silvery",
+        "iridescent",
+        "aquatic",
+        "translucent"
+      ],
+      "adverbs": [
+        "smoothly",
+        "slowly",
+        "swiftly",
+        "silently"
+      ]
+    },
+    {
+      "id": "farmyard",
+      "subjects": [
+        "chickens",
+        "ducks",
+        "sheep",
+        "cows",
+        "goats",
+        "lambs",
+        "geese",
+        "ponies",
+        "donkeys",
+        "piglets",
+        "roosters",
+        "turkeys",
+        "rabbits",
+        "horses",
+        "piggies",
+        "calves"
+      ],
+      "intransitive": [
+        "gathered",
+        "wandered",
+        "rested",
+        "scampered",
+        "trotted",
+        "pranced",
+        "bounded",
+        "grazed"
+      ],
+      "transitive": [
+        "watched",
+        "spotted",
+        "approached",
+        "followed"
+      ],
+      "objects": [
+        "troughs",
+        "baskets",
+        "buckets",
+        "fences",
+        "gates",
+        "barns",
+        "meadows",
+        "hedges"
+      ],
+      "adjectives": [
+        "rustic",
+        "muddy",
+        "woolly",
+        "hungry"
+      ],
+      "adverbs": [
+        "gently",
+        "eagerly",
+        "lazily",
+        "calmly"
+      ]
+    },
+    {
+      "id": "snowy-dance-floor",
+      "subjects": [
+        "dancers",
+        "skaters",
+        "performers",
+        "musicians",
+        "singers",
+        "acrobats",
+        "jugglers",
+        "clowns",
+        "snowmen",
+        "sprites",
+        "fairies",
+        "elves",
+        "goblins",
+        "pixies",
+        "revellers",
+        "drummers"
+      ],
+      "intransitive": [
+        "twirled",
+        "danced",
+        "spun",
+        "waltzed",
+        "jived",
+        "swayed",
+        "bounced",
+        "pirouetted"
+      ],
+      "transitive": [
+        "carried",
+        "waved",
+        "held",
+        "lifted"
+      ],
+      "objects": [
+        "lanterns",
+        "ribbons",
+        "scarves",
+        "candles",
+        "bells",
+        "lights",
+        "banners",
+        "hoops"
+      ],
+      "adjectives": [
+        "frosty",
+        "festive",
+        "sparkling",
+        "wintry"
+      ],
+      "adverbs": [
+        "gracefully",
+        "brightly",
+        "joyfully",
+        "rhythmically"
+      ]
+    },
+    {
+      "id": "pond",
+      "subjects": [
+        "frogs",
+        "toads",
+        "newts",
+        "dragonflies",
+        "beetles",
+        "tadpoles",
+        "waterbirds",
+        "herons",
+        "swans",
+        "kingfishers",
+        "midges",
+        "mosquitoes",
+        "damselflies",
+        "waterlilies",
+        "reeds",
+        "pondweed"
+      ],
+      "intransitive": [
+        "gathered",
+        "swayed",
+        "drifted",
+        "moved",
+        "trembled",
+        "bobbed",
+        "stirred",
+        "rustled"
+      ],
+      "transitive": [
+        "surrounded",
+        "covered",
+        "crossed",
+        "bordered"
+      ],
+      "objects": [
+        "pools",
+        "banks",
+        "shallows",
+        "streams",
+        "islands",
+        "stones",
+        "shores",
+        "channels"
+      ],
+      "adjectives": [
+        "misty",
+        "reedy",
+        "green",
+        "tranquil"
+      ],
+      "adverbs": [
+        "slowly",
+        "quietly",
+        "gently",
+        "softly"
+      ]
+    },
+    {
+      "id": "moon",
+      "subjects": [
+        "rockets",
+        "satellites",
+        "shuttles",
+        "probes",
+        "orbiters",
+        "spaceships",
+        "rovers",
+        "comets",
+        "meteors",
+        "asteroids",
+        "planets",
+        "moons",
+        "stars",
+        "constellations",
+        "saucers",
+        "telescopes"
+      ],
+      "intransitive": [
+        "glimmered",
+        "drifted",
+        "rotated",
+        "sparkled",
+        "travelled",
+        "moved",
+        "shimmered",
+        "circled"
+      ],
+      "transitive": [
+        "passed",
+        "approached",
+        "observed",
+        "orbited"
+      ],
+      "objects": [
+        "craters",
+        "ridges",
+        "rocks",
+        "mountains",
+        "shadows",
+        "planets",
+        "moons",
+        "stars"
+      ],
+      "adjectives": [
+        "lunar",
+        "cosmic",
+        "stellar",
+        "celestial"
+      ],
+      "adverbs": [
+        "silently",
+        "steadily",
+        "slowly",
+        "brightly"
+      ]
+    },
+    {
+      "id": "london-bridge",
+      "subjects": [
+        "boats",
+        "barges",
+        "ferries",
+        "tugs",
+        "yachts",
+        "dinghies",
+        "cruisers",
+        "canoes",
+        "kayaks",
+        "rowboats",
+        "steamers",
+        "liners",
+        "vessels",
+        "launches",
+        "schooners",
+        "cutters"
+      ],
+      "intransitive": [
+        "floated",
+        "sailed",
+        "drifted",
+        "rocked",
+        "bobbed",
+        "glided",
+        "moved",
+        "docked"
+      ],
+      "transitive": [
+        "passed",
+        "approached",
+        "crossed",
+        "followed"
+      ],
+      "objects": [
+        "arches",
+        "bridges",
+        "piers",
+        "banks",
+        "lights",
+        "waves",
+        "buoys",
+        "shores"
+      ],
+      "adjectives": [
+        "nautical",
+        "sturdy",
+        "colourful",
+        "gleaming"
+      ],
+      "adverbs": [
+        "steadily",
+        "slowly",
+        "gracefully",
+        "gently"
+      ]
+    }
+  ]
+}
