@@ -14,6 +14,8 @@ on:
       - 'experiments/mnemonic/distinct_palette_pair_mass.py'
       - 'experiments/mnemonic/distinct_palette_actor_mass.py'
       - 'tests/test_distinct_palette_actor_mass.py'
+      - 'experiments/mnemonic/glimmerfable-ranking-ablation-summary.mjs'
+      - 'tests/glimmerfable-ranking-ablation.test.mjs'
       - 'tests/test_distinct_palette_pair_mass.py'
       - 'tests/test_pair_mass_bitsets.py'
       - 'experiments/mnemonic/glimmerfable-distinct-palette-census.mjs'
@@ -126,7 +128,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/glimmerfable-scene-fragments.test.mjs tests/glimmerfable-described-commands.test.mjs tests/glimmerfable-palette-readiness.test.mjs tests/glimmerfable-branching-debt.test.mjs tests/glimmerfable-structural-capacity.test.mjs tests/glimmerfable-diverse-language.test.mjs tests/glimmerfable-opening-universe-audit.test.mjs tests/glimmerfable-named-subjects.test.mjs tests/glimmerfable-capacity-gap.test.mjs tests/glimmerfable-described-actor-events.test.mjs tests/glimmerfable-prefix-disjoint-pairs.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
+      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/glimmerfable-scene-fragments.test.mjs tests/glimmerfable-described-commands.test.mjs tests/glimmerfable-palette-readiness.test.mjs tests/glimmerfable-branching-debt.test.mjs tests/glimmerfable-structural-capacity.test.mjs tests/glimmerfable-diverse-language.test.mjs tests/glimmerfable-opening-universe-audit.test.mjs tests/glimmerfable-named-subjects.test.mjs tests/glimmerfable-capacity-gap.test.mjs tests/glimmerfable-described-actor-events.test.mjs tests/glimmerfable-prefix-disjoint-pairs.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs tests/glimmerfable-ranking-ablation.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
@@ -328,4 +330,40 @@ jobs:
           name: glimmerfable-entropy-branching-${{ matrix.variant }}-${{ matrix.policy }}
           path: census-results/
           if-no-files-found: warn
+          retention-days: 90
+
+  ranking-ablation:
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-entropy-branching-actor-adaptive-pair-only-portfolio-exact
+          path: ablation/pair-exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-entropy-branching-actor-adaptive-portfolio-exact
+          path: ablation/full-exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-entropy-branching-actor-adaptive-pair-only-portfolio-near-phone
+          path: ablation/pair-near-phone
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-entropy-branching-actor-adaptive-portfolio-near-phone
+          path: ablation/full-near-phone
+      - name: Verify matched ranking ablation and summarize outcomes
+        run: node experiments/mnemonic/glimmerfable-ranking-ablation-summary.mjs ablation/pair-exact ablation/full-exact ablation/pair-near-phone ablation/full-near-phone ablation-results
+      - name: Publish matched ablation summary
+        run: cat ablation-results/ranking-ablation-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-ranking-ablation-summary
+          path: ablation-results/
+          if-no-files-found: error
           retention-days: 90
