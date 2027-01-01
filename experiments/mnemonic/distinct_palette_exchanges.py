@@ -1,0 +1,88 @@
+"""Bounded cardinality-increasing exchanges under the existing lexical rules."""
+from collections import defaultdict
+from itertools import combinations
+
+def improve_palette(words, records, strict, kept, slots, priority, select, near_keys, deletion_keys,
+                    max_candidates=24, max_checks=200000):
+    assert 2 <= max_candidates <= 64 and 1 <= max_checks <= 1000000
+    current=set(kept)
+    features={}
+    for w in sorted(set(words)):
+        row=records[w]
+        if not row["phones"] or not row["senses"]:
+            continue
+        f={k:set(row[k+"s"]) for k in ("sense","lemma","phone")}
+        f["similar"]=set(row.get("similar",()))
+        f["near"]=set().union(*(near_keys(p) for p in f["phone"])) if strict else set()
+        f["deletion"]=set().union(*(deletion_keys(p) for p in f["phone"])) if strict else set()
+        features[w]=f
+    relations=[("sense","sense"),("lemma","lemma"),("phone","phone"),
+               ("similar","sense"),("sense","similar")]
+    if strict:
+        relations += [("near","near"),("phone","deletion"),("deletion","phone")]
+    indexes={k:defaultdict(set) for k in ("sense","lemma","phone","similar","near","deletion")}
+    membership=defaultdict(set)
+    for slot,ws in slots.items():
+        for w in ws:membership[w].add(slot)
+    occupied=defaultdict(int)
+    def insert(w):
+        for k,values in features[w].items():
+            for v in values:indexes[k][v].add(w)
+        for slot in membership[w]:occupied[slot]+=1
+    def remove(w):
+        for k,values in features[w].items():
+            for v in values:
+                indexes[k][v].remove(w)
+                if not indexes[k][v]:del indexes[k][v]
+        for slot in membership[w]:occupied[slot]-=1
+    for w in sorted(current):insert(w)
+    required={s for s,n in occupied.items() if n}
+    def blockers(w):
+        result=set()
+        f=features[w]
+        for a,b in relations:
+            for v in f[a]:
+                result.update(indexes[b].get(v,()))
+                if len(result)>1:return result
+        return result
+    def compatible(x,y):
+        return not any(features[x][a]&features[y][b] for a,b in relations)
+    buckets=defaultdict(list)
+    for w in sorted(set(features)-current):
+        hits=blockers(w)
+        if len(hits)==1:buckets[next(iter(hits))].append(w)
+    # Candidate cap limits search, not the lexical screen. Prefer scarce
+    # roles then higher frequency, with deterministic lexical ties.
+    checks=0; exchanges=[]; truncated=0; exhausted=False
+    for old in sorted(buckets):
+        if old not in current:continue
+        candidates=sorted(buckets[old],key=lambda w:(-priority.get(w,0),-records[w]["zipf"],w))
+        if len(candidates)>max_candidates:truncated+=1
+        candidates=[w for w in candidates[:max_candidates] if w not in current and blockers(w)=={old}]
+        critical={s for s in membership[old] if occupied[s]==1}
+        for x,y in combinations(candidates,2):
+            if checks>=max_checks:
+                exhausted=True
+                break
+            checks+=1
+            if not critical <= membership[x]|membership[y] or not compatible(x,y):continue
+            remove(old);current.remove(old)
+            insert(x);insert(y);current.update((x,y))
+            exchanges.append({"removed":old,"added":[x,y]})
+            break
+        if exhausted:break
+    # Refill the complete original pool. The supplied selector remains
+    # authoritative for every conflict and all final rejection witnesses.
+    # Alias-priority wrappers can alter this ordering; refuse any result
+    # which does not retain the verified exchanged set.
+    priority2={w:int(w in current) for w in words}
+    final,rejected=select(words,records,strict,priority2)
+    if not current<=set(final):
+        return None,None,{"status":"refused-refill-order","exchanges":len(exchanges),"checks":checks}
+    verified,unexpected=select(final,records,strict)
+    assert verified==final and not unexpected
+    assert len(final)>=len(kept)+len(exchanges)
+    assert required<={s for w in final for s in membership[w]}
+    return final,rejected,{"status":"complete","initialWords":len(kept),"finalWords":len(final),
+        "exchanges":len(exchanges),"refilled":len(final)-len(current),"checks":checks,
+        "truncatedBuckets":truncated,"checkBudgetExhausted":exhausted,"examples":exchanges[:16]}
