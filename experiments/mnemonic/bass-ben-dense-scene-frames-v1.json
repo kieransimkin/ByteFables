@@ -1,0 +1,599 @@
+{
+  "schema": "BFL-bass-ben-dense-scene-frames/1",
+  "status": "authored-research-draft",
+  "provenance": "Scene-specific editorial object classes and verb frames, not verified canon. All four existing scene actors may use each frame; individual combinations not human-reviewed.",
+  "frames": [
+    {
+      "scene": "kitchen-disco",
+      "verbs": [
+        "checked",
+        "inspected",
+        "examined",
+        "tested"
+      ],
+      "objects": [
+        "mixers",
+        "speakers",
+        "headphones",
+        "decks",
+        "cables",
+        "controllers",
+        "samplers",
+        "amplifiers",
+        "microphones",
+        "turntables",
+        "keyboards",
+        "adapters",
+        "synths",
+        "recorders",
+        "pedals",
+        "switches"
+      ],
+      "modifiers": [
+        "portable",
+        "wireless",
+        "vintage",
+        "compact",
+        "sturdy",
+        "colourful",
+        "shiny",
+        "silver"
+      ]
+    },
+    {
+      "scene": "kitchen-disco",
+      "verbs": [
+        "hung",
+        "positioned",
+        "moved",
+        "sorted"
+      ],
+      "objects": [
+        "lanterns",
+        "balloons",
+        "banners",
+        "ribbons",
+        "flags",
+        "ornaments",
+        "posters",
+        "garlands",
+        "decorations",
+        "streamers",
+        "signs",
+        "bunting",
+        "curtains",
+        "tassels",
+        "mirrors",
+        "pictures"
+      ],
+      "modifiers": [
+        "colourful",
+        "bright",
+        "sparkling",
+        "shiny",
+        "golden",
+        "silver",
+        "festive",
+        "tiny"
+      ]
+    },
+    {
+      "scene": "drusillas-zoo",
+      "verbs": [
+        "photographed",
+        "sketched",
+        "admired",
+        "noticed"
+      ],
+      "objects": [
+        "lemurs",
+        "penguins",
+        "meerkats",
+        "monkeys",
+        "otters",
+        "parrots",
+        "flamingos",
+        "zebras",
+        "llamas",
+        "goats",
+        "tortoises",
+        "rabbits",
+        "butterflies",
+        "insects",
+        "birds",
+        "flowers"
+      ],
+      "modifiers": [
+        "tiny",
+        "colourful",
+        "curious",
+        "lively",
+        "sleepy",
+        "playful",
+        "unusual",
+        "bright"
+      ]
+    },
+    {
+      "scene": "drusillas-zoo",
+      "verbs": [
+        "packed",
+        "carried",
+        "gathered",
+        "sorted"
+      ],
+      "objects": [
+        "mangoes",
+        "bananas",
+        "pears",
+        "apples",
+        "peaches",
+        "grapes",
+        "plums",
+        "berries",
+        "oranges",
+        "melons",
+        "pineapples",
+        "papayas",
+        "apricots",
+        "figs",
+        "dates",
+        "cherries"
+      ],
+      "modifiers": [
+        "ripe",
+        "juicy",
+        "sweet",
+        "fresh",
+        "tiny",
+        "golden",
+        "delicious",
+        "colourful"
+      ]
+    },
+    {
+      "scene": "fish-tank",
+      "verbs": [
+        "cleaned",
+        "scrubbed",
+        "rinsed",
+        "washed"
+      ],
+      "objects": [
+        "pumps",
+        "filters",
+        "hoses",
+        "valves",
+        "pipes",
+        "nets",
+        "bowls",
+        "buckets",
+        "tanks",
+        "tubes",
+        "stones",
+        "shells",
+        "pebbles",
+        "ornaments",
+        "trays",
+        "containers"
+      ],
+      "modifiers": [
+        "tiny",
+        "sturdy",
+        "colourful",
+        "smooth",
+        "shiny",
+        "silver",
+        "clear",
+        "small"
+      ]
+    },
+    {
+      "scene": "fish-tank",
+      "verbs": [
+        "photographed",
+        "sketched",
+        "admired",
+        "noticed"
+      ],
+      "objects": [
+        "corals",
+        "anemones",
+        "shells",
+        "fish",
+        "seahorses",
+        "snails",
+        "crabs",
+        "shrimps",
+        "bubbles",
+        "ripples",
+        "reflections",
+        "plants",
+        "reeds",
+        "stones",
+        "pebbles",
+        "caves"
+      ],
+      "modifiers": [
+        "tiny",
+        "colourful",
+        "sparkling",
+        "bright",
+        "mysterious",
+        "golden",
+        "silver",
+        "unusual"
+      ]
+    },
+    {
+      "scene": "farmyard",
+      "verbs": [
+        "carried",
+        "stacked",
+        "moved",
+        "gathered"
+      ],
+      "objects": [
+        "baskets",
+        "buckets",
+        "boxes",
+        "crates",
+        "sacks",
+        "bundles",
+        "bales",
+        "tools",
+        "trays",
+        "bowls",
+        "tubs",
+        "blankets",
+        "mats",
+        "ropes",
+        "boards",
+        "logs"
+      ],
+      "modifiers": [
+        "small",
+        "sturdy",
+        "colourful",
+        "heavy",
+        "light",
+        "wooden",
+        "empty",
+        "dusty"
+      ]
+    },
+    {
+      "scene": "farmyard",
+      "verbs": [
+        "photographed",
+        "sketched",
+        "noticed",
+        "examined"
+      ],
+      "objects": [
+        "chickens",
+        "ducks",
+        "sheep",
+        "cows",
+        "goats",
+        "lambs",
+        "geese",
+        "ponies",
+        "horses",
+        "pigs",
+        "donkeys",
+        "rabbits",
+        "hens",
+        "chicks",
+        "turkeys",
+        "calves"
+      ],
+      "modifiers": [
+        "sleepy",
+        "tiny",
+        "curious",
+        "friendly",
+        "noisy",
+        "lively",
+        "playful",
+        "hungry"
+      ]
+    },
+    {
+      "scene": "snowy-dance-floor",
+      "verbs": [
+        "checked",
+        "tested",
+        "inspected",
+        "examined"
+      ],
+      "objects": [
+        "heaters",
+        "lamps",
+        "speakers",
+        "cables",
+        "mixers",
+        "controllers",
+        "microphones",
+        "amplifiers",
+        "switches",
+        "lanterns",
+        "batteries",
+        "plugs",
+        "adapters",
+        "sensors",
+        "timers",
+        "motors"
+      ],
+      "modifiers": [
+        "portable",
+        "wireless",
+        "vintage",
+        "compact",
+        "sturdy",
+        "colourful",
+        "shiny",
+        "silver"
+      ]
+    },
+    {
+      "scene": "snowy-dance-floor",
+      "verbs": [
+        "hung",
+        "arranged",
+        "positioned",
+        "moved"
+      ],
+      "objects": [
+        "baubles",
+        "stars",
+        "ribbons",
+        "garlands",
+        "flags",
+        "ornaments",
+        "banners",
+        "streamers",
+        "lanterns",
+        "decorations",
+        "bells",
+        "wreaths",
+        "bows",
+        "curtains",
+        "tassels",
+        "posters"
+      ],
+      "modifiers": [
+        "colourful",
+        "bright",
+        "sparkling",
+        "shiny",
+        "golden",
+        "silver",
+        "festive",
+        "tiny"
+      ]
+    },
+    {
+      "scene": "pond",
+      "verbs": [
+        "noticed",
+        "examined",
+        "admired",
+        "studied"
+      ],
+      "objects": [
+        "frogs",
+        "ducks",
+        "dragonflies",
+        "beetles",
+        "tadpoles",
+        "newts",
+        "snails",
+        "fish",
+        "insects",
+        "butterflies",
+        "reeds",
+        "lilies",
+        "flowers",
+        "leaves",
+        "ripples",
+        "bubbles"
+      ],
+      "modifiers": [
+        "tiny",
+        "green",
+        "colourful",
+        "shiny",
+        "lively",
+        "curious",
+        "sleepy",
+        "unusual"
+      ]
+    },
+    {
+      "scene": "pond",
+      "verbs": [
+        "gathered",
+        "carried",
+        "sorted",
+        "arranged"
+      ],
+      "objects": [
+        "pebbles",
+        "shells",
+        "leaves",
+        "twigs",
+        "petals",
+        "seeds",
+        "feathers",
+        "stones",
+        "reeds",
+        "sticks",
+        "flowers",
+        "grasses",
+        "cones",
+        "blossoms",
+        "moss",
+        "berries"
+      ],
+      "modifiers": [
+        "tiny",
+        "colourful",
+        "smooth",
+        "shiny",
+        "golden",
+        "silver",
+        "unusual",
+        "bright"
+      ]
+    },
+    {
+      "scene": "moon",
+      "verbs": [
+        "collected",
+        "gathered",
+        "packed",
+        "carried"
+      ],
+      "objects": [
+        "rocks",
+        "pebbles",
+        "stones",
+        "crystals",
+        "samples",
+        "fragments",
+        "minerals",
+        "meteorites",
+        "shards",
+        "fossils",
+        "nuggets",
+        "gems",
+        "specimens",
+        "dust",
+        "clumps",
+        "boulders"
+      ],
+      "modifiers": [
+        "tiny",
+        "rocky",
+        "mysterious",
+        "silver",
+        "golden",
+        "unusual",
+        "smooth",
+        "glittering"
+      ]
+    },
+    {
+      "scene": "moon",
+      "verbs": [
+        "checked",
+        "tested",
+        "inspected",
+        "examined"
+      ],
+      "objects": [
+        "lamps",
+        "batteries",
+        "switches",
+        "wires",
+        "helmets",
+        "radios",
+        "sensors",
+        "cameras",
+        "tools",
+        "scanners",
+        "antennas",
+        "controllers",
+        "meters",
+        "oxygenators",
+        "torches",
+        "monitors"
+      ],
+      "modifiers": [
+        "portable",
+        "wireless",
+        "compact",
+        "sturdy",
+        "colourful",
+        "shiny",
+        "silver",
+        "tiny"
+      ]
+    },
+    {
+      "scene": "london-bridge",
+      "verbs": [
+        "studied",
+        "examined",
+        "inspected",
+        "noticed"
+      ],
+      "objects": [
+        "bridges",
+        "towers",
+        "boats",
+        "barges",
+        "ferries",
+        "buildings",
+        "rooftops",
+        "statues",
+        "monuments",
+        "landmarks",
+        "arches",
+        "pillars",
+        "streets",
+        "signs",
+        "railings",
+        "pavements"
+      ],
+      "modifiers": [
+        "historic",
+        "tall",
+        "distant",
+        "unusual",
+        "golden",
+        "colourful",
+        "familiar",
+        "old"
+      ]
+    },
+    {
+      "scene": "london-bridge",
+      "verbs": [
+        "carried",
+        "packed",
+        "unpacked",
+        "sorted"
+      ],
+      "objects": [
+        "bags",
+        "baskets",
+        "boxes",
+        "parcels",
+        "packages",
+        "maps",
+        "books",
+        "brochures",
+        "souvenirs",
+        "postcards",
+        "cameras",
+        "notebooks",
+        "umbrellas",
+        "scarves",
+        "gloves",
+        "blankets"
+      ],
+      "modifiers": [
+        "small",
+        "sturdy",
+        "colourful",
+        "heavy",
+        "light",
+        "wooden",
+        "empty",
+        "dusty"
+      ]
+    }
+  ]
+}
