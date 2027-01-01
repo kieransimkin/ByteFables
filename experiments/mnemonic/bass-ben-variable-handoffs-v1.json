@@ -1,0 +1,183 @@
+{
+  "schema": "BFL-bass-ben-variable-handoffs/1",
+  "status": "authored-research-draft",
+  "provenance": "Second editorial resource per directed journey. Original acquisition verbs and manner choices inherited unchanged. Resource selection is bound by the first progress marker. Fictional goal associations, not confirmed canon or practical advice.",
+  "alternatives": [
+    {
+      "from": "kitchen-disco",
+      "resource": "candles",
+      "actions": [
+        [
+          "light",
+          "lanterns"
+        ],
+        [
+          "illuminate",
+          "windows"
+        ],
+        [
+          "brighten",
+          "pathways"
+        ],
+        [
+          "light",
+          "rooms"
+        ]
+      ]
+    },
+    {
+      "from": "snowy-dance-floor",
+      "resource": "cookbooks",
+      "actions": [
+        [
+          "bake",
+          "cupcakes"
+        ],
+        [
+          "prepare",
+          "biscuits"
+        ],
+        [
+          "make",
+          "pastries"
+        ],
+        [
+          "bake",
+          "donuts"
+        ]
+      ]
+    },
+    {
+      "from": "drusillas-zoo",
+      "resource": "mangoes",
+      "actions": [
+        [
+          "attract",
+          "ducks"
+        ],
+        [
+          "lure",
+          "ducks"
+        ],
+        [
+          "guide",
+          "ducks"
+        ],
+        [
+          "tempt",
+          "ducks"
+        ]
+      ]
+    },
+    {
+      "from": "pond",
+      "resource": "crates",
+      "actions": [
+        [
+          "carry",
+          "mangoes"
+        ],
+        [
+          "deliver",
+          "bananas"
+        ],
+        [
+          "transport",
+          "pears"
+        ],
+        [
+          "distribute",
+          "fruit"
+        ]
+      ]
+    },
+    {
+      "from": "fish-tank",
+      "resource": "tambourines",
+      "actions": [
+        [
+          "perform",
+          "rhythms"
+        ],
+        [
+          "play",
+          "music"
+        ],
+        [
+          "accompany",
+          "musicians"
+        ],
+        [
+          "produce",
+          "beats"
+        ]
+      ]
+    },
+    {
+      "from": "moon",
+      "resource": "keyboards",
+      "actions": [
+        [
+          "perform",
+          "melodies"
+        ],
+        [
+          "play",
+          "music"
+        ],
+        [
+          "create",
+          "tunes"
+        ],
+        [
+          "accompany",
+          "rhythms"
+        ]
+      ]
+    },
+    {
+      "from": "farmyard",
+      "resource": "pulleys",
+      "actions": [
+        [
+          "hoist",
+          "beams"
+        ],
+        [
+          "lift",
+          "supports"
+        ],
+        [
+          "position",
+          "railings"
+        ],
+        [
+          "raise",
+          "arches"
+        ]
+      ]
+    },
+    {
+      "from": "london-bridge",
+      "resource": "whistles",
+      "actions": [
+        [
+          "summon",
+          "sheep"
+        ],
+        [
+          "attract",
+          "sheep"
+        ],
+        [
+          "guide",
+          "sheep"
+        ],
+        [
+          "call",
+          "sheep"
+        ]
+      ]
+    }
+  ]
+}
