@@ -1,0 +1,238 @@
+{
+  "schema": "BFL-syntaxfable-pos-granularity-hosted-summary/1",
+  "workflowRun": 53078783844,
+  "artifactId": 18377083067,
+  "sourceCommit": "dbfdb94eb62b3f01bed3ab1c3706c007c80a6ce3",
+  "artifactSha256": "93185ab4be4d52f0cf5c98a948b850271f8eff61cfe44215b5ebe2bc614eb3c5",
+  "reportSha256": "69cf506582b86e456de54f421db4c0b961f66e8850063093450c6d9281709e1a",
+  "environmentSha256": "bd9dbeac0fd568dad4394fd4fb93d0d03e0e64a1df15d2d5849b48b8d92082df",
+  "parserFeatureSha256": "dfc23f28f635c79ac8548952f4c91c2e00ce55d2dcc65e65af020b3af0d4c719",
+  "coarseFeatureSha256": "04593cba1922c348dc1866a4eddf167b1006d3028a2dd69eb85963f389193aea",
+  "foldIntegerCountsSha256": "e23e586c45c465639c343d35134a38c81ceef64e06e0b293cd56b35f22bdd983",
+  "priorFoldIntegerCountsSha256": "0ea0b005a16da169fcd6a061e2401b65de0a581a878b42096d077652f927e526",
+  "sources": 17,
+  "heldRows": 8551,
+  "foldArmChecks": 340,
+  "pairComparisons": 33740100,
+  "summary": {
+    "class-bigram": {
+      "concordant": 891138,
+      "discordant": 794540,
+      "tied": 1327,
+      "macroAuc": 0.5279564373174632,
+      "withinSourcePairWeightedAuc": 0.5286300277711091
+    },
+    "class-plus-skip": {
+      "concordant": 906799,
+      "discordant": 778943,
+      "tied": 1263,
+      "macroAuc": 0.5473540673349981,
+      "withinSourcePairWeightedAuc": 0.5378943749425757
+    },
+    "class-plus-trigram": {
+      "concordant": 890698,
+      "discordant": 795044,
+      "tied": 1263,
+      "macroAuc": 0.5394364131942906,
+      "withinSourcePairWeightedAuc": 0.5283502419969117
+    },
+    "class-structure": {
+      "concordant": 898182,
+      "discordant": 787560,
+      "tied": 1263,
+      "macroAuc": 0.5468770900926977,
+      "withinSourcePairWeightedAuc": 0.5327865062640597
+    },
+    "coarse-morph": {
+      "concordant": 931266,
+      "discordant": 753327,
+      "tied": 2412,
+      "macroAuc": 0.5571291097953308,
+      "withinSourcePairWeightedAuc": 0.5527381365200459
+    },
+    "coarse-pos": {
+      "concordant": 895358,
+      "discordant": 785856,
+      "tied": 5791,
+      "macroAuc": 0.5528103646624789,
+      "withinSourcePairWeightedAuc": 0.5324545570404355
+    },
+    "combined": {
+      "concordant": 914150,
+      "discordant": 772767,
+      "tied": 88,
+      "macroAuc": 0.5559163010608015,
+      "withinSourcePairWeightedAuc": 0.5419035509675431
+    },
+    "combined-coarse": {
+      "concordant": 919620,
+      "discordant": 767317,
+      "tied": 68,
+      "macroAuc": 0.5706853216178925,
+      "withinSourcePairWeightedAuc": 0.5451400558978782
+    },
+    "combined-coarse-morph": {
+      "concordant": 932275,
+      "discordant": 754666,
+      "tied": 64,
+      "macroAuc": 0.5696793963409827,
+      "withinSourcePairWeightedAuc": 0.5526403300523709
+    },
+    "combined-dependency": {
+      "concordant": 914915,
+      "discordant": 772028,
+      "tied": 62,
+      "macroAuc": 0.5635548266452607,
+      "withinSourcePairWeightedAuc": 0.5423493113535526
+    },
+    "combined-parser": {
+      "concordant": 928070,
+      "discordant": 758873,
+      "tied": 62,
+      "macroAuc": 0.5759346439717741,
+      "withinSourcePairWeightedAuc": 0.5501471542763655
+    },
+    "combined-pos": {
+      "concordant": 931079,
+      "discordant": 755862,
+      "tied": 64,
+      "macroAuc": 0.5762908838833178,
+      "withinSourcePairWeightedAuc": 0.5519313813533451
+    },
+    "combined-structure": {
+      "concordant": 915101,
+      "discordant": 771822,
+      "tied": 82,
+      "macroAuc": 0.5628749132386348,
+      "withinSourcePairWeightedAuc": 0.5424654935818211
+    },
+    "constant": {
+      "concordant": 0,
+      "discordant": 0,
+      "tied": 1687005,
+      "macroAuc": 0.5,
+      "withinSourcePairWeightedAuc": 0.5
+    },
+    "dependency-edges": {
+      "concordant": 866649,
+      "discordant": 817091,
+      "tied": 3265,
+      "macroAuc": 0.5265193223001795,
+      "withinSourcePairWeightedAuc": 0.5146881603788963
+    },
+    "lexical-bigram": {
+      "concordant": 906925,
+      "discordant": 779828,
+      "tied": 252,
+      "macroAuc": 0.5498961286322104,
+      "withinSourcePairWeightedAuc": 0.5376694200669233
+    },
+    "pos-bigram": {
+      "concordant": 926988,
+      "discordant": 756506,
+      "tied": 3511,
+      "macroAuc": 0.5677757119104098,
+      "withinSourcePairWeightedAuc": 0.5505280067338271
+    },
+    "pos-dependency": {
+      "concordant": 919552,
+      "discordant": 764379,
+      "tied": 3074,
+      "macroAuc": 0.5687179579360655,
+      "withinSourcePairWeightedAuc": 0.545990675783415
+    },
+    "pos-sequence": {
+      "concordant": 924686,
+      "discordant": 758822,
+      "tied": 3497,
+      "macroAuc": 0.5710102566131212,
+      "withinSourcePairWeightedAuc": 0.5491593089528484
+    },
+    "pos-trigram": {
+      "concordant": 907630,
+      "discordant": 775872,
+      "tied": 3503,
+      "macroAuc": 0.5600140297347554,
+      "withinSourcePairWeightedAuc": 0.5390508623270234
+    }
+  },
+  "sourceOmission": {
+    "macroWinnerCounts": {
+      "combined-pos": 14,
+      "combined-parser": 3
+    },
+    "pairWeightedWinnerCounts": {
+      "coarse-morph": 11,
+      "combined-coarse-morph": 4,
+      "combined-pos": 1,
+      "pos-bigram": 1
+    },
+    "contrasts": [
+      {
+        "arm": "combined-pos",
+        "control": "combined-parser",
+        "fullMacroDelta": 0.00035623991154369675,
+        "minOmittedDelta": -0.0009180376471763091,
+        "maxOmittedDelta": 0.0014201715726818408,
+        "positive": 14,
+        "negative": 3,
+        "tied": 0
+      },
+      {
+        "arm": "combined-pos",
+        "control": "combined-structure",
+        "fullMacroDelta": 0.013415970644682992,
+        "minOmittedDelta": 0.009700633060690255,
+        "maxOmittedDelta": 0.01648186242699696,
+        "positive": 17,
+        "negative": 0,
+        "tied": 0
+      },
+      {
+        "arm": "combined-parser",
+        "control": "combined-structure",
+        "fullMacroDelta": 0.013059730733139296,
+        "minOmittedDelta": 0.009385929706328816,
+        "maxOmittedDelta": 0.017399900074173268,
+        "positive": 17,
+        "negative": 0,
+        "tied": 0
+      },
+      {
+        "arm": "combined-coarse",
+        "control": "combined-pos",
+        "fullMacroDelta": -0.005605562265425262,
+        "minOmittedDelta": -0.008494972407014342,
+        "maxOmittedDelta": -0.003939780874756278,
+        "positive": 0,
+        "negative": 17,
+        "tied": 0
+      },
+      {
+        "arm": "combined-coarse-morph",
+        "control": "combined-pos",
+        "fullMacroDelta": -0.00661148754233506,
+        "minOmittedDelta": -0.008725188381221022,
+        "maxOmittedDelta": -0.00534672470523774,
+        "positive": 0,
+        "negative": 17,
+        "tied": 0
+      }
+    ],
+    "pairMassTopThree": [
+      {
+        "source": "ks08",
+        "pairs": 624726
+      },
+      {
+        "source": "l-93",
+        "pairs": 359073
+      },
+      {
+        "source": "r-67",
+        "pairs": 198100
+      }
+    ]
+  },
+  "limitations": "Independent arithmetic audit of hosted scores; omission from aggregation only, not a refit or confidence interval; no selection."
+}

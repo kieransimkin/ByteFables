@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/syntaxfable-pos-granularity.py'
+      - 'experiments/mnemonic/syntaxfable-source-influence.py'
+      - 'tests/test_syntaxfable_source_influence.py'
+      - 'docs/research-paper/syntaxfable-pos-granularity-hosted-summary-v1.json'
       - 'experiments/mnemonic/syntaxfable-parser-ablation.py'
       - 'experiments/mnemonic/syntaxfable-parser-features.py'
       - 'experiments/mnemonic/syntaxfable-parser-constraints.txt'
@@ -33,6 +36,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_syntaxfable_pos_granularity.py -v
+      - run: python -m unittest discover -s tests -p test_syntaxfable_source_influence.py -v
       - name: Download and verify official model wheel
         run: |
           curl --fail --silent --show-error --location --retry 3 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl -o en_core_web_sm-3.8.0-py3-none-any.whl
@@ -63,11 +67,14 @@ jobs:
         run: curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw/in_domain_train.tsv -o in_domain_train.tsv
       - name: Reproduce previous arms and compare tag granularity
         run: python experiments/mnemonic/syntaxfable-pos-granularity.py in_domain_train.tsv docs/research-paper/syntaxfable-structural-features-independent-summary-v1.json docs/research-paper/syntaxfable-parser-hosted-summary-v1.json docs/research-paper/syntaxfable-parser-ablation-hosted-summary-v1.json --model-wheel en_core_web_sm-3.8.0-py3-none-any.whl > syntaxfable-pos-granularity.json
+      - name: Audit all twenty arms and source sensitivity
+        run: python experiments/mnemonic/syntaxfable-source-influence.py syntaxfable-pos-granularity.json --prior docs/research-paper/syntaxfable-pos-granularity-hosted-summary-v1.json > syntaxfable-source-influence.json
       - uses: actions/upload-artifact@v4
         with:
           name: syntaxfable-pos-granularity
           path: |
             syntaxfable-pos-granularity.json
+            syntaxfable-source-influence.json
             syntaxfable-parser-environment.txt
           if-no-files-found: error
       - name: Retain environment if evaluation fails
