@@ -46,7 +46,6 @@ def load_paradigm(path, expected=1000):
                f'{path.stem}: Paradigm metadata')
         for key in ('sentence_good','sentence_bad'):
             b.need(isinstance(r[key],str) and bool(r[key].strip()),'Sentence')
-        b.need(r['sentence_good']!=r['sentence_bad'],'Identical raw pair')
         i=r['pairID']
         b.need(type(i) is int or isinstance(i,str) and i.isdecimal(),'Pair ID type')
         i=int(i)
@@ -78,7 +77,8 @@ def preflight(paths):
             raise ValueError(f'{path.name}: {exc}') from exc
         manifest.append(dict(uid=path.stem,sourceField=records[0]['field'],
             field=canonical_field(records[0]['field']),category=records[0]['linguistics_term'],
-            dataSha256=sha,pairs=len(records)))
+            dataSha256=sha,pairs=len(records),
+            rawIdentical=sum(r['sentence_good']==r['sentence_bad'] for r in records)))
     b.need(len(manifest)==67 and sum(p['pairs'] for p in manifest)==67000,'Challenge coverage')
     b.need(len({p['category'] for p in manifest})==12 and {p['field'] for p in manifest}==FIELDS,
            'Challenge metadata coverage')
@@ -161,11 +161,15 @@ def evaluate(paths,models,nlp,train_texts):
         for i,r in enumerate(records):
             good,bad=r['sentence_good'],r['sentence_bad']
             gn,bn=b.normalized(good),b.normalized(bad)
+            raw_identical=good==bad
+            good_scores=scores(good,cache[2*i],models)
+            # Equal input must receive equal scores; retain the source pair as a tie.
+            bad_scores=dict(good_scores) if raw_identical else scores(bad,cache[2*i+1],models)
             rows.append(dict(pairID=int(r['pairID']),goodSha256=digest(good.encode()),
                 badSha256=digest(bad.encode()),trainOverlap=gn in train_texts or bn in train_texts,
-                normalizedIdentical=gn==bn,
-                goodScores=scores(good,cache[2*i],models),
-                badScores=scores(bad,cache[2*i+1],models)))
+                rawIdentical=raw_identical,normalizedIdentical=gn==bn,
+                goodScores=good_scores,badScores=bad_scores))
+        b.need(sum(r['rawIdentical'] for r in rows)==meta['rawIdentical'],'Raw-identical manifest count')
         distinct=[r for r in rows if not r['trainOverlap']]
         paradigms.append(dict(**meta,
             excludedTrainOverlap=len(rows)-len(distinct),
