@@ -31,17 +31,29 @@ jobs:
       - run: python -m unittest discover -s tests -p test_syntaxfable_codec_review_pilot.py -v
       - run: python -m unittest discover -s tests -p test_syntaxfable_codec_review_analysis.py -v
   chromium-fixtures:
-    runs-on: ubuntu-latest
+    # Playwright 1.57.0 has native dependencies for Ubuntu 24.04, not 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Record runner environment
+        run: |
+          mkdir -p browser-fixture-evidence
+          cat /etc/os-release > browser-fixture-evidence/os-release.txt
+          python --version > browser-fixture-evidence/python-version.txt
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
       - name: Install pinned browser harness
         run: |
           python -m pip install playwright==1.57.0
-          python -m playwright install --with-deps chromium
+          python -m pip check
+          python -m pip freeze > browser-fixture-evidence/browser-harness.txt
+      - name: Install supported Chromium and native dependencies
+        run: python -m playwright install --with-deps chromium
       - name: Exercise actual offline browser and Python pipeline
         run: python tests/browser_codec_review.py --output browser-fixture-evidence
       - uses: actions/upload-artifact@v4
