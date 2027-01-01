@@ -44,4 +44,36 @@ class PaletteExchanges(unittest.TestCase):
         self.assertEqual(q["checks"],1)
         self.assertEqual(rejected["absent"]["reason"],"missing-evidence")
         self.assertNotIn("absent",kept)
+    def test_cascading_sweeps_refresh_multiple_blockers(self):
+        from distinct_palette_pair_mass import PairMass
+        rows={"a-hub":rec(["a","b","c"],["AH"]),
+              "a-leaf":rec(["a"],["L"]),"a-branch":rec(["b"],["B"]),
+              "z-hub":rec(["d","e"],["Z"]),
+              "z-leaf":rec(["c","d"],["T"]),"z-branch":rec(["e"],["D"]),
+              "bell":rec(["f"],["EH"])}
+        q=PairMass([{"first":sorted(set(rows)-{"bell"}),"second":["bell"]}],
+                   {w:{"zipf":4,"syllables":1} for w in rows})
+        initial=["a-hub","bell","z-hub"]
+        def run(pool,**kwargs):
+            return improve_palette(pool,rows,False,initial,{"bell":{"bell"}}, {},
+                select_distinct,near_keys,deletion_keys,pair_mass=q,**kwargs)
+        single,_,receipt=run(rows,max_sweeps=1)
+        self.assertEqual(single,["a-branch","a-leaf","bell","z-hub"])
+        self.assertEqual(receipt["sweepExchanges"],[1])
+        self.assertTrue(receipt["sweepBudgetReached"])
+        kept,rejected,receipt=run(rows)
+        self.assertEqual(kept,["a-branch","a-leaf","bell","z-branch","z-leaf"])
+        self.assertEqual(receipt["sweepExchanges"],[1,1,0])
+        self.assertEqual(q(single),(3,3))
+        self.assertEqual(q(kept),(4,4))
+        self.assertEqual(select_distinct(kept,rows)[1],{})
+        self.assertIn(rejected["z-hub"]["with"],kept)
+        self.assertEqual(run(list(reversed(rows)))[0],kept)
+        for budget in ({"max_mass_checks":1},{"max_checks":1}):
+            bounded,_,r=run(rows,**budget)
+            self.assertEqual(bounded,single)
+            self.assertEqual(r["massChecks"],1)
+            self.assertEqual(r["checks"],1)
+            self.assertEqual(r["sweepExchanges"],[1])
+
 if __name__=="__main__":unittest.main()
