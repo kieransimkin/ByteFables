@@ -18,6 +18,7 @@ import {syllableScores} from './glimmerfable-syllable-budget.mjs';
 import {BASE_ID,minimumSchedule} from './checksum-width-ablation.mjs';
 import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
 import {exclusiveEvents,reserveEventSlot,verifyEventTrace,reserveCommandSlot,verifyCommandTrace} from './glimmerfable-event-quota.mjs';
+import {buildTripleCycle,inspectTripleCycle} from './glimmerfable-screened-triple-cycle.mjs';
 import {materializeProjected} from './glimmerfable-direct-tail-materialization.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
 import {createStatefulWordLayout} from './stateful-word-layout.mjs';
@@ -50,31 +51,33 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
  assert.ok([...vocabulary].every(w=>allowed.has(w)));
  const layout=createStatefulWordLayout(genome),trace=traceFor(resource),witnesses=[],openingForms={},groupHits=Object.fromEntries(groups.map(g=>[g.id,0]));
  const memberships=groups.map(g=>({id:g.id,first:new Set(g.first),second:new Set(g.second)}));
- let canonical=0,wordsOnly=0,tailClauses=0,requiredEventClauses=0,requiredCommandClauses=0;
+ let canonical=0,wordsOnly=0,tailClauses=0,requiredEventClauses=0,requiredCommandClauses=0,requiredTripleClauses=0;
  for(const size of SIZES){
   const fixtures=['00'.repeat(size),'ff'.repeat(size),...Array.from({length:size<=33?64:1},(_,i)=>Array.from({length:Math.ceil(size/32)},(_,j)=>sha(DOMAIN+':'+size+':'+i+':'+j)).join('').slice(0,size*2))];
   for(const [index,payload] of fixtures.entries()){
    const e=c.run('encode',[payload]).value;assert.equal(e.tag,'some');const path=trace(e.value);assert.ok(path);
-   const eventCount=variant!=='ordinary'?verifyEventTrace(path):0;
+   const eventCount=['event-quota','event-command-quota'].includes(variant)?verifyEventTrace(path):0;
    const commandCount=variant==='event-command-quota'?verifyCommandTrace(path):0;
    assert.equal(e.value.split(' ').length,schedule[SIZES.indexOf(size)]);assert.deepEqual(c.run('decode',[e.value]).value,{tag:'some',value:payload});canonical++;
    const [op,...tails]=e.value.slice(0,-1).toLowerCase().split('. ').map(s=>s.split(' '));
    assert.ok([2,3].includes(op.length));assert.ok(op.every(w=>allowed.has(w)));
-   assert.ok(tails.every(ws=>ws.length===2&&ws.every(w=>allowed.has(w)&&scores.has(w)&&scores.get(w)>=floor&&syllables.has(w))&&ws.reduce((n,w)=>n+syllables.get(w),0)<=cap));
-   assert.ok(tails.filter(ws=>ws.some(w=>anchors.has(w))).length>=requiredAnchors(mode,tails.length));
+   const mixed=variant==='triple-cycle';
+   assert.ok(tails.every(ws=>(ws.length===2||mixed&&ws.length===3)&&ws.every(w=>allowed.has(w)&&scores.has(w)&&scores.get(w)>=floor&&syllables.has(w))&&ws.reduce((n,w)=>n+syllables.get(w),0)<=cap+(ws.length===3?2:0)));
+   const audit=mixed?inspectTripleCycle(path,tails,anchors):{virtualPairs:tails.length,grounded:tails.filter(ws=>ws.some(w=>anchors.has(w))).length,triples:0,commands:0};
+   assert.ok(audit.grounded>=requiredAnchors(mode,audit.virtualPairs));
    if(size<=33){
     const result=layout.inspect(e.value.replaceAll('.',''));assert.equal(result.status,'unique-payload');assert.equal(result.parseCount,1);assert.equal(result.payload,payload);wordsOnly++;
-    requiredEventClauses+=eventCount;requiredCommandClauses+=commandCount;
+    requiredEventClauses+=eventCount;requiredCommandClauses+=commandCount+audit.commands;requiredTripleClauses+=audit.triples;
     const key=path[0]+':'+op.length;openingForms[key]=(openingForms[key]??0)+1;
-    for(const [a,b] of tails){tailClauses++;for(const g of memberships)if(g.first.has(a)&&g.second.has(b))groupHits[g.id]++;}
+    for(const ws of tails){tailClauses++;if(ws.length===2)for(const g of memberships)if(g.first.has(ws[0])&&g.second.has(ws[1]))groupHits[g.id]++;}
     if(index>=2)witnesses.push({size,index:index-2,text:e.value,textSha256:sha(e.value),opening:path[0]});
    }
   }
  }
- return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,requiredEventClauses,requiredCommandClauses,groupHits,witnesses};
+ return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,requiredEventClauses,requiredCommandClauses,requiredTripleClauses,groupHits,witnesses};
 }
 function main(){
- const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='ordinary']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['ordinary','event-quota','event-command-quota'].includes(variant));
+ const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='ordinary']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['ordinary','event-quota','event-command-quota','triple-cycle'].includes(variant));
  const raw=readFileSync(frozenPath),frozen=JSON.parse(raw),graph=frozen.resources.sentences[0].graph;assert.equal(compileGenome(frozen).id,BASE_ID);
  const lex=JSON.parse(readFileSync(lexPath)),pack=JSON.parse(readFileSync(anchorPath));validateLexicon(lex,graph);validateActionAnchors(pack,graph);assert.equal(pack.baseSha256,sha(raw));
  const evRaw=readFileSync(evidencePath),ev=JSON.parse(evRaw);assert.equal(sha(evRaw),EVIDENCE_SHA);
@@ -100,7 +103,15 @@ function main(){
    try{
     let built=materializeProjected(parent,u,mode,{limits:XL_RESOURCE_LIMITS});
     if(!built.resource){const {resource,total,...receipt}=built;results.push({...base,status:'representation-refused',...receipt});continue;}
-    if(variant!=='ordinary'){
+    if(variant==='triple-cycle'){
+     const commandGroups=d.newGroups.filter(g=>g.id.endsWith('-command')),nonCommand=[...m.groups,...d.newGroups.filter(g=>!g.id.endsWith('-command'))];
+     const empty={start:'r',nodes:{r:{accept:false,edges:[]}}};
+     const command=projectedMass(empty,commandGroups,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
+     const forbidden=projectedMass(full,nonCommand,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
+     const next=buildTripleCycle(built,exclusiveEvents(command,forbidden,u),anchors,scores,syllables,cap,floor);
+     const {resource:oldResource,total:oldTotal,...oldReceipt}=built;
+     built={...oldReceipt,...next};
+    }else if(variant!=='ordinary'){
      const eventGroups=d.newGroups.filter(g=>g.id.endsWith('-past-event')),blockedGroups=[...m.groups,...d.newGroups.filter(g=>!g.id.endsWith('-past-event'))];
      const empty={start:'r',nodes:{r:{accept:false,edges:[]}}};
      const event=projectedMass(empty,eventGroups,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
