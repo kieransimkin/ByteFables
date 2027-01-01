@@ -106,6 +106,88 @@ def exercise(browser, output, width, height, embedded=False):
     return dict(width=width,height=height,roundtrip=True,tamperRejected=True,offline=True,noScriptInjection=True)
 
 
+def exercise_pipeline(browser, embedded=False):
+    """Connect the real browser to the actual Python packet and analysis functions."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'review_analysis', ROOT / 'experiments/mnemonic/analyze-syntaxfable-codec-review.py')
+    analysis = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(analysis)
+    pilot = analysis.p
+    models = [f'fabricated-{i}' for i in range(10)]
+    arms = ['constant'] + [f'arm-{i}' for i in range(23)]
+    groups, scores = {}, []
+    for j, g in enumerate(models):
+        for w in (32, 33):
+            for i in range(32):
+                text = f'Fabricated fixture {j}, width {w}, index {i}.'
+                digest = pilot.sha(text.encode())
+                slot = dict(genomeId=g, bytes=w, index=i)
+                scores.append(dict(**slot, textSha256=digest,
+                    scores={a: 0. if a == 'constant' else float(j) for a in arms},
+                    historicalProxies={k: j/9 for k in analysis.PROXIES}))
+                if i < 4:
+                    groups[digest] = dict(text=text, slots=[slot])
+    rubric = fixture()['rubric']
+    approval = dict(schema='BFL-codec-review-approval/1', panelSha256='a'*64,
+        rubricSha256=pilot.sha(pilot.canonical(rubric)), ownerApproved=True,
+        consentProcessApproved=True, governanceApproved=True,
+        screeningPolicy='include-all-or-stop', approvalReference='FABRICATED TEST ONLY')
+    packet, manifest = pilot.make_packet(groups, b'f'*32, 'a'*64, rubric, approval)
+    assert len(packet['items']) == 80
+    targets = {(models[0],32,0):1, (models[2],32,0):4,
+               (models[1],33,0):2, (models[3],33,0):5}
+    context = browser.new_context(offline=True, accept_downloads=True,
+                                  viewport=dict(width=1280,height=900))
+    page = context.new_page()
+    errors, network = [], []
+    page.on('pageerror', lambda exc: errors.append(str(exc)))
+    page.on('request', lambda req: network.append(req.url) if req.url.startswith(('http:', 'https:')) else None)
+    if embedded:
+        page.set_content(PAGE.read_text(encoding='utf-8'))
+    else:
+        page.goto(PAGE.as_uri())
+    upload(page, '#packet', packet)
+    expect(page.locator('#position')).to_have_text('Story 1 of 80')
+    expected = copy.deepcopy(packet)
+    for i, entry in enumerate(manifest['items']):
+        slot = entry['slots'][0]
+        key = (slot['genomeId'],slot['bytes'],slot['index'])
+        if key in targets:
+            value = targets[key]
+            page.locator('input[name="grammar"]').nth(value).check()
+            page.locator('input[name="clarity"]').nth(6).check()
+            expected['items'][i]['ratings'].update(grammar=value,clarity='uncertain')
+        if i < len(manifest['items'])-1:
+            page.locator('#next').click()
+    expect(page.locator('#position')).to_have_text('Story 80 of 80')
+    expect(page.locator('#export')).to_have_text('Export response (8/320 entered)')
+    with page.expect_download() as download:
+        page.locator('#export').click()
+    with tempfile.TemporaryDirectory() as tmp:
+        output = Path(tmp) / 'response.json'
+        download.value.save_as(output)
+        actual = json.loads(output.read_bytes())
+    assert actual == expected
+    joined = pilot.read_packet(actual, packet, manifest)
+    result = analysis.summarize(joined, scores, models, arms)
+    for w, base, candidate in [('32',models[0],models[2]),('33',models[1],models[3])]:
+        summary = result[w]
+        assert summary['rows'] == 40
+        assert summary['machineAssociations']['grammar']['arm-0'] == dict(n=2,rho=1.)
+        assert summary['machineAssociations']['grammar']['constant'] == dict(n=2,rho=None)
+        assert summary['machineAssociations']['clarity']['arm-0'] == dict(n=0,rho=None)
+        paired = summary['paired'][candidate][base]['grammar']
+        assert (paired['planned'],paired['numericPairs'],paired['higher']) == (4,1,1)
+        assert sum(d['grammar']['numeric'] for d in summary['distributions'].values()) == 2
+        assert sum(d['clarity']['uncertain'] for d in summary['distributions'].values()) == 2
+    assert not errors, errors
+    assert not network, network
+    context.close()
+    return dict(syntheticSlots=80, exportedRatings=8, pythonValidationPassed=True,
+                privateAnalysisPassed=True)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--chromium', help='Optional system Chromium executable; otherwise Playwright browser')
@@ -121,6 +203,7 @@ def main():
         browser = pw.chromium.launch(**options)
         result = dict(schema='BFL-codec-review-browser-fixture/1', browserVersion=browser.version,
                       syntheticOnly=True, launchMode='embedded' if args.embedded else 'file', viewports=[exercise(browser,args.output,w,h,args.embedded) for w,h in [(1280,900),(390,844)]])
+        result['pipeline'] = exercise_pipeline(browser,args.embedded)
         browser.close()
     if args.output:
         (args.output/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
