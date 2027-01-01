@@ -23,7 +23,7 @@ test('exact threshold count and projection match exhaustive pair membership',()=
 });
 test('maximum feasible floor is exact and the next centi-Zipf step fails',()=>{
  // Deliberately artificial high opening counts to exercise the real target widths.
- const opening=[1n<<245n,1n<<252n];
+ const opening=[1n<<245n,1n<<253n];
  const result=selectFloor(graph,graph,scores,opening,[14,15],8);
  const brute=[];
  for(let f=0;f<=901;f++){
@@ -31,6 +31,7 @@ test('maximum feasible floor is exact and the next centi-Zipf step fails',()=>{
   if([32,33].every((size,i)=>8n*opening[i]*n**6n>=1n<<BigInt(size*8+8)))brute.push(f);
  }
  assert.equal(result.selected.floor,brute.at(-1));
+ assert.equal(result.selected.floor,280);
  assert.equal(result.next.floor,result.selected.floor+1);
  assert.equal(result.selected.feasible,true);assert.equal(result.next.feasible,false);
 });
