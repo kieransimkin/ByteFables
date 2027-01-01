@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createErasureIndex,createErasureRecovery} from '../experiments/mnemonic/stateful-parity-erasure.mjs';
+import {createErasureIndex,createErasureRecovery,compileHint} from '../experiments/mnemonic/stateful-parity-erasure.mjs';
 import {canonicalParity} from '../experiments/mnemonic/stateful-parity-lexical-recovery.mjs';
 import {traceFor} from '../experiments/mnemonic/glimmerfable-bass-ben-stories.mjs';
 import {compileGenome,LARGE_SCHEMA} from '../experiments/mnemonic/functional-genome.mjs';
@@ -61,4 +61,43 @@ test('real certified genome: budget rejects before any checksum decoding',()=>{
  assert.deepEqual(r.recover(erased.join(' '),{position:0}),{status:'budget',examinedCandidates:0,candidateLowerBound:257});
  assert.equal(r.recover(words.join(' ')).status,'invalid');
  assert.throws(()=>createErasureRecovery(genome,31));
+});
+
+test('explicit hints intersect exact grammar candidates without changing no-hint behaviour',()=>{
+ const vocab=['ben','cat','dog','red','blue'],trace=traceFor(resource);
+ for(const n of [4,5,6,7]){
+  const index=createErasureIndex(resource,n);
+  const canonical=n%2?['cat','red','cat']:['ben','cat'];
+  canonical.push(...(n>=6?['blue','dog','red','cat']:['red','cat']));
+  for(let i=0;i<n;i++){
+   const words=canonical.filter((_,j)=>i!==j);
+   for(const position of [null,i])for(const hint of [null,{prefix:'c'},{suffix:'g'},{length:3},{prefix:'b',length:4},{prefix:'r',suffix:'d',length:3},{prefix:'zz'}]){
+    const expected=new Set();
+    for(const pos of position===null?Array.from({length:n},(_,j)=>j):[position])for(const w of vocab){
+     if(hint&&(hint.prefix&&!w.startsWith(hint.prefix)||hint.suffix&&!w.endsWith(hint.suffix)||hint.length&&w.length!==hint.length))continue;
+     const ws=[...words.slice(0,pos),w,...words.slice(pos)];
+     if(trace(canonicalParity(ws,n)))expected.add(ws.join(' '));
+    }
+    const actual=new Set([...index.insertions(words,position,hint)].map(ws=>ws.join(' ')));
+    assert.deepEqual(actual,expected);
+    assert.deepEqual(index.census(words,{position,hint}),{count:expected.size,exact:true});
+   }
+  }
+ }
+ for(const hint of [{prefix:'A'},{suffix:'?'},{length:0},{length:1,prefix:'ab'},{unknown:'x'},[],{length:1.5}])assert.throws(()=>compileHint(hint));
+ const match=compileHint({prefix:'ca',suffix:'t',length:3});
+ assert.equal(match('cat'),true);assert.equal(match('car'),false);assert.equal(match('cart'),false);
+});
+test('hint can make an otherwise over-budget erasure uniquely enumerable',()=>{
+ const tokens=Array.from({length:512},(_,i)=>'w'+String.fromCharCode(97+Math.floor(i/26))+String.fromCharCode(97+i%26));
+ const g=pair(tokens,tokens);
+ const res={sentences:[{id:'pair',graph:g}],stories:[{id:'story',states:[{accept:false,edges:[{grammar:'pair',to:1,maxWords:2}]},{accept:true,edges:[{grammar:'pair',to:1,maxWords:2}]}]}]};
+ const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:res},checkBytes:2,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+ const c=compileGenome(genome),r=createErasureRecovery(genome,32),payload='ab'.repeat(32);
+ const words=c.run('encode',[payload]).value.value.replaceAll('.','').toLowerCase().split(' '),erased=words.slice(1);
+ assert.equal(r.recover(erased.join(' '),{position:0}).status,'budget');
+ const hint={prefix:words[0],length:words[0].length};
+ assert.deepEqual(r.census(erased,{position:0,hint}),{count:1,exact:true});
+ assert.deepEqual(r.recover(erased.join(' '),{position:0,hint}),{status:'repaired-payload',payload,examinedCandidates:1,candidateCount:1});
+ assert.equal(r.recover(erased.join(' '),{position:0,hint:{prefix:'zzz'}}).status,'no-valid-payload');
 });
