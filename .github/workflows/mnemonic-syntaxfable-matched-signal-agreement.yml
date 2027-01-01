@@ -1,0 +1,41 @@
+name: SyntaxFable matched-payload signal agreement
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-matched-signal-agreement.py'
+      - 'experiments/mnemonic/verify-syntaxfable-matched-signal-agreement.py'
+      - 'experiments/mnemonic/syntaxfable-codec-omission-sensitivity.py'
+      - 'tests/test_syntaxfable_matched_signal_agreement.py'
+      - 'docs/research-paper/syntaxfable-codec-panel-hosted-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-matched-signal-agreement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  agreement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_matched_signal_agreement.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-panel
+          path: public-input
+          run-id: 53085797704
+          github-token: ${{ github.token }}
+      - name: Measure matched-payload agreement across every archived signal
+        run: python experiments/mnemonic/syntaxfable-matched-signal-agreement.py public-input/syntaxfable-codec-panel-scores.json > syntaxfable-matched-signal-agreement.json
+      - name: Audit all within-payload rank and pair comparisons
+        run: python experiments/mnemonic/verify-syntaxfable-matched-signal-agreement.py syntaxfable-matched-signal-agreement.json public-input/syntaxfable-codec-panel-scores.json > syntaxfable-matched-signal-agreement-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-matched-signal-agreement
+          path: |
+            syntaxfable-matched-signal-agreement.json
+            syntaxfable-matched-signal-agreement-audit.json
+          if-no-files-found: error
