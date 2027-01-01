@@ -77,7 +77,9 @@ function main(){
  const mRaw=readFileSync(manifestPath),m=JSON.parse(mRaw),dRaw=readFileSync(palettePath),d=JSON.parse(dRaw);
  assert.equal(m.schema,'BFL-broad-tail-census/1');assert.equal(d.schema,'BFL-distinct-palette/1');assert.equal(d.manifestSha256,sha(mRaw));assert.equal(d.frozenSha256,sha(raw));assert.equal(d.evidenceSha256,EVIDENCE_SHA);
  assert.ok(d.openingSha256?.length===2&&d.openingWords?.length);
- const a=d.arms.find(a=>a.mode===policy),allowed=new Set(a.allowed);
+ const a=d.arms.find(a=>a.mode===policy),allowed=new Set(a.allowed),strategy=d.strategy??'frequency';
+ assert.ok(['frequency','structure-aware'].includes(strategy));
+ if(strategy==='structure-aware')assert.equal(a.strategy,strategy);
  assert.equal(allowed.size,a.allowed.length);assert.equal(allowed.size+Object.keys(a.rejected).length,d.inputWords);
  for(const [w,entry] of Object.entries(a.rejected)){assert.ok(!allowed.has(w));assert.ok(entry.with===null||allowed.has(entry.with));}
  const full=pairGraph(graph),anchors=expandAnchors(tokenSet(lex,255),pack,'troponym'),scores=new Map([...frequencyScores(ev)].filter(([w])=>allowed.has(w))),syllables=syllableScores(ev),groups=[...m.groups,...d.newGroups];
@@ -88,7 +90,7 @@ function main(){
   const coverage=receipts.filter(r=>r.after.some(x=>x!=='0')).length;
   for(const [cap,floor] of [[6,250],[5,253]]){
    const u=projectedMass(full,groups,anchors,scores,syllables,cap,floor,{maxGroups:32,retainLanguages:true});
-   const base={policy,mode,cap,floor,parentId:id,openingCoverage:coverage,openingReceipts:receipts,anchoredPairs:String(u.A),fullPairs:String(u.F)};
+   const base={policy,strategy,mode,cap,floor,parentId:id,openingCoverage:coverage,openingReceipts:receipts,anchoredPairs:String(u.A),fullPairs:String(u.F)};
    if(!coverage||!u.A||!u.F){results.push({...base,status:'capacity-infeasible'});continue;}
    try{
     const {resource,total,...receipt}=materializeProjected(parent,u,mode,{limits:XL_RESOURCE_LIMITS});
@@ -99,7 +101,7 @@ function main(){
    }catch(e){results.push({...base,status:'rejected',error:String(e.stack??e).slice(0,3000)});}
   }
  }
- const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'All encoded words pass the global lexical proxy; missing evidence may remove cast aliases and scene branches. Group memberships overlap and are not exclusive parse labels. No context-level synonym, dialect, narrative or human recall claim.'};
+ const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,strategy,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'All encoded words pass the global lexical proxy; missing evidence may remove cast aliases and scene branches. Group memberships overlap and are not exclusive parse labels. No context-level synonym, dialect, narrative or human recall claim.'};
  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
  console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>r)},null,2));
  assert.ok(results.every(r=>r.status!=='rejected'),'Inspect rejected whole-story arms');
