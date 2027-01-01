@@ -1,6 +1,7 @@
 """Bounded cardinality and capacity improvements under existing lexical rules."""
 from collections import defaultdict
 from itertools import combinations
+from math import prod
 
 def improve_palette(words, records, strict, kept, slots, priority, select, near_keys, deletion_keys,
                     max_candidates=24, max_checks=200000, pair_mass=None, max_mass_checks=128, max_sweeps=3,
@@ -61,6 +62,7 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
     substitutions=[]; substitution_refusals=0; substitution_checks=0
     sweep_substitutions=[]
     ranked_sweeps=[]
+    ranking_dimensions=[]
     potential_fn=getattr(pair_mass,"candidate_potential",None) if rank_capacity else None
     for _ in range(max_sweeps):
         if checks>=max_checks or (pair_mass is not None and mass_checks>=max_mass_checks):
@@ -73,10 +75,12 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
             hits=blockers(w)
             if len(hits)==1:buckets[next(iter(hits))].append(w)
         potential=potential_fn(current) if potential_fn is not None and buckets else None
-        ranked_sweeps.append(potential is not None)
+        ranked_sweeps.append(potential is not None and bool(potential))
+        dimensions=len(next(iter(potential.values()))) if potential else 0
+        ranking_dimensions.append(dimensions)
         def candidate_key(w):
-            a,b=potential.get(w,(0,0)) if potential is not None else (0,0)
-            return (-(a+1)*(b+1),-priority.get(w,0),-records[w]["zipf"],w)
+            gains=potential.get(w,()) if potential is not None else ()
+            return (-prod(g+1 for g in gains),-priority.get(w,0),-records[w]["zipf"],w)
         for old in sorted(buckets):
             if old not in current:continue
             candidates=sorted(buckets[old],key=candidate_key)
@@ -152,7 +156,10 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
                   "substitutions":len(substitutions),"substitutionChecks":substitution_checks,
                   "substitutionRefusals":substitution_refusals,"sweepSubstitutions":sweep_substitutions,
                   "substitutionExamples":substitutions[:16],
-                  "candidateRanking":"single-insertion-pair-product-v1" if potential_fn is not None else "role-frequency",
+                  "candidateRanking":("single-insertion-all-capacities-product-v2" if any(n>2 for n in ranking_dimensions)
+                                      else "single-insertion-pair-product-v1" if any(n==2 for n in ranking_dimensions)
+                                      else "role-frequency"),
+                  "candidateRankingDimensions":ranking_dimensions,
                   "capacityRankedSweeps":ranked_sweeps}
     if not current<=set(final):
         return None,None,{"status":"refused-refill-order","exchanges":len(exchanges),"checks":checks,**mass_receipt}
