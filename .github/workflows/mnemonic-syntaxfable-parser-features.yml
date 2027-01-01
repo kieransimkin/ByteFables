@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/syntaxfable-parser-features.py'
+      - 'experiments/mnemonic/syntaxfable-parser-constraints.txt'
+      - 'experiments/mnemonic/verify-syntaxfable-parser-features.py'
       - 'experiments/mnemonic/syntaxfable-structural-features.py'
       - 'experiments/mnemonic/syntaxfable-acceptability-baseline.py'
       - 'experiments/mnemonic/verify-syntaxfable-source-balanced.py'
@@ -32,17 +34,44 @@ jobs:
           echo '1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85  en_core_web_sm-3.8.0-py3-none-any.whl' | sha256sum --check
       - name: Install isolated parser
         run: |
-          python -m pip install 'spacy==3.8.7' ./en_core_web_sm-3.8.0-py3-none-any.whl
+          python -m pip install --constraint experiments/mnemonic/syntaxfable-parser-constraints.txt 'spacy==3.8.7' 'click==8.1.8' ./en_core_web_sm-3.8.0-py3-none-any.whl
           python -m pip check
           python -m pip freeze > syntaxfable-parser-environment.txt
+      - name: Smoke-test frozen parser before corpus retrieval
+        run: |
+          python - <<'PY'
+          import spacy
+          import importlib.metadata as metadata
+          assert spacy.__version__ == '3.8.7'
+          assert metadata.version('click') == '8.1.8'
+          assert metadata.version('typer') == '0.15.4'
+          assert metadata.version('typer-slim') == '0.15.4'
+          spacy.require_cpu()
+          nlp = spacy.load('en_core_web_sm', exclude=['ner', 'lemmatizer'])
+          assert nlp.meta['version'] == '3.8.0'
+          doc = nlp('Cats chase mice.')
+          assert all(t.tag_ and t.dep_ for t in doc if not t.is_space)
+          assert any(t.head.i == t.i and t.dep_ == 'ROOT' for t in doc)
+          print('Frozen parser import, load and annotation passed')
+          PY
       - name: Retrieve pinned training partition only
         run: curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw/in_domain_train.tsv -o in_domain_train.tsv
       - name: Evaluate frozen parser features and matched controls
         run: python experiments/mnemonic/syntaxfable-parser-features.py in_domain_train.tsv docs/research-paper/syntaxfable-structural-features-independent-summary-v1.json --model-wheel en_core_web_sm-3.8.0-py3-none-any.whl > syntaxfable-parser-features.json
+      - name: Independently audit parser report
+        run: python experiments/mnemonic/verify-syntaxfable-parser-features.py syntaxfable-parser-features.json docs/research-paper/syntaxfable-structural-features-independent-summary-v1.json > syntaxfable-parser-audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: syntaxfable-parser-features
           path: |
             syntaxfable-parser-features.json
+            syntaxfable-parser-audit.json
             syntaxfable-parser-environment.txt
           if-no-files-found: error
+      - name: Retain environment if evaluation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-parser-failure-environment
+          path: syntaxfable-parser-environment.txt
+          if-no-files-found: warn

@@ -56,6 +56,19 @@ class ParserFeatureTests(unittest.TestCase):
         self.assertTrue(result['matchedControls'])
         self.assertEqual(result['folds'][0]['excludedNormalizedOverlap'],1)
         self.assertEqual(len(result['parserFeatureSha256']),64)
+        audit_spec=importlib.util.spec_from_file_location('audit',path.with_name('verify-syntaxfable-parser-features.py'))
+        audit=importlib.util.module_from_spec(audit_spec)
+        audit_spec.loader.exec_module(audit)
+        receipt=audit.verify(result,prior)
+        self.assertEqual(receipt['foldArmChecks'],36)
+        corrupted=copy.deepcopy(result)
+        corrupted['folds'][0]['parserCoverage']['combined-parser']['featureMass']['p']['known']+=1
+        with self.assertRaises(ValueError):
+            audit.verify(corrupted,prior)
+        corrupted=copy.deepcopy(result)
+        corrupted['summary']['pos-sequence']['concordant']+=1
+        with self.assertRaises(ValueError):
+            audit.verify(corrupted,prior)
         for a in m.ARMS:
             self.assertEqual(result['summary'][a]['comparableWithinSourcePairs'],3)
 
