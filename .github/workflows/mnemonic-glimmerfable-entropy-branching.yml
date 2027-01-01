@@ -188,6 +188,11 @@ jobs:
             if [[ "$palette" == portfolio ]]; then extra+=(--conflict-portfolio); fi
             /usr/bin/time -v -o "census-results/$palette-resource-usage.txt" python experiments/mnemonic/build_distinct_palette.py frozen-input/compound-evidence.json census-results/manifest.json frozen-input/minimized-mixed.genome.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json "census-results/$palette-palette.json" --structure-aware --all-senses --supplement-opening-phones "${extra[@]}" opening-input/*.genome.json
           done
+      - name: Build matched pair-only ranking control
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o census-results/portfolio-pair-only-resource-usage.txt python experiments/mnemonic/build_distinct_palette.py frozen-input/compound-evidence.json census-results/manifest.json frozen-input/minimized-mixed.genome.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json census-results/portfolio-pair-only-palette.json --structure-aware --all-senses --supplement-opening-phones --scene-markers --conflict-portfolio --pair-only-ranking-control opening-input/*.genome.json
       - name: Report lexical readiness before grammar qualification
         run: node experiments/mnemonic/glimmerfable-palette-readiness.mjs census-results/palette-readiness.json census-results/base-palette.json census-results/scene-palette.json census-results/portfolio-palette.json
       - uses: actions/upload-artifact@v4
@@ -286,6 +291,12 @@ jobs:
           - variant: actor-adaptive-portfolio
             policy: near-phone
             palette: portfolio
+          - variant: actor-adaptive-pair-only-portfolio
+            policy: exact
+            palette: portfolio-pair-only
+          - variant: actor-adaptive-pair-only-portfolio
+            policy: near-phone
+            palette: portfolio-pair-only
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
