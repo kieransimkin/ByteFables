@@ -10,6 +10,12 @@ on:
       - 'experiments/mnemonic/payload-unique-word-layout.mjs'
       - 'tests/mnemonic-checksum-width.test.mjs'
       - '.github/workflows/mnemonic-checksum-width.yml'
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'experiments/mnemonic/checksum-width-ablation.mjs'
+      - 'tests/mnemonic-checksum-width.test.mjs'
+      - '.github/workflows/mnemonic-checksum-width.yml'
   workflow_dispatch:
 permissions:
   contents: read

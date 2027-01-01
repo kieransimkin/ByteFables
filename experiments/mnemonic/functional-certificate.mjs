@@ -73,7 +73,11 @@ function resourcePattern(program,key){
   }
   if(has('wordsFor')&&has('unmapRank')){
    const wordSchedule=literalSchedule(program,'wordsFor'),capacities=has('capacityFor')?literalSchedule(program,'capacityFor',{big:true}):null;
-   for(const checkBytes of [4,1,2,3])for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix'])for(const spread of capacities===null?[false,true]:[true]){
+   // Read the candidate's literal width before rebuilding. A smaller literal
+   // capacity can be valid for its width but invalid for a trial 32-bit AST.
+   const checkBytes=literalNat(program.functions.find(f=>f.name==='checksum')?.body?.args?.[2]);
+   if(![1,2,3,4].includes(checkBytes))return null;
+   for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix'])for(const spread of capacities===null?[false,true]:[true]){
     if(programKey(makeExactLengthProgram({wordSchedule,checkBytes,multiplier,placement,spread,capacities}))===key)return {family:'exact-length',checkBytes,...(capacities?{literalCapacity:true}:{})};
    }
   }
