@@ -47,11 +47,12 @@ class TransferTests(unittest.TestCase):
         audit_spec.loader.exec_module(audit)
         for raw,canonical in [('syntax_semantics','syntax-semantics'),
                               ('syntax-semantics','syntax-semantics'),
+                              ('syntax/semantics','syntax-semantics'),
                               ('syntax','syntax'),('semantics','semantics'),
                               ('morphology','morphology')]:
             self.assertEqual(m.canonical_field(raw),canonical)
             self.assertEqual(audit.canonical_field(raw),canonical)
-        for raw in ('syntax/semantics','unknown',None,[]):
+        for raw in ('syntax:semantics','unknown',None,[]):
             with self.assertRaises(ValueError):
                 m.canonical_field(raw)
             with self.assertRaises(ValueError):
@@ -65,12 +66,14 @@ class TransferTests(unittest.TestCase):
             self.assertEqual(records[0]['field'],'syntax_semantics')
             self.assertEqual(sha,m.digest(p.read_bytes()))
 
-    def test_preflight_reports_offending_file(self):
+    def test_preflight_reports_all_offending_files(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'bad.jsonl'
             p.write_text('{}')
-            with self.assertRaisesRegex(ValueError,'bad.jsonl'):
-                m.preflight([p])
+            q=Path(d)/'other.jsonl'
+            q.write_text('{}')
+            with self.assertRaisesRegex(ValueError,'bad.jsonl.*other.jsonl'):
+                m.preflight([p,q])
 
     def test_full_preflight_manifest_and_coverage(self):
         paths=[Path(f'fixture-{i:02d}.jsonl') for i in range(67)]
@@ -108,6 +111,23 @@ class TransferTests(unittest.TestCase):
         a,b=m.pair_scores('one','two',{'pos-sequence':['p:one']},
                           {'pos-sequence':['p:two']},models)
         self.assertEqual(m.outcome(a['pos-sequence'],b['pos-sequence']),'incorrect')
+
+    def test_metadata_ledger_and_category_mapping(self):
+        ledger_path=path.parents[2]/'docs/research-paper/syntaxfable-blimp-source-metadata-v1.json'
+        ledger=json.loads(ledger_path.read_bytes())
+        rows=ledger['paradigms']
+        self.assertEqual(len(rows),67)
+        self.assertEqual(sum(r['pairs'] for r in rows),67000)
+        self.assertEqual(sum(r['rawIdentical'] for r in rows),7)
+        self.assertEqual(len({r['sourceCategory'] for r in rows}),13)
+        self.assertEqual(len({m.canonical_category(r['sourceCategory']) for r in rows}),12)
+        self.assertEqual(sum(m.canonical_category(r['sourceCategory'])=='argument_structure'
+                             for r in rows),9)
+        m.verify_source_metadata(rows,ledger)
+        broken=[dict(r) for r in rows]
+        broken[0]['rawIdentical']+=1
+        with self.assertRaisesRegex(ValueError,'metadata differs'):
+            m.verify_source_metadata(broken,ledger)
 
     def test_model_score_has_no_test_label_input(self):
         result=m.scores('Cats sleep.',{'pos-sequence':['p:^ NNS','q:missing']},
