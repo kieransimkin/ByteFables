@@ -178,7 +178,7 @@ function main(){
  }
  const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,strategy,variant,targetWords:TARGET_WORDS,paletteBounds,portfolio:a.portfolio??null,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Deterministic mixed-width rank space; 21/22 is a target, not a guaranteed schedule. All tokens are screened; lexical evidence and contextual review remain incomplete. Width patterns are theoretical accepted patterns and sampled emitted patterns, not proof every pattern appears in the checksum-constrained image.'};
  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
- console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>r)},null,2));
+ console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>{if(!r.diversity)return r;const {certificate:dc,witnesses:dw,...diversity}=r.diversity;return {...r,diversity};})},null,2));
  assert.ok(results.every(r=>r.status!=='rejected'&&r.diversity?.status!=='rejected'),'Inspect rejected whole-story arms');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main();
