@@ -32,7 +32,7 @@ class PairMass:
         self.bitsets=None
         # Conservative allowance for Python int storage plus container
         # overhead; count both stored patterns and temporary group masks.
-        estimate=(2*len(patterns)+len(groups)+12)*(2*self.byte_count+128)
+        estimate=(2*len(patterns)+2*len(groups)+12)*(2*self.byte_count+128)
         if estimate<=self.MAX_BITSET_BYTES:
             suffixes=[self._bits(ws) for ws in self.second]
             self.bitsets=[]
@@ -52,6 +52,52 @@ class PairMass:
             i=self.index.get(w)
             if i is not None:data[i//8]|=1<<(i%8)
         return int.from_bytes(data,"little")
+
+    def candidate_potential(self, kept):
+        """Exact single-insertion pair gain against a fixed selected set.
+
+        This is a ranking snapshot, not an exchange acceptance test:
+        removing a blocker or adding another candidate can change the gain.
+        Return None on the memory-bounded set-only path.
+        """
+        if self.bitsets is None:return None
+        kept=set(kept)
+        selected=self._bits(kept)
+        # Root/suffix membership signatures deduplicate group overlap.
+        reverse=defaultdict(int)
+        for i,ws in enumerate(self.second):
+            for w in ws:
+                if w in self.quality:reverse[w]|=1<<i
+        roots=[self._bits(w for w in kept if self.first.get(w,0)&(1<<i))
+               for i in range(len(self.second))]
+        suffixes=[self._bits(w for w in kept if w in ws) for ws in self.second]
+        scores={}
+        for cap,minimum in ((6,250),(5,253)):
+            eligible=selected&self.thresholds[minimum]
+            limits={n:0 for n in (1,2,3)}
+            for n in limits:
+                for m,bits in enumerate(self.syllables,1):
+                    if n+m<=cap:limits[n]|=eligible&bits
+            cache={}
+            def partners(mask,n,side):
+                key=(mask,n,side)
+                if key not in cache:
+                    union=0
+                    for i,bits in enumerate(suffixes if side==0 else roots):
+                        if mask&(1<<i):union|=bits
+                    cache[key]=(union&limits[n]).bit_count()
+                return cache[key]
+            for w,(z,n) in self.quality.items():
+                if w in kept:continue
+                value=0
+                if z>=minimum:
+                    a,b=self.first.get(w,0),reverse.get(w,0)
+                    value=partners(a,n,0)+partners(b,n,1)
+                    # Neither orientation above contains the new word.
+                    # Count a legal self-pair exactly once.
+                    if a&b and 2*n<=cap:value+=1
+                scores.setdefault(w,[]).append(value)
+        return {w:tuple(v) for w,v in scores.items()}
 
     def _count_sets(self, kept, cap, minimum):
         eligible={w:n for w in kept if w in self.quality
