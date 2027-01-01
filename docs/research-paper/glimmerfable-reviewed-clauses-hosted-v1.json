@@ -1,0 +1,86 @@
+{
+  "schema": "BFL-glimmerfable-reviewed-clauses-hosted/1",
+  "workflowRun": 53097663659,
+  "artifactId": 18383719884,
+  "artifactSha256": "a72b60c75460d177ff71135045506e986e99d4063679b9c7086d0cb4af35407d",
+  "reportSha256": "04a719bad2a6aaba530360a6b6f9ab0d5ba0303cc51013585e8ce0d38acad1ec",
+  "auditSha256": "444182b3de769ee505e9f442a4d77d72a6688fe0f37f55401c4dd8c80f0fb45d",
+  "counts": {
+    "variants": 6,
+    "qualified": 6,
+    "capacityChecks": 60,
+    "examplePathChecks": 96,
+    "roundTripFixtures": 168,
+    "mutations": 1343,
+    "mutationAccepts": 0
+  },
+  "variants": [
+    {
+      "name": "absurd-triples",
+      "id": "e5398c0b090170b2158fbc83945ab50f4164fd4a93135a3edb104938c5c7622a",
+      "fileSha256": "9cb867a4154e1ac2c1c6c4ffe361d8d37eeab7c7e3b65f1beab9ca10a2921813",
+      "words": [
+        36,
+        39,
+        255,
+        264
+      ]
+    },
+    {
+      "name": "absurd-modified",
+      "id": "eecd354bbdbaf00192b0c050c3549939efe71c05c70985fccd4aaab1ec99630c",
+      "fileSha256": "65fe2867789ed5afa27022f1a5b42a5eb87643954e1653611991daa881c0238b",
+      "words": [
+        34,
+        35,
+        242,
+        249
+      ]
+    },
+    {
+      "name": "diligent-triples",
+      "id": "fe209aa55cd05ea82a5c4eb8dee7d44915a9a22d9757a1d2d443f67c7d6069c9",
+      "fileSha256": "7fdf5f819fcc1501e207d155268921052ecb45662062cc7df403afbbff49d7ae",
+      "words": [
+        48,
+        51,
+        330,
+        339
+      ]
+    },
+    {
+      "name": "diligent-modified",
+      "id": "50856275f3b93c2909b795d1a71e2af9886f4cccbd1535317b0a1013b73d9d6b",
+      "fileSha256": "eb31e8f346c831fcfd64d2d039d6ada87ef2d309a4925a0756a0a9ebc45b77a5",
+      "words": [
+        45,
+        46,
+        322,
+        332
+      ]
+    },
+    {
+      "name": "mixed-triples",
+      "id": "2afd825e54c7aea91d6f84cfac06a61569f77154f559b953335e8107cede826b",
+      "fileSha256": "8805c2fdf5c62e43356071f9cce2378e15da6076f5dc9fbd2e6fd395474327fb",
+      "words": [
+        36,
+        39,
+        255,
+        264
+      ]
+    },
+    {
+      "name": "mixed-modified",
+      "id": "0521b2652a8a1727af9229fb95f919719fb70055a68e7f35fd36dc9d792b8062",
+      "fileSha256": "d6f9a0673e84a07fb4bb033bdeb8c089b198c21a525bf5b9440465692eb91349",
+      "words": [
+        34,
+        35,
+        241,
+        249
+      ]
+    }
+  ],
+  "limitations": "Independent local graph count, exact schedule, genome digest and example path checks; decoder execution and reference qualification are hosted receipts."
+}
