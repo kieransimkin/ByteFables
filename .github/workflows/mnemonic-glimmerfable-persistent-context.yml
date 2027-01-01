@@ -1,0 +1,47 @@
+name: GlimmerFable persistent context
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/bass-ben-*.json'
+      - 'experiments/mnemonic/glimmerfable-universe-*.mjs'
+      - 'experiments/mnemonic/glimmerfable-character-*.mjs'
+      - 'experiments/mnemonic/glimmerfable-goal-*.mjs'
+      - 'experiments/mnemonic/glimmerfable-persistent-context.mjs'
+      - 'experiments/mnemonic/glimmerfable-coordinated-objects.mjs'
+      - 'experiments/mnemonic/glimmerfable-dense-scene-frames.mjs'
+      - 'experiments/mnemonic/glimmerfable-compact-recovery.mjs'
+      - 'experiments/mnemonic/glimmerfable-setback-recovery.mjs'
+      - 'experiments/mnemonic/glimmerfable-cause-response.mjs'
+      - 'experiments/mnemonic/glimmerfable-bass-ben-*.mjs'
+      - 'experiments/mnemonic/verify-glimmerfable-*.py'
+      - 'experiments/mnemonic/functional-*.mjs'
+      - 'experiments/mnemonic/grammar-language-policy.mjs'
+      - 'experiments/mnemonic/counted-grammar.mjs'
+      - 'tests/glimmerfable-universe-*.test.mjs'
+      - 'tests/glimmerfable-character-*.test.mjs'
+      - 'tests/glimmerfable-persistent-context.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-persistent-context.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scenes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/glimmerfable-universe-coverage.test.mjs tests/glimmerfable-persistent-context.test.mjs
+      - run: node experiments/mnemonic/glimmerfable-persistent-context.mjs universe-results
+      - run: python experiments/mnemonic/verify-glimmerfable-persistent-context.py universe-results > universe-results/audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-persistent-context
+          path: universe-results/
+          if-no-files-found: warn
