@@ -392,6 +392,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Evidenced character subjects.** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) extends screened character names to designated event-subject roots using pronunciation-derived conservative syllable costs rather than fabricated general-English frequency scores. Ordinary lexical quality, grounding and recovery requirements remain unchanged. Four focused tests passed in a V8 harness. The named-subject follow-up was recovered after #395 merged an earlier head; exact component counts and separate emitted subject histograms now track continuation coverage. Corpus-level admission and reachability remain pending.
 
+**Optimistic capacity gap (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) records two further qualified exact mixed-component controls at 25/26 words. An intentionally relaxed state-free envelope with the full projected pair pool still falls 29–31 ceiling bits short at 21 words. Exact binary-search expansion diagnostics quantify the deficit without adopting relaxed grammars or changing lexical/grounding gates. Two focused tests passed in a V8 harness; the historical calculations use logged qualified masses, not a new corpus run.
+
 
 ## References
 
