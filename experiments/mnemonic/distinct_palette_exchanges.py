@@ -173,5 +173,5 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
     assert len(final)>=len(kept)+len(exchanges)
     assert required<={s for w in final for s in membership[w]}
     return final,rejected,{"status":"complete","initialWords":len(kept),"finalWords":len(final),
-        "exchanges":len(exchanges),"refilled":len(final)-len(current),"checks":checks,
+        "exchanges":len(exchanges),"refilled":len(final)-len(current),"checks":checks,"checkBudget":max_checks,
         "truncatedBuckets":truncated,"checkBudgetExhausted":exhausted,"examples":exchanges[:16],**mass_receipt}
