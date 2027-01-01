@@ -20,7 +20,12 @@ test('exact schedules and conservative resource ceilings',()=>{
  const a=counts(p,40),b=counts(r,40);assert.ok(b.every((n,i)=>n>=a[i]));
  assert.deepEqual(schedule(),[80,82,495,510]);
  const source=makeSeed({checkBytes:4});
- assert.throws(()=>compileGenome({...source,resources:r}),/Resource count exceeded/);
+ // Full resource may hit the earlier JSON-size guard. Exercise the count
+ // guard separately with a small, otherwise valid resource roster.
+ assert.throws(()=>compileGenome({...source,resources:r}),/Genome exceeds 1 MB|Resource count exceeded/);
+ const small=structuredClone(source.resources);
+ while(small.sentences.length<17)small.sentences.push({...small.sentences[0],id:'guard-'+small.sentences.length});
+ assert.throws(()=>compileGenome({...source,resources:small}),/Resource count exceeded/);
  assert.ok(compileGenome({...source,schema:LARGE_SCHEMA,resources:r}));
 });
 test('all actor contexts bind, switch and reset; explicit parent paths retained',()=>{
