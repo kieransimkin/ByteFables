@@ -1,9 +1,10 @@
-"""Bounded cardinality-increasing exchanges under the existing lexical rules."""
+"""Bounded cardinality and capacity improvements under existing lexical rules."""
 from collections import defaultdict
 from itertools import combinations
 
 def improve_palette(words, records, strict, kept, slots, priority, select, near_keys, deletion_keys,
-                    max_candidates=24, max_checks=200000, pair_mass=None, max_mass_checks=128, max_sweeps=3):
+                    max_candidates=24, max_checks=200000, pair_mass=None, max_mass_checks=128, max_sweeps=3,
+                    allow_substitutions=True):
     assert 2 <= max_candidates <= 64 and 1 <= max_checks <= 1000000
     assert 1 <= max_mass_checks <= 1024
     assert 1 <= max_sweeps <= 8
@@ -57,6 +58,8 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
     # Global check budgets are shared across all sweeps, never reset.
     checks=0; exchanges=[]; truncated=0; exhausted=False
     sweep_counts=[]
+    substitutions=[]; substitution_refusals=0; substitution_checks=0
+    sweep_substitutions=[]
     for _ in range(max_sweeps):
         if checks>=max_checks or (pair_mass is not None and mass_checks>=max_mass_checks):
             exhausted=checks>=max_checks
@@ -95,7 +98,39 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
                 break
             if exhausted or mass_budget_exhausted:break
         sweep_counts.append(len(exchanges)-start)
-        if exhausted or mass_budget_exhausted or not sweep_counts[-1]:break
+        # Prefer cardinality growth. Only on a stalled sweep, try replacing
+        # one blocker with one alternative that strictly improves capacity.
+        # The same global budgets, role guard and live blocker checks apply.
+        sub_start=len(substitutions)
+        if (allow_substitutions and pair_mass is not None and not sweep_counts[-1]
+                and not exhausted and not mass_budget_exhausted):
+            for old in sorted(buckets):
+                if old not in current:continue
+                candidates=sorted(buckets[old],key=lambda w:(-priority.get(w,0),-records[w]["zipf"],w))
+                for x in candidates[:max_candidates]:
+                    if checks>=max_checks:
+                        exhausted=True
+                        break
+                    if mass_checks>=max_mass_checks:
+                        mass_budget_exhausted=True
+                        break
+                    checks+=1
+                    if x in current or blockers(x)!={old}:continue
+                    critical={s for s in membership[old] if occupied[s]==1}
+                    if not critical<=membership[x]:continue
+                    mass_checks+=1;substitution_checks+=1
+                    proposed=pair_mass((current-{old})|{x})
+                    if proposed==current_mass or any(a<b for a,b in zip(proposed,current_mass)):
+                        substitution_refusals+=1
+                        continue
+                    current_mass=proposed
+                    remove(old);current.remove(old)
+                    insert(x);current.add(x)
+                    substitutions.append({"removed":old,"added":[x]})
+                    break
+                if exhausted or mass_budget_exhausted:break
+        sweep_substitutions.append(len(substitutions)-sub_start)
+        if exhausted or mass_budget_exhausted or not (sweep_counts[-1] or sweep_substitutions[-1]):break
     # Refill the complete original pool. The supplied selector remains
     # authoritative for every conflict and all final rejection witnesses.
     # Alias-priority wrappers can alter this ordering; refuse any result
@@ -106,7 +141,10 @@ def improve_palette(words, records, strict, kept, slots, priority, select, near_
                   "massCheckBudget":max_mass_checks if pair_mass is not None else None,
                   "massCheckBudgetExhausted":mass_budget_exhausted,
                   "sweepBudget":max_sweeps,"sweepExchanges":sweep_counts,
-                  "sweepBudgetReached":len(sweep_counts)==max_sweeps and bool(sweep_counts[-1])}
+                  "sweepBudgetReached":len(sweep_counts)==max_sweeps and bool(sweep_counts[-1] or sweep_substitutions[-1]),
+                  "substitutions":len(substitutions),"substitutionChecks":substitution_checks,
+                  "substitutionRefusals":substitution_refusals,"sweepSubstitutions":sweep_substitutions,
+                  "substitutionExamples":substitutions[:16]}
     if not current<=set(final):
         return None,None,{"status":"refused-refill-order","exchanges":len(exchanges),"checks":checks,**mass_receipt}
     verified,unexpected=select(final,records,strict)
