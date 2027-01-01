@@ -386,6 +386,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Capacity-preserving diversity frontier (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) constructs a product automaton requiring two distinct continuation families in any order, retaining all original grounding obligations. Exact restricted counts are compared with independent family-rank masses. An additional candidate is qualified only if all supported payload sizes retain their word schedules and all existing gates pass. No new matrix arms or automatic promotion. Three focused tests passed in a V8 harness; corpus-level capacity and qualification remain pending.
 
+**Inventory-backed opening coverage (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) counts exact opening-role reachability for each of the current ten inventoried characters and eight settings, with state-dependent continuation capacity, explicit unknown/unassigned roles, and separate emitted-fixture evidence. Source inventory hashes and incompleteness are recorded; this is not proof of full canon or checksum-image coverage. Three focused tests passed in a V8 harness; corpus qualification remains pending.
+
 
 ## References
 
