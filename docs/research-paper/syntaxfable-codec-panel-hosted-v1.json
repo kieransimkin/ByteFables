@@ -1,0 +1,47 @@
+{
+  "schema": "BFL-syntaxfable-codec-panel-hosted/1",
+  "workflowRun": 53085797704,
+  "artifactId": 18379537491,
+  "sourceCommit": "949b0ce6fe0a238fbb6ebd7e245323edb38394ac",
+  "artifactSha256": "fe7ce4f6e72619777cd43bac4e14eeaf0bb5f59a81a968773780d06e00de1c6f",
+  "panelSha256": "2d27fd66508542be21bf0bc0ac2bfcb80e24127c48d55b01ce778047ad62d4a6",
+  "reportSha256": "f89f7bca88290214cc2a5332f14eff06607ac0bc36ea9d1dcd1b4c2662f78c35",
+  "auditSha256": "077b5206967f5775629b8ec7ca6b870b63972352b1c6905f001cfc221d921170",
+  "environmentSha256": "bd9dbeac0fd568dad4394fd4fb93d0d03e0e64a1df15d2d5849b48b8d92082df",
+  "summaryCanonicalSha256": "4f6556f5f4efeb0fb13c1b0fb9a13a2f8128b67e713f0988148e7e5f0c4c7c00",
+  "counts": {
+    "stories": 640,
+    "distinctTexts": 640,
+    "models": 10,
+    "scoreArms": 24,
+    "finiteScores": 15360,
+    "modelWidthArmSummaries": 480,
+    "pairedSummaries": 960,
+    "proxyCorrelations": 144,
+    "reviewSlots": 80,
+    "reviewDistinctTexts": 80
+  },
+  "coherenceIllustrativeSubset": {
+    "factor-morph-edge": [
+      0.16508181232238597,
+      0.21886480825008056
+    ],
+    "combined-factor-edge": [
+      0.1051764421527554,
+      0.1899298332991533
+    ],
+    "combined-factor-sequence": [
+      0.08340975009521577,
+      0.14259148038555064
+    ],
+    "combined-coarse-morph": [
+      0.06392127852811062,
+      0.14990808015703277
+    ],
+    "combined-pos": [
+      0.05568438168341488,
+      0.15329153605015675
+    ]
+  },
+  "limitations": "All arms and unfavorable outcomes retained in exact hosted report, summary canonicalized with Python json.dumps(sort_keys=True,separators=(',',':')). Separate arithmetic verification, not independent model/encoder regeneration, no human judgments."
+}
