@@ -1,0 +1,127 @@
+{
+  "schema": "BFL-bass-ben-goal-resolution/1",
+  "status": "authored-research-draft",
+  "provenance": "Eight proposed scene-specific goal/resolution pairs; not asserted canon. Middle actions retain the prior scene vocabulary.",
+  "scenes": [
+    {
+      "id": "kitchen-disco",
+      "opening": [
+        "kitchen",
+        "disco",
+        "needed",
+        "music"
+      ],
+      "closing": [
+        "finally",
+        "the",
+        "music",
+        "played"
+      ]
+    },
+    {
+      "id": "drusillas-zoo",
+      "opening": [
+        "drusillas",
+        "zoo",
+        "needed",
+        "mangoes"
+      ],
+      "closing": [
+        "finally",
+        "the",
+        "mangoes",
+        "arrived"
+      ]
+    },
+    {
+      "id": "fish-tank",
+      "opening": [
+        "fish",
+        "tank",
+        "needed",
+        "bubbles"
+      ],
+      "closing": [
+        "finally",
+        "the",
+        "bubbles",
+        "rose"
+      ]
+    },
+    {
+      "id": "farmyard",
+      "opening": [
+        "farmyard",
+        "animals",
+        "needed",
+        "breakfast"
+      ],
+      "closing": [
+        "finally",
+        "breakfast",
+        "was",
+        "served"
+      ]
+    },
+    {
+      "id": "snowy-dance-floor",
+      "opening": [
+        "snowy",
+        "dancefloor",
+        "needed",
+        "warmth"
+      ],
+      "closing": [
+        "finally",
+        "everyone",
+        "felt",
+        "warm"
+      ]
+    },
+    {
+      "id": "pond",
+      "opening": [
+        "pond",
+        "creatures",
+        "needed",
+        "rain"
+      ],
+      "closing": [
+        "finally",
+        "the",
+        "rain",
+        "fell"
+      ]
+    },
+    {
+      "id": "moon",
+      "opening": [
+        "moon",
+        "explorers",
+        "needed",
+        "light"
+      ],
+      "closing": [
+        "finally",
+        "the",
+        "lights",
+        "shone"
+      ]
+    },
+    {
+      "id": "london-bridge",
+      "opening": [
+        "london",
+        "bridge",
+        "needed",
+        "repairs"
+      ],
+      "closing": [
+        "finally",
+        "the",
+        "bridge",
+        "reopened"
+      ]
+    }
+  ]
+}
