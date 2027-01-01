@@ -14,6 +14,7 @@ export function sceneEventGraph(markers,projection,event,maxWords=21){
  const eventRows=compileCountedGrammar('scene-event-base',event).rows;
  assert.ok(eventRows.every(r=>r.words+3<=maxWords));
  const markerSet=new Set(markers),buckets=new Map();
+ assert.ok(Object.values(event.nodes).every(n=>n.edges.every(e=>e.words.every(w=>!markerSet.has(w)))),'Scene marker overlaps an event token');
  let P=0n;
  for(const [root,row] of projection.languages){
   if(!row.anchored)continue;
@@ -30,7 +31,7 @@ export function sceneEventGraph(markers,projection,event,maxWords=21){
  if(!P)return {graph:null,reason:'no-grounded-scene-prefixes',prefixMass:'0'};
  if(buckets.size>256)return {graph:null,reason:'scene-prefix-edge-budget',prefixMass:String(P)};
  const nodes={r:{accept:false,edges:[{words:[...markers],to:'prefix'}]},prefix:{accept:false,edges:[]}};
- for(const [i,b] of [...buckets.entries()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(([,b],i)=>[i,b])){
+ for(const [i,[,b]] of [...buckets.entries()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).entries()){
   if(b.heads.length>65536||b.roots.length>65536)return {graph:null,reason:'scene-prefix-token-budget',prefixMass:String(P)};
   const to='p'+i;nodes.prefix.edges.push({words:b.roots.sort(),to});
   nodes[to]={accept:false,edges:[{words:b.heads,to:'e-'+event.start}]};
