@@ -30,7 +30,7 @@ test('large resource bound only and matched public fixtures',()=>{
  assert.throws(()=>compileGenome({...source,schema:EXPANDED_SCHEMA,resources}),/Resource count exceeded/);
  assert.ok(compileGenome({...source,schema:LARGE_SCHEMA,resources}));
  const tooMany=structuredClone(resources);
- while(tooMany.sentences.length<97)tooMany.sentences.push({...tooMany.sentences[0],id:'extra-'+tooMany.sentences.length});
+ while(tooMany.sentences.length<129)tooMany.sentences.push({...tooMany.sentences[0],id:'extra-'+tooMany.sentences.length});
  assert.throws(()=>compileGenome({...source,schema:LARGE_SCHEMA,resources:tooMany}),/Resource count exceeded/);
  for(const n of [32,33])for(let i=0;i<64;i++)assert.equal(fixture(n,i),oldFixture(n,i));
 });
