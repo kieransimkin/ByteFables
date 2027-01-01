@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/syntaxfable-blimp-transfer.py'
+      - 'experiments/mnemonic/syntaxfable-blimp-paired-results.py'
+      - 'tests/test_syntaxfable_blimp_paired_results.py'
       - 'experiments/mnemonic/verify-syntaxfable-blimp-transfer.py'
       - 'tests/test_syntaxfable_blimp_transfer.py'
       - 'experiments/mnemonic/syntaxfable-pos-granularity.py'
@@ -39,6 +41,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_syntaxfable_blimp_transfer.py -v
+      - run: python -m unittest discover -s tests -p test_syntaxfable_blimp_paired_results.py -v
       - name: Download and verify official model wheel
         run: |
           curl --fail --silent --show-error --location --retry 3 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl -o en_core_web_sm-3.8.0-py3-none-any.whl
@@ -78,12 +81,15 @@ jobs:
         run: python experiments/mnemonic/syntaxfable-blimp-transfer.py in_domain_train.tsv blimp docs/research-paper/syntaxfable-pos-granularity-hosted-summary-v1.json --model-wheel en_core_web_sm-3.8.0-py3-none-any.whl > syntaxfable-blimp-transfer.json
       - name: Reconcile external pair scores
         run: python experiments/mnemonic/verify-syntaxfable-blimp-transfer.py syntaxfable-blimp-transfer.json blimp in_domain_train.tsv > syntaxfable-blimp-audit.json
+      - name: Project audited paired results
+        run: python experiments/mnemonic/syntaxfable-blimp-paired-results.py syntaxfable-blimp-transfer.json syntaxfable-blimp-audit.json > syntaxfable-blimp-paired-results.json
       - uses: actions/upload-artifact@v4
         with:
           name: syntaxfable-blimp-transfer
           path: |
             syntaxfable-blimp-transfer.json
             syntaxfable-blimp-audit.json
+            syntaxfable-blimp-paired-results.json
             syntaxfable-parser-environment.txt
           if-no-files-found: error
       - name: Retain environment if evaluation fails
