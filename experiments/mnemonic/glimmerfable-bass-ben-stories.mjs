@@ -99,8 +99,8 @@ export function fixtures(){
 }
 export function evaluate(mode){return evaluateResource(mode,resources(mode));}
 // Shared qualification path; callers must provide a separately audited resource.
-export function evaluateResource(mode,resource,{schema}={}){
- const genome=makeFixedSeed({source:{...makeSeed({checkBytes:4}),...(schema?{schema}:{}),resources:resource},checkBytes:4,placement:'prefix',multiplier:17,spread:true});
+export function evaluateResource(mode,resource,{schema,literalCapacity=false}={}){
+ const genome=makeFixedSeed({source:{...makeSeed({checkBytes:4}),...(schema?{schema}:{}),resources:resource},checkBytes:4,placement:'prefix',multiplier:17,spread:true,literalCapacity});
  const c=compileGenome(genome),certificate=verifyConstruction(genome),language=qualifyLanguage(genome,'open');
  const schedule=SIZES.map(size=>Number(c.run('wordsFor',[BigInt(size)]).value));
  const dp=counts(resource,Math.max(64,...schedule));let prev=0;
