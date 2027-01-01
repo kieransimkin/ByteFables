@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/syntaxfable-codec-review-pilot.py'
+      - 'experiments/mnemonic/import-syntaxfable-review-archive.py'
+      - 'tests/test_syntaxfable_review_archive.py'
+      - 'docs/research-paper/syntaxfable-review-readiness-hosted-v1.json'
       - 'experiments/mnemonic/codec-review.html'
       - 'tests/codec-review-interface.test.mjs'
       - 'tests/browser_codec_review.py'
@@ -31,6 +34,7 @@ jobs:
       - run: node --test tests/codec-review-interface.test.mjs
       - run: python -m unittest discover -s tests -p test_syntaxfable_codec_review_pilot.py -v
       - run: python -m unittest discover -s tests -p test_syntaxfable_codec_review_analysis.py -v
+      - run: python -m unittest discover -s tests -p test_syntaxfable_review_archive.py -v
   chromium-fixtures:
     # Playwright 1.57.0 has native dependencies for Ubuntu 24.04, not 26.04.
     runs-on: ubuntu-24.04
@@ -88,8 +92,22 @@ jobs:
           assert r['approvalGranted'] is r['packetGenerated'] is r['ratingsCollected'] is False
           assert all(r['approvalTemplate'][k] is False for k in ('ownerApproved','consentProcessApproved','governanceApproved'))
           PY
+      - name: Repack exact public members and verify offline import
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('public-review-replay.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
+              for name in ('syntaxfable-codec-panel.json','syntaxfable-codec-panel-scores.json',
+                           'syntaxfable-codec-panel-audit.json','syntaxfable-parser-environment.txt'):
+                  z.write(Path('public-review-input')/name,name)
+          PY
+          python experiments/mnemonic/import-syntaxfable-review-archive.py public-review-replay.zip --output verified-public-input
+          cmp review-readiness.json verified-public-input/review-readiness.json
       - uses: actions/upload-artifact@v4
         with:
           name: syntaxfable-review-readiness
-          path: review-readiness.json
+          path: |
+            review-readiness.json
+            verified-public-input/archive-import-receipt.json
           if-no-files-found: error
