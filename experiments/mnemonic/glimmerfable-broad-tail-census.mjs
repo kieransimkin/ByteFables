@@ -19,9 +19,10 @@ export const DOMAIN='BFL-glimmerfable-broad-tail-census/1';
 // Group roots by exact original successor and Cartesian group membership.
 // Cache a unique suffix union for that partition, then count only legal
 // pairs for each possible first-token syllable bin. No pair enumeration.
-export function projectedMass(graph,groups,anchors,scores,syllables,cap,floor,{retainLanguages=false}={}){
+export function projectedMass(graph,groups,anchors,scores,syllables,cap,floor,{retainLanguages=false,maxGroups=24}={}){
  assert.ok([2,3,4,5,6].includes(cap)&&Number.isInteger(floor)&&floor>=0);
- assert.ok(Array.isArray(groups)&&groups.length<=24);
+ assert.ok(Number.isInteger(maxGroups)&&maxGroups>=24&&maxGroups<=32);
+ assert.ok(Array.isArray(groups)&&groups.length<=maxGroups);
  const eligible=w=>scores.has(w)&&scores.get(w)>=floor&&syllables.has(w)&&syllables.get(w)>=1&&syllables.get(w)<=3;
  const roots=new Map(),suffixes=new Map(),ids=new Set();
  for(const e of graph.nodes[graph.start].edges){
