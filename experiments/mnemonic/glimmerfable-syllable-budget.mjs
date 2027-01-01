@@ -108,7 +108,7 @@ export function compactTails(resource){
   return after.tokens<before.tokens||after.tokens===before.tokens&&after.chars<before.chars?{...s,graph:reduced}:s;
  })};
 }
-export function selectRepresentable(rows,build,limits=LARGE_RESOURCE_LIMITS){
+export function selectRepresentable(rows,build,limits=LARGE_RESOURCE_LIMITS,preflight=()=>null){
  const attempts=[];
  for(const row of rows){
   if(!row.feasible){attempts.push({cap:row.cap,status:'capacity-infeasible'});continue;}
@@ -118,9 +118,14 @@ export function selectRepresentable(rows,build,limits=LARGE_RESOURCE_LIMITS){
    attempts.push({cap:row.cap,status:'resource-infeasible',rawSize,size});continue;
   }
   // A resource-only JSON check is necessary but insufficient: the complete
-  // genome also contains the program. The caller verifies both full genomes.
+  // genome also contains the program. Check the actual compiler as well.
+  let genome;
+  try{genome=preflight(resource);}catch(error){
+   if(!/Expanded grammar token occurrence budget exceeded|Large genome exceeds 32 MB/.test(String(error.message)))throw error;
+   attempts.push({cap:row.cap,status:'resource-infeasible',rawSize,size,reason:String(error.message)});continue;
+  }
   attempts.push({cap:row.cap,status:'selected',rawSize,size});
-  return {row,resource,total,attempts};
+  return {row,resource,total,attempts,genome};
  }
  throw Error('No representable feasible syllable candidate');
 }
@@ -149,11 +154,14 @@ export function audit(graph,lex,anchorPack,extension,scores,syllables,policy,mod
   assert.deepEqual(counts(raw,512),total);
   assert.deepEqual(counts(resource,512),total);
   return {resource,total,rawSize:resourceSize(raw)};
+ },LARGE_RESOURCE_LIMITS,resource=>{
+  const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:resource},checkBytes:bits/8,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+  compileGenome(genome);return genome;
  });
  const {row,resource,total,attempts}=choice;
  assert.deepEqual(counts(resource,512),total);
  assert.deepEqual(minimumSchedule(w=>at(total,w),bits).slice(0,2),schedule.slice(0,2));
- return {...parent,resource,total,control:parent.resource,baselineTotal:parent.total,syllables,cap:row.cap,floor:row.selected.floor,syllableFrontier:rows,parentFloor:parent.floor,unknownPronunciations:unknown.length,selectedMass:row.selected.mass,mathematicalCap:best.cap,resourceAttempts:attempts};
+ return {...parent,resource,total,control:parent.resource,baselineTotal:parent.total,syllables,cap:row.cap,floor:row.selected.floor,syllableFrontier:rows,parentFloor:parent.floor,unknownPronunciations:unknown.length,selectedMass:row.selected.mass,mathematicalCap:best.cap,resourceAttempts:attempts,preflightGenome:choice.genome};
 }
 export function syllableQuality(text,syllables){
  const pairs=text.slice(0,-1).toLowerCase().split('. ').slice(1).map(c=>c.split(' '));
@@ -171,7 +179,7 @@ function qualify(built,policy,bits){
  assert.deepEqual(schedule.slice(0,2),baseline.slice(0,2));
  const proof=proveSegmentation(wordMachine(built.resource));
  assert.equal(proof.status,'unambiguous',JSON.stringify(proof));
- const genome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:built.resource},checkBytes:bits/8,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
+ const genome=built.preflightGenome;assert.ok(genome);
  const cert=verifyConstruction(genome);assert.equal(cert.status,'construction-verified');assert.equal(cert.checksumBits,bits);assert.deepEqual(cert.sizes.map(s=>s.maxWords),schedule);
  const controlGenome=makeFixedSeed({source:{...makeSeed(),schema:LARGE_SCHEMA,resources:built.control},checkBytes:bits/8,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
  const control=compileGenome(controlGenome);
