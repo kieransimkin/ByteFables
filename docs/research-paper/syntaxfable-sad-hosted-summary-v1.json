@@ -1,0 +1,1803 @@
+{
+  "schema": "BFL-syntaxfable-sad-hosted-summary/1",
+  "workflowRun": 53084359772,
+  "artifactId": 18379186907,
+  "sourceCommit": "303ea53b489fae20c69b14843df5187828d134df",
+  "artifactSha256": "65442a0c0bed9750e7d244748c011977e3c8b14ea56574500635c8fd9d135f4d",
+  "reportSha256": "7913d2303e15205103c5761851c765aed4696c387b170536142070964277a242",
+  "auditSha256": "06fdc1a353545617e9a2477c8e2057def4c54133a4d1826ac310ab0fe848cba5",
+  "environmentSha256": "bd9dbeac0fd568dad4394fd4fb93d0d03e0e64a1df15d2d5849b48b8d92082df",
+  "integerProjectionSha256": "a01f3d7e325e336a17c099b18fa18b40b436fcaa3ab699f7f31dc2763c8d3302",
+  "protocolSha256": "e5735866ea5bfa5c05b9bbb7ece03df02c7bd23932c862985b4abeecaef32b43",
+  "sadSha256": "efedcdf8cadfda0cf0e55a02ddab324d6270dcbb9017feb40b553b53541f7dea",
+  "trainingBlob": "d5722199f4dae228941f31c3bbadc00feb0ede93",
+  "featureDigests": {
+    "coarseFeatureSha256": "04593cba1922c348dc1866a4eddf167b1006d3028a2dd69eb85963f389193aea",
+    "factorFeatureSha256": "6aa09ce8458e6e3b07bf73438e32c592a43418bf69e2db2bf34701628fe2d410",
+    "parserFeatureSha256": "dfc23f28f635c79ac8548952f4c91c2e00ce55d2dcc65e65af020b3af0d4c719"
+  },
+  "primary": "journalWithoutTrainOrBlimpOverlap.spearmanMeanRating",
+  "auditCounts": {
+    "aucPairComparisons": 7601328,
+    "eligibleRows": 498,
+    "metricArmSubsetChecks": 72,
+    "rankCorrelationChecks": 144,
+    "scoreVectorChecks": 12000,
+    "sourceRowsMatched": 500
+  },
+  "summary": {
+    "journalAll": {
+      "class-bigram": {
+        "rows": 500,
+        "distinctScores": 459,
+        "spearmanMeanRating": 0.03436820545593494,
+        "normalizedRatingSpearman": 0.03436820545593494,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 29563,
+          "discordant": 25350,
+          "tied": 18,
+          "pairs": 54931,
+          "auc": 0.5383481094463964
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 27319,
+          "discordant": 23719,
+          "tied": 13,
+          "pairs": 51051,
+          "auc": 0.5352588587882705
+        }
+      },
+      "class-plus-skip": {
+        "rows": 500,
+        "distinctScores": 462,
+        "spearmanMeanRating": 0.09759734065815494,
+        "normalizedRatingSpearman": 0.09759734065815494,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 30869,
+          "discordant": 24044,
+          "tied": 18,
+          "pairs": 54931,
+          "auc": 0.5621233911634597
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 28193,
+          "discordant": 22845,
+          "tied": 13,
+          "pairs": 51051,
+          "auc": 0.5523789935554642
+        }
+      },
+      "class-plus-trigram": {
+        "rows": 500,
+        "distinctScores": 462,
+        "spearmanMeanRating": 0.05457575637724258,
+        "normalizedRatingSpearman": 0.05457575637724258,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 30996,
+          "discordant": 23917,
+          "tied": 18,
+          "pairs": 54931,
+          "auc": 0.5644353825708617
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 27032,
+          "discordant": 24006,
+          "tied": 13,
+          "pairs": 51051,
+          "auc": 0.5296370296370296
+        }
+      },
+      "class-structure": {
+        "rows": 500,
+        "distinctScores": 462,
+        "spearmanMeanRating": 0.08982275053906737,
+        "normalizedRatingSpearman": 0.08982275053906737,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 31324,
+          "discordant": 23589,
+          "tied": 18,
+          "pairs": 54931,
+          "auc": 0.5704065099852542
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 27846,
+          "discordant": 23192,
+          "tied": 13,
+          "pairs": 51051,
+          "auc": 0.5455818691112809
+        }
+      },
+      "coarse-morph": {
+        "rows": 500,
+        "distinctScores": 465,
+        "spearmanMeanRating": 0.17676097985220504,
+        "normalizedRatingSpearman": 0.17676097985220504,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 32787,
+          "discordant": 22132,
+          "tied": 12,
+          "pairs": 54931,
+          "auc": 0.5969853088420017
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 30286,
+          "discordant": 20756,
+          "tied": 9,
+          "pairs": 51051,
+          "auc": 0.5933380345145051
+        }
+      },
+      "coarse-pos": {
+        "rows": 500,
+        "distinctScores": 431,
+        "spearmanMeanRating": 0.17041899005897865,
+        "normalizedRatingSpearman": 0.17041899005897865,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 29995,
+          "discordant": 24892,
+          "tied": 44,
+          "pairs": 54931,
+          "auc": 0.546449181700679
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 30901,
+          "discordant": 20127,
+          "tied": 23,
+          "pairs": 51051,
+          "auc": 0.6055219290513408
+        }
+      },
+      "combined": {
+        "rows": 500,
+        "distinctScores": 496,
+        "spearmanMeanRating": 0.11226684539515897,
+        "normalizedRatingSpearman": 0.11226684539515897,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 32675,
+          "discordant": 22255,
+          "tied": 1,
+          "pairs": 54931,
+          "auc": 0.5948462616737361
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 29291,
+          "discordant": 21759,
+          "tied": 1,
+          "pairs": 51051,
+          "auc": 0.5737693678870149
+        }
+      },
+      "combined-coarse": {
+        "rows": 500,
+        "distinctScores": 496,
+        "spearmanMeanRating": 0.16896790848854926,
+        "normalizedRatingSpearman": 0.16896790848854926,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 33655,
+          "discordant": 21275,
+          "tied": 1,
+          "pairs": 54931,
+          "auc": 0.6126868252899091
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 30605,
+          "discordant": 20445,
+          "tied": 1,
+          "pairs": 51051,
+          "auc": 0.5995083348024525
+        }
+      },
+      "combined-coarse-morph": {
+        "rows": 500,
+        "distinctScores": 496,
+        "spearmanMeanRating": 0.17046964811803042,
+        "normalizedRatingSpearman": 0.17046964811803042,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 34045,
+          "discordant": 20885,
+          "tied": 1,
+          "pairs": 54931,
+          "auc": 0.619786641422876
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 30271,
+          "discordant": 20779,
+          "tied": 1,
+          "pairs": 51051,
+          "auc": 0.59296585767174
+        }
+      },
+      "combined-dependency": {
+        "rows": 500,
+        "distinctScores": 496,
+        "spearmanMeanRating": 0.1301194316456995,
+        "normalizedRatingSpearman": 0.1301194316456995,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 33459,
+          "discordant": 21471,
+          "tied": 1,
+          "pairs": 54931,
+          "auc": 0.6091187125666746
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 29312,
+          "discordant": 21738,
+          "tied": 1,
+          "pairs": 51051,
+          "auc": 0.5741807212395448
+        }
+      },
+      "combined-factor-edge": {
+        "rows": 500,
+        "distinctScores": 496,
+        "spearmanMeanRating": 0.20354752027328105,
+        "normalizedRatingSpearman": 0.20354752027328105,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 34202,
+          "discordant": 20728,
+          "tied": 1,
+          "pairs": 54931,
+          "auc": 0.6226447725328139
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 31089,
+          "discordant": 19961,
+          "tied": 1,
+          "pairs": 51051,
+          "auc": 0.6089890501655207
+        }
+      },
+      "combined-factor-sequence": {
+        "rows": 500,
+        "distinctScores": 496,
+        "spearmanMeanRating": 0.18081454422897117,
+        "normalizedRatingSpearman": 0.18081454422897117,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 32112,
+          "discordant": 22818,
+          "tied": 1,
+          "pairs": 54931,
+          "auc": 0.5845970399228122
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 31298,
+          "discordant": 19752,
+          "tied": 1,
+          "pairs": 51051,
+          "auc": 0.6130829954359366
+        }
+      },
+      "combined-parser": {
+        "rows": 500,
+        "distinctScores": 496,
+        "spearmanMeanRating": 0.12740640263598574,
+        "normalizedRatingSpearman": 0.12740640263598574,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 33712,
+          "discordant": 21218,
+          "tied": 1,
+          "pairs": 54931,
+          "auc": 0.6137244907247273
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 29528,
+          "discordant": 21522,
+          "tied": 1,
+          "pairs": 51051,
+          "auc": 0.5784117842941372
+        }
+      },
+      "combined-pos": {
+        "rows": 500,
+        "distinctScores": 496,
+        "spearmanMeanRating": 0.12139080405115235,
+        "normalizedRatingSpearman": 0.12139080405115235,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 33554,
+          "discordant": 21376,
+          "tied": 1,
+          "pairs": 54931,
+          "auc": 0.6108481549580382
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 29415,
+          "discordant": 21635,
+          "tied": 1,
+          "pairs": 51051,
+          "auc": 0.5761983114924292
+        }
+      },
+      "combined-structure": {
+        "rows": 500,
+        "distinctScores": 496,
+        "spearmanMeanRating": 0.1200671458007345,
+        "normalizedRatingSpearman": 0.1200671458007345,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 33092,
+          "discordant": 21838,
+          "tied": 1,
+          "pairs": 54931,
+          "auc": 0.6024376035389852
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 28912,
+          "discordant": 22138,
+          "tied": 1,
+          "pairs": 51051,
+          "auc": 0.5663454192865958
+        }
+      },
+      "constant": {
+        "rows": 500,
+        "distinctScores": 1,
+        "spearmanMeanRating": null,
+        "normalizedRatingSpearman": null,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 54931,
+          "pairs": 54931,
+          "auc": 0.5
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 51051,
+          "pairs": 51051,
+          "auc": 0.5
+        }
+      },
+      "dependency-edges": {
+        "rows": 500,
+        "distinctScores": 452,
+        "spearmanMeanRating": 0.0660769640619978,
+        "normalizedRatingSpearman": 0.0660769640619978,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 30498,
+          "discordant": 24410,
+          "tied": 23,
+          "pairs": 54931,
+          "auc": 0.5554149751506435
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 27461,
+          "discordant": 23580,
+          "tied": 10,
+          "pairs": 51051,
+          "auc": 0.5380110085992439
+        }
+      },
+      "factor-morph-edge": {
+        "rows": 500,
+        "distinctScores": 465,
+        "spearmanMeanRating": 0.204399293576771,
+        "normalizedRatingSpearman": 0.204399293576771,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 32753,
+          "discordant": 22169,
+          "tied": 9,
+          "pairs": 54931,
+          "auc": 0.5963390435273342
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 31013,
+          "discordant": 20031,
+          "tied": 7,
+          "pairs": 51051,
+          "auc": 0.6075591075591076
+        }
+      },
+      "factor-morph-sequence": {
+        "rows": 500,
+        "distinctScores": 463,
+        "spearmanMeanRating": 0.15488223746892585,
+        "normalizedRatingSpearman": 0.15488223746892585,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 29159,
+          "discordant": 25758,
+          "tied": 14,
+          "pairs": 54931,
+          "auc": 0.5309570188054105
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 30799,
+          "discordant": 20242,
+          "tied": 10,
+          "pairs": 51051,
+          "auc": 0.6033966033966034
+        }
+      },
+      "lexical-bigram": {
+        "rows": 500,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.12748834538996995,
+        "normalizedRatingSpearman": 0.12748834538996995,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 32848,
+          "discordant": 22081,
+          "tied": 2,
+          "pairs": 54931,
+          "auc": 0.5980047696200688
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 29617,
+          "discordant": 21431,
+          "tied": 3,
+          "pairs": 51051,
+          "auc": 0.5801747272335508
+        }
+      },
+      "pos-bigram": {
+        "rows": 500,
+        "distinctScores": 447,
+        "spearmanMeanRating": 0.08932980708432105,
+        "normalizedRatingSpearman": 0.08932980708432105,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 31219,
+          "discordant": 23682,
+          "tied": 30,
+          "pairs": 54931,
+          "auc": 0.5686042489668858
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 28502,
+          "discordant": 22535,
+          "tied": 14,
+          "pairs": 51051,
+          "auc": 0.5584415584415584
+        }
+      },
+      "pos-dependency": {
+        "rows": 500,
+        "distinctScores": 455,
+        "spearmanMeanRating": 0.08665858033668321,
+        "normalizedRatingSpearman": 0.08665858033668321,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 31745,
+          "discordant": 23164,
+          "tied": 22,
+          "pairs": 54931,
+          "auc": 0.5781070797910105
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 28397,
+          "discordant": 22645,
+          "tied": 9,
+          "pairs": 51051,
+          "auc": 0.5563358210417034
+        }
+      },
+      "pos-sequence": {
+        "rows": 500,
+        "distinctScores": 447,
+        "spearmanMeanRating": 0.0775118296176065,
+        "normalizedRatingSpearman": 0.0775118296176065,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 31274,
+          "discordant": 23627,
+          "tied": 30,
+          "pairs": 54931,
+          "auc": 0.5696055050882015
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 28358,
+          "discordant": 22679,
+          "tied": 14,
+          "pairs": 51051,
+          "auc": 0.5556208497384968
+        }
+      },
+      "pos-trigram": {
+        "rows": 500,
+        "distinctScores": 445,
+        "spearmanMeanRating": 0.05216328926722248,
+        "normalizedRatingSpearman": 0.05216328926722248,
+        "grammaticalityAuc": {
+          "positive": 337,
+          "negative": 163,
+          "concordant": 30767,
+          "discordant": 24134,
+          "tied": 30,
+          "pairs": 54931,
+          "auc": 0.5603757441153447
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 357,
+          "negative": 143,
+          "concordant": 27739,
+          "discordant": 23298,
+          "tied": 14,
+          "pairs": 51051,
+          "auc": 0.5434957199663082
+        }
+      }
+    },
+    "journalWithoutTrainOrBlimpOverlap": {
+      "class-bigram": {
+        "rows": 498,
+        "distinctScores": 458,
+        "spearmanMeanRating": 0.03533127992249786,
+        "normalizedRatingSpearman": 0.03533127992249786,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 29526,
+          "discordant": 25061,
+          "tied": 18,
+          "pairs": 54605,
+          "auc": 0.5408845343832982
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 27289,
+          "discordant": 23463,
+          "tied": 13,
+          "pairs": 50765,
+          "auc": 0.5376834433172462
+        }
+      },
+      "class-plus-skip": {
+        "rows": 498,
+        "distinctScores": 461,
+        "spearmanMeanRating": 0.0984883109938472,
+        "normalizedRatingSpearman": 0.0984883109938472,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 30804,
+          "discordant": 23783,
+          "tied": 18,
+          "pairs": 54605,
+          "auc": 0.5642889845252266
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28136,
+          "discordant": 22616,
+          "tied": 13,
+          "pairs": 50765,
+          "auc": 0.5543681670442234
+        }
+      },
+      "class-plus-trigram": {
+        "rows": 498,
+        "distinctScores": 461,
+        "spearmanMeanRating": 0.05541847582762076,
+        "normalizedRatingSpearman": 0.05541847582762076,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 30933,
+          "discordant": 23654,
+          "tied": 18,
+          "pairs": 54605,
+          "auc": 0.5666514055489424
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 26983,
+          "discordant": 23769,
+          "tied": 13,
+          "pairs": 50765,
+          "auc": 0.5316556682753866
+        }
+      },
+      "class-structure": {
+        "rows": 498,
+        "distinctScores": 461,
+        "spearmanMeanRating": 0.09069813401865098,
+        "normalizedRatingSpearman": 0.09069813401865098,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 31248,
+          "discordant": 23339,
+          "tied": 18,
+          "pairs": 54605,
+          "auc": 0.5724201080487135
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 27787,
+          "discordant": 22965,
+          "tied": 13,
+          "pairs": 50765,
+          "auc": 0.5474933517187038
+        }
+      },
+      "coarse-morph": {
+        "rows": 498,
+        "distinctScores": 464,
+        "spearmanMeanRating": 0.17825238508408028,
+        "normalizedRatingSpearman": 0.17825238508408028,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32709,
+          "discordant": 21884,
+          "tied": 12,
+          "pairs": 54605,
+          "auc": 0.5991209596190825
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30212,
+          "discordant": 20544,
+          "tied": 9,
+          "pairs": 50765,
+          "auc": 0.5952230867723826
+        }
+      },
+      "coarse-pos": {
+        "rows": 498,
+        "distinctScores": 430,
+        "spearmanMeanRating": 0.17157435766350343,
+        "normalizedRatingSpearman": 0.17157435766350343,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 29925,
+          "discordant": 24636,
+          "tied": 44,
+          "pairs": 54605,
+          "auc": 0.5484296309861735
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30833,
+          "discordant": 19909,
+          "tied": 23,
+          "pairs": 50765,
+          "auc": 0.6075938146360682
+        }
+      },
+      "combined": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.11353209167951957,
+        "normalizedRatingSpearman": 0.11353209167951957,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32636,
+          "discordant": 21968,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.597683362329457
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29261,
+          "discordant": 21503,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5764109130306313
+        }
+      },
+      "combined-coarse": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.17065898510338795,
+        "normalizedRatingSpearman": 0.17065898510338795,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33616,
+          "discordant": 20988,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6156304367731893
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30570,
+          "discordant": 20194,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.6021963951541416
+        }
+      },
+      "combined-coarse-morph": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.17210446442317753,
+        "normalizedRatingSpearman": 0.17210446442317753,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33995,
+          "discordant": 20609,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6225711931141836
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30226,
+          "discordant": 20538,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5954200728848617
+        }
+      },
+      "combined-dependency": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.1314080566411522,
+        "normalizedRatingSpearman": 0.1314080566411522,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33410,
+          "discordant": 21194,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6118578884717517
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29271,
+          "discordant": 21493,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5766078991431104
+        }
+      },
+      "combined-factor-edge": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.2053440275042395,
+        "normalizedRatingSpearman": 0.2053440275042395,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 34149,
+          "discordant": 20455,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6253914476696273
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 31043,
+          "discordant": 19721,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.6115138382744016
+        }
+      },
+      "combined-factor-sequence": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.18228160268170016,
+        "normalizedRatingSpearman": 0.18228160268170016,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32051,
+          "discordant": 22553,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.586970057687025
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 31240,
+          "discordant": 19524,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.6153944646902393
+        }
+      },
+      "combined-parser": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.12852564825902693,
+        "normalizedRatingSpearman": 0.12852564825902693,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33652,
+          "discordant": 20952,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6162897170588774
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29477,
+          "discordant": 21287,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5806658130601793
+        }
+      },
+      "combined-pos": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.1225488725557348,
+        "normalizedRatingSpearman": 0.1225488725557348,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33496,
+          "discordant": 21108,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6134328358208955
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29369,
+          "discordant": 21395,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5785383630454053
+        }
+      },
+      "combined-structure": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.12128392026264205,
+        "normalizedRatingSpearman": 0.12128392026264205,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33043,
+          "discordant": 21561,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6051368922259867
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28874,
+          "discordant": 21890,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5687875504776914
+        }
+      },
+      "constant": {
+        "rows": 498,
+        "distinctScores": 1,
+        "spearmanMeanRating": null,
+        "normalizedRatingSpearman": null,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 54605,
+          "pairs": 54605,
+          "auc": 0.5
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 50765,
+          "pairs": 50765,
+          "auc": 0.5
+        }
+      },
+      "dependency-edges": {
+        "rows": 498,
+        "distinctScores": 451,
+        "spearmanMeanRating": 0.06715920207165717,
+        "normalizedRatingSpearman": 0.06715920207165717,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 30372,
+          "discordant": 24210,
+          "tied": 23,
+          "pairs": 54605,
+          "auc": 0.5564234044501419
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 27353,
+          "discordant": 23402,
+          "tied": 10,
+          "pairs": 50765,
+          "auc": 0.5389146065202404
+        }
+      },
+      "factor-morph-edge": {
+        "rows": 498,
+        "distinctScores": 464,
+        "spearmanMeanRating": 0.2062731703172858,
+        "normalizedRatingSpearman": 0.2062731703172858,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32681,
+          "discordant": 21915,
+          "tied": 9,
+          "pairs": 54605,
+          "auc": 0.5985807160516436
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30940,
+          "discordant": 19818,
+          "tied": 7,
+          "pairs": 50765,
+          "auc": 0.609543977149611
+        }
+      },
+      "factor-morph-sequence": {
+        "rows": 498,
+        "distinctScores": 462,
+        "spearmanMeanRating": 0.15533389920657156,
+        "normalizedRatingSpearman": 0.15533389920657156,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 29063,
+          "discordant": 25528,
+          "tied": 14,
+          "pairs": 54605,
+          "auc": 0.53236883069316
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30700,
+          "discordant": 20055,
+          "tied": 10,
+          "pairs": 50765,
+          "auc": 0.6048458583669851
+        }
+      },
+      "lexical-bigram": {
+        "rows": 498,
+        "distinctScores": 492,
+        "spearmanMeanRating": 0.1284290754537977,
+        "normalizedRatingSpearman": 0.1284290754537977,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32783,
+          "discordant": 21820,
+          "tied": 2,
+          "pairs": 54605,
+          "auc": 0.6003845801666514
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29565,
+          "discordant": 21197,
+          "tied": 3,
+          "pairs": 50765,
+          "auc": 0.5824189894612429
+        }
+      },
+      "pos-bigram": {
+        "rows": 498,
+        "distinctScores": 446,
+        "spearmanMeanRating": 0.09061484121601004,
+        "normalizedRatingSpearman": 0.09061484121601004,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 31111,
+          "discordant": 23464,
+          "tied": 30,
+          "pairs": 54605,
+          "auc": 0.5700210603424595
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28414,
+          "discordant": 22337,
+          "tied": 14,
+          "pairs": 50765,
+          "auc": 0.5598542302767655
+        }
+      },
+      "pos-dependency": {
+        "rows": 498,
+        "distinctScores": 454,
+        "spearmanMeanRating": 0.08764388620141889,
+        "normalizedRatingSpearman": 0.08764388620141889,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 31616,
+          "discordant": 22967,
+          "tied": 22,
+          "pairs": 54605,
+          "auc": 0.5791960443182859
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28298,
+          "discordant": 22458,
+          "tied": 9,
+          "pairs": 50765,
+          "auc": 0.5575199448438886
+        }
+      },
+      "pos-sequence": {
+        "rows": 498,
+        "distinctScores": 446,
+        "spearmanMeanRating": 0.07805907910939147,
+        "normalizedRatingSpearman": 0.07805907910939147,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 31142,
+          "discordant": 23433,
+          "tied": 30,
+          "pairs": 54605,
+          "auc": 0.5705887739218021
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28261,
+          "discordant": 22490,
+          "tied": 14,
+          "pairs": 50765,
+          "auc": 0.5568403427558357
+        }
+      },
+      "pos-trigram": {
+        "rows": 498,
+        "distinctScores": 444,
+        "spearmanMeanRating": 0.05225600407772053,
+        "normalizedRatingSpearman": 0.05225600407772053,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 30629,
+          "discordant": 23946,
+          "tied": 30,
+          "pairs": 54605,
+          "auc": 0.5611940298507463
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 27626,
+          "discordant": 23125,
+          "tied": 14,
+          "pairs": 50765,
+          "auc": 0.5443317246134147
+        }
+      }
+    },
+    "exactDuplicateSensitivity": {
+      "class-bigram": {
+        "rows": 498,
+        "distinctScores": 458,
+        "spearmanMeanRating": 0.03533127992249786,
+        "normalizedRatingSpearman": 0.03533127992249786,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 29526,
+          "discordant": 25061,
+          "tied": 18,
+          "pairs": 54605,
+          "auc": 0.5408845343832982
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 27289,
+          "discordant": 23463,
+          "tied": 13,
+          "pairs": 50765,
+          "auc": 0.5376834433172462
+        }
+      },
+      "class-plus-skip": {
+        "rows": 498,
+        "distinctScores": 461,
+        "spearmanMeanRating": 0.0984883109938472,
+        "normalizedRatingSpearman": 0.0984883109938472,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 30804,
+          "discordant": 23783,
+          "tied": 18,
+          "pairs": 54605,
+          "auc": 0.5642889845252266
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28136,
+          "discordant": 22616,
+          "tied": 13,
+          "pairs": 50765,
+          "auc": 0.5543681670442234
+        }
+      },
+      "class-plus-trigram": {
+        "rows": 498,
+        "distinctScores": 461,
+        "spearmanMeanRating": 0.05541847582762076,
+        "normalizedRatingSpearman": 0.05541847582762076,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 30933,
+          "discordant": 23654,
+          "tied": 18,
+          "pairs": 54605,
+          "auc": 0.5666514055489424
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 26983,
+          "discordant": 23769,
+          "tied": 13,
+          "pairs": 50765,
+          "auc": 0.5316556682753866
+        }
+      },
+      "class-structure": {
+        "rows": 498,
+        "distinctScores": 461,
+        "spearmanMeanRating": 0.09069813401865098,
+        "normalizedRatingSpearman": 0.09069813401865098,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 31248,
+          "discordant": 23339,
+          "tied": 18,
+          "pairs": 54605,
+          "auc": 0.5724201080487135
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 27787,
+          "discordant": 22965,
+          "tied": 13,
+          "pairs": 50765,
+          "auc": 0.5474933517187038
+        }
+      },
+      "coarse-morph": {
+        "rows": 498,
+        "distinctScores": 464,
+        "spearmanMeanRating": 0.17825238508408028,
+        "normalizedRatingSpearman": 0.17825238508408028,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32709,
+          "discordant": 21884,
+          "tied": 12,
+          "pairs": 54605,
+          "auc": 0.5991209596190825
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30212,
+          "discordant": 20544,
+          "tied": 9,
+          "pairs": 50765,
+          "auc": 0.5952230867723826
+        }
+      },
+      "coarse-pos": {
+        "rows": 498,
+        "distinctScores": 430,
+        "spearmanMeanRating": 0.17157435766350343,
+        "normalizedRatingSpearman": 0.17157435766350343,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 29925,
+          "discordant": 24636,
+          "tied": 44,
+          "pairs": 54605,
+          "auc": 0.5484296309861735
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30833,
+          "discordant": 19909,
+          "tied": 23,
+          "pairs": 50765,
+          "auc": 0.6075938146360682
+        }
+      },
+      "combined": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.11353209167951957,
+        "normalizedRatingSpearman": 0.11353209167951957,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32636,
+          "discordant": 21968,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.597683362329457
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29261,
+          "discordant": 21503,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5764109130306313
+        }
+      },
+      "combined-coarse": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.17065898510338795,
+        "normalizedRatingSpearman": 0.17065898510338795,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33616,
+          "discordant": 20988,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6156304367731893
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30570,
+          "discordant": 20194,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.6021963951541416
+        }
+      },
+      "combined-coarse-morph": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.17210446442317753,
+        "normalizedRatingSpearman": 0.17210446442317753,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33995,
+          "discordant": 20609,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6225711931141836
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30226,
+          "discordant": 20538,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5954200728848617
+        }
+      },
+      "combined-dependency": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.1314080566411522,
+        "normalizedRatingSpearman": 0.1314080566411522,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33410,
+          "discordant": 21194,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6118578884717517
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29271,
+          "discordant": 21493,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5766078991431104
+        }
+      },
+      "combined-factor-edge": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.2053440275042395,
+        "normalizedRatingSpearman": 0.2053440275042395,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 34149,
+          "discordant": 20455,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6253914476696273
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 31043,
+          "discordant": 19721,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.6115138382744016
+        }
+      },
+      "combined-factor-sequence": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.18228160268170016,
+        "normalizedRatingSpearman": 0.18228160268170016,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32051,
+          "discordant": 22553,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.586970057687025
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 31240,
+          "discordant": 19524,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.6153944646902393
+        }
+      },
+      "combined-parser": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.12852564825902693,
+        "normalizedRatingSpearman": 0.12852564825902693,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33652,
+          "discordant": 20952,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6162897170588774
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29477,
+          "discordant": 21287,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5806658130601793
+        }
+      },
+      "combined-pos": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.1225488725557348,
+        "normalizedRatingSpearman": 0.1225488725557348,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33496,
+          "discordant": 21108,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6134328358208955
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29369,
+          "discordant": 21395,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5785383630454053
+        }
+      },
+      "combined-structure": {
+        "rows": 498,
+        "distinctScores": 494,
+        "spearmanMeanRating": 0.12128392026264205,
+        "normalizedRatingSpearman": 0.12128392026264205,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 33043,
+          "discordant": 21561,
+          "tied": 1,
+          "pairs": 54605,
+          "auc": 0.6051368922259867
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28874,
+          "discordant": 21890,
+          "tied": 1,
+          "pairs": 50765,
+          "auc": 0.5687875504776914
+        }
+      },
+      "constant": {
+        "rows": 498,
+        "distinctScores": 1,
+        "spearmanMeanRating": null,
+        "normalizedRatingSpearman": null,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 54605,
+          "pairs": 54605,
+          "auc": 0.5
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 0,
+          "discordant": 0,
+          "tied": 50765,
+          "pairs": 50765,
+          "auc": 0.5
+        }
+      },
+      "dependency-edges": {
+        "rows": 498,
+        "distinctScores": 451,
+        "spearmanMeanRating": 0.06715920207165717,
+        "normalizedRatingSpearman": 0.06715920207165717,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 30372,
+          "discordant": 24210,
+          "tied": 23,
+          "pairs": 54605,
+          "auc": 0.5564234044501419
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 27353,
+          "discordant": 23402,
+          "tied": 10,
+          "pairs": 50765,
+          "auc": 0.5389146065202404
+        }
+      },
+      "factor-morph-edge": {
+        "rows": 498,
+        "distinctScores": 464,
+        "spearmanMeanRating": 0.2062731703172858,
+        "normalizedRatingSpearman": 0.2062731703172858,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32681,
+          "discordant": 21915,
+          "tied": 9,
+          "pairs": 54605,
+          "auc": 0.5985807160516436
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30940,
+          "discordant": 19818,
+          "tied": 7,
+          "pairs": 50765,
+          "auc": 0.609543977149611
+        }
+      },
+      "factor-morph-sequence": {
+        "rows": 498,
+        "distinctScores": 462,
+        "spearmanMeanRating": 0.15533389920657156,
+        "normalizedRatingSpearman": 0.15533389920657156,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 29063,
+          "discordant": 25528,
+          "tied": 14,
+          "pairs": 54605,
+          "auc": 0.53236883069316
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 30700,
+          "discordant": 20055,
+          "tied": 10,
+          "pairs": 50765,
+          "auc": 0.6048458583669851
+        }
+      },
+      "lexical-bigram": {
+        "rows": 498,
+        "distinctScores": 492,
+        "spearmanMeanRating": 0.1284290754537977,
+        "normalizedRatingSpearman": 0.1284290754537977,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 32783,
+          "discordant": 21820,
+          "tied": 2,
+          "pairs": 54605,
+          "auc": 0.6003845801666514
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 29565,
+          "discordant": 21197,
+          "tied": 3,
+          "pairs": 50765,
+          "auc": 0.5824189894612429
+        }
+      },
+      "pos-bigram": {
+        "rows": 498,
+        "distinctScores": 446,
+        "spearmanMeanRating": 0.09061484121601004,
+        "normalizedRatingSpearman": 0.09061484121601004,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 31111,
+          "discordant": 23464,
+          "tied": 30,
+          "pairs": 54605,
+          "auc": 0.5700210603424595
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28414,
+          "discordant": 22337,
+          "tied": 14,
+          "pairs": 50765,
+          "auc": 0.5598542302767655
+        }
+      },
+      "pos-dependency": {
+        "rows": 498,
+        "distinctScores": 454,
+        "spearmanMeanRating": 0.08764388620141889,
+        "normalizedRatingSpearman": 0.08764388620141889,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 31616,
+          "discordant": 22967,
+          "tied": 22,
+          "pairs": 54605,
+          "auc": 0.5791960443182859
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28298,
+          "discordant": 22458,
+          "tied": 9,
+          "pairs": 50765,
+          "auc": 0.5575199448438886
+        }
+      },
+      "pos-sequence": {
+        "rows": 498,
+        "distinctScores": 446,
+        "spearmanMeanRating": 0.07805907910939147,
+        "normalizedRatingSpearman": 0.07805907910939147,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 31142,
+          "discordant": 23433,
+          "tied": 30,
+          "pairs": 54605,
+          "auc": 0.5705887739218021
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 28261,
+          "discordant": 22490,
+          "tied": 14,
+          "pairs": 50765,
+          "auc": 0.5568403427558357
+        }
+      },
+      "pos-trigram": {
+        "rows": 498,
+        "distinctScores": 444,
+        "spearmanMeanRating": 0.05225600407772053,
+        "normalizedRatingSpearman": 0.05225600407772053,
+        "grammaticalityAuc": {
+          "positive": 335,
+          "negative": 163,
+          "concordant": 30629,
+          "discordant": 23946,
+          "tied": 30,
+          "pairs": 54605,
+          "auc": 0.5611940298507463
+        },
+        "publishedRuleBinaryAcceptabilityAuc": {
+          "positive": 355,
+          "negative": 143,
+          "concordant": 27626,
+          "discordant": 23125,
+          "tied": 14,
+          "pairs": 50765,
+          "auc": 0.5443317246134147
+        }
+      }
+    }
+  },
+  "binaryDiagnostics": {
+    "journalAll": {
+      "rows": 500,
+      "midpoint": 2,
+      "missingPublishedBinary": 1,
+      "publishedRuleDisagreement": 0
+    },
+    "journalWithoutTrainOrBlimpOverlap": {
+      "rows": 498,
+      "midpoint": 2,
+      "missingPublishedBinary": 1,
+      "publishedRuleDisagreement": 0
+    },
+    "exactDuplicateSensitivity": {
+      "rows": 498,
+      "midpoint": 2,
+      "missingPublishedBinary": 1,
+      "publishedRuleDisagreement": 0
+    }
+  },
+  "limitations": "Separate arithmetic audit from hosted scores, not independent source reparse or model regeneration. Public data, unknown parser pretraining overlap, no selection or human memory inference.",
+  "crossBenchmark": {
+    "colaMacroVsSadMean": {
+      "arms": 23,
+      "rho": 0.2717391304347826
+    },
+    "colaWeightedVsSadMean": {
+      "arms": 23,
+      "rho": 0.44367588932806323
+    },
+    "blimpStrictVsSadMean": {
+      "arms": 19,
+      "rho": 0.5333333333333333
+    },
+    "blimpHalfTieVsSadMean": {
+      "arms": 19,
+      "rho": 0.4754385964912281
+    }
+  }
+}
