@@ -406,6 +406,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Exact bitset acceleration (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) precomputes root-signature and suffix-union bitsets, retains the original exact fallback under an 8 MiB estimated bitset-storage budget, and preserves both quality gates. Two focused tests passed, including exhaustive brute-force equivalence on a small overlapping fixture. On a deterministic synthetic 12,000-token input, all 128 two-setting counts matched; median batch time fell from 6.1990 to 0.3977 seconds (15.6-fold), with construction allocation peaks of 3.81 and 4.04 MB under tracemalloc. Actual corpus speed, full qualification and mnemonic length remain unverified.
 
+**Cascading vocabulary exchange sweeps (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) refreshes live single-blocker buckets after productive sweeps, with at most three sweeps sharing the original pair-check and capacity-evaluation budgets. Ten focused tests passed in the extracted-selector harness. A synthetic fixture increased the two projected masses from three after one sweep to four after two productive sweeps, retaining all hard exclusions and occupied roles. Corpus gains, resource costs and qualified word schedules remain unverified.
+
 
 ## References
 
