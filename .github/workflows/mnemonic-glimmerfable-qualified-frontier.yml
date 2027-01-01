@@ -1,0 +1,152 @@
+name: GlimmerFable qualified frontier
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-qualified-frontier.mjs'
+      - 'tests/glimmerfable-qualified-frontier.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-qualified-frontier.yml'
+  push:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-qualified-frontier.mjs'
+      - 'tests/glimmerfable-qualified-frontier.test.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-qualified-frontier.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/glimmerfable-qualified-frontier.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-syllable-budget-8
+          path: frontier-input/8/grammar
+          run-id: '53150102812'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-width-bound-lexical-recovery-8
+          path: frontier-input/8/lexical
+          run-id: '53151131868'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-erasure-hints-8
+          path: frontier-input/8/hints
+          run-id: '53153447157'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-extended-erasure-8
+          path: frontier-input/8/extended
+          run-id: '53153967674'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-streamed-erasure-8
+          path: frontier-input/8/streamed
+          run-id: '53155884529'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-syllable-budget-16
+          path: frontier-input/16/grammar
+          run-id: '53150102812'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-width-bound-lexical-recovery-16
+          path: frontier-input/16/lexical
+          run-id: '53151131868'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-erasure-hints-16
+          path: frontier-input/16/hints
+          run-id: '53153447157'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-extended-erasure-16
+          path: frontier-input/16/extended
+          run-id: '53153967674'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-streamed-erasure-16
+          path: frontier-input/16/streamed
+          run-id: '53155884529'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-syllable-budget-24
+          path: frontier-input/24/grammar
+          run-id: '53150102812'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-width-bound-lexical-recovery-24
+          path: frontier-input/24/lexical
+          run-id: '53151131868'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-erasure-hints-24
+          path: frontier-input/24/hints
+          run-id: '53153447157'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-extended-erasure-24
+          path: frontier-input/24/extended
+          run-id: '53153967674'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-streamed-erasure-24
+          path: frontier-input/24/streamed
+          run-id: '53155884529'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-syllable-budget-32
+          path: frontier-input/32/grammar
+          run-id: '53150102812'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-width-bound-lexical-recovery-32
+          path: frontier-input/32/lexical
+          run-id: '53151131868'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-erasure-hints-32
+          path: frontier-input/32/hints
+          run-id: '53153447157'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-extended-erasure-32
+          path: frontier-input/32/extended
+          run-id: '53153967674'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-streamed-erasure-32
+          path: frontier-input/32/streamed
+          run-id: '53155884529'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/glimmerfable-qualified-frontier.mjs frontier-input qualified-frontier.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-qualified-frontier
+          path: qualified-frontier.json
+          retention-days: 90
