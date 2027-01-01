@@ -394,6 +394,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Optimistic capacity gap (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) records two further qualified exact mixed-component controls at 25/26 words. An intentionally relaxed state-free envelope with the full projected pair pool still falls 29–31 ceiling bits short at 21 words. Exact binary-search expansion diagnostics quantify the deficit without adopting relaxed grammars or changing lexical/grounding gates. Two focused tests passed in a V8 harness; the historical calculations use logged qualified masses, not a new corpus run.
 
+**Described plural-actor events (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) records reproducible near-phone mixed controls at 26/27 words and adds a matched adjective–plural-actor–past-action language via a natural join of screened pair projections. Exact grouped counts, grounding, syllable and resource gates remain active. New adjective roots compete with pair choices, so net capacity is measured rather than assumed. Three focused tests passed in a V8 harness; hosted qualification remains pending.
+
 
 ## References
 
