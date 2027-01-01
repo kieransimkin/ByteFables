@@ -1,0 +1,217 @@
+{
+  "schema": "BFL-bass-ben-short-role-actions/1",
+  "status": "authored-research-draft",
+  "provenance": "New editorial intransitive verbs inspired by existing role identities and movement or musical motifs. No new canon claims. Each retains the role's inherited optional manner adverbs; combinations not individually reviewed.",
+  "roles": [
+    {
+      "character": "bass-ben",
+      "verbs": [
+        "scatted",
+        "crooned",
+        "sang",
+        "chanted",
+        "drummed",
+        "clapped",
+        "snapped",
+        "tapped",
+        "whirled",
+        "danced",
+        "swung",
+        "bounced",
+        "jigged",
+        "rocked",
+        "improvised",
+        "freestyled"
+      ]
+    },
+    {
+      "character": "kandi-boom",
+      "verbs": [
+        "waltzed",
+        "jived",
+        "tangoed",
+        "foxtrotted",
+        "spun",
+        "hopped",
+        "pranced",
+        "leapt",
+        "sashayed",
+        "jigged",
+        "rocked",
+        "galloped",
+        "strutted",
+        "curtsied",
+        "cartwheeled",
+        "somersaulted"
+      ]
+    },
+    {
+      "character": "disco-ginge",
+      "verbs": [
+        "twinkled",
+        "gleamed",
+        "shone",
+        "glowed",
+        "dazzled",
+        "radiated",
+        "flashed",
+        "shimmied",
+        "danced",
+        "sashayed",
+        "twirled",
+        "pirouetted",
+        "boogied",
+        "curtsied",
+        "waved",
+        "grinned"
+      ]
+    },
+    {
+      "character": "rewind-the-cat",
+      "verbs": [
+        "hissed",
+        "spat",
+        "growled",
+        "trilled",
+        "chirped",
+        "squeaked",
+        "blinked",
+        "yawned",
+        "dozed",
+        "slept",
+        "scampered",
+        "sprang",
+        "curled",
+        "rolled",
+        "groomed",
+        "sneezed"
+      ]
+    },
+    {
+      "character": "wob-wob-the-robot",
+      "verbs": [
+        "bleeped",
+        "chirped",
+        "pinged",
+        "chimed",
+        "trilled",
+        "hummed",
+        "rattled",
+        "clanked",
+        "sparked",
+        "flashed",
+        "froze",
+        "stuttered",
+        "juddered",
+        "whistled",
+        "vibrated",
+        "rotated"
+      ]
+    },
+    {
+      "character": "the-amen-snake",
+      "verbs": [
+        "slid",
+        "glided",
+        "twisted",
+        "curled",
+        "looped",
+        "uncoiled",
+        "stretched",
+        "spiralled",
+        "snaked",
+        "slunk",
+        "squirmed",
+        "wiggled",
+        "flickered",
+        "darted",
+        "recoiled",
+        "shivered"
+      ]
+    },
+    {
+      "character": "flava-fish",
+      "verbs": [
+        "skimmed",
+        "twirled",
+        "spun",
+        "leapt",
+        "jumped",
+        "plunged",
+        "dipped",
+        "bobbed",
+        "wriggled",
+        "wiggled",
+        "flitted",
+        "sped",
+        "cruised",
+        "drifted",
+        "turned",
+        "submerged"
+      ]
+    },
+    {
+      "character": "granny-boom",
+      "verbs": [
+        "crooned",
+        "chanted",
+        "whistled",
+        "tapped",
+        "snapped",
+        "danced",
+        "twirled",
+        "swayed",
+        "shimmied",
+        "skipped",
+        "bounced",
+        "curtsied",
+        "sashayed",
+        "spun",
+        "giggled",
+        "laughed"
+      ]
+    },
+    {
+      "character": "carlos-the-bat",
+      "verbs": [
+        "flew",
+        "hovered",
+        "dived",
+        "dipped",
+        "banked",
+        "looped",
+        "spiralled",
+        "darted",
+        "flitted",
+        "squealed",
+        "whistled",
+        "twittered",
+        "trilled",
+        "squawked",
+        "perched",
+        "dangled"
+      ]
+    },
+    {
+      "character": "go-faster-snail",
+      "verbs": [
+        "scooted",
+        "scuttled",
+        "sprinted",
+        "hurried",
+        "bolted",
+        "rushed",
+        "glided",
+        "skidded",
+        "slithered",
+        "trundled",
+        "motored",
+        "ambled",
+        "toddled",
+        "plodded",
+        "meandered",
+        "wobbled"
+      ]
+    }
+  ]
+}
