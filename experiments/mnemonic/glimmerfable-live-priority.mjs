@@ -64,7 +64,7 @@ function selections(rows){
    foreignWrongPayload:winners.some(r=>r.attempts.some(a=>a.genomeId!==r.genomeId&&a.outcome==='different-payload'))}];
  }));
 }
-function scorers(extended,genomes){
+export function scorers(extended,genomes){
  const l=ledger('matched-fitness-extended-results-v1.json').source;
  const evidence=join(extended,'fitness-evidence');
  const lexical=validateLexicalEvidence(read(join(evidence,'pronunciation.json'),l.evidenceSha256.pronunciation));

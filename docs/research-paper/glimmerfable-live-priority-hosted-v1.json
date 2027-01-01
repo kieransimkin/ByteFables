@@ -1,0 +1,92 @@
+{
+  "schema": "BFL-glimmerfable-live-priority-hosted/1",
+  "workflowRun": 53095978452,
+  "artifactId": 18383704789,
+  "artifactSha256": "cf408b563c2d9e8e1e5852e960f1347edc71da856f09c090c1a084fc0239e65a",
+  "reportSha256": "0c74b925ef1d55e97dc1c5701ab0a244bb04faddb96fae4373d6d1781a16316c",
+  "auditSha256": "3dadc0f88aebbfc703a531ac8a0af810cdf96c7bfbbec6d9559699925d9e622b",
+  "summaryCanonicalSha256": "96c37a16f1830bf6187b01dde0fdfd39d1d0f7b5876c88b1a5e863815eec8fd9",
+  "fixtureDigest": "ff5dd64c41aa952ba1f7cb7701b26f2d1aa5a709f35c0f8bf340e34470e2f6a4",
+  "panelSha256": "2d27fd66508542be21bf0bc0ac2bfcb80e24127c48d55b01ce778047ad62d4a6",
+  "priorityReportSha256": "d5a65903e119ac648aa81128e69007c2b4aeb8d8c30de4d536bd5813cbafcd82",
+  "counts": {
+    "archivedScoreChecks": 1920,
+    "archivedProfileChecks": 3072,
+    "storyChecks": 640,
+    "decoderReceiptChecks": 6400,
+    "foreignDecoderChecks": 5760,
+    "profileFixtureChecks": 3328,
+    "profileAggregateChecks": 104
+  },
+  "foreignOutcomes": {
+    "different-payload": 0,
+    "rejected": 5760,
+    "same-payload": 0
+  },
+  "widths": {
+    "32": {
+      "allDistinctWinnerMemberships": 109,
+      "glimmerDistinctWinnerMemberships": 95
+    },
+    "33": {
+      "allDistinctWinnerMemberships": 118,
+      "glimmerDistinctWinnerMemberships": 95
+    }
+  },
+  "styleHeads": [
+    "coherent",
+    "recallDistinctiveness",
+    "semanticDistinctiveness",
+    "absurd",
+    "diligent"
+  ],
+  "glimmerStyleMeans": {
+    "32": {
+      "coherent": [
+        0.6864580614209184,
+        0.9483695652173914,
+        0.33644882153621675,
+        0.137681968563441,
+        0.056944921003317335
+      ],
+      "absurd": [
+        0.6754904739336982,
+        0.9483695652173914,
+        0.334388716961139,
+        0.1438225792066072,
+        0.05618712225121992
+      ],
+      "diligent": [
+        0.6808853031885627,
+        0.9442934782608695,
+        0.33403760248909153,
+        0.1396318969547819,
+        0.05805179173660422
+      ]
+    },
+    "33": {
+      "coherent": [
+        0.6736783379394067,
+        0.9322916666666665,
+        0.31578761706108555,
+        0.1250122077022973,
+        0.05288329179311795
+      ],
+      "absurd": [
+        0.6701204867602335,
+        0.9427083333333331,
+        0.3173904632466929,
+        0.1282760577581815,
+        0.05329504376389024
+      ],
+      "diligent": [
+        0.6689525917577592,
+        0.9414062499999998,
+        0.31938027725780466,
+        0.12603901320590738,
+        0.05392906237349679
+      ]
+    }
+  },
+  "limitations": "Independent public fixture digest, receipt and priority arithmetic; historical replay counts are producer receipts, not independent live scorer or decoder executions."
+}

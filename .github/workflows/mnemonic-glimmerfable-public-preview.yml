@@ -1,0 +1,69 @@
+name: GlimmerFable public preference preview
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-public-preview.mjs'
+      - 'experiments/mnemonic/qualify-glimmerfable-public-preview.mjs'
+      - 'experiments/mnemonic/glimmerfable-live-priority.mjs'
+      - 'experiments/mnemonic/glimmerfable-profile-recovery.mjs'
+      - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/quality-labels-v0.json'
+      - 'experiments/mnemonic/lexical-fitness.mjs'
+      - 'experiments/mnemonic/semantic-distinctiveness.mjs'
+      - 'experiments/mnemonic/functional-genome.mjs'
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'tests/glimmerfable-public-preview.test.mjs'
+      - 'docs/research-paper/glimmerfable-live-priority-hosted-v1.json'
+      - '.github/workflows/mnemonic-glimmerfable-public-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/glimmerfable-public-preview.test.mjs
+      - run: node experiments/mnemonic/glimmerfable-public-preview.mjs list
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: 51981473040
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: extended-input
+          run-id: 52217309784
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-fixed-candidate-panel
+          path: original-panel
+          run-id: 52218196032
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-panel
+          path: public-input
+          run-id: 53085797704
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-live-priority
+          path: live-input
+          run-id: 53095978452
+          github-token: ${{ github.token }}
+      - name: Verify live preview against archived scores and roundtrip every selected public story
+        run: node experiments/mnemonic/qualify-glimmerfable-public-preview.mjs frozen-input extended-input original-panel public-input/syntaxfable-codec-panel.json live-input/glimmerfable-live-priority.json glimmerfable-public-preview-examples.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-public-preview-examples
+          path: glimmerfable-public-preview-examples.json
+          if-no-files-found: error
