@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {SUBJECTS,PACK,validateSubjects,settingGraph,roleGraph,denseGraph,resources,exactCounts,screen,wordSchedule,WIDTHS,TAILS} from '../experiments/mnemonic/glimmerfable-density-frontier.mjs';
+import {SUBJECTS,PACK,validateSubjects,settingGraph,roleGraph,denseGraph,resources,exactCounts,screen,wordSchedule,WIDTHS,TAILS,minimumThemedTailPairs} from '../experiments/mnemonic/glimmerfable-density-frontier.mjs';
 import {compileCountedGrammar} from '../experiments/mnemonic/counted-grammar.mjs';
 import {counts,traceFor} from '../experiments/mnemonic/glimmerfable-bass-ben-stories.mjs';
 const toy={start:'root',nodes:{root:{accept:false,edges:[{words:['alpha','drums','ben','funky'],to:'a'}]},a:{accept:false,edges:[{words:['beta','zeta'],to:'b'}]},b:{accept:true,edges:[{words:['gamma','delta'],to:'end'}]},end:{accept:true,edges:[]}}};
@@ -51,4 +51,8 @@ test('exact all-themed bounds fail the 30/31 gate at each checksum width',()=>{
   assert.deepEqual(c.find(x=>x.tail==='themed'&&x.mask===7).schedule,expected[i]);
   assert.deepEqual(wordSchedule(exactCounts([0n,0n,0n,0n],7,'themed'),bits),expected[i]);
  }
+});
+
+test('exact conditional vocabulary deficit at the primary 30-word ceiling',()=>{
+ assert.deepEqual(WIDTHS.map(b=>minimumThemedTailPairs(b)),[536008n,821152n,1257984n,1927195n]);
 });
