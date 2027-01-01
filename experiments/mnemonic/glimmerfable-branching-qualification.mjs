@@ -56,7 +56,7 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
  assert.ok([...vocabulary].every(w=>allowed.has(w)));
  const layout=createStatefulWordLayout(genome),trace=traceFor(resource),witnesses=[],openingForms={},groupHits=Object.fromEntries(groups.map(g=>[g.id,0]));
  const memberships=groups.map(g=>({id:g.id,first:new Set(g.first),second:new Set(g.second)}));
- let canonical=0,wordsOnly=0,tailClauses=0;const structurePatterns={},widthCounts={},eventComponentPatterns={},familyCounts={},emittedFamilyPatterns={},emittedFragmentCounts={},emittedUniverse={},groundingDebt={borrowed:0,repaid:0,ungrounded:0};
+ let canonical=0,wordsOnly=0,tailClauses=0;const structurePatterns={},widthCounts={},eventComponentPatterns={},familyCounts={},emittedFamilyPatterns={},emittedFragmentCounts={},emittedUniverse={},emittedNamedSubjects=Object.fromEntries([32,33].map(size=>[size,Object.fromEntries(universe.characters.map(id=>[id,0]))])),groundingDebt={borrowed:0,repaid:0,ungrounded:0};
  for(const size of SIZES){
   const fixtures=['00'.repeat(size),'ff'.repeat(size),...Array.from({length:size<=33?64:1},(_,i)=>Array.from({length:Math.ceil(size/32)},(_,j)=>sha(DOMAIN+':'+size+':'+i+':'+j)).join('').slice(0,size*2))];
   for(const [index,payload] of fixtures.entries()){
@@ -77,7 +77,10 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
     const components=event&&mixed?splitEventComponents(clause,connectors):event?Array.from({length:(clause.length+1)/4},(_,j)=>clause.slice(j*4,j*4+3)):[clause];
     if(size<=33){const family=path[i+1]==='branching-described-commands'?'described-command':scene?'scene-event':event?'event':'grounded-pair';familyCounts[family]=(familyCounts[family]??0)+1;}
     for(const component of components)assert.ok(auditComponent(component,event,scores,syllables,floor,namedSubjects)<=cap+(component.length===3?2:0));
-    if(size<=33&&event){const key=components.map(c=>c.length).join('+');eventComponentPatterns[key]=(eventComponentPatterns[key]??0)+1;}
+    if(size<=33&&event){const key=components.map(c=>c.length).join('+');eventComponentPatterns[key]=(eventComponentPatterns[key]??0)+1;
+     const histogram=emittedNamedSubjects[size]??=Object.fromEntries(universe.characters.map(id=>[id,0]));
+     for(const component of components){const id=universe.aliases.get(component[0]);if(id)histogram[id]++;}
+    }
    }
    if(size<=33){
     const result=layout.inspect(e.value.replaceAll('.',''));assert.equal(result.status,'unique-payload');assert.equal(result.parseCount,1);assert.equal(result.payload,payload);wordsOnly++;
@@ -96,7 +99,7 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
    }
   }
  }
- return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,emittedFamilyPatterns,emittedFragmentCounts,emittedUniverse,groundingDebt,groupHits,witnesses};
+ return {genome,id:c.id,certificate:cert,proof,schedule,vocabulary:vocabulary.size,canonical,wordsOnly,openingForms,tailClauses,structurePatterns,widthCounts,eventComponentPatterns,familyCounts,emittedFamilyPatterns,emittedFragmentCounts,emittedUniverse,emittedNamedSubjects,groundingDebt,groupHits,witnesses};
 }
 function main(){
  const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,palettePath,openingDir,out,policy,variant='triple-components']=process.argv.slice(2);assert.ok(out&&['exact','near-phone'].includes(policy)&&['triple-components','mixed-components','scene-components','scene-palette-control','command-components','command-portfolio','adaptive-portfolio','target-adaptive-portfolio'].includes(variant));
