@@ -16,6 +16,8 @@ on:
       - 'experiments/mnemonic/stateful-word-layout.mjs'
       - 'experiments/mnemonic/stateful-segmentation-proof.mjs'
       - 'tests/glimmerfable-branching-fragments.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-scene-fragments.mjs'
+      - 'tests/glimmerfable-scene-fragments.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   push:
     paths:
@@ -33,6 +35,8 @@ on:
       - 'experiments/mnemonic/stateful-word-layout.mjs'
       - 'experiments/mnemonic/stateful-segmentation-proof.mjs'
       - 'tests/glimmerfable-branching-fragments.test.mjs'
+      - 'experiments/mnemonic/glimmerfable-scene-fragments.mjs'
+      - 'tests/glimmerfable-scene-fragments.test.mjs'
       - '.github/workflows/mnemonic-glimmerfable-entropy-branching.yml'
   workflow_dispatch:
 permissions:
@@ -46,7 +50,7 @@ jobs:
       fail-fast: false
       matrix:
         policy: [exact, near-phone]
-        variant: [triple-components, mixed-components]
+        variant: [triple-components, mixed-components, scene-components, scene-palette-control]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -55,7 +59,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
+      - run: node --test tests/glimmerfable-broad-tail-census.test.mjs tests/glimmerfable-direct-tail-materialization.test.mjs tests/glimmerfable-whole-story-palette.test.mjs tests/glimmerfable-branching-fragments.test.mjs tests/glimmerfable-scene-fragments.test.mjs tests/stateful-word-layout.test.mjs tests/stateful-segmentation-proof.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
@@ -103,7 +107,9 @@ jobs:
           mkdir -p census-results
           python experiments/mnemonic/build_broad_tail_census.py frozen-input/compound-evidence.json parent-input/extension.json parent-input/report.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json census-results/manifest.json
       - run: |
-          python experiments/mnemonic/build_distinct_palette.py frozen-input/compound-evidence.json census-results/manifest.json frozen-input/minimized-mixed.genome.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json census-results/distinct-palette.json --structure-aware --all-senses opening-input/*.genome.json
+          extra=()
+          if [[ '${{ matrix.variant }}' == scene-* ]]; then extra+=(--scene-markers); fi
+          python experiments/mnemonic/build_distinct_palette.py frozen-input/compound-evidence.json census-results/manifest.json frozen-input/minimized-mixed.genome.json experiments/mnemonic/role-capacity-policy-v0.json experiments/mnemonic/scene-compact-policy-v0.json census-results/distinct-palette.json --structure-aware --all-senses "${extra[@]}" opening-input/*.genome.json
           /usr/bin/time -v -o census-results/resource-usage.txt node experiments/mnemonic/glimmerfable-branching-qualification.mjs frozen-input/minimized-mixed.genome.json grounded-input/lexicon.json action-input/action-anchors.json frozen-input/compound-evidence.json census-results/manifest.json census-results/distinct-palette.json opening-input census-results/qualification ${{ matrix.policy }} ${{ matrix.variant }}
       - uses: actions/upload-artifact@v4
         if: always()

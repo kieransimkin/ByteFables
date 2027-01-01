@@ -101,7 +101,7 @@ def opening_slot_sets(resources):
                 todo.append((edge["to"],depth+1))
     return result
 
-def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency", all_senses=False):
+def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency", all_senses=False, scene_markers=False):
     assert strategy in ("frequency","structure-aware")
     excluded=MODALS|EXCLUDED|set(roles["extraExclude"])|set(scene["exclude"])
     @lru_cache(maxsize=None)
@@ -142,6 +142,11 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
     words.update(opening_words)
     if all_senses:
         words.update(w for w in ('then','before','while') if allowed(w))
+    if scene_markers:
+        assert all_senses
+        marker_words={w for w in ('above','behind','beside','inside','near','outside','under') if allowed(w)}
+        words.update(marker_words)
+        opening_slots={**(opening_slots or {}), 'scene-prefix-marker':marker_words}
     records={}
     for w in sorted(words):
         e=evidence["words"].get(w,{})
@@ -180,7 +185,8 @@ def main():
     args=sys.argv[1:]
     strategy='structure-aware' if '--structure-aware' in args else 'frequency'
     all_senses='--all-senses' in args
-    args=[a for a in args if a not in ('--structure-aware','--all-senses')]
+    scene_markers='--scene-markers' in args
+    args=[a for a in args if a not in ('--structure-aware','--all-senses','--scene-markers')]
     evidence_path,manifest_path,frozen_path,roles_path,scene_path,out,*opening_paths=args
     raw=Path(evidence_path).read_bytes();mraw=Path(manifest_path).read_bytes();fraw=Path(frozen_path).read_bytes()
     assert sha(raw)==EVIDENCE_SHA and wn.get_version()=="3.0"
@@ -194,10 +200,11 @@ def main():
         res=op['resources']; ids={e['grammar'] for e in res['stories'][0]['states'][0]['edges']}
         opening_words.update(w for s in res['sentences'] if s['id'] in ids for n in s['graph']['nodes'].values() for e in n['edges'] for w in e['words'])
         for name,ws in opening_slot_sets(res).items():opening_slots.setdefault(name,set()).update(ws)
-    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words,opening_slots,strategy,all_senses)
+    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words,opening_slots,strategy,all_senses,scene_markers)
     result={"schema":"BFL-distinct-palette/1","evidenceSha256":EVIDENCE_SHA,"manifestSha256":sha(mraw),"frozenSha256":sha(fraw),"wordnetVersion":"3.0","inputWords":count,"newGroups":new,"arms":arms,"limitations":"Global tail-vocabulary exclusion is a conservative proxy, not contextual synonym judgment. Primary senses and CMU pronunciation variants miss many confusions; broad frame classes are not reviewed narrative semantics."}
     if strategy!='frequency':result['strategy']=strategy
     if all_senses:result['sensePolicy']='all-attested'
+    if scene_markers:result['sceneMarkerPolicy']='screened-prepositions-v1'
     if opening_paths:
         result['openingSha256']=opening_hashes
         result['openingWords']=sorted(opening_words)

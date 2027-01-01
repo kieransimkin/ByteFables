@@ -5,6 +5,7 @@ import {pruneLanguage} from './grammar-language-policy.mjs';
 import {counts} from './glimmerfable-bass-ben-stories.mjs';
 import {openingMass} from './glimmerfable-transitive-opening-density.mjs';
 import {resourceSize} from './glimmerfable-syllable-budget.mjs';
+import {sceneMarkers,sceneEventGraph,inspectSceneEvent} from './glimmerfable-scene-fragments.mjs';
 import {XL_RESOURCE_LIMITS} from './functional-genome.mjs';
 export const TARGET_WORDS=21;
 export function projectEvent(graph,anchors,scores,syllables,cap,floor,widths=[3],pairCap=cap){
@@ -72,20 +73,23 @@ export function branchingCounts(opening,radices,max=512){
  }
  return {total:d.map((_,w)=>opening[0]*(d[w-2]??0n)+opening[1]*(d[w-3]??0n)),patterns:patterns.map((_,w)=>(opening[0]>0n?patterns[w-2]??0n:0n)+(opening[1]>0n?patterns[w-3]??0n:0n))};
 }
-export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed=false}={}){
+export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed=false,sceneProjection=null}={}){
+ assert.ok(!sceneProjection||mixed&&typeof sceneProjection==='function');
  const root=built.resource.stories[0].states[0],ids=new Set(root.edges.map(e=>e.grammar));
  const openings=built.resource.sentences.filter(s=>ids.has(s.id));
  // Prevent an optional third opening word from also starting a tail.
  const reserved=new Set();
  for(const s of openings)for(const n of Object.values(s.graph.nodes))if(n.accept)for(const e of n.edges)for(const w of e.words)reserved.add(w);
  const connectors=['then','before','while'].filter(w=>allowed.has(w)&&scores.has(w)&&scores.get(w)>=floor&&syllables.has(w));
- const banned=new Set([...reserved,...connectors]);
+ const markers=sceneProjection?sceneMarkers(allowed,scores,syllables,floor,new Set([...reserved,...connectors])):[];
+ if(sceneProjection&&!markers.length)return {resource:null,reason:'no-screened-scene-markers'};
+ const banned=new Set([...reserved,...connectors,...markers]);
  const filterRoot=(g,keep)=>pruneLanguage({start:g.start,nodes:{...g.nodes,[g.start]:{...g.nodes[g.start],edges:g.nodes[g.start].edges.map(e=>({...e,words:e.words.filter(keep)})).filter(e=>e.words.length)}}});
  const triples=[];
  for(const s of openings){
   const g=filterRoot(s.graph,w=>!banned.has(w));
   if(!g)continue;
-  const eventScores=mixed?new Map([...scores].filter(([w])=>!connectors.includes(w))):scores;
+  const eventScores=mixed?new Map([...scores].filter(([w])=>!connectors.includes(w)&&!markers.includes(w))):scores;
   const t=projectEvent(g,anchors,eventScores,syllables,cap+2,floor,mixed&&s.id==='character-first'?[2,3]:[3],cap);
   if(t)triples.push(t);
  }
@@ -99,11 +103,21 @@ export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,
   if(g)pairs.push({id:s.id,graph:g});
  }
  if(!pairs.length)return {resource:null,reason:'no-disjoint-grounded-pairs',connectors};
- const tails=[...pairs,{id:'branching-events',graph:compound}],byLength=new Map();
+ const tails=[...pairs,{id:'branching-events',graph:compound}];
+ let sceneReceipt=null;
+ if(sceneProjection){
+  const event=mixedCompoundEvents(triples,connectors,TARGET_WORDS-3);
+  if(!event)return {resource:null,reason:'scene-event-graph-budget',connectors,markers};
+  const projection=sceneProjection(markers,connectors),result=sceneEventGraph(markers,projection,event);
+  const {graph,...receipt}=result;sceneReceipt=receipt;
+  if(!graph)return {resource:null,...receipt,connectors,markers};
+  tails.push({id:'branching-scene-events',graph});
+ }
+ const byLength=new Map();
  for(const s of tails)for(const row of compileCountedGrammar(s.id,s.graph).rows)byLength.set(row.words,(byLength.get(row.words)??0n)+row.capacity);
  const radices=[...byLength].sort((a,b)=>a[0]-b[0]);
- const resource={sentences:[...openings,...tails],stories:[{id:'story',states:[root,{accept:true,edges:tails.map(s=>({grammar:s.id,to:1,maxWords:s.id==='branching-events'?TARGET_WORDS:2}))}]}]};
- const size=resourceSize(resource),receipt={size,connectors,mixed,componentRadices:componentReceipt,radices:radices.map(([w,n])=>[w,String(n)]),maxTransitions:Math.max(root.edges.length,tails.length)};
+ const resource={sentences:[...openings,...tails],stories:[{id:'story',states:[root,{accept:true,edges:tails.map(s=>({grammar:s.id,to:1,maxWords:s.id.startsWith('branching-')?TARGET_WORDS:2}))}]}]};
+ const size=resourceSize(resource),receipt={size,connectors,markers,sceneReceipt,mixed,componentRadices:componentReceipt,radices:radices.map(([w,n])=>[w,String(n)]),maxTransitions:Math.max(root.edges.length,tails.length)};
  if(resource.sentences.length>160||receipt.maxTransitions>16||size.tokenOccurrences>XL_RESOURCE_LIMITS.tokenOccurrences||size.jsonChars>XL_RESOURCE_LIMITS.jsonChars)return {resource:null,reason:'branching-resource-budget',...receipt};
  if(mixed){
   const expected=compoundComponentCounts(components,connectors.length,TARGET_WORDS);
@@ -182,14 +196,15 @@ export function splitEventComponents(words,connectors){
  assert.ok(components.every(ws=>[2,3].includes(ws.length)),'Invalid event components');
  return components;
 }
-export function inspectBranching(path,clauses,anchors,connectors,{mixed=false}={}){
+export function inspectBranching(path,clauses,anchors,connectors,{mixed=false,markers=[]}={}){
  assert.equal(path.length,clauses.length);
  for(const [i,ws] of clauses.entries()){
   if(!i)continue;
-  if(path[i]!=='branching-events'){assert.equal(ws.length,2);assert.ok(ws.some(w=>anchors.has(w)));continue;}
+  if(!['branching-events','branching-scene-events'].includes(path[i])){assert.equal(ws.length,2);assert.ok(ws.some(w=>anchors.has(w)));continue;}
   assert.ok(ws.length>=2&&ws.length<=TARGET_WORDS);
+  const event=path[i]==='branching-scene-events'?inspectSceneEvent(ws,markers,anchors).event:ws;
   if(mixed){
-   for(const component of splitEventComponents(ws,connectors))assert.ok(component.some(w=>anchors.has(w)));
+   for(const component of splitEventComponents(event,connectors))assert.ok(component.some(w=>anchors.has(w)));
   }else{
    assert.ok(ws.length>=3&&(ws.length-3)%4===0);
    for(let j=0;j<ws.length;j+=4){
