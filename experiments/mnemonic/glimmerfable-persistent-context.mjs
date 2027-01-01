@@ -128,7 +128,7 @@ function main(){
  mkdirSync(out);
  let record,genome,coverage=null;
  try{
-  ({record,genome}=evaluateResource('persistent-context',sceneResources(),{schema:LARGE_SCHEMA}));
+  ({record,genome}=evaluateResource('persistent-context',sceneResources(),{schema:LARGE_SCHEMA,literalCapacity:true}));
   if(genome)coverage=witness(genome);
  }catch(e){record={mode:'persistent-context',status:'construction-error',reason:String(e.message).slice(0,240)};genome=null;}
  // Shared evaluator retains its original source digest for backwards compatibility;
