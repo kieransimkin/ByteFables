@@ -115,6 +115,13 @@ def scores(text,cache,models):
     return out
 
 
+def pair_scores(good,bad,good_cache,bad_cache,models):
+    good_scores=scores(good,good_cache,models)
+    # Equal input must receive equal scores; retain the source pair as a tie.
+    bad_scores=dict(good_scores) if good==bad else scores(bad,bad_cache,models)
+    return good_scores,bad_scores
+
+
 def outcome(good,bad):
     gap=good-bad
     return 'correct' if gap>TOL else 'incorrect' if gap< -TOL else 'tied'
@@ -162,9 +169,7 @@ def evaluate(paths,models,nlp,train_texts):
             good,bad=r['sentence_good'],r['sentence_bad']
             gn,bn=b.normalized(good),b.normalized(bad)
             raw_identical=good==bad
-            good_scores=scores(good,cache[2*i],models)
-            # Equal input must receive equal scores; retain the source pair as a tie.
-            bad_scores=dict(good_scores) if raw_identical else scores(bad,cache[2*i+1],models)
+            good_scores,bad_scores=pair_scores(good,bad,cache[2*i],cache[2*i+1],models)
             rows.append(dict(pairID=int(r['pairID']),goodSha256=digest(good.encode()),
                 badSha256=digest(bad.encode()),trainOverlap=gn in train_texts or bn in train_texts,
                 rawIdentical=raw_identical,normalizedIdentical=gn==bn,
