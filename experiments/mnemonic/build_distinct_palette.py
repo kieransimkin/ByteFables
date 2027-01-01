@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 from functools import lru_cache
 from distinct_palette_portfolio import select_portfolio
+from alias_pronunciation_evidence import supplement_alias_phones, alias_outcomes, pinned_cmu, alias_priority
 from nltk.corpus import wordnet as wn
 from build_compact_clauses import WORD, MODALS, EXCLUDED, CLASSES
 from build_valency_packs import FLAG
@@ -102,7 +103,7 @@ def opening_slot_sets(resources):
                 todo.append((edge["to"],depth+1))
     return result
 
-def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency", all_senses=False, scene_markers=False):
+def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency", all_senses=False, scene_markers=False, alias_dictionary=None, alias_tokens=(), alias_receipt=None, owner_pronunciations=None):
     assert strategy in ("frequency","structure-aware","conflict-portfolio")
     excluded=MODALS|EXCLUDED|set(roles["extraExclude"])|set(scene["exclude"])
     @lru_cache(maxsize=None)
@@ -165,22 +166,35 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), o
             phones={tuple(re.sub(r"[012]$", "", p) for p in seq) for seq in phones}
         z=e.get("zipf",0)
         records[w]={"zipf":z if isinstance(z,(float,int)) else 0,"senses":senses,"lemmas":lemmas,"phones":phones,"similar":similar}
+    supplemental=None
+    if alias_dictionary is not None:
+        assert all_senses and alias_receipt is not None
+        supplemental=supplement_alias_phones(records,alias_tokens,alias_dictionary,owner_pronunciations)
+        alias_receipt["aliases"]=supplemental
     arms=[]
     priority = role_priorities(manifest["groups"]+new, opening_slots or {}, records) if strategy!="frequency" else {}
+    # All orderings must consider evidenced character aliases before ordinary
+    # tokens. Conflicts between aliases still use the exact same hard screen.
+    protected=set(alias_tokens) if supplemental is not None else set()
+    def select_with_alias_priority(words, records, strict=False, priority=None):
+        ranked=alias_priority(words,priority,protected)
+        return select_distinct(words,records,strict,ranked)
     for strict in (False,True):
         portfolio=None
         if strategy=='conflict-portfolio':
             slots={g['id']+':'+side:set(g[side]) for g in manifest['groups']+new for side in ('first','second')}
             slots.update({'opening:'+k:set(v) for k,v in (opening_slots or {}).items()})
             slots['connectives']={'then','before','while'}
-            selected,rejected,portfolio=select_portfolio(words,records,strict,priority,slots,select_distinct,near_keys,deletion_keys)
+            slots.update({'protected-alias:'+w:{w} for w in protected})
+            selected,rejected,portfolio=select_portfolio(words,records,strict,priority,slots,select_with_alias_priority,near_keys,deletion_keys)
         else:
-            selected,rejected=select_distinct(words,records,strict,priority)
+            selected,rejected=select_with_alias_priority(words,records,strict,priority)
         # Recheck every survivor with the unchanged frequency-order hard
         # screen; ordering cannot make a conflict legal.
         verified,unexpected=select_distinct(selected,records,strict)
         assert verified==selected and not unexpected
         arm={"mode":"near-phone" if strict else "exact","allowed":selected,"rejected":rejected}
+        if supplemental is not None:arm["aliasEvidence"]=alias_outcomes(supplemental,selected,rejected)
         if portfolio is not None:arm["portfolio"]=portfolio
         if strategy!="frequency":
             arm["strategy"]=strategy
@@ -195,7 +209,8 @@ def main():
     strategy='conflict-portfolio' if '--conflict-portfolio' in args else 'structure-aware' if '--structure-aware' in args else 'frequency'
     all_senses='--all-senses' in args
     scene_markers='--scene-markers' in args
-    args=[a for a in args if a not in ('--structure-aware','--all-senses','--scene-markers','--conflict-portfolio')]
+    supplement='--supplement-opening-phones' in args
+    args=[a for a in args if a not in ('--structure-aware','--all-senses','--scene-markers','--conflict-portfolio','--supplement-opening-phones')]
     evidence_path,manifest_path,frozen_path,roles_path,scene_path,out,*opening_paths=args
     raw=Path(evidence_path).read_bytes();mraw=Path(manifest_path).read_bytes();fraw=Path(frozen_path).read_bytes()
     assert sha(raw)==EVIDENCE_SHA and wn.get_version()=="3.0"
@@ -209,16 +224,30 @@ def main():
         res=op['resources']; ids={e['grammar'] for e in res['stories'][0]['states'][0]['edges']}
         opening_words.update(w for s in res['sentences'] if s['id'] in ids for n in s['graph']['nodes'].values() for e in n['edges'] for w in e['words'])
         for name,ws in opening_slot_sets(res).items():opening_slots.setdefault(name,set()).update(ws)
-    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words,opening_slots,strategy,all_senses,scene_markers)
+    alias_dictionary=None;alias_tokens=();alias_receipt=None;owner_pronunciations=None
+    if supplement:
+        assert all_senses and opening_paths
+        alias_raw=Path(__file__).with_name("bass-ben-universe-scenes-v1.json").read_bytes()
+        alias_tokens={word:character for character,word in json.loads(alias_raw)["aliases"].items()}
+        owner_raw=Path(__file__).with_name("bass-ben-alias-pronunciations-v1.json").read_bytes()
+        owner=json.loads(owner_raw)
+        assert owner["schema"]=="BFL-bass-ben-alias-pronunciations/1"
+        owner_pronunciations=owner["entries"]
+        alias_dictionary,alias_receipt=pinned_cmu()
+        alias_receipt["aliasPackSha256"]=sha(alias_raw)
+        alias_receipt["ownerPronunciationsSha256"]=sha(owner_raw)
+    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words,opening_slots,strategy,all_senses,scene_markers,alias_dictionary,alias_tokens,alias_receipt,owner_pronunciations)
     result={"schema":"BFL-distinct-palette/1","evidenceSha256":EVIDENCE_SHA,"manifestSha256":sha(mraw),"frozenSha256":sha(fraw),"wordnetVersion":"3.0","inputWords":count,"newGroups":new,"arms":arms,"limitations":"Global tail-vocabulary exclusion is a conservative proxy, not contextual synonym judgment. Primary senses and CMU pronunciation variants miss many confusions; broad frame classes are not reviewed narrative semantics."}
     if strategy!='frequency':result['strategy']=strategy
     if all_senses:result['sensePolicy']='all-attested'
     if scene_markers:result['sceneMarkerPolicy']='screened-prepositions-v1'
+    if supplement:result['aliasPronunciationEvidence']=alias_receipt
+    if supplement:result['aliasPolicy']='canonical-character-identity-priority-v1'
     if opening_paths:
         result['openingSha256']=opening_hashes
         result['openingWords']=sorted(opening_words)
         result['limitations']='Global opening and tail lexical proxy; missing evidence excluded, including aliases. No contextual or human validation.'
-    if all_senses:result['limitations']='All attested WordNet senses and stress-normalized pronunciation variants screened; lexical evidence remains incomplete. No contextual or human validation.'
+    if all_senses:result['limitations']='All attested WordNet senses, established character identities and stress-normalized pronunciation variants screened; lexical evidence remains incomplete. No contextual or human validation.'
     Path(out).write_text(json.dumps(result,sort_keys=True,separators=(",",":"))+"\n")
     print(json.dumps({"inputWords":count,"newGroups":[{"id":g["id"],"first":len(g["first"]),"second":len(g["second"])} for g in new],"arms":[{"mode":a["mode"],"kept":len(a["allowed"]),"removed":len(a["rejected"])} for a in arms]},indent=2))
 if __name__=="__main__":

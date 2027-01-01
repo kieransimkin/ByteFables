@@ -1,0 +1,49 @@
+{
+  "schema": "BFL-bass-ben-alias-pronunciations/1",
+  "source": "Owner clarification, 2027-01-01",
+  "notes": "Owner-supplied names and sound descriptions; ARPAbet is editorial transcription, not acoustic measurement. British non-rhotic primary Flava, rhotic comparison for conflict screening only.",
+  "entries": {
+    "kandi": {
+      "character": "kandi-boom",
+      "ownerCue": "same as candy",
+      "primary": [
+        "K AE N D IY"
+      ],
+      "comparisonWords": [
+        "candy"
+      ]
+    },
+    "ginge": {
+      "character": "disco-ginge",
+      "ownerCue": "gin-j, like the spirit",
+      "primary": [
+        "JH IH N JH"
+      ],
+      "comparisonWords": []
+    },
+    "wob": {
+      "character": "wob-wob-the-robot",
+      "ownerCue": "obvious how it's pronounced",
+      "primary": [
+        "W AA B"
+      ],
+      "comparisonWords": [],
+      "transcriptionStatus": "editorial British LOT vowel approximation in CMU inventory"
+    },
+    "flava": {
+      "character": "flava-fish",
+      "ownerCue": "same as Flavour with a British accent so the final R is almost silent",
+      "primary": [
+        "F L EY V AH"
+      ],
+      "screenOnly": [
+        "F L EY V ER"
+      ],
+      "comparisonWords": [
+        "flavour",
+        "flavor"
+      ],
+      "transcriptionStatus": "non-rhotic British primary, rhotic comparison only"
+    }
+  }
+}
