@@ -1,0 +1,55 @@
+{
+  "schema": "BFL-bass-ben-cause-response/1",
+  "status": "authored-research-draft",
+  "provenance": "Editorial cause-response templates, not verified canonical events or a general causal model. Distinct in-scene actors; the affected actor repeats as responder.",
+  "groups": [
+    {
+      "triggers": [
+        "startled",
+        "alarmed"
+      ],
+      "responses": [
+        "flinched",
+        "gasped",
+        "froze",
+        "trembled"
+      ]
+    },
+    {
+      "triggers": [
+        "tickled",
+        "delighted"
+      ],
+      "responses": [
+        "giggled",
+        "chuckled",
+        "laughed",
+        "grinned"
+      ]
+    },
+    {
+      "triggers": [
+        "summoned",
+        "beckoned"
+      ],
+      "responses": [
+        "arrived",
+        "approached",
+        "appeared",
+        "returned"
+      ]
+    },
+    {
+      "triggers": [
+        "puzzled",
+        "confused"
+      ],
+      "responses": [
+        "pondered",
+        "hesitated",
+        "wondered",
+        "paused"
+      ]
+    }
+  ]
+}
