@@ -137,7 +137,7 @@ export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,
   return [...byLength].sort((a,b)=>a[0]-b[0]);
  };
  const edge=(s,to)=>({grammar:s.id,to,maxWords:s.id.startsWith('branching-')?TARGET_WORDS:2});
- let states,gate=null,radices=radicesFor(tails),debtResult=null;
+ let states,gate=null,radices=adaptive?null:radicesFor(tails),debtResult=null;
  if(adaptive){
   const special=tails.filter(s=>s.id.startsWith('branching-'));
   const early=pairs.filter(s=>built.membership['early-anchor'].includes(s.id));
