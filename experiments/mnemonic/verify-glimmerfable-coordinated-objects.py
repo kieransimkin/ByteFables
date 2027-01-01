@@ -48,7 +48,7 @@ def audit(directory):
     chars={c['id'] for c in inv['characters']};settings={s['id'] for s in inv['settings']}
     need(set(p['aliases'])==chars and len(set(p['aliases'].values()))==len(chars),'Cast roster')
     need({s['id'] for s in p['scenes']}==settings and set().union(*(set(s['characters']) for s in p['scenes']))==chars,'Scene roster')
-    langs={};states=[{'accept':False,'edges':[]}];alias={v:k for k,v in p['aliases'].items()}
+    langs={};coord_frames={};states=[{'accept':False,'edges':[]}];alias={v:k for k,v in p['aliases'].items()}
     for i,s in enumerate(p['scenes'],1):
         k=s['id'];entry=k+'-entry';action=k+'-action'
         goal=goal_by_scene[k];resolution=k+'-resolution'
@@ -96,14 +96,14 @@ def audit(directory):
         noun_frames=[(actors,s)]
         noun_frames += [([p['aliases'][f['character']]],f) for f in roles['frames'] if f['scene']==k]
         noun_frames += [(actors,f) for f in frames]
-        coordinated=set()
+        frame_index={}
         for subjects,f in noun_frames:
-            for actor,verb,x,y in product(subjects,f['verbs'],f['objects'],f['objects']):
-                if x==y:continue
-                for first,second in product([()]+[(m,) for m in f['modifiers']],repeat=2):
-                    coordinated.add((actor,verb,*first,x,'and',*second,y))
-        need(len(coordinated)==9472*81 and not(coordinated & langs[action]),'Distinct coordinated language')
-        langs[action]|=coordinated
+            for actor,verb in product(subjects,f['verbs']):
+                need((actor,verb) not in frame_index,'Disjoint noun frames')
+                frame_index[actor,verb]=(set(f['objects']),set(f['modifiers']))
+        count_pairs=sum(len(objects)*(len(objects)-1) for objects,modifiers in frame_index.values())
+        need(count_pairs==9472 and all(len(m)==8 for _,m in frame_index.values()),'Exact paired-object cardinality')
+        coord_frames[action]=frame_index
         states[0]['edges'].append({'grammar':entry,'to':i,'maxWords':4})
         states.append({'accept':False,'edges':[{'grammar':action,'to':i,'maxWords':7},{'grammar':k+'-progress','to':i+8,'maxWords':8}]})
     for i,s in enumerate(p['scenes'],1):
@@ -111,8 +111,46 @@ def audit(directory):
     states.append({'accept':True,'edges':[]})
     res=g['resources'];graphs={s['id']:s['graph'] for s in res['sentences']}
     need(len(res['sentences'])==32 and set(graphs)==set(langs) and res['stories']==[{'id':'story','states':states}],'Resources')
-    for k,graph in graphs.items():need(a.enumerate_graph(graph)==langs[k],'Exact language '+k)
+    def accepted(k,tokens):
+        if tokens in langs[k]:return True
+        if k not in coord_frames or len(tokens) not in (5,6,7) or tokens.count('and')!=1:return False
+        frame=coord_frames[k].get(tokens[:2])
+        if frame is None:return False
+        objects,modifiers=frame;at=tokens.index('and')
+        left,right=tokens[2:at],tokens[at+1:]
+        def noun(phrase):
+            return len(phrase) in (1,2) and phrase[-1] in objects and (len(phrase)==1 or phrase[0] in modifiers)
+        return noun(left) and noun(right) and left[-1]!=right[-1]
+    def audit_graph(k,graph,expected):
+        # Enumerate as a stream; local edge disjointness and acyclicity prove
+        # unique paths, so inclusion plus equal counts proves exact equality.
+        nodes=graph['nodes'];visited=set();active=set()
+        def validate(node):
+            need(node not in active,'Graph cycle')
+            if node in visited:return
+            active.add(node);v=nodes[node];seen=set()
+            for e in v['edges']:
+                words=e['words']
+                need(bool(words) and len(words)==len(set(words)) and not seen.intersection(words),'Disjoint outgoing tokens')
+                seen.update(words);validate(e['to'])
+            active.remove(node);visited.add(node)
+        validate(graph['start']);need(visited==set(nodes),'Reachable graph')
+        actual={w:0 for w in expected}
+        def walk(node,prefix):
+            v=nodes[node]
+            if v['accept']:
+                need(accepted(k,prefix),'Unexpected clause '+k)
+                need(len(prefix) in actual,'Unexpected length')
+                actual[len(prefix)]+=1
+            for e in v['edges']:
+                for word in e['words']:walk(e['to'],(*prefix,word))
+        walk(graph['start'],())
+        need(actual==expected,'Exact clause counts '+k)
     counts={k:{w:sum(len(t)==w for t in v) for w in (3,4,5,6,7,8)} for k,v in langs.items()}
+    for k,graph in graphs.items():
+        if k in coord_frames:
+            counts[k][5]+=9472;counts[k][6]+=9472*16;counts[k][7]+=9472*64
+        audit_graph(k,graph,counts[k])
     schedule=r['capacity'];need([v['size'] for v in schedule]==[32,33,256,264],'Widths')
     maxw=max(v['words'] for v in schedule);need(maxw<=1024,'Bound')
     dp=[[0]*len(states) for _ in range(maxw+1)];dp[0][0]=1
@@ -137,7 +175,7 @@ def audit(directory):
         sid=matches[0];positions=[i for i,c in enumerate(clauses[1:-1],1) if c in langs[sid+'-progress']]
         need(len(positions)==1,'Exactly one progress action');pos=positions[0]
         middle=[c for i,c in enumerate(clauses[1:-1],1) if i!=pos]
-        need(clauses[-1] in langs[sid+'-resolution'] and all(c in langs[sid+'-action'] for c in middle),'Scene-locked actions and resolution')
+        need(clauses[-1] in langs[sid+'-resolution'] and all(accepted(sid+'-action',c) for c in middle),'Scene-locked actions and resolution')
         step=clauses[pos];progress_actor=alias[step[1]]
         short=compact_by_scene[sid]
         matching=[x for x in setback_by_scene[sid]['pairs'] if x[2]==step[2] and x[3]==step[4] and any(y['obstacle']==x[0] and y['failure']==x[1] and y['adjective']==step[3] for y in short['adjectives'])]
