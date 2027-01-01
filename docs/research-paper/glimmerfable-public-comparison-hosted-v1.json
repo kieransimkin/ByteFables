@@ -1,0 +1,35 @@
+{
+  "schema": "BFL-glimmerfable-public-comparison-hosted/1",
+  "workflowRun": 53097120380,
+  "artifactId": 18384821131,
+  "artifactSha256": "235930df4a55c5f63768511b2ad5290cebd7c597b35b5beab88a7fec5816e1ab",
+  "members": {
+    "desktop.png": {
+      "bytes": 154129,
+      "sha256": "a6e311d6190f27a79309a6ed90fe206ba66341d268c3633b534932e0a5c3aa09",
+      "width": 1280,
+      "height": 1032
+    },
+    "glimmerfable-comparison.html": {
+      "bytes": 197215,
+      "sha256": "aeee592b3eaf9cd84f2294439d485bb2bf8c7607d6f529c815058d36cac6410f"
+    },
+    "mobile.png": {
+      "bytes": 190515,
+      "sha256": "262a36a55b8b75cfbc57e4ef196268c5aa604115253ff5dc5aabf859ad4c6f8b",
+      "width": 390,
+      "height": 2363
+    },
+    "browser-receipt.json": {
+      "bytes": 335,
+      "sha256": "f2f7e451bf83d378eb2b6495b732078f790dc6ff20d4e62fcdb6306f488b28e2"
+    }
+  },
+  "examplesSha256": "89360364898545c79e8b084b532cb01b20ccdaf56313a19cb7dea74b9a54bcc4",
+  "profileCardChecks": 416,
+  "downloadMatched": true,
+  "networkRequests": [],
+  "pageErrors": [],
+  "embeddedDatasetMatched": true,
+  "limitations": "Hosted browser receipt plus independent local archive and embedded dataset verification; viewer displays fixed public stories only."
+}
