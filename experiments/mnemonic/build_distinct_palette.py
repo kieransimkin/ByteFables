@@ -56,7 +56,7 @@ def select_distinct(words, records, strict=False):
                 for x in deletion_keys(seq):indexes["deletion"].setdefault(x,w)
     return sorted(selected),rejected
 
-def build(evidence, manifest, frozen, roles, scene, wordnet):
+def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=()):
     excluded=MODALS|EXCLUDED|set(roles["extraExclude"])|set(scene["exclude"])
     @lru_cache(maxsize=None)
     def allowed(w):
@@ -93,6 +93,7 @@ def build(evidence, manifest, frozen, roles, scene, wordnet):
     # Conservatively include all frozen source tokens. The JS census
     # independently projects the exact two-word language.
     words.update(w for s in frozen["resources"]["sentences"] for n in s["graph"]["nodes"].values() for e in n["edges"] for w in e["words"])
+    words.update(opening_words)
     records={}
     for w in sorted(words):
         e=evidence["words"].get(w,{})
@@ -114,15 +115,24 @@ def build(evidence, manifest, frozen, roles, scene, wordnet):
     return new,arms,len(words)
 
 def main():
-    evidence_path,manifest_path,frozen_path,roles_path,scene_path,out=sys.argv[1:]
+    evidence_path,manifest_path,frozen_path,roles_path,scene_path,out,*opening_paths=sys.argv[1:]
     raw=Path(evidence_path).read_bytes();mraw=Path(manifest_path).read_bytes();fraw=Path(frozen_path).read_bytes()
     assert sha(raw)==EVIDENCE_SHA and wn.get_version()=="3.0"
     evidence,manifest,frozen=map(json.loads,[raw,mraw,fraw])
     assert manifest["schema"]=="BFL-broad-tail-census/1" and manifest["evidenceSha256"]==EVIDENCE_SHA
     assert len(manifest["groups"])==24
     roles,scene=[json.loads(Path(p).read_bytes()) for p in (roles_path,scene_path)]
-    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn)
+    opening_words=set(); opening_hashes=[]
+    for path in opening_paths:
+        opraw=Path(path).read_bytes(); op=json.loads(opraw); opening_hashes.append(sha(opraw))
+        res=op['resources']; ids={e['grammar'] for e in res['stories'][0]['states'][0]['edges']}
+        opening_words.update(w for s in res['sentences'] if s['id'] in ids for n in s['graph']['nodes'].values() for e in n['edges'] for w in e['words'])
+    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words)
     result={"schema":"BFL-distinct-palette/1","evidenceSha256":EVIDENCE_SHA,"manifestSha256":sha(mraw),"frozenSha256":sha(fraw),"wordnetVersion":"3.0","inputWords":count,"newGroups":new,"arms":arms,"limitations":"Global tail-vocabulary exclusion is a conservative proxy, not contextual synonym judgment. Primary senses and CMU pronunciation variants miss many confusions; broad frame classes are not reviewed narrative semantics."}
+    if opening_paths:
+        result['openingSha256']=opening_hashes
+        result['openingWords']=sorted(opening_words)
+        result['limitations']='Global opening and tail lexical proxy; missing evidence excluded, including aliases. No contextual or human validation.'
     Path(out).write_text(json.dumps(result,sort_keys=True,separators=(",",":"))+"\n")
     print(json.dumps({"inputWords":count,"newGroups":[{"id":g["id"],"first":len(g["first"]),"second":len(g["second"])} for g in new],"arms":[{"mode":a["mode"],"kept":len(a["allowed"]),"removed":len(a["rejected"])} for a in arms]},indent=2))
 if __name__=="__main__":
