@@ -1,0 +1,265 @@
+{
+  "schema": "BFL-bass-ben-catalogue-motifs/1",
+  "status": "source-linked-editorial-draft",
+  "reviewDate": "2027-01-01",
+  "provenance": "Selected nouns verified in official pages on the review date; verb choices, adverbs, normalization, actor membership and setting assignment are editorial, not canonical story events. Fish tank uses official crew imagery rather than a song. No lyric lines stored.",
+  "scenes": [
+    {
+      "scene": "kitchen-disco",
+      "verbs": [
+        "munched",
+        "nibbled",
+        "savoured",
+        "devoured"
+      ],
+      "objects": [
+        "carrots",
+        "donuts",
+        "marshmallows",
+        "cupcakes"
+      ],
+      "adverbs": [
+        "carefully",
+        "merrily",
+        "brightly",
+        "playfully",
+        "gently",
+        "eagerly",
+        "slowly",
+        "proudly"
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+        "title": "Can I have a snack? (DnB Pop)",
+        "basis": "lyric-nouns, pluralized"
+      }
+    },
+    {
+      "scene": "drusillas-zoo",
+      "verbs": [
+        "munched",
+        "shared",
+        "savoured",
+        "offered"
+      ],
+      "objects": [
+        "mangoes",
+        "bananas",
+        "pears",
+        "fruit"
+      ],
+      "adverbs": [
+        "carefully",
+        "merrily",
+        "brightly",
+        "playfully",
+        "gently",
+        "eagerly",
+        "slowly",
+        "proudly"
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+        "title": "Carlos the bat (Bat House Boom)",
+        "basis": "lyric-nouns"
+      }
+    },
+    {
+      "scene": "fish-tank",
+      "verbs": [
+        "pictured",
+        "illustrated",
+        "depicted",
+        "drew"
+      ],
+      "objects": [
+        "headphones",
+        "notes",
+        "basslines",
+        "fish"
+      ],
+      "adverbs": [
+        "carefully",
+        "merrily",
+        "brightly",
+        "playfully",
+        "gently",
+        "eagerly",
+        "slowly",
+        "proudly"
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/",
+        "title": "Meet the crew",
+        "basis": "crew description and image alt text; cross-character imagery, not a song source"
+      }
+    },
+    {
+      "scene": "farmyard",
+      "verbs": [
+        "painted",
+        "drew",
+        "illustrated",
+        "depicted"
+      ],
+      "objects": [
+        "cows",
+        "dogs",
+        "cats",
+        "mice"
+      ],
+      "adverbs": [
+        "carefully",
+        "merrily",
+        "brightly",
+        "playfully",
+        "gently",
+        "eagerly",
+        "slowly",
+        "proudly"
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/the-farmers-in-the-dell/",
+        "title": "The Farmer's in the Dell (UK Garage VIP)",
+        "basis": "lyric-nouns, pluralized"
+      }
+    },
+    {
+      "scene": "snowy-dance-floor",
+      "verbs": [
+        "pictured",
+        "imagined",
+        "painted",
+        "drew"
+      ],
+      "objects": [
+        "rooftops",
+        "snowflakes",
+        "lakes",
+        "ridges"
+      ],
+      "adverbs": [
+        "carefully",
+        "merrily",
+        "brightly",
+        "playfully",
+        "gently",
+        "eagerly",
+        "slowly",
+        "proudly"
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+        "title": "Star Lights Glow (Mystery Liquid Kick)",
+        "basis": "lyric-nouns"
+      }
+    },
+    {
+      "scene": "pond",
+      "verbs": [
+        "pictured",
+        "illustrated",
+        "depicted",
+        "drew"
+      ],
+      "objects": [
+        "frogs",
+        "logs",
+        "bugs",
+        "ducks"
+      ],
+      "adverbs": [
+        "carefully",
+        "merrily",
+        "brightly",
+        "playfully",
+        "gently",
+        "eagerly",
+        "slowly",
+        "proudly"
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+        "title": "Five Little Speckled Frogs (Bouncing Bass); Five little ducks",
+        "basis": "lyric-nouns, pluralized"
+      }
+    },
+    {
+      "scene": "moon",
+      "verbs": [
+        "pictured",
+        "imagined",
+        "illustrated",
+        "drew"
+      ],
+      "objects": [
+        "fiddles",
+        "spoons",
+        "dishes",
+        "stars"
+      ],
+      "adverbs": [
+        "carefully",
+        "merrily",
+        "brightly",
+        "playfully",
+        "gently",
+        "eagerly",
+        "slowly",
+        "proudly"
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/hey-diddle-diddle/",
+        "title": "Hey Diddle Diddle (Big Beat Garage VIP)",
+        "basis": "lyric-nouns, pluralized"
+      }
+    },
+    {
+      "scene": "london-bridge",
+      "verbs": [
+        "painted",
+        "illustrated",
+        "depicted",
+        "drew"
+      ],
+      "objects": [
+        "bricks",
+        "hats",
+        "glitter",
+        "candy"
+      ],
+      "adverbs": [
+        "carefully",
+        "merrily",
+        "brightly",
+        "playfully",
+        "gently",
+        "eagerly",
+        "slowly",
+        "proudly"
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+        "title": "London Bridge is burning down",
+        "basis": "lyric-nouns"
+      }
+    }
+  ],
+  "supportingCharacterLeads": [
+    {
+      "name": "Ember",
+      "source": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+      "basis": "Named visitor and fan-club organizer in Carlos song; supporting-character lead, not confirmed core cast. Do not add as core without review."
+    },
+    {
+      "name": "Michael Finnegan",
+      "source": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+      "basis": "Nursery-rhyme guest, not confirmed core cast."
+    },
+    {
+      "name": "Little Bo Peep",
+      "source": "https://kieransimkin.co.uk/bass-ben/the-farmers-in-the-dell/",
+      "basis": "Nursery-rhyme guest, not confirmed core cast."
+    }
+  ]
+}
