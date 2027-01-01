@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {compareMatchedAblation} from '../experiments/mnemonic/glimmerfable-ranking-ablation-summary.mjs';
 
 function fixture(root,name,control,policy,changes={}){
- const dir=join(root,name);const dataDir=changes.nested?join(dir,'census-results'):dir;mkdirSync(dataDir,{recursive:true});
+ const dir=join(root,name);const dataDir=changes.nested?join(dir,'census-results'):dir;const reportDir=join(dataDir,'qualification');mkdirSync(reportDir,{recursive:true});
  const dimensions=control==='pair-only'?2:4;
  const exchange={
   status:'complete',
@@ -38,7 +38,7 @@ function fixture(root,name,control,policy,changes={}){
    {cap:5,floor:253,status:'qualified',schedule:changes.strictSchedule??[24,25,171,176],vocabulary:790,targetMet:false,id:name+'-strict'}
   ]
  };
- writeFileSync(join(dataDir,'report.json'),JSON.stringify(report));
+ writeFileSync(join(reportDir,'report.json'),JSON.stringify(report));
  const time='User time (seconds): 2.5\nSystem time (seconds): 0.5\nElapsed (wall clock) time (h:mm:ss or m:ss): 0:03.00\nMaximum resident set size (kbytes): 123456\nExit status: 0\n';
  writeFileSync(join(dataDir,'palette-resource-usage.txt'),time);
  writeFileSync(join(dataDir,'resource-usage.txt'),time);
