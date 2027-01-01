@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {debtCounts,inspectDebt} from '../experiments/mnemonic/glimmerfable-branching-debt.mjs';
+import {debtCounts,inspectDebt,targetGate} from '../experiments/mnemonic/glimmerfable-branching-debt.mjs';
 import {counts,traceFor} from '../experiments/mnemonic/glimmerfable-bass-ben-stories.mjs';
 import {wordMachine,proveSegmentation} from '../experiments/mnemonic/stateful-segmentation-proof.mjs';
 test('debt recurrence agrees with exhaustive accepted paths and deduplicates width patterns',()=>{
@@ -36,4 +36,34 @@ test('compiled two-state story refuses unfinished debt without punctuation ambig
  assert.ok(trace('Carlos jumped. Velvet drum. Ben found bell.'));
  assert.equal(trace('Carlos jumped. Velvet drum.'),null);
  assert.equal(trace('Carlos jumped. Velvet drum. Velvet drum.'),null);
+});
+
+test('target selection compares exact 21/22 capacities and never worsens the weaker normalized target',()=>{
+ const rows=[{word:'bell',full:8n,anchor:8n},{word:'drum',full:20n,anchor:2n},{word:'velvet',full:30n,anchor:0n}];
+ const opening=[7n,11n],special=[[3,5n],[5,9n]],baseline=new Set(['bell','drum']);
+ const chosen=targetGate(opening,rows,special,baseline);
+ const objective=(early)=>{
+  const H=rows.reduce((n,r)=>n+(early.has(r.word)?r.anchor:0n),0n);
+  const M=rows.reduce((n,r)=>n+(!early.has(r.word)?r.full:0n),0n);
+  const A=rows.reduce((n,r)=>n+r.anchor,0n);
+  const total=debtCounts(opening,[...special,...(H?[[2,H]]:[])],M,[...special,[2,A]],22).total;
+  const x=total[21]*(1n<<280n),y=total[22]*(1n<<272n);
+  return [x<y?x:y,x+y,total[21],total[22]];
+ };
+ const actual=objective(chosen.early);
+ assert.equal(String(actual[2]),chosen.receipt.selected.capacity21);
+ assert.equal(String(actual[3]),chosen.receipt.selected.capacity22);
+ for(const e of [baseline,new Set(),new Set(['bell']),new Set(['bell','drum']),new Set(rows.map(r=>r.word))]){
+  const q=objective(e);
+  assert.ok(actual[0]>q[0]||actual[0]===q[0]&&actual[1]>=q[1]);
+ }
+ assert.deepEqual(targetGate(opening,[...rows].reverse(),special,baseline),chosen);
+});
+test('zero debt is a valid optimum and threshold evaluation is bounded',()=>{
+ const rows=[{word:'bell',full:10n,anchor:10n}];
+ const q=targetGate([1n,1n],rows,[[3,1n]],new Set());
+ assert.equal(q.receipt.selected.borrowMass,'0');
+ assert.deepEqual([...q.early],['bell']);
+ const many=Array.from({length:100},(_,i)=>({word:'r'+i,full:100n,anchor:BigInt(i)}));
+ assert.equal(targetGate([1n,1n],many,[[3,1n]],new Set(),{maxThresholds:8}).receipt.thresholdsEvaluated,8);
 });
