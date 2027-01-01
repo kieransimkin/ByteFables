@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"/"mnemonic"))
 from distinct_palette_actor_mass import ActorPairMass
 from distinct_palette_exchanges import improve_palette
+from distinct_palette_portfolio import select_portfolio
 from build_distinct_palette import select_distinct, near_keys, deletion_keys
 
 
@@ -51,6 +52,32 @@ class ActorMassTests(unittest.TestCase):
         self.assertEqual(r["substitutions"],0)
         self.assertGreater(r["substitutionRefusals"],0)
         self.assertEqual(select_distinct(kept,rows)[1],{})
+
+
+    def test_portfolio_preserves_join_even_with_all_original_roles_occupied(self):
+        words="old new adjective desc-only action-only action bell drum extra".split()
+        rows={w:{"senses":{w},"lemmas":set(),"phones":{(w,)},"zipf":4} for w in words}
+        rows["new"]["senses"]={"old"}
+        groups=[{"id":"broad-adjectival-plural","first":["adjective"],"second":["old","desc-only"]},
+                {"id":"animate-past-event","first":["old","action-only"],"second":["action"]},
+                {"id":"other","first":["new"],"second":["bell","drum","extra"]}]
+        q=ActorPairMass(groups,{w:{"zipf":4,"syllables":1} for w in words})
+        initial=sorted(set(words)-{"new"})
+        proposed=sorted(set(words)-{"old"})
+        slots={g["id"]+":"+side:set(g[side]) for g in groups for side in ("first","second")}
+        self.assertTrue(all(v.intersection(proposed) for v in slots.values() if v.intersection(initial)))
+        self.assertEqual(q(initial),(4,4,1,1))
+        self.assertEqual(q(proposed),(5,5,0,0))
+        def run(counter):
+            return select_portfolio(words,rows,False,{"old":1},slots,
+                select_distinct,near_keys,deletion_keys,pair_mass=counter)
+        self.assertEqual(run(lambda ws:q(ws)[:2])[0],proposed)
+        kept,_,receipt=run(q)
+        self.assertEqual(kept,initial)
+        self.assertEqual(receipt["selectedGroupPairMass"],(4,4))
+        self.assertEqual(receipt["selectedActorTripleMass"],(1,1))
+        self.assertTrue(any(c["projectedGroupPairMass"]==(5,5) and not c["admissible"]
+                            and not c["lostBaselineSlots"] for c in receipt["candidates"]))
 
 
 if __name__=="__main__":unittest.main()
