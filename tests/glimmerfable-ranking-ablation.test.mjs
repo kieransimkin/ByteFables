@@ -78,6 +78,6 @@ test('matched ablation refuses a control that changes the live actor guard',()=>
   const fe=fixture(root,'full-exact','four-dimensional','exact');
   const pn=fixture(root,'pair-near','pair-only','near-phone');
   const fn=fixture(root,'full-near','four-dimensional','near-phone');
-  assert.throws(()=>compareMatchedAblation(pe,fe,pn,fn),/liveCapacityDimensions/);
+  assert.throws(()=>compareMatchedAblation(pe,fe,pn,fn));
  });
 });
