@@ -19,13 +19,14 @@ import {BASE_ID,minimumSchedule} from './checksum-width-ablation.mjs';
 import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
 import {buildBranching,inspectBranching,splitEventComponents,TARGET_WORDS} from './glimmerfable-branching-fragments.mjs';
 import {vocabularyBound} from './glimmerfable-described-commands.mjs';
+import {diverseLanguage,auditDiversePath,schedulePreserved} from './glimmerfable-diverse-language.mjs';
 import {structuralReceipt,structuralFamily,FAMILIES} from './glimmerfable-structural-capacity.mjs';
 import {inspectDebt} from './glimmerfable-branching-debt.mjs';
 import {inspectSceneEvent} from './glimmerfable-scene-fragments.mjs';
 import {materializeProjected} from './glimmerfable-direct-tail-materialization.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
 import {createStatefulWordLayout} from './stateful-word-layout.mjs';
-import {traceFor} from './glimmerfable-bass-ben-stories.mjs';
+import {counts,traceFor} from './glimmerfable-bass-ben-stories.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const DOMAIN='BFL-glimmerfable-entropy-branching/1';
 const IDS={'four-of-ten':'4311fd4f6ada4139c06a9dd71d62f2d327ad3b88526ad8600ce812696695fab7','one-per-two':'ceb6f340867aa3735eebf3801779818f884ff523ab567bd88f2ebe042eb43bf2'};
@@ -43,7 +44,7 @@ export function filterOpenings(parent,allowed){
  const stories=parent.stories.map((s,i)=>i===0?{...s,states:s.states.map((st,j)=>j===0?{...st,edges:st.edges.filter(e=>kept.has(e.grammar))}:st)}:s);
  return {parent:{sentences,stories},receipts};
 }
-function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,groups,connectors,mixed,markers,gate){
+function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,groups,connectors,mixed,markers,gate,requireDiversity=false){
  const schedule=minimumSchedule(w=>total[w]??0n,16);
  const genome=makeFixedSeed({source:{...makeSeed(),schema:XL_SCHEMA,resources:resource},checkBytes:2,placement:'prefix',multiplier:17,spread:true,literalCapacity:true});
  const c=compileGenome(genome),cert=verifyConstruction(genome),proof=proveSegmentation(wordMachine(resource));
@@ -58,6 +59,7 @@ function qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap
   const fixtures=['00'.repeat(size),'ff'.repeat(size),...Array.from({length:size<=33?64:1},(_,i)=>Array.from({length:Math.ceil(size/32)},(_,j)=>sha(DOMAIN+':'+size+':'+i+':'+j)).join('').slice(0,size*2))];
   for(const [index,payload] of fixtures.entries()){
    const e=c.run('encode',[payload]).value;assert.equal(e.tag,'some');const path=trace(e.value);assert.ok(path);
+   if(requireDiversity)auditDiversePath(path);
    assert.deepEqual(c.run('encode',[payload]).value,e,'Non-deterministic entropy mapping');
    assert.equal(e.value.split(' ').length,schedule[SIZES.indexOf(size)]);assert.deepEqual(c.run('decode',[e.value]).value,{tag:'some',value:payload});canonical++;
    const [op,...tails]=e.value.slice(0,-1).toLowerCase().split('. ').map(s=>s.split(' '));
@@ -144,13 +146,39 @@ function main(){
     const {genome,...q}=qualify(resource,total,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate);
     const primary=q.schedule.slice(0,2);
     writeFileSync(join(out,q.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
-    results.push({...base,status:'qualified',...receipt,...q,structuralMass,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))});
+    const record={...base,status:'qualified',...receipt,...q,structuralMass,vocabularyBounds:[vocabularyBound(q.vocabulary,16,256,21),vocabularyBound(q.vocabulary,16,264,22)],targetMet:primary[0]<=TARGET_WORDS&&primary[1]<=TARGET_WORDS+1,primaryWidthPatternCounts:primary.map(w=>String(patterns[w]))};
+    results.push(record);
+    // Only the strongest adaptive comparator gets the diversity frontier.
+    // Keep the original result and only qualify a new candidate if every
+    // existing payload size can retain its exact word count.
+    if(targetAdaptive){
+     try{
+      const subset=diverseLanguage(resource),{resource:restricted,...construction}=subset;
+      record.diversity={...construction,status:'representation-refused'};
+      if(restricted){
+       const restrictedTotal=counts(restricted,512);
+       assert.ok(restrictedTotal.every((n,w)=>n<=total[w]));
+       for(const row of structuralMass)assert.equal(String(restrictedTotal[row.words]),row.diverse);
+       const preserved=schedulePreserved(restrictedTotal,SIZES,q.schedule);
+       record.diversity={...construction,status:preserved?'capacity-preserved':'capacity-tradeoff',schedulePreserved:preserved,capacities:[21,22,...q.schedule].filter((w,i,a)=>a.indexOf(w)===i).map(w=>({words:w,original:String(total[w]??0n),restricted:String(restrictedTotal[w]??0n)}))};
+       if(preserved){
+        const restrictedAudit=structuralReceipt(restricted,restrictedTotal,[21,22,...primary.filter(w=>w<=64)]);
+        assert.ok(restrictedAudit.every(row=>row.total===row.diverse));
+        const {genome:diverseGenome,...dq}=qualify(restricted,restrictedTotal,policy,mode,allowed,anchors,scores,syllables,cap,floor,d.newGroups,receipt.connectors,mixed,receipt.markers,receipt.gate,true);
+        assert.deepEqual(dq.schedule,q.schedule);
+        assert.notEqual(dq.id,q.id);
+        writeFileSync(join(out,dq.id+'.genome.json'),JSON.stringify(diverseGenome)+'\n',{flag:'wx'});
+        record.diversity={...record.diversity,status:'qualified',...dq,structuralMass:restrictedAudit};
+       }
+      }
+     }catch(e){record.diversity={...record.diversity,status:'rejected',error:String(e.stack??e).slice(0,3000)};}
+    }
    }catch(e){results.push({...base,status:'rejected',structuralMass,error:String(e.stack??e).slice(0,3000)});}
   }
  }
  const report={schema:DOMAIN,paletteSha256:sha(dRaw),manifestSha256:sha(mRaw),policy,strategy,variant,targetWords:TARGET_WORDS,paletteBounds,portfolio:a.portfolio??null,roleCoverage:a.roleCoverage??null,openingSlotCoverage:a.openingSlotCoverage??null,results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Deterministic mixed-width rank space; 21/22 is a target, not a guaranteed schedule. All tokens are screened; lexical evidence and contextual review remain incomplete. Width patterns are theoretical accepted patterns and sampled emitted patterns, not proof every pattern appears in the checksum-constrained image.'};
  writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
  console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>r)},null,2));
- assert.ok(results.every(r=>r.status!=='rejected'),'Inspect rejected whole-story arms');
+ assert.ok(results.every(r=>r.status!=='rejected'&&r.diversity?.status!=='rejected'),'Inspect rejected whole-story arms');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main();
