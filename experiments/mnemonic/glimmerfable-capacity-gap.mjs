@@ -15,7 +15,7 @@ export function relaxedRadices(resource,fullPairs){
   if(i===0)continue;
   const local=new Map();let ordinary=0n;
   for(const e of s.edges)for(const row of byId.get(e.grammar))if(row.words<=e.maxWords){
-   if(structuralFamily(e.grammar,i)==='pair'){assert.equal(row.words,2);ordinary+=row.capacity;}
+   if(structuralFamily(e.grammar,i,row.words)==='pair'){assert.equal(row.words,2);ordinary+=row.capacity;}
    else local.set(row.words,(local.get(row.words)??0n)+row.capacity);
   }
   assert.ok(ordinary<=fullPairs,'Ordinary pair mass exceeds projected full pair pool');
