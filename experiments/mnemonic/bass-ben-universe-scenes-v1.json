@@ -1,0 +1,348 @@
+{
+  "schema": "BFL-bass-ben-universe-scenes/1",
+  "status": "authored-research-draft",
+  "inventory": "bass-ben-universe-inventory-v1.json",
+  "provenance": "Inventory-backed character and setting identifiers; abbreviated tokens are experimental aliases. All scene memberships, opener sentences and action combinations are newly authored proposals, not canon or reviewed character behavior. Song-derived settings retain inventory evidence distinctions.",
+  "aliases": {
+    "bass-ben": "ben",
+    "kandi-boom": "kandi",
+    "disco-ginge": "ginge",
+    "rewind-the-cat": "rewind",
+    "wob-wob-the-robot": "wob",
+    "the-amen-snake": "amen",
+    "flava-fish": "flava",
+    "granny-boom": "granny",
+    "carlos-the-bat": "carlos",
+    "go-faster-snail": "snail"
+  },
+  "scenes": [
+    {
+      "id": "kitchen-disco",
+      "opener": [
+        "kitchen",
+        "disco",
+        "lights",
+        "flashed"
+      ],
+      "characters": [
+        "bass-ben",
+        "kandi-boom",
+        "disco-ginge",
+        "granny-boom"
+      ],
+      "verbs": [
+        "mixed",
+        "played",
+        "rehearsed",
+        "recorded"
+      ],
+      "objects": [
+        "basslines",
+        "rhythms",
+        "beats",
+        "melodies",
+        "grooves",
+        "tunes",
+        "loops",
+        "tracks"
+      ],
+      "modifiers": [
+        "bouncy",
+        "funky",
+        "lively",
+        "bright",
+        "rapid",
+        "mellow",
+        "playful",
+        "groovy"
+      ]
+    },
+    {
+      "id": "drusillas-zoo",
+      "opener": [
+        "drusillas",
+        "zoo",
+        "gates",
+        "opened"
+      ],
+      "characters": [
+        "carlos-the-bat",
+        "go-faster-snail",
+        "rewind-the-cat",
+        "kandi-boom"
+      ],
+      "verbs": [
+        "spotted",
+        "watched",
+        "studied",
+        "observed"
+      ],
+      "objects": [
+        "mangoes",
+        "bananas",
+        "pears",
+        "branches",
+        "leaves",
+        "blossoms",
+        "trees",
+        "vines"
+      ],
+      "modifiers": [
+        "ripe",
+        "golden",
+        "tiny",
+        "colourful",
+        "enormous",
+        "unusual",
+        "striped",
+        "bright"
+      ]
+    },
+    {
+      "id": "fish-tank",
+      "opener": [
+        "fish",
+        "tank",
+        "bubbles",
+        "rose"
+      ],
+      "characters": [
+        "flava-fish",
+        "the-amen-snake",
+        "wob-wob-the-robot",
+        "bass-ben"
+      ],
+      "verbs": [
+        "watched",
+        "followed",
+        "spotted",
+        "counted"
+      ],
+      "objects": [
+        "bubbles",
+        "ripples",
+        "reflections",
+        "lights",
+        "currents",
+        "shadows",
+        "patterns",
+        "pebbles"
+      ],
+      "modifiers": [
+        "glowing",
+        "tiny",
+        "sparkling",
+        "colourful",
+        "swirling",
+        "silver",
+        "golden",
+        "bright"
+      ]
+    },
+    {
+      "id": "farmyard",
+      "opener": [
+        "farmyard",
+        "animals",
+        "woke",
+        "early"
+      ],
+      "characters": [
+        "rewind-the-cat",
+        "granny-boom",
+        "go-faster-snail",
+        "the-amen-snake"
+      ],
+      "verbs": [
+        "watched",
+        "spotted",
+        "counted",
+        "observed"
+      ],
+      "objects": [
+        "chickens",
+        "ducks",
+        "sheep",
+        "cows",
+        "goats",
+        "lambs",
+        "geese",
+        "ponies"
+      ],
+      "modifiers": [
+        "sleepy",
+        "tiny",
+        "curious",
+        "friendly",
+        "noisy",
+        "lively",
+        "playful",
+        "hungry"
+      ]
+    },
+    {
+      "id": "snowy-dance-floor",
+      "opener": [
+        "snowy",
+        "dance",
+        "floor",
+        "glittered"
+      ],
+      "characters": [
+        "kandi-boom",
+        "disco-ginge",
+        "granny-boom",
+        "wob-wob-the-robot"
+      ],
+      "verbs": [
+        "played",
+        "mixed",
+        "rehearsed",
+        "recorded"
+      ],
+      "objects": [
+        "songs",
+        "tunes",
+        "melodies",
+        "rhythms",
+        "beats",
+        "basslines",
+        "loops",
+        "tracks"
+      ],
+      "modifiers": [
+        "festive",
+        "cheerful",
+        "gentle",
+        "sparkling",
+        "bouncy",
+        "lively",
+        "mellow",
+        "playful"
+      ]
+    },
+    {
+      "id": "pond",
+      "opener": [
+        "pond",
+        "reeds",
+        "rustled",
+        "softly"
+      ],
+      "characters": [
+        "flava-fish",
+        "the-amen-snake",
+        "carlos-the-bat",
+        "go-faster-snail"
+      ],
+      "verbs": [
+        "watched",
+        "spotted",
+        "counted",
+        "followed"
+      ],
+      "objects": [
+        "frogs",
+        "ducks",
+        "dragonflies",
+        "ripples",
+        "bubbles",
+        "shadows",
+        "reflections",
+        "beetles"
+      ],
+      "modifiers": [
+        "tiny",
+        "green",
+        "colourful",
+        "shiny",
+        "lively",
+        "curious",
+        "sleepy",
+        "playful"
+      ]
+    },
+    {
+      "id": "moon",
+      "opener": [
+        "moon",
+        "rocks",
+        "glowed",
+        "brightly"
+      ],
+      "characters": [
+        "bass-ben",
+        "wob-wob-the-robot",
+        "carlos-the-bat",
+        "disco-ginge"
+      ],
+      "verbs": [
+        "spotted",
+        "studied",
+        "observed",
+        "counted"
+      ],
+      "objects": [
+        "stars",
+        "craters",
+        "rocks",
+        "shadows",
+        "comets",
+        "planets",
+        "meteors",
+        "constellations"
+      ],
+      "modifiers": [
+        "distant",
+        "glittering",
+        "bright",
+        "mysterious",
+        "enormous",
+        "tiny",
+        "silver",
+        "golden"
+      ]
+    },
+    {
+      "id": "london-bridge",
+      "opener": [
+        "london",
+        "bridge",
+        "lights",
+        "twinkled"
+      ],
+      "characters": [
+        "rewind-the-cat",
+        "kandi-boom",
+        "granny-boom",
+        "go-faster-snail"
+      ],
+      "verbs": [
+        "watched",
+        "spotted",
+        "counted",
+        "observed"
+      ],
+      "objects": [
+        "boats",
+        "barges",
+        "ferries",
+        "reflections",
+        "waves",
+        "lights",
+        "ripples",
+        "gulls"
+      ],
+      "modifiers": [
+        "colourful",
+        "distant",
+        "tiny",
+        "bright",
+        "sparkling",
+        "passing",
+        "unusual",
+        "golden"
+      ]
+    }
+  ]
+}
