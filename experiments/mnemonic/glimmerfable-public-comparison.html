@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>GlimmerFable — public preference comparison</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.5;--muted:#68717b;--line:#8a8a8a66;--accent:#356e79}
+body{margin:0;padding:clamp(16px,4vw,40px);max-width:1150px;margin-inline:auto}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:0 0 .6rem}
+h2{font-size:1.12rem;margin:.1rem 0 .7rem}
+p{margin:.45rem 0 .8rem}small,.muted{color:var(--muted)}
+@media(prefers-color-scheme:dark){:root{--muted:#b0b8bf;--accent:#8dc6cb}}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:1.3rem 0}
+label{display:block;font-weight:600;font-size:.9rem}
+select,button{font:inherit;color:inherit;max-width:100%;background:transparent;border:1px solid var(--line);border-radius:6px;padding:9px}
+select{width:100%;margin-top:5px;background:Canvas}
+button{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:680px){.compare{grid-template-columns:1fr}}
+article{min-width:0;border:1px solid var(--line);border-radius:10px;padding:16px}
+.story{font-size:1.16rem;line-height:1.7;overflow-wrap:anywhere;margin:.8rem 0}
+.metric{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;margin:.4rem 0;font-size:.9rem}
+.metric span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere;font-size:.78rem}
+details{margin:.8rem 0}summary{cursor:pointer;font-size:.9rem}
+.winner+.winner{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+footer{border-top:1px solid var(--line);padding-top:12px;margin-top:24px;font-size:.85rem}
+#status{margin:.4rem 0 1rem;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<h1>GlimmerFable preference comparison</h1>
+<p>Compare actual, previously qualified encodings of identical public bytes. All examples are fixed research fixtures, not user-provided entropy.</p>
+<p class="muted">These are machine proxy scores, not human memory or preference measurements. The archived stories have been round-tripped in the hosted research workflow. This viewer does not encode or decode.</p>
+</header>
+<div class="controls">
+<label>Payload width<select id="width"><option value="32">256 bits</option><option value="33">264 bits</option></select></label>
+<label>Public fixture<select id="fixture"><option value="0">0</option><option value="31">31</option></select></label>
+<label>Candidate pool<select id="pool"><option value="glimmer">Eight GlimmerFable finalists</option><option value="all">All ten genomes</option></select></label>
+<label>Left priority<select id="left"></select></label>
+<label>Right priority<select id="right"></select></label>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<div class="compare" id="comparison"><article id="left-card"></article><article id="right-card"></article></div>
+<footer>
+<p>Recovery records contain the full immutable genome ID, payload width and canonical sentence. The fixture index is supplied separately to the research recovery command. These public examples are not secret backups.</p>
+<p>Source: hosted preview workflow 53096470973, artifact 18384446636. Report SHA-256: <code id="digest"></code>.</p>
+</footer>
+<script id="dataset" type="application/json">__GLIMMERFABLE_DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('dataset').textContent);
+const names={coherent:'Coherence',recallDistinctiveness:'Recall distinctiveness',semanticDistinctiveness:'Semantic distinctiveness',compactness:'Compactness',absurd:'Absurdity',diligent:'Diligence'};
+const elements=Object.fromEntries(['width','fixture','pool','left','right','status','left-card','right-card','digest'].map(id=>[id,document.getElementById(id)]));
+const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
+const label=order=>order.map(k=>names[k]||k).join(' → ');
+const profiles=data.records[0].profiles;
+for(const side of ['left','right']){
+ for(const p of profiles){
+  const option=make('option',label(p.order));option.value=p.name;elements[side].append(option);
+ }
+}
+elements.left.value='coherent/recallDistinctiveness/semanticDistinctiveness/compactness';
+elements.right.value='absurd/coherent/recallDistinctiveness/semanticDistinctiveness/compactness';
+elements.digest.textContent=data.reportSha256;
+function download(record,group){
+ const b=new Blob([JSON.stringify(record,null,2)+'\n'],{type:'application/json'});
+ const u=URL.createObjectURL(b),a=document.createElement('a');
+ a.href=u;a.download='glimmerfable-public-'+group.bytes*8+'-'+group.index+'-'+record.genomeId+'.json';
+ document.body.append(a);a.click();a.remove();URL.revokeObjectURL(u);
+}
+function renderCard(card,profile,group){
+ card.replaceChildren(make('h2',label(profile.order)),make('p',profile.winners.length===1?'One exact top result':profile.winners.length+' exactly tied top results','muted'));
+ for(const w of profile.winners){
+  const block=make('div',undefined,'winner');
+  block.append(make('p',w.record.text,'story'),make('p',w.words+' words · archived exact recovery','muted'));
+  for(const k of ['coherent','recallDistinctiveness','semanticDistinctiveness','absurd','diligent']){
+   const metric=make('div',undefined,'metric');
+   metric.append(make('span',names[k]),make('span',w.scores[k].toFixed(4)));block.append(metric);
+  }
+  const details=make('details');
+  details.append(make('summary','Full genome identity'),make('code',w.genomeId));
+  block.append(details);
+  const btn=make('button','Save public recovery record');btn.type='button';
+  btn.addEventListener('click',()=>download(w.record,group));block.append(btn);card.append(block);
+ }
+}
+function render(){
+ const group=data.records.find(r=>r.bytes===Number(elements.width.value)&&r.index===Number(elements.fixture.value)&&r.pool===elements.pool.value);
+ if(!group)throw Error('Missing qualified fixture');
+ const a=group.profiles.find(p=>p.name===elements.left.value),b=group.profiles.find(p=>p.name===elements.right.value);
+ if(!a||!b)throw Error('Missing qualified profile');
+ renderCard(elements['left-card'],a,group);renderCard(elements['right-card'],b,group);
+ const same=a.winners.map(w=>w.genomeId).join('/')===b.winners.map(w=>w.genomeId).join('/');
+ elements.status.textContent=(same?'Both priorities select the same winner set.':'The priorities select different winner sets.')+' '+group.candidatesEvaluated+' candidates evaluated in the archived run.';
+}
+for(const id of ['width','fixture','pool','left','right'])elements[id].addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
