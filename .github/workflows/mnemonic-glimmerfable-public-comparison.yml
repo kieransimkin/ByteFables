@@ -1,0 +1,43 @@
+name: GlimmerFable offline public comparison
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-public-comparison.html'
+      - 'experiments/mnemonic/build-glimmerfable-public-comparison.py'
+      - 'tests/test_glimmerfable_public_comparison.py'
+      - 'tests/browser_glimmerfable_public_comparison.py'
+      - 'docs/research-paper/glimmerfable-public-preview-hosted-v1.json'
+      - '.github/workflows/mnemonic-glimmerfable-public-comparison.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_glimmerfable_public_comparison.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-public-preview-examples
+          path: preview-input
+          run-id: 53096470973
+          github-token: ${{ github.token }}
+      - run: |
+          mkdir comparison-output
+          python experiments/mnemonic/build-glimmerfable-public-comparison.py preview-input/glimmerfable-public-preview-examples.json comparison-output/glimmerfable-comparison.html
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m pip check
+          python -m playwright install --with-deps chromium
+      - run: python tests/browser_glimmerfable_public_comparison.py comparison-output/glimmerfable-comparison.html preview-input/glimmerfable-public-preview-examples.json comparison-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-public-comparison
+          path: comparison-output/
+          if-no-files-found: error
