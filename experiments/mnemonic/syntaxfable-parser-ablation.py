@@ -26,6 +26,14 @@ def extend_cache(rows, cache):
     return cache
 
 
+def fold_counts_sha256(report):
+    projection=[{'source':f['source'],'byArm':{
+        a:{k:v[k] for k in ('n','positive','negative','concordant','discordant','tied')}
+        for a,v in f['byArm'].items() if a in original.ARMS}}
+        for f in report['folds']]
+    return hashlib.sha256(json.dumps(projection,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
 def evaluate(rows, cache, prior, expected):
     report = original.evaluate(rows, cache, prior)
     b.need(report['parserFeatureSha256'] == expected['parserFeatureSha256'],
@@ -33,6 +41,7 @@ def evaluate(rows, cache, prior, expected):
     for a in original.ARMS:
         for k in ('concordant','discordant','tied'):
             b.need(report['summary'][a][k]==expected['summary'][a][k], 'Prior summary mismatch')
+    b.need(fold_counts_sha256(report)==expected['foldIntegerCountsSha256'],'Prior fold counts mismatch')
     extend_cache(rows,cache)
     for fold in report['folds']:
         g = fold['source']
