@@ -1,0 +1,74 @@
+name: GlimmerFable live priority transfer
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-live-priority.mjs'
+      - 'experiments/mnemonic/verify-glimmerfable-live-priority.py'
+      - 'experiments/mnemonic/glimmerfable-profile-recovery.mjs'
+      - 'experiments/mnemonic/quality-model.mjs'
+      - 'experiments/mnemonic/quality-labels-v0.json'
+      - 'experiments/mnemonic/lexical-fitness.mjs'
+      - 'experiments/mnemonic/semantic-distinctiveness.mjs'
+      - 'experiments/mnemonic/functional-genome.mjs'
+      - 'experiments/mnemonic/functional-certificate.mjs'
+      - 'tests/glimmerfable-live-priority.test.mjs'
+      - 'docs/research-paper/glimmerfable-profile-recovery-hosted-v1.json'
+      - '.github/workflows/mnemonic-glimmerfable-live-priority.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/glimmerfable-live-priority.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: 51981473040
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: compact23-matched-fitness-ablation
+          path: extended-input
+          run-id: 52217309784
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-fixed-candidate-panel
+          path: original-panel
+          run-id: 52218196032
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-panel
+          path: public-input
+          run-id: 53085797704
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-priority-profiles
+          path: profiles-input
+          run-id: 53094764007
+          github-token: ${{ github.token }}
+      - name: Replay archived scores then measure live priorities on fresh public fixtures
+        run: node experiments/mnemonic/glimmerfable-live-priority.mjs frozen-input extended-input original-panel public-input/syntaxfable-codec-panel.json profiles-input/glimmerfable-priority-profiles.json glimmerfable-live-priority.json
+      - name: Audit recovery receipts and every priority choice
+        run: python experiments/mnemonic/verify-glimmerfable-live-priority.py glimmerfable-live-priority.json public-input/syntaxfable-codec-panel.json profiles-input/glimmerfable-priority-profiles.json > glimmerfable-live-priority-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glimmerfable-live-priority
+          path: |
+            glimmerfable-live-priority.json
+            glimmerfable-live-priority-audit.json
+          if-no-files-found: error

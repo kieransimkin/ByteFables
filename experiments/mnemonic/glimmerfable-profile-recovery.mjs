@@ -64,7 +64,7 @@ function tally(outcomes){
  return result;
 }
 
-function loadModels(frozen,extended,original,panel){
+export function loadModels(frozen,extended,original,panel){
  const l=ledger('matched-fitness-extended-results-v1.json');
  const h=ledger('fixed-fitness-panel-results-v1.json');
  const lock=checked(join(original,'panel-lock.json'),h.source.lockSha256);
@@ -78,7 +78,7 @@ function loadModels(frozen,extended,original,panel){
   ...l.candidates.map(r=>({id:r.id,path:join(extended,'fitness-results',r.id+'.genome.json'),digest:r.fileSha256}))
  ];
  assert.deepEqual(inputs.map(r=>r.id),panel.models.map(r=>r.id));
- const models=new Map(),bounds=new Map();
+ const models=new Map(),bounds=new Map(),genomes=new Map();
  for(const r of inputs){
   const genome=checked(r.path,r.digest);
   const model=compileGenome(genome),cert=verifyConstruction(genome);
@@ -88,9 +88,9 @@ function loadModels(frozen,extended,original,panel){
   const old=report.models.find(v=>v.id===r.id);
   assert.ok(old);
   assert.deepEqual(cert.sizes.map(({size,maxWords})=>({size,maxWords})),old.bounds);
-  models.set(r.id,model);bounds.set(r.id,cert.sizes);
+  models.set(r.id,model);bounds.set(r.id,cert.sizes);genomes.set(r.id,genome);
  }
- return {models,bounds};
+ return {models,bounds,genomes};
 }
 
 export function qualify({panel,profiles,models,bounds}){
