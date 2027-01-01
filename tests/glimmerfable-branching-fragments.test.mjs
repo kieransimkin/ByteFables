@@ -63,6 +63,8 @@ test('mixed compound recovery is unambiguous without punctuation and rejects mar
  const clauses=text.toLowerCase().slice(0,-1).split('. ').map(s=>s.split(' '));
  assert.equal(inspectBranching(traceFor(resources)(text),clauses,new Set(['bell','ben']),['then'],{mixed:true}),'2-6-6');
  assert.throws(()=>mixedCompoundEvents([twoAndThree],['ben']));
+ assert.throws(()=>mixedCompoundEvents([twoAndThree],['found']));
+ assert.throws(()=>mixedCompoundEvents([twoAndThree],['bell']));
  assert.throws(()=>splitEventComponents(['then','ben','danced'],['then']));
 });
 test('finite action projection admits two-word events only under their own syllable cap',()=>{
