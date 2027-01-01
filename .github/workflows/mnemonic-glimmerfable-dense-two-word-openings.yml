@@ -1,0 +1,62 @@
+name: GlimmerFable dense two-word openings
+on:
+  push:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-dense-two-word-openings.mjs'
+      - 'tests/glimmerfable-dense-two-word-openings.test.mjs'
+      - 'experiments/mnemonic/bass-ben-fused-scene-verbs-v1.json'
+      - 'experiments/mnemonic/glimmerfable-periodic-grounding.mjs'
+      - 'experiments/mnemonic/pair-overlay.mjs'
+      - 'experiments/mnemonic/glimmerfable-character-led-events.mjs'
+      - 'experiments/mnemonic/glimmerfable-fused-scene-events.mjs'
+      - 'experiments/mnemonic/glimmerfable-compact-scene-openings.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-dense-two-word-openings.yml'
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/glimmerfable-dense-two-word-openings.mjs'
+      - 'tests/glimmerfable-dense-two-word-openings.test.mjs'
+      - 'experiments/mnemonic/bass-ben-fused-scene-verbs-v1.json'
+      - 'experiments/mnemonic/glimmerfable-periodic-grounding.mjs'
+      - 'experiments/mnemonic/pair-overlay.mjs'
+      - 'experiments/mnemonic/glimmerfable-character-led-events.mjs'
+      - 'experiments/mnemonic/glimmerfable-fused-scene-events.mjs'
+      - 'experiments/mnemonic/glimmerfable-compact-scene-openings.mjs'
+      - '.github/workflows/mnemonic-glimmerfable-dense-two-word-openings.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        bits: [8, 16, 24, 32]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/glimmerfable-dense-two-word-openings.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: mnemonic-descriptive-pair-research
+          path: frozen-input
+          run-id: '51981473040'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        with:
+          name: glimmerfable-grounded-density-32
+          path: grounded-input
+          run-id: '53127815784'
+          github-token: '${{ github.token }}'
+      - run: node experiments/mnemonic/glimmerfable-dense-two-word-openings.mjs frozen-input/minimized-mixed.genome.json grounded-input/lexicon.json dense-opening-results ${{ matrix.bits }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glimmerfable-dense-two-word-openings-${{ matrix.bits }}
+          path: dense-opening-results/
+          if-no-files-found: warn
+          retention-days: 90
