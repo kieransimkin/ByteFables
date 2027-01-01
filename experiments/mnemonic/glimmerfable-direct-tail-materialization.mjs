@@ -6,11 +6,12 @@ import {resourceFor} from './glimmerfable-concrete-tail-expansion.mjs';
 import {openingMass} from './glimmerfable-transitive-opening-density.mjs';
 import {counts} from './glimmerfable-bass-ben-stories.mjs';
 import {resourceSize} from './glimmerfable-syllable-budget.mjs';
-import {LARGE_RESOURCE_LIMITS} from './functional-genome.mjs';
+import {LARGE_RESOURCE_LIMITS,XL_RESOURCE_LIMITS} from './functional-genome.mjs';
 const IDS=['global','unrestricted','early-anchor','defer-anchor'];
 // Identical full suffix signatures can share a shard. Different signatures
 // for one root cannot share an outgoing transition, even if they overlap.
-export function materializeProjected(parent,u,mode,{rootLimit=256}={}){
+export function materializeProjected(parent,u,mode,{rootLimit=256,limits=LARGE_RESOURCE_LIMITS}={}){
+ assert.ok(limits===LARGE_RESOURCE_LIMITS||limits===XL_RESOURCE_LIMITS);
  assert.ok(Number.isInteger(rootLimit)&&rootLimit>=1&&rootLimit<=256);
  assert.ok(u.languages instanceof Map);
  const g=optimiseGates(u.fullRows,u.anchoredRows),mass=[g.A,g.F,g.H,g.M],masks=new Map(),logical=IDS.map(()=>new Map());
@@ -89,10 +90,12 @@ export function materializeProjected(parent,u,mode,{rootLimit=256}={}){
   for(const e of state.edges)for(const w of rootsById.get(e.grammar)){assert.ok(!seen.has(w));seen.add(w);}
  }
  const resource={sentences,stories},size=resourceSize(resource);
- if(size.tokenOccurrences>LARGE_RESOURCE_LIMITS.tokenOccurrences||size.jsonChars>LARGE_RESOURCE_LIMITS.jsonChars)return {resource:null,reason:'resource-budget',size,...receipt};
+ if(size.tokenOccurrences>limits.tokenOccurrences||size.jsonChars>limits.jsonChars)return {resource:null,reason:'resource-budget',size,...receipt};
  const openingRadices=openingMass(resource);
- assert.ok(openingRadices.every(x=>x%8n===0n));
- const total=optimalCounts(openingRadices.map(x=>x/8n),...mass,mode);
+ // The original eight-scene opening was balanced; lexical filtering may
+ // leave unequal branch masses. Factor out the old eight-scene multiplier.
+ const unit=optimalCounts([1n,1n],...mass,mode);
+ const total=unit.map((n,w)=>{assert.equal(n%8n,0n);return n/8n*openingRadices[w%2];});
  assert.deepEqual(counts(resource,512),total);
  return {resource,total,reason:null,size,...receipt};
 }
