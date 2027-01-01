@@ -7,7 +7,7 @@ import {openingMass} from './glimmerfable-transitive-opening-density.mjs';
 import {resourceSize} from './glimmerfable-syllable-budget.mjs';
 import {sceneMarkers,sceneEventGraph,inspectSceneEvent} from './glimmerfable-scene-fragments.mjs';
 import {describedCommands} from './glimmerfable-described-commands.mjs';
-import {debtCounts,inspectDebt} from './glimmerfable-branching-debt.mjs';
+import {debtCounts,inspectDebt,targetGate} from './glimmerfable-branching-debt.mjs';
 import {XL_RESOURCE_LIMITS} from './functional-genome.mjs';
 export const TARGET_WORDS=21;
 export function projectEvent(graph,anchors,scores,syllables,cap,floor,widths=[3],pairCap=cap){
@@ -75,7 +75,8 @@ export function branchingCounts(opening,radices,max=512){
  }
  return {total:d.map((_,w)=>opening[0]*(d[w-2]??0n)+opening[1]*(d[w-3]??0n)),patterns:patterns.map((_,w)=>(opening[0]>0n?patterns[w-2]??0n:0n)+(opening[1]>0n?patterns[w-3]??0n:0n))};
 }
-export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed=false,sceneProjection=null,commandProjection=null,adaptive=false}={}){
+export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,{mixed=false,sceneProjection=null,commandProjection=null,adaptive=false,targetAdaptive=false}={}){
+ assert.ok(!targetAdaptive||adaptive);
  assert.ok(!sceneProjection||mixed&&typeof sceneProjection==='function');
  assert.ok(!commandProjection||mixed&&typeof commandProjection==='function');
  const root=built.resource.stories[0].states[0],ids=new Set(root.edges.map(e=>e.grammar));
@@ -131,6 +132,42 @@ export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,
   if(!graph)return {resource:null,...receipt,connectors,markers};
   tails.push({id:'branching-scene-events',graph});
  }
+ // The matched target variant re-partitions the already screened pair
+ // languages after structural root reservations, not the old raw pairs.
+ let targetReceipt=null,targetSets=null;
+ if(targetAdaptive){
+  const rootRows=new Map(),baselineEarly=new Set();
+  const eligible=w=>!banned.has(w)&&!tripleRoots.has(w)&&!commandRoots.has(w);
+  const global=built.resource.sentences.filter(s=>built.membership.global.includes(s.id));
+  const full=built.resource.sentences.filter(s=>built.membership.unrestricted.includes(s.id));
+  for(const s of full)for(const e of s.graph.nodes[s.graph.start].edges){
+   const n=BigInt(s.graph.nodes[e.to].edges[0].words.length);
+   for(const word of e.words)if(eligible(word)){assert.ok(!rootRows.has(word));rootRows.set(word,{word,full:n,anchor:0n});}
+  }
+  for(const s of global)for(const e of s.graph.nodes[s.graph.start].edges){
+   const n=BigInt(s.graph.nodes[e.to].edges[0].words.length);
+   for(const word of e.words)if(eligible(word)){const row=rootRows.get(word);assert.ok(row&&row.anchor===0n);row.anchor=n;}
+  }
+  for(const s of pairs.filter(s=>built.membership['early-anchor'].includes(s.id)))for(const e of s.graph.nodes[s.graph.start].edges)for(const w of e.words)baselineEarly.add(w);
+  const special=tails.filter(s=>s.id.startsWith('branching-')),byLength=new Map();
+  for(const s of special)for(const row of compileCountedGrammar(s.id,s.graph).rows)byLength.set(row.words,(byLength.get(row.words)??0n)+row.capacity);
+  if(!rootRows.size)return {resource:null,reason:'no-target-gate-roots',connectors,markers};
+  const selection=targetGate(openingMass({sentences:openings,stories:[{states:[root]}]}),[...rootRows.values()],[...byLength],baselineEarly);
+  targetReceipt=selection.receipt;
+  const settle=[],early=[],borrow=[];
+  for(const s of global){
+   const g=filterRoot(s.graph,eligible);
+   if(g)settle.push({id:'target-settle-'+s.id,graph:g});
+   const h=filterRoot(s.graph,w=>eligible(w)&&selection.early.has(w));
+   if(h)early.push({id:'target-early-'+s.id,graph:h});
+  }
+  for(const s of full){
+   const g=filterRoot(s.graph,w=>eligible(w)&&!selection.early.has(w));
+   if(g)borrow.push({id:'target-borrow-'+s.id,graph:g});
+  }
+  targetSets={early,borrow,settle};
+  tails.splice(0,tails.length,...settle,...early,...borrow,...special);
+ }
  const radicesFor=ss=>{
   const byLength=new Map();
   for(const s of ss)for(const row of compileCountedGrammar(s.id,s.graph).rows)byLength.set(row.words,(byLength.get(row.words)??0n)+row.capacity);
@@ -140,20 +177,23 @@ export function buildBranching(built,allowed,anchors,scores,syllables,cap,floor,
  let states,gate=null,radices=adaptive?null:radicesFor(tails),debtResult=null;
  if(adaptive){
   const special=tails.filter(s=>s.id.startsWith('branching-'));
-  const early=pairs.filter(s=>built.membership['early-anchor'].includes(s.id));
-  const borrow=pairs.filter(s=>built.membership['defer-anchor'].includes(s.id));
-  const settle=[...pairs.filter(s=>built.membership.global.includes(s.id)),...special];
+  const early=targetSets?.early??pairs.filter(s=>built.membership['early-anchor'].includes(s.id));
+  const borrow=targetSets?.borrow??pairs.filter(s=>built.membership['defer-anchor'].includes(s.id));
+  const settle=[...(targetSets?.settle??pairs.filter(s=>built.membership.global.includes(s.id))),...special];
   const clear=[...early,...special];
-  if(!borrow.length)return {resource:null,reason:'no-deferred-pair-roots',connectors,markers};
+  if(!borrow.length&&!targetAdaptive)return {resource:null,reason:'no-deferred-pair-roots',connectors,markers};
   const borrowed=radicesFor(borrow);
-  assert.equal(borrowed.length,1);assert.equal(borrowed[0][0],2);
+  assert.ok(borrowed.length===0||borrowed.length===1&&borrowed[0][0]===2);
+  const borrowMass=borrowed[0]?.[1]??0n;
   const clearRows=radicesFor(clear),settleRows=radicesFor(settle);
-  states=[root,{accept:true,edges:[...clear.map(s=>edge(s,1)),...borrow.map(s=>edge(s,2))]},{accept:false,edges:settle.map(s=>edge(s,1))}];
-  gate={clear:clear.map(s=>s.id),borrow:borrow.map(s=>s.id),settle:settle.map(s=>s.id),clearRadices:clearRows.map(([w,n])=>[w,String(n)]),borrowMass:String(borrowed[0][1]),settleRadices:settleRows.map(([w,n])=>[w,String(n)])};
-  debtResult=debtCounts(openingMass({sentences:openings,stories:[{states:[root]}]}),clearRows,borrowed[0][1],settleRows);
+  states=[root,{accept:true,edges:[...clear.map(s=>edge(s,1)),...borrow.map(s=>edge(s,2))]},...(borrow.length?[{accept:false,edges:settle.map(s=>edge(s,1))}]:[])];
+  if(!borrow.length){const used=new Set(clear.map(s=>s.id));tails.splice(0,tails.length,...tails.filter(s=>used.has(s.id)));}
+  gate={clear:clear.map(s=>s.id),borrow:borrow.map(s=>s.id),settle:settle.map(s=>s.id),clearRadices:clearRows.map(([w,n])=>[w,String(n)]),borrowMass:String(borrowMass),settleRadices:settleRows.map(([w,n])=>[w,String(n)])};
+  debtResult=debtCounts(openingMass({sentences:openings,stories:[{states:[root]}]}),clearRows,borrowMass,settleRows);
+  if(targetReceipt){assert.equal(String(debtResult.total[21]),targetReceipt.selected.capacity21);assert.equal(String(debtResult.total[22]),targetReceipt.selected.capacity22);}
  }else states=[root,{accept:true,edges:tails.map(s=>edge(s,1))}];
  const resource={sentences:[...openings,...tails],stories:[{id:'story',states}]};
- const size=resourceSize(resource),receipt={size,connectors,markers,sceneReceipt,commandReceipt,mixed,adaptive,gate,componentRadices:componentReceipt,radices:adaptive?null:radices.map(([w,n])=>[w,String(n)]),maxTransitions:Math.max(...states.map(s=>s.edges.length))};
+ const size=resourceSize(resource),receipt={size,connectors,markers,sceneReceipt,commandReceipt,mixed,adaptive,targetAdaptive,targetReceipt,gate,componentRadices:componentReceipt,radices:adaptive?null:radices.map(([w,n])=>[w,String(n)]),maxTransitions:Math.max(...states.map(s=>s.edges.length))};
  if(resource.sentences.length>160||receipt.maxTransitions>16||size.tokenOccurrences>XL_RESOURCE_LIMITS.tokenOccurrences||size.jsonChars>XL_RESOURCE_LIMITS.jsonChars)return {resource:null,reason:'branching-resource-budget',...receipt};
  if(mixed){
   const expected=compoundComponentCounts(components,connectors.length,TARGET_WORDS);
