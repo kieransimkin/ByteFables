@@ -1,0 +1,28 @@
+# Hosted browser validation and review readiness — 1 January 2027
+
+## Verified execution
+
+PR #278 merged at cac6d0258481302478f081e78e4278e4c12ef152. All three head workflows passed: review 53087706314 (synthetic job 164391826048 and Chromium job 164391826435), charts 53087706306, general Tests 53087706356. [Review workflow](https://github.com/kieransimkin/ByteFables/actions/runs/53087706314) successfully installed the pinned browser harness on Ubuntu 24.04.5 LTS, Python 3.12.16, Playwright 1.57.0, Chromium 143.0.7499.4. The direct-file test passed at 1280×900 and 390×844, including offline, export/resume, tamper rejection and inert-text checks. Full 80-slot fabricated packet/browser export/Python validation and analysis passed with eight fabricated entered ratings. This completes the pending hosted engineering test; it does not validate real participant judgments or the real-data CLI's approval process.
+
+Downloaded artifact 18380813053 (337,333 bytes); independently recomputed ZIP SHA-256 27af78e9cae46a707b105df87177af5686fb0951989e371eb21198aaebcf9c4a, matching publisher metadata. Inspected exact receipt and environment member contents. Receipt SHA-256 b6f6f9c884c39ff9ef5142fb23f7ba7474b21b4a229ebb3e6797b25ebdeedaa2; desktop PNG 24ad8080d7e00c6b012031acc09a0c598d5fc1b52ccc9940e95285f73d448b93; mobile PNG 856573cac8649a083180d1126f4b895a37c2ef125dd0f85a72f277e9a5debb15; OS record 87458b3b1f1ca0e5c693ade771de7007c3783bdc692fa6b39eb6414bf2af2763; harness aad9e93ce5731b5aa5642180a6cc1b1c8429f64569978fade05d71633cc74018; Python version 9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf. Screenshots extracted without editing. These are fabricated examples and ratings. No browser re-execution claimed for this session.
+
+## Readiness and approval scope
+
+Add read-only preflight against the original public panel, score report and audit from artifact 18379537491 (run 53085797704). All three exact member hashes independently rechecked in this session and match the hosted ledger. Preflight verifies hash binding, audit identity and coverage, fixed 80 distinct pilot stories, 24-arm roster count, and analysis-plan version. It emits a compact receipt with no stories, machine score values, mappings, keys or ratings. It explicitly leaves approvalGranted, packetGenerated and ratingsCollected false. The included approval template sets every approval flag false and reference blank. No automatic approval or packet creation. Hosted readiness execution pending.
+
+Before actual collection the local approval declaration now binds four exact inputs: panel SHA-256, canonical rubric SHA-256, score report SHA-256 and raw analysis plan SHA-256. Upgrade local declaration and private manifest schemas to version 2; earlier version 1 declarations are rejected, and the unchanged browser-facing packet schema remains version 1. No actual packets or judgments have been created; no real data migration required. The analysis CLI rederives the same scope and manifest, rejecting changed score or analysis inputs. Update synthetic fixtures and retain full direct-file browser integration. New tests pending. The study's rubric, outcomes, sample, inclusion criteria, ranking procedures and privacy constraints are unchanged. This is a local process safeguard, not proof of authorization or consent.
+
+## Operator sequence
+
+1. Download the original public artifact from https://github.com/kieransimkin/ByteFables/actions/runs/53085797704 and extract its JSON members in a local directory. Do not use real entropy or a personal seed phrase.
+2. Run:
+   `python experiments/mnemonic/syntaxfable-codec-review-pilot.py preflight PANEL SCORES AUDIT`
+3. Review the proposed rubric, fixed analysis plan and include-all-or-stop content policy. Obtain actual owner, consent-process and governance approval before using a packet. Copy the approvalTemplate from the readiness receipt into a protected local approval file, recording the actual approval reference and true declarations only after those approvals exist. The template is deliberately invalid for preparing a packet until completed. This supersedes the version 1 declaration instructions in earlier records.
+4. Use the existing prepare command with a fresh independent 32-byte private reviewer key. Open the local codec-review.html and share only the approved reviewer packet, never the key, private mapping or score file. The operator retains an unchanged original and verifies participant consent before any ratings.
+5. Use the existing validate and analyze commands with the original public inputs, key, approval, original packet and private manifest. Keep responses and analysis outside Git and CI. No automatic publication or recruitment.
+
+CI additionally tests read-only readiness on the exact public artifact and publishes the receipt alone. It does not generate a real packet. Archive availability is time-limited (original artifact expiry April 2027); if unavailable, stop and obtain a byte-identical replay from the frozen panel workflow rather than substituting newer scores. The new preflight is not an independent score audit; it binds the previously audited bytes. No human results, selection, promotion or frozen codec change.
+
+## Dated source register
+
+1 January 2027: original #278 run/job records, checksum-verified browser evidence archive and its receipt/environment members, original codec-panel artifact members and existing hosted ledger, rubric, fixed analysis plan and earlier validation records. No new research method or literature claim; engineering evidence and scope binding only. No participant data accessed.
