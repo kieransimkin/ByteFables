@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"experiments"/"mnemonic"))
-from alias_pronunciation_evidence import supplement_alias_phones, alias_outcomes, pinned_cmu
+from alias_pronunciation_evidence import supplement_alias_phones, alias_outcomes, pinned_cmu, alias_priority
 from build_distinct_palette import select_distinct
 
 def record(phones=(),senses=(),zipf=0):
@@ -17,7 +17,7 @@ class AliasEvidence(unittest.TestCase):
                "flava":{"character":"flava-fish","primary":["F L EY V AH"],"screenOnly":["F L EY V ER"],"comparisonWords":["flavour","flavor"]}}
         receipt=supplement_alias_phones(rows,{"kandi":"kandi-boom","flava":"flava-fish"},{},owner)
         for strict in (False,True):
-            kept,rejected=select_distinct(rows,rows,strict,{"kandi":100,"flava":100})
+            kept,rejected=select_distinct(rows,rows,strict,alias_priority(rows,{"candy":900,"flavour":1000,"flavor":1000,"kandi":-200,"flava":-200},{"kandi","flava"}))
             self.assertEqual(kept,["flava","kandi"])
             self.assertEqual(rejected["candy"]["with"],"kandi")
             self.assertEqual(rejected["flavor"]["with"],"flava")
