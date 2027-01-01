@@ -378,6 +378,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Shared qualification preparation (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) now prepares three screened palettes once per twelve-arm matrix, with checksummed input bundles and an early lexical-readiness report. The number of palette builds falls from twelve to three by construction, not measured runtime. All existing grammar and recovery gates remain unchanged; two focused diagnostic tests passed in a V8 harness, and hosted execution remains pending.
 
+**Adaptive grounding in variable-width grammars (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) adds a matched two-state language permitting a screened descriptive pair to defer grounding until the next fully grounded fragment. A nonaccepting debt state prevents unfinished obligations. Independent exact recurrence and determinized width-pattern counting are checked against the compiled language; fixture audits count repaid obligations. Two focused tests passed in a V8 harness; compiled integration and hosted qualification remain pending. The unchanged fully grounded control is retained, and no 21-word or measured capacity improvement is claimed.
+
 
 ## References
 
