@@ -151,6 +151,37 @@ def sensitivity(report):
                 limitations='Aggregation sensitivity only; no refitting, independent test, sampling interval or statistical significance.')
 
 
+def verify_receipt(report, result, prior):
+    need(fold_digest(report,prior['summary'])==prior['foldIntegerCountsSha256'],'Prior fold digest')
+    need(report['parserFeatureSha256']==prior['parserFeatureSha256'],'Prior parser feature digest')
+    if 'coarseFeatureSha256' in prior:
+        need(report['coarseFeatureSha256']==prior['coarseFeatureSha256'],'Coarse feature digest')
+    for a,s in prior['summary'].items():
+        for k,v in s.items():
+            actual=report['summary'][a][k]
+            need(actual==v if type(v) is int else close(actual,v),'Prior summary')
+    if 'sourceOmission' not in prior:
+        return
+    expected=prior['sourceOmission']
+    for k in ('macroWinnerCounts','pairWeightedWinnerCounts'):
+        need(result[k]==expected[k],'Omission winner counts')
+    for e in expected['contrasts']:
+        candidates=[x for x in result['contrasts'] if {x['arm'],x['control']}=={e['arm'],e['control']}]
+        need(len(candidates)==1,'Omission contrast missing')
+        x=candidates[0]
+        if x['arm']!=e['arm']:
+            x={**x,'fullMacroDelta':-x['fullMacroDelta'],
+               'minOmittedDelta':-x['maxOmittedDelta'],'maxOmittedDelta':-x['minOmittedDelta'],
+               'positive':x['negative'],'negative':x['positive']}
+        for k in ('fullMacroDelta','minOmittedDelta','maxOmittedDelta'):
+            need(close(x[k],e[k]),'Omission delta')
+        for k in ('positive','negative','tied'):
+            need(x[k]==e[k],'Omission signs')
+    largest=sorted(result['pairMass'],key=lambda x:-x['pairs'])[:len(expected['pairMassTopThree'])]
+    need([{k:x[k] for k in ('source','pairs')} for x in largest]==expected['pairMassTopThree'],
+         'Pair concentration')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('report',type=Path)
@@ -159,15 +190,17 @@ def main():
     raw=args.report.read_bytes()
     report=json.loads(raw)
     audit=verify(report)
+    result=sensitivity(report)
     if args.prior:
         prior=json.loads(args.prior.read_bytes())
-        need(fold_digest(report,prior['summary'])==prior['foldIntegerCountsSha256'],'Prior fold digest')
-        need(report['parserFeatureSha256']==prior['parserFeatureSha256'],'Prior parser feature digest')
+        verify_receipt(report,result,prior)
         audit['priorFoldDigestMatched']=True
+        audit['priorSummaryMatched']=True
+        audit['priorSensitivityMatched']='sourceOmission' in prior
     print(json.dumps(dict(schema='BFL-syntaxfable-source-influence/1',
                           reportSha256=hashlib.sha256(raw).hexdigest(),
                           foldIntegerCountsSha256=fold_digest(report),audit=audit,
-                          **sensitivity(report)),sort_keys=True,indent=2))
+                          **result),sort_keys=True,indent=2))
 
 
 if __name__=='__main__':
