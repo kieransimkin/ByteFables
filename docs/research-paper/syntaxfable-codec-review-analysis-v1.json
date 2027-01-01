@@ -1,0 +1,30 @@
+{
+  "schema": "BFL-codec-review-analysis/1",
+  "panel": "syntaxfable-codec-panel-hosted-v1.json",
+  "rubric": "syntaxfable-codec-review-rubric-v1.json",
+  "unit": "One distinct story per reviewer; original 80 slots retained for paired descriptive accounting. No pooling reviewers or duplicate texts as independent observations.",
+  "eligibility": "All fixed 80 slots, no score filtering. Require exact audited panel and score-report hashes; rederive original packet and private manifest with reviewer key and scoped approval declaration. Include-all-or-stop content policy.",
+  "primaryDiagnostic": {
+    "humanDimension": "grammar",
+    "machineArms": "All 24 frozen SyntaxFable arms; constant association undefined.",
+    "statistic": "Spearman rank correlation with exact midranks, separately per reviewer and payload width, on numeric 1–5 responses only.",
+    "missingness": "Null and uncertain reported separately; no imputation; undefined if fewer than 2 eligible numeric rows or either variable constant."
+  },
+  "secondaryDiagnostics": {
+    "dimensions": [
+      "coherence",
+      "absurdity",
+      "clarity"
+    ],
+    "machineAssociations": "Same width-specific descriptive rank procedure for each arm and dimension.",
+    "historicalProxies": [
+      "coherent",
+      "recallDistinctiveness",
+      "semanticDistinctiveness"
+    ],
+    "humanProxyAssociations": "Same width-specific rank procedure; not human recall evidence.",
+    "paired": "For each dimension and width, compare each candidate to each of two NubFable baselines within the same public fixture index. Retain numeric pair count, higher/lower/equal counts, missing or uncertain separately (not mutually exclusive across sides). Do not equate higher absurdity with improvement."
+  },
+  "reporting": "Per-reviewer ordinal category distributions and missing/uncertain counts by genome and width; all arms, axes and negative or undefined associations. No significance tests, confidence intervals, omnibus composite, thresholds, optimization or promotion. Only private outputs; no network or participant identifiers.",
+  "limitations": "Exploratory convenience pilot, four fixture indices per model/width, related genomes and shared payloads, no inferential independence, no measurement of memory. Current panel has 80 distinct texts; require this property for this analysis version. If it changes, stop and version the analysis instead of silently reweighting."
+}
