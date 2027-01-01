@@ -1,0 +1,39 @@
+{
+  "schema": "BFL-bass-ben-compact-events/1",
+  "status": "authored-research-draft",
+  "provenance": "Two-word editorial resolution forms paraphrase existing episode endings. The first preparatory step drops its fixed adjective; verb/object pairs uniquely identify original step indices. No verified canon claim.",
+  "closings": {
+    "kitchen-disco": [
+      "snacks",
+      "arrived"
+    ],
+    "drusillas-zoo": [
+      "fruit",
+      "distributed"
+    ],
+    "fish-tank": [
+      "music",
+      "played"
+    ],
+    "farmyard": [
+      "sheep",
+      "returned"
+    ],
+    "snowy-dance-floor": [
+      "lights",
+      "shone"
+    ],
+    "pond": [
+      "ducks",
+      "returned"
+    ],
+    "moon": [
+      "musicians",
+      "played"
+    ],
+    "london-bridge": [
+      "bridge",
+      "reopened"
+    ]
+  }
+}
