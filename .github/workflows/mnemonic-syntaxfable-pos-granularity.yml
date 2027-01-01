@@ -1,0 +1,79 @@
+name: SyntaxFable POS granularity
+on:
+  pull_request:
+    paths:
+      - 'experiments/mnemonic/syntaxfable-pos-granularity.py'
+      - 'experiments/mnemonic/syntaxfable-parser-ablation.py'
+      - 'experiments/mnemonic/syntaxfable-parser-features.py'
+      - 'experiments/mnemonic/syntaxfable-parser-constraints.txt'
+      - 'experiments/mnemonic/verify-syntaxfable-parser-features.py'
+      - 'experiments/mnemonic/syntaxfable-structural-features.py'
+      - 'experiments/mnemonic/syntaxfable-acceptability-baseline.py'
+      - 'experiments/mnemonic/verify-syntaxfable-source-balanced.py'
+      - 'tests/test_syntaxfable_parser_features.py'
+      - 'docs/research-paper/syntaxfable-structural-features-independent-summary-v1.json'
+      - 'docs/research-paper/syntaxfable-parser-hosted-summary-v1.json'
+      - 'tests/test_syntaxfable_pos_granularity.py'
+      - 'docs/research-paper/syntaxfable-parser-ablation-hosted-summary-v1.json'
+      - '.github/workflows/mnemonic-syntaxfable-pos-granularity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_syntaxfable_pos_granularity.py -v
+      - name: Download and verify official model wheel
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl -o en_core_web_sm-3.8.0-py3-none-any.whl
+          echo '1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85  en_core_web_sm-3.8.0-py3-none-any.whl' | sha256sum --check
+      - name: Install isolated parser
+        run: |
+          python -m pip install --constraint experiments/mnemonic/syntaxfable-parser-constraints.txt 'spacy==3.8.7' 'click==8.1.8' ./en_core_web_sm-3.8.0-py3-none-any.whl
+          python -m pip check
+          python -m pip freeze > syntaxfable-parser-environment.txt
+      - name: Smoke-test frozen parser before corpus retrieval
+        run: |
+          python - <<'PY'
+          import spacy
+          import importlib.metadata as metadata
+          assert spacy.__version__ == '3.8.7'
+          assert metadata.version('click') == '8.1.8'
+          assert metadata.version('typer') == '0.15.4'
+          assert metadata.version('typer-slim') == '0.15.4'
+          spacy.require_cpu()
+          nlp = spacy.load('en_core_web_sm', exclude=['ner', 'lemmatizer'])
+          assert nlp.meta['version'] == '3.8.0'
+          doc = nlp('Cats chase mice.')
+          assert all(t.tag_ and t.dep_ for t in doc if not t.is_space)
+          assert any(t.head.i == t.i and t.dep_ == 'ROOT' for t in doc)
+          print('Frozen parser import, load and annotation passed')
+          PY
+      - name: Retrieve pinned training partition only
+        run: curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/nyu-mll/CoLA-baselines/dd095d3646ed05a315280aaa8ed4ec84ba435b3e/acceptability_corpus/cola_public/raw/in_domain_train.tsv -o in_domain_train.tsv
+      - name: Reproduce previous arms and compare tag granularity
+        run: python experiments/mnemonic/syntaxfable-pos-granularity.py in_domain_train.tsv docs/research-paper/syntaxfable-structural-features-independent-summary-v1.json docs/research-paper/syntaxfable-parser-hosted-summary-v1.json docs/research-paper/syntaxfable-parser-ablation-hosted-summary-v1.json --model-wheel en_core_web_sm-3.8.0-py3-none-any.whl > syntaxfable-pos-granularity.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-pos-granularity
+          path: |
+            syntaxfable-pos-granularity.json
+            syntaxfable-parser-environment.txt
+          if-no-files-found: error
+      - name: Retain environment if evaluation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-parser-failure-environment
+          path: syntaxfable-parser-environment.txt
+          if-no-files-found: warn

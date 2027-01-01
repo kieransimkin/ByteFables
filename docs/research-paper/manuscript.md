@@ -610,6 +610,14 @@ All numeric results are linked to the public research implementation and CI arti
 
 [123] Explosion. (2025). spaCy, version 3.8.7. Python package. https://pypi.org/project/spacy/3.8.7/ (accessed 1 January 2027).
 
+[124] Explosion. (n.d.). Linguistic features. spaCy usage documentation. https://spacy.io/usage/linguistic-features (accessed 1 January 2027).
+
+[125] Universal Dependencies contributors. (n.d.). Universal POS tags. https://universaldependencies.org/u/pos/index.html (accessed 1 January 2027).
+
+[126] Universal Dependencies contributors. (n.d.). CoNLL-U format. https://universaldependencies.org/format.html (accessed 1 January 2027).
+
+[127] Petrov, S., Das, D., & McDonald, R. (2012). A Universal Part-of-Speech Tagset. LREC, 2089–2096. https://aclanthology.org/L12-1115/
+
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
 ## Measured named-character and music-informed comparison
@@ -1677,6 +1685,12 @@ The [fixed parser experiment](syntaxfable-parser-features-2027-01-01.md) compare
 The [hosted parser benchmark](syntaxfable-parser-hosted-results-2027-01-01.md) succeeded after the runtime repair. Original artifact and SHA-256 receipts were verified; an independent NumPy score-difference audit reconciled all 204 fold/arm pair counts, 8,551 rows and 20,244,060 within-source comparisons, with aggregate and paired arithmetic matching. Combined parser macro AUROC .575935 and pair-weighted .550147 exceed combined structure .562875 and .542465; 12 sources improve, four worsen and one ties. POS sequence alone reaches .571010 macro, dependency edges .526519 and POS plus dependency .568718. The [hosted summary ledger](syntaxfable-parser-hosted-summary-v1.json) pins original report, environment, feature and ordered source-fold hashes. This does not independently reproduce parser predictions or rule out pretraining overlap. A fixed four-arm family ablation now isolates POS bigrams, trigrams, and incremental POS/dependency feature families in the combined structural model, requiring prior feature and integer count reproduction before extension. New ablation measurements, tests and figure rendering remain pending. No model selection, codec change or human-memory evidence.
 
 ![Figure R130. Measured macro and pair-weighted AUROC across all twelve parser and control arms.](figures/syntaxfable-parser-hosted-results.svg)
+
+### Parser family ablation and POS granularity (Figure R131)
+
+The [ablation result](syntaxfable-parser-ablation-results-2027-01-01.md) passed hosted reproduction of the previous parser feature and fold count digests. Original artifact 18375598774 was checksum verified; independent NumPy arithmetic reconciled all 272 fold/arm records and 26,992,080 pair comparisons. Combined structure plus fine POS sequences reaches .576291 macro and .551931 pair-weighted AUROC, versus combined parser .575935 and .550147. The improvement over combined structure .562875 is positive in 12 sources and negative in five. The small advantage over the full parser (nine sources improve, eight worsen) is descriptive, not evidence of statistical superiority. Dependency-only addition reaches .563555 macro. The [hosted ledger](syntaxfable-parser-ablation-hosted-summary-v1.json) pins all sixteen arms and provenance. A fixed follow-up compares coarse tags and canonical POS-morphology bundles, alone and with the structural model; attribute-ruler outputs and coarse/fine tag distinctions follow [124–127], not gold morphology. All prior arms must reproduce. New hosted tests and measurements pending. Unknown external pretraining overlap, repeated exploratory folds, no selection, deployment or human-memory inference.
+
+![Figure R131. Measured macro and pair-weighted AUROC for all sixteen parser ablation and control arms.](figures/syntaxfable-parser-ablation-results.svg)
 
 **Hosted execution reconciliation (30 December 2026).** Original Node workflow 52849502139 succeeded; downloaded artifact 18281753572 and independently verified its ZIP SHA-256 974fe0f66a50810b3166211f2f455f418061d0a9e04e170486e57e053a54cedc. All pooled AUROCs agree exactly except the standalone class-direction out-of-domain arm: 0.4900345260514752 hosted versus 0.4900432447513427 adapter, a single concordant-to-tied count change among 57,348 pairs, isolated to swb04 in the source summaries. Near-tie sensitivity is consistent with numerical rounding, but exact causation and pair identity are unproven. All 300 pooled/source/arm/scope exact AUC count records reconcile independently with the hosted row scores. The [reconciliation record](glimmerfable-external-acceptability-hosted-reconciliation-2026-12-30.md) preserves both historical outputs, adds an explicit narrow hosted expectation and reports near-tie sensitivity separately. Updated regression and hosted consistency checks remain pending. The near-chance transfer finding and Figure R117's rounded values are unchanged.
 
