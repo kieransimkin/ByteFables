@@ -14,7 +14,7 @@ let patterns;
 function knownPatterns(){
  if(!patterns){
   const found=new Map();
-  for(const mapping of MAPPINGS)for(const checkBytes of [1,2,4,8]){
+  for(const mapping of MAPPINGS)for(const checkBytes of [1,2,3,4,8]){
    const g=makeSeed({mapping,checkBytes});
    found.set(programKey(g.program),{family:'global-band',mapping,checkBytes});
   }
@@ -52,8 +52,8 @@ function resourcePattern(program,key){
  try{
   if(!Array.isArray(program?.functions))return null;
   const has=n=>program.functions.some(f=>f.name===n);
-  // The new resource-parametric proof path is deliberately limited to
-  // full 32-bit checksums, the existing audited arithmetic families.
+  // Mixed-distinct and exact-length constructions support explicit checksum
+  // widths; other resource-dependent arithmetic families retain 32 bits.
   if(has('orderThemed')&&has('mixCapacity')&&has('wordsFor')){
    const wordSchedule=literalSchedule(program,'wordsFor'),shortWords=literalNat(program.functions.find(f=>f.name==='shortWords').body),longWords=literalNat(program.functions.find(f=>f.name==='longWords').body);
    const literalText=name=>{const b=program.functions.find(f=>f.name===name)?.body;if(b?.op!=='text'||typeof b.value!=='string')throw Error('Nonliteral order table');return b.value;};
@@ -65,16 +65,16 @@ function resourcePattern(program,key){
   }
   if(has('mixCapacity')&&has('wordsFor')){
    const wordSchedule=literalSchedule(program,'wordsFor'),shortWords=literalNat(program.functions.find(f=>f.name==='shortWords').body),longWords=literalNat(program.functions.find(f=>f.name==='longWords').body);
-   for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix']){
-    if(programKey(makeMixedDistinctProgram({wordSchedule,shortWords,longWords,multiplier,placement}))===key)return {family:'mixed-distinct',checkBytes:4,shortWords,longWords};
+   for(const checkBytes of [4,1,2,3])for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix']){
+    if(programKey(makeMixedDistinctProgram({wordSchedule,shortWords,longWords,multiplier,placement,checkBytes}))===key)return {family:'mixed-distinct',checkBytes,shortWords,longWords};
    }
    for(const mode of NATIVE_BLOCK_MODES)if(programKey(makePayloadBlockProgram({wordSchedule,shortWords,longWords,mode}))===key)return {family:'mixed-distinct',checkBytes:4,shortWords,longWords,rankAllocation:mode};
    return null;
   }
   if(has('wordsFor')&&has('unmapRank')){
    const wordSchedule=literalSchedule(program,'wordsFor'),capacities=has('capacityFor')?literalSchedule(program,'capacityFor',{big:true}):null;
-   for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix'])for(const spread of capacities===null?[false,true]:[true]){
-    if(programKey(makeExactLengthProgram({wordSchedule,checkBytes:4,multiplier,placement,spread,capacities}))===key)return {family:'exact-length',checkBytes:4,...(capacities?{literalCapacity:true}:{})};
+   for(const checkBytes of [4,1,2,3])for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix'])for(const spread of capacities===null?[false,true]:[true]){
+    if(programKey(makeExactLengthProgram({wordSchedule,checkBytes,multiplier,placement,spread,capacities}))===key)return {family:'exact-length',checkBytes,...(capacities?{literalCapacity:true}:{})};
    }
   }
   if(has('blockWords')&&has('digitsFor')){
