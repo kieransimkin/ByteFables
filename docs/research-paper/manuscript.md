@@ -366,6 +366,10 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Entropy-determined variable-length fragments (1 January 2027).** The [branching-fragment study](glimmerfable-entropy-branching-2027-01-01.md) records four qualified whole-story exact-screened controls at 24/25 words and the near-phone opening-coverage refusal. The new research direction ranks varied fragment sequences as a single deterministic language, targets 21 total words for 256-bit entropy, and screens all attested synonyms and stress-normalized homophones. Compound-event widths are bounded within the target, with separate exact capacity, emitted-pattern, recovery and target-attainment evidence. No new qualification or human recall result is asserted.
 
+**Mixed event components (1 January 2027).** The [branching-fragment study](glimmerfable-entropy-branching-2027-01-01.md) now records eight qualified structure-aware controls, including recovered near-phone opening coverage, and four qualified event-quota controls. A new matched all-attested-screen variant permits both two- and three-word event components inside compound clauses, with exact remaining-budget counting and no separate template selector. Conditional width-pattern counts at 21 words rise from 328 to 1,793 (22 words: 459 to 2,780), assuming all proposed widths survive. These are theoretical counts, not newly qualified codecs.
+
+![Figure R230. Conditional fragment-width sequence counts for triple-only versus mixed event components.](figures/glimmerfable-mixed-event-patterns.svg)
+
 
 ## References
 
