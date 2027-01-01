@@ -23,11 +23,16 @@ export function tailPairs(words){
 // This is a mathematical requirement, not a claim of realizable grammars.
 export function minimumTailScale(capacities,words,targets){
  assert.ok(capacities.length===words.length&&words.length===targets.length&&words.length>0);
+ assert.ok(capacities.every(c=>typeof c==='bigint'&&c>=0n));
+ assert.ok(targets.every(t=>typeof t==='bigint'&&t>0n));
  const degrees=words.map(tailPairs);
  if(capacities.some((c,i)=>c===0n||degrees[i]===0&&c<targets[i]))return null;
  const feasible=p=>capacities.every((c,i)=>c*p**BigInt(degrees[i])>=targets[i]*1000n**BigInt(degrees[i]));
- let lo=999n,hi=1000n;
- while(!feasible(hi)){hi*=2n;assert.ok(hi<=1n<<128n);}
+ // For p>=1000 and n>=1, (p/1000)^n >= p/1000.
+ // The largest linear requirement is therefore a proven feasible upper
+ // bound regardless of target size. Zero-degree rows were checked above.
+ let lo=999n,hi=capacities.reduce((bound,c,i)=>degrees[i]===0?bound:max(bound,ceilDiv(1000n*targets[i],c)),1000n);
+ assert.ok(feasible(hi));
  while(hi-lo>1n){const mid=(lo+hi)/2n;if(feasible(mid))hi=mid;else lo=mid;}
  assert.ok(feasible(hi));assert.ok(hi===1000n||!feasible(hi-1n));
  return hi.toString();
