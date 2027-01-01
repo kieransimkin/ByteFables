@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ByteFables — story review</title>
+<style>
+:root{color-scheme:light dark; font:16px/1.55 system-ui,sans-serif}body{max-width:780px;margin:0 auto;padding:24px 18px 48px}h1{font-size:1.65rem;margin:0 0 10px}h2{font-size:1.15rem}p{margin:.65em 0}fieldset{margin:14px 0;border:1px solid #808080;border-radius:8px;padding:12px}legend{font-weight:650}label{display:block;cursor:pointer;padding:3px 0}input[type=radio]{margin-right:8px}button,input::file-selector-button{font:inherit;padding:8px 13px;margin:4px;border:1px solid #808080;border-radius:6px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #448acb;outline-offset:3px}#story{white-space:pre-wrap;overflow-wrap:anywhere;font:1.25rem/1.7 Georgia,serif;padding:18px;border:1px solid #808080;border-radius:10px}progress{width:100%;height:12px}#status{min-height:1.5em}nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}small{opacity:.85} [hidden]{display:none!important}
+</style></head><body>
+<h1>ByteFables story review</h1>
+<p>Read each whole story and rate its grammatical form, coherence, absurdity and clarity separately. This is not a memory test. Work offline; no answers are transmitted or saved automatically.</p>
+<label for="packet">Open your reviewer packet (JSON)</label><input id="packet" type="file" accept=".json,application/json">
+<label for="resume">Resume from a response exported from this same packet (optional)</label><input id="resume" type="file" accept=".json,application/json" disabled>
+<p id="status" role="status" aria-live="polite"></p>
+<main id="review" hidden>
+<p id="instructions"></p><p id="note"></p>
+<label for="progress">Items with all four judgments entered (including uncertain)</label>
+<progress id="progress" max="1" value="0"></progress>
+<nav><button id="prev" type="button">Previous</button><strong id="position"></strong><button id="next" type="button">Next</button></nav>
+<h2>Story</h2><div id="story" tabindex="-1"></div>
+<div id="ratings"></div>
+<nav><button id="export" type="button">Export response JSON</button><button id="next2" type="button">Next story</button></nav>
+<p><small>Export periodically to save progress. Blank ratings remain missing; uncertain is distinct from missing. Return the exported file privately to the study operator. Do not share it publicly. Closing this page discards any unexported changes.</small></p>
+</main>
+<script>
+"use strict";
+// BEGIN PURE LOGIC
+const DIMENSIONS = ["grammar","coherence","absurdity","clarity"];
+const TITLES = {grammar:"Grammatical form",coherence:"Story coherence",absurdity:"Absurdity",clarity:"Clarity"};
+function requireThat(ok,message){if(!ok)throw new Error(message);}
+function keys(x,expected){return x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).sort().join("|")===expected.slice().sort().join("|");}
+function ratingOK(v){return v===null||v==="uncertain"||(Number.isInteger(v)&&v>=1&&v<=5);}
+function stable(x){if(Array.isArray(x))return "["+x.map(stable).join(",")+"]";if(x!==null&&typeof x==="object")return "{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+stable(x[k])).join(",")+"}";return JSON.stringify(x);}
+function validatePacket(p,blank=false){
+ requireThat(keys(p,["schema","rubric","items"])&&p.schema==="BFL-codec-review-packet/1","Not a reviewer packet");
+ const r=p.rubric;
+ requireThat(keys(r,["schema","instructions","dimensions","scale","note"])&&r.schema==="BFL-codec-review-rubric/1","Unsupported rubric");
+ requireThat(typeof r.instructions==="string"&&typeof r.note==="string"&&keys(r.dimensions,DIMENSIONS),"Malformed rubric");
+ requireThat(keys(r.scale,["first","last","missing","uncertain"])&&r.scale.first===1&&r.scale.last===5&&r.scale.missing===null&&r.scale.uncertain==="uncertain","Unsupported scale");
+ for(const k of DIMENSIONS)requireThat(Array.isArray(r.dimensions[k])&&r.dimensions[k].length===5&&r.dimensions[k].every(t=>typeof t==="string"&&t.length>0),"Missing rating labels");
+ requireThat(Array.isArray(p.items)&&p.items.length>=1&&p.items.length<=80,"Unexpected item count");
+ const ids=new Set(),texts=new Set();
+ for(const row of p.items){
+  requireThat(keys(row,["itemId","text","ratings"])&&typeof row.itemId==="string"&&/^[a-f0-9]{64}$/.test(row.itemId)&&!ids.has(row.itemId),"Invalid or duplicate item ID");
+  requireThat(typeof row.text==="string"&&row.text.trim().length>0&&!texts.has(row.text),"Invalid or duplicate story");
+  requireThat(keys(row.ratings,DIMENSIONS)&&DIMENSIONS.every(k=>ratingOK(row.ratings[k])&&(!blank||row.ratings[k]===null)),"Invalid rating");
+  ids.add(row.itemId);texts.add(row.text);
+ }
+ return p;
+}
+function samePresentation(a,b){
+ return stable(a.rubric)===stable(b.rubric)&&a.items.length===b.items.length&&a.items.every((x,i)=>x.itemId===b.items[i].itemId&&x.text===b.items[i].text);
+}
+function restore(original,response){
+ validatePacket(original,true);validatePacket(response);
+ requireThat(samePresentation(original,response),"Response is not from this exact packet");
+ return JSON.parse(JSON.stringify(response));
+}
+function progress(p){
+ let complete=0,entered=0,uncertain=0;
+ for(const row of p.items){let count=0;for(const k of DIMENSIONS){if(row.ratings[k]!==null){entered++;count++;}if(row.ratings[k]==="uncertain")uncertain++;}if(count===4)complete++;}
+ return {complete,entered,uncertain,total:p.items.length};
+}
+// END PURE LOGIC
+const $=id=>document.getElementById(id);
+let original=null,working=null,index=0,dirty=false,generation=0;
+function status(s){$("status").textContent=s;}
+function mark(){dirty=true;updateProgress();}
+function updateProgress(){
+ const p=progress(working);
+ $("progress").max=p.total;$("progress").value=p.complete;
+ $("position").textContent="Story "+(index+1)+" of "+p.total;
+ $("prev").disabled=index===0;$("next").disabled=$("next2").disabled=index===p.total-1;
+ $("export").textContent="Export response ("+p.entered+"/"+(4*p.total)+" entered)";
+}
+function draw(focus=false){
+ const row=working.items[index];$("story").textContent=row.text;
+ $("instructions").textContent=working.rubric.instructions;$("note").textContent=working.rubric.note;
+ const box=$("ratings");box.replaceChildren();
+ for(const k of DIMENSIONS){
+  const field=document.createElement("fieldset"),legend=document.createElement("legend");legend.textContent=TITLES[k];field.append(legend);
+  const values=[null,1,2,3,4,5,"uncertain"];
+  for(const value of values){
+   const label=document.createElement("label"),input=document.createElement("input");input.type="radio";input.name=k;input.checked=row.ratings[k]===value;
+   input.addEventListener("change",()=>{row.ratings[k]=value;mark();});
+   label.append(input,document.createTextNode(value===null?"Not answered":value==="uncertain"?"Uncertain / not assessable":value+" — "+working.rubric.dimensions[k][value-1]));field.append(label);
+  }
+  box.append(field);
+ }
+ updateProgress();if(focus)$("story").focus();
+}
+async function read(file){requireThat(file&&file.size<=2*1024*1024,"Choose a JSON file up to 2 MB");return JSON.parse(await file.text());}
+$("packet").addEventListener("change",async e=>{
+ const token=++generation;
+ if(dirty&&!confirm("Discard unexported changes and open another packet?")){e.target.value="";return;}
+ try{const p=validatePacket(await read(e.target.files[0]),true);if(token!==generation)return;
+ original=JSON.parse(JSON.stringify(p));working=JSON.parse(JSON.stringify(p));index=0;dirty=false;
+ $("resume").disabled=false;$("resume").value="";$("review").hidden=false;draw();status("Packet loaded. Start reviewing.");
+ }catch(err){if(token===generation)status(err.message);}finally{e.target.value="";}
+});
+$("resume").addEventListener("change",async e=>{
+ const token=++generation;
+ if(dirty&&!confirm("Replace unexported changes with this response?")){e.target.value="";return;}
+ try{const p=await read(e.target.files[0]);if(token!==generation)return;working=restore(original,p);index=working.items.findIndex(r=>DIMENSIONS.some(k=>r.ratings[k]===null));if(index<0)index=0;dirty=false;draw();status("Saved response loaded.");}
+ catch(err){if(token===generation)status(err.message);}finally{e.target.value="";}
+});
+function move(delta){index=Math.max(0,Math.min(working.items.length-1,index+delta));draw(true);}
+$("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));$("next2").addEventListener("click",()=>move(1));
+$("export").addEventListener("click",()=>{
+ validatePacket(working);const blob=new Blob([JSON.stringify(working,null,2)+"\n"],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="bytefables-review-response.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);dirty=false;status("Response export requested. Verify that the file was saved before closing.");
+});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+</script></body></html>
