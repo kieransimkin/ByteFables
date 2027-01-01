@@ -16,6 +16,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   synthetic-fixtures:
     runs-on: ubuntu-latest
@@ -62,3 +63,33 @@ jobs:
           name: syntaxfable-review-browser-fixtures
           path: browser-fixture-evidence/
           if-no-files-found: warn
+  public-input-readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: syntaxfable-codec-panel
+          path: public-review-input
+          run-id: 53085797704
+          github-token: ${{ github.token }}
+      - name: Verify public inputs without generating packets or ratings
+        run: |
+          python experiments/mnemonic/syntaxfable-codec-review-pilot.py preflight public-review-input/syntaxfable-codec-panel.json public-review-input/syntaxfable-codec-panel-scores.json public-review-input/syntaxfable-codec-panel-audit.json > review-readiness.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path('review-readiness.json').read_bytes())
+          assert r['technicalInputsVerified'] is True
+          assert r['approvalGranted'] is r['packetGenerated'] is r['ratingsCollected'] is False
+          assert all(r['approvalTemplate'][k] is False for k in ('ownerApproved','consentProcessApproved','governanceApproved'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: syntaxfable-review-readiness
+          path: review-readiness.json
+          if-no-files-found: error
