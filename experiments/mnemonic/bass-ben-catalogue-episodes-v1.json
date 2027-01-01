@@ -1,0 +1,480 @@
+{
+  "schema": "BFL-bass-ben-catalogue-episodes/1",
+  "status": "source-linked-editorial-draft",
+  "reviewDate": "2027-01-01",
+  "provenance": "Source-inspired goal/obstacle/action/resolution episodes. All cast assignments and exact actions authored; not lyric quotations or assertions of canon.",
+  "scenes": [
+    {
+      "id": "kitchen-disco",
+      "opening": [
+        "kitchen",
+        "disco",
+        "needed",
+        "snacks"
+      ],
+      "closing": [
+        "the",
+        "snacks",
+        "arrived"
+      ],
+      "steps": [
+        [
+          "opened",
+          "sealed",
+          "cupboards"
+        ],
+        [
+          "unlocked",
+          "locked",
+          "drawers"
+        ],
+        [
+          "unpacked",
+          "packed",
+          "boxes"
+        ],
+        [
+          "opened",
+          "closed",
+          "tins"
+        ]
+      ],
+      "actions": [
+        [
+          "served",
+          "carrots"
+        ],
+        [
+          "shared",
+          "donuts"
+        ],
+        [
+          "offered",
+          "marshmallows"
+        ],
+        [
+          "distributed",
+          "cupcakes"
+        ]
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+        "title": "Can I have a snack? (DnB Pop)",
+        "basis": "snack request and food imagery; kitchen obstacle invented"
+      }
+    },
+    {
+      "id": "drusillas-zoo",
+      "opening": [
+        "drusillas",
+        "zoo",
+        "needed",
+        "fruit"
+      ],
+      "closing": [
+        "everyone",
+        "received",
+        "fruit"
+      ],
+      "steps": [
+        [
+          "opened",
+          "sealed",
+          "baskets"
+        ],
+        [
+          "cleared",
+          "blocked",
+          "paths"
+        ],
+        [
+          "unlocked",
+          "locked",
+          "gates"
+        ],
+        [
+          "replaced",
+          "broken",
+          "boxes"
+        ]
+      ],
+      "actions": [
+        [
+          "shared",
+          "mangoes"
+        ],
+        [
+          "offered",
+          "bananas"
+        ],
+        [
+          "distributed",
+          "pears"
+        ],
+        [
+          "served",
+          "fruit"
+        ]
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+        "title": "Carlos the bat (Bat House Boom)",
+        "basis": "fruit sharing; transport obstacles invented"
+      }
+    },
+    {
+      "id": "fish-tank",
+      "opening": [
+        "fish",
+        "tank",
+        "needed",
+        "music"
+      ],
+      "closing": [
+        "the",
+        "music",
+        "played"
+      ],
+      "steps": [
+        [
+          "repaired",
+          "broken",
+          "headphones"
+        ],
+        [
+          "replaced",
+          "snapped",
+          "cables"
+        ],
+        [
+          "fixed",
+          "damaged",
+          "speakers"
+        ],
+        [
+          "restarted",
+          "stalled",
+          "mixers"
+        ]
+      ],
+      "actions": [
+        [
+          "played",
+          "basslines"
+        ],
+        [
+          "performed",
+          "rhythms"
+        ],
+        [
+          "broadcast",
+          "music"
+        ],
+        [
+          "started",
+          "beats"
+        ]
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/",
+        "title": "Meet the crew",
+        "basis": "Flava brings bass to the fish tank; obstacles invented"
+      }
+    },
+    {
+      "id": "farmyard",
+      "opening": [
+        "farmyard",
+        "sheep",
+        "went",
+        "missing"
+      ],
+      "closing": [
+        "the",
+        "sheep",
+        "returned"
+      ],
+      "steps": [
+        [
+          "searched",
+          "grassy",
+          "meadows"
+        ],
+        [
+          "crossed",
+          "muddy",
+          "fields"
+        ],
+        [
+          "followed",
+          "winding",
+          "trails"
+        ],
+        [
+          "explored",
+          "distant",
+          "hills"
+        ]
+      ],
+      "actions": [
+        [
+          "retrieved",
+          "sheep"
+        ],
+        [
+          "rescued",
+          "sheep"
+        ],
+        [
+          "recovered",
+          "sheep"
+        ],
+        [
+          "found",
+          "sheep"
+        ]
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+        "title": "Little Bo Peep (Funky Garage Mix)",
+        "basis": "lost and found sheep; cast substitution and search paths invented"
+      }
+    },
+    {
+      "id": "snowy-dance-floor",
+      "opening": [
+        "snowy",
+        "dancefloor",
+        "needed",
+        "lights"
+      ],
+      "closing": [
+        "the",
+        "lights",
+        "shone"
+      ],
+      "steps": [
+        [
+          "repaired",
+          "broken",
+          "lanterns"
+        ],
+        [
+          "replaced",
+          "drained",
+          "batteries"
+        ],
+        [
+          "fixed",
+          "snapped",
+          "wires"
+        ],
+        [
+          "freed",
+          "jammed",
+          "switches"
+        ]
+      ],
+      "actions": [
+        [
+          "illuminated",
+          "rooftops"
+        ],
+        [
+          "lit",
+          "lanterns"
+        ],
+        [
+          "brightened",
+          "windows"
+        ],
+        [
+          "illuminated",
+          "trees"
+        ]
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+        "title": "Star Lights Glow (Mystery Liquid Kick)",
+        "basis": "winter illumination; repair plot invented"
+      }
+    },
+    {
+      "id": "pond",
+      "opening": [
+        "pond",
+        "ducks",
+        "went",
+        "missing"
+      ],
+      "closing": [
+        "the",
+        "ducks",
+        "returned"
+      ],
+      "steps": [
+        [
+          "searched",
+          "muddy",
+          "banks"
+        ],
+        [
+          "explored",
+          "quiet",
+          "reeds"
+        ],
+        [
+          "crossed",
+          "shallow",
+          "streams"
+        ],
+        [
+          "scanned",
+          "distant",
+          "shores"
+        ]
+      ],
+      "actions": [
+        [
+          "located",
+          "ducks"
+        ],
+        [
+          "found",
+          "ducks"
+        ],
+        [
+          "retrieved",
+          "ducks"
+        ],
+        [
+          "recovered",
+          "ducks"
+        ]
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+        "title": "Five little ducks",
+        "basis": "departures and return; search actions and cast substitution invented"
+      }
+    },
+    {
+      "id": "moon",
+      "opening": [
+        "moon",
+        "musicians",
+        "needed",
+        "instruments"
+      ],
+      "closing": [
+        "the",
+        "musicians",
+        "played"
+      ],
+      "steps": [
+        [
+          "opened",
+          "locked",
+          "cases"
+        ],
+        [
+          "unpacked",
+          "sealed",
+          "boxes"
+        ],
+        [
+          "searched",
+          "dusty",
+          "cupboards"
+        ],
+        [
+          "cleared",
+          "blocked",
+          "passages"
+        ]
+      ],
+      "actions": [
+        [
+          "fetched",
+          "fiddles"
+        ],
+        [
+          "retrieved",
+          "fiddles"
+        ],
+        [
+          "found",
+          "fiddles"
+        ],
+        [
+          "delivered",
+          "fiddles"
+        ]
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/hey-diddle-diddle/",
+        "title": "Hey Diddle Diddle (Big Beat Garage VIP)",
+        "basis": "moon and fiddle imagery; missing instruments plot invented"
+      }
+    },
+    {
+      "id": "london-bridge",
+      "opening": [
+        "london",
+        "bridge",
+        "needed",
+        "rebuilding"
+      ],
+      "closing": [
+        "the",
+        "bridge",
+        "reopened"
+      ],
+      "steps": [
+        [
+          "cleared",
+          "fallen",
+          "rubble"
+        ],
+        [
+          "removed",
+          "broken",
+          "beams"
+        ],
+        [
+          "replaced",
+          "damaged",
+          "supports"
+        ],
+        [
+          "tightened",
+          "loose",
+          "bolts"
+        ]
+      ],
+      "actions": [
+        [
+          "laid",
+          "bricks"
+        ],
+        [
+          "stacked",
+          "bricks"
+        ],
+        [
+          "installed",
+          "railings"
+        ],
+        [
+          "reinforced",
+          "arches"
+        ]
+      ],
+      "source": {
+        "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+        "title": "London Bridge is burning down",
+        "basis": "bridge rebuilding; recovery details invented"
+      }
+    }
+  ]
+}
