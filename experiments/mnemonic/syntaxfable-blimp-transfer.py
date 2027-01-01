@@ -21,11 +21,24 @@ TOL=1e-12
 
 
 def canonical_field(value):
-    # The README uses a hyphen; the pinned JSONL uses an underscore.
+    # The README uses a hyphen; pinned JSONL uses underscore and slash.
     b.need(isinstance(value,str),'Field type')
-    result='syntax-semantics' if value=='syntax_semantics' else value
+    result='syntax-semantics' if value in ('syntax_semantics','syntax/semantics') else value
     b.need(result in FIELDS,f'Unknown BLiMP field: {value!r}')
     return result
+
+
+def canonical_category(value):
+    # Table 2 of Warstadt et al. groups selectional restrictions with argument structure.
+    return 'argument_structure' if value=='s-selection' else value
+
+
+def verify_source_metadata(manifest,ledger):
+    b.need(ledger['schema']=='BFL-syntaxfable-blimp-source-metadata/1' and
+           ledger['blimpCommit']==BLIMP_COMMIT,'Source metadata ledger identity')
+    keys=('uid','sourceField','sourceCategory','pairs','rawIdentical')
+    actual=[{k:p[k] for k in keys} for p in manifest]
+    b.need(actual==ledger['paradigms'],'Source metadata differs from independently inspected ledger')
 
 
 def digest(raw):
@@ -70,15 +83,19 @@ def check_checkout(root):
 def preflight(paths):
     """Check the complete challenge schema before computing any challenge scores."""
     manifest=[]
+    errors=[]
     for path in paths:
         try:
             records,sha=load_paradigm(path)
         except (ValueError,KeyError,TypeError) as exc:
-            raise ValueError(f'{path.name}: {exc}') from exc
+            errors.append(f'{path.name}: {exc}')
+            continue
         manifest.append(dict(uid=path.stem,sourceField=records[0]['field'],
-            field=canonical_field(records[0]['field']),category=records[0]['linguistics_term'],
+            field=canonical_field(records[0]['field']),sourceCategory=records[0]['linguistics_term'],
+            category=canonical_category(records[0]['linguistics_term']),
             dataSha256=sha,pairs=len(records),
             rawIdentical=sum(r['sentence_good']==r['sentence_bad'] for r in records)))
+    b.need(not errors,'Challenge preflight errors: '+'; '.join(errors))
     b.need(len(manifest)==67 and sum(p['pairs'] for p in manifest)==67000,'Challenge coverage')
     b.need(len({p['category'] for p in manifest})==12 and {p['field'] for p in manifest}==FIELDS,
            'Challenge metadata coverage')
@@ -155,8 +172,9 @@ def aggregate(paradigms,subset):
     return result
 
 
-def evaluate(paths,models,nlp,train_texts):
+def evaluate(paths,models,nlp,train_texts,source_metadata):
     manifest=preflight(paths)
+    verify_source_metadata(manifest,source_metadata)
     paradigms=[]
     for path,meta in zip(paths,manifest,strict=True):
         records,sha=load_paradigm(path)
@@ -187,7 +205,7 @@ def evaluate(paths,models,nlp,train_texts):
                          for s in ('all','withoutTrainOverlap')}
                       for k in sorted({p[key] for p in paradigms})}
     return dict(paradigms=paradigms,preflightManifest=manifest,summary={s:aggregate(paradigms,s) for s in ('all','withoutTrainOverlap')},
-                byCategory=group('category'),byField=group('field'))
+                byCategory=group('category'),bySourceCategory=group('sourceCategory'),byField=group('field'))
 
 
 def main():
@@ -196,6 +214,7 @@ def main():
     p.add_argument('train_tsv',type=Path)
     p.add_argument('blimp_checkout',type=Path)
     p.add_argument('granularity_ledger',type=Path)
+    p.add_argument('--source-metadata',type=Path,required=True)
     p.add_argument('--model-wheel',type=Path,required=True)
     args=p.parse_args()
     b.need(digest(args.model_wheel.read_bytes())==g.original.MODEL_SHA256,'Wheel identity')
@@ -211,10 +230,11 @@ def main():
     # Freeze all model weights before opening the external challenge data.
     models,parser,coarse=fit_training(rows,nlp,ledger)
     paths=check_checkout(args.blimp_checkout)
-    result=evaluate(paths,models,nlp,{b.normalized(r[2]) for r in rows})
+    source_raw=args.source_metadata.read_bytes()
+    result=evaluate(paths,models,nlp,{b.normalized(r[2]) for r in rows},json.loads(source_raw))
     result.update(schema='BFL-syntaxfable-blimp-transfer/1',modelFamily='SyntaxFable',
         blimpCommit=BLIMP_COMMIT,corpusCommit=b.COMMIT,trainingBlob=b.SOURCES['in_domain_train'][0],
-        trainingRows=len(rows),parserFeatureSha256=parser,coarseFeatureSha256=coarse,
+        trainingRows=len(rows),sourceMetadataSha256=digest(source_raw),parserFeatureSha256=parser,coarseFeatureSha256=coarse,
         vocabularySizes={a:len(m) for a,m in models.items()},arms=list(ARMS),
         parser={'libraryVersion':spacy.__version__,'modelVersion':nlp.meta['version'],
                 'wheelSha256':g.original.MODEL_SHA256,'pipeline':nlp.pipe_names},
