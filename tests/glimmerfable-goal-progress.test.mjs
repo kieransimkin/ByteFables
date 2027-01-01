@@ -39,7 +39,7 @@ test('large state ceiling only and matched witnesses',()=>{
  // Trim unused grammars only to exercise state guard; large retains its own bounds.
  small.sentences=small.sentences.slice(0,16);
  assert.throws(()=>compileGenome({...base,schema:EXPANDED_SCHEMA,resources:small}),/Invalid story automaton/);
- const huge=structuredClone(resources);while(huge.stories[0].states.length<129)huge.stories[0].states.push({accept:true,edges:[]});
+ const huge=structuredClone(resources);while(huge.stories[0].states.length<161)huge.stories[0].states.push({accept:true,edges:[]});
  assert.throws(()=>compileGenome({...base,schema:LARGE_SCHEMA,resources:huge}),/Invalid story automaton/);
  for(const n of [32,33])for(let i=0;i<64;i++)assert.equal(fixture(n,i),oldFixture(n,i));
 });
