@@ -56,7 +56,7 @@ class PairMassTests(unittest.TestCase):
         original=["a-hub","bell","z-hub"]
         def run(limit):
             return improve_palette(rows,rows,False,original,{}, {},
-                select_distinct,near_keys,deletion_keys,pair_mass=q,max_mass_checks=limit)
+                select_distinct,near_keys,deletion_keys,pair_mass=q,max_mass_checks=limit,allow_substitutions=False)
         kept,removed,receipt=run(128)
         self.assertEqual(kept,["a-hub","bell","z-branch","z-leaf"])
         self.assertEqual(q(original),(2,2))
@@ -70,5 +70,77 @@ class PairMassTests(unittest.TestCase):
         self.assertEqual(capped,original)
         self.assertTrue(receipt["massCheckBudgetExhausted"])
         self.assertEqual(receipt["massChecks"],1)
+
+    def test_capacity_substitution_preserves_size_and_rejects_regressive_reverse(self):
+        def rec(senses,phone,z=4):
+            return {"senses":set(senses),"lemmas":set(),"phones":{tuple(phone.split())},"zipf":z}
+        rows={"old":rec(["a"],"OW L D",5),"new":rec(["a"],"N UW"),
+              "bell":rec(["b"],"B EH L"),"drum":rec(["c"],"D R AH M")}
+        groups=[{"first":["old","new"],"second":["bell"]},
+                {"first":["new"],"second":["drum"]}]
+        evidence={w:{"zipf":4,"syllables":1} for w in rows}
+        q=PairMass(groups,evidence)
+        initial=["bell","drum","old"]
+        def run(slots=None,strict=False,**kwargs):
+            return improve_palette(rows,rows,strict,initial,slots or {},{},
+                select_distinct,near_keys,deletion_keys,pair_mass=q,**kwargs)
+        kept,rejected,receipt=run()
+        self.assertEqual(kept,["bell","drum","new"])
+        self.assertEqual(len(kept),len(initial))
+        self.assertEqual(q(initial),(1,1))
+        self.assertEqual(q(kept),(2,2))
+        self.assertEqual(receipt["exchanges"],0)
+        self.assertEqual(receipt["substitutions"],1)
+        self.assertEqual(receipt["sweepSubstitutions"],[1,0])
+        self.assertEqual(receipt["substitutionRefusals"],1)
+        self.assertEqual(select_distinct(kept,rows)[1],{})
+        self.assertEqual(rejected["old"]["with"],"new")
+        self.assertEqual(run(allow_substitutions=False)[0],initial)
+        self.assertEqual(run({"protected-alias:old":{"old"}})[0],initial)
+        for budget in ({"max_checks":1},{"max_mass_checks":1}):
+            bounded,_,r=run(**budget)
+            self.assertEqual(bounded,kept)
+            self.assertEqual(r["checks"],1)
+            self.assertEqual(r["massChecks"],1)
+            self.assertEqual(r["substitutionChecks"],1)
+        # A second selected blocker must prevent the substitution.
+        rows["new"]["senses"].add("b")
+        self.assertEqual(run()[0],initial)
+        rows["new"]["senses"].remove("b")
+        rows["new"]["phones"]={("B","EH","P")}
+        self.assertEqual(run(strict=True)[0],initial)
+        self.assertEqual(run(strict=False)[0],kept)
+        # Equal mass does not justify an exchange.
+        q=PairMass(groups[:1],evidence)
+        self.assertEqual(run()[0],initial)
+        # Improvement at cap 6 cannot compensate for a loss at cap 5.
+        evidence["new"]["zipf"]=2.50
+        q=PairMass(groups,evidence)
+        self.assertEqual(q(kept),(2,0))
+        self.assertEqual(run()[0],initial)
+
+    def test_substitution_unlocks_later_cardinality_growth(self):
+        def rec(senses,phone):
+            return {"senses":set(senses),"lemmas":set(),"phones":{(phone,)},"zipf":4}
+        rows={"a-old":rec(["a","c"],"AH"),"a-new":rec(["a"],"N"),
+              "z-hub":rec(["d","e"],"Z"),"z-leaf":rec(["c","d"],"L"),
+              "z-branch":rec(["e"],"B"),"bell":rec(["f"],"EH"),
+              "drum":rec(["g"],"D")}
+        q=PairMass([{"first":sorted(set(rows)-{"bell","drum"}),"second":["bell"]},
+                    {"first":["a-new"],"second":["drum"]}],
+                   {w:{"zipf":4,"syllables":1} for w in rows})
+        initial=["a-old","bell","drum","z-hub"]
+        def run(**kwargs):
+            return improve_palette(rows,rows,False,initial,{}, {},
+                select_distinct,near_keys,deletion_keys,pair_mass=q,**kwargs)
+        control,_,_=run(allow_substitutions=False)
+        self.assertEqual(control,initial)
+        kept,_,r=run()
+        self.assertEqual(kept,["a-new","bell","drum","z-branch","z-leaf"])
+        self.assertEqual(r["sweepSubstitutions"],[1,0,0])
+        self.assertEqual(r["sweepExchanges"],[0,1,0])
+        self.assertEqual(q(initial),(2,2))
+        self.assertEqual(q(kept),(4,4))
+        self.assertEqual(select_distinct(kept,rows)[1],{})
 
 if __name__=="__main__":unittest.main()
