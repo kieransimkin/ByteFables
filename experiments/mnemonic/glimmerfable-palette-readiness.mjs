@@ -22,7 +22,7 @@ export function readiness(doc){
    reasons[r.reason]=(reasons[r.reason]??0)+1;
   }
   const bounds=[vocabularyBound(allowed.size,16,256,21),vocabularyBound(allowed.size,16,264,22)];
-  return {policy:a.mode,words:allowed.size,reasons,bounds,connectives:['then','before','while'].filter(w=>allowed.has(w)),openingSlots:a.openingSlotCoverage??null,portfolio:a.portfolio??null};
+  return {policy:a.mode,words:allowed.size,reasons,bounds,connectives:['then','before','while'].filter(w=>allowed.has(w)),openingSlots:a.openingSlotCoverage??null,portfolio:a.portfolio??null,aliasEvidence:a.aliasEvidence??null};
  });
 }
 function main(){
@@ -30,7 +30,7 @@ function main(){
  assert.ok(out&&paths.length===3);
  const palettes=paths.map(path=>{
   const bytes=readFileSync(path),doc=JSON.parse(bytes);
-  return {path,sha256:sha(bytes),strategy:doc.strategy,sceneMarkerPolicy:doc.sceneMarkerPolicy??null,arms:readiness(doc)};
+  return {path,sha256:sha(bytes),strategy:doc.strategy,sceneMarkerPolicy:doc.sceneMarkerPolicy??null,aliasPronunciationEvidence:doc.aliasPronunciationEvidence??null,arms:readiness(doc)};
  });
  const report={schema:'BFL-glimmerfable-palette-readiness/1',palettes,limitations:'Necessary alphabet bounds only. No grammar, checksum recovery, cast coverage or memorability qualification. A passing bound is not a sufficient capacity result.'};
  writeFileSync(out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
