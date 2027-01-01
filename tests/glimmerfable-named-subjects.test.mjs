@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {namedSubjectSyllables,subjectTokenCost,auditComponent} from '../experiments/mnemonic/glimmerfable-named-subjects.mjs';
+import {namedSubjectSyllables,subjectTokenCost,auditComponent,namedComponentMass} from '../experiments/mnemonic/glimmerfable-named-subjects.mjs';
 import {projectEvent,componentRadices} from '../experiments/mnemonic/glimmerfable-branching-fragments.mjs';
 import {compileCountedGrammar} from '../experiments/mnemonic/counted-grammar.mjs';
 const palette={aliasPolicy:'canonical-character-identity-priority-v1'};
@@ -32,4 +32,12 @@ test('event projection admits an evidenced subject, not unscreened objects or un
  assert.equal(row.capacity,1n);assert.deepEqual(row.unrankWords(0n),['flava','found','bell']);
  assert.equal(projectEvent(graph,anchor,scores,syllables,3,250,[3],3,named),null);
  assert.equal(projectEvent(graph,new Set(),scores,syllables,5,250,[3],5,named),null);
+});
+
+test('named component mass counts designated roots, including absent eligible names',()=>{
+ const graph={start:'r',nodes:{r:{accept:false,edges:[{words:['flava','wob'],to:'v'},{words:['pond'],to:'v'}]},v:{accept:false,edges:[{words:['danced'],to:'e'},{words:['found'],to:'o'}]},o:{accept:false,edges:[{words:['bell','flava'],to:'e'}]},e:{accept:true,edges:[]}}};
+ const eligible=new Map([['flava',2],['wob',1],['ginge',1]]);
+ assert.deepEqual(namedComponentMass(graph,eligible),{flava:[1n,2n],ginge:[0n,0n],wob:[1n,2n]});
+ assert.deepEqual(namedComponentMass(null,eligible),{flava:[0n,0n],ginge:[0n,0n],wob:[0n,0n]});
+ assert.equal(compileCountedGrammar('event',graph).rows.find(r=>r.words===3).capacity,6n);
 });
