@@ -7,6 +7,8 @@ import {compileGenome,SIZES} from './functional-genome.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
 import {canonicalJSON} from './functional-ir.mjs';
 import {makeExactLengthProgram} from './functional-founders.mjs';
+import {createErasureIndex,EXTENDED_ERASURE_LIMIT} from './stateful-parity-erasure.mjs';
+import {normalizeLexicalText} from './compact23-lexical-recovery.mjs';
 export const RANK_CACHE_LIMIT=16384;
 const TOKEN=/^[a-z]{1,64}$/;
 export function createCachedParityDecoder(genome,size){
@@ -80,4 +82,28 @@ export function createCachedParityDecoder(genome,size){
   return Object.freeze({rankWords,decodeWords,stats:()=>({hits,misses,entries:cache.size})});
  }
  return Object.freeze({wordCount,id:compiled.id,session});
+}
+
+export function createCachedExtendedErasureRecovery(genome,size,{maxCandidates=EXTENDED_ERASURE_LIMIT}={}){
+ assert.ok(Number.isInteger(maxCandidates)&&maxCandidates>=1&&maxCandidates<=EXTENDED_ERASURE_LIMIT);
+ const decoder=createCachedParityDecoder(genome,size),{wordCount}=decoder,index=createErasureIndex(genome.resources,wordCount);
+ function recover(text,{position=null,hint=null}={}){
+  const normalized=normalizeLexicalText(text),session=decoder.session();
+  const done=result=>({result,stats:session.stats()});
+  if(normalized===null||normalized.split(' ').length!==wordCount-1)return done({status:'invalid',examinedCandidates:0});
+  const candidates=new Set();
+  for(const ws of index.insertions(normalized.split(' '),position,hint)){
+   const key=ws.join(' ');if(candidates.has(key))continue;
+   if(candidates.size===maxCandidates)return done({status:'budget',examinedCandidates:0,candidateLowerBound:maxCandidates+1});
+   candidates.add(key);
+  }
+  const valid=new Set();let examined=0;
+  for(const key of candidates){
+   const result=session.decodeWords(key.split(' '));examined++;
+   if(result.tag==='some')valid.add(result.value);
+   if(valid.size>1)return done({status:'payload-ambiguous',examinedCandidates:examined,candidateCount:candidates.size});
+  }
+  return done(valid.size?{status:'repaired-payload',payload:[...valid][0],examinedCandidates:examined,candidateCount:candidates.size}:{status:'no-valid-payload',examinedCandidates:examined,candidateCount:candidates.size});
+ }
+ return Object.freeze({wordCount,recover});
 }
