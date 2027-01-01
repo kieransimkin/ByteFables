@@ -77,7 +77,7 @@ jobs:
       - name: Evaluate external challenge without tuning
         run: python experiments/mnemonic/syntaxfable-blimp-transfer.py in_domain_train.tsv blimp docs/research-paper/syntaxfable-pos-granularity-hosted-summary-v1.json --model-wheel en_core_web_sm-3.8.0-py3-none-any.whl > syntaxfable-blimp-transfer.json
       - name: Reconcile external pair scores
-        run: python experiments/mnemonic/verify-syntaxfable-blimp-transfer.py syntaxfable-blimp-transfer.json > syntaxfable-blimp-audit.json
+        run: python experiments/mnemonic/verify-syntaxfable-blimp-transfer.py syntaxfable-blimp-transfer.json blimp in_domain_train.tsv > syntaxfable-blimp-audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: syntaxfable-blimp-transfer
