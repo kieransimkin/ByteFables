@@ -98,5 +98,6 @@
       "withinSourcePairWeightedAuc": 0.5491593089528484
     }
   },
-  "limitations": "Hosted parser outputs independently checked for score arithmetic, not independent parser prediction reproduction. Reused exploratory source folds."
+  "limitations": "Hosted parser outputs independently checked for score arithmetic, not independent parser prediction reproduction. Reused exploratory source folds.",
+  "foldIntegerCountsSha256": "d8def7be1c1da53e0764e763b43ad0af00bd382877b0143468743efc36281688"
 }
