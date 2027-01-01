@@ -54,7 +54,8 @@ def verify_receipt(report,receipt,report_sha):
          len({p['uid'] for p in report['paradigms']})==67 and
          sum(p['pairs'] for p in report['paradigms'])==67000,'Paradigm coverage')
     need(sum(p['excludedTrainOverlap'] for p in report['paradigms'])==receipt['excludedTrainOverlap']
-         and sum(p['normalizedIdentical'] for p in report['paradigms'])==receipt['normalizedIdentical'],
+         and sum(p['normalizedIdentical'] for p in report['paradigms'])==receipt['normalizedIdentical']
+         and sum(p['rawIdentical'] for p in report['paradigms'])==receipt['rawIdentical'],
          'Overlap receipt')
 
 
