@@ -1,0 +1,359 @@
+{
+  "schema": "BFL-bass-ben-episode-routes/1",
+  "status": "authored-research-draft",
+  "provenance": "Editorial alternative routes to the same source-inspired goals as catalogue episodes v1. These are invented fictional actions, not newly verified song events. Original routes imported unchanged; no mixing step/action across route families.",
+  "scenes": [
+    {
+      "id": "kitchen-disco",
+      "routeId": "fresh-baking",
+      "steps": [
+        [
+          "mixed",
+          "sweet",
+          "batter"
+        ],
+        [
+          "kneaded",
+          "soft",
+          "dough"
+        ],
+        [
+          "prepared",
+          "fresh",
+          "ingredients"
+        ],
+        [
+          "heated",
+          "baking",
+          "trays"
+        ]
+      ],
+      "actions": [
+        [
+          "baked",
+          "cupcakes"
+        ],
+        [
+          "baked",
+          "donuts"
+        ],
+        [
+          "made",
+          "pastries"
+        ],
+        [
+          "prepared",
+          "biscuits"
+        ]
+      ]
+    },
+    {
+      "id": "drusillas-zoo",
+      "routeId": "orchard-harvest",
+      "steps": [
+        [
+          "climbed",
+          "sturdy",
+          "ladders"
+        ],
+        [
+          "shook",
+          "leafy",
+          "branches"
+        ],
+        [
+          "inspected",
+          "ripe",
+          "orchards"
+        ],
+        [
+          "filled",
+          "wicker",
+          "baskets"
+        ]
+      ],
+      "actions": [
+        [
+          "harvested",
+          "mangoes"
+        ],
+        [
+          "picked",
+          "bananas"
+        ],
+        [
+          "gathered",
+          "pears"
+        ],
+        [
+          "collected",
+          "fruit"
+        ]
+      ]
+    },
+    {
+      "id": "fish-tank",
+      "routeId": "live-percussion",
+      "steps": [
+        [
+          "assembled",
+          "tiny",
+          "drums"
+        ],
+        [
+          "positioned",
+          "waterproof",
+          "instruments"
+        ],
+        [
+          "tuned",
+          "miniature",
+          "percussion"
+        ],
+        [
+          "practised",
+          "bouncy",
+          "patterns"
+        ]
+      ],
+      "actions": [
+        [
+          "drummed",
+          "rhythms"
+        ],
+        [
+          "tapped",
+          "beats"
+        ],
+        [
+          "played",
+          "percussion"
+        ],
+        [
+          "performed",
+          "solos"
+        ]
+      ]
+    },
+    {
+      "id": "farmyard",
+      "routeId": "gentle-lure",
+      "steps": [
+        [
+          "prepared",
+          "fresh",
+          "hay"
+        ],
+        [
+          "filled",
+          "feeding",
+          "troughs"
+        ],
+        [
+          "scattered",
+          "tasty",
+          "feed"
+        ],
+        [
+          "rang",
+          "familiar",
+          "bells"
+        ]
+      ],
+      "actions": [
+        [
+          "lured",
+          "sheep"
+        ],
+        [
+          "guided",
+          "sheep"
+        ],
+        [
+          "gathered",
+          "sheep"
+        ],
+        [
+          "welcomed",
+          "sheep"
+        ]
+      ]
+    },
+    {
+      "id": "snowy-dance-floor",
+      "routeId": "candlelight",
+      "steps": [
+        [
+          "collected",
+          "glass",
+          "lanterns"
+        ],
+        [
+          "placed",
+          "colourful",
+          "candles"
+        ],
+        [
+          "arranged",
+          "sturdy",
+          "holders"
+        ],
+        [
+          "shielded",
+          "flickering",
+          "candles"
+        ]
+      ],
+      "actions": [
+        [
+          "lit",
+          "candles"
+        ],
+        [
+          "kindled",
+          "lanterns"
+        ],
+        [
+          "illuminated",
+          "windows"
+        ],
+        [
+          "brightened",
+          "pathways"
+        ]
+      ]
+    },
+    {
+      "id": "pond",
+      "routeId": "musical-call",
+      "steps": [
+        [
+          "sounded",
+          "gentle",
+          "whistles"
+        ],
+        [
+          "sang",
+          "familiar",
+          "melodies"
+        ],
+        [
+          "played",
+          "cheerful",
+          "tunes"
+        ],
+        [
+          "hummed",
+          "soothing",
+          "rhythms"
+        ]
+      ],
+      "actions": [
+        [
+          "summoned",
+          "ducks"
+        ],
+        [
+          "attracted",
+          "ducks"
+        ],
+        [
+          "guided",
+          "ducks"
+        ],
+        [
+          "welcomed",
+          "ducks"
+        ]
+      ]
+    },
+    {
+      "id": "moon",
+      "routeId": "instrument-making",
+      "steps": [
+        [
+          "carved",
+          "wooden",
+          "frames"
+        ],
+        [
+          "shaped",
+          "metallic",
+          "strings"
+        ],
+        [
+          "assembled",
+          "tiny",
+          "resonators"
+        ],
+        [
+          "tuned",
+          "handmade",
+          "instruments"
+        ]
+      ],
+      "actions": [
+        [
+          "crafted",
+          "fiddles"
+        ],
+        [
+          "made",
+          "violins"
+        ],
+        [
+          "built",
+          "instruments"
+        ],
+        [
+          "finished",
+          "fiddles"
+        ]
+      ]
+    },
+    {
+      "id": "london-bridge",
+      "routeId": "decorated-rebuild",
+      "steps": [
+        [
+          "prepared",
+          "colourful",
+          "bricks"
+        ],
+        [
+          "polished",
+          "sturdy",
+          "stones"
+        ],
+        [
+          "painted",
+          "new",
+          "railings"
+        ],
+        [
+          "decorated",
+          "supporting",
+          "arches"
+        ]
+      ],
+      "actions": [
+        [
+          "assembled",
+          "spans"
+        ],
+        [
+          "rebuilt",
+          "arches"
+        ],
+        [
+          "restored",
+          "crossings"
+        ],
+        [
+          "completed",
+          "repairs"
+        ]
+      ]
+    }
+  ]
+}
