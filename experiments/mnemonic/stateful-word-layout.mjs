@@ -5,7 +5,7 @@ import {compileGenome} from './functional-genome.mjs';
 import {verifyConstruction} from './functional-certificate.mjs';
 
 export const MAX_PARSES=1024;
-export const MAX_CLAUSE_WORDS=64;
+export const MAX_CLAUSE_WORDS=21;
 const MAX_ROW_EDGES=16*MAX_CLAUSE_WORDS;
 const validWidth=w=>Number.isSafeInteger(w)&&w>=1&&w<=MAX_CLAUSE_WORDS;
 const NONE=()=>({tag:'none'});
