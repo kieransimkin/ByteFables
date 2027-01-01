@@ -5,9 +5,9 @@ from distinct_palette_pair_mass import PairMass
 class ActorPairMass(PairMass):
     """Pair union plus adjective/actor/action join counts at both settings.
 
-    The two adjacent pairs must meet their original syllable cap; the
-    triple must meet cap+2. No anchors, root reservations or story states
-    are modelled here, so this is a proxy, not compiled capacity.
+    The triple must meet the actor compiler's total syllable cap (base cap+2).
+    No actor-specific verb mapping, anchors, root reservations or story
+    states are modelled here, so this is a Cartesian pre-grounding proxy.
     """
 
     def __init__(self, groups, evidence):
@@ -36,7 +36,7 @@ class ActorPairMass(PairMass):
     def _count_actor_bins(rows,cap):
         return sum(rows[0][a]*rows[1][b]*rows[2][c]
                    for a in (1,2,3) for b in (1,2,3) for c in (1,2,3)
-                   if a+b<=cap and b+c<=cap and a+b+c<=cap+2)
+                   if a+b+c<=cap+2)
 
     def candidate_potential(self,kept):
         """Append exact one-insertion actor-triple gains to the pair gains.
