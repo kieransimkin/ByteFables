@@ -388,6 +388,8 @@ All numeric results are linked to the public research implementation and CI arti
 
 **Inventory-backed opening coverage (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) counts exact opening-role reachability for each of the current ten inventoried characters and eight settings, with state-dependent continuation capacity, explicit unknown/unassigned roles, and separate emitted-fixture evidence. Source inventory hashes and incompleteness are recorded; this is not proof of full canon or checksum-image coverage. Three focused tests passed in a V8 harness; corpus qualification remains pending.
 
+**Owner-confirmed cast pronunciation (1 January 2027).** The [branching study](glimmerfable-entropy-branching-2027-01-01.md) records four qualified all-attested controls at 25/26 (exact) and 26/27 (near-phone) words, all at 16 checksum bits, but no compound continuations among sampled primary mnemonics. Verified palette evidence shows eight of ten names were excluded for missing evidence. Canonical character identity and owner-confirmed Kandi, Ginge, Wob and non-rhotic British Flava pronunciations, alongside the pinned CMU dictionary [168] and retained WordNet [8,152,160] evidence, now supply explicit name records and alias-first screening. The hard exclusions remain active; four focused Python harness tests passed, and all ten aliases coexist in an isolated pronunciation/identity test. Full corpus coverage and new qualification remain pending.
+
 
 ## References
 
