@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'experiments/mnemonic/syntaxfable-blimp-transfer.py'
+      - 'docs/research-paper/syntaxfable-blimp-source-metadata-v1.json'
       - 'experiments/mnemonic/syntaxfable-blimp-paired-results.py'
       - 'tests/test_syntaxfable_blimp_paired_results.py'
       - 'experiments/mnemonic/verify-syntaxfable-blimp-transfer.py'
@@ -78,9 +79,9 @@ jobs:
           git -C blimp checkout --detach FETCH_HEAD
           test "$(git -C blimp rev-parse HEAD)" = 3e56b06fcabca9b30822fc66435fca6b1aa40bb1
       - name: Evaluate external challenge without tuning
-        run: python experiments/mnemonic/syntaxfable-blimp-transfer.py in_domain_train.tsv blimp docs/research-paper/syntaxfable-pos-granularity-hosted-summary-v1.json --model-wheel en_core_web_sm-3.8.0-py3-none-any.whl > syntaxfable-blimp-transfer.json
+        run: python experiments/mnemonic/syntaxfable-blimp-transfer.py in_domain_train.tsv blimp docs/research-paper/syntaxfable-pos-granularity-hosted-summary-v1.json --model-wheel en_core_web_sm-3.8.0-py3-none-any.whl --source-metadata docs/research-paper/syntaxfable-blimp-source-metadata-v1.json > syntaxfable-blimp-transfer.json
       - name: Reconcile external pair scores
-        run: python experiments/mnemonic/verify-syntaxfable-blimp-transfer.py syntaxfable-blimp-transfer.json blimp in_domain_train.tsv > syntaxfable-blimp-audit.json
+        run: python experiments/mnemonic/verify-syntaxfable-blimp-transfer.py syntaxfable-blimp-transfer.json blimp in_domain_train.tsv --source-metadata docs/research-paper/syntaxfable-blimp-source-metadata-v1.json > syntaxfable-blimp-audit.json
       - name: Project audited paired results
         run: python experiments/mnemonic/syntaxfable-blimp-paired-results.py syntaxfable-blimp-transfer.json syntaxfable-blimp-audit.json > syntaxfable-blimp-paired-results.json
       - uses: actions/upload-artifact@v4
