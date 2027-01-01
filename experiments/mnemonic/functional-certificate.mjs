@@ -74,6 +74,10 @@ function resourcePattern(program,key){
   if(has('wordsFor')&&has('unmapRank')){
    const wordSchedule=literalSchedule(program,'wordsFor'),capacities=has('capacityFor')?literalSchedule(program,'capacityFor',{big:true}):null;
    for(const checkBytes of [4,1,2,3])for(const multiplier of [1,5,17,65537])for(const placement of ['suffix','prefix'])for(const spread of capacities===null?[false,true]:[true]){
+    // A lower-width literal capacity table can be too small for a
+    // different candidate width. Skip that candidate; do not abort the
+    // complete structural search. All accepted ASTs still match exactly.
+    if(capacities&&capacities.some((value,i)=>BigInt(value)<(1n<<BigInt(8*(SIZES[i]+checkBytes)))))continue;
     if(programKey(makeExactLengthProgram({wordSchedule,checkBytes,multiplier,placement,spread,capacities}))===key)return {family:'exact-length',checkBytes,...(capacities?{literalCapacity:true}:{})};
    }
   }
