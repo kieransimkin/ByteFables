@@ -1,0 +1,103 @@
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import unittest
+
+path=Path(__file__).resolve().parents[1]/'experiments/mnemonic/syntaxfable-codec-review-pilot.py'
+spec=importlib.util.spec_from_file_location('pilot',path)
+m=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+
+class ReviewPilotTests(unittest.TestCase):
+    def setUp(self):
+        self.rubric={'schema':'fixture','dimensions':list(m.DIMENSIONS)}
+        self.groups={}
+        for i in range(80):
+            text=f'Public synthetic story {i}.'
+            self.groups[m.sha(text.encode())]=dict(text=text,slots=[
+                dict(genomeId=f'g{i//8}',bytes=32+(i%8)//4,index=i%4)])
+        self.approval=dict(schema='BFL-codec-review-approval/1',panelSha256='a'*64,
+            rubricSha256=m.sha(m.canonical(self.rubric)),ownerApproved=True,
+            consentProcessApproved=True,governanceApproved=True,
+            screeningPolicy='include-all-or-stop',approvalReference='fabricated fixture only')
+        self.key=b'k'*32
+
+    def packet(self):
+        return m.make_packet(self.groups,self.key,'a'*64,self.rubric,self.approval)
+
+    def test_masking_and_separate_order(self):
+        p,manifest=self.packet()
+        self.assertEqual(len(p['items']),80)
+        self.assertEqual(manifest['slots'],80)
+        self.assertTrue(all(set(x)=={'itemId','text','ratings'} for x in p['items']))
+        self.assertTrue(all(all(v is None for v in x['ratings'].values()) for x in p['items']))
+        self.assertEqual((p,manifest),self.packet())
+        other,_=m.make_packet(self.groups,b'z'*32,'a'*64,self.rubric,self.approval)
+        self.assertTrue({x['itemId'] for x in p['items']}.isdisjoint(x['itemId'] for x in other['items']))
+        self.assertNotEqual([x['text'] for x in p['items']],[x['text'] for x in other['items']])
+
+    def test_approval_gate(self):
+        for key in ('ownerApproved','consentProcessApproved','governanceApproved'):
+            broken={**self.approval,key:False}
+            with self.assertRaises(ValueError):
+                m.make_packet(self.groups,self.key,'a'*64,self.rubric,broken)
+        with self.assertRaises(ValueError):
+            m.make_packet(self.groups,b'short','a'*64,self.rubric,self.approval)
+
+    def test_missing_uncertain_and_duplicate_slots(self):
+        # One text now occupies two original slots; it is rated only once.
+        first,last=list(self.groups)[0],list(self.groups)[-1]
+        self.groups[first]['slots']+=self.groups.pop(last)['slots']
+        p,manifest=self.packet()
+        self.assertEqual(len(p['items']),79)
+        response=copy.deepcopy(p)
+        response['items'][0]['ratings'].update(grammar=5,coherence='uncertain',absurdity=4)
+        joined=m.read_packet(response,p,manifest)
+        self.assertEqual(sum(len(x['slots']) for x in joined),80)
+        self.assertEqual(joined[0]['ratings'],dict(grammar=5,coherence='uncertain',absurdity=4,clarity=None))
+
+    def test_tampering_and_invalid_values(self):
+        p,manifest=self.packet()
+        for key,value in [('text','edited'),('itemId','forged')]:
+            response=copy.deepcopy(p)
+            response['items'][0][key]=value
+            with self.assertRaises(ValueError):
+                m.read_packet(response,p,manifest)
+        for value in (0,6,True,3.5,'3'):
+            response=copy.deepcopy(p)
+            response['items'][0]['ratings']['grammar']=value
+            with self.assertRaises(ValueError):
+                m.read_packet(response,p,manifest)
+        response=copy.deepcopy(p)
+        response['items'].pop()
+        with self.assertRaises(ValueError):
+            m.read_packet(response,p,manifest)
+
+    def test_frozen_selection_and_duplicate_rejection(self):
+        source=dict(reportSha256='r',lockSha256='l',fixtureDigest='f')
+        ids=[f'g{i}' for i in range(10)]
+        catalogue={'families':[{'versions':[{'genomeId':i} for i in ids[:2]]}]}
+        ledger={'source':source,'candidates':[{'id':i} for i in ids[2:]]}
+        models=[dict(id=g,family='NubFable' if j<2 else 'GlimmerFable',
+                     role='fixture') for j,g in enumerate(ids)]
+        rows=[]
+        for v in models:
+            for w in (32,33):
+                for i in range(32):
+                    text=f"{v['id']} {w} {i}"
+                    rows.append(dict(genomeId=v['id'],family=v['family'],role=v['role'],
+                        bytes=w,index=i,fixture=f'{w}:{i}',text=text,
+                        textSha256=m.sha(text.encode()),words=3))
+        panel=dict(schema='BFL-syntaxfable-codec-panel/1',source=source,models=models,rows=rows)
+        groups=m.select(panel,ledger,catalogue)
+        self.assertEqual(len(groups),80)
+        self.assertTrue(all(s['index']<4 for v in groups.values() for s in v['slots']))
+        panel['rows'][-1]=panel['rows'][0]
+        with self.assertRaises(ValueError):
+            m.select(panel,ledger,catalogue)
+
+
+if __name__=='__main__':
+    unittest.main()

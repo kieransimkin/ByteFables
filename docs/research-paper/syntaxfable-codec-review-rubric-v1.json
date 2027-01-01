@@ -1,0 +1,41 @@
+{
+  "schema": "BFL-codec-review-rubric/1",
+  "instructions": "Read the entire story. Rate each dimension separately. Impossible events are not automatically grammatical defects, incoherent, or unclear. No memory test. Use null for missing, uncertain if not assessable. Do not look up source or model identities.",
+  "dimensions": {
+    "grammar": [
+      "Pervasive structural defects",
+      "Several structural defects",
+      "Intelligible with a structural problem",
+      "Minor awkwardness but largely well-formed",
+      "No apparent grammatical defect"
+    ],
+    "coherence": [
+      "No discernible connected narrative",
+      "Weak links",
+      "Partially connected",
+      "Mostly connected",
+      "Clearly connected narrative"
+    ],
+    "absurdity": [
+      "Ordinary and plausible",
+      "Slightly unusual",
+      "Conspicuously unusual",
+      "Strongly surreal",
+      "Fantastically bizarre"
+    ],
+    "clarity": [
+      "Cannot determine what happens",
+      "Difficult",
+      "Partly clear",
+      "Mostly clear",
+      "Readily understood"
+    ]
+  },
+  "scale": {
+    "first": 1,
+    "last": 5,
+    "missing": null,
+    "uncertain": "uncertain"
+  },
+  "note": "High absurdity is not low quality. No overall composite."
+}
