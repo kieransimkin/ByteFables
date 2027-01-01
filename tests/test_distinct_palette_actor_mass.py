@@ -103,17 +103,19 @@ class ActorMassTests(unittest.TestCase):
         rows={"old":rec({"s1","s2"},"OW"),"low-a":rec({"s1"},"LA"),
               "low-b":rec({"s2"},"LB"),"rich-a":rec({"s1"},"RA"),
               "rich-b":rec({"s2"},"RB"),"adjective":rec({"adj"},"ADJ"),
-              "action":rec({"act"},"ACT"),"bell":rec({"bell"},"BEL")}
+              "action":rec({"act"},"ACT"),"bell-1":rec({"bell-1"},"BEL1"),
+              "bell-2":rec({"bell-2"},"BEL2"),"bell-3":rec({"bell-3"},"BEL3"),
+              "bell-4":rec({"bell-4"},"BEL4")}
         groups=[{"id":"broad-adjectival-plural","first":["adjective"],
                  "second":["old","rich-a","rich-b"]},
                 {"id":"animate-past-event","first":["old","rich-a","rich-b"],
                  "second":["action"]}]
-        groups.extend({"id":"low-pair-"+str(i),"first":["low-a","low-b"],"second":["bell"]}
-                      for i in range(4))
+        groups.extend({"id":"low-pair-"+str(i),"first":["low-a","low-b"],
+                       "second":["bell-"+str(i+1)]} for i in range(4))
         evidence={w:{"zipf":4,"syllables":1} for w in rows}
         pair=PairMass(groups,evidence)
         actor=ActorPairMass(groups,evidence)
-        initial=["adjective","old","action","bell"]
+        initial=["adjective","old","action","bell-1","bell-2","bell-3","bell-4"]
         priority={"low-a":100,"low-b":90}
         def run(counter):
             return improve_palette(rows,rows,False,initial,{},priority,
@@ -122,8 +124,8 @@ class ActorMassTests(unittest.TestCase):
                 pair_mass=counter)
         pair_kept,_,pair_receipt=run(pair)
         actor_kept,_,actor_receipt=run(actor)
-        self.assertEqual(set(pair_kept),{"adjective","action","bell","low-a","low-b"})
-        self.assertEqual(set(actor_kept),{"adjective","action","bell","rich-a","rich-b"})
+        self.assertEqual(set(pair_kept),{"adjective","action","bell-1","bell-2","bell-3","bell-4","low-a","low-b"})
+        self.assertEqual(set(actor_kept),{"adjective","action","bell-1","bell-2","bell-3","bell-4","rich-a","rich-b"})
         self.assertEqual(actor(pair_kept)[2:],(0,0))
         self.assertEqual(actor(actor_kept)[2:],(2,2))
         self.assertEqual(pair_receipt["candidateRanking"],"single-insertion-pair-product-v1")
