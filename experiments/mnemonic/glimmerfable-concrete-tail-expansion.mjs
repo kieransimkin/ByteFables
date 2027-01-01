@@ -21,6 +21,7 @@ import {requiredAnchors} from './glimmerfable-adaptive-grounding.mjs';
 import {frequencyScores,tailQuality,EVIDENCE_SHA} from './glimmerfable-frequency-floor.mjs';
 import {syllableScores,syllableQuality,resourceSize} from './glimmerfable-syllable-budget.mjs';
 import {combinedFrontier,combinedProject} from './glimmerfable-combined-tail-projection.mjs';
+import {shareTailFragments} from './glimmerfable-shared-tail-fragments.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
 import {createStatefulWordLayout} from './stateful-word-layout.mjs';
 import {DOMAIN as FIXTURE_DOMAIN} from './glimmerfable-local-scene-density.mjs';
@@ -45,6 +46,19 @@ export function resourceFor(parent,graphs,mode){
  const keep=states.map((s,i)=>({s,i})).filter(({s,i})=>graphs['defer-anchor']||s.accept||i===0);
  const map=new Map(keep.map(({i},j)=>[i,j]));
  return {sentences:[...parent.sentences.filter(s=>!IDS.includes(s.id)),...Object.entries(graphs).map(([id,graph])=>({id,graph}))],stories:[{id:'story',states:keep.map(({s})=>({...s,edges:s.edges.filter(e=>graphs['defer-anchor']||e.grammar!=='defer-anchor').map(e=>({...e,to:map.get(e.to)}))}))}]};
+}
+// Keep the complete structured selection receipt even when the human-readable
+// diagnostic is truncated in the archived report. Never treat a refusal as qualified.
+export class ResourceSelectionError extends Error {
+ constructor(attempts){
+  super('No representable expanded syllable candidate: '+JSON.stringify(attempts));
+  this.name='ResourceSelectionError';
+  this.attempts=attempts;
+ }
+}
+export function rejectionDetails(error){
+ return {reason:String(error.stack??error).slice(0,1500),
+  ...(error instanceof ResourceSelectionError?{attempts:error.attempts}:{})};
 }
 export function qualifyArm(parent,arm,full,expanded,anchors,scores,syllables,bits){
  const original=gates(full,anchors),next=gates(expanded,anchors),opening=arm.openingRadices.map(BigInt),mode=arm.mode;
@@ -72,11 +86,25 @@ export function qualifyArm(parent,arm,full,expanded,anchors,scores,syllables,bit
   if(projection.some(p=>p.reason)){
    attempts.push({cap:row.cap,status:'resource-infeasible',projection});continue;
   }
-  const resource=resourceFor(parent,graphs,mode),size=resourceSize(resource),[A,F,H,M]=row.selected.mass.map(BigInt);
-  const exact=optimalCounts(opening,A,F,H,M,mode);
+  let resource=resourceFor(parent,graphs,mode),size=resourceSize(resource);
+  const [A,F,H,M]=row.selected.mass.map(BigInt),exact=optimalCounts(opening,A,F,H,M,mode);
   assert.deepEqual(counts(resource,512),exact);
-  if(size.tokenOccurrences>LARGE_RESOURCE_LIMITS.tokenOccurrences||size.jsonChars>LARGE_RESOURCE_LIMITS.jsonChars){
-   attempts.push({cap:row.cap,status:'resource-infeasible',size,projection});continue;
+  const oversized=s=>s.tokenOccurrences>LARGE_RESOURCE_LIMITS.tokenOccurrences||s.jsonChars>LARGE_RESOURCE_LIMITS.jsonChars;
+  let sharing=null;
+  // Preserve already representable candidate identities. Factor only the
+  // otherwise rejected projection, without changing the selected language.
+  if(oversized(size)){
+   const shared=shareTailFragments(resource),{resource:factored,...receipt}=shared;
+   sharing=receipt;
+   if(factored){
+    const factoredSize=resourceSize(factored);
+    assert.deepEqual(counts(factored,512),exact);
+    sharing={...receipt,originalSize:size,factoredSize};
+    if(!oversized(factoredSize)){resource=factored;size=factoredSize;}
+   }
+  }
+  if(oversized(size)){
+   attempts.push({cap:row.cap,status:'resource-infeasible',size,projection,sharing});continue;
   }
   let genome;
   try{
@@ -84,12 +112,12 @@ export function qualifyArm(parent,arm,full,expanded,anchors,scores,syllables,bit
    compileGenome(genome);
   }catch(error){
    if(!/Expanded grammar token occurrence budget exceeded|Large genome exceeds 32 MB/.test(String(error.message)))throw error;
-   attempts.push({cap:row.cap,status:'resource-infeasible',size,projection,reason:String(error.message)});continue;
+   attempts.push({cap:row.cap,status:'resource-infeasible',size,projection,sharing,reason:String(error.message)});continue;
   }
-  attempts.push({cap:row.cap,status:'selected',size,projection});
+  attempts.push({cap:row.cap,status:'selected',size,projection,sharing});
   chosen={row,resource,genome,attempts};break;
  }
- if(!chosen)throw Error('No representable expanded syllable candidate: '+JSON.stringify(attempts));
+ if(!chosen)throw new ResourceSelectionError(attempts);
  const genome=chosen.genome,c=compileGenome(genome),cert=verifyConstruction(genome),proof=proveSegmentation(wordMachine(chosen.resource));
  assert.equal(cert.status,'construction-verified');assert.equal(proof.status,'unambiguous');
  const finalSchedule=cert.sizes.map(s=>s.maxWords);
@@ -144,7 +172,7 @@ function main(){
    const {genome,...r}=qualifyArm(parent.resources,arm,full,expanded,anchors,scores,syllables,bits);
    writeFileSync(join(out,r.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
    results.push({policy:arm.policy,mode:arm.mode,parentId:arm.id,status:'qualified',...r});
-  }catch(e){results.push({policy:arm.policy,mode:arm.mode,parentId:arm.id,status:'rejected',reason:String(e.stack??e).slice(0,1500)});}
+  }catch(e){results.push({policy:arm.policy,mode:arm.mode,parentId:arm.id,status:'rejected',...rejectionDetails(e)});}
  }
  assert.equal(results.length,2);
  const outReport={schema:DOMAIN,bits,parentRun:53150102812,parentReportSha256:sha(parentRaw),extensionSha256:sha(extRaw),fullPairs:String(massOf(full)),expandedPairs:String(massOf(expanded)),results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Class-level imaginative labels, not attested collocations. Same frozen broad grounding token set and opening resources; recomputed gates. No claim of attaining target until qualification; no canon or human recall claim.'};

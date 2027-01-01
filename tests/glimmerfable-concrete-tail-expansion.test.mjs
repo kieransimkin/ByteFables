@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {gates,resourceFor} from '../experiments/mnemonic/glimmerfable-concrete-tail-expansion.mjs';
+import {gates,resourceFor,ResourceSelectionError,rejectionDetails} from '../experiments/mnemonic/glimmerfable-concrete-tail-expansion.mjs';
 import {overlayPairs} from '../experiments/mnemonic/pair-overlay.mjs';
 import {counts} from '../experiments/mnemonic/glimmerfable-bass-ben-stories.mjs';
 import {optimalCounts} from '../experiments/mnemonic/glimmerfable-optimal-grounding-gates.mjs';
@@ -26,4 +26,17 @@ test('reconstructed state machine agrees with exact counts in both grounding mod
    assert.deepEqual(resource.sentences[0],parent.sentences[0]);
   }
  }
+});
+
+test('rejected resource selection preserves full machine-readable receipts beyond stack truncation',()=>{
+ const attempts=[...Array.from({length:5},(_,i)=>({cap:i+1,status:'capacity-infeasible'})),
+  {cap:6,status:'resource-infeasible',projection:Array.from({length:4},(_,i)=>({id:'logical-'+i,capacity:'123456789',rootEdges:256,reason:null,padding:'x'.repeat(400)})),
+   size:{tokenOccurrences:2077482,jsonChars:20000000},sharing:{reason:null,beforeTokens:2077482,afterTokens:2000001,factoredSize:{tokenOccurrences:2000001,jsonChars:19000000}}}];
+ const details=rejectionDetails(new ResourceSelectionError(attempts));
+ assert.equal(details.reason.length,1500);
+ assert.deepEqual(JSON.parse(JSON.stringify(details)).attempts,attempts);
+ assert.equal(details.attempts.at(-1).sharing.factoredSize.tokenOccurrences,2000001);
+ const unrelated=rejectionDetails(new Error('unexpected invariant violation'));
+ assert.match(unrelated.reason,/unexpected invariant violation/);
+ assert.equal(Object.hasOwn(unrelated,'attempts'),false);
 });

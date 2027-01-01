@@ -2,6 +2,9 @@ name: GlimmerFable concrete tail expansion
 on:
   pull_request:
     paths:
+      - 'experiments/mnemonic/glimmerfable-shared-tail-fragments.mjs'
+      - 'experiments/mnemonic/glimmerfable-concrete-tail-expansion.mjs'
+      - 'tests/glimmerfable-shared-tail-fragments.test.mjs'
       - 'experiments/mnemonic/glimmerfable-concrete-tail-expansion.mjs'
       - 'experiments/mnemonic/glimmerfable-combined-tail-projection.mjs'
       - 'tests/glimmerfable-combined-tail-projection.test.mjs'
@@ -10,6 +13,9 @@ on:
       - '.github/workflows/mnemonic-glimmerfable-concrete-tail-expansion.yml'
   push:
     paths:
+      - 'experiments/mnemonic/glimmerfable-shared-tail-fragments.mjs'
+      - 'experiments/mnemonic/glimmerfable-concrete-tail-expansion.mjs'
+      - 'tests/glimmerfable-shared-tail-fragments.test.mjs'
       - 'experiments/mnemonic/glimmerfable-concrete-tail-expansion.mjs'
       - 'experiments/mnemonic/glimmerfable-combined-tail-projection.mjs'
       - 'tests/glimmerfable-combined-tail-projection.test.mjs'
@@ -36,7 +42,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: node --test tests/glimmerfable-concrete-tail-expansion.test.mjs tests/glimmerfable-combined-tail-projection.test.mjs tests/glimmerfable-syllable-budget.test.mjs
+      - run: node --test tests/glimmerfable-shared-tail-fragments.test.mjs tests/glimmerfable-concrete-tail-expansion.test.mjs tests/glimmerfable-combined-tail-projection.test.mjs tests/glimmerfable-syllable-budget.test.mjs
       - uses: actions/download-artifact@v4
         with:
           name: mnemonic-descriptive-pair-research
