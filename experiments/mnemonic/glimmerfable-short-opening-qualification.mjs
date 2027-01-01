@@ -15,6 +15,9 @@ import {syllableScores} from './glimmerfable-syllable-budget.mjs';
 import {BASE_ID,minimumSchedule} from './checksum-width-ablation.mjs';
 import {projectedMass} from './glimmerfable-broad-tail-census.mjs';
 import {captionRowsFor,planOpenings,requirements} from './glimmerfable-short-opening-census.mjs';
+import {compactCaptions} from './glimmerfable-compact-short-captions.mjs';
+import {resourceSize} from './glimmerfable-syllable-budget.mjs';
+import {LARGE_RESOURCE_LIMITS} from './functional-genome.mjs';
 import {extendShortOpenings} from './glimmerfable-short-opening-materialization.mjs';
 import {optimalCounts} from './glimmerfable-optimal-grounding-gates.mjs';
 import {wordMachine,proveSegmentation} from './stateful-segmentation-proof.mjs';
@@ -53,7 +56,7 @@ function qualify(resource,total,mode,anchors,scores,syllables,cap,floor,plan,cap
  }
  return {genome,id:c.id,certificate:cert,proof,schedule,witnesses,forms,canonical,wordsOnly};
 }
-const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,censusPath,shortPath,parentDir,out]=process.argv.slice(2);assert.ok(out);
+const [frozenPath,lexPath,anchorPath,evidencePath,manifestPath,censusPath,shortPath,parentDir,out,variant='whole-root']=process.argv.slice(2);assert.ok(out&&['whole-root','compact-rectangle'].includes(variant));
 const raw=readFileSync(frozenPath),frozen=JSON.parse(raw),graph=frozen.resources.sentences[0].graph;assert.equal(compileGenome(frozen).id,BASE_ID);
 const lex=JSON.parse(readFileSync(lexPath)),pack=JSON.parse(readFileSync(anchorPath));validateLexicon(lex,graph);validateActionAnchors(pack,graph);assert.equal(pack.baseSha256,sha(raw));
 const evRaw=readFileSync(evidencePath),ev=JSON.parse(evRaw);assert.equal(sha(evRaw),EVIDENCE_SHA);
@@ -69,17 +72,24 @@ for(const [mode,ids] of Object.entries(IDS))for(const [key,parentId] of Object.e
  const [cap,floor]=key.split(':').map(Number);
  const old=p.results.find(r=>r.mode===mode&&r.cap===cap&&r.floor===floor);assert.equal(old.id,parentId);assert.equal(old.status,'qualified');
  const parent=JSON.parse(readFileSync(join(parentDir,parentId+'.genome.json')));assert.equal(compileGenome(parent).id,parentId);
- const plan=short.results.find(r=>r.mode===mode&&r.cap===cap&&r.floor===floor&&r.bits===16);assert.ok(plan);
+ let plan=short.results.find(r=>r.mode===mode&&r.cap===cap&&r.floor===floor&&r.bits===16);assert.ok(plan);
  const proj=census.rows.at(-1).projections.find(r=>r.cap===cap&&r.floor===floor),row=proj.modes.find(r=>r.mode===mode);
  assert.deepEqual(old.mass,proj.mass);
  const u=projectedMass(full,m.groups,anchors,scores,syllables,cap,floor,{retainLanguages:true});
  assert.equal(String(u.F),proj.mass[1]);assert.equal(String(u.A),proj.mass[0]);
- const captionRows=captionRowsFor(u.languages,modifiers,nouns);
+ let captionRows=captionRowsFor(u.languages,modifiers,nouns);
  const cuePool=new Set([...nouns].filter(w=>anchors.has(w)&&scores.has(w)&&scores.get(w)>=floor&&syllables.has(w)&&syllables.get(w)<=3));
  const openingIds=new Set(parent.resources.stories[0].states[0].edges.map(e=>e.grammar)),used=new Set(parent.resources.sentences.filter(s=>openingIds.has(s.id)).flatMap(s=>s.graph.nodes[s.graph.start].edges.flatMap(e=>e.words)));
  const req=requirements(BigInt(row.capacity21),BigInt(row.capacity22),10272n,16),replanned=planOpenings({used,cuePool,captionRows,requirements:req,scores});
  for(const k of Object.keys(replanned))assert.deepEqual(plan[k],replanned[k]);
  if(!plan.feasible){results.push({mode,cap,floor,parentId,status:'capacity-infeasible',requiredCues:plan.requiredCues,requiredCaptions:plan.requiredCaptions,maxCues:plan.maxCues,maxCaptions:plan.maxCaptions});continue;}
+ if(variant==='compact-rectangle'){
+  const budget=Math.max(0,LARGE_RESOURCE_LIMITS.tokenOccurrences-resourceSize(parent.resources).tokenOccurrences-plan.cues.length);
+  const compact=compactCaptions({captionRows,used,cues:plan.cues,required:req.captions,scores,budget});
+  if(!compact.feasible){results.push({mode,cap,floor,parentId,status:'representation-refused',captionBudget:budget,...compact});continue;}
+  captionRows=compact.rows;
+  plan={...plan,captions:compact.captions,captionCapacity:String(compact.capacity),capacity22:String(BigInt(row.capacity22)+compact.capacity*req.tail),rectangleTokens:compact.tokens};
+ }
  const {resource,...receipt}=extendShortOpenings(parent.resources,plan,captionRows,cuePool);
  if(!resource){results.push({mode,cap,floor,parentId,status:'representation-refused',...receipt});continue;}
  const total=counts(resource,512),before=counts(parent.resources,512),continuation=optimalCounts([1n,0n],...old.mass.map(BigInt),mode,513);
@@ -92,10 +102,10 @@ for(const [mode,ids] of Object.entries(IDS))for(const [key,parentId] of Object.e
   const {genome,...q}=qualify(resource,total,mode,anchors,scores,syllables,cap,floor,plan,captionRows);
   assert.ok(q.schedule[0]<=21&&q.schedule[1]<=22);
   writeFileSync(join(out,q.id+'.genome.json'),JSON.stringify(genome)+'\n',{flag:'wx'});
-  results.push({mode,cap,floor,parentId,status:'qualified',cueCapacity:plan.cueCapacity,captionCapacity:plan.captionCapacity,...receipt,...q});
+  results.push({mode,cap,floor,parentId,status:'qualified',rectangleTokens:plan.rectangleTokens??null,cueCapacity:plan.cueCapacity,captionCapacity:plan.captionCapacity,...receipt,...q});
  }catch(e){results.push({mode,cap,floor,parentId,status:'rejected',...receipt,error:String(e.stack??e).slice(0,2500)});}
 }
-const report={schema:DOMAIN,manifestSha256:sha(mRaw),censusSha256:sha(cRaw),shortReportSha256:sha(sRaw),parentReportSha256:sha(pRaw),results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false};
+const report={schema:DOMAIN,variant,manifestSha256:sha(mRaw),censusSha256:sha(cRaw),shortReportSha256:sha(sRaw),parentReportSha256:sha(pRaw),results,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({...report,results:results.map(({certificate,witnesses,...r})=>r)},null,2));
 assert.ok(results.every(r=>r.status!=='rejected'),'Inspect rejected short-opening arms');
