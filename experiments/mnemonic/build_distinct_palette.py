@@ -15,13 +15,14 @@ def near_keys(seq):
     # Substitution at a fixed position; insert/delete handled separately.
     return {seq[:i]+("*",)+seq[i+1:] for i in range(len(seq))}
 
-def select_distinct(words, records, strict=False):
+def select_distinct(words, records, strict=False, priority=None):
     """Deterministic maximal independent set under explicit conflict rules.
     Only selected words populate indexes; no transitive synonym clustering.
     """
     selected, rejected = [], {}
     indexes = {k:{} for k in ("sense","lemma","phone","similar","near","deletion")}
-    for w in sorted(words,key=lambda w:(-records[w]["zipf"],w)):
+    priority = priority or {}
+    for w in sorted(words,key=lambda w:(-priority.get(w,0),-records[w]["zipf"],w)):
         row=records[w]
         if not row["phones"] or not row["senses"]:
             rejected[w]={"reason":"missing-evidence","with":None}
@@ -56,7 +57,51 @@ def select_distinct(words, records, strict=False):
                 for x in deletion_keys(seq):indexes["deletion"].setdefault(x,w)
     return sorted(selected),rejected
 
-def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=()):
+def role_priorities(groups, opening_slots, records):
+    """Prefer scarce evidenced grammatical slots, not synonymous alternatives.
+
+    Each role contributes integer inverse cardinality; memberships are
+    deduplicated per role. This is a ranking heuristic, not a recall score.
+    """
+    slots = {}
+    for g in groups:
+        for side in ("first","second"):
+            slots["group:"+g["id"]+":"+side] = set(g[side])
+    for name, words in opening_slots.items():
+        slots["opening:"+name] = set(words)
+    result = {}
+    for name, words in sorted(slots.items()):
+        live = {w for w in words if w in records and records[w]["phones"] and records[w]["senses"]}
+        if not live:
+            continue
+        weight = max(1, 1000000 // len(live))
+        for w in live:
+            result[w] = result.get(w,0) + weight
+    return result
+
+def opening_slot_sets(resources):
+    """Record reachable opening slots by graph and token depth."""
+    result = {}
+    ids = {e["grammar"] for e in resources["stories"][0]["states"][0]["edges"]}
+    for sentence in resources["sentences"]:
+        if sentence["id"] not in ids:
+            continue
+        graph = sentence["graph"]
+        todo = [(graph["start"],0)]
+        visited = set()
+        while todo:
+            node,depth = todo.pop()
+            if (node,depth) in visited:
+                continue
+            visited.add((node,depth))
+            assert depth <= 3
+            for edge in graph["nodes"][node]["edges"]:
+                result.setdefault(sentence["id"]+":"+str(depth),set()).update(edge["words"])
+                todo.append((edge["to"],depth+1))
+    return result
+
+def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=(), opening_slots=None, strategy="frequency"):
+    assert strategy in ("frequency","structure-aware")
     excluded=MODALS|EXCLUDED|set(roles["extraExclude"])|set(scene["exclude"])
     @lru_cache(maxsize=None)
     def allowed(w):
@@ -109,26 +154,42 @@ def build(evidence, manifest, frozen, roles, scene, wordnet, opening_words=()):
         z=e.get("zipf",0)
         records[w]={"zipf":z if isinstance(z,(float,int)) else 0,"senses":senses,"lemmas":lemmas,"phones":phones,"similar":similar}
     arms=[]
+    priority = role_priorities(manifest["groups"]+new, opening_slots or {}, records) if strategy=="structure-aware" else {}
     for strict in (False,True):
-        selected,rejected=select_distinct(words,records,strict)
-        arms.append({"mode":"near-phone" if strict else "exact","allowed":selected,"rejected":rejected})
+        selected,rejected=select_distinct(words,records,strict,priority)
+        # Recheck every survivor with the unchanged frequency-order hard
+        # screen; ordering cannot make a conflict legal.
+        verified,unexpected=select_distinct(selected,records,strict)
+        assert verified==selected and not unexpected
+        arm={"mode":"near-phone" if strict else "exact","allowed":selected,"rejected":rejected}
+        if strategy=="structure-aware":
+            arm["strategy"]=strategy
+            kept=set(selected)
+            arm["roleCoverage"]={g["id"]:{side:len(kept & set(g[side])) for side in ("first","second")} for g in manifest["groups"]+new}
+            arm["openingSlotCoverage"]={name:len(kept & ws) for name,ws in sorted((opening_slots or {}).items())}
+        arms.append(arm)
     return new,arms,len(words)
 
 def main():
-    evidence_path,manifest_path,frozen_path,roles_path,scene_path,out,*opening_paths=sys.argv[1:]
+    args=sys.argv[1:]
+    strategy='structure-aware' if '--structure-aware' in args else 'frequency'
+    args=[a for a in args if a!='--structure-aware']
+    evidence_path,manifest_path,frozen_path,roles_path,scene_path,out,*opening_paths=args
     raw=Path(evidence_path).read_bytes();mraw=Path(manifest_path).read_bytes();fraw=Path(frozen_path).read_bytes()
     assert sha(raw)==EVIDENCE_SHA and wn.get_version()=="3.0"
     evidence,manifest,frozen=map(json.loads,[raw,mraw,fraw])
     assert manifest["schema"]=="BFL-broad-tail-census/1" and manifest["evidenceSha256"]==EVIDENCE_SHA
     assert len(manifest["groups"])==24
     roles,scene=[json.loads(Path(p).read_bytes()) for p in (roles_path,scene_path)]
-    opening_words=set(); opening_hashes=[]
+    opening_words=set(); opening_hashes=[]; opening_slots={}
     for path in opening_paths:
         opraw=Path(path).read_bytes(); op=json.loads(opraw); opening_hashes.append(sha(opraw))
         res=op['resources']; ids={e['grammar'] for e in res['stories'][0]['states'][0]['edges']}
         opening_words.update(w for s in res['sentences'] if s['id'] in ids for n in s['graph']['nodes'].values() for e in n['edges'] for w in e['words'])
-    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words)
+        for name,ws in opening_slot_sets(res).items():opening_slots.setdefault(name,set()).update(ws)
+    new,arms,count=build(evidence,manifest,frozen,roles,scene,wn,opening_words,opening_slots,strategy)
     result={"schema":"BFL-distinct-palette/1","evidenceSha256":EVIDENCE_SHA,"manifestSha256":sha(mraw),"frozenSha256":sha(fraw),"wordnetVersion":"3.0","inputWords":count,"newGroups":new,"arms":arms,"limitations":"Global tail-vocabulary exclusion is a conservative proxy, not contextual synonym judgment. Primary senses and CMU pronunciation variants miss many confusions; broad frame classes are not reviewed narrative semantics."}
+    if strategy!='frequency':result['strategy']=strategy
     if opening_paths:
         result['openingSha256']=opening_hashes
         result['openingWords']=sorted(opening_words)
