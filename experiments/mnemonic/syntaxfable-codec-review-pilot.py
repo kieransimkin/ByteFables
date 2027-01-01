@@ -62,13 +62,21 @@ def select(panel,ledger,catalogue):
     return groups
 
 
-def approval_check(approval,panel_sha,rubric_sha):
+def review_scope(panel_sha,rubric,score_sha,plan_sha):
+    for digest in (panel_sha,score_sha,plan_sha):
+        need(isinstance(digest,str) and len(digest)==64 and
+             all(c in '0123456789abcdef' for c in digest),'Scope digest')
+    return dict(panelSha256=panel_sha,rubricSha256=sha(canonical(rubric)),
+                scoreReportSha256=score_sha,analysisPlanSha256=plan_sha)
+
+
+def approval_check(approval,scope):
     # Local declaration is a necessary process guard, not external proof of approval.
-    need(set(approval)=={'schema','panelSha256','rubricSha256','ownerApproved',
+    need(set(approval)==set(scope)|{'schema','ownerApproved',
                          'consentProcessApproved','governanceApproved','screeningPolicy','approvalReference'},
          'Approval declaration keys')
-    need(approval['schema']=='BFL-codec-review-approval/1' and
-         approval['panelSha256']==panel_sha and approval['rubricSha256']==rubric_sha,
+    need(approval['schema']=='BFL-codec-review-approval/2' and
+         all(approval[k]==v for k,v in scope.items()),
          'Approval scope')
     need(all(approval[k] is True for k in ('ownerApproved','consentProcessApproved','governanceApproved')),
          'Owner, consent and governance approval required')
@@ -77,10 +85,10 @@ def approval_check(approval,panel_sha,rubric_sha):
          'Approval reference required')
 
 
-def make_packet(groups,key,panel_sha,rubric,approval):
+def make_packet(groups,key,panel_sha,rubric,approval,score_sha,plan_sha):
     need(type(key) is bytes and len(key)==32,'Use a 32-byte private reviewer key')
-    rubric_sha=sha(canonical(rubric))
-    approval_check(approval,panel_sha,rubric_sha)
+    scope=review_scope(panel_sha,rubric,score_sha,plan_sha)
+    approval_check(approval,scope)
     ids={d:keyed(key,'item',d) for d in groups}
     need(len(set(ids.values()))==len(groups),'Opaque ID collision')
     order=sorted(groups,key=lambda d:keyed(key,'order',d))
@@ -90,8 +98,8 @@ def make_packet(groups,key,panel_sha,rubric,approval):
     # Bind the exact presentation excluding the blank ratings.
     presentation=dict(schema=SCHEMA,rubric=rubric,
                       items=[{k:v for k,v in r.items() if k!='ratings'} for r in items])
-    manifest=dict(schema='BFL-codec-review-private-manifest/1',panelSha256=panel_sha,
-                  rubricSha256=rubric_sha,approvalSha256=sha(canonical(approval)),
+    manifest=dict(schema='BFL-codec-review-private-manifest/2',**scope,
+                  approvalSha256=sha(canonical(approval)),
                   keyCommitment=keyed(key,'commitment',panel_sha),
                   presentationSha256=sha(canonical(presentation)),slots=80,
                   items=[dict(itemId=ids[d],textSha256=d,slots=groups[d]['slots']) for d in order])
@@ -102,7 +110,7 @@ def read_packet(response,expected,manifest):
     need(set(response)==set(expected)=={'schema','rubric','items'} and
          response['schema']==expected['schema']==SCHEMA and response['rubric']==expected['rubric'],
          'Packet identity')
-    need(manifest['schema']=='BFL-codec-review-private-manifest/1','Manifest schema')
+    need(manifest['schema']=='BFL-codec-review-private-manifest/2','Manifest schema')
     need(len(response['items'])==len(expected['items'])==len(manifest['items']),'Item coverage')
     presentation=dict(schema=SCHEMA,rubric=expected['rubric'],
                       items=[{k:v for k,v in r.items() if k!='ratings'} for r in expected['items']])
@@ -158,7 +166,10 @@ def main():
         catalogue=json.loads((DOC/'model-catalogue-v1.json').read_bytes())
         rubric=json.loads((DOC/'syntaxfable-codec-review-rubric-v1.json').read_bytes())
         groups=select(panel,ledger,catalogue)
-        packet,manifest=make_packet(groups,a.key.read_bytes(),sha(raw),rubric,json.loads(a.approval.read_bytes()))
+        plan_raw=(DOC/'syntaxfable-codec-review-analysis-v1.json').read_bytes()
+        need(json.loads(plan_raw)['schema']=='BFL-codec-review-analysis/1','Analysis version')
+        packet,manifest=make_packet(groups,a.key.read_bytes(),sha(raw),rubric,
+            json.loads(a.approval.read_bytes()),hosted['reportSha256'],sha(plan_raw))
         if a.command=='prepare':
             a.output.mkdir(mode=0o700,parents=False,exist_ok=False)
             private_write(a.output/'reviewer-packet.json',packet)
