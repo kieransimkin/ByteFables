@@ -10,6 +10,9 @@ on:
       - 'experiments/mnemonic/grammar-language-policy.mjs'
       - 'experiments/mnemonic/counted-grammar.mjs'
       - 'tests/glimmerfable-bass-ben-*.test.mjs'
+      - 'tests/glimmerfable-universe-coverage.test.mjs'
+      - 'experiments/mnemonic/bass-ben-universe-inventory-v1.json'
+      - 'experiments/mnemonic/glimmerfable-universe-coverage.mjs'
       - '.github/workflows/mnemonic-glimmerfable-bass-ben-sequence.yml'
   workflow_dispatch:
 permissions:
@@ -26,7 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test tests/glimmerfable-bass-ben-stories.test.mjs tests/glimmerfable-bass-ben-duet.test.mjs tests/glimmerfable-bass-ben-trio.test.mjs tests/glimmerfable-bass-ben-sequence.test.mjs
+      - run: node --test tests/glimmerfable-bass-ben-stories.test.mjs tests/glimmerfable-bass-ben-duet.test.mjs tests/glimmerfable-bass-ben-trio.test.mjs tests/glimmerfable-bass-ben-sequence.test.mjs tests/glimmerfable-universe-coverage.test.mjs
       - run: node experiments/mnemonic/glimmerfable-bass-ben-sequence.mjs sequence-results
       - run: python experiments/mnemonic/verify-glimmerfable-bass-ben-sequence.py sequence-results > sequence-results/audit.json
       - uses: actions/upload-artifact@v4
