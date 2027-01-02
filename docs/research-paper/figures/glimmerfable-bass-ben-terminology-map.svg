@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Bass Ben terminology corpus: six typed vocabulary families</title>
+<desc id="desc">A taxonomy of the artist-owned Bass Ben terminology corpus. Six panels separate rhythm and production, sound-system and DJ culture, genres and scenes, community and slang, character wordplay, and story mechanics and props. Terms remain candidates pending lexical and semantic screening.</desc>
+<style>
+ text{font-family:Arial,Helvetica,sans-serif;fill:#f4f7fb}
+ .heading{font-size:27px;font-weight:700}
+ .sub{font-size:15px;fill:#bdc8d8}
+ .cardTitle{font-size:19px;font-weight:700}
+ .body{font-size:15px;fill:#e5ebf4}
+ .note{font-size:13px;fill:#bdc8d8}
+ .card{fill:#182341;stroke:#344468;stroke-width:1.5}
+ .accentA{fill:#31d4df}
+ .accentB{fill:#f43ca7}
+ .accentC{fill:#b8f762}
+ .accentD{fill:#ffb34e}
+ .accentE{fill:#a88cff}
+ .accentF{fill:#71c7ff}
+</style>
+<rect width="1200" height="760" fill="#10162f"/>
+<text x="42" y="52" class="heading">Bass Ben &amp; Friends: terminology architecture</text>
+<text x="42" y="80" class="sub">41 source-indexed terms · 10 character wordplay records · four owner-confirmed pronunciation cues</text>
+<g transform="translate(35 112)">
+<rect class="card" x="0" y="0" width="360" height="250" rx="15"/>
+<rect class="accentA" x="0" y="0" width="8" height="250" rx="4"/>
+<text class="cardTitle" x="25" y="38">Rhythm &amp; production</text>
+<text class="body" x="25" y="76">Amen break · breakbeats</text>
+<text class="body" x="25" y="104">Bass / sub · wob / wub</text>
+<text class="body" x="25" y="132">Hoover · drop · bounce</text>
+<text class="body" x="25" y="160">Syncopation · swing · 4×4</text>
+<text class="note" x="25" y="213">Sound mechanics and rhythmic language</text>
+</g>
+<g transform="translate(420 112)">
+<rect class="card" x="0" y="0" width="360" height="250" rx="15"/>
+<rect class="accentB" x="0" y="0" width="8" height="250" rx="4"/>
+<text class="cardTitle" x="25" y="38">Sound-system &amp; DJ culture</text>
+<text class="body" x="25" y="76">Sound system · selector · DJ</text>
+<text class="body" x="25" y="104">MC · hype · massive</text>
+<text class="body" x="25" y="132">Rewind · pull-up · VIP</text>
+<text class="body" x="25" y="160">Rave · dancefloor · crowd</text>
+<text class="note" x="25" y="213">Performance, response and record actions</text>
+</g>
+<g transform="translate(805 112)">
+<rect class="card" x="0" y="0" width="360" height="250" rx="15"/>
+<rect class="accentC" x="0" y="0" width="8" height="250" rx="4"/>
+<text class="cardTitle" x="25" y="38">Genres &amp; scenes</text>
+<text class="body" x="25" y="76">Jungle · D&amp;B · liquid</text>
+<text class="body" x="25" y="104">UK garage · speed garage</text>
+<text class="body" x="25" y="132">Bassline · Niche · dubstep</text>
+<text class="body" x="25" y="160">House · hardcore · disco</text>
+<text class="note" x="25" y="213">Related forms, deliberately not synonyms</text>
+</g>
+<g transform="translate(35 392)">
+<rect class="card" x="0" y="0" width="360" height="250" rx="15"/>
+<rect class="accentD" x="0" y="0" width="8" height="250" rx="4"/>
+<text class="cardTitle" x="25" y="38">Community &amp; slang</text>
+<text class="body" x="25" y="76">Kandi · PLUR · choon / ch00ns</text>
+<text class="body" x="25" y="104">Ginge · flava · Variation In Production</text>
+<text class="body" x="25" y="132">Friendship bracelets · sharing</text>
+<text class="body" x="25" y="160">Family-safe rave imagination</text>
+<text class="note" x="25" y="213">Social meaning and British slang cues</text>
+</g>
+<g transform="translate(420 392)">
+<rect class="card" x="0" y="0" width="360" height="250" rx="15"/>
+<rect class="accentE" x="0" y="0" width="8" height="250" rx="4"/>
+<text class="cardTitle" x="25" y="38">Character wordplay</text>
+<text class="body" x="25" y="76">Kandi Boom · Disco Ginge</text>
+<text class="body" x="25" y="104">Rewind the Cat · Wob Wob</text>
+<text class="body" x="25" y="132">Amen Snake · Flava Fish</text>
+<text class="body" x="25" y="160">Bass Ben · Granny Boom</text>
+<text class="note" x="25" y="213">Eight official crew + wider-universe guests</text>
+</g>
+<g transform="translate(805 392)">
+<rect class="card" x="0" y="0" width="360" height="250" rx="15"/>
+<rect class="accentF" x="0" y="0" width="8" height="250" rx="4"/>
+<text class="cardTitle" x="25" y="38">Story mechanics &amp; props</text>
+<text class="body" x="25" y="76">Boom Sparks · rewind collar</text>
+<text class="body" x="25" y="104">Robot hoover · subwoofer chest</text>
+<text class="body" x="25" y="132">Breakbeat tail · bubble beat machine</text>
+<text class="body" x="25" y="160">Beads · headphones · boombox purse</text>
+<text class="note" x="25" y="213">Physical story devices from musical jokes</text>
+</g>
+<text x="42" y="692" class="note">All categories are source-indexed pools, not admitted decoder choices. Screen homophones, synonyms, genre relations and contextual interchangeability first.</text>
+<text x="42" y="716" class="note">Creator-confirmed facts, cultural context and editorial interpretation remain separately labelled in the machine-readable corpus.</text>
+</svg>
