@@ -9,7 +9,7 @@
 
 ## Scope and provenance
 
-The supplied dossier is the primary source for the creator's origin story, character descriptions, name wordplay, pronunciation cues, scene/prop motifs and the way UK bass-culture terminology is used in the Bass Ben universe. It contributes **41 typed terminology records**, **10 character-wordplay records**, four owner-confirmed pronunciation cues, an action-motif list and a separate scene/object motif list.
+The supplied dossier is the primary source for the creator's origin story, character descriptions, name wordplay, pronunciation cues, scene/prop motifs and the way UK bass-culture terminology is used in the Bass Ben universe. It contributes **45 typed terminology records**, **10 character-wordplay records**, four owner-confirmed pronunciation cues, an action-motif list and a separate scene/object motif list.
 
 The dossier also cites cultural and historical sources. Those citations remain part of the dossier's source trail; this ingestion step does not independently re-verify each external cultural claim. The dossier labels itself a private working reference and advises public-use review for family details. Do not expose the family-origin details in public-facing examples without separate approval.
 
