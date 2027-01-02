@@ -5,16 +5,22 @@ on:
       - 'experiments/mnemonic/glimmerfable-qualified-frontier.mjs'
       - 'experiments/mnemonic/glimmerfable-heldout-erasure.mjs'
       - 'tests/glimmerfable-qualified-frontier.test.mjs'
-      - 'data/research/glimmerfable-qualified-frontier-2027-01-01.json.gz'
-      - 'data/research/glimmerfable-heldout-erasure-2027-01-02.json.gz'
+      - 'data/research/glimmerfable-qualified-frontier-2027-01-01.json'
+      - 'data/research/glimmerfable-heldout-erasure-8-2027-01-02.json'
+      - 'data/research/glimmerfable-heldout-erasure-16-2027-01-02.json'
+      - 'data/research/glimmerfable-heldout-erasure-24-2027-01-02.json'
+      - 'data/research/glimmerfable-heldout-erasure-32-2027-01-02.json'
       - '.github/workflows/mnemonic-glimmerfable-qualified-frontier.yml'
   push:
     paths:
       - 'experiments/mnemonic/glimmerfable-qualified-frontier.mjs'
       - 'experiments/mnemonic/glimmerfable-heldout-erasure.mjs'
       - 'tests/glimmerfable-qualified-frontier.test.mjs'
-      - 'data/research/glimmerfable-qualified-frontier-2027-01-01.json.gz'
-      - 'data/research/glimmerfable-heldout-erasure-2027-01-02.json.gz'
+      - 'data/research/glimmerfable-qualified-frontier-2027-01-01.json'
+      - 'data/research/glimmerfable-heldout-erasure-8-2027-01-02.json'
+      - 'data/research/glimmerfable-heldout-erasure-16-2027-01-02.json'
+      - 'data/research/glimmerfable-heldout-erasure-24-2027-01-02.json'
+      - 'data/research/glimmerfable-heldout-erasure-32-2027-01-02.json'
       - '.github/workflows/mnemonic-glimmerfable-qualified-frontier.yml'
   workflow_dispatch:
 permissions:
