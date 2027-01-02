@@ -44,7 +44,7 @@ test('source motif candidates are versioned, source-linked and deliberately not 
   const source=catalogue.groups.find(x=>x.id===g.page);
   assert.equal(g.sourceUrl,source.pageUrl);
   assert.equal(g.screeningStatus,'pending');
-  for(const key of ['subjects','actions','places','guestLeads']){
+  for(const key of ['subjects','actions','places','guestOrSongLeads']){
    assert.ok(Array.isArray(g[key]));
    assert.ok(g[key].every(x=>typeof x==='string'&&x.trim().length>0));
    assert.equal(new Set(g[key]).size,g[key].length);
