@@ -6,7 +6,9 @@
     "catalogue": "experiments/mnemonic/bass-ben-official-catalogue-v2.json",
     "method": "Candidate subjects, actions, place leads and guest leads were extracted from the linked official page titles, track titles, page copy and selected lyric text. Only words and short noun phrases are retained; no lyric lines or verses are stored.",
     "scope": "These are source-derived motif candidates, not a canonical event graph. A song page or nursery-rhyme title does not make its guest character, place, relationship or action part of the established Bass Ben & Friends canon.",
-    "integration": "Not admitted to a final or qualified GlimmerFable grammar. All candidates require lexical evidence, homophone/near-pronunciation checks, morphology and sense review, semantic-confusability review, and contextual editorial review."
+    "integration": "Not admitted to a final or qualified GlimmerFable grammar. All candidates require lexical evidence, homophone/near-pronunciation checks, morphology and sense review, semantic-confusability review, and contextual editorial review.",
+    "relatedTerminologyCorpus": "experiments/mnemonic/bass-ben-terminology-v1.json",
+    "sourceSeparation": "The artist-owned terminology corpus is linked as a complementary primary source, not flattened into this public-catalogue motif list. Preserve separate evidence types and run a combined lexical/confusability audit before considering integration."
   },
   "groups": [
     {
