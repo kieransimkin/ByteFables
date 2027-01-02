@@ -93,6 +93,6 @@ The new inventory v2 preserves the ten identified core characters, eight setting
 2. Track-row counts are not unique-song counts. Repeated compositions, alternate mixes and cross-listed tracks are not deduplicated.
 3. The previous 68-record and 32-lead counts are retained with their original units; they are not reconciled by simple arithmetic against the 74 current track rows.
 4. Motif extraction is a candidate-generation step, not proof of canon, contextual compatibility, lexical distinctiveness, memorability or human recall.
-5. The existing sample coverage of ten characters and eight settings is reported separately from word-count qualification. The exact branching schedule remains 24/25 words for the 32/33-byte comparison; the 21/22-word target is not yet met.
+5. The current opening audit's `openingCoverage: 9` is nine branch families (eight setting branches plus one character-first branch), not a ten-character/eight-setting proof. Its limitation explicitly says character-first openings have no assigned setting. A role-aware dynamic-programming audit over the complete compiled story automaton at both exact payload widths is still required. The exact branching schedule remains 24/25 words for the 32/33-byte comparison; the 21/22-word target is not yet met.
 
 No new algorithm or human-study claim is introduced by this catalogue audit. No external research literature was searched for this source-inventory task. Frozen codec/genome identifiers, checksum rules, and existing research controls are unchanged.
