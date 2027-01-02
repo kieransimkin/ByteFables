@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {erasurePosition,comparePair} from './glimmerfable-heldout-erasure.mjs';
+import {comparePair} from './glimmerfable-heldout-erasure.mjs';
 
 export const WIDTHS=[8,16,24,32],SIZES=[32,33];
 export const ARCHIVES=Object.freeze({
@@ -28,6 +28,7 @@ export const ARCHIVES=Object.freeze({
  }
 });
 const OUTCOME_CODES=Object.freeze({0:'correct-repair',1:'payload-ambiguous',2:'budget'});
+const ALL_OUTCOMES=['correct-direct','correct-repair','wrong-direct','wrong-repair','payload-ambiguous','budget','no-valid-payload','invalid'];
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const objective=(field,direction)=>({field,direction});
 export const VIEWS={
@@ -50,9 +51,9 @@ export const VIEWS={
 };
 export function tally(rows,expected){
  assert.equal(rows.length,expected);
- const outcomes=Object.fromEntries(['correct-repair','payload-ambiguous','budget'].map(k=>[k,0]));
+ const outcomes=Object.fromEntries(ALL_OUTCOMES.map(k=>[k,0]));
  for(const r of rows){assert.ok(Object.hasOwn(outcomes,r.outcome));outcomes[r.outcome]++;}
- return {cases:expected,correct:outcomes['correct-repair'],ambiguous:outcomes['payload-ambiguous'],budget:outcomes.budget,outcomes};
+ return {cases:expected,correct:outcomes['correct-direct']+outcomes['correct-repair'],wrong:outcomes['wrong-direct']+outcomes['wrong-repair'],outcomes};
 }
 export function pareto(rows,objectives){
  assert.ok(objectives.length&&objectives.every(o=>[1,-1].includes(o.direction)));
@@ -75,13 +76,14 @@ function nearestRank(values,p){
 }
 function summarizeRows(rows,expected){
  const t=tally(rows,expected),counts=rows.map(r=>r.candidateCount);
+ const ambiguous=t.outcomes['payload-ambiguous'],budget=t.outcomes.budget;
  return {
-  ...t,correctRate:t.correct/expected,
+  ...t,ambiguous,budget,correctRate:t.correct/expected,
   candidateCountMinimum:Math.min(...counts),
   candidateCountMedian:median(counts),
   candidateCountP95LowerBound:nearestRank(counts,.95),
   candidateCountMaximumLowerBound:Math.max(...counts),
-  censored:t.budget,
+  censored:budget,
   examinedCandidates:rows.reduce((n,r)=>n+(r.censusExact?r.candidateCount:0),0),
   canonicalCandidateComparisons:rows.reduce((n,r)=>n+r.candidateComparisons,0)
  };
