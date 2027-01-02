@@ -89,7 +89,7 @@ The shorter 8-bit schedules do not provide reliable recovery at 256-bit entropy.
 
 ## Search cost and canonical checks
 
-Across the 2,048 trials, the audit examined **23,667,095** distinct candidates in exact censuses and performed **845,288** canonical candidate comparisons in the fixed complete-subset checks. The per-width canonical-comparison totals were 132,410 (8-bit), 189,063 (16-bit), 301,967 (24-bit) and 221,848 (32-bit).
+Across the 2,048 trials, the audit examined **29,737,983** distinct candidates in exact censuses and performed **845,288** canonical candidate comparisons in the fixed complete-subset checks. The per-width canonical-comparison totals were 132,410 (8-bit), 189,063 (16-bit), 301,967 (24-bit) and 221,848 (32-bit).
 
 For the 256 unknown-position trials per width, the median candidate counts were 21,929.5 (8-bit), 17,335.5 (16-bit), 19,469.5 (24-bit) and 22,689.5 (32-bit). Nearest-rank 95th-percentile counts were 73,108, 62,813, 55,231 and 70,376 respectively. The largest observed count/lower bound was 100,001 for 8-, 16- and 32-bit widths, and 98,060 for 24-bit. These are candidate-enumeration diagnostics, not elapsed-time performance claims.
 
