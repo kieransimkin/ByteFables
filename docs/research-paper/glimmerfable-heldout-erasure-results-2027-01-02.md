@@ -4,7 +4,7 @@
 **Primary workflow:** GitHub Actions run [53158347785](https://github.com/kieransimkin/ByteFables/actions/runs/53158347785) (post-merge push)  
 **Independent PR rerun:** [53157815588](https://github.com/kieransimkin/ByteFables/actions/runs/53157815588)  
 **Baseline:** [qualified-frontier v1](glimmerfable-qualified-frontier-2027-01-01.md)  
-**Durable compact trial ledger:** [`glimmerfable-heldout-erasure-2027-01-02.json.gz`](../../data/research/glimmerfable-heldout-erasure-2027-01-02.json.gz)  
+**Durable trial ledger:** Four digest-pinned per-width JSON files (8-, 16-, 24- and 32-bit) under [`data/research/`](../../data/research/), with their hashes in the [source register](source-register-glimmerfable-heldout-erasure-2027-01-02.md).  
 **Revised aggregator:** [`glimmerfable-qualified-frontier.mjs`](../../experiments/mnemonic/glimmerfable-qualified-frontier.mjs)  
 **Source register:** [held-out erasure provenance](source-register-glimmerfable-heldout-erasure-2027-01-02.md)
 
