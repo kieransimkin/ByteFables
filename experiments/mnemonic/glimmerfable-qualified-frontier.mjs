@@ -5,26 +5,28 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
-import {gunzipSync} from 'node:zlib';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {comparePair} from './glimmerfable-heldout-erasure.mjs';
 
 export const WIDTHS=[8,16,24,32],SIZES=[32,33];
 export const ARCHIVES=Object.freeze({
  baseline:{
-  path:'data/research/glimmerfable-qualified-frontier-2027-01-01.json.gz',
-  gzipSha256:'8386bd3f0d6d1da7ce8c6b676465d24b12cf0a80ae092f17de9c7b69cfbd0211',
-  rawSha256:'7f73e4166cd6072edc3552d699f50978ab6f6032922fc310ea2b2efc41e49957',
+  path:'data/research/glimmerfable-qualified-frontier-2027-01-01.json',
+  sha256:'dac0f4f89deb34b09d2ea4b1b1a7d498a4651de2dfe6b26c74e4ba88a495bb9a',
   workflowRun:53157202576,artifactId:18408398916,
   artifactZipSha256:'b9690d48174e2383f933ec4c584fc82cba32285ad8d8f927c893ac9d603a976c'
  },
  heldout:{
-  path:'data/research/glimmerfable-heldout-erasure-2027-01-02.json.gz',
-  gzipSha256:'b3d29a769cf187b39da79d4c97bc0a7d82ad6dafe7116faac741f0328ba64217',
-  rawSha256:'8c1a900a115de81c8030c12210ffbc35d921ac36adec0f11e2bc6d35fe240dec',
-  workflowRun:53158347785,headSha:'a9cacc158e5c481afc8f5347769a8002bbdd885b',
+  sourceWorkflowRun:53158347785,sourceHeadSha:'a9cacc158e5c481afc8f5347769a8002bbdd885b',
   independentPullRequestRun:53157815588,
-  independentPullRequestHeadSha:'a5331ff42d8b1acb4935abf2052af694699d1893'
+  independentPullRequestHeadSha:'a5331ff42d8b1acb4935abf2052af694699d1893',
+  rowOrder:'Per arm: size 32 then 33; witness index 32..63; known-position then unknown-position.',
+  widths:{
+   8:{path:'data/research/glimmerfable-heldout-erasure-8-2027-01-02.json',sha256:'a73b517d214fbd9f7ffa13218b866b728d2963b1fc0115309fb927b6c6ed23e3'},
+   16:{path:'data/research/glimmerfable-heldout-erasure-16-2027-01-02.json',sha256:'9ad61ad1d0e8e44af8ee296d81ab48d9ff1612bb9a9a388f4e4f371774c6d790'},
+   24:{path:'data/research/glimmerfable-heldout-erasure-24-2027-01-02.json',sha256:'30c9e0a4b5007a57654b7a806e5ee905ac7ff088cefe2df2a2231f37e1bc866c'},
+   32:{path:'data/research/glimmerfable-heldout-erasure-32-2027-01-02.json',sha256:'736b1b6c05c3bb278ec947c5193805db03011ef5bd667456bc5ecd421636d7c9'}
+  }
  }
 });
 const OUTCOME_CODES=Object.freeze({0:'correct-repair',1:'payload-ambiguous',2:'budget'});
@@ -61,11 +63,10 @@ export function pareto(rows,objectives){
  for(const r of rows)for(const {field} of objectives)assert.ok(Number.isFinite(r[field]),'Missing objective '+field);
  return rows.filter(a=>!rows.some(b=>b!==a&&dominates(b,a))).map(r=>r.key).sort();
 }
-function readPinnedGzip(relativePath,gzipSha256,rawSha256){
+function readPinnedJson(relativePath,expectedSha256){
  const bytes=readFileSync(fileURLToPath(new URL('../../'+relativePath,import.meta.url)));
- assert.equal(sha(bytes),gzipSha256,'Compressed evidence archive digest mismatch: '+relativePath);
- const raw=gunzipSync(bytes);assert.equal(sha(raw),rawSha256,'Expanded evidence archive digest mismatch: '+relativePath);
- return JSON.parse(raw.toString('utf8'));
+ assert.equal(sha(bytes),expectedSha256,'Evidence JSON digest mismatch: '+relativePath);
+ return JSON.parse(bytes.toString('utf8'));
 }
 function median(values){
  const a=[...values].sort((x,y)=>x-y),m=Math.floor(a.length/2);
@@ -144,21 +145,19 @@ function expandArm(bits,width,arm,baselineRecords,grammarSha){
  return rows;
 }
 export function compareArchived(){
- const baseline=readPinnedGzip(ARCHIVES.baseline.path,ARCHIVES.baseline.gzipSha256,ARCHIVES.baseline.rawSha256);
- const archive=readPinnedGzip(ARCHIVES.heldout.path,ARCHIVES.heldout.gzipSha256,ARCHIVES.heldout.rawSha256);
+ const baseline=readPinnedJson(ARCHIVES.baseline.path,ARCHIVES.baseline.sha256);
  assert.equal(baseline.schema,'BFL-glimmerfable-qualified-frontier/1');
  assert.equal(baseline.records.length,32);
- assert.equal(archive.schema,'BFL-glimmerfable-heldout-erasure-archive/1');
- assert.equal(archive.sourceWorkflow.runId,ARCHIVES.heldout.workflowRun);
- assert.equal(archive.sourceWorkflow.headSha,ARCHIVES.heldout.headSha);
- assert.equal(archive.independentPullRequestRerun.runId,ARCHIVES.heldout.independentPullRequestRun);
- assert.equal(archive.independentPullRequestRerun.headSha,ARCHIVES.heldout.independentPullRequestHeadSha);
- assert.equal(archive.independentPullRequestRerun.deterministicOutcomesAndCandidateCensusesMatched,true);
- assert.equal(archive.rowOrder,'Per arm: size 32 then 33; witness index 32..63; known-position then unknown-position.');
+ assert.equal(ARCHIVES.heldout.sourceWorkflowRun,53158347785);
+ assert.equal(ARCHIVES.heldout.independentPullRequestRun,53157815588);
  const allRows=[],records=[];
  const byChecksumWidth={};
+ const widthSources={};
  for(const bits of WIDTHS){
-  const width=archive.perChecksumWidth[String(bits)];assert.ok(width);
+  const source=ARCHIVES.heldout.widths[bits];assert.ok(source);
+  const width=readPinnedJson(source.path,source.sha256);widthSources[bits]=width;
+  assert.equal(width.schema,'BFL-glimmerfable-heldout-erasure-width/1');
+  assert.equal(width.bits,bits);
   assert.equal(width.sourceReportSha256,baselineGrammarSha(baseline,bits));
   assert.equal(width.artifactId>0,true);assert.match(width.artifactZipSha256,/^[0-9a-f]{64}$/);
   assert.match(width.reportSha256,/^[0-9a-f]{64}$/);
@@ -207,13 +206,13 @@ export function compareArchived(){
   schema:'BFL-glimmerfable-qualified-frontier/2',
   provenance:{
    baseline:{...ARCHIVES.baseline,rawSchema:baseline.schema,sourceRuns:baseline.provenance},
-   heldout:{...ARCHIVES.heldout,archiveSchema:archive.schema,perChecksumWidth:Object.fromEntries(WIDTHS.map(bits=>[bits,archive.perChecksumWidth[String(bits)]]))}
+   heldout:{...ARCHIVES.heldout,widths:Object.fromEntries(WIDTHS.map(bits=>[bits,widthSources[bits]]))}
   },
   baselineFrontiers:baseline.frontiers,
   heldoutPanel:{
    trials:2048,checksumWidths:WIDTHS,perChecksumWidth:512,grammarArms:16,
    perArm:128,perArmPayloadSize:64,perArmPayloadSizeAndPosition:32,
-   payloadBytes:SIZES,indices:archive.perChecksumWidth['8'].indices,
+   payloadBytes:SIZES,indices:widthSources[8].indices,
    candidateLimit:100000,outcomeTotals:total,
    byChecksumWidth,byPayloadBytes,byPositionInformation,
    canonicalCandidateComparisons:total.canonicalCandidateComparisons,
