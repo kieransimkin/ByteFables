@@ -1,6 +1,6 @@
 # Held-out missing-word recovery panel — 1 January 2027
 
-> **Results update (2 January 2027):** The hosted 2,048-trial evaluation has completed. See the [completed results report](glimmerfable-heldout-erasure-results-2027-01-02.md), [source register](source-register-glimmerfable-heldout-erasure-2027-01-02.md), and digest-pinned compact trial ledger at `data/research/glimmerfable-heldout-erasure-2027-01-02.json.gz`. The workflow status below is retained as a historical snapshot from the protocol's original inspection.
+> **Results update (2 January 2027):** The hosted 2,048-trial evaluation has completed. See the [completed results report](glimmerfable-heldout-erasure-results-2027-01-02.md), [source register](source-register-glimmerfable-heldout-erasure-2027-01-02.md), and the four digest-pinned per-width JSON trial ledgers under `data/research/`. The workflow status below is retained as a historical snapshot from the protocol's original inspection.
 
 ## Previous evidence
 
