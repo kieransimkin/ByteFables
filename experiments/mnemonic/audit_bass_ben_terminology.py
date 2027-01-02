@@ -105,7 +105,6 @@ def audit(corpus: dict, evidence: dict, wordnet=wn, alias_pack: dict | None = No
     unique_tokens = sorted({t for row in rows for t in surface_tokens(row["term"])})
     return {
         "schema": DOMAIN,
-        "sourceCorpusSha256": None,
         "evidenceSchema": evidence["schema"],
         "wordnetVersion": wordnet.get_version(),
         "summary": {
