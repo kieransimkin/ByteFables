@@ -1,0 +1,638 @@
+{
+  "schema": "BFL-bass-ben-catalogue-motif-candidates/2",
+  "status": "source-attested-candidates-pending-lexical-and-contextual-review",
+  "asOf": "2027-01-02",
+  "provenance": {
+    "catalogue": "experiments/mnemonic/bass-ben-official-catalogue-v2.json",
+    "method": "Candidate subjects, actions, place leads and guest leads were extracted from the linked official page titles, track titles, page copy and selected lyric text. Only words and short noun phrases are retained; no lyric lines or verses are stored.",
+    "scope": "These are source-derived motif candidates, not a canonical event graph. A song page or nursery-rhyme title does not make its guest character, place, relationship or action part of the established Bass Ben & Friends canon.",
+    "integration": "Not admitted to a final or qualified GlimmerFable grammar. All candidates require lexical evidence, homophone/near-pronunciation checks, morphology and sense review, semantic-confusability review, and contextual editorial review."
+  },
+  "groups": [
+    {
+      "id": "snack-time",
+      "page": "can-i-have-a-snack",
+      "subjects": [
+        "carrot",
+        "cheese",
+        "apple",
+        "donut",
+        "lollipop",
+        "marshmallow",
+        "berries",
+        "cupcake",
+        "crackers",
+        "pudding",
+        "jelly",
+        "sandwich",
+        "cookies",
+        "popcorn",
+        "bananas",
+        "grapes",
+        "candy",
+        "ice cream",
+        "sprinkles",
+        "chocolate",
+        "milk",
+        "chips",
+        "pickles",
+        "pretzels",
+        "plate"
+      ],
+      "actions": [
+        "nibble",
+        "munch",
+        "chomp",
+        "stomp",
+        "clap",
+        "spin",
+        "jump",
+        "nod",
+        "wave",
+        "shout",
+        "pop",
+        "crunch",
+        "slurp",
+        "snap",
+        "twist",
+        "squish",
+        "swish",
+        "boogie",
+        "wiggle",
+        "giggle",
+        "sing",
+        "dance"
+      ],
+      "places": [
+        "kitchen",
+        "street",
+        "dance floor"
+      ],
+      "guestLeads": [],
+      "basis": "Selected lyric vocabulary and page copy; token and phrase candidates only.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "weasel-and-clock",
+      "page": "pop-goes-the-weasel",
+      "subjects": [
+        "weasel",
+        "monkey",
+        "mice",
+        "mouse",
+        "clock",
+        "rice",
+        "treacle",
+        "pennies",
+        "spool",
+        "thread",
+        "needle",
+        "stick",
+        "gears",
+        "tea"
+      ],
+      "actions": [
+        "pop",
+        "run",
+        "chase",
+        "knock",
+        "skip",
+        "squeak",
+        "tumble",
+        "giggle",
+        "clap",
+        "spin",
+        "stomp",
+        "dance",
+        "peek",
+        "fly",
+        "jive",
+        "turn",
+        "march"
+      ],
+      "places": [
+        "City Road",
+        "Eagle",
+        "cobbler's bench",
+        "meadow",
+        "table",
+        "kitchen"
+      ],
+      "guestLeads": [
+        "the weasel",
+        "the three blind mice"
+      ],
+      "basis": "Page title, track titles, page copy and selected lyric vocabulary. Eagle is retained as an ambiguous place-name lead, not a confirmed setting.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/pop-goes-the-weasel/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "wall-and-repair",
+      "page": "humpty-dumpty",
+      "subjects": [
+        "wall",
+        "horses",
+        "king",
+        "men",
+        "glue",
+        "tape",
+        "kingdom",
+        "mulberry bush",
+        "face",
+        "hair",
+        "teeth",
+        "clothes",
+        "lamb",
+        "school",
+        "teacher"
+      ],
+      "actions": [
+        "fall",
+        "patch",
+        "climb",
+        "wave",
+        "wash",
+        "comb",
+        "brush",
+        "zip",
+        "jump",
+        "spin",
+        "laugh",
+        "play",
+        "dance"
+      ],
+      "places": [
+        "wall",
+        "mulberry bush",
+        "school",
+        "kitchen"
+      ],
+      "guestLeads": [
+        "Humpty Dumpty",
+        "Mary and her lamb"
+      ],
+      "basis": "Page title, track titles, page copy and selected lyric vocabulary; nursery-rhyme guests remain outside the core cast.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/humpty-dumpty/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "counting-creatures",
+      "page": "five-little-speckled-frogs",
+      "subjects": [
+        "frogs",
+        "log",
+        "ducks",
+        "monkeys",
+        "bed"
+      ],
+      "actions": [
+        "count",
+        "jump",
+        "bounce",
+        "run",
+        "dance",
+        "slide",
+        "hop",
+        "fall",
+        "sit"
+      ],
+      "places": [
+        "log",
+        "pond",
+        "bed",
+        "tree"
+      ],
+      "guestLeads": [
+        "Five Little Speckled Frogs",
+        "Five Little Ducks",
+        "Monkeys on the bed"
+      ],
+      "basis": "Page title, track titles, page copy and selected lyric vocabulary.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "moon-and-music",
+      "page": "hey-diddle-diddle",
+      "subjects": [
+        "cow",
+        "moon",
+        "cat",
+        "fiddle",
+        "dish",
+        "spoon",
+        "ants"
+      ],
+      "actions": [
+        "jump",
+        "march",
+        "dance",
+        "play",
+        "run",
+        "fly"
+      ],
+      "places": [
+        "moon",
+        "sky"
+      ],
+      "guestLeads": [],
+      "basis": "Page title, track titles, page copy and selected lyric vocabulary.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/hey-diddle-diddle/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "farmyard",
+      "page": "the-farmers-in-the-dell",
+      "subjects": [
+        "farmer",
+        "dell",
+        "sheep",
+        "cows",
+        "dogs",
+        "cats",
+        "mice",
+        "cheese"
+      ],
+      "actions": [
+        "look",
+        "search",
+        "follow",
+        "sing",
+        "dance",
+        "go"
+      ],
+      "places": [
+        "dell",
+        "farmyard",
+        "meadow"
+      ],
+      "guestLeads": [
+        "Little Bo Peep"
+      ],
+      "basis": "Page title, track titles, page copy and selected lyric vocabulary.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/the-farmers-in-the-dell/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "bat-and-fruit",
+      "page": "carlos-the-bat",
+      "subjects": [
+        "bat",
+        "fruit",
+        "mangoes",
+        "bananas",
+        "pears"
+      ],
+      "actions": [
+        "flap",
+        "fly",
+        "dance",
+        "share",
+        "offer",
+        "sing",
+        "join"
+      ],
+      "places": [
+        "bat house",
+        "dance floor"
+      ],
+      "guestLeads": [
+        "Michael Finnegan",
+        "Ember"
+      ],
+      "basis": "Official Carlos song page and selected lyric vocabulary; Michael Finnegan and Ember are supporting/guest leads, not core-cast additions.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "stars-and-chocolate",
+      "page": "twinkle-twinkle-yellow-car",
+      "subjects": [
+        "yellow car",
+        "chocolate bar",
+        "star",
+        "little star",
+        "little chocolate"
+      ],
+      "actions": [
+        "twinkle",
+        "shine",
+        "dance",
+        "boogie",
+        "spot",
+        "turn",
+        "hear"
+      ],
+      "places": [
+        "kitchen",
+        "sky",
+        "dance floor"
+      ],
+      "guestLeads": [
+        "Ember"
+      ],
+      "basis": "Page title, track titles, page copy and selected lyric vocabulary; Ember's bonus-track association is not a core-cast claim.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/twinkle-twinkle-yellow-car/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "hill-and-pail",
+      "page": "jack-and-jill",
+      "subjects": [
+        "Jack",
+        "Jill",
+        "hill",
+        "pail",
+        "water",
+        "crown",
+        "knick-knack",
+        "paddywhack"
+      ],
+      "actions": [
+        "climb",
+        "fall",
+        "tumble",
+        "march",
+        "walk",
+        "run",
+        "go"
+      ],
+      "places": [
+        "hill",
+        "top",
+        "bottom"
+      ],
+      "guestLeads": [
+        "Jack",
+        "Jill"
+      ],
+      "basis": "Page title, track titles, page copy and selected lyric vocabulary; Jack and Jill are nursery-rhyme guests.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/jack-and-jill/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "mountain-arrival",
+      "page": "coming-round-the-mountain",
+      "subjects": [
+        "mountain",
+        "horses",
+        "pyjamas",
+        "Grandma",
+        "chicken",
+        "dumplings"
+      ],
+      "actions": [
+        "come",
+        "drive",
+        "meet",
+        "wear",
+        "sleep",
+        "eat",
+        "go"
+      ],
+      "places": [
+        "mountain",
+        "kitchen"
+      ],
+      "guestLeads": [
+        "Grandma"
+      ],
+      "basis": "Track title and selected lyric vocabulary; relationships and scene assignments remain editorial.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/coming-round-the-mountain/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "snakes-and-motion",
+      "page": "five-silly-snakes",
+      "subjects": [
+        "snakes",
+        "sand",
+        "tree",
+        "sea",
+        "shoe",
+        "bee"
+      ],
+      "actions": [
+        "slither",
+        "wiggle",
+        "giggle",
+        "hiss",
+        "twist",
+        "slide",
+        "splash",
+        "curl",
+        "nap",
+        "chase",
+        "dance",
+        "count"
+      ],
+      "places": [
+        "sand",
+        "sea",
+        "tree"
+      ],
+      "guestLeads": [
+        "Five Silly Snakes"
+      ],
+      "basis": "Page title, track titles, page copy and selected lyric vocabulary.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/five-silly-snakes/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "bells-and-carols",
+      "page": "ding-dong-merrily-on-high",
+      "subjects": [
+        "bells",
+        "Christmas",
+        "carol"
+      ],
+      "actions": [
+        "ring",
+        "bounce",
+        "dance",
+        "wish",
+        "sing"
+      ],
+      "places": [
+        "Christmas dance floor"
+      ],
+      "guestLeads": [
+        "We Wish You a Merry Christmas"
+      ],
+      "basis": "Page title, track titles and page copy; song titles are not character claims.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/ding-dong-merrily-on-high/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "winter-lights",
+      "page": "star-lights-glow",
+      "subjects": [
+        "stars",
+        "lights",
+        "snow",
+        "manger",
+        "hay",
+        "owls",
+        "frost",
+        "cradles",
+        "trees",
+        "forests",
+        "meadows",
+        "rooftops",
+        "lakes",
+        "ridges"
+      ],
+      "actions": [
+        "glow",
+        "follow",
+        "shine",
+        "walk",
+        "dance",
+        "sing"
+      ],
+      "places": [
+        "snow",
+        "manger",
+        "forest",
+        "meadow",
+        "rooftop",
+        "lake",
+        "ridge"
+      ],
+      "guestLeads": [
+        "Away in a Manger"
+      ],
+      "basis": "Official Star Lights Glow page, linked track titles and selected lyric vocabulary.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "snow-boots-and-shuffle",
+      "page": "jingle-bells",
+      "subjects": [
+        "bells",
+        "snow boots",
+        "days of Christmas"
+      ],
+      "actions": [
+        "walk",
+        "dance",
+        "shuffle",
+        "jingle"
+      ],
+      "places": [
+        "snow",
+        "dance floor"
+      ],
+      "guestLeads": [
+        "Days of Christmas"
+      ],
+      "basis": "Page title, track titles and page copy.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/jingle-bells/",
+      "screeningStatus": "pending"
+    },
+    {
+      "id": "night-and-kings",
+      "page": "silent-night",
+      "subjects": [
+        "night",
+        "kings",
+        "manger"
+      ],
+      "actions": [
+        "sleep",
+        "jump",
+        "dance",
+        "sing",
+        "wish"
+      ],
+      "places": [
+        "night",
+        "manger"
+      ],
+      "guestLeads": [
+        "We Three Kings"
+      ],
+      "basis": "Page title, track titles and page copy.",
+      "sourceUrl": "https://kieransimkin.co.uk/bass-ben/silent-night/",
+      "screeningStatus": "pending"
+    }
+  ],
+  "reviewClusters": [
+    {
+      "tokens": [
+        "jump",
+        "hop"
+      ],
+      "kind": "overlapping-movement",
+      "status": "pending-review"
+    },
+    {
+      "tokens": [
+        "dance",
+        "boogie"
+      ],
+      "kind": "overlapping-dance-action",
+      "status": "pending-review"
+    },
+    {
+      "tokens": [
+        "shine",
+        "glow"
+      ],
+      "kind": "overlapping-light-action",
+      "status": "pending-review"
+    },
+    {
+      "tokens": [
+        "laugh",
+        "giggle"
+      ],
+      "kind": "overlapping-vocal-action",
+      "status": "pending-review"
+    },
+    {
+      "tokens": [
+        "run",
+        "walk"
+      ],
+      "kind": "related-locomotion",
+      "status": "pending-review"
+    },
+    {
+      "tokens": [
+        "wiggle",
+        "twist"
+      ],
+      "kind": "overlapping-movement",
+      "status": "pending-review"
+    },
+    {
+      "tokens": [
+        "nibble",
+        "munch",
+        "chomp"
+      ],
+      "kind": "overlapping-eating-action",
+      "status": "pending-review"
+    },
+    {
+      "tokens": [
+        "slither",
+        "slide"
+      ],
+      "kind": "overlapping-movement",
+      "status": "pending-review"
+    }
+  ],
+  "requiredChecks": [
+    "exact surface-form provenance",
+    "WordNet all-senses and derivational morphology",
+    "CMU pronunciation and stress-normalized homophone/near-homophone checks",
+    "spelling and token-boundary confusion",
+    "direct semantic similarity and contextual interchangeability",
+    "subject/action/object compatibility",
+    "distinct-referent review before treating alternatives as independent rank choices"
+  ]
+}
