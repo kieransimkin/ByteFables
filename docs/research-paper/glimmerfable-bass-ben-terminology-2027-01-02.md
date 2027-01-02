@@ -21,7 +21,7 @@ The following entries preserve the dossier's distinctions. The status field reco
 
 | Term | Typed category | Meaning in source | Bass Ben connection | Evidence class |
 |---|---|---|---|---|
-| Amen break | breakbeat-and-sampling | A brief funk drum break recorded in 1969 and later reworked as a major sampled break, particularly in jungle and drum & bass. | The Amen Snake's breakbeat rattle; the character name is a creator-confirmed play on the Amen Break. | dossier-described-cultural-context-and-creator-confirmed-pun |
+| Amen break | breakbeat-and-sampling | A brief funk drum break performed by Gregory Coleman on The Winstons' 1969 recording *Amen, Brother*, later reworked as a major sampled break, particularly in jungle and drum & bass. | The Amen Snake's breakbeat rattle; the character name is a creator-confirmed play on the Amen Break. | dossier-described-cultural-context-and-creator-confirmed-pun |
 | Bass / sub-bass | low-frequency-and-sound-system | Bass is the low-frequency foundation; sub-bass is the lowest range, valued for its physical impact in sound-system culture. | Bass Ben's name and Wob Wob's fictional subwoofer chest. | dossier-described |
 | Bassline | genre-and-scene | A narrower UK scene associated with Niche in Sheffield and northern speed-garage/4×4 culture; not a generic synonym for all bass music. | Cultural context for selected project excursions and the British bass family tree. | dossier-described-cultural-context |
 | Boom Sparks | fictional-character-vocabulary | Glowing effects described in Kandi Boom's archived profile when she dances and shares bracelets. | A named fictional effect and potential story motif; retain as a source-attested phrase rather than splitting into generic synonyms. | dossier-described-character-profile |
@@ -33,12 +33,12 @@ The following entries preserve the dossier's distinctions. The status field reco
 | Drop | rhythm-and-production | The energetic arrival or return of the beat and bass. | A natural event/action motif for dance-oriented stories. | dossier-described |
 | Drum & bass / D&B | genre-and-scene | A distinct British dance genre with breakbeat, bass and rhythmic innovation; the project's central melodic/liquid form. | The core musical identity and multiple release styles. | dossier-described |
 | Dubstep | genre-and-scene | A distinct UK bass form whose vocabulary includes moving bass timbres and the physical feeling of low frequencies. | One of the project's genre excursions and a context for wob/wub terminology. | dossier-described-cultural-context |
-| Flava | slang-and-character-wordplay | A slang form of flavour; the dossier notes the cultural term and avoids claiming a direct naming link to Flava D. | Flava Fish's name, aquatic rhythm and expressive flow; owner confirms British non-rhotic flavour pronunciation with the final R almost silent. | dossier-described; pronunciation owner-confirmed |
+| Flava | slang-and-character-wordplay | A slang form of flavour; the dossier's cited Collins entry describes it as African American in origin. This cultural note does not establish a direct Flava D naming link. | Flava Fish's name, aquatic rhythm and expressive flow; owner confirms British non-rhotic flavour pronunciation with the final R almost silent. | dossier-described; pronunciation owner-confirmed |
 | 4×4 / four-to-the-floor | rhythm-and-production | A four-to-the-floor pulse associated in the dossier with Niche's bassline approach. | A rhythm reference, not a literal number or vehicle term. | dossier-described-cultural-context |
 | Ginge | slang-and-character-wordplay | British informal slang for a ginger-haired person. | Disco Ginge's name and ginger-haired visual identity; owner confirms the pronunciation as gin-j with a soft j. | dossier-described; pronunciation owner-confirmed |
 | Hardcore | genre-and-scene | A dance style listed among the project's genre excursions and release variants. | A genre option for nursery-rhyme remixes. | dossier-described |
 | Hip-hop | genre-and-scene | A dance/music style listed among the project's genre excursions. | A genre option in the project's broad musical palette. | dossier-described |
-| Hoover | sound-design-and-character-wordplay | A raspy rave/D&B synth tone associated with a Roland Alpha Juno preset; the dossier also uses the vacuum-cleaner sense. | Wob Wob is a robot hoover that makes the bass-hoover sound. | dossier-described-and-creator-confirmed-triple-pun |
+| Hoover | sound-design-and-character-wordplay | A raspy rave/D&B synth tone associated with the Roland Alpha Juno's *What the* preset. The dossier attributes the preset to Eric Persing and notes that Hoover is the later vacuum-like name; the appliance sense supplies the robot-cleaner pun. | Wob Wob is a robot hoover that makes the bass-hoover sound. | dossier-described-and-creator-confirmed-triple-pun |
 | House | genre-and-scene | A dance style listed among the project's genre excursions. | Carlos the Bat has a Bat House Boom version; house is also part of the broader release palette. | dossier-described |
 | Hype | culture-and-performance | Crowd-energising performance and encouragement in a sound-system setting. | The Amen Snake's jungle-hype role. | dossier-described |
 | Jungle | genre-and-scene | A breakbeat- and sample-driven dance form connected in the dossier to rave, reggae/dancehall ideas and sub-heavy dancefloors. | The Amen Snake's jungle-hype identity and the project's rave-jungle imagery. | dossier-described-cultural-context |
@@ -110,7 +110,7 @@ The dossier describes the British bass family tree as a set of **distinct, inter
 - **House**, **hardcore**, **hip-hop** and **disco**: listed as separate project excursions.
 - **Jamaican sound-system, reggae and dub culture**: described as important roots of the wider bass-culture family tree.
 
-Kandi/PLUR is treated with the dossier's transatlantic qualification: kandi trading is especially associated with US rave culture, while the dossier notes UK practice without claiming UK invention or universal participation.
+Kandi/PLUR is treated with the dossier's transatlantic qualification: kandi trading is especially associated with US rave culture; the dossier discusses Frankie Bones' account of UK rave influence on PLUR's development in New York and gives a December 2026 London happy-hardcore event as evidence of UK practice. It does not claim UK invention or universal participation.
 
 ## Semantic and phonological screening
 
