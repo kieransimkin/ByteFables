@@ -1,0 +1,565 @@
+{
+  "schema": "BFL-bass-ben-official-catalogue/2",
+  "status": "reviewed-current-public-page-snapshot",
+  "asOf": "2027-01-02",
+  "provenance": {
+    "landingPage": {
+      "title": "Bass Ben & Friends – Nursery Rhyme Remixes",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "accessedAt": "2027-01-02"
+    },
+    "method": "Enumerated every song-family link under the landing page's Nursery Ch00ns and Winter tunes sections, then recorded each visible track row from its linked official page. No audio was downloaded and no lyric passages are stored.",
+    "units": "A track entry is one listed row on a song-family page. Mix variants and companion songs count as separate entries; this is not a count of unique compositions, album tracks, or all historical releases.",
+    "scopeLimitations": [
+      "Current publicly visible landing-page snapshot only; not an exhaustive release history.",
+      "The landing page describes Nursery Ch00ns as twenty tunes, while its eleven linked song-family pages expose fifty mix-level track rows; these are different counting units.",
+      "Some compositions appear in more than one page or in multiple mixes; no deduplication into unique compositions is attempted.",
+      "Unlisted, private, removed, scheduled, or future catalogue items are outside this snapshot."
+    ]
+  },
+  "summary": {
+    "songFamilyPages": 15,
+    "nurseryCh00nsPages": 11,
+    "winterTunePages": 4,
+    "trackEntries": 74,
+    "nurseryCh00nsTrackEntries": 50,
+    "winterTrackEntries": 24
+  },
+  "groups": [
+    {
+      "id": "can-i-have-a-snack",
+      "landingOrder": 1,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Kitchen disco",
+      "pageTitle": "Can I Have a Snack?",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/",
+      "tracks": [
+        {
+          "id": "can-i-have-a-snack:01",
+          "order": 1,
+          "title": "Can I have a snack? (Hardcore Drill)"
+        },
+        {
+          "id": "can-i-have-a-snack:02",
+          "order": 2,
+          "title": "Can I have a snack? (DnB Pop)"
+        },
+        {
+          "id": "can-i-have-a-snack:03",
+          "order": 3,
+          "title": "Can I have a snack? (Hip-hop version)"
+        },
+        {
+          "id": "can-i-have-a-snack:04",
+          "order": 4,
+          "title": "If you’re happy and you know it (Bass Ben Glitch)"
+        },
+        {
+          "id": "can-i-have-a-snack:05",
+          "order": 5,
+          "title": "London Bridge is burning down (Kandi Brick Mix)"
+        }
+      ],
+      "trackCount": 5
+    },
+    {
+      "id": "pop-goes-the-weasel",
+      "landingOrder": 2,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Ready, set, pop!",
+      "pageTitle": "Pop Goes the Weasel",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/pop-goes-the-weasel/",
+      "tracks": [
+        {
+          "id": "pop-goes-the-weasel:01",
+          "order": 1,
+          "title": "Pop goes the weasel (UK Garage)"
+        },
+        {
+          "id": "pop-goes-the-weasel:02",
+          "order": 2,
+          "title": "Pop goes the weasel (Tech House)"
+        },
+        {
+          "id": "pop-goes-the-weasel:03",
+          "order": 3,
+          "title": "Pop goes the weasel (Happy Hardcore)"
+        },
+        {
+          "id": "pop-goes-the-weasel:04",
+          "order": 4,
+          "title": "Three Blind Mice (Ragga Vibes)"
+        },
+        {
+          "id": "pop-goes-the-weasel:05",
+          "order": 5,
+          "title": "Three Blind Mice (Jungle Mix)"
+        },
+        {
+          "id": "pop-goes-the-weasel:06",
+          "order": 6,
+          "title": "Hickory Dickory Dock"
+        }
+      ],
+      "trackCount": 6
+    },
+    {
+      "id": "humpty-dumpty",
+      "landingOrder": 3,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Big bounces",
+      "pageTitle": "Humpty Dumpty",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/humpty-dumpty/",
+      "tracks": [
+        {
+          "id": "humpty-dumpty:01",
+          "order": 1,
+          "title": "Humpty Dumpty (Massive Euphoria VIP)"
+        },
+        {
+          "id": "humpty-dumpty:02",
+          "order": 2,
+          "title": "Humpty Dumpty (Baroque Bass Edit)"
+        },
+        {
+          "id": "humpty-dumpty:03",
+          "order": 3,
+          "title": "Humpty Dumpty (Pop VIP)"
+        },
+        {
+          "id": "humpty-dumpty:04",
+          "order": 4,
+          "title": "Here we go round the mulberry bush (Motown Beat)"
+        },
+        {
+          "id": "humpty-dumpty:05",
+          "order": 5,
+          "title": "Here we go round the mulberry bush (Electro Beat)"
+        },
+        {
+          "id": "humpty-dumpty:06",
+          "order": 6,
+          "title": "Mary had a lamb"
+        }
+      ],
+      "trackCount": 6
+    },
+    {
+      "id": "five-little-speckled-frogs",
+      "landingOrder": 4,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Count and jump",
+      "pageTitle": "Five Little Speckled Frogs",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/",
+      "tracks": [
+        {
+          "id": "five-little-speckled-frogs:01",
+          "order": 1,
+          "title": "Five Little Speckled Frogs (Bouncing Bass)"
+        },
+        {
+          "id": "five-little-speckled-frogs:02",
+          "order": 2,
+          "title": "Five Little Speckled Frogs (Tropical House)"
+        },
+        {
+          "id": "five-little-speckled-frogs:03",
+          "order": 3,
+          "title": "Five Little Speckled Frogs (Garage VIP)"
+        },
+        {
+          "id": "five-little-speckled-frogs:04",
+          "order": 4,
+          "title": "Five Little Ducks"
+        },
+        {
+          "id": "five-little-speckled-frogs:05",
+          "order": 5,
+          "title": "Monkeys on the bed"
+        }
+      ],
+      "trackCount": 5
+    },
+    {
+      "id": "hey-diddle-diddle",
+      "landingOrder": 5,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Dance to the moon",
+      "pageTitle": "Hey Diddle Diddle",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/hey-diddle-diddle/",
+      "tracks": [
+        {
+          "id": "hey-diddle-diddle:01",
+          "order": 1,
+          "title": "Hey Diddle Diddle (Big Beat Garage)"
+        },
+        {
+          "id": "hey-diddle-diddle:02",
+          "order": 2,
+          "title": "Hey Diddle Diddle (Big Beat Garage VIP)"
+        },
+        {
+          "id": "hey-diddle-diddle:03",
+          "order": 3,
+          "title": "The Ants Go Marching (Boom Bossa Bang)"
+        },
+        {
+          "id": "hey-diddle-diddle:04",
+          "order": 4,
+          "title": "The Ants Go Marching (Kandi Trap)"
+        }
+      ],
+      "trackCount": 4
+    },
+    {
+      "id": "the-farmers-in-the-dell",
+      "landingOrder": 6,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Farmyard party",
+      "pageTitle": "The Farmer’s in the Dell",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/the-farmers-in-the-dell/",
+      "tracks": [
+        {
+          "id": "the-farmers-in-the-dell:01",
+          "order": 1,
+          "title": "The Farmer's in the Dell (UK Garage)"
+        },
+        {
+          "id": "the-farmers-in-the-dell:02",
+          "order": 2,
+          "title": "The Farmer's in the Dell (UK Garage VIP)"
+        },
+        {
+          "id": "the-farmers-in-the-dell:03",
+          "order": 3,
+          "title": "Little Bo Peep (Funky Garage Mix)"
+        },
+        {
+          "id": "the-farmers-in-the-dell:04",
+          "order": 4,
+          "title": "Little Bo Peep (Euphoric Squelch Mix)"
+        },
+        {
+          "id": "the-farmers-in-the-dell:05",
+          "order": 5,
+          "title": "Little Bo Peep (Big Mambo Beat)"
+        }
+      ],
+      "trackCount": 5
+    },
+    {
+      "id": "carlos-the-bat",
+      "landingOrder": 7,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Bat dance",
+      "pageTitle": "Carlos the Bat",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+      "tracks": [
+        {
+          "id": "carlos-the-bat:01",
+          "order": 1,
+          "title": "Carlos the bat (Bat House Boom)"
+        },
+        {
+          "id": "carlos-the-bat:02",
+          "order": 2,
+          "title": "Carlos the bat (Liquid Vibes)"
+        },
+        {
+          "id": "carlos-the-bat:03",
+          "order": 3,
+          "title": "Michael Finnegan (Club Banger)"
+        },
+        {
+          "id": "carlos-the-bat:04",
+          "order": 4,
+          "title": "Michael Finnegan (Hardstyle Slant)"
+        },
+        {
+          "id": "carlos-the-bat:05",
+          "order": 5,
+          "title": "Michael Finnegan (Liquid VIP)"
+        }
+      ],
+      "trackCount": 5
+    },
+    {
+      "id": "twinkle-twinkle-yellow-car",
+      "landingOrder": 8,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Stars and chocolate",
+      "pageTitle": "Twinkle Twinkle Yellow Car",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/twinkle-twinkle-yellow-car/",
+      "tracks": [
+        {
+          "id": "twinkle-twinkle-yellow-car:01",
+          "order": 1,
+          "title": "Twinkle, Twinkle, Chocolate Bar (Big Beat Rave Mix)"
+        },
+        {
+          "id": "twinkle-twinkle-yellow-car:02",
+          "order": 2,
+          "title": "Twinkle, Twinkle, Chocolate Bar (Kandi Liquid Mix)"
+        },
+        {
+          "id": "twinkle-twinkle-yellow-car:03",
+          "order": 3,
+          "title": "Twinkle, Twinkle, Little Star (Kandi Liquid Mix)"
+        },
+        {
+          "id": "twinkle-twinkle-yellow-car:04",
+          "order": 4,
+          "title": "Twinkle, Twinkle, Little Star (Bass Ben Boogie)"
+        },
+        {
+          "id": "twinkle-twinkle-yellow-car:05",
+          "order": 5,
+          "title": "Twinkle, Twinkle, Little Star (Kandi Boom Pop Edit)"
+        },
+        {
+          "id": "twinkle-twinkle-yellow-car:06",
+          "order": 6,
+          "title": "Twinkle, Twinkle, Little Chocolate (Ember's Special Bonus Track)"
+        }
+      ],
+      "trackCount": 6
+    },
+    {
+      "id": "jack-and-jill",
+      "landingOrder": 9,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Up the hill",
+      "pageTitle": "Jack and Jill",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/jack-and-jill/",
+      "tracks": [
+        {
+          "id": "jack-and-jill:01",
+          "order": 1,
+          "title": "Jack and Jill (Garage Dub)"
+        },
+        {
+          "id": "jack-and-jill:02",
+          "order": 2,
+          "title": "Jack and Jill (Dubstep)"
+        },
+        {
+          "id": "jack-and-jill:03",
+          "order": 3,
+          "title": "Jack and Jill (Hardcore)"
+        },
+        {
+          "id": "jack-and-jill:04",
+          "order": 4,
+          "title": "Knick-Knack, Paddywhack"
+        },
+        {
+          "id": "jack-and-jill:05",
+          "order": 5,
+          "title": "Knick-Knack, Paddywhack (Pop Dance VIP)"
+        }
+      ],
+      "trackCount": 5
+    },
+    {
+      "id": "coming-round-the-mountain",
+      "landingOrder": 10,
+      "category": "nursery-ch00ns",
+      "landingLabel": "March along",
+      "pageTitle": "Coming Round the Mountain",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/coming-round-the-mountain/",
+      "tracks": [
+        {
+          "id": "coming-round-the-mountain:01",
+          "order": 1,
+          "title": "Coming round the mountain (Kandi Dancing)"
+        }
+      ],
+      "trackCount": 1
+    },
+    {
+      "id": "five-silly-snakes",
+      "landingOrder": 11,
+      "category": "nursery-ch00ns",
+      "landingLabel": "Count and wiggle",
+      "pageTitle": "Five Silly Snakes",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/five-silly-snakes/",
+      "tracks": [
+        {
+          "id": "five-silly-snakes:01",
+          "order": 1,
+          "title": "Five Silly Snakes"
+        },
+        {
+          "id": "five-silly-snakes:02",
+          "order": 2,
+          "title": "31 Days"
+        }
+      ],
+      "trackCount": 2
+    },
+    {
+      "id": "ding-dong-merrily-on-high",
+      "landingOrder": 12,
+      "category": "winter-tunes",
+      "landingLabel": "Ring the bells",
+      "pageTitle": "Ding Dong Merrily on High",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/ding-dong-merrily-on-high/",
+      "tracks": [
+        {
+          "id": "ding-dong-merrily-on-high:01",
+          "order": 1,
+          "title": "Ding Dong Merrily on High (Tropical Euphoria)"
+        },
+        {
+          "id": "ding-dong-merrily-on-high:02",
+          "order": 2,
+          "title": "Ding Dong Merrily on High (Bass Bounce)"
+        },
+        {
+          "id": "ding-dong-merrily-on-high:03",
+          "order": 3,
+          "title": "Ding Dong Merrily on High (Winter Dance)"
+        },
+        {
+          "id": "ding-dong-merrily-on-high:04",
+          "order": 4,
+          "title": "We Wish You A Merry Christmas (Bounce Back)"
+        },
+        {
+          "id": "ding-dong-merrily-on-high:05",
+          "order": 5,
+          "title": "We Wish You A Merry Christmas (Tropical House)"
+        },
+        {
+          "id": "ding-dong-merrily-on-high:06",
+          "order": 6,
+          "title": "We Wish You A Merry Christmas (Hardcore Drop)"
+        }
+      ],
+      "trackCount": 6
+    },
+    {
+      "id": "star-lights-glow",
+      "landingOrder": 13,
+      "category": "winter-tunes",
+      "landingLabel": "Snowy dance floor",
+      "pageTitle": "Star Lights Glow",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "tracks": [
+        {
+          "id": "star-lights-glow:01",
+          "order": 1,
+          "title": "Star Lights Glow (Mystery Liquid Kick)"
+        },
+        {
+          "id": "star-lights-glow:02",
+          "order": 2,
+          "title": "Star Lights Glow (Anthem)"
+        },
+        {
+          "id": "star-lights-glow:03",
+          "order": 3,
+          "title": "Away in a manger (Tropical Christmas)"
+        },
+        {
+          "id": "star-lights-glow:04",
+          "order": 4,
+          "title": "Away in a manger (Squelchy Shoes Version)"
+        },
+        {
+          "id": "star-lights-glow:05",
+          "order": 5,
+          "title": "Away in a manger (Nu-disco)"
+        },
+        {
+          "id": "star-lights-glow:06",
+          "order": 6,
+          "title": "Away in a manger (Tropical Breeze)"
+        }
+      ],
+      "trackCount": 6
+    },
+    {
+      "id": "jingle-bells",
+      "landingOrder": 14,
+      "category": "winter-tunes",
+      "landingLabel": "Jingle and shuffle",
+      "pageTitle": "Jingle Bells",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/jingle-bells/",
+      "tracks": [
+        {
+          "id": "jingle-bells:01",
+          "order": 1,
+          "title": "Jingle Bells (Walking through the snow)"
+        },
+        {
+          "id": "jingle-bells:02",
+          "order": 2,
+          "title": "Jingle Bells (Dance the night away)"
+        },
+        {
+          "id": "jingle-bells:03",
+          "order": 3,
+          "title": "Jingle Bells (Shuffle Groove)"
+        },
+        {
+          "id": "jingle-bells:04",
+          "order": 4,
+          "title": "Days of Christmas"
+        },
+        {
+          "id": "jingle-bells:05",
+          "order": 5,
+          "title": "Days of Christmas (UK Garage VIP)"
+        }
+      ],
+      "trackCount": 5
+    },
+    {
+      "id": "silent-night",
+      "landingOrder": 15,
+      "category": "winter-tunes",
+      "landingLabel": "Christmas mixes",
+      "pageTitle": "Silent Night",
+      "pageUrl": "https://kieransimkin.co.uk/bass-ben/silent-night/",
+      "tracks": [
+        {
+          "id": "silent-night:01",
+          "order": 1,
+          "title": "Silent Night (Dubby Night)"
+        },
+        {
+          "id": "silent-night:02",
+          "order": 2,
+          "title": "Silent Night (Jump Up)"
+        },
+        {
+          "id": "silent-night:03",
+          "order": 3,
+          "title": "Silent Night (Euphoric Dub)"
+        },
+        {
+          "id": "silent-night:04",
+          "order": 4,
+          "title": "Silent Night (Jazzy Night)"
+        },
+        {
+          "id": "silent-night:05",
+          "order": 5,
+          "title": "We Three Kings (Kandi Trap)"
+        },
+        {
+          "id": "silent-night:06",
+          "order": 6,
+          "title": "We Three Kings (Headspin VIP)"
+        },
+        {
+          "id": "silent-night:07",
+          "order": 7,
+          "title": "We Three Kings (Kandi Pop)"
+        }
+      ],
+      "trackCount": 7
+    }
+  ]
+}

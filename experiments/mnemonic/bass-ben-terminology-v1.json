@@ -1,0 +1,747 @@
+{
+  "schema": "BFL-bass-ben-terminology/1",
+  "status": "artist-dossier-indexed-pending-lexical-and-contextual-review",
+  "asOf": "2027-01-02",
+  "provenance": {
+    "sourceType": "user-supplied artist-owned creative dossier",
+    "title": "Bass Ben & Friends — Creative Dossier",
+    "preparedOn": "2027-01-02",
+    "preparedFor": "Kieran Simkin",
+    "filename": "Bass Ben & Friends - Creative Dossier(1).html",
+    "sha256": "d2b519a56719f2f3d4faaadb779cabe3e29c7d18f3f21532a337b10095974eed",
+    "byteLength": 5302984,
+    "relevantSections": [
+      "01 / The kitchen rave that started it all",
+      "02 / The cultural DNA",
+      "03 / Meet the crew",
+      "04 / The wider universe",
+      "05 / Decode the in-jokes",
+      "06 / The records are the world-building",
+      "07 / Visual identity and continuity",
+      "07B / Reference backdrops & style hints"
+    ],
+    "handling": "The dossier is the primary source for creator-specific origin, character descriptions, pronunciation cues and project wordplay. Its cited cultural literature is retained as a source trail but was not independently re-verified in this corpus-ingestion step.",
+    "privacy": "The dossier labels itself a private working reference and advises public-use review for family details. Do not expose family details in public-facing examples without separate approval.",
+    "aliasPronunciationPack": "experiments/mnemonic/bass-ben-alias-pronunciations-v1.json",
+    "pronunciationRelationship": "The existing owner-pronunciation pack is the machine-readable ARPAbet authority used by the lexical pipeline; this corpus repeats readable cues for editorial use and must not silently replace its phoneme transcriptions."
+  },
+  "origin": {
+    "status": "creator-confirmed",
+    "summary": "Music to dance around the kitchen with Ember and Enya, combining nursery-rhyme playfulness with the Amen breaks, pumping basslines and energy missing from traditional nursery-rhyme recordings.",
+    "creativePromise": "Music children want to play again and grown-ups genuinely want to dance to; the nursery-rhyme playfulness works for children while sound-system and DJ jokes reward adults.",
+    "coreSound": "Melodic liquid drum & bass with bouncy UK garage-influenced rhythms.",
+    "excursions": [
+      "house",
+      "jungle",
+      "dubstep",
+      "hardcore",
+      "hip-hop",
+      "disco"
+    ],
+    "albumClaim": {
+      "title": "Nursery Ch00ns",
+      "trackCount": 20,
+      "unit": "album track count stated in the dossier; not comparable to song-family page rows or mix-level catalogue entries"
+    }
+  },
+  "terminology": [
+    {
+      "id": "amen-break",
+      "term": "Amen break",
+      "category": "breakbeat-and-sampling",
+      "meaning": "A brief funk drum break performed by Gregory Coleman on The Winstons' 1969 recording Amen, Brother, later reworked as a major sampled break, particularly in jungle and drum & bass.",
+      "bassBenLink": "The Amen Snake's breakbeat rattle; the character name is a creator-confirmed play on the Amen Break.",
+      "evidence": "dossier-described-cultural-context-and-creator-confirmed-pun",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "bass-sub",
+      "term": "Bass / sub-bass",
+      "category": "low-frequency-and-sound-system",
+      "meaning": "Bass is the low-frequency foundation; sub-bass is the lowest range, valued for its physical impact in sound-system culture.",
+      "bassBenLink": "Bass Ben's name and Wob Wob's fictional subwoofer chest.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "bassline",
+      "term": "Bassline",
+      "category": "genre-and-scene",
+      "meaning": "A narrower UK scene associated with Niche in Sheffield and northern speed-garage/4×4 culture; not a generic synonym for all bass music.",
+      "bassBenLink": "Cultural context for selected project excursions and the British bass family tree.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "boom-sparks",
+      "term": "Boom Sparks",
+      "category": "fictional-character-vocabulary",
+      "meaning": "Glowing effects described in Kandi Boom's archived profile when she dances and shares bracelets.",
+      "bassBenLink": "A named fictional effect and potential story motif; retain as a source-attested phrase rather than splitting into generic synonyms.",
+      "evidence": "dossier-described-character-profile",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "bounce",
+      "term": "Bounce",
+      "category": "rhythm-and-dance",
+      "meaning": "Rhythmic movement; also used to describe the project's bouncy UK garage-influenced rhythms.",
+      "bassBenLink": "Dance movement and the energetic feel of the music.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "breakbeats",
+      "term": "Breakbeats",
+      "category": "rhythm-and-production",
+      "meaning": "Chopped or reworked drum-break rhythms central to the dossier's account of jungle and drum & bass.",
+      "bassBenLink": "The Amen Snake's rattling breakbeats and the project's rhythmic DNA.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "call-and-response",
+      "term": "Call-and-response",
+      "category": "sound-system-and-crowd-language",
+      "meaning": "Audience response and crowd interaction named in the dossier alongside MCs and sound-system traditions.",
+      "bassBenLink": "A possible participatory story and dancefloor structure; keep as a social interaction pattern rather than a single action verb.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "choon",
+      "term": "Choon / ch00ns",
+      "category": "slang-and-release-language",
+      "meaning": "British slang for a tune someone enjoys; ch00ns is the stylised spelling used in the Nursery Ch00ns album title.",
+      "bassBenLink": "The album title turns nursery rhymes into dance tunes.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "disco",
+      "term": "Disco",
+      "category": "genre-and-scene",
+      "meaning": "A dance style and retro/funk reference in the dossier.",
+      "bassBenLink": "Disco Ginge's theatrical funk identity and the cross-generational dancefloor aesthetic.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "dj",
+      "term": "DJ",
+      "category": "culture-and-performance",
+      "meaning": "A disc-jockey role referenced through DJ guides, DJ actions and alternate DJ versions of tunes.",
+      "bassBenLink": "The Amen Snake's part-DJ-guide role and the release-mix vocabulary.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "drop",
+      "term": "Drop",
+      "category": "rhythm-and-production",
+      "meaning": "The energetic arrival or return of the beat and bass.",
+      "bassBenLink": "A natural event/action motif for dance-oriented stories.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "drum-and-bass",
+      "term": "Drum & bass / D&B",
+      "category": "genre-and-scene",
+      "meaning": "A distinct British dance genre with breakbeat, bass and rhythmic innovation; the project's central melodic/liquid form.",
+      "bassBenLink": "The core musical identity and multiple release styles.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "dubstep",
+      "term": "Dubstep",
+      "category": "genre-and-scene",
+      "meaning": "A distinct UK bass form whose vocabulary includes moving bass timbres and the physical feeling of low frequencies.",
+      "bassBenLink": "One of the project's genre excursions and a context for wob/wub terminology.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "family-safe-rave",
+      "term": "Family-safe rave",
+      "category": "project-origin-and-scene",
+      "meaning": "The dossier's framing of portable rave-culture elements—friendship, colourful lights, rhythmic movement, silliness and music—for a family setting.",
+      "bassBenLink": "The creative promise that children enjoy the nursery-rhyme playfulness while adults recognise the sound-system and DJ references.",
+      "evidence": "dossier-described-project-framing",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "flava",
+      "term": "Flava",
+      "category": "slang-and-character-wordplay",
+      "meaning": "A slang form of flavour; the dossier's cited Collins entry describes it as African American in origin. This cultural note does not establish a direct Flava D naming link.",
+      "bassBenLink": "Flava Fish's name, aquatic rhythm and expressive flow; owner confirms British non-rhotic flavour pronunciation with the final R almost silent.",
+      "evidence": "dossier-described; pronunciation owner-confirmed",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "four-to-the-floor",
+      "term": "4×4 / four-to-the-floor",
+      "category": "rhythm-and-production",
+      "meaning": "A four-to-the-floor pulse associated in the dossier with Niche's bassline approach.",
+      "bassBenLink": "A rhythm reference, not a literal number or vehicle term.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "ginge",
+      "term": "Ginge",
+      "category": "slang-and-character-wordplay",
+      "meaning": "British informal slang for a ginger-haired person.",
+      "bassBenLink": "Disco Ginge's name and ginger-haired visual identity; owner confirms the pronunciation as gin-j with a soft j.",
+      "evidence": "dossier-described; pronunciation owner-confirmed",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "hardcore",
+      "term": "Hardcore",
+      "category": "genre-and-scene",
+      "meaning": "A dance style listed among the project's genre excursions and release variants.",
+      "bassBenLink": "A genre option for nursery-rhyme remixes.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "hip-hop",
+      "term": "Hip-hop",
+      "category": "genre-and-scene",
+      "meaning": "A dance/music style listed among the project's genre excursions.",
+      "bassBenLink": "A genre option in the project's broad musical palette.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "hoover",
+      "term": "Hoover",
+      "category": "sound-design-and-character-wordplay",
+      "meaning": "A raspy rave/D&B synth tone associated with the Roland Alpha Juno's What the preset. The dossier attributes the preset to Eric Persing and notes that Hoover is the later vacuum-like name; the appliance sense supplies the robot-cleaner pun.",
+      "bassBenLink": "Wob Wob is a robot hoover that makes the bass-hoover sound.",
+      "evidence": "dossier-described-and-creator-confirmed-triple-pun",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "house",
+      "term": "House",
+      "category": "genre-and-scene",
+      "meaning": "A dance style listed among the project's genre excursions.",
+      "bassBenLink": "Carlos the Bat has a Bat House Boom version; house is also part of the broader release palette.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "hype",
+      "term": "Hype",
+      "category": "culture-and-performance",
+      "meaning": "Crowd-energising performance and encouragement in a sound-system setting.",
+      "bassBenLink": "The Amen Snake's jungle-hype role.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "jungle",
+      "term": "Jungle",
+      "category": "genre-and-scene",
+      "meaning": "A breakbeat- and sample-driven dance form connected in the dossier to rave, reggae/dancehall ideas and sub-heavy dancefloors.",
+      "bassBenLink": "The Amen Snake's jungle-hype identity and the project's rave-jungle imagery.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "kandi",
+      "term": "Kandi",
+      "category": "community-and-values",
+      "meaning": "Brightly coloured, often handmade bead jewellery; trading bracelets can express friendship and recognition.",
+      "bassBenLink": "Kandi Boom's beads, bracelets, candy imagery and friendship-led powers.",
+      "evidence": "dossier-described-cultural-context; owner confirms pronunciation like candy",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "kandi-trading",
+      "term": "Kandi trading",
+      "category": "community-and-values",
+      "meaning": "Exchanging brightly coloured handmade bead bracelets as a gesture of friendship and recognition.",
+      "bassBenLink": "Kandi Boom's sharing and friendship motifs; the dossier describes a transatlantic history and current UK practice without claiming UK invention or universal participation.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "kitchen-disco",
+      "term": "Kitchen disco",
+      "category": "project-origin-and-scene",
+      "meaning": "The domestic family dancefloor that expresses the project's original creative motivation.",
+      "bassBenLink": "The creator-confirmed origin: music to dance around the kitchen with Ember and Enya.",
+      "evidence": "creator-confirmed-origin",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "kitchen-rave",
+      "term": "Kitchen rave",
+      "category": "project-origin-and-scene",
+      "meaning": "The domestic dancefloor concept at the centre of the creator-confirmed origin story.",
+      "bassBenLink": "Music to dance around the kitchen with Ember and Enya; the project began by bringing nursery-rhyme playfulness and grown-up bass energy together.",
+      "evidence": "creator-confirmed-origin",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "liquid",
+      "term": "Liquid",
+      "category": "genre-and-scene",
+      "meaning": "A melodic, soulful drum & bass descriptor in the dossier, not a synonym for all D&B.",
+      "bassBenLink": "The project's melodic D&B centre and the Carlos the Bat Liquid Vibes release.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "massive",
+      "term": "Massive",
+      "category": "culture-and-performance",
+      "meaning": "A crowd/audience term grouped in the dossier with MC and hype language.",
+      "bassBenLink": "Potential call-and-response or audience-address vocabulary; no fixed character catchphrase is established.",
+      "evidence": "dossier-described-with-limited-definition",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "mc",
+      "term": "MC",
+      "category": "culture-and-performance",
+      "meaning": "Master of ceremonies; in this context a crowd energiser associated with hype and call-and-response.",
+      "bassBenLink": "The Amen Snake is described as part DJ guide and part jungle MC.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "niche",
+      "term": "Niche",
+      "category": "genre-and-scene",
+      "meaning": "A Sheffield club/scene reference connected to northern bassline and four-to-the-floor culture.",
+      "bassBenLink": "Historical context only; the dossier explicitly warns against applying it as a label for every Bass Ben song.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "nursery-ch00ns",
+      "term": "Nursery Ch00ns",
+      "category": "release-and-project-language",
+      "meaning": "The stylised album title combining nursery rhymes with British slang choon/ch00ns for an enjoyable tune.",
+      "bassBenLink": "The 20-track album is described as the clearest expression of the project's nursery-rhyme-meets-dancefloor concept.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "plur",
+      "term": "PLUR",
+      "category": "community-and-values",
+      "meaning": "Peace, Love, Unity and Respect; the dossier describes a transatlantic history and cautions against claiming UK invention of kandi.",
+      "bassBenLink": "A values reference for welcoming others, friendship and family-safe rave imagery.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "pull-up",
+      "term": "Pull-up",
+      "category": "dj-actions",
+      "meaning": "A crowd-responsive record restart, grouped with rewind in the dossier.",
+      "bassBenLink": "A cultural analogue for Rewind the Cat's replay mechanic; do not assume it is a distinct action from rewind in the codec.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "rave",
+      "term": "Rave",
+      "category": "culture-and-scene",
+      "meaning": "A dancefloor and community context connected in the dossier to sound-system traditions, jungle, kandi and shared movement; not a single interchangeable genre label.",
+      "bassBenLink": "The project's neon, kandi and family-safe kitchen-rave imagination.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "reggae-dub",
+      "term": "Reggae / dub",
+      "category": "sound-system-roots",
+      "meaning": "Jamaican sound-system, reggae and dub culture are described as important roots of bass culture and its British evolution.",
+      "bassBenLink": "Cultural and rhythmic roots for the project's jungle/D&B family tree.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "rewind",
+      "term": "Rewind",
+      "category": "dj-actions",
+      "meaning": "Restarting a record in response to crowd energy; the dossier pairs it with pull-up and sound-system roots.",
+      "bassBenLink": "Rewind the Cat's magic collar replays a few seconds of music and gives the crew a second chance.",
+      "evidence": "dossier-described-and-character-profile",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "selector",
+      "term": "Selector",
+      "category": "culture-and-performance",
+      "meaning": "A named role in the sound-system tradition, presented in the dossier alongside MCs and audience response.",
+      "bassBenLink": "A contextual role for DJ-led story or scene vocabulary; no named Bass Ben character is assigned this role by this record.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "sound-system",
+      "term": "Sound system",
+      "category": "culture-and-performance",
+      "meaning": "A tradition involving sound systems, selectors, MCs and audience response, with Jamaican reggae/dub roots and Black British evolution.",
+      "bassBenLink": "The project's bass culture, crowd energy, rewind/pull-up language and family-friendly dancefloor imagery.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "speed-garage",
+      "term": "Speed garage",
+      "category": "genre-and-scene",
+      "meaning": "A related UK garage lineage named in the dossier's account of northern bassline development.",
+      "bassBenLink": "Context for the wider British bass family tree, not a label for every track.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "swing",
+      "term": "Swing",
+      "category": "rhythm-and-production",
+      "meaning": "A rhythmic quality named alongside syncopation, bass and vocals in the dossier's UK garage description.",
+      "bassBenLink": "A possible rhythm descriptor for story and music motifs.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "syncopation",
+      "term": "Syncopation",
+      "category": "rhythm-and-production",
+      "meaning": "A rhythmic feature named in the dossier's description of UK garage.",
+      "bassBenLink": "A possible rhythm descriptor for story and music motifs, not a character or setting fact.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "uk-garage",
+      "term": "UK garage",
+      "category": "genre-and-scene",
+      "meaning": "A distinct style associated with syncopated beats, swing, bass and vocals.",
+      "bassBenLink": "A rhythmic influence on the project's bouncy core and several release mixes.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "vip",
+      "term": "VIP",
+      "category": "release-and-dj-language",
+      "meaning": "Variation In Production, often a different DJ version of a tune.",
+      "bassBenLink": "Garage VIP, Liquid VIP and Pop VIP release variants.",
+      "evidence": "dossier-described",
+      "lexicalStatus": "pending",
+      "confusability": "Do not silently expand this as Very Important Person in this music context."
+    },
+    {
+      "id": "wob-wub",
+      "term": "Wob / wub",
+      "category": "sound-design-and-onomatopoeia",
+      "meaning": "Sound-imitating spellings for modulated, moving bass timbre, particularly in UK dubstep vocabulary.",
+      "bassBenLink": "Wob Wob the Robot's name and bass-machine identity.",
+      "evidence": "dossier-described; owner confirms Wob is pronounced as spelled",
+      "lexicalStatus": "pending",
+      "confusability": "Treat wob and wub as related spellings/sounds requiring pronunciation and semantic screening, not automatically independent encoding choices."
+    }
+  ],
+  "characterWordplay": [
+    {
+      "id": "bass-ben",
+      "name": "Bass Ben",
+      "canonStatus": "official-website-character",
+      "wordplay": "Bass connects the lead character to low frequencies and sound-system bass culture; the name is also alliterative.",
+      "storyFunction": "Sets the groove, invites others to dance and makes the room feel alive.",
+      "evidence": "dossier §03"
+    },
+    {
+      "id": "kandi-boom",
+      "name": "Kandi Boom",
+      "canonStatus": "official-website-character",
+      "wordplay": "Kandi evokes bead jewellery and is pronounced like candy; Boom evokes the thump of a kick or speaker.",
+      "storyFunction": "Leads play, kindness, creativity and teamwork; archived profile describes Boom Sparks when she dances.",
+      "evidence": "dossier §03; pronunciation owner-confirmed"
+    },
+    {
+      "id": "disco-ginge",
+      "name": "Disco Ginge",
+      "canonStatus": "official-website-character",
+      "wordplay": "Ginge is British informal slang for a ginger-haired person; disco points to dancefloor and funk heritage.",
+      "storyFunction": "Teaches dance moves and brings retro sparkle, light shows and musical time-warping.",
+      "evidence": "dossier §03; pronunciation owner-confirmed"
+    },
+    {
+      "id": "rewind-the-cat",
+      "name": "Rewind the Cat",
+      "canonStatus": "official-website-character",
+      "wordplay": "Rewind/pull-up becomes a story power through a collar that replays a few seconds of music.",
+      "aliases": [
+        "Re-Re"
+      ],
+      "storyFunction": "Comic relief and a forgiving second chance when a tricky moment needs retrying.",
+      "evidence": "dossier §03"
+    },
+    {
+      "id": "wob-wob",
+      "name": "Wob Wob the Robot",
+      "canonStatus": "official-website-character",
+      "wordplay": "Triple reference: Robby the Robot from Forbidden Planet; wob/moving bass; Hoover synth tone plus literal vacuum cleaner.",
+      "storyFunction": "Generates beats, cleans the floor and supplies slapstick, sometimes vacuuming the wrong object.",
+      "evidence": "dossier §03; creator confirms all three references and pronunciation Wob as spelled"
+    },
+    {
+      "id": "amen-snake",
+      "name": "The Amen Snake",
+      "canonStatus": "official-website-character",
+      "wordplay": "Creator-confirmed play on the Amen Break.",
+      "storyFunction": "Part DJ guide and part jungle MC; makes rhythmic hisses and breakbeats with a vinyl-shaped tail rattle.",
+      "evidence": "dossier §03"
+    },
+    {
+      "id": "flava-fish",
+      "name": "Flava Fish",
+      "canonStatus": "official-website-character",
+      "wordplay": "Flava is a slang form of flavour; the fish's musical flow makes the name apt. No direct naming inspiration from Flava D is established.",
+      "storyFunction": "Aquatic rhythm specialist communicating through bubbles and funky moves.",
+      "evidence": "dossier §03; pronunciation owner-confirmed"
+    },
+    {
+      "id": "granny-boom",
+      "name": "Granny Boom",
+      "canonStatus": "official-website-character",
+      "wordplay": "Boom evokes the beat and the boombox purse.",
+      "storyFunction": "Warmth, retro stories, remix magic and encouragement across generations.",
+      "sourceVariant": "An older source heading says Grammy Boom; current site and media pack consistently use Granny Boom.",
+      "evidence": "dossier §03"
+    },
+    {
+      "id": "carlos-the-bat",
+      "name": "Carlos the Bat",
+      "canonStatus": "song-established-guest",
+      "wordplay": "No separate name etymology is supplied.",
+      "storyFunction": "Friendly fruit-bat song character associated with Drusillas Zoo, fruit, upside-down hanging, flapping and a gentle dance routine.",
+      "evidence": "dossier §04; exact real animal identity is not independently verified"
+    },
+    {
+      "id": "go-faster-snail",
+      "name": "Go-Faster Snail",
+      "canonStatus": "creator-established-character",
+      "wordplay": "The name creates a speed-versus-slow-creature joke; exact naming origin is not established.",
+      "storyFunction": "No official appearance, backstory or signature accessory is established in the reviewed dossier.",
+      "evidence": "dossier §04; do not invent costume or substitute art"
+    }
+  ],
+  "pronunciations": [
+    {
+      "term": "Kandi",
+      "cue": "Pronounced like candy.",
+      "authority": "owner-confirmed",
+      "source": "dossier §03 and prior creator instruction"
+    },
+    {
+      "term": "Ginge",
+      "cue": "Pronounced gin-j, with a soft j.",
+      "authority": "owner-confirmed",
+      "source": "dossier §03 and prior creator instruction"
+    },
+    {
+      "term": "Wob",
+      "cue": "Pronounced as spelled.",
+      "authority": "owner-confirmed",
+      "source": "prior creator instruction"
+    },
+    {
+      "term": "Flava",
+      "cue": "Pronounced like British non-rhotic flavour; the final R is almost silent.",
+      "authority": "owner-confirmed",
+      "source": "dossier §03 and prior creator instruction"
+    }
+  ],
+  "lexicalAndSemanticClusters": [
+    {
+      "terms": [
+        "rewind",
+        "pull-up"
+      ],
+      "relation": "overlapping DJ restart action",
+      "policy": "Keep as one concept cluster unless contextual review demonstrates distinct referents; do not inflate choice count."
+    },
+    {
+      "terms": [
+        "wob",
+        "wub"
+      ],
+      "relation": "related sound-imitating spellings for moving bass timbre",
+      "policy": "Run pronunciation and near-spelling checks; do not assume independent rank choices."
+    },
+    {
+      "terms": [
+        "kandi",
+        "candy"
+      ],
+      "relation": "owner-confirmed homophonic pronunciation with distinct cultural/ordinary senses",
+      "policy": "Use pronunciation-aware lexical screening and retain the intended proper-name/culture distinction."
+    },
+    {
+      "terms": [
+        "bass",
+        "sub-bass"
+      ],
+      "relation": "overlapping low-frequency domain, with sub-bass narrower",
+      "policy": "Do not treat as unrestricted synonyms."
+    },
+    {
+      "terms": [
+        "jungle",
+        "drum & bass"
+      ],
+      "relation": "closely related but distinct genres",
+      "policy": "Preserve genre distinctions; no generic synonym substitution."
+    },
+    {
+      "terms": [
+        "UK garage",
+        "bassline",
+        "speed garage"
+      ],
+      "relation": "related but distinct scene/genre labels",
+      "policy": "Keep historical and regional qualifiers; do not collapse into one genre."
+    },
+    {
+      "terms": [
+        "liquid",
+        "drum & bass"
+      ],
+      "relation": "substyle/descriptor relation",
+      "policy": "Liquid is a melodic/soulful D&B descriptor, not a separate interchangeable synonym for all D&B."
+    },
+    {
+      "terms": [
+        "hoover",
+        "vacuum cleaner"
+      ],
+      "relation": "deliberate double meaning",
+      "policy": "Context must disambiguate synth tone from literal cleaning appliance."
+    },
+    {
+      "terms": [
+        "VIP",
+        "very important person"
+      ],
+      "relation": "domain-specific acronym ambiguity",
+      "policy": "In release/mix context VIP means Variation In Production."
+    },
+    {
+      "terms": [
+        "4×4",
+        "four-to-the-floor"
+      ],
+      "relation": "rhythmic notation and expansion",
+      "policy": "Do not treat as generic numeric or vehicle vocabulary."
+    }
+  ],
+  "actionMotifs": {
+    "sourceAttested": [
+      "count",
+      "clap",
+      "hop",
+      "flap",
+      "march",
+      "spin",
+      "dance",
+      "tap",
+      "tiptoe",
+      "turn",
+      "sway",
+      "purr",
+      "share",
+      "invite",
+      "replay",
+      "retry",
+      "clean",
+      "generate beats",
+      "make rhythmic hisses",
+      "make breakbeats"
+    ],
+    "status": "source-derived action and mechanic candidates, not a complete or canonically exhaustive event graph",
+    "lexicalPolicy": "Near-synonymous movement verbs and overlapping actions must be screened before being admitted as independent encoding choices."
+  },
+  "sceneAndObjectMotifs": {
+    "settingsOrSceneLeads": [
+      "kitchen dancefloor",
+      "glowing dancefloor",
+      "Kandi's bedroom",
+      "aquarium",
+      "rave jungle",
+      "retro factory",
+      "festival",
+      "Drusillas Zoo"
+    ],
+    "propsAndVisualMotifs": [
+      "glowing headphones",
+      "UV beads",
+      "friendship bracelets",
+      "stars",
+      "rainbow lollipop necklace",
+      "candy-shaped mini speakers",
+      "disco-ball staff",
+      "magic collar",
+      "illuminated gauges",
+      "vacuum nozzle or hose",
+      "fictional subwoofer chest",
+      "soundwave scales",
+      "vinyl-shaped tail rattle",
+      "kandi tail bracelet",
+      "rhythmic bubbles",
+      "bubble beat machine",
+      "vinyl earrings",
+      "boombox purse"
+    ],
+    "status": "dossier-grounded visual and scene motifs; provisional reference backdrops are not canonical story events"
+  },
+  "genreRelations": {
+    "distinctInterconnected": [
+      "jungle",
+      "drum & bass",
+      "UK garage",
+      "bassline",
+      "dubstep",
+      "house",
+      "hardcore",
+      "hip-hop",
+      "disco"
+    ],
+    "roots": [
+      "Jamaican sound-system",
+      "reggae",
+      "dub"
+    ],
+    "explicitCaution": "The dossier says these forms are distinct and interconnected, not interchangeable labels. Bassline has a narrower UK scene meaning and should not be used as a generic name for all bass music."
+  },
+  "sourceBoundaries": [
+    "The eight official website characters are distinct from Carlos the Bat, a song-established guest, and Go-Faster Snail, a creator-established character.",
+    "Carlos is the song character; public zoo information does not independently identify a real individual animal as Carlos.",
+    "Go-Faster Snail's appearance, backstory and signature accessory are not established by the reviewed art or eight official profiles.",
+    "An older source says Grammy Boom; current site and media pack use Granny Boom.",
+    "Flava D is a cultural comparison only; no direct naming inspiration is established.",
+    "The dossier's style-board collages and provisional designs are not evidence of extra canonical characters or story events.",
+    "The dossier is a private working reference and flags family details for public-use review."
+  ],
+  "screeningRequirements": [
+    "Keep artist-owned wordplay and pronunciation cues separate from externally sourced cultural definitions and editorial interpretation.",
+    "Preserve genre distinctions and regional qualifiers.",
+    "Check all senses, derivational morphology, pronunciation, homophones, near-homophones, spelling confusability and contextual interchangeability.",
+    "Do not admit a candidate as a separate rank choice merely because it is a synonym, spelling variant, genre alias or overlapping movement verb.",
+    "Keep source-derived cultural terms, character names, scene motifs, props and actions as separately typed pools.",
+    "Do not promote a motif candidate to canon or a final codec choice without provenance and qualification.",
+    "Use bass-ben-alias-pronunciations-v1.json as the authoritative owner-supplied phoneme transcription for Kandi, Ginge, Wob and Flava; this glossary's human-readable cues are explanatory, not a replacement."
+  ]
+}
