@@ -9,6 +9,7 @@ from audit_bass_ben_terminology import audit
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = json.loads((ROOT / "experiments/mnemonic/bass-ben-terminology-v1.json").read_text())
+ALIAS_PACK = json.loads((ROOT / "experiments/mnemonic/bass-ben-alias-pronunciations-v1.json").read_text())
 
 
 class Sense:
@@ -51,7 +52,7 @@ class TerminologyAuditTests(unittest.TestCase):
                 "break": {"zipf": 4.0, "syllables": 1, "phones": ["B R EY1 K"]},
             },
         }
-        self.report = audit(CORPUS, self.evidence, FakeWordNet())
+        self.report = audit(CORPUS, self.evidence, FakeWordNet(), alias_pack=ALIAS_PACK)
         self.by_id = {row["id"]: row for row in self.report["terms"]}
 
     def test_single_word_is_only_a_candidate_for_semantic_review(self):
@@ -78,8 +79,10 @@ class TerminologyAuditTests(unittest.TestCase):
         wob = self.by_id["wob-wub"]
         cue = next(x for x in wob["tokens"] if x["token"] == "wob")
         self.assertEqual(cue["ownerPronunciationCue"], "Pronounced as spelled.")
+        self.assertEqual(cue["ownerPronunciationPack"]["primary"], ["W AA B"])
         kandi = self.by_id["kandi"]
         self.assertEqual(kandi["tokens"][0]["ownerPronunciationCue"], "Pronounced like candy.")
+        self.assertEqual(kandi["tokens"][0]["ownerPronunciationPack"]["primary"], ["K AE N D IY"])
 
     def test_no_lexical_result_bypasses_contextual_review(self):
         self.assertEqual(self.report["summary"]["terms"], len(CORPUS["terminology"]))
