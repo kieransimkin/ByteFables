@@ -99,6 +99,13 @@ The independent PR and post-merge runs matched on deterministic row outcomes, ca
 
 The v2 aggregator joins the original 32 candidate/size records from the pinned v1 frontier with the new 32-case-per-condition held-out panel. It retains the earlier frontier as a separate baseline and recomputes recovery, checksum-aware and lexical-quality Pareto views using the larger denominators. Recovery now rewards both held-out known- and unknown-position correct counts and separately penalises censored searches. No weighted composite or single winner is introduced.
 
+| Payload | Recovery frontier | Checksum-aware frontier | Lexical-quality frontier |
+|---|---:|---:|---:|
+| 256-bit (32 bytes) | 10 candidates | 6 candidates | 4 candidates |
+| 264-bit (33 bytes) | 6 candidates | 6 candidates | 5 candidates |
+
+These are tie-preserving non-dominated sets, not rankings. The generated v2 comparison is available as the `glimmerfable-qualified-frontier-v2` artifact from [workflow run 53239307230](https://github.com/kieransimkin/ByteFables/actions/runs/53239307230); the committed evidence files and aggregator make it reproducible after the artifact expires.
+
 The 21-word target for 256-bit payloads and 22-word target for 264-bit payloads remain unmet. The best observed schedules in this panel are 22 and 23 words respectively. Continue reducing word count only through the existing strict lexical-confusability, exact recovery, resource and full Bass Ben & Friends cast/setting coverage gates.
 
 ## Follow-up work
