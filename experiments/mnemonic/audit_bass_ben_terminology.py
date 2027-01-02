@@ -14,7 +14,7 @@ from pathlib import Path
 
 from nltk.corpus import wordnet as wn
 
-from build_frame_screened_openings import EVIDENCE_SHA
+EVIDENCE_SHA = "59c74871bb47ab164089a4b5935ba482c702a3b4ad74707c952350420fc509e3"
 
 DOMAIN = "BFL-glimmerfable-bass-ben-terminology-audit/1"
 TOKEN = re.compile(r"[a-z]+(?:'[a-z]+)?|[0-9]+(?:[×x][0-9]+)?|[a-z]+&[a-z]+")
