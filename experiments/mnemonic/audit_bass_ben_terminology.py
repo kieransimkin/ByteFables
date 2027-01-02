@@ -29,12 +29,13 @@ def surface_tokens(surface: str) -> list[str]:
     return TOKEN.findall(surface.casefold())
 
 
-def audit(corpus: dict, evidence: dict, wordnet=wn) -> dict:
+def audit(corpus: dict, evidence: dict, wordnet=wn, alias_pack: dict | None = None) -> dict:
     assert corpus["schema"] == "BFL-bass-ben-terminology/1"
     assert evidence["schema"] == "BFL-lexical-evidence/0"
     rows = []
     token_statuses = {}
     owner = {x["term"].casefold(): x["cue"] for x in corpus.get("pronunciations", [])}
+    aliases = (alias_pack or {}).get("entries", {})
 
     for item in corpus["terminology"]:
         tokens = surface_tokens(item["term"])
@@ -72,6 +73,7 @@ def audit(corpus: dict, evidence: dict, wordnet=wn) -> dict:
                 "syllables": syllables,
                 "phoneVariants": phones,
                 "ownerPronunciationCue": owner.get(token),
+                "ownerPronunciationPack": aliases.get(token),
                 "wordnetSenseCount": len(senses),
                 "wordnetSenses": sorted(s.name() for s in senses),
                 "morphology": lemmas,
