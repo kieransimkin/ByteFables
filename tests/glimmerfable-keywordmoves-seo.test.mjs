@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 
 const path=new URL('../data/keyword-research/bass-ben-keywordmoves-2027-01-02.json',import.meta.url);
 const data=JSON.parse(readFileSync(path,'utf8'));
+const catalogue=JSON.parse(readFileSync(new URL('../experiments/mnemonic/bass-ben-official-catalogue-v2.json',import.meta.url),'utf8'));
 
 test('KeywordMoves SEO snapshot preserves the completed native sweep totals',()=>{
  assert.equal(data.schema,'BFL-bass-ben-keywordmoves-research/1');
@@ -74,6 +75,36 @@ test('the five editorial target phrases are not presented as a volume ranking',(
  ]);
  assert.ok(targets.items.every(x=>x.intendedSurface&&x.evidence&&x.limitations.length>0));
  assert.equal(data.secondaryTests.length,2);
+});
+
+test('priority targets point only to verified assets and preserve exact genre/playlist caveats',()=>{
+ const targets=data.priorityTargets.items;
+ assert.equal(targets[0].assetMapping.kind,'collection');
+ assert.equal(targets[0].assetMapping.url,'https://kieransimkin.co.uk/bass-ben/');
+ assert.equal(targets[1].assetMapping.kind,'genre-matched-mix');
+ assert.deepEqual(targets[1].assetMapping.confirmedAssets.map(x=>x.trackId),['can-i-have-a-snack:02']);
+ assert.equal(targets[1].assetMapping.confirmedAssets[0].title,'Can I have a snack? (DnB Pop)');
+ assert.equal(targets[2].assetMapping.confirmedAssets.length,0);
+ assert.match(targets[2].assetMapping.status,/No dedicated listening-playlist URL is verified/);
+ assert.equal(targets[3].assetMapping.kind,'home-listening-collection');
+ assert.equal(targets[4].assetMapping.kind,'counting-tracks');
+ assert.deepEqual(targets[4].assetMapping.confirmedAssets.map(x=>x.trackId),[
+  'five-silly-snakes:01',
+  'five-little-speckled-frogs:01',
+  'five-little-speckled-frogs:02',
+  'five-little-speckled-frogs:03',
+  'five-little-speckled-frogs:04'
+ ]);
+ const officialTracks=new Map(catalogue.groups.flatMap(g=>g.tracks.map(t=>[t.id,{...t,pageUrl:g.pageUrl}])));
+ for(const target of targets){
+  for(const asset of target.assetMapping.confirmedAssets??[]){
+   const known=officialTracks.get(asset.trackId);
+   assert.ok(known,asset.trackId);
+   assert.equal(asset.title,known.title);
+   assert.equal(asset.pageUrl,known.pageUrl);
+  }
+ }
+ assert.equal(data.coverage.units.distinction.includes('74 visible track/mix rows'),true);
 });
 
 test('Wikimedia, Apple, historical UK and Search Console evidence retain their units and caveats',()=>{
