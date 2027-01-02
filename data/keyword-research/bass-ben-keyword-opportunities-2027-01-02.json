@@ -1,0 +1,693 @@
+{
+  "schema": "BFL-bass-ben-keyword-opportunity-expansion/1",
+  "asOf": "2027-01-02",
+  "status": "sanitised-public-research-digest",
+  "sourceOfTruth": {
+    "name": "KeywordMoves",
+    "version": "0.6.4",
+    "duplicateCollectionPipelineRequired": false,
+    "policy": "Use KeywordMoves for source collection, provider evidence and exports. ByteFables stores validated research snapshots and editorial interpretation; it must not duplicate keyword collection."
+  },
+  "provenance": {
+    "inputFiles": [
+      {
+        "name": "Bass Ben - Target Keyword Expansion Report(2).md",
+        "sha256": "59db517d82b39ed19e041831fd0f2cb58f2983d003054f8d3a7a838577ddd9d4",
+        "classification": "sanitised public digest derived from user-supplied report"
+      },
+      {
+        "name": "Bass Ben - Ranked Keyword Opportunities(2).csv",
+        "sha256": "fa6604d94d30b438c38c89dda1068835bd12622b4b77c121fab3449a4aa12bc3",
+        "classification": "sanitised public 16-row editorial ranking derived from user-supplied CSV"
+      }
+    ],
+    "originalReportDate": "2027-01-02",
+    "originalReportLabel": "Private strategy and evidence; complete",
+    "publicationTreatment": "Publish editorial recommendations and public-source evidence. Do not publish raw first-party analytics, raw Search Console exports, raw YouTube Studio metrics or account-specific data.",
+    "rawNativeExportsImported": false,
+    "rawNativeExportsNote": "The uploaded report summarizes the 260-row live YouTube review and nine-group shortlist, but the full native task journal/research-results/review CSV were not among the two uploaded files. This repository snapshot imports report-backed summaries and the complete sanitised 16-row ranking, not the raw 260 rows.",
+    "privateEvidenceWithheld": [
+      "Raw Google Search Console query/page/country rows and exact per-query metrics.",
+      "Exact first-party clicks, impressions, average positions and query/page joins.",
+      "Raw YouTube Studio search-term and video-performance exports, exact per-video metrics and denominators.",
+      "Channel-query share percentages, denominators and overlapping comparison-window values.",
+      "Account identifiers, credentials and access tokens, if present in any source export."
+    ],
+    "publicAggregateFirstPartySummary": "The report describes sparse first-party Search Console and channel-query signals relevant to the hub and selected exact recording pages. The samples are too small and some query/page/country joins are incomplete; they do not establish growth, conversion, ranking improvement or a causal relationship between a Google click and a music play. Raw values and account exports are withheld."
+  },
+  "researchRun": {
+    "explicitSeeds": 24,
+    "previousSeedDuplicates": 0,
+    "returnedTasks": 19,
+    "unavailableTasks": 5,
+    "returnedRows": 260,
+    "distinctNormalizedPhrases": 248,
+    "returnedTasksRetainingExactEffectiveSeed": 15,
+    "returnedTasksWithTransformedSeed": 4,
+    "rowDisposition": {
+      "transformedRowsHeld": 91,
+      "wrongOrUnverifiedIntent": 49,
+      "unreviewedOrHeld": 99,
+      "reviewedExpansions": 15,
+      "reviewedEchoes": 6
+    },
+    "reviewedDistinctCandidates": 21,
+    "shortlistCandidates": 9,
+    "shortlistGroups": 9,
+    "shortlistPolicy": "One candidate per group; no filler.",
+    "nativeShortlist": {
+      "eligibleCandidates": 20,
+      "editorialMixedIntentHold": 1
+    },
+    "requestReceipts": 38,
+    "maximumPlannedRequests": 48,
+    "unavailableTaskRequestCounts": "not recorded",
+    "retries": 0,
+    "paidRequests": 0,
+    "providerSubstitution": false,
+    "unavailableSeeds": [
+      "kids disco songs",
+      "nursery rhyme remixes",
+      "movement songs for toddlers",
+      "pop goes the weasel remix",
+      "can i have a snack song"
+    ],
+    "unavailableMeaning": "Unavailable tasks are missing observations, not zero demand."
+  },
+  "nineNativeCandidates": [
+    {
+      "keyword": "drum and bass children's songs",
+      "tier": "High",
+      "intent": "Exact family-plus-genre intent",
+      "status": "shortlisted",
+      "caveat": "Geography unknown; tier is within exact seed batch only."
+    },
+    {
+      "keyword": "nursery rhymes garage remix",
+      "tier": "Medium",
+      "intent": "Exact chorus/category plus remix",
+      "status": "shortlisted",
+      "caveat": "Use UK Garage qualifier to avoid cartoon and repair ambiguity."
+    },
+    {
+      "keyword": "toddler dance party music",
+      "tier": "High",
+      "intent": "Parent/home-listening use case",
+      "status": "shortlisted",
+      "caveat": "No promise of an event or educational outcomes."
+    },
+    {
+      "keyword": "five little speckled frogs remix",
+      "tier": "High",
+      "intent": "Exact song-family fit",
+      "status": "shortlisted",
+      "caveat": "A separate 'mix' variant was also returned; exact-seed echo is not an independent expansion."
+    },
+    {
+      "keyword": "toddler dance music playlist",
+      "tier": "High",
+      "intent": "Direct playlist intent",
+      "status": "shortlisted",
+      "caveat": "Only target an actual curated, playable playlist."
+    },
+    {
+      "keyword": "preschool dance songs and movement",
+      "tier": "High",
+      "intent": "Movement-song query",
+      "status": "shortlisted",
+      "caveat": "Do not promise developmental outcomes."
+    },
+    {
+      "keyword": "counting dance songs for preschool",
+      "tier": "Medium",
+      "intent": "Counting-and-dancing concept",
+      "status": "shortlisted",
+      "caveat": "Apply only to actual counting songs."
+    },
+    {
+      "keyword": "wind the bobbin up remix",
+      "tier": "High",
+      "intent": "Exact UK Garage track",
+      "status": "shortlisted",
+      "caveat": "Reconcile reported track with current public catalogue before asset-level use."
+    },
+    {
+      "keyword": "jack and jill dance song",
+      "tier": "High",
+      "intent": "Dance query with exact song-family fit",
+      "status": "shortlisted",
+      "caveat": "Confirm exact release/version before applying."
+    }
+  ],
+  "priorityTargets": [
+    {
+      "rank": 1,
+      "keyword": "nursery rhymes remix",
+      "platform": "Google Web",
+      "surface": "Existing artist hub",
+      "destination": "https://kieransimkin.co.uk/bass-ben/",
+      "confidence": "Medium; small first-party signal",
+      "evidence": "Historical UK Ahrefs phrase-match band for the singular variant was <100 monthly (11 November 2026). The current public KeywordMoves report identifies a relevant first-party hub signal, but exact Search Console values and query/page rows are withheld.",
+      "fit": "The official hub already describes nursery-rhyme remixes. Broad remix competition; refine the existing accurate promise rather than creating a new claim.",
+      "exampleTitle": "Nursery Rhyme Remixes for Kids and Grown-Ups",
+      "measurement": "Measure exact query/page impressions and clicks over 28 complete days; apply a GB filter only if the source exposes it. Keep this separate from streaming metrics.",
+      "assets": [
+        {
+          "type": "hub",
+          "url": "https://kieransimkin.co.uk/bass-ben/"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "keyword": "drum and bass children's songs",
+      "platform": "YouTube",
+      "surface": "Matching D&B track or a real approved compilation",
+      "destination": "https://kieransimkin.co.uk/bass-ben/",
+      "confidence": "Medium; direct independent expansion",
+      "evidence": "Current YouTube suggestion provider returned High within the exact 'drum and bass for kids' seed batch; geography unknown. Historical UK Ahrefs band for 'drum and bass nursery rhymes' was <100 monthly (11 November 2026).",
+      "fit": "Direct niche fit. The public catalogue contains an explicitly labelled DnB Pop children's track, but it is not itself a nursery-rhyme title. Do not imply that all children's songs or all nursery remixes are D&B.",
+      "exampleTitle": "Drum & Bass Children's Songs | Bass Ben & Friends",
+      "measurement": "Measure native search-term views on the exact approved D&B video and total/full-track views separately over 28 days. Only use a compilation title if the compilation actually exists.",
+      "assets": [
+        {
+          "trackId": "can-i-have-a-snack:02",
+          "title": "Can I have a snack? (DnB Pop)",
+          "url": "https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "keyword": "five little speckled frogs remix",
+      "platform": "YouTube",
+      "surface": "Exact Five Little Speckled Frogs release",
+      "destination": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/",
+      "confidence": "Medium; suggestion echo and separate mix expansion",
+      "evidence": "Current provider returned a High exact-seed echo and a Medium 'mix' variant within their respective batches. Historical UK Ahrefs band for the generic song phrase was <100 monthly (11 November 2026).",
+      "fit": "Direct repertoire match with an existing Bouncing Bass arrangement. Preserve the actual mix name; do not add a D&B genre claim unless the recording's genre is independently confirmed.",
+      "exampleTitle": "Five Little Speckled Frogs (Bouncing Bass Remix) | Bass Ben & Friends",
+      "measurement": "Measure native search-term views and total/full-track views for the exact Bouncing Bass recording separately over 28 days.",
+      "assets": [
+        {
+          "trackId": "five-little-speckled-frogs:01",
+          "title": "Five Little Speckled Frogs (Bouncing Bass)",
+          "url": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "keyword": "toddler dance party music",
+      "platform": "YouTube",
+      "surface": "Home-listening hub or a real approved playlist/video",
+      "destination": "https://kieransimkin.co.uk/bass-ben/",
+      "confidence": "Medium; direct independent expansion",
+      "evidence": "Current provider returned High within the exact toddler-dance-party seed batch; geography unknown. A distinct artist's GB Amazon catalogue listing uses the phrase, confirming phrase usage rather than demand for Bass Ben.",
+      "fit": "Natural parent/home-listening use case. Do not imply a live event, a dedicated playlist, age-specific benefit or educational outcome unless the destination supports it.",
+      "exampleTitle": "Toddler Dance Party Music | Nursery Rhyme Remixes",
+      "measurement": "Only measure a real approved video or playlist. Keep search-term views, playlist starts and total plays separate over 28 days.",
+      "assets": [
+        {
+          "type": "hub",
+          "url": "https://kieransimkin.co.uk/bass-ben/"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "keyword": "nursery rhymes garage remix",
+      "platform": "YouTube",
+      "surface": "UK Garage collection or matching recordings",
+      "destination": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "confidence": "Medium-low; independent expansion",
+      "evidence": "Current provider returned Medium within the exact garage-nursery-rhymes seed batch. The same batch included unrelated Gecko's Garage intent; prior broad garage seed drift was observed. Demand remains unknown.",
+      "fit": "Always spell out 'UK Garage' in asset copy to disambiguate cartoon/repair intent. The public catalogue has explicit UK Garage nursery-rhyme recordings; do not label generic Garage or Funky Garage as UK Garage without confirmation.",
+      "exampleTitle": "UK Garage Nursery Rhyme Remixes | Bass Ben & Friends",
+      "measurement": "Measure native search-term views on exact, genre-confirmed UK Garage recordings over 28 days.",
+      "assets": [
+        {
+          "trackId": "pop-goes-the-weasel:01",
+          "title": "Pop goes the weasel (UK Garage)",
+          "url": "https://kieransimkin.co.uk/bass-ben/pop-goes-the-weasel/"
+        },
+        {
+          "trackId": "the-farmers-in-the-dell:01",
+          "title": "The Farmer's in the Dell (UK Garage)",
+          "url": "https://kieransimkin.co.uk/bass-ben/the-farmers-in-the-dell/"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "keyword": "5 little speckled frogs",
+      "platform": "Google Web",
+      "surface": "Exact release supporting query",
+      "destination": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/",
+      "confidence": "Medium; exact asset relevance and historical band",
+      "evidence": "Historical UK Ahrefs band for 'five little speckled frogs song' was <100 monthly (11 November 2026). The report records a small first-party query/page signal; exact Search Console values are withheld.",
+      "fit": "Broad traditional nursery-rhyme query. Support the existing exact release and its dance arrangements; do not replace the canonical recording title.",
+      "exampleTitle": "Five Little Speckled Frogs — Dance Remixes",
+      "measurement": "Measure exact query/page Google visibility over 28 complete days, with country only where available; keep music-platform plays separate.",
+      "assets": [
+        {
+          "trackId": "five-little-speckled-frogs:01",
+          "title": "Five Little Speckled Frogs (Bouncing Bass)",
+          "url": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+        },
+        {
+          "trackId": "five-little-speckled-frogs:02",
+          "title": "Five Little Speckled Frogs (Tropical House)",
+          "url": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+        },
+        {
+          "trackId": "five-little-speckled-frogs:03",
+          "title": "Five Little Speckled Frogs (Garage VIP)",
+          "url": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "keyword": "wind the bobbin up remix",
+      "platform": "YouTube",
+      "surface": "Exact UK Garage recording",
+      "destination": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "confidence": "Medium; exact-seed echo and mix expansion",
+      "evidence": "Current provider returned a High exact echo and a Medium 'mix' variant. Historical UK Ahrefs band for 'wind the bobbin up song' was >100 monthly with provider label Easy (11 November 2026).",
+      "fit": "The report identifies an existing UK Garage recording and a prior own-track sample. However, the current ByteFables public-catalogue snapshot does not contain a Wind the Bobbin Up row, so the video/release-to-catalogue mapping remains unresolved.",
+      "exampleTitle": "Wind the Bobbin Up (UK Garage Remix) | Bass Ben & Friends",
+      "measurement": "First reconcile the reported recording with the current public catalogue and verify the exact release. Then measure its native search-term views and full-track views separately over 28 days.",
+      "assets": [
+        {
+          "type": "reported-existing-recording",
+          "status": "not reconciled with current 74-row public catalogue snapshot",
+          "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "keyword": "nursery rhymes for toddlers",
+      "platform": "Google Web",
+      "surface": "Supporting hub wording",
+      "destination": "https://kieransimkin.co.uk/bass-ben/",
+      "confidence": "Medium-low; dated historical volume",
+      "evidence": "Historical UK Ahrefs band (11 November 2026) was >100 monthly; the adjacent 'nursery rhymes for kids' band was >1,000. No fresh absolute volume or difficulty is available.",
+      "fit": "Broad and competitive. Use as supporting natural language only; do not imply educational, developmental or age-specific suitability.",
+      "exampleTitle": "Danceable Nursery Rhymes to Play with Your Little Ones",
+      "measurement": "Measure exact query/page visibility over 28 complete days; use GB segmentation only if available.",
+      "assets": [
+        {
+          "type": "hub",
+          "url": "https://kieransimkin.co.uk/bass-ben/"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "keyword": "toddler dance music playlist",
+      "platform": "YouTube",
+      "surface": "Only an actual approved playlist",
+      "destination": "https://kieransimkin.co.uk/bass-ben/",
+      "confidence": "Medium; independent expansion",
+      "evidence": "Current provider returned High within the exact toddler-dance-music seed batch; geography unknown.",
+      "fit": "Direct playlist intent, but no dedicated Bass Ben playlist URL is verified in the current public catalogue snapshot. Do not claim a playlist exists until one is actually curated and playable.",
+      "exampleTitle": "Toddler Dance Music Playlist | Nursery Rhymes with Big Beats",
+      "measurement": "Only after an actual playlist is approved and published; measure playlist starts and search-term views separately over 28 days.",
+      "assets": []
+    },
+    {
+      "rank": 10,
+      "keyword": "preschool dance songs and movement",
+      "platform": "YouTube",
+      "surface": "Only matching action songs",
+      "destination": "https://kieransimkin.co.uk/bass-ben/",
+      "confidence": "Medium-low; exact source expansion",
+      "evidence": "Current provider returned High within the exact preschool-dance-songs seed batch; geography unknown.",
+      "fit": "Use only for recordings or a real compilation that genuinely supports movement/dance intent. Entertainment positioning only; no developmental or educational outcome claim.",
+      "exampleTitle": "Preschool Dance Songs & Movement | Bass Ben & Friends",
+      "measurement": "Measure native search-term views for an approved matching action-song recording or compilation over 28 days.",
+      "assets": [
+        {
+          "trackId": "can-i-have-a-snack:04",
+          "title": "If you’re happy and you know it (Bass Ben Glitch)",
+          "url": "https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "keyword": "counting dance songs for preschool",
+      "platform": "YouTube",
+      "surface": "Actual counting songs",
+      "destination": "https://kieransimkin.co.uk/bass-ben/five-silly-snakes/",
+      "confidence": "Medium-low; independent expansion",
+      "evidence": "Current provider returned Medium within the exact counting-dance-songs seed batch. Historical 'number songs for kids' was Medium within its older provider evidence; no calibrated current volume is available.",
+      "fit": "Use only on exact counting-song recordings. Do not claim teaching effectiveness or educational outcomes.",
+      "exampleTitle": "Counting Dance Songs | Five Silly Snakes & Speckled Frogs",
+      "measurement": "Measure exact recording or approved compilation search-term views and total plays separately over 28 days.",
+      "assets": [
+        {
+          "trackId": "five-silly-snakes:01",
+          "title": "Five Silly Snakes",
+          "url": "https://kieransimkin.co.uk/bass-ben/five-silly-snakes/"
+        },
+        {
+          "trackId": "five-little-speckled-frogs:01",
+          "title": "Five Little Speckled Frogs (Bouncing Bass)",
+          "url": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+        },
+        {
+          "trackId": "five-little-speckled-frogs:04",
+          "title": "Five Little Ducks",
+          "url": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "keyword": "jack and jill went up the hill",
+      "platform": "Google Web",
+      "surface": "Exact EPK",
+      "destination": "https://kieransimkin.co.uk/bass-ben/jack-and-jill/",
+      "confidence": "Low-medium; incomplete first-party join",
+      "evidence": "The report notes a small first-party query signal and independent page visibility, but no exact query/page join. Raw Search Console values and rows are withheld. Current YouTube 'jack and jill dance song' suggestion returned High within its exact seed batch.",
+      "fit": "Generic nursery-rhyme intent; the exact page contains Garage Dub, Dubstep and Hardcore versions. Preserve the song title and distinguish the actual versions.",
+      "exampleTitle": "Jack and Jill — Dance Remixes | Bass Ben & Friends",
+      "measurement": "First obtain a valid exact query/page join, then measure Google query/page visibility and native track search separately over 28 days.",
+      "assets": [
+        {
+          "trackId": "jack-and-jill:01",
+          "title": "Jack and Jill (Garage Dub)",
+          "url": "https://kieransimkin.co.uk/bass-ben/jack-and-jill/"
+        },
+        {
+          "trackId": "jack-and-jill:02",
+          "title": "Jack and Jill (Dubstep)",
+          "url": "https://kieransimkin.co.uk/bass-ben/jack-and-jill/"
+        },
+        {
+          "trackId": "jack-and-jill:03",
+          "title": "Jack and Jill (Hardcore)",
+          "url": "https://kieransimkin.co.uk/bass-ben/jack-and-jill/"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "keyword": "twinkle twinkle chocolate bar",
+      "platform": "YouTube",
+      "surface": "Exact recording family",
+      "destination": "https://kieransimkin.co.uk/bass-ben/twinkle-twinkle-yellow-car/",
+      "confidence": "Medium-low; first-party signal with denominator withheld",
+      "evidence": "A first-party channel-query signal was reported, but its exact value, denominator and overlapping comparison window are withheld. The new suggestion seed drifted and is held from exact-target claims.",
+      "fit": "Recognisable source phrase. Distinguish the Big Beat Rave and Kandi Liquid versions; do not claim growth from overlapping or denominator-free shares.",
+      "exampleTitle": "Twinkle, Twinkle, Chocolate Bar (Big Beat Rave Mix) | Bass Ben & Friends",
+      "measurement": "Measure the exact versions separately using native search-term and full-track metrics over 28 days; retain denominators and date windows privately.",
+      "assets": [
+        {
+          "trackId": "twinkle-twinkle-yellow-car:01",
+          "title": "Twinkle, Twinkle, Chocolate Bar (Big Beat Rave Mix)",
+          "url": "https://kieransimkin.co.uk/bass-ben/twinkle-twinkle-yellow-car/"
+        },
+        {
+          "trackId": "twinkle-twinkle-yellow-car:02",
+          "title": "Twinkle, Twinkle, Chocolate Bar (Kandi Liquid Mix)",
+          "url": "https://kieransimkin.co.uk/bass-ben/twinkle-twinkle-yellow-car/"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "keyword": "rainy day kitchen disco",
+      "platform": "Google Web",
+      "surface": "Optional editorial home activity / hub support",
+      "destination": "https://kieransimkin.co.uk/bass-ben/",
+      "confidence": "Low-medium; public result-fit evidence",
+      "evidence": "Current UK childcare and parent sources support kitchen discos as a home/rainy-day activity. A YouTube suggestion provider returned High for a related rainy-day dance-party seed; this is not a volume estimate.",
+      "fit": "Informational home-play intent, not event-ticket intent. Any article or landing page should include a real listen-now destination.",
+      "exampleTitle": "Rainy Day Kitchen Disco: Nursery Rhymes to Dance To",
+      "measurement": "Only after an editorial asset is approved; measure exact Google clicks separately from subsequent listening. Do not infer that a click caused a stream.",
+      "assets": [
+        {
+          "type": "hub",
+          "url": "https://kieransimkin.co.uk/bass-ben/"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "keyword": "pop goes the weasel UK garage remix",
+      "platform": "YouTube",
+      "surface": "Exact existing UK Garage track",
+      "destination": "https://kieransimkin.co.uk/bass-ben/pop-goes-the-weasel/",
+      "confidence": "Low; precise catalogue fit, demand unknown",
+      "evidence": "The public catalogue confirms the exact UK Garage track. The fresh 'Pop Goes the Weasel remix' suggestion task was unavailable; unrelated generic garage results illustrate the need for the UK Garage qualifier.",
+      "fit": "A precise asset-specific discovery phrase. Do not infer demand from the unavailable task or from unrelated Gecko's Garage results.",
+      "exampleTitle": "Pop Goes the Weasel (UK Garage Remix) | Bass Ben & Friends",
+      "measurement": "Measure native search-term views and full-track views for the exact UK Garage track separately over 28 days.",
+      "assets": [
+        {
+          "trackId": "pop-goes-the-weasel:01",
+          "title": "Pop goes the weasel (UK Garage)",
+          "url": "https://kieransimkin.co.uk/bass-ben/pop-goes-the-weasel/"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "keyword": "action songs for kids",
+      "platform": "Google Web",
+      "surface": "Matching action tracks / hub",
+      "destination": "https://kieransimkin.co.uk/bass-ben/",
+      "confidence": "Low-medium; dated historical band and current suggestion echo",
+      "evidence": "Historical UK Ahrefs band for 'action songs for kids' was <100 monthly with provider label Easy (11 November 2026). Current provider returned an exact-seed echo with High tier; neither is a current calibrated volume or rank forecast.",
+      "fit": "Established educational competition. Differentiate actual danceable listening tracks; do not promise learning or developmental outcomes.",
+      "exampleTitle": "Action Songs for Kids to Dance To",
+      "measurement": "Measure exact query/page Google visibility and matching-track native search views separately over 28 days.",
+      "assets": [
+        {
+          "trackId": "can-i-have-a-snack:04",
+          "title": "If you’re happy and you know it (Bass Ben Glitch)",
+          "url": "https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/"
+        }
+      ]
+    }
+  ],
+  "supportingEvidence": {
+    "totalObservations": 77,
+    "observationComposition": {
+      "firstPartySearchConsoleMetricObservations": 44,
+      "historicalAhrefsUKBands": 13,
+      "publicPublisherAndResultContextSamples": 20
+    },
+    "firstPartyAnalytics": {
+      "rawMetricsPublished": false,
+      "summary": "Sparse, directionally relevant first-party signals exist; raw query-level metrics and account exports remain private."
+    },
+    "historicalAhrefsUKGoogle": {
+      "observedAt": "2026-11-11",
+      "metric": "provider-displayed censored monthly search bands; not exact counts",
+      "bands": [
+        {
+          "phrase": "nursery rhymes",
+          "band": ">10,000",
+          "providerDifficulty": "Medium"
+        },
+        {
+          "phrase": "nursery rhymes for kids",
+          "band": ">1,000",
+          "providerDifficulty": "Easy"
+        },
+        {
+          "phrase": "nursery rhymes for toddlers",
+          "band": ">100",
+          "providerDifficulty": null
+        },
+        {
+          "phrase": "nursery rhymes for babies",
+          "band": ">1,000",
+          "providerDifficulty": "Easy"
+        },
+        {
+          "phrase": "nursery rhyme remix",
+          "band": "<100",
+          "providerDifficulty": null
+        },
+        {
+          "phrase": "drum and bass nursery rhymes",
+          "band": "<100",
+          "providerDifficulty": null
+        },
+        {
+          "phrase": "kids dance songs",
+          "band": "<100",
+          "providerDifficulty": "Easy"
+        },
+        {
+          "phrase": "action songs for kids",
+          "band": "<100",
+          "providerDifficulty": "Easy"
+        },
+        {
+          "phrase": "wind the bobbin up song",
+          "band": ">100",
+          "providerDifficulty": "Easy"
+        },
+        {
+          "phrase": "five little speckled frogs song",
+          "band": "<100",
+          "providerDifficulty": "Medium"
+        },
+        {
+          "phrase": "twinkle twinkle chocolate bar song",
+          "band": "<100",
+          "providerDifficulty": null
+        }
+      ],
+      "caveat": "These are historical censored bands, not exact or current volumes. Provider difficulty labels are not rank promises. Do not combine them numerically with suggestion tiers or first-party analytics."
+    },
+    "suggestionProvider": {
+      "geography": "unknown",
+      "tierMeaning": "High/Medium/Low is a provider label comparable only within its exact seed batch; it is not global or UK search volume, calibrated competition or organic difficulty.",
+      "noInferenceFromUnavailable": true
+    },
+    "publicResultContext": [
+      {
+        "name": "Veni Amin — Drum for Kids",
+        "url": "https://ven1aone.com/my-music/",
+        "role": "Direct family D&B category example."
+      },
+      {
+        "name": "Burned Out Parents family EDM compilation",
+        "url": "https://www.youtube.com/watch?v=UjU-sWTnuUU",
+        "role": "Adjacent audience-affinity context; public metadata views are not query demand."
+      },
+      {
+        "name": "Jools TV hip-hop remix compilation",
+        "url": "https://www.youtube.com/watch?v=SZwtVzbD1W4",
+        "role": "Adjacent audience-affinity context; public metadata views are not query demand."
+      },
+      {
+        "name": "GB Amazon toddler dance party music",
+        "url": "https://music.amazon.co.uk/tracks/B0FTJZKRYW",
+        "role": "Phrase usage by a distinct artist, not Bass Ben demand."
+      },
+      {
+        "name": "Diary of Dad — toddler dance party at home",
+        "url": "https://thediaryofdad.com/2026/02/11/how-to-throw-a-toddler-dance-party-at-home/",
+        "role": "Parent co-dancing and home-play context."
+      },
+      {
+        "name": "UK Childcare Council — rainy-day ideas",
+        "url": "https://www.childcarecouncil.org.uk/post/rainy-day-ideas-kids-actually-enjoy",
+        "role": "Home/rainy-day activity context."
+      },
+      {
+        "name": "Playery playlists",
+        "url": "https://playery.co.uk/library/playery-playlists",
+        "role": "Kitchen-disco/home-listening context."
+      },
+      {
+        "name": "Mummy Fever — rainy-day activities",
+        "url": "https://mummyfever.co.uk/rainy-day-activities-to-keep-kids-engaged/",
+        "role": "Home activity context."
+      },
+      {
+        "name": "The Wiggles",
+        "url": "https://www.youtube.com/watch?v=zt1oAUkiULc",
+        "role": "Established movement/children's music competition."
+      },
+      {
+        "name": "LooLoo Kids",
+        "url": "https://www.youtube.com/watch?v=anVNkTJnBwk",
+        "role": "Established children's music competition."
+      },
+      {
+        "name": "Kids Club English — counting songs",
+        "url": "https://kidsclubenglish.com/song-playlists/counting-numbers-songs/",
+        "role": "Established counting/education category competition."
+      },
+      {
+        "name": "GB Amazon Count & Dance",
+        "url": "https://music.amazon.co.uk/albums/B0GTC31LDV",
+        "role": "Adjacent counting-and-dance catalogue context."
+      },
+      {
+        "name": "SONG TIME Vol 1",
+        "url": "https://music.apple.com/us/album/song-time-vol1/1767754644",
+        "role": "Adjacent nursery/electronic music context; not verification of exact UK Garage Bobbin recording."
+      },
+      {
+        "name": "Gecko's Garage",
+        "url": "https://www.youtube.com/watch?v=U2WLTmVT0mc",
+        "role": "Wrong-intent example demonstrating why the genre qualifier should be UK Garage."
+      },
+      {
+        "name": "Bass Ben & Friends official hub",
+        "url": "https://kieransimkin.co.uk/bass-ben/",
+        "role": "Primary public catalogue and destination reference."
+      }
+    ],
+    "registerIntegrity": "The original 48-task KeywordMoves sweep and 808-row, 21-column keyword register were not overwritten; the source report says the original register hash was verified unchanged."
+  },
+  "catalogueReconciliation": {
+    "keywordMovesReportedRecordingIdentities": 76,
+    "byteFablesPublicCatalogueSnapshot": {
+      "asOf": "2027-01-02",
+      "songFamilyPages": 15,
+      "visibleTrackRows": 74
+    },
+    "status": "not fully reconciled",
+    "explanation": "The KeywordMoves report references a 76-recording catalogue. The current ByteFables public landing-page snapshot enumerates 74 visible track/mix rows. These are different source snapshots and may represent different units; do not silently force them to match.",
+    "knownUnresolvedAsset": "The report identifies an existing Wind the Bobbin Up UK Garage recording, but no corresponding row appears in the current 74-row ByteFables public-catalogue snapshot. Preserve it as report-referenced and reconcile before claiming an exact current catalogue match.",
+    "verifiedGenreSpecificAssets": [
+      {
+        "trackId": "can-i-have-a-snack:02",
+        "title": "Can I have a snack? (DnB Pop)",
+        "url": "https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/"
+      },
+      {
+        "trackId": "pop-goes-the-weasel:01",
+        "title": "Pop goes the weasel (UK Garage)",
+        "url": "https://kieransimkin.co.uk/bass-ben/pop-goes-the-weasel/"
+      },
+      {
+        "trackId": "the-farmers-in-the-dell:01",
+        "title": "The Farmer's in the Dell (UK Garage)",
+        "url": "https://kieransimkin.co.uk/bass-ben/the-farmers-in-the-dell/"
+      }
+    ]
+  },
+  "measurementProtocol": {
+    "cadence": "One small explicit copy or playlist test at a time, only after approval.",
+    "durationDays": 28,
+    "google": "Measure exact query/page impressions and clicks over 28 complete days. Apply GB segmentation only where actually available; preserve incomplete joins.",
+    "youtube": "Measure native search-term views for the exact video separately from total and full-track views.",
+    "playlists": "Do not use playlist intent until an actual curated, playable playlist exists; measure playlist starts separately.",
+    "attribution": "Do not infer that a Google click caused a music play.",
+    "preserveExistingGoalsAndReviewDates": true
+  },
+  "editorialRules": [
+    "Preserve official recording titles and version names; keyword examples are proposed copy, not published titles.",
+    "Apply D&B, UK Garage, House and other genre labels only to recordings whose genre is verified.",
+    "Use age-related terms only as audience-intent descriptors supported by the destination; do not imply educational or developmental outcomes.",
+    "Do not use competitor names as Bass Ben keywords.",
+    "Do not confuse home-listening intent with events/tickets.",
+    "Do not claim a playlist exists until it is actually curated and playable.",
+    "Do not treat provider tiers as demand volume or calibrated competition.",
+    "Do not treat unavailable tasks as zero demand.",
+    "Do not publish raw first-party analytics or account exports."
+  ],
+  "integrationBoundaries": {
+    "artistOwnedTerminology": "experiments/mnemonic/bass-ben-terminology-v1.json",
+    "priorKeywordMovesSweep": "data/keyword-research/bass-ben-keywordmoves-2027-01-02.json",
+    "thisSeoOpportunityResearch": "search visibility and editorial prioritisation only",
+    "mnemonicAdmission": "SEO relevance/popularity is not evidence of lexical distinctiveness, phonetic separation, memorability or decoder suitability. Any phrase proposed for GlimmerFable must pass the independent lexical and contextual qualification pipeline.",
+    "noPublicWebsiteEdits": true,
+    "noPlaylistPublished": true,
+    "noVideoMetadataChanged": true,
+    "noEncoderOrGrammarChanged": true
+  }
+}
