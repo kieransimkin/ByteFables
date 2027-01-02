@@ -6,6 +6,8 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const data = JSON.parse(read('../data/keyword-research/bass-ben-keyword-opportunities-2027-01-02.json'));
 const catalogue = JSON.parse(read('../experiments/mnemonic/bass-ben-official-catalogue-v2.json'));
 const csv = read('../data/keyword-research/bass-ben-ranked-opportunities-public-2027-01-02.csv');
+const publicReport = read('../docs/keyword-research/bass-ben-target-opportunity-expansion-2027-01-02.md');
+const sourceRegister = read('../docs/research-paper/source-register-bass-ben-keyword-expansion-2027-01-02.md');
 
 function parseCsv(text) {
   const rows=[]; let row=[], field='', quoted=false;
@@ -99,6 +101,8 @@ test('public CSV is a complete sanitised version of the 16-row editorial ranking
   assert.ok(!csv.includes('kEO9onnn04o'));
   assert.ok(!csv.includes('39HztNf-GV4'));
   assert.ok(!csv.includes('Mw6r-RDEU4Q'));
+  const publicDigest=JSON.stringify(data)+csv+publicReport+sourceRegister;
+  for(const privateMetric of ['1 click/26 property impressions','13 UK impressions','position 6.0','position 9.0','position 23.0','5.0%','2.6%','2.0%','1.7%','pnqB2824IO0','kEO9onnn04o','39HztNf-GV4','Mw6r-RDEU4Q'])assert.equal(publicDigest.includes(privateMetric),false);
 });
 
 test('raw first-party analytics and native source exports are not represented as public data',()=>{
