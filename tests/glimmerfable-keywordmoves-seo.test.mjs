@@ -52,7 +52,7 @@ test('YouTube suggestion classifications reconcile exactly and tiers remain batc
  assert.equal(y.resultDisposition.cultureOrVisualContextOnly,97);
  assert.equal(y.resultDisposition.exactSeedEchoes,4);
  assert.equal(y.resultDisposition.listeningCandidatesBeforeManualAssetApproval,10);
- assert.match(y.tierSemantics,/within an exact seed batch/);
+ assert.match(y.tierSemantics,/within their exact seed batch/);
  assert.equal(data.currentFreeSourceSuggestions.length,14);
  assert.equal(new Set(data.currentFreeSourceSuggestions.map(x=>x.phrase.toLocaleLowerCase('en-GB'))).size,14);
  assert.equal(data.currentFreeSourceSuggestions.filter(x=>x.classification==='exact-seed-echo').length,4);
