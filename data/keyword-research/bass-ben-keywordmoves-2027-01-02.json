@@ -86,7 +86,13 @@
     "castNamesInProposalAndSeedPlan": 10,
     "exactCatalogueRecordings": 76,
     "songFamilies": 36,
-    "releaseAppearances": 94
+    "releaseAppearances": 94,
+    "units": {
+      "exactCatalogueRecordings": "76 exact recording identities from the existing KeywordMoves catalogue register.",
+      "songFamilies": "36 family-level catalogue groups.",
+      "releaseAppearances": "94 release appearances.",
+      "distinction": "These units are not directly comparable to the 74 visible track/mix rows in ByteFables' 2 January public landing-page snapshot."
+    }
   },
   "youtubeProvider": {
     "returnedTasks": 32,
@@ -118,7 +124,13 @@
         "limitations": [
           "No exact current UK search volume.",
           "Provider tier is within-batch only."
-        ]
+        ],
+        "assetMapping": {
+          "kind": "collection",
+          "collection": "Nursery Ch00ns",
+          "url": "https://kieransimkin.co.uk/bass-ben/",
+          "status": "Official Bass Ben landing page; collection-level target, not a claim that every linked track is a nursery-rhyme remix."
+        }
       },
       {
         "order": 2,
@@ -128,7 +140,18 @@
         "limitations": [
           "No current exact volume.",
           "Historical band is censored and stale."
-        ]
+        ],
+        "assetMapping": {
+          "kind": "genre-matched-mix",
+          "confirmedAssets": [
+            {
+              "trackId": "can-i-have-a-snack:02",
+              "title": "Can I have a snack? (DnB Pop)",
+              "pageUrl": "https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/"
+            }
+          ],
+          "status": "One explicit DnB-labelled match verified in the current public catalogue snapshot. Do not apply the D&B phrase to other mixes without confirming their recorded genre."
+        }
       },
       {
         "order": 3,
@@ -138,7 +161,12 @@
         "limitations": [
           "Only use where an actual playlist or collection exists.",
           "No calibrated volume or competition."
-        ]
+        ],
+        "assetMapping": {
+          "kind": "playlist-or-collection",
+          "confirmedAssets": [],
+          "status": "No dedicated listening-playlist URL is verified in the current catalogue snapshot. Use only if an actual playlist or collection is available."
+        }
       },
       {
         "order": 4,
@@ -148,7 +176,13 @@
         "limitations": [
           "Do not mistake event/ticket intent for streaming intent.",
           "No calibrated volume or competition."
-        ]
+        ],
+        "assetMapping": {
+          "kind": "home-listening-collection",
+          "collection": "Nursery Ch00ns",
+          "url": "https://kieransimkin.co.uk/bass-ben/",
+          "status": "Collection-level home-listening positioning; a dedicated playlist is not verified."
+        }
       },
       {
         "order": 5,
@@ -158,7 +192,38 @@
         "limitations": [
           "Use only for actual counting songs, including Five Silly Snakes where appropriate.",
           "No exact current volume."
-        ]
+        ],
+        "assetMapping": {
+          "kind": "counting-tracks",
+          "confirmedAssets": [
+            {
+              "trackId": "five-silly-snakes:01",
+              "title": "Five Silly Snakes",
+              "pageUrl": "https://kieransimkin.co.uk/bass-ben/five-silly-snakes/"
+            },
+            {
+              "trackId": "five-little-speckled-frogs:01",
+              "title": "Five Little Speckled Frogs (Bouncing Bass)",
+              "pageUrl": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+            },
+            {
+              "trackId": "five-little-speckled-frogs:02",
+              "title": "Five Little Speckled Frogs (Tropical House)",
+              "pageUrl": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+            },
+            {
+              "trackId": "five-little-speckled-frogs:03",
+              "title": "Five Little Speckled Frogs (Garage VIP)",
+              "pageUrl": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+            },
+            {
+              "trackId": "five-little-speckled-frogs:04",
+              "title": "Five Little Ducks",
+              "pageUrl": "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/"
+            }
+          ],
+          "status": "Exact counting-song titles verified in the catalogue. Do not imply measured educational outcomes."
+        }
       }
     ]
   },
