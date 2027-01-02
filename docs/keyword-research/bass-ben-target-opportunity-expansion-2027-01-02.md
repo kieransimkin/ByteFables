@@ -73,32 +73,14 @@ The source review distinguishes exact echoes from independent expansions. The Fr
 
 KeywordMoves 0.6.4 completed a new set of **24 public YouTube suggestion seeds**, none repeated from the previous sweep.
 
-<grid>
-  <box>
-    <title size="2xl" tabularNums>24</title>
-    <caption>Seeds requested</caption>
-  </box>
-  <box>
-    <title size="2xl" tabularNums>19</title>
-    <caption>Tasks returned</caption>
-  </box>
-  <box>
-    <title size="2xl" tabularNums>5</title>
-    <caption>Unavailable tasks</caption>
-  </box>
-  <box>
-    <title size="2xl" tabularNums>260</title>
-    <caption>Suggestion rows</caption>
-  </box>
-  <box>
-    <title size="2xl" tabularNums>248</title>
-    <caption>Distinct normalized phrases</caption>
-  </box>
-  <box>
-    <title size="2xl" tabularNums>9</title>
-    <caption>Native shortlist candidates</caption>
-  </box>
-</grid>
+| Measure | Result |
+|---|---:|
+| New seeds requested | **24** |
+| Tasks returned | **19** |
+| Unavailable tasks | **5** |
+| Suggestion rows | **260** |
+| Distinct normalized phrases | **248** |
+| Native shortlist candidates | **9** |
 
 Of the 19 returned tasks, 15 retained the exact effective seed and four transformed it. The 260 rows were classified as 91 transformed rows held, 49 wrong/unverified-intent rows, 99 unreviewed/held rows, 15 reviewed expansions and six reviewed echoes. The nine-candidate native shortlist spans nine groups; the native candidate process reports 20 eligible candidates and one editorial mixed-intent hold.
 
