@@ -144,11 +144,15 @@ def main() -> None:
     assert digest(evidence_raw) == EVIDENCE_SHA, "Unpinned lexical evidence"
     assert wn.get_version() == "3.0", "Unexpected WordNet release"
 
-    corpus, evidence = json.loads(corpus_raw), json.loads(evidence_raw)
-    report = audit(corpus, evidence)
+    alias_path = Path(args.corpus).with_name("bass-ben-alias-pronunciations-v1.json")
+    alias_raw = alias_path.read_bytes()
+    corpus, evidence, alias_pack = map(json.loads, [corpus_raw, evidence_raw, alias_raw])
+    assert alias_pack["schema"] == "BFL-bass-ben-alias-pronunciations/1"
+    report = audit(corpus, evidence, alias_pack=alias_pack)
     report["sourceCorpusSha256"] = digest(corpus_raw)
     report["evidenceSha256"] = digest(evidence_raw)
-    report["sourceTerminologySha256"] = corpus["provenance"]["sha256"]
+    report["aliasPronunciationPackSha256"] = digest(alias_raw)
+    report["artistDossierSha256"] = corpus["provenance"]["sha256"]
     Path(args.output).write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], indent=2, sort_keys=True))
 
