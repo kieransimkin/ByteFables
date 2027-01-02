@@ -100,6 +100,15 @@
       "lexicalStatus": "pending"
     },
     {
+      "id": "call-and-response",
+      "term": "Call-and-response",
+      "category": "sound-system-and-crowd-language",
+      "meaning": "Audience response and crowd interaction named in the dossier alongside MCs and sound-system traditions.",
+      "bassBenLink": "A possible participatory story and dancefloor structure; keep as a social interaction pattern rather than a single action verb.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
       "id": "choon",
       "term": "Choon / ch00ns",
       "category": "slang-and-release-language",
@@ -151,6 +160,15 @@
       "meaning": "A distinct UK bass form whose vocabulary includes moving bass timbres and the physical feeling of low frequencies.",
       "bassBenLink": "One of the project's genre excursions and a context for wob/wub terminology.",
       "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "family-safe-rave",
+      "term": "Family-safe rave",
+      "category": "project-origin-and-scene",
+      "meaning": "The dossier's framing of portable rave-culture elements—friendship, colourful lights, rhythmic movement, silliness and music—for a family setting.",
+      "bassBenLink": "The creative promise that children enjoy the nursery-rhyme playfulness while adults recognise the sound-system and DJ references.",
+      "evidence": "dossier-described-project-framing",
       "lexicalStatus": "pending"
     },
     {
@@ -244,11 +262,29 @@
       "lexicalStatus": "pending"
     },
     {
+      "id": "kandi-trading",
+      "term": "Kandi trading",
+      "category": "community-and-values",
+      "meaning": "Exchanging brightly coloured handmade bead bracelets as a gesture of friendship and recognition.",
+      "bassBenLink": "Kandi Boom's sharing and friendship motifs; the dossier describes a transatlantic history and current UK practice without claiming UK invention or universal participation.",
+      "evidence": "dossier-described-cultural-context",
+      "lexicalStatus": "pending"
+    },
+    {
       "id": "kitchen-disco",
       "term": "Kitchen disco",
       "category": "project-origin-and-scene",
       "meaning": "The domestic family dancefloor that expresses the project's original creative motivation.",
       "bassBenLink": "The creator-confirmed origin: music to dance around the kitchen with Ember and Enya.",
+      "evidence": "creator-confirmed-origin",
+      "lexicalStatus": "pending"
+    },
+    {
+      "id": "kitchen-rave",
+      "term": "Kitchen rave",
+      "category": "project-origin-and-scene",
+      "meaning": "The domestic dancefloor concept at the centre of the creator-confirmed origin story.",
+      "bassBenLink": "Music to dance around the kitchen with Ember and Enya; the project began by bringing nursery-rhyme playfulness and grown-up bass energy together.",
       "evidence": "creator-confirmed-origin",
       "lexicalStatus": "pending"
     },
