@@ -21,10 +21,7 @@ The four checksum-width jobs completed successfully and produced **2,048 held-ou
 
 No wrong repair or wrong payload was observed. A budget outcome is not a wrong repair: the exact candidate census exceeded the fixed 100,000-candidate ceiling and the run stopped with a lower bound of 100,001. All five censored cases were in the unknown-position condition.
 
-<figure>
-  <img src="figures/glimmerfable-heldout-erasure-outcomes.svg" alt="Stacked outcome bars for 8-bit, 16-bit, 24-bit and 32-bit checksums, with 512 trials per width." />
-  <figcaption>Figure R234. Held-out erasure outcomes by checksum width. Each bar has its own denominator of 512. Ambiguity and search-budget censoring are separate outcomes; the budget segment does not represent an incorrect decode.</figcaption>
-</figure>
+![Figure R234. Held-out erasure outcomes by checksum width; each bar has its own denominator of 512. Ambiguity and search-budget censoring are separate outcomes.](figures/glimmerfable-heldout-erasure-outcomes.svg)
 
 The 24-bit arm set is the only width with no ambiguity or censored search in this finite panel. The 32-bit set has no ambiguous outcomes but two censored unknown-position cases. This is not evidence that 24-bit checksums are generally superior: the 32-bit cases are censored rather than known failures, and checksum width remains a separate design objective. **The established 32-bit production checksum choice is unchanged.** No candidate is promoted, no final model is selected, and no human-memorability claim is made.
 
