@@ -1,0 +1,519 @@
+{
+  "schema": "BFL-bass-ben-universe-inventory/2",
+  "status": "incomplete-source-inventory",
+  "asOf": "2027-01-02",
+  "supersedes": {
+    "path": "experiments/mnemonic/bass-ben-universe-inventory-v1.json",
+    "gitBlobSha": "693ebf3c700098c16ac8edbd44d79f7f748207ca"
+  },
+  "provenance": {
+    "priorCoverage": "Personal title snapshot: 68 visible records (50 site-listed released, 18 site-labelled future, including two elapsed scheduled dates). Bass Ben: 32 album/track-family entries; not a complete mix-by-mix discography. Selected lyric pages inspected; remaining entries use titles, descriptions or editorial adaptations. Titles with no suitable concrete motif are retained but not forced into the grammar. Motifs are words or adaptations, not lyric passages.",
+    "currentCatalogueSnapshot": {
+      "path": "experiments/mnemonic/bass-ben-official-catalogue-v2.json",
+      "landingPage": "https://kieransimkin.co.uk/bass-ben/",
+      "accessedAt": "2027-01-02",
+      "songFamilyPages": 15,
+      "nurseryCh00nsPages": 11,
+      "winterTunePages": 4,
+      "trackEntries": 74,
+      "nurseryCh00nsTrackEntries": 50,
+      "winterTrackEntries": 24,
+      "countUnit": "one track row on a linked song-family page; mix variants and companion songs are separate entries",
+      "notUniqueCompositionCount": true,
+      "comparability": "Not directly comparable with the prior 68 visible-record snapshot or the 32 selected catalogue leads: those used different page/release/title units."
+    },
+    "officialSources": [
+      "https://kieransimkin.co.uk/bass-ben/",
+      "https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/",
+      "https://kieransimkin.co.uk/bass-ben/pop-goes-the-weasel/",
+      "https://kieransimkin.co.uk/bass-ben/humpty-dumpty/",
+      "https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/",
+      "https://kieransimkin.co.uk/bass-ben/hey-diddle-diddle/",
+      "https://kieransimkin.co.uk/bass-ben/the-farmers-in-the-dell/",
+      "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+      "https://kieransimkin.co.uk/bass-ben/twinkle-twinkle-yellow-car/",
+      "https://kieransimkin.co.uk/bass-ben/jack-and-jill/",
+      "https://kieransimkin.co.uk/bass-ben/coming-round-the-mountain/",
+      "https://kieransimkin.co.uk/bass-ben/five-silly-snakes/",
+      "https://kieransimkin.co.uk/bass-ben/ding-dong-merrily-on-high/",
+      "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "https://kieransimkin.co.uk/bass-ben/jingle-bells/",
+      "https://kieransimkin.co.uk/bass-ben/silent-night/"
+    ],
+    "motifCandidates": "experiments/mnemonic/bass-ben-catalogue-motif-candidates-v2.json",
+    "limitations": "The current linked song-family pages are now inventoried, but the wider official site, historical/removed releases, all media, supporting-character status, role details, relationships and setting compatibility are not exhaustive or fully reviewed. Nursery-rhyme guests, editorial scenes and private individuals remain separate from the established core cast."
+  },
+  "characters": [
+    {
+      "id": "carlos-the-bat",
+      "name": "Carlos the Bat",
+      "source": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+      "evidence": "official-song",
+      "roleReview": "pending"
+    },
+    {
+      "id": "go-faster-snail",
+      "name": "Go-Faster Snail",
+      "source": "user-request",
+      "evidence": "owner-established",
+      "roleReview": "pending"
+    },
+    {
+      "id": "bass-ben",
+      "name": "Bass Ben",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-crew",
+      "roleReview": "pending"
+    },
+    {
+      "id": "kandi-boom",
+      "name": "Kandi Boom",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-crew",
+      "roleReview": "pending"
+    },
+    {
+      "id": "disco-ginge",
+      "name": "Disco Ginge",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-crew",
+      "roleReview": "pending"
+    },
+    {
+      "id": "rewind-the-cat",
+      "name": "Rewind the Cat",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-crew",
+      "roleReview": "pending"
+    },
+    {
+      "id": "wob-wob-the-robot",
+      "name": "Wob Wob the Robot",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-crew",
+      "roleReview": "pending"
+    },
+    {
+      "id": "the-amen-snake",
+      "name": "The Amen Snake",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-crew",
+      "roleReview": "pending"
+    },
+    {
+      "id": "flava-fish",
+      "name": "Flava Fish",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-crew",
+      "roleReview": "pending"
+    },
+    {
+      "id": "granny-boom",
+      "name": "Granny Boom",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-crew",
+      "roleReview": "pending"
+    }
+  ],
+  "settings": [
+    {
+      "id": "kitchen-disco",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-setting"
+    },
+    {
+      "id": "drusillas-zoo",
+      "source": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+      "evidence": "song-setting"
+    },
+    {
+      "id": "fish-tank",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "official-character-setting"
+    },
+    {
+      "id": "farmyard",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "song-setting"
+    },
+    {
+      "id": "snowy-dance-floor",
+      "source": "https://kieransimkin.co.uk/bass-ben/",
+      "evidence": "song-setting"
+    },
+    {
+      "id": "pond",
+      "source": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "evidence": "song-setting"
+    },
+    {
+      "id": "moon",
+      "source": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "evidence": "song-setting"
+    },
+    {
+      "id": "london-bridge",
+      "source": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "evidence": "song-setting"
+    }
+  ],
+  "priorCatalogueLeads": [
+    {
+      "title": "Five Little Speckled Frogs (Bouncing Bass)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "frogs",
+        "bugs",
+        "logs",
+        "ponds"
+      ]
+    },
+    {
+      "title": "Little Bo Peep (Funky Garage Mix)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "sheep",
+        "crooks",
+        "meadows"
+      ]
+    },
+    {
+      "title": "The Farmer's in the Dell (UK Garage VIP)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "cows",
+        "dogs",
+        "cats",
+        "mice",
+        "cheese"
+      ]
+    },
+    {
+      "title": "Ring-a-ring o'roses (Hands in the air)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "nature",
+      "motifs": [
+        "petals",
+        "puddles",
+        "rainbows"
+      ]
+    },
+    {
+      "title": "Pop goes the weasel (Tech house)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "weasels",
+        "monkeys",
+        "needles",
+        "spools"
+      ]
+    },
+    {
+      "title": "Carlos the bat (Bat House Boom)",
+      "url": "https://kieransimkin.co.uk/bass-ben/carlos-the-bat/",
+      "basis": "lyrics",
+      "theme": "food",
+      "motifs": [
+        "mangoes",
+        "bananas",
+        "pears"
+      ]
+    },
+    {
+      "title": "Five little ducks",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "lyrics",
+      "theme": "creatures",
+      "motifs": [
+        "ducks",
+        "reeds",
+        "seeds"
+      ]
+    },
+    {
+      "title": "Humpty Dumpty (Massive Euphoria VIP)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title-adaptation",
+      "theme": "repair",
+      "motifs": [
+        "walls",
+        "eggs"
+      ]
+    },
+    {
+      "title": "Mary had a lamb",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "creatures",
+      "motifs": [
+        "lambs"
+      ]
+    },
+    {
+      "title": "31 Days",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title-adaptation",
+      "theme": "work",
+      "motifs": [
+        "calendars"
+      ]
+    },
+    {
+      "title": "Here we go round the mulberry bush (Electro beat)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "nature",
+      "motifs": [
+        "mulberries",
+        "bushes"
+      ]
+    },
+    {
+      "title": "Five Silly Snakes",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "creatures",
+      "motifs": [
+        "snakes"
+      ]
+    },
+    {
+      "title": "Twinkle Twinkle Little Star (Bass Ben Boogie)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "sky",
+      "motifs": [
+        "stars"
+      ]
+    },
+    {
+      "title": "Hey Diddle Diddle (Big Beat Garage VIP)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "description",
+      "theme": "sky",
+      "motifs": [
+        "moon",
+        "fiddles"
+      ]
+    },
+    {
+      "title": "London Bridge is burning down",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "travel",
+      "motifs": [
+        "bridges"
+      ]
+    },
+    {
+      "title": "Can I have a snack? (DnB Pop)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "food",
+      "motifs": [
+        "snacks"
+      ]
+    },
+    {
+      "title": "Wind the bobbin up (UK Garage)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": "work",
+      "motifs": [
+        "bobbins"
+      ]
+    },
+    {
+      "title": "Twinkle, Twinkle, Chocolate Bar (Big Beat Rave Mix)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "description",
+      "theme": "food",
+      "motifs": [
+        "chocolate",
+        "cars"
+      ]
+    },
+    {
+      "title": "If you’re happy and you know it (Bass Ben Glitch)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title-adaptation",
+      "theme": "dance",
+      "motifs": [
+        "hands"
+      ]
+    },
+    {
+      "title": "Michael Finnegan (Liquid VIP)",
+      "url": "https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/",
+      "basis": "title",
+      "theme": null,
+      "motifs": []
+    },
+    {
+      "title": "Twinkle Twinkle Yellow Car",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title",
+      "theme": "travel",
+      "motifs": [
+        "cars"
+      ]
+    },
+    {
+      "title": "Jack and Jill",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title-adaptation",
+      "theme": "work",
+      "motifs": [
+        "pails",
+        "hills"
+      ]
+    },
+    {
+      "title": "Coming round the mountain (Kandi Dancing)",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title",
+      "theme": "travel",
+      "motifs": [
+        "mountains"
+      ]
+    },
+    {
+      "title": "Ding Dong Merrily on High",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title-adaptation",
+      "theme": "music",
+      "motifs": [
+        "bells"
+      ]
+    },
+    {
+      "title": "Star Lights Glow (Mystery Liquid Kick)",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "rooftops",
+        "snowflakes",
+        "lakes",
+        "meadows",
+        "stars"
+      ]
+    },
+    {
+      "title": "Star Lights Glow (Anthem)",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "snow",
+        "ridges",
+        "rooftops"
+      ]
+    },
+    {
+      "title": "Away in a manger (Tropical Christmas)",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "hay",
+        "owls",
+        "frost"
+      ]
+    },
+    {
+      "title": "Away in a manger (Squelchy Shoes Version)",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "cradles",
+        "trees"
+      ]
+    },
+    {
+      "title": "Away in a manger (Nu-disco)",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "snow",
+        "stars"
+      ]
+    },
+    {
+      "title": "Away in a manger (Tropical Breeze)",
+      "url": "https://kieransimkin.co.uk/bass-ben/star-lights-glow/",
+      "basis": "lyrics",
+      "theme": "winter",
+      "motifs": [
+        "forests",
+        "meadows"
+      ]
+    },
+    {
+      "title": "Jingle Bells",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title",
+      "theme": "music",
+      "motifs": [
+        "bells"
+      ]
+    },
+    {
+      "title": "Silent Night",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "basis": "title",
+      "theme": "winter",
+      "motifs": [
+        "night"
+      ]
+    }
+  ],
+  "currentCatalogueSnapshot": {
+    "path": "experiments/mnemonic/bass-ben-official-catalogue-v2.json",
+    "summary": {
+      "songFamilyPages": 15,
+      "nurseryCh00nsPages": 11,
+      "winterTunePages": 4,
+      "trackEntries": 74,
+      "nurseryCh00nsTrackEntries": 50,
+      "winterTrackEntries": 24
+    },
+    "pageIds": [
+      "can-i-have-a-snack",
+      "pop-goes-the-weasel",
+      "humpty-dumpty",
+      "five-little-speckled-frogs",
+      "hey-diddle-diddle",
+      "the-farmers-in-the-dell",
+      "carlos-the-bat",
+      "twinkle-twinkle-yellow-car",
+      "jack-and-jill",
+      "coming-round-the-mountain",
+      "five-silly-snakes",
+      "ding-dong-merrily-on-high",
+      "star-lights-glow",
+      "jingle-bells",
+      "silent-night"
+    ]
+  },
+  "motifCandidatePack": "experiments/mnemonic/bass-ben-catalogue-motif-candidates-v2.json",
+  "openGaps": [
+    "Review official crew and song pages beyond the current 15 linked song-family pages, including historical, removed, scheduled and other public media sources.",
+    "Resolve all established and supporting characters, roles, relationships, goals and scene compatibility; keep nursery-rhyme guests and editorial additions outside the core roster unless separately confirmed.",
+    "Review the eight existing setting leads and distinguish canonical settings from source-derived place leads such as City Road, Eagle, cobbler's bench, hill and mountain.",
+    "Run lexical all-sense, morphology, pronunciation, homophone, near-pronunciation, semantic-confusability and contextual interchangeability screening on the v2 motif candidates before grammar integration.",
+    "Independently qualify reachable character and setting coverage in emitted languages at both target payload widths; current samples cover 10/10 characters and 8/8 settings, but the measured exact schedule remains 24/25 words rather than the 21/22-word target.",
+    "Measure exact word counts, recovery, grammar ambiguity, narrative coherence, resource size, latency and human memorability separately; no source inventory or surface witness alone qualifies a final model."
+  ]
+}
