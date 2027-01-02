@@ -1,5 +1,7 @@
 # Qualified GlimmerFable candidate frontiers — 1 January 2027
 
+> **Frontier update (2 January 2027):** This document preserves the original small-panel comparison. The updated [v2 frontier report](glimmerfable-heldout-erasure-results-2027-01-02.md) incorporates the completed 2,048-trial held-out panel, retains this baseline, and recomputes recovery, checksum-aware and lexical-quality non-dominated views. Its inputs are archived under `data/research` and digest-pinned in the aggregator.
+
 ## Streamed recovery evidence
 
 Merged [#358](https://github.com/kieransimkin/ByteFables/pull/358), main 77d4386a9f0b1b05711d5b56a6acdf30f2d44433. All four [PR streamed-erasure jobs](https://github.com/kieransimkin/ByteFables/actions/runs/53155884529) passed (8: 164605263792, 16: 164605263624, 24: 164605263789, 32: 164605263370). Inspected all job summaries. General Tests passed. Main rerun not verified complete.

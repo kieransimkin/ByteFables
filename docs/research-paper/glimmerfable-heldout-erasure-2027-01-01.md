@@ -1,5 +1,7 @@
 # Held-out missing-word recovery panel — 1 January 2027
 
+> **Results update (2 January 2027):** The hosted 2,048-trial evaluation has completed. See the [completed results report](glimmerfable-heldout-erasure-results-2027-01-02.md), [source register](source-register-glimmerfable-heldout-erasure-2027-01-02.md), and the four digest-pinned per-width JSON trial ledgers under `data/research/`. The workflow status below is retained as a historical snapshot from the protocol's original inspection.
+
 ## Previous evidence
 
 Merged [#360](https://github.com/kieransimkin/ByteFables/pull/360), main f04086b7100b973f6def1c1066de5ecc9fc1f1f0. Its [aggregate workflow](https://github.com/kieransimkin/ByteFables/actions/runs/53157202576) was queued at inspection. No candidate shortlist inferred from unfinished aggregate. All four [#359 surplus-word jobs](https://github.com/kieransimkin/ByteFables/actions/runs/53156482618) passed; inspected job summaries 164607122612 (8), 164607122579 (16), 164607122659 (24), 164607122348 (32). The opt-in joint correction route recovered 1,023/1,024 cases: all 256 unfamiliar extra words, all 256 repeated words, all 256 split words and 255/256 extra in-vocabulary words. One eight-bit case was ambiguous; no incorrect payload reported. Main rerun and other workflows not confirmed complete. #358 streamed recovery recovered 51/64 no-hint unknown-position cases on its small panel; 13 ambiguous, no budget failures, all 1,503,924 canonical comparisons passed. Artifact bytes not independently downloaded.
