@@ -1,25 +1,58 @@
 // Evidence-only comparison of immutable, experimentally qualified candidates.
+// Version 2 folds in the 2,048-trial held-out erasure panel. All source archives
+// are committed and digest-pinned so this comparison no longer depends on
+// expiring GitHub Actions artifacts.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
-import {join} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {gunzipSync} from 'node:zlib';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {erasurePosition,comparePair} from './glimmerfable-heldout-erasure.mjs';
+
 export const WIDTHS=[8,16,24,32],SIZES=[32,33];
-export const SOURCES=Object.freeze({
- grammar:{run:53150102812,schema:'BFL-glimmerfable-syllable-budget/1',file:'report.json'},
- lexical:{run:53151131868,schema:'BFL-glimmerfable-width-bound-lexical-recovery/1',file:'width-bound-recovery.json'},
- hints:{run:53153447157,schema:'BFL-glimmerfable-erasure-hints/1',file:'erasure-hints.json'},
- extended:{run:53153967674,schema:'BFL-glimmerfable-extended-erasure/1',file:'extended-erasure.json'},
- streamed:{run:53155884529,schema:'BFL-glimmerfable-streamed-erasure/1',file:'streamed-erasure.json'}
+export const ARCHIVES=Object.freeze({
+ baseline:{
+  path:'data/research/glimmerfable-qualified-frontier-2027-01-01.json.gz',
+  gzipSha256:'8386bd3f0d6d1da7ce8c6b676465d24b12cf0a80ae092f17de9c7b69cfbd0211',
+  rawSha256:'7f73e4166cd6072edc3552d699f50978ab6f6032922fc310ea2b2efc41e49957',
+  workflowRun:53157202576,artifactId:18408398916,
+  artifactZipSha256:'b9690d48174e2383f933ec4c584fc82cba32285ad8d8f927c893ac9d603a976c'
+ },
+ heldout:{
+  path:'data/research/glimmerfable-heldout-erasure-2027-01-02.json.gz',
+  gzipSha256:'531b20d8f9e5708573e6ef6e1964e32efdbad0cf1bd2a48adaa760bb5d28d1a',
+  rawSha256:'8c1a900a115de81c8030c12210ffbc35d921ac36adec0f11e2bc6d35fe240dec',
+  workflowRun:53158347785,headSha:'a9cacc158e5c481afc8f5347769a8002bbdd885b',
+  independentPullRequestRun:53157815588,
+  independentPullRequestHeadSha:'a5331ff42d8b1acb4935abf2052af694699d1893'
+ }
 });
+const OUTCOME_CODES=Object.freeze({0:'correct-repair',1:'payload-ambiguous',2:'budget'});
 const sha=x=>createHash('sha256').update(x).digest('hex');
-const key=r=>r.policy+'/'+r.mode;
-const OUTCOMES=['correct-direct','correct-repair','wrong-direct','wrong-repair','payload-ambiguous','budget','no-valid-payload','invalid'];
+const objective=(field,direction)=>({field,direction});
+export const VIEWS={
+ recovery:[
+  objective('words',-1),objective('lexicalCorrect',1),
+  objective('heldoutKnownCorrect',1),objective('heldoutUnknownCorrect',1),
+  objective('heldoutKnownBudget',-1),objective('heldoutUnknownBudget',-1),
+  objective('wrong',-1)
+ ],
+ checksumAware:[
+  objective('words',-1),objective('checksumBits',1),objective('lexicalCorrect',1),
+  objective('heldoutKnownCorrect',1),objective('heldoutUnknownCorrect',1),
+  objective('heldoutKnownBudget',-1),objective('heldoutUnknownBudget',-1),
+  objective('wrong',-1)
+ ],
+ lexicalQuality:[
+  objective('words',-1),objective('floor',1),objective('syllableCap',-1),
+  objective('guaranteedAnchorFraction',1)
+ ]
+};
 export function tally(rows,expected){
  assert.equal(rows.length,expected);
- const outcomes=Object.fromEntries(OUTCOMES.map(k=>[k,0]));
+ const outcomes=Object.fromEntries(['correct-repair','payload-ambiguous','budget'].map(k=>[k,0]));
  for(const r of rows){assert.ok(Object.hasOwn(outcomes,r.outcome));outcomes[r.outcome]++;}
- return {cases:expected,correct:outcomes['correct-direct']+outcomes['correct-repair'],wrong:outcomes['wrong-direct']+outcomes['wrong-repair'],outcomes};
+ return {cases:expected,correct:outcomes['correct-repair'],ambiguous:outcomes['payload-ambiguous'],budget:outcomes.budget,outcomes};
 }
 export function pareto(rows,objectives){
  assert.ok(objectives.length&&objectives.every(o=>[1,-1].includes(o.direction)));
@@ -27,80 +60,184 @@ export function pareto(rows,objectives){
  for(const r of rows)for(const {field} of objectives)assert.ok(Number.isFinite(r[field]),'Missing objective '+field);
  return rows.filter(a=>!rows.some(b=>b!==a&&dominates(b,a))).map(r=>r.key).sort();
 }
-const objective=(field,direction)=>({field,direction});
-export const VIEWS={
- recovery:[objective('words',-1),objective('lexicalCorrect',1),objective('knownErasureCorrect',1),objective('unknownErasureCorrect',1),objective('wrong',-1)],
- checksumAware:[objective('words',-1),objective('checksumBits',1),objective('lexicalCorrect',1),objective('knownErasureCorrect',1),objective('unknownErasureCorrect',1),objective('wrong',-1)],
- lexicalQuality:[objective('words',-1),objective('floor',1),objective('syllableCap',-1),objective('guaranteedAnchorFraction',1)]
-};
-function load(root,bits,name){
- const source=SOURCES[name],bytes=readFileSync(join(root,String(bits),name,source.file)),report=JSON.parse(bytes);
- assert.equal(report.schema,source.schema);assert.equal(report.bits,bits);
- assert.equal(report.finalModelEligible,false);assert.equal(report.selectedModel,null);assert.equal(report.humanMemorabilityMeasured,false);
- assert.equal(report.results.length,4);assert.equal(new Set(report.results.map(key)).size,4);
- if(name!=='grammar')assert.equal(report.sourceRun,SOURCES.grammar.run);
- return {report,sha256:sha(bytes),sourceRun:source.run};
+function readPinnedGzip(relativePath,gzipSha256,rawSha256){
+ const bytes=readFileSync(fileURLToPath(new URL('../../'+relativePath,import.meta.url)));
+ assert.equal(sha(bytes),gzipSha256,'Compressed evidence archive digest mismatch: '+relativePath);
+ const raw=gunzipSync(bytes);assert.equal(sha(raw),rawSha256,'Expanded evidence archive digest mismatch: '+relativePath);
+ return JSON.parse(raw.toString('utf8'));
 }
-function checkedArm(report,arm,grammarHash){
- assert.equal(report.sourceReportSha256,grammarHash);
- const r=report.results.find(x=>key(x)===key(arm));assert.ok(r);
- assert.equal(r.genomeId,arm.id);assert.deepEqual(r.schedule,arm.schedule);
- assert.match(r.genomeSha256,/^[0-9a-f]{64}$/);return r;
+function median(values){
+ const a=[...values].sort((x,y)=>x-y),m=Math.floor(a.length/2);
+ return a.length%2?a[m]:(a[m-1]+a[m])/2;
 }
-function checkedRows(rows,arm,expected){
- assert.equal(rows.length,expected);
- const witnesses=new Map(arm.witnesses.map(w=>[w.size+'/'+w.index,w.textSha256]));
- const seen=new Set();
- for(const row of rows){
-  const digest=witnesses.get(row.size+'/'+row.index);assert.match(digest??'',/^[0-9a-f]{64}$/);
-  assert.equal(row.originalSha256??row.textSha256,digest);
-  const k=[row.size,row.index,row.kind,row.profile,row.location,row.mode,row.hintKind].join('/');
-  assert.ok(!seen.has(k),'Duplicate evidence row');seen.add(k);
+function nearestRank(values,p){
+ const a=[...values].sort((x,y)=>x-y);return a[Math.max(0,Math.ceil(p*a.length)-1)];
+}
+function summarizeRows(rows,expected){
+ const t=tally(rows,expected),counts=rows.map(r=>r.candidateCount);
+ return {
+  ...t,correctRate:t.correct/expected,
+  candidateCountMinimum:Math.min(...counts),
+  candidateCountMedian:median(counts),
+  candidateCountP95LowerBound:nearestRank(counts,.95),
+  candidateCountMaximumLowerBound:Math.max(...counts),
+  censored:t.budget,
+  examinedCandidates:rows.reduce((n,r)=>n+(r.censusExact?r.candidateCount:0),0),
+  canonicalCandidateComparisons:rows.reduce((n,r)=>n+r.candidateComparisons,0)
+ };
+}
+function baselineGrammarSha(baseline,bits){
+ const p=baseline.provenance.find(x=>x.bits===bits);assert.ok(p);
+ return p.reports.grammar.sha256;
+}
+function expandArm(bits,width,arm,baselineRecords,grammarSha){
+ const [policy,grammarMode,genomeId,genomeSha256,schedule,encodedRows]=arm;
+ assert.match(genomeId,/^[0-9a-f]{64}$/);assert.match(genomeSha256,/^[0-9a-f]{64}$/);
+ assert.equal(encodedRows.length,128);
+ assert.deepEqual(width.indices,Array.from({length:32},(_,i)=>32+i));
+ assert.equal(width.limit,100000);
+ assert.equal(width.sourceRun,53150102812);
+ assert.equal(width.sourceReportSha256,grammarSha);
+ const base=baselineRecords.filter(r=>r.checksumBits===bits&&r.policy===policy&&r.mode===grammarMode);
+ assert.equal(base.length,2);
+ assert.equal(base.find(r=>r.size===32).genomeId,genomeId);
+ assert.equal(base.find(r=>r.size===33).genomeId,genomeId);
+ assert.equal(base.find(r=>r.size===32).genomeSha256,genomeSha256);
+ assert.equal(base.find(r=>r.size===33).genomeSha256,genomeSha256);
+ assert.equal(base.find(r=>r.size===32).words,schedule[0]);
+ assert.equal(base.find(r=>r.size===33).words,schedule[1]);
+ const rows=[];
+ for(let n=0;n<encodedRows.length;n++){
+  const [candidateCount,censusExact,outcomeCode,candidateComparisons]=encodedRows[n];
+  const size=n<64?32:33,within=n%64,index=32+Math.floor(within/2);
+  const positionMode=within%2===0?'known-position':'unknown-position';
+  assert.ok(Number.isInteger(candidateCount)&&candidateCount>=1);
+  assert.equal(typeof censusExact,'boolean');
+  assert.ok(Object.hasOwn(OUTCOME_CODES,outcomeCode));
+  if(censusExact)assert.ok(candidateCount<=width.limit);
+  else assert.equal(candidateCount,width.limit+1);
+  const expectedComparisons=index===32&&positionMode==='unknown-position'&&censusExact?candidateCount:0;
+  assert.equal(candidateComparisons,expectedComparisons);
+  rows.push({
+   bits,policy,grammarMode,genomeId,size,index,positionMode,
+   candidateCount,censusExact,outcome:OUTCOME_CODES[outcomeCode],
+   candidateComparisons
+  });
+ }
+ for(const size of SIZES){
+  const sized=rows.filter(r=>r.size===size);
+  assert.equal(sized.length,64);
+  const known=sized.filter(r=>r.positionMode==='known-position');
+  const unknown=sized.filter(r=>r.positionMode==='unknown-position');
+  assert.equal(known.length,32);assert.equal(unknown.length,32);
+  assert.deepEqual(known.map(r=>r.index).sort((a,b)=>a-b),width.indices);
+  assert.deepEqual(unknown.map(r=>r.index).sort((a,b)=>a-b),width.indices);
+  for(const index of width.indices){
+   const k=known.find(r=>r.index===index),u=unknown.find(r=>r.index===index);
+   comparePair({outcome:k.outcome,census:{count:k.candidateCount}},{outcome:u.outcome,census:{count:u.candidateCount}});
+  }
  }
  return rows;
 }
-export function compare(root){
- const records=[],provenance=[];
+export function compareArchived(){
+ const baseline=readPinnedGzip(ARCHIVES.baseline.path,ARCHIVES.baseline.gzipSha256,ARCHIVES.baseline.rawSha256);
+ const archive=readPinnedGzip(ARCHIVES.heldout.path,ARCHIVES.heldout.gzipSha256,ARCHIVES.heldout.rawSha256);
+ assert.equal(baseline.schema,'BFL-glimmerfable-qualified-frontier/1');
+ assert.equal(baseline.records.length,32);
+ assert.equal(archive.schema,'BFL-glimmerfable-heldout-erasure-archive/1');
+ assert.equal(archive.sourceWorkflow.runId,ARCHIVES.heldout.workflowRun);
+ assert.equal(archive.sourceWorkflow.headSha,ARCHIVES.heldout.headSha);
+ assert.equal(archive.independentPullRequestRerun.runId,ARCHIVES.heldout.independentPullRequestRun);
+ assert.equal(archive.independentPullRequestRerun.headSha,ARCHIVES.heldout.independentPullRequestHeadSha);
+ assert.equal(archive.independentPullRequestRerun.deterministicOutcomesAndCandidateCensusesMatched,true);
+ assert.equal(archive.rowOrder,'Per arm: size 32 then 33; witness index 32..63; known-position then unknown-position.');
+ const allRows=[],records=[];
+ const byChecksumWidth={};
  for(const bits of WIDTHS){
-  const loaded=Object.fromEntries(Object.keys(SOURCES).map(n=>[n,load(root,bits,n)]));
-  provenance.push({bits,reports:Object.fromEntries(Object.entries(loaded).map(([n,{sha256,sourceRun}])=>[n,{sha256,sourceRun}]))});
-  const {report,sha256:grammarHash}=loaded.grammar;
-  for(const arm of report.results){
-   assert.equal(arm.status,'canonical-and-words-only-passed');assert.equal(arm.proof.status,'unambiguous');
-   assert.equal(arm.certificate.status,'construction-verified');assert.equal(arm.certificate.checksumBits,bits);
-   assert.match(arm.id,/^[0-9a-f]{64}$/);
-   assert.equal(arm.witnesses.length,128);
-   const evidence=Object.fromEntries(Object.keys(SOURCES).filter(n=>n!=='grammar').map(n=>[n,checkedArm(loaded[n].report,arm,grammarHash)]));
-   const digests=new Set(Object.values(evidence).map(r=>r.genomeSha256));assert.equal(digests.size,1);
+  const width=archive.perChecksumWidth[String(bits)];assert.ok(width);
+  assert.equal(width.sourceReportSha256,baselineGrammarSha(baseline,bits));
+  assert.equal(width.artifactId>0,true);assert.match(width.artifactZipSha256,/^[0-9a-f]{64}$/);
+  assert.match(width.reportSha256,/^[0-9a-f]{64}$/);
+  assert.equal(width.arms.length,4);
+  const widthRows=[];
+  for(const arm of width.arms){
+   const rows=expandArm(bits,width,arm,baseline.records,baselineGrammarSha(baseline,bits));
+   allRows.push(...rows);widthRows.push(...rows);
+   const [policy,grammarMode,genomeId]=arm;
    for(const size of SIZES){
-    const lexical=checkedRows(evidence.lexical.rows.filter(r=>r.size===size&&r.profile==='grammar-pruned'),arm,112);
-    const kinds=['letter-deletion','letter-substitution','letter-transposition','word-split','word-join','adjacent-word-swap','adjacent-clause-swap'];
-    assert.deepEqual(lexical.map(r=>r.index+'/'+r.kind).sort(),Array.from({length:16},(_,i)=>kinds.map(k=>i+'/'+k)).flat().sort());
-    const known=checkedRows(evidence.extended.rows.filter(r=>r.size===size&&r.mode==='known-position'&&r.location==='tail'),arm,2);
-    const unknown=checkedRows(evidence.streamed.rows.filter(r=>r.size===size&&r.mode==='unknown-position'&&r.location==='tail'),arm,2);
-    const priorUnknown=checkedRows(evidence.extended.rows.filter(r=>r.size===size&&r.mode==='unknown-position'&&r.location==='tail'),arm,2);
-    for(const panel of [known,unknown,priorUnknown])assert.deepEqual(panel.map(r=>r.index).sort(),[0,1]);
-    for(const r of unknown){
-     const old=priorUnknown.find(x=>x.index===r.index);
-     assert.ok(old);assert.equal(old.erasedSha256,r.erasedSha256);assert.equal(old.outcome,r.baselineOutcome);
-     assert.deepEqual(old.census,r.census);
-    }
-    const hints=checkedRows(evidence.hints.rows.filter(r=>r.size===size&&r.mode==='known-position'&&r.location==='tail'&&r.hintKind==='two-initials'),arm,8);
-    assert.deepEqual(hints.map(r=>r.index).sort(),[0,1,2,3,4,5,6,7]);
-    const scores={lexical:tally(lexical,112),knownErasure:tally(known,2),unknownErasure:tally(unknown,2),hintedErasure:tally(hints,8)};
-    const o=arm.observed.find(r=>r.size===size);assert.ok(o&&o.tailClauses>0);
-    const words=arm.schedule[SIZES.indexOf(size)];
-    records.push({key:bits+'/'+key(arm)+'/'+size,genomeId:arm.id,genomeSha256:[...digests][0],policy:arm.policy,mode:arm.mode,size,checksumBits:bits,words,floor:arm.floor/100,syllableCap:arm.cap,meanSyllables:o.spoken.meanSyllables,meanZipf:o.quality.meanZipf,guaranteedAnchorFraction:o.required/o.tailClauses,observedAnchorFraction:o.anchored/o.tailClauses,rolesObserved:o.characters.length,settingsObserved:o.settings.length,lexicalCorrect:scores.lexical.correct,knownErasureCorrect:scores.knownErasure.correct,unknownErasureCorrect:scores.unknownErasure.correct,wrong:Object.values(scores).reduce((n,r)=>n+r.wrong,0),scores});
+    const known=rows.filter(r=>r.size===size&&r.positionMode==='known-position');
+    const unknown=rows.filter(r=>r.size===size&&r.positionMode==='unknown-position');
+    const base=baseline.records.find(r=>r.checksumBits===bits&&r.policy===policy&&r.mode===grammarMode&&r.size===size);
+    assert.ok(base);
+    const knownSummary=summarizeRows(known,32),unknownSummary=summarizeRows(unknown,32);
+    records.push({
+     ...base,priorKnownErasureCorrect:base.knownErasureCorrect,
+     priorUnknownErasureCorrect:base.unknownErasureCorrect,
+     heldoutKnownCorrect:knownSummary.correct,
+     heldoutUnknownCorrect:unknownSummary.correct,
+     heldoutKnownAmbiguous:knownSummary.ambiguous,
+     heldoutUnknownAmbiguous:unknownSummary.ambiguous,
+     heldoutKnownBudget:knownSummary.budget,
+     heldoutUnknownBudget:unknownSummary.budget,
+     heldoutKnownErasure:knownSummary,heldoutUnknownErasure:unknownSummary,
+     heldoutTotalCases:64,
+     heldoutCandidateComparisons:knownSummary.canonicalCandidateComparisons+unknownSummary.canonicalCandidateComparisons
+    });
    }
   }
+  assert.equal(widthRows.length,512);
+  byChecksumWidth[String(bits)]=summarizeRows(widthRows,512);
  }
- assert.equal(records.length,32);assert.equal(new Set(records.map(r=>r.key)).size,32);
+ assert.equal(allRows.length,2048);
+ assert.equal(records.length,32);
+ assert.equal(new Set(records.map(r=>r.key)).size,32);
+ assert.equal(allRows.filter(r=>r.outcome==='wrong-repair'||r.outcome==='wrong-direct').length,0);
+ const byPayloadBytes=Object.fromEntries(SIZES.map(size=>[String(size),summarizeRows(allRows.filter(r=>r.size===size),1024)]));
+ const byPositionInformation={
+  'known-position':summarizeRows(allRows.filter(r=>r.positionMode==='known-position'),1024),
+  'unknown-position':summarizeRows(allRows.filter(r=>r.positionMode==='unknown-position'),1024)
+ };
+ const total=summarizeRows(allRows,2048);
  const frontiers=Object.fromEntries(SIZES.map(size=>[size,Object.fromEntries(Object.entries(VIEWS).map(([name,objectives])=>[name,pareto(records.filter(r=>r.size===size),objectives)]))]));
- return {schema:'BFL-glimmerfable-qualified-frontier/1',provenance,records,objectives:VIEWS,frontiers,selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,limitations:'Descriptive non-dominance on fixed synthetic panels; no population recovery rates, weighted composite, human recall result or final model selection. Known and unknown erasure panels contain only two trials per arm and size. Checksum width is a separate objective, not authentication.'};
+ return {
+  schema:'BFL-glimmerfable-qualified-frontier/2',
+  provenance:{
+   baseline:{...ARCHIVES.baseline,rawSchema:baseline.schema,sourceRuns:baseline.provenance},
+   heldout:{...ARCHIVES.heldout,archiveSchema:archive.schema,perChecksumWidth:Object.fromEntries(WIDTHS.map(bits=>[bits,archive.perChecksumWidth[String(bits)]]))}
+  },
+  baselineFrontiers:baseline.frontiers,
+  heldoutPanel:{
+   trials:2048,checksumWidths:WIDTHS,perChecksumWidth:512,grammarArms:16,
+   perArm:128,perArmPayloadSize:64,perArmPayloadSizeAndPosition:32,
+   payloadBytes:SIZES,indices:archive.perChecksumWidth['8'].indices,
+   candidateLimit:100000,outcomeTotals:total,
+   byChecksumWidth,byPayloadBytes,byPositionInformation,
+   canonicalCandidateComparisons:total.canonicalCandidateComparisons,
+   examinedCandidates:total.examinedCandidates,
+   noWrongRepairs:true,
+   interpretation:'A budget result is a censored search at a lower bound of 100,001 candidates, not a wrong repair. Ambiguity and budget are reported separately.'
+  },
+  records,objectives:VIEWS,frontiers,
+  productionChecksumBits:32,
+  selectedModel:null,finalModelEligible:false,humanMemorabilityMeasured:false,
+  limitations:[
+   'The 2,048 trials are deterministic synthetic erasure fixtures, not a population sample or human-recall study.',
+   'Each checksum width has 512 trials: four grammar arms, two payload sizes, 32 witness indices and two matched position-information conditions.',
+   'A budget outcome means the exact distinct-candidate census exceeded the fixed 100,000-candidate ceiling; the true candidate count is not known from this panel.',
+   'The 24-bit 512/512 result is a finite panel result, not a universal recovery guarantee. The 32-bit panel has two censored cases, not two wrong repairs.',
+   'Checksum width is not authentication and does not by itself establish intended recovery.',
+   'No codec, production checksum choice, grammar, decoder or model qualification status is changed. The previously selected 32-bit production checksum remains unchanged.',
+   'No human memorability or recall result has been measured; no final model is selected.'
+  ],
+  nextResearch:[
+   'Run a separately labelled search-ceiling sensitivity on the two censored 32-bit cases; retain the original 100,000-ceiling outcomes unchanged.',
+   'Continue the 21-word (256-bit) and 22-word (264-bit) construction work with the same strict lexical-confusability and full-cast coverage gates.'
+  ]
+ };
 }
 function main(){
- const [root,out]=process.argv.slice(2);assert.ok(root&&out);
- const report=compare(root);writeFileSync(out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
- console.log(JSON.stringify({frontiers:report.frontiers,records:report.records},null,2));
+ const [out]=process.argv.slice(2);assert.ok(out);
+ const report=compareArchived();writeFileSync(out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+ console.log(JSON.stringify({heldoutPanel:report.heldoutPanel,frontiers:report.frontiers,records:report.records.map(r=>({key:r.key,words:r.words,heldoutKnownCorrect:r.heldoutKnownCorrect,heldoutUnknownCorrect:r.heldoutUnknownCorrect,heldoutKnownBudget:r.heldoutKnownBudget,heldoutUnknownBudget:r.heldoutUnknownBudget}))},null,2));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main();
