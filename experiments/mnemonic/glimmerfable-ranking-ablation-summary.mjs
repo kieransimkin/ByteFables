@@ -32,7 +32,7 @@ function arm(dir,control){
  assert.ok(exchange,'exchange receipt missing');
  const dimensions=control==='pair-only'?2:4;
  assert.equal(exchange.liveCapacityDimensions,4);
- assert.equal(exchange.candidateRankingScope,control);
+ assert.equal(exchange.candidateRankingScope,control==='pair-only'?'pair-only':'all-capacities');
  assert.equal(exchange.candidateRanking,control==='pair-only'?'single-insertion-pair-product-v1':'single-insertion-all-capacities-product-v2');
  assert.ok(exchange.candidateRankingDimensions.includes(dimensions));
  assert.ok(exchange.candidateRankingDimensions.every(n=>n===0||n===dimensions));
