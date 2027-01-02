@@ -772,7 +772,7 @@ All numeric results are linked to the public research implementation and CI arti
 
 [183] Simkin, K. (2027). *GlimmerFable — 2,048-trial held-out erasure results* [Deterministic synthetic recovery qualification report, 2 January 2027]. Includes four checksum-width panels, matched known/unknown-position tests, explicit candidate-census censoring and a v2 qualified-frontier comparison.
 
-[184] Simkin, K. (2027). *GlimmerFable held-out erasure evidence archive and qualified-frontier baseline* [Digest-pinned compact synthetic trial ledger]. Source GitHub Actions runs 53157815588 and 53158347785; archive schema `BFL-glimmerfable-heldout-erasure-archive/1`; gzip SHA-256: 531b20d8f9e5708573e6ef6e1964e32efdbad0cf1bd2a8659ea39d8963f3.
+[184] Simkin, K. (2027). *GlimmerFable held-out erasure evidence ledger and qualified-frontier baseline* [Digest-pinned per-width synthetic trial JSON files and compact v1 frontier snapshot]. Source GitHub Actions runs 53157815588 and 53158347785; per-width JSON schema `BFL-glimmerfable-heldout-erasure-width/1`; SHA-256 digests recorded in the dated source register.
 
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
