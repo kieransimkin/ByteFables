@@ -78,7 +78,9 @@ function summarizeRows(rows,expected){
  const t=tally(rows,expected),counts=rows.map(r=>r.candidateCount);
  const ambiguous=t.outcomes['payload-ambiguous'],budget=t.outcomes.budget;
  return {
-  ...t,ambiguous,budget,correctRate:t.correct/expected,
+  ...t,ambiguous,budget,
+  outcomes:{'correct-repair':t.outcomes['correct-repair'],'payload-ambiguous':ambiguous,budget},
+  correctRate:t.correct/expected,
   candidateCountMinimum:Math.min(...counts),
   candidateCountMedian:median(counts),
   candidateCountP95LowerBound:nearestRank(counts,.95),
