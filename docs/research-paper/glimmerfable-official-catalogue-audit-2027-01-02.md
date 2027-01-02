@@ -72,7 +72,7 @@ All sources below are primary pages hosted on Kieran Simkin's Portfolio and cred
 
 ## Motif extraction and admission controls
 
-The v2 motif-candidate pack contains 15 source-linked theme groups. It records 127 subject-phrase occurrences (121 distinct case-folded forms), 133 action-token occurrences (76 distinct forms), 47 place-lead occurrences (34 distinct case-folded forms), and 19 guest-lead occurrences (18 distinct forms). These are candidate counts, not admitted encoding choices.
+The v2 motif-candidate pack contains 15 source-linked theme groups. It records 127 subject-phrase occurrences (121 distinct case-folded forms), 133 action-token occurrences (76 distinct forms), 47 place-lead occurrences (34 distinct case-folded forms), and 19 guest-character/song-title lead occurrences (18 distinct forms). These are candidate counts, not admitted encoding choices.
 
 Examples include snack foods and sound/action words; the monkey, weasel, mice, clock, thread and needle material; wall-repair and school motifs; frogs, ducks and monkeys; cow, moon, fiddle and ants; farmyard and sheep material; Carlos/bat/fruit material; star/chocolate/car material; hill and pail material; mountain, horses and arrival details; snake movement; and winter bells, snow, lights and carols.
 
@@ -81,7 +81,7 @@ The candidate pack deliberately keeps these classes separate:
 - **Subjects and objects:** source-attested nouns and short noun phrases.
 - **Actions:** verbs and action words visible in page text or selected lyrics.
 - **Place leads:** candidate locations or scene phrases, not automatically canonical settings.
-- **Guest leads:** nursery-rhyme or supporting-character references, not additions to the ten-character core roster.
+- **Guest-character and song-title leads:** nursery-rhyme guest references, supporting-character references and companion-song titles, not additions to the ten-character core roster.
 
 Potential semantic-overlap clusters (for example jump/hop, dance/boogie, shine/glow, laugh/giggle, nibble/munch/chomp, and slither/slide) are explicitly marked for review. No candidate is admitted to a decoder or grammar by this snapshot. Before use, each candidate requires all-sense lexical evidence, derivational morphology checks, pronunciation and stress-normalised homophone/near-homophone checks, spelling-confusion checks, direct semantic-similarity review, and contextual editorial review. The screen must prefer a distinct referent or action over a near-interchangeable alternative.
 
