@@ -41,7 +41,14 @@
       "https://kieransimkin.co.uk/bass-ben/silent-night/"
     ],
     "motifCandidates": "experiments/mnemonic/bass-ben-catalogue-motif-candidates-v2.json",
-    "limitations": "The current linked song-family pages are now inventoried, but the wider official site, historical/removed releases, all media, supporting-character status, role details, relationships and setting compatibility are not exhaustive or fully reviewed. Nursery-rhyme guests, editorial scenes and private individuals remain separate from the established core cast."
+    "limitations": "The current linked song-family pages are now inventoried, but the wider official site, historical/removed releases, all media, supporting-character status, role details, relationships and setting compatibility are not exhaustive or fully reviewed. Nursery-rhyme guests, editorial scenes and private individuals remain separate from the established core cast.",
+    "creatorDossier": {
+      "title": "Bass Ben & Friends — Creative Dossier",
+      "preparedOn": "2027-01-02",
+      "sha256": "d2b519a56719f2f3d4faaadb779cabe3e29c7d18f3f21532a337b10095974eed",
+      "byteLength": 5302984,
+      "role": "artist-owned primary source for origin story, character wordplay, pronunciation, UK bass-culture vocabulary, scene and prop motifs"
+    }
   },
   "characters": [
     {
@@ -514,6 +521,8 @@
     "Review the eight existing setting leads and distinguish canonical settings from source-derived place leads such as City Road, Eagle, cobbler's bench, hill and mountain.",
     "Run lexical all-sense, morphology, pronunciation, homophone, near-pronunciation, semantic-confusability and contextual interchangeability screening on the v2 motif candidates before grammar integration.",
     "Independently qualify full-language character and setting reachability in the complete compiled story automaton at both target payload widths. The current receipt's openingCoverage value of nine counts eight setting branches plus one character-first branch; it is not proof of ten-character/eight-setting reachability, and character-first openings have no assigned setting in that audit. The measured exact schedule remains 24/25 words rather than the 21/22-word target.",
-    "Measure exact word counts, recovery, grammar ambiguity, narrative coherence, resource size, latency and human memorability separately; no source inventory or surface witness alone qualifies a final model."
-  ]
+    "Measure exact word counts, recovery, grammar ambiguity, narrative coherence, resource size, latency and human memorability separately; no source inventory or surface witness alone qualifies a final model.",
+    "Screen the separate artist-owned terminology corpus: preserve creator-confirmed pronunciations and puns, retain genre distinctions, and keep cultural terms, character wordplay, actions and scene motifs as typed pools. Do not treat synonyms or overlapping genre labels as independent encoding choices."
+  ],
+  "terminologyCorpus": "experiments/mnemonic/bass-ben-terminology-v1.json"
 }
