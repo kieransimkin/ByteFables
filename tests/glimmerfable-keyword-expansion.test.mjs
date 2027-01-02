@@ -118,6 +118,6 @@ test('SEO opportunities remain outside GlimmerFable lexical and grammar admissio
   assert.match(data.integrationBoundaries.mnemonicAdmission,/not evidence of lexical distinctiveness/);
   assert.equal(data.sourceOfTruth.duplicateCollectionPipelineRequired,false);
   assert.equal(data.measurementProtocol.durationDays,28);
-  assert.equal(data.measurementProtocol.playlists.includes('Only for a real'),true);
+  assert.equal(data.measurementProtocol.playlists.includes('actual curated, playable playlist'),true);
   assert.match(data.measurementProtocol.attribution,/Do not infer/);
 });
