@@ -49,8 +49,6 @@ jobs:
           root="https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora"
           curl -fSL --retry 2 --connect-timeout 15 --max-time 120 "$root/wordnet.zip" -o wordnet.zip
           printf '%s  %s\n' 'cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59' wordnet.zip | sha256sum --check
-          mkdir -p wordnet
-          python -m zipfile -e wordnet.zip wordnet
       - name: Audit artist-owned terminology against frozen lexical evidence
         run: |
           mkdir -p terminology-results
