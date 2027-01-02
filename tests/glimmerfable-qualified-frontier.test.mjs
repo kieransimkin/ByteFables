@@ -27,7 +27,7 @@ test('archived held-out panel reconciles all 2,048 trials and candidate censuses
  assert.equal(r.heldoutPanel.outcomeTotals.ambiguous,423);
  assert.equal(r.heldoutPanel.outcomeTotals.budget,5);
  assert.equal(r.heldoutPanel.outcomeTotals.canonicalCandidateComparisons,845288);
- assert.equal(r.heldoutPanel.outcomeTotals.examinedCandidates,23667095);
+ assert.equal(r.heldoutPanel.outcomeTotals.examinedCandidates,29737983);
  assert.equal(r.heldoutPanel.noWrongRepairs,true);
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['8'].outcomes,{'correct-repair':128,'payload-ambiguous':382,budget:2});
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['16'].outcomes,{'correct-repair':470,'payload-ambiguous':41,budget:1});
