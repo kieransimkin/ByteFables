@@ -37,6 +37,18 @@ The following five phrases are the report's recommended first listening targets 
 
 Secondary phrases to test are **children's party dance songs** and **toddler dance along music**. Do not imply an age-specific benefit, educational effect or suitability claim that has not been established.
 
+## Verified asset mapping
+
+The editorial targets are now linked to the current official catalogue where a concrete match exists:
+
+- **nursery rhymes dance mix** → the official Bass Ben landing page and Nursery Ch00ns collection. This is collection-level positioning, not a claim that every linked recording is a nursery-rhyme remix.
+- **drum and bass nursery rhymes** → the explicit title-labelled match `Can I have a snack? (DnB Pop)`. Other mixes must not inherit the D&B label without their own genre verification.
+- **kids dance music playlist** → no dedicated listening-playlist URL is verified in the current catalogue snapshot. Keep this as a conditional target until an actual playlist or collection exists.
+- **family dance music** → Nursery Ch00ns as a home-listening collection; a dedicated playlist is not verified.
+- **number songs for kids** → the exact counting-song entries `Five Silly Snakes`, `Five Little Speckled Frogs` (three mixes) and `Five Little Ducks`. Do not imply measured educational outcomes.
+
+The KeywordMoves coverage count of 76 exact recording identities, 36 song families and 94 release appearances comes from its existing register. ByteFables' separate 2 January public landing-page snapshot records 74 visible track/mix rows across 15 linked song-family pages. These are different units and must not be reconciled by silently adding or deleting records.
+
 ## What the sweep measured
 
 The bounded sweep completed 48 explicit tasks: 46 returned and two unavailable, with no automatic retries. Sources were 34 free public YouTube suggestion seeds, 12 Wikimedia article-reading windows, one GB Apple catalogue sample and one offline historical register import.
