@@ -120,8 +120,11 @@ test('Wikimedia, Apple, historical UK and Search Console evidence retain their u
  assert.equal(data.historicalUKEvidence.lookups,44);
  assert.equal(data.historicalUKEvidence.familySeedsCovered,36);
  assert.equal(data.existingRegisterObservations.latestEvidenceDate,'2026-12-30');
- assert.ok(data.existingRegisterObservations.items.some(x=>x.asset==='Five Little Speckled Frogs'&&x.value===1&&x.clicks===0));
- assert.ok(data.existingRegisterObservations.items.some(x=>x.asset==='Jack and Jill went up the hill'&&x.value===1&&x.clicks===0));
+ assert.equal(data.existingRegisterObservations.rawMetricsPublished,false);
+ assert.match(data.existingRegisterObservations.summary,/Exact per-asset values/);
+ assert.equal(Object.hasOwn(data.existingRegisterObservations,'items'),false);
+ const publicSnapshot=JSON.stringify(data);
+ for(const privateMetric of ['5.0%','2.6%','2.0%','1.7%'])assert.equal(publicSnapshot.includes(privateMetric),false);
 });
 
 test('SEO, artist terminology and literal mnemonic phrase extraction remain separate',()=>{
