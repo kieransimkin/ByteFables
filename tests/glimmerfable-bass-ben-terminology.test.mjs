@@ -11,7 +11,7 @@ test('artist-owned Bass Ben terminology corpus has stable provenance and typed p
  assert.equal(corpus.status,'artist-dossier-indexed-pending-lexical-and-contextual-review');
  assert.equal(corpus.provenance.sourceType,'user-supplied artist-owned creative dossier');
  assert.equal(corpus.provenance.sha256,'d2b519a56719f2f3d4faaadb779cabe3e29c7d18f3f21532a337b10095974eed');
- assert.equal(corpus.terminology.length,36);
+ assert.equal(corpus.terminology.length,41);
  assert.equal(new Set(corpus.terminology.map(x=>x.id)).size,corpus.terminology.length);
  assert.ok(corpus.terminology.every(x=>x.term&&x.category&&x.meaning&&x.bassBenLink));
  assert.ok(corpus.terminology.every(x=>x.lexicalStatus==='pending'));
