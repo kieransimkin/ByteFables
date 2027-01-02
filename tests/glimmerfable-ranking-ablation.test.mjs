@@ -11,7 +11,7 @@ function fixture(root,name,control,policy,changes={}){
  const exchange={
   status:'complete',
   candidateRanking:control==='pair-only'?'single-insertion-pair-product-v1':'single-insertion-all-capacities-product-v2',
-  candidateRankingDimensions:[dimensions],candidateRankingScope:control,
+  candidateRankingDimensions:[dimensions],candidateRankingScope:control==='pair-only'?'pair-only':'all-capacities',
   liveCapacityDimensions:changes.liveCapacityDimensions??4,
   capacityRankedSweeps:[true],checks:changes.checks??120,checkBudget:200000,
   massChecks:changes.massChecks??12,massCheckBudget:128,candidateCap:24,sweepBudget:3,
