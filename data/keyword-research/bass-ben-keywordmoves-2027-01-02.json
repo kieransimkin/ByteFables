@@ -1,0 +1,663 @@
+{
+  "schema": "BFL-bass-ben-keywordmoves-research/1",
+  "asOf": "2027-01-02",
+  "status": "report-summary-integrated-raw-exports-pending-transfer",
+  "provenance": {
+    "producer": "KeywordMoves",
+    "version": "0.6.4",
+    "reportTitle": "Bass Ben & Friends — extensive KeywordMoves sweep",
+    "reportFilename": "REPORT.md",
+    "reportDate": "2027-01-02",
+    "runStatus": "complete",
+    "storage": "Bass Ben & Friends Media Pack / Creative Dossier - 2027-01-02 / KeywordMoves Sweep - 2027-01-02",
+    "reportSha256": null,
+    "planSha256": "recorded in validated-plan.json; value not present in the report copy",
+    "collectionMethod": "48 explicit bounded native source tasks; UTF-8 per-task journal recovery; no automatic provider retries, pagination or fallback",
+    "privacy": "The dossier text and literal phrase extraction remained local. No private dossier text, child names, credentials or paid API calls were sent to providers. Do not commit dossier-reference-text.txt or literal-dossier-keywords.json.",
+    "rawExportsImported": false,
+    "rawExportTransferNote": "The report enumerates the original media-pack exports, but those raw files were not present in the accessible repository or Library at integration time. This commit records only report-backed summaries and recommendations; it does not claim to import the 1,506 underlying rows."
+  },
+  "separation": {
+    "seoTargetResearch": {
+      "purpose": "Bass Ben search visibility and asset discovery",
+      "path": "data/keyword-research/bass-ben-keywordmoves-2027-01-02.json",
+      "isMnemonicEncodingVocabulary": false,
+      "mayInfluenceGrammarOrDecoder": false
+    },
+    "literalDossierVocabulary": {
+      "producer": "KeywordMoves 0.6.4",
+      "sourceArtifact": "literal-dossier-keywords.json",
+      "sourceTextArtifact": "dossier-reference-text.txt",
+      "exactContiguousPhraseCandidateCount": 200,
+      "meaning": "Literal contiguous phrases extracted from the full artist dossier; phrase occurrence is not search demand.",
+      "isSearchDemandEvidence": false,
+      "isAutomaticallyAdmittedMnemonicVocabulary": false,
+      "rawArtifactImported": false,
+      "privacy": "Local-only private-source extraction; do not commit the raw text or phrase list without a separate privacy review."
+    },
+    "artistOwnedTerminology": {
+      "path": "experiments/mnemonic/bass-ben-terminology-v1.json",
+      "recordCount": 45,
+      "purpose": "Creator-authentic wordplay, terminology, pronunciation and cultural distinctions",
+      "isSeoMetrics": false
+    },
+    "policy": "Keep the three layers linked by provenance but separately typed. SEO popularity or provider suggestion tiers must never be used as evidence of mnemonic distinctiveness, semantic separation, memorability or decoder suitability."
+  },
+  "execution": {
+    "explicitTasks": 48,
+    "returnedTasks": 46,
+    "unavailableTasks": 2,
+    "adapterRetries": 0,
+    "recordedRequestsOnReturnedTasks": 77,
+    "exactRequestCountForUnavailableTasks": null,
+    "planCeilingPerPass": 81,
+    "taskBreakdown": {
+      "freePublicYouTubeSuggestionSeeds": 34,
+      "wikimediaArticleReadingWindows": 12,
+      "appleGBStorefrontSamples": 1,
+      "offlineHistoricalRegisterImports": 1
+    },
+    "firstAttempt": "Windows CP1252 Unicode serialization discarded collected JSON; that attempt was not used as a source of recovered counts.",
+    "recovery": "One bounded replacement run wrote UTF-8 per-task journal files and consolidated the returned results."
+  },
+  "recordCounts": {
+    "nativeResultRecords": 1506,
+    "youtubeSuggestionRows": 586,
+    "youtubeDistinctNormalizedPhrases": 520,
+    "wikimediaObservations": 12,
+    "appleGBCatalogueRecords": 100,
+    "historicalObservations": 808,
+    "literalDossierPhraseCandidates": 200,
+    "currentPublicPublisherSearchObservations": 12,
+    "editorialProposalRows": 63,
+    "editorialProposalBreakdown": {
+      "directOrAdjacent": 54,
+      "exclusionExamples": 9
+    },
+    "existingRegister": {
+      "proposedRows": 763,
+      "adoptedRows": 45,
+      "platforms": 5,
+      "overwritten": false
+    }
+  },
+  "coverage": {
+    "castNamesInProposalAndSeedPlan": 10,
+    "exactCatalogueRecordings": 76,
+    "songFamilies": 36,
+    "releaseAppearances": 94
+  },
+  "youtubeProvider": {
+    "returnedTasks": 32,
+    "requestedTasks": 34,
+    "tasksWhereProviderChangedRequestedSeed": 21,
+    "resultDisposition": {
+      "heldAlteredOrUnclearIntent": 475,
+      "cultureOrVisualContextOnly": 97,
+      "exactSeedEchoes": 4,
+      "listeningCandidatesBeforeManualAssetApproval": 10
+    },
+    "tierSemantics": "Provider-supplied High/Medium/Low labels are only comparable within their exact seed batch. Geography is unknown; they are not global search volume or calibrated competition/difficulty.",
+    "adoption": "No provider suggestion is automatically an adopted target. All ten listening candidates still require manual asset-fit approval."
+  },
+  "recommendedPositioning": {
+    "lead": "Nursery rhymes remixed for a family kitchen disco",
+    "rationale": "Connects the real catalogue to parents seeking danceable home listening; more distinctive and accurate than generic children's music or generic rave positioning.",
+    "genreDifferentiator": "Drum and bass nursery rhymes, only for the matching D&B collection and mixes.",
+    "caution": "UK garage, house, counting and action-song phrases must be applied only to recordings that actually fit."
+  },
+  "priorityTargets": {
+    "rankingMeaning": "Editorial order for initial asset-specific copy tests, not a search-volume ranking.",
+    "items": [
+      {
+        "order": 1,
+        "phrase": "nursery rhymes dance mix",
+        "intendedSurface": "Album or collection",
+        "evidence": "Current YouTube Keyword Tool expansion; Medium within its exact seed batch. The official site already promises dance remixes.",
+        "limitations": [
+          "No exact current UK search volume.",
+          "Provider tier is within-batch only."
+        ]
+      },
+      {
+        "order": 2,
+        "phrase": "drum and bass nursery rhymes",
+        "intendedSurface": "D&B collection and matching mixes",
+        "evidence": "Current exact seed echo; High within its one-row batch. Historical Ahrefs UK monthly band was <100 on 2026-11-11.",
+        "limitations": [
+          "No current exact volume.",
+          "Historical band is censored and stale."
+        ]
+      },
+      {
+        "order": 3,
+        "phrase": "kids dance music playlist",
+        "intendedSurface": "Actual listening playlist or collection",
+        "evidence": "Current High provider tier within the exact kids dance music seed batch.",
+        "limitations": [
+          "Only use where an actual playlist or collection exists.",
+          "No calibrated volume or competition."
+        ]
+      },
+      {
+        "order": 4,
+        "phrase": "family dance music",
+        "intendedSurface": "Home-listening collection",
+        "evidence": "Current High provider tier within the family rave music seed batch; public result context supports home-listening intent.",
+        "limitations": [
+          "Do not mistake event/ticket intent for streaming intent.",
+          "No calibrated volume or competition."
+        ]
+      },
+      {
+        "order": 5,
+        "phrase": "number songs for kids",
+        "intendedSurface": "Genuinely counting tracks",
+        "evidence": "Current Medium provider tier within the counting songs for kids seed batch.",
+        "limitations": [
+          "Use only for actual counting songs, including Five Silly Snakes where appropriate.",
+          "No exact current volume."
+        ]
+      }
+    ]
+  },
+  "secondaryTests": [
+    {
+      "phrase": "children's party dance songs",
+      "use": "Secondary listening-intent test",
+      "guard": "Do not imply an age-specific benefit or a party playlist unless the destination asset supports it."
+    },
+    {
+      "phrase": "toddler dance along music",
+      "use": "Secondary listening-intent test",
+      "guard": "Do not promise toddler-specific suitability or educational effects."
+    }
+  ],
+  "currentFreeSourceSuggestions": [
+    {
+      "phrase": "nursery rhymes dance remix",
+      "providerTier": "High",
+      "classification": "exact-seed-echo",
+      "requestedSeed": "nursery rhymes dance remix",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "nursery rhymes dance mix",
+      "providerTier": "Medium",
+      "classification": "candidate",
+      "requestedSeed": "nursery rhymes dance remix",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "drum and bass nursery rhymes",
+      "providerTier": "High",
+      "classification": "exact-seed-echo",
+      "requestedSeed": "drum and bass nursery rhymes",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "kids dance music playlist",
+      "providerTier": "High",
+      "classification": "candidate",
+      "requestedSeed": "kids dance music",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "kids dance music toddlers",
+      "providerTier": "High",
+      "classification": "candidate",
+      "requestedSeed": "kids dance music",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "kids dance music youtube",
+      "providerTier": "High",
+      "classification": "candidate",
+      "requestedSeed": "kids dance music",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "toddler dance along music",
+      "providerTier": "Medium",
+      "classification": "candidate",
+      "requestedSeed": "kids dance music",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "toddler dance music playlist",
+      "providerTier": "Low",
+      "classification": "candidate",
+      "requestedSeed": "kids dance music",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "children's dance music playlist",
+      "providerTier": "Low",
+      "classification": "candidate",
+      "requestedSeed": "kids dance music",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "kids party dance songs",
+      "providerTier": "High",
+      "classification": "exact-seed-echo",
+      "requestedSeed": "kids party dance songs",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "children's party dance songs",
+      "providerTier": "Medium",
+      "classification": "candidate",
+      "requestedSeed": "kids party dance songs",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "counting songs for kids",
+      "providerTier": "High",
+      "classification": "exact-seed-echo",
+      "requestedSeed": "counting songs for kids",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "number songs for kids",
+      "providerTier": "Medium",
+      "classification": "candidate",
+      "requestedSeed": "counting songs for kids",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    },
+    {
+      "phrase": "family dance music",
+      "providerTier": "High",
+      "classification": "candidate",
+      "requestedSeed": "family rave music",
+      "source": "YouTube public-form suggestion provider",
+      "observedAt": "2027-01-02",
+      "geography": null,
+      "searchVolume": null,
+      "competition": null,
+      "tierComparability": "same exact seed batch only"
+    }
+  ],
+  "topicalContext": {
+    "source": "English Wikipedia daily article views",
+    "geography": "Global English Wikipedia",
+    "period": {
+      "start": "2026-12-01",
+      "end": "2026-12-30",
+      "dailyCoverage": "30/30"
+    },
+    "metricMeaning": "Article-reading attention, not search volume, UK demand, music listening or ranking forecast.",
+    "articles": [
+      {
+        "article": "Rave",
+        "views": 12025
+      },
+      {
+        "article": "Drum and bass",
+        "views": 11732
+      },
+      {
+        "article": "Jungle music",
+        "views": 11124
+      },
+      {
+        "article": "Nursery rhyme",
+        "views": 10777
+      },
+      {
+        "article": "UK garage",
+        "views": 7987
+      },
+      {
+        "article": "Amen break",
+        "views": 7711
+      },
+      {
+        "article": "Sound system (Jamaican)",
+        "views": 2811
+      },
+      {
+        "article": "PLUR",
+        "views": 2213
+      },
+      {
+        "article": "Children's music",
+        "views": 1834
+      },
+      {
+        "article": "Bassline (music genre)",
+        "views": 1480
+      },
+      {
+        "article": "Hoover sound",
+        "views": 1147
+      },
+      {
+        "article": "Liquid funk",
+        "views": 569
+      }
+    ]
+  },
+  "historicalUKEvidence": {
+    "source": "Ahrefs UK Google phrase-match register",
+    "observedAt": "2026-11-11",
+    "rows": 648,
+    "lookups": 44,
+    "familySeedsCovered": 36,
+    "metricMeaning": "Historical provider-displayed censored monthly bands; not exact counts and not refreshed.",
+    "bands": [
+      {
+        "phrase": "nursery rhymes",
+        "monthlyBand": ">10,000"
+      },
+      {
+        "phrase": "nursery rhyme remix",
+        "monthlyBand": "<100"
+      },
+      {
+        "phrase": "drum and bass nursery rhymes",
+        "monthlyBand": "<100"
+      },
+      {
+        "phrase": "Christmas songs for kids",
+        "monthlyBand": ">1,000"
+      },
+      {
+        "phrase": "Christmas songs for kids with dance",
+        "monthlyBand": "<100"
+      }
+    ],
+    "googleTrends": "Existing UK exports are relative 0–100 indices within each comparison; recurring December peaks for Christmas terms. Missing/zero indices are not zero demand."
+  },
+  "existingRegisterObservations": {
+    "latestEvidenceDate": "2026-12-30",
+    "items": [
+      {
+        "asset": "Twinkle Twinkle Chocolate Bar",
+        "metric": "native channel-query share",
+        "value": "5.0%",
+        "period": "2026-11-13 to 2026-12-10",
+        "limitations": "Rounded; denominator unavailable; no specific mix attribution."
+      },
+      {
+        "asset": "Twinkle Twinkle Chocolate Bar",
+        "metric": "native channel-query share",
+        "value": "2.6%",
+        "period": "2026-10-26 to 2026-11-22",
+        "limitations": "Previous window overlaps the later window; do not claim growth."
+      },
+      {
+        "asset": "Five Little Speckled Frogs",
+        "metric": "Search Console impressions",
+        "value": 1,
+        "clicks": 0,
+        "averagePosition": 9,
+        "period": "2026-12-01 to 2026-12-28",
+        "limitations": "One observed property impression only."
+      },
+      {
+        "asset": "Jack and Jill went up the hill",
+        "metric": "Search Console impressions",
+        "value": 1,
+        "clicks": 0,
+        "averagePosition": 23,
+        "period": "2026-12-01 to 2026-12-28",
+        "limitations": "Exact mix/page attribution unverified."
+      },
+      {
+        "asset": "Ants go marching",
+        "metric": "native channel-query share",
+        "value": "2.0%",
+        "period": null,
+        "limitations": "Rounded; original date and context remain in preserved register."
+      },
+      {
+        "asset": "Christmas UK garage",
+        "metric": "native channel-query share",
+        "value": "1.7%",
+        "period": null,
+        "limitations": "Rounded; original date and context remain in preserved register."
+      }
+    ]
+  },
+  "appleGBStorefront": {
+    "sampleRecords": 100,
+    "exactArtistNameMatches": 17,
+    "matchedKnownReleaseAppearanceIds": 17,
+    "otherArtistsExcluded": 83,
+    "genre": "Children's Music",
+    "explicitFlag": "reported notExplicit",
+    "interpretation": "Catalogue availability/context only, not British audience demand or popularity.",
+    "previewsDownloaded": 0
+  },
+  "publicWebContext": [
+    {
+      "name": "Bass Ben & Friends official site",
+      "url": "https://kieransimkin.co.uk/bass-ben/",
+      "role": "Verified catalogue, eight public crew profiles, remix/genre and kitchen-disco positioning."
+    },
+    {
+      "name": "Playery kitchen disco playlist",
+      "url": "https://playery.co.uk/library/playery-playlist-kitchen-disco",
+      "role": "Home/parent listening context."
+    },
+    {
+      "name": "Apple GB kitchen disco playlist",
+      "url": "https://music.apple.com/gb/playlist/kitchen-disco/pl.b83ad3534fbc4e6885a88e3e83c208c4",
+      "role": "Home/parent listening context."
+    },
+    {
+      "name": "Big Fish Little Fish",
+      "url": "https://bigfishlittlefishevents.com/about/",
+      "role": "Family event/ticket intent; not a generic streaming target."
+    },
+    {
+      "name": "Turner Contemporary Tiny Disco Club",
+      "url": "https://turnercontemporary.org/whats-on/events/tiny-disco-club",
+      "role": "Family event/ticket intent; not a generic streaming target."
+    },
+    {
+      "name": "Veni Amin's Drum for Kids",
+      "url": "https://ven1aone.com/my-music/",
+      "role": "Adjacent real listening category example, not a competitor keyword for Bass Ben recordings."
+    },
+    {
+      "name": "The Countdown Kids / Vuducru compilation",
+      "url": "https://open.spotify.com/album/6eedC9UrvbtrZv8xRgwT5M",
+      "role": "Adjacent category example, not a competitor keyword for Bass Ben recordings."
+    }
+  ],
+  "exclusions": [
+    "Adult drug-related terms are not family-listener targets.",
+    "Nightclub and ticket terms belong only to separately requested event outreach, not general stream acquisition.",
+    "Unrelated vacuum-cleaner shopping, garage repair and pet sales are not character-intent evidence.",
+    "Do not promise unauthorized downloads.",
+    "Do not promise age-specific benefit, ad-free playback, instrumentals, unsupported genres or educational effects.",
+    "Keep character names brand-qualified; do not mistake generic product suggestions for character demand."
+  ],
+  "sourceArtifacts": [
+    {
+      "filename": "research-plan.json",
+      "role": "Explicit source plan and seed lineage",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "validated-plan.json",
+      "role": "Validated exact plan and plan digest",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "source-provenance.json",
+      "role": "Source and capture provenance",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "task-journal/",
+      "role": "Per-task UTF-8 checkpoints",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "research-results.json",
+      "role": "Consolidated native KeywordMoves research-batch result",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "source-task-status.csv",
+      "role": "Task completion and availability",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "live-youtube-suggestions-reviewed.csv",
+      "role": "Reviewed YouTube public-form suggestions",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "wiki-topical-attention.csv",
+      "role": "Wikimedia topical attention",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "apple-gb-catalogue-sample.csv",
+      "role": "GB Apple catalogue sample",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "historical-observations.json",
+      "role": "Imported historical observations",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "catalogue-context.csv",
+      "role": "Catalogue and release context",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "catalogue-family-coverage.csv",
+      "role": "Song-family coverage",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "dossier-reference-text.txt",
+      "role": "Local-only dossier source text",
+      "status": "private-local-only-do-not-commit"
+    },
+    {
+      "filename": "literal-dossier-keywords.json",
+      "role": "200 exact contiguous dossier phrase candidates",
+      "status": "private-local-only-do-not-commit"
+    },
+    {
+      "filename": "editorial-proposals.csv",
+      "role": "63 reviewed editorial proposals (54 direct/adjacent; 9 exclusions)",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "public-web-observations.json",
+      "role": "Current public publisher/search observations",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "public-web-normalised.json",
+      "role": "Normalized current public observations",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "review-summary.json",
+      "role": "Run review summary",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "run-checkpointed-native.py",
+      "role": "Repeatable checkpointed native runner",
+      "status": "in-media-pack-not-in-repository"
+    },
+    {
+      "filename": "summarise-native-results.py",
+      "role": "Repeatable native result summariser",
+      "status": "in-media-pack-not-in-repository"
+    }
+  ],
+  "limitations": [
+    "The five priority phrases are editorial recommendations for asset-specific copy, not a volume ranking.",
+    "Current UK absolute search volumes and organic competition were not independently refreshed.",
+    "YouTube suggestion tiers have unknown geography and are not calibrated global volume or difficulty metrics.",
+    "Provider suggestions changed the requested seed in 21 of 32 returned tasks; altered or unclear rows remain held.",
+    "Wikimedia pageviews are global reading attention, not search demand.",
+    "Apple storefront matches establish catalogue availability, not popularity.",
+    "Historical Ahrefs bands are censored and dated 2026-11-11; they are not current exact volumes.",
+    "Search Console examples are sparse, partial property-level observations and do not establish mix-level ranking.",
+    "The 1,506 raw native records, 63 proposal rows and 200 literal phrase rows are not embedded in this summary snapshot; raw export transfer remains outstanding.",
+    "No article, metadata, tags, public campaign or codec vocabulary was changed by the original KeywordMoves sweep."
+  ],
+  "followUp": {
+    "keywordmovesIsSingleSourceOfTruth": true,
+    "duplicateCollectionPipelineRequired": false,
+    "nextDataTransfer": "Copy the original non-private exports from the media pack into the repository data-import workspace, then validate and preserve their native JSON/CSV schemas. Keep dossier-reference-text.txt and literal-dossier-keywords.json local-only unless separately privacy-reviewed.",
+    "afterTransfer": "Import the native research result and reviewed editorial CSV as source evidence, compare exact source hashes, reconcile with the 45-record artist terminology corpus, and separately qualify only suitable mnemonic candidates. SEO target rows remain outside the encoder."
+  }
+}
