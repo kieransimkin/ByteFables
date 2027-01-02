@@ -16,6 +16,15 @@ on:
   push:
     branches: [main]
     paths:
+      - 'experiments/mnemonic/bass-ben-official-catalogue-v2.json'
+      - 'experiments/mnemonic/bass-ben-catalogue-motif-candidates-v2.json'
+      - 'experiments/mnemonic/bass-ben-universe-inventory-v2.json'
+      - 'experiments/mnemonic/bass-ben-terminology-v1.json'
+      - 'experiments/mnemonic/audit_bass_ben_terminology.py'
+      - 'tests/glimmerfable-official-catalogue.test.mjs'
+      - 'tests/glimmerfable-bass-ben-terminology.test.mjs'
+      - 'tests/test_bass_ben_terminology_audit.py'
+      - 'AGENTS.md'
       - 'experiments/mnemonic/bass-ben-terminology-v1.json'
       - 'experiments/mnemonic/audit_bass_ben_terminology.py'
       - 'tests/test_bass_ben_terminology_audit.py'
