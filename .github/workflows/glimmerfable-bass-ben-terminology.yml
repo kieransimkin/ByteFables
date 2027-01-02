@@ -37,7 +37,7 @@ jobs:
           name: mnemonic-descriptive-pair-research
           path: frozen-input
           run-id: '51981473040'
-          github-token: '\${{ github.token }}'
+          github-token: '${{ github.token }}'
       - name: Acquire checksum-pinned WordNet
         shell: bash
         run: |
