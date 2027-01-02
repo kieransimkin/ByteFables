@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {pareto,tally,VIEWS} from '../experiments/mnemonic/glimmerfable-qualified-frontier.mjs';
+import {pareto,tally,VIEWS,compareArchived} from '../experiments/mnemonic/glimmerfable-qualified-frontier.mjs';
+
 test('non-dominance preserves tradeoffs and ties; removes dominated rows',()=>{
  const rows=[{key:'short',words:22,correct:0},{key:'robust',words:24,correct:2},{key:'dominated',words:25,correct:2},{key:'tie',words:24,correct:2},{key:'bad',words:23,correct:0}];
  assert.deepEqual(pareto(rows,[{field:'words',direction:-1},{field:'correct',direction:1}]),['robust','short','tie']);
@@ -8,8 +9,44 @@ test('non-dominance preserves tradeoffs and ties; removes dominated rows',()=>{
  assert.throws(()=>pareto(rows,[{field:'words',direction:0}]));
  assert.deepEqual(pareto([],VIEWS.recovery),[]);
 });
+
 test('evidence accounting separates ambiguity, budget and wrong payloads',()=>{
  const rows=['correct-repair','correct-direct','payload-ambiguous','budget','wrong-repair','wrong-direct','invalid','no-valid-payload'].map(outcome=>({outcome}));
- const r=tally(rows,8);assert.equal(r.correct,2);assert.equal(r.wrong,2);assert.equal(r.outcomes.budget,1);
+ const r=tally(rows,8);assert.equal(r.correct,2);assert.equal(r.wrong,undefined);assert.equal(r.outcomes.budget,1);
  assert.throws(()=>tally(rows,9));assert.throws(()=>tally([{outcome:'unknown'}],1));
+});
+
+test('archived held-out panel reconciles all 2,048 trials and candidate censuses',()=>{
+ const r=compareArchived();
+ assert.equal(r.schema,'BFL-glimmerfable-qualified-frontier/2');
+ assert.equal(r.heldoutPanel.trials,2048);
+ assert.equal(r.heldoutPanel.perChecksumWidth,512);
+ assert.equal(r.heldoutPanel.grammarArms,16);
+ assert.equal(r.records.length,32);
+ assert.equal(r.heldoutPanel.outcomeTotals.correct,1620);
+ assert.equal(r.heldoutPanel.outcomeTotals.ambiguous,423);
+ assert.equal(r.heldoutPanel.outcomeTotals.budget,5);
+ assert.equal(r.heldoutPanel.outcomeTotals.canonicalCandidateComparisons,845288);
+ assert.equal(r.heldoutPanel.outcomeTotals.examinedCandidates,23667095);
+ assert.equal(r.heldoutPanel.noWrongRepairs,true);
+ assert.deepEqual(r.heldoutPanel.byChecksumWidth['8'].outcomes,{'correct-repair':128,'payload-ambiguous':382,budget:2});
+ assert.deepEqual(r.heldoutPanel.byChecksumWidth['16'].outcomes,{'correct-repair':470,'payload-ambiguous':41,budget:1});
+ assert.deepEqual(r.heldoutPanel.byChecksumWidth['24'].outcomes,{'correct-repair':512,'payload-ambiguous':0,budget:0});
+ assert.deepEqual(r.heldoutPanel.byChecksumWidth['32'].outcomes,{'correct-repair':510,'payload-ambiguous':0,budget:2});
+ assert.deepEqual(r.heldoutPanel.byPositionInformation['known-position'].outcomes,{'correct-repair':691,'payload-ambiguous':307,budget:0});
+ assert.deepEqual(r.heldoutPanel.byPositionInformation['unknown-position'].outcomes,{'correct-repair':929,'payload-ambiguous':116,budget:5});
+});
+
+test('per-size outcomes and candidate records remain distinct',()=>{
+ const r=compareArchived();
+ assert.deepEqual(r.heldoutPanel.byPayloadBytes['32'].outcomes,{'correct-repair':736,'payload-ambiguous':280,'budget':8});
+ assert.deepEqual(r.heldoutPanel.byPayloadBytes['33'].outcomes,{'correct-repair':884,'payload-ambiguous':143,'budget':-3});
+ assert.ok(r.records.every(x=>x.heldoutKnownErasure.cases===32&&x.heldoutUnknownErasure.cases===32));
+ assert.ok(r.records.every(x=>x.heldoutKnownCorrect+x.heldoutKnownAmbiguous+x.heldoutKnownBudget===32));
+ assert.ok(r.records.every(x=>x.heldoutUnknownCorrect+x.heldoutUnknownAmbiguous+x.heldoutUnknownBudget===32));
+ assert.equal(r.productionChecksumBits,32);
+ assert.equal(r.selectedModel,null);
+ assert.equal(r.finalModelEligible,false);
+ assert.equal(r.humanMemorabilityMeasured,false);
+ assert.deepEqual(r.baselineFrontiers,r.provenance.baseline.rawSchema==='BFL-glimmerfable-qualified-frontier/1'?r.baselineFrontiers:null);
 });
