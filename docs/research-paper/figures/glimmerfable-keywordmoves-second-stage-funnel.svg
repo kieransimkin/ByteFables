@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+<title id="title">Bass Ben KeywordMoves second-stage research funnel</title>
+<desc id="desc">Twenty-four public suggestion seeds yielded nineteen returned tasks and five unavailable tasks. The returned tasks produced 260 rows, classified into 91 transformed held, 49 wrong or unverified intent, 99 unreviewed or held, 15 reviewed expansions and 6 reviewed echoes. A separate native shortlist selected nine candidates across nine groups; sixteen editorial opportunities were ranked from the wider evidence set.</desc>
+<rect width="1400" height="820" rx="28" fill="#101827"/>
+<text x="72" y="76" fill="#F8FAFC" font-family="Arial,sans-serif" font-size="34" font-weight="700">KeywordMoves · second-stage Bass Ben expansion</text>
+<text x="72" y="116" fill="#AAB8CC" font-family="Arial,sans-serif" font-size="18">2 January 2027 · public YouTube suggestion research · KeywordMoves 0.6.4</text>
+<rect x="72" y="158" width="1256" height="202" rx="20" fill="#1B2A40" stroke="#33465F"/>
+<text x="112" y="205" fill="#DCE7F5" font-family="Arial,sans-serif" font-size="21" font-weight="700">Seed coverage</text>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="112" y="232" width="280" height="90" rx="14" fill="#28476A"/>
+<text x="252" y="275" fill="#FFFFFF" font-size="36" font-weight="700">24</text><text x="252" y="303" fill="#D8E5F5" font-size="16">new seeds · no repeats</text>
+<path d="M410 277 H468 M454 264 L468 277 L454 290" stroke="#8DA7C5" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="490" y="232" width="280" height="90" rx="14" fill="#176B63"/>
+<text x="630" y="275" fill="#FFFFFF" font-size="36" font-weight="700">19</text><text x="630" y="303" fill="#D8F2EC" font-size="16">returned tasks</text>
+<rect x="804" y="232" width="280" height="90" rx="14" fill="#5A4551"/>
+<text x="944" y="275" fill="#FFFFFF" font-size="36" font-weight="700">5</text><text x="944" y="303" fill="#F5E4EC" font-size="16">unavailable · not zero demand</text>
+<rect x="1118" y="232" width="170" height="90" rx="14" fill="#3D4C61"/>
+<text x="1203" y="275" fill="#FFFFFF" font-size="36" font-weight="700">38</text><text x="1203" y="303" fill="#D8E5F5" font-size="16">requests recorded</text>
+</g>
+<rect x="72" y="392" width="1256" height="240" rx="20" fill="#1B2A40" stroke="#33465F"/>
+<text x="112" y="439" fill="#DCE7F5" font-family="Arial,sans-serif" font-size="21" font-weight="700">260 returned suggestion rows · 248 distinct normalized phrases</text>
+<g>
+<rect x="112" y="470" width="1104" height="42" rx="8" fill="#26364B"/>
+<rect x="112" y="470" width="386.8" height="42" rx="8" fill="#D38B42"/>
+<rect x="498.8" y="470" width="208.2" height="42" fill="#A45E66"/>
+<rect x="707" y="470" width="420.1" height="42" fill="#65758A"/>
+<rect x="1127.1" y="470" width="63.7" height="42" fill="#238C82"/>
+<rect x="1190.8" y="470" width="25.2" height="42" rx="8" fill="#7D91C8"/>
+</g>
+<g font-family="Arial,sans-serif" fill="#E8EEF7" font-size="16">
+<rect x="112" y="541" width="13" height="13" rx="3" fill="#D38B42"/><text x="136" y="553">91 transformed rows held</text>
+<rect x="395" y="541" width="13" height="13" rx="3" fill="#A45E66"/><text x="419" y="553">49 wrong / unverified intent</text>
+<rect x="740" y="541" width="13" height="13" rx="3" fill="#65758A"/><text x="764" y="553">99 unreviewed / held</text>
+<rect x="1015" y="541" width="13" height="13" rx="3" fill="#238C82"/><text x="1039" y="553">15 expansions</text>
+<rect x="112" y="581" width="13" height="13" rx="3" fill="#7D91C8"/><text x="136" y="593">6 reviewed echoes</text>
+<text x="395" y="593" fill="#AAB8CC">21 distinct reviewed candidates; provider tiers are within-batch only.</text>
+</g>
+<rect x="72" y="664" width="596" height="104" rx="18" fill="#173F45" stroke="#287E78"/>
+<text x="112" y="706" fill="#E5FFFA" font-family="Arial,sans-serif" font-size="30" font-weight="700">9 native shortlist candidates</text>
+<text x="112" y="739" fill="#B7DDD6" font-family="Arial,sans-serif" font-size="17">One per group · no filler · 20 eligible before editorial hold</text>
+<rect x="696" y="664" width="632" height="104" rx="18" fill="#293B5B" stroke="#4E6E9D"/>
+<text x="736" y="706" fill="#EFF5FF" font-family="Arial,sans-serif" font-size="30" font-weight="700">16 ranked editorial opportunities</text>
+<text x="736" y="739" fill="#C5D5EE" font-family="Arial,sans-serif" font-size="17">Cross-source ranking · not a numeric demand score</text>
+<text x="72" y="800" fill="#8092A9" font-family="Arial,sans-serif" font-size="14">Source: user-supplied KeywordMoves report and ranked CSV. Raw first-party analytics excluded from this public figure.</text>
+</svg>

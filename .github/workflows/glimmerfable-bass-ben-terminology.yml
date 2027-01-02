@@ -16,6 +16,13 @@ on:
       - 'data/keyword-research/bass-ben-keywordmoves-2027-01-02.json'
       - 'docs/keyword-research/bass-ben-keywordmoves-2027-01-02.md'
       - 'tests/glimmerfable-keywordmoves-seo.test.mjs'
+      - 'data/keyword-research/bass-ben-keyword-opportunities-2027-01-02.json'
+      - 'data/keyword-research/bass-ben-ranked-opportunities-public-2027-01-02.csv'
+      - 'docs/keyword-research/bass-ben-target-opportunity-expansion-2027-01-02.md'
+      - 'docs/research-paper/source-register-bass-ben-keyword-expansion-2027-01-02.md'
+      - 'docs/research-paper/figures/glimmerfable-keywordmoves-second-stage-funnel.svg'
+      - 'tests/glimmerfable-keyword-expansion.test.mjs'
+      - 'docs/research-paper/manuscript.md'
   push:
     branches: [main]
     paths:
@@ -31,10 +38,14 @@ on:
       - 'tests/glimmerfable-bass-ben-terminology.test.mjs'
       - 'tests/test_bass_ben_terminology_audit.py'
       - 'AGENTS.md'
-      - 'experiments/mnemonic/bass-ben-terminology-v1.json'
-      - 'experiments/mnemonic/audit_bass_ben_terminology.py'
-      - 'tests/test_bass_ben_terminology_audit.py'
       - '.github/workflows/glimmerfable-bass-ben-terminology.yml'
+      - 'data/keyword-research/bass-ben-keyword-opportunities-2027-01-02.json'
+      - 'data/keyword-research/bass-ben-ranked-opportunities-public-2027-01-02.csv'
+      - 'docs/keyword-research/bass-ben-target-opportunity-expansion-2027-01-02.md'
+      - 'docs/research-paper/source-register-bass-ben-keyword-expansion-2027-01-02.md'
+      - 'docs/research-paper/figures/glimmerfable-keywordmoves-second-stage-funnel.svg'
+      - 'tests/glimmerfable-keyword-expansion.test.mjs'
+      - 'docs/research-paper/manuscript.md'
   workflow_dispatch:
 
 permissions:
@@ -54,7 +65,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Test catalogue and terminology data
-        run: node --test tests/glimmerfable-official-catalogue.test.mjs tests/glimmerfable-bass-ben-terminology.test.mjs tests/glimmerfable-keywordmoves-seo.test.mjs
+        run: node --test tests/glimmerfable-official-catalogue.test.mjs tests/glimmerfable-bass-ben-terminology.test.mjs tests/glimmerfable-keywordmoves-seo.test.mjs tests/glimmerfable-keyword-expansion.test.mjs
       - run: python -m pip install --disable-pip-version-check 'nltk==3.9.2'
       - name: Test terminology audit
         run: python -m unittest discover -s tests -p test_bass_ben_terminology_audit.py

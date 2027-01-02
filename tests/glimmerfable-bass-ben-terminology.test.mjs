@@ -65,7 +65,8 @@ test('genre distinctions, ambiguity clusters and private-source boundaries remai
  const wob=corpus.lexicalAndSemanticClusters.find(x=>x.terms.includes('wob'));
  assert.match(wob.policy,/near-spelling checks/i);
  const vip=corpus.terminology.find(x=>x.id==='vip');
- assert.match(vip.confusability,/Variation In Production/i);
+ assert.match(vip.meaning,/Variation In Production/i);
+ assert.match(vip.confusability,/Very Important Person/i);
  assert.ok(corpus.provenance.privacy.includes('public-use review'));
  assert.ok(corpus.sourceBoundaries.some(x=>x.includes('Flava D is a cultural comparison only')));
 });
