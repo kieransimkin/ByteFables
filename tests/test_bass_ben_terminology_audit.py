@@ -86,7 +86,8 @@ class TerminologyAuditTests(unittest.TestCase):
         self.assertTrue(all(x["semanticAndContextualReviewRequired"] for x in self.report["terms"]))
         self.assertTrue(any(x["status"] == "not-ready" for x in self.report["terms"]))
         self.assertTrue(any(x["status"] == "compound-concept-pending" for x in self.report["terms"]))
-        self.assertTrue(all("does not" in " ".join(self.report["limitations"]) or x["status"] != "single-token-candidate-pending-semantic-review" for x in self.report["terms"]))
+        self.assertNotEqual(self.by_id["rave"]["status"], "admitted")
+        self.assertIn("No term is admitted", " ".join(self.report["limitations"]))
 
 
 if __name__ == "__main__":
