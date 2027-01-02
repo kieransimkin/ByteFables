@@ -502,54 +502,10 @@
   },
   "existingRegisterObservations": {
     "latestEvidenceDate": "2026-12-30",
-    "items": [
-      {
-        "asset": "Twinkle Twinkle Chocolate Bar",
-        "metric": "native channel-query share",
-        "value": "5.0%",
-        "period": "2026-11-13 to 2026-12-10",
-        "limitations": "Rounded; denominator unavailable; no specific mix attribution."
-      },
-      {
-        "asset": "Twinkle Twinkle Chocolate Bar",
-        "metric": "native channel-query share",
-        "value": "2.6%",
-        "period": "2026-10-26 to 2026-11-22",
-        "limitations": "Previous window overlaps the later window; do not claim growth."
-      },
-      {
-        "asset": "Five Little Speckled Frogs",
-        "metric": "Search Console impressions",
-        "value": 1,
-        "clicks": 0,
-        "averagePosition": 9,
-        "period": "2026-12-01 to 2026-12-28",
-        "limitations": "One observed property impression only."
-      },
-      {
-        "asset": "Jack and Jill went up the hill",
-        "metric": "Search Console impressions",
-        "value": 1,
-        "clicks": 0,
-        "averagePosition": 23,
-        "period": "2026-12-01 to 2026-12-28",
-        "limitations": "Exact mix/page attribution unverified."
-      },
-      {
-        "asset": "Ants go marching",
-        "metric": "native channel-query share",
-        "value": "2.0%",
-        "period": null,
-        "limitations": "Rounded; original date and context remain in preserved register."
-      },
-      {
-        "asset": "Christmas UK garage",
-        "metric": "native channel-query share",
-        "value": "1.7%",
-        "period": null,
-        "limitations": "Rounded; original date and context remain in preserved register."
-      }
-    ]
+    "rawMetricsPublished": false,
+    "summary": "The source report assessed a small set of first-party Search Console and native channel-query observations for the artist hub and selected recording pages. Exact per-asset values, query/page/country rows, clicks, impressions, average positions, query-share percentages, denominators and comparison windows are withheld from this public snapshot. The source report cautions that these observations are sparse, partially joined and not evidence of growth, conversion or causal attribution.",
+    "publicInterpretation": "Use the existence of limited owned-search signals only as qualitative prioritisation context. Do not publish or infer per-asset performance from this public digest.",
+    "privateEvidenceRetainedByOwner": true
   },
   "appleGBStorefront": {
     "sampleRecords": 100,
