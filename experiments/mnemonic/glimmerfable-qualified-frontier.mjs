@@ -20,7 +20,7 @@ export const ARCHIVES=Object.freeze({
  },
  heldout:{
   path:'data/research/glimmerfable-heldout-erasure-2027-01-02.json.gz',
-  gzipSha256:'531b20d8f9e5708573e6ef6e1964e32efdbad0cf1bd2a8659ea39d8963f3',
+  gzipSha256:'b3d29a769cf187b39da79d4c97bc0a7d82ad6dafe7116faac741f0328ba64217',
   rawSha256:'8c1a900a115de81c8030c12210ffbc35d921ac36adec0f11e2bc6d35fe240dec',
   workflowRun:53158347785,headSha:'a9cacc158e5c481afc8f5347769a8002bbdd885b',
   independentPullRequestRun:53157815588,
