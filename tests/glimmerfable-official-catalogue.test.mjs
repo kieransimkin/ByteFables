@@ -74,7 +74,7 @@ test('v2 universe inventory preserves the ten-character and eight-setting roster
  assert.equal(inventory.motifCandidatePack,'experiments/mnemonic/bass-ben-catalogue-motif-candidates-v2.json');
  assert.equal(inventory.terminologyCorpus,'experiments/mnemonic/bass-ben-terminology-v1.json');
  assert.equal(terminology.schema,'BFL-bass-ben-terminology/1');
- assert.equal(terminology.terminology.length,41);
+ assert.equal(terminology.terminology.length,45);
  assert.ok(inventory.openGaps.some(x=>x.includes('24/25 words')));
  assert.ok(inventory.openGaps.some(x=>x.includes('21/22-word target')));
 });
