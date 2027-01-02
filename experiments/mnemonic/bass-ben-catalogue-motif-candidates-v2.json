@@ -68,7 +68,7 @@
         "street",
         "dance floor"
       ],
-      "guestLeads": [],
+      "guestOrSongLeads": [],
       "basis": "Selected lyric vocabulary and page copy; token and phrase candidates only.",
       "sourceUrl": "https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/",
       "screeningStatus": "pending"
@@ -119,7 +119,7 @@
         "table",
         "kitchen"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "the weasel",
         "the three blind mice"
       ],
@@ -168,7 +168,7 @@
         "school",
         "kitchen"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Humpty Dumpty",
         "Mary and her lamb"
       ],
@@ -203,7 +203,7 @@
         "bed",
         "tree"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Five Little Speckled Frogs",
         "Five Little Ducks",
         "Monkeys on the bed"
@@ -236,7 +236,7 @@
         "moon",
         "sky"
       ],
-      "guestLeads": [],
+      "guestOrSongLeads": [],
       "basis": "Page title, track titles, page copy and selected lyric vocabulary.",
       "sourceUrl": "https://kieransimkin.co.uk/bass-ben/hey-diddle-diddle/",
       "screeningStatus": "pending"
@@ -267,7 +267,7 @@
         "farmyard",
         "meadow"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Little Bo Peep"
       ],
       "basis": "Page title, track titles, page copy and selected lyric vocabulary.",
@@ -297,7 +297,7 @@
         "bat house",
         "dance floor"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Michael Finnegan",
         "Ember"
       ],
@@ -329,7 +329,7 @@
         "sky",
         "dance floor"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Ember"
       ],
       "basis": "Page title, track titles, page copy and selected lyric vocabulary; Ember's bonus-track association is not a core-cast claim.",
@@ -363,7 +363,7 @@
         "top",
         "bottom"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Jack",
         "Jill"
       ],
@@ -395,7 +395,7 @@
         "mountain",
         "kitchen"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Grandma"
       ],
       "basis": "Track title and selected lyric vocabulary; relationships and scene assignments remain editorial.",
@@ -432,7 +432,7 @@
         "sea",
         "tree"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Five Silly Snakes"
       ],
       "basis": "Page title, track titles, page copy and selected lyric vocabulary.",
@@ -457,7 +457,7 @@
       "places": [
         "Christmas dance floor"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "We Wish You a Merry Christmas"
       ],
       "basis": "Page title, track titles and page copy; song titles are not character claims.",
@@ -500,7 +500,7 @@
         "lake",
         "ridge"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Away in a Manger"
       ],
       "basis": "Official Star Lights Glow page, linked track titles and selected lyric vocabulary.",
@@ -525,7 +525,7 @@
         "snow",
         "dance floor"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "Days of Christmas"
       ],
       "basis": "Page title, track titles and page copy.",
@@ -551,7 +551,7 @@
         "night",
         "manger"
       ],
-      "guestLeads": [
+      "guestOrSongLeads": [
         "We Three Kings"
       ],
       "basis": "Page title, track titles and page copy.",
