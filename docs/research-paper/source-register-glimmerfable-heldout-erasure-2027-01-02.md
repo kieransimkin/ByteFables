@@ -15,6 +15,7 @@
 | Prior qualified frontier v1 | 53157202576 | Artifact 18408398916, `glimmerfable-qualified-frontier` | ZIP SHA-256: `b9690d48174e2383f933ec4c584fc82cba32285ad8d8f927c893ac9d603a976c`; expanded JSON SHA-256: `7f73e4166cd6072edc3552d699f50978ab6f6032922fc310ea2b2efc41e49957`; committed compact JSON SHA-256: `dac0f4f89deb34b09d2ea4b1b1a7d498a4651de2dfe6b26c74e4ba88a495bb9a` |
 | Held-out PR qualification | 53157815588 | PR #361 checks | PR head `a5331ff42d8b1acb4935abf2052af694699d1893` |
 | Post-merge held-out qualification | 53158347785 | Four checksum-width artifacts | Commit `a9cacc158e5c481afc8f5347769a8002bbdd885b` |
+| v2 frontier aggregation | 53239307230 | Artifact 18441907692, `glimmerfable-qualified-frontier-v2` | Generated JSON: 351,959 bytes; tests and digest checks passed |
 
 ### Post-merge held-out artifacts and durable files
 
