@@ -21,7 +21,9 @@
       "07B / Reference backdrops & style hints"
     ],
     "handling": "The dossier is the primary source for creator-specific origin, character descriptions, pronunciation cues and project wordplay. Its cited cultural literature is retained as a source trail but was not independently re-verified in this corpus-ingestion step.",
-    "privacy": "The dossier labels itself a private working reference and advises public-use review for family details. Do not expose family details in public-facing examples without separate approval."
+    "privacy": "The dossier labels itself a private working reference and advises public-use review for family details. Do not expose family details in public-facing examples without separate approval.",
+    "aliasPronunciationPack": "experiments/mnemonic/bass-ben-alias-pronunciations-v1.json",
+    "pronunciationRelationship": "The existing owner-pronunciation pack is the machine-readable ARPAbet authority used by the lexical pipeline; this corpus repeats readable cues for editorial use and must not silently replace its phoneme transcriptions."
   },
   "origin": {
     "status": "creator-confirmed",
@@ -703,6 +705,7 @@
     "Check all senses, derivational morphology, pronunciation, homophones, near-homophones, spelling confusability and contextual interchangeability.",
     "Do not admit a candidate as a separate rank choice merely because it is a synonym, spelling variant, genre alias or overlapping movement verb.",
     "Keep source-derived cultural terms, character names, scene motifs, props and actions as separately typed pools.",
-    "Do not promote a motif candidate to canon or a final codec choice without provenance and qualification."
+    "Do not promote a motif candidate to canon or a final codec choice without provenance and qualification.",
+    "Use bass-ben-alias-pronunciations-v1.json as the authoritative owner-supplied phoneme transcription for Kandi, Ginge, Wob and Flava; this glossary's human-readable cues are explanatory, not a replacement."
   ]
 }
