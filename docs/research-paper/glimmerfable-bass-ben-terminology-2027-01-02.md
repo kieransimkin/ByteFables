@@ -63,6 +63,11 @@ The following entries preserve the dossier's distinctions. The status field reco
 | VIP | release-and-dj-language | Variation In Production, often a different DJ version of a tune. | Garage VIP, Liquid VIP and Pop VIP release variants. | dossier-described |
 | Wob / wub | sound-design-and-onomatopoeia | Sound-imitating spellings for modulated, moving bass timbre, particularly in UK dubstep vocabulary. | Wob Wob the Robot's name and bass-machine identity. | dossier-described; owner confirms Wob is pronounced as spelled |
 
+| Call-and-response | sound-system-and-crowd-language | Audience response and crowd interaction named in the dossier alongside MCs and sound-system traditions. | A possible participatory story and dancefloor structure; keep as a social interaction pattern rather than a single action verb. | dossier-described-cultural-context |
+| Family-safe rave | project-origin-and-scene | The dossier's framing of portable rave-culture elements—friendship, colourful lights, rhythmic movement, silliness and music—for a family setting. | The creative promise that children enjoy the nursery-rhyme playfulness while adults recognise the sound-system and DJ references. | dossier-described-project-framing |
+| Kandi trading | community-and-values | Exchanging brightly coloured handmade bead bracelets as a gesture of friendship and recognition. | Kandi Boom's sharing and friendship motifs; the dossier describes a transatlantic history and current UK practice without claiming UK invention or universal participation. | dossier-described-cultural-context |
+| Kitchen rave | project-origin-and-scene | The domestic dancefloor concept at the centre of the creator-confirmed origin story. | Music to dance around the kitchen with Ember and Enya; the project began by bringing nursery-rhyme playfulness and grown-up bass energy together. | creator-confirmed-origin |
+
 ## Character-name wordplay and canon boundaries
 
 The dossier distinguishes eight official website characters from Carlos the Bat (a song-established guest) and Go-Faster Snail (a creator-established character). These are not interchangeable evidence classes.
