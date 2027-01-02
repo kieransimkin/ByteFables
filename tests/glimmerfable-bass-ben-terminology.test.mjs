@@ -12,6 +12,8 @@ test('artist-owned Bass Ben terminology corpus has stable provenance and typed p
  assert.equal(corpus.provenance.sourceType,'user-supplied artist-owned creative dossier');
  assert.equal(corpus.provenance.sha256,'d2b519a56719f2f3d4faaadb779cabe3e29c7d18f3f21532a337b10095974eed');
  assert.equal(corpus.terminology.length,45);
+ const terms=new Set(corpus.terminology.map(x=>x.term));
+ for(const term of ['Call-and-response','Kandi trading','Family-safe rave','Kitchen rave'])assert.ok(terms.has(term));
  assert.equal(new Set(corpus.terminology.map(x=>x.id)).size,corpus.terminology.length);
  assert.ok(corpus.terminology.every(x=>x.term&&x.category&&x.meaning&&x.bassBenLink));
  assert.ok(corpus.terminology.every(x=>x.lexicalStatus==='pending'));
