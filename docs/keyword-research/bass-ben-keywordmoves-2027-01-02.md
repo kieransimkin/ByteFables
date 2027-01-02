@@ -4,7 +4,8 @@
 **Source:** KeywordMoves 0.6.4, completed bounded multi-source sweep  
 **Machine-readable summary:** [`bass-ben-keywordmoves-2027-01-02.json`](../../data/keyword-research/bass-ben-keywordmoves-2027-01-02.json)  
 **Original report:** `REPORT.md`, in the Bass Ben & Friends Media Pack under `KeywordMoves Sweep - 2027-01-02`  
-**Status:** report-backed summary integrated; raw export transfer remains outstanding.
+**Status:** report-backed summary integrated; raw export transfer remains outstanding.  
+**Source register:** [dated provenance and limitations](../research-paper/source-register-bass-ben-keywordmoves-2027-01-02.md).
 
 ## Purpose and separation
 
