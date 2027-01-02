@@ -12,6 +12,8 @@ test('KeywordMoves SEO snapshot preserves the completed native sweep totals',()=
  assert.equal(data.provenance.producer,'KeywordMoves');
  assert.equal(data.provenance.version,'0.6.4');
  assert.equal(data.provenance.runStatus,'complete');
+ assert.equal(data.provenance.planSha256,null);
+ assert.ok(data.provenance.planSha256Availability.includes('validated-plan.json'));
  assert.equal(data.execution.explicitTasks,48);
  assert.equal(data.execution.returnedTasks,46);
  assert.equal(data.execution.unavailableTasks,2);
