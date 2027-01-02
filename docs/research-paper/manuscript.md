@@ -692,12 +692,12 @@ All numeric results are linked to the public research implementation and CI arti
 [136] Grosz, B. J., Joshi, A. K., & Weinstein, S. (1995). Centering: A Framework for Modeling the Local Coherence of Discourse. Computational Linguistics, 21(2), 203–225. https://aclanthology.org/J95-2003/
 [137] Gordon, P. C., Grosz, B. J., & Gilliom, L. A. (1993). Pronouns, Names, and the Centering of Attention in Discourse. Cognitive Science, 17(3), 311–347. https://doi.org/10.1207/s15516709cog1703_1
 [138] Kehler, A., & Rohde, H. (2013). A probabilistic reconciliation of coherence-driven and centering-driven theories of pronoun interpretation. Theoretical Linguistics, 39(1–2), 1–37. https://doi.org/10.1515/tl-2013-0001
-[139] Bass Ben & Friends. (n.d.). Bass Ben & Friends – Nursery Rhyme Remixes. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/ (accessed 1 January 2027).
-[140] Bass Ben & Friends. (n.d.). Carlos the Bat. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/carlos-the-bat/ (accessed 1 January 2027).
+[139] Bass Ben & Friends. (n.d.). Bass Ben & Friends – Nursery Rhyme Remixes. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/ (accessed 2 January 2027).
+[140] Bass Ben & Friends. (n.d.). Carlos the Bat. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/carlos-the-bat/ (accessed 2 January 2027).
 [141] Bass Ben & Friends. (n.d.). Nursery Ch00ns. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/nursery-ch00ns/ (accessed 1 January 2027).
-[142] Bass Ben & Friends. (n.d.). Star Lights Glow. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/star-lights-glow/ (accessed 1 January 2027).
-[143] Bass Ben & Friends. (n.d.). The Farmer's in the Dell. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/the-farmers-in-the-dell/ (accessed 1 January 2027).
-[144] Bass Ben & Friends. (n.d.). Hey Diddle Diddle. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/hey-diddle-diddle/ (accessed 1 January 2027).
+[142] Bass Ben & Friends. (n.d.). Star Lights Glow. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/star-lights-glow/ (accessed 2 January 2027).
+[143] Bass Ben & Friends. (n.d.). The Farmer's in the Dell. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/the-farmers-in-the-dell/ (accessed 2 January 2027).
+[144] Bass Ben & Friends. (n.d.). Hey Diddle Diddle. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/hey-diddle-diddle/ (accessed 2 January 2027).
 
 [145] Pennsylvania State University. (n.d.). *STAT 506: Lesson 6 Part A: Stratified Sampling*, Allocation in Stratified Random Sampling. https://online.stat.psu.edu/stat506/Lesson06 (accessed 1 January 2027; search excerpt).
 
@@ -741,6 +741,28 @@ All numeric results are linked to the public research implementation and CI arti
 [166] Baddeley, A. D. (1966). The influence of acoustic and semantic similarity on long-term memory for word sequences. *Quarterly Journal of Experimental Psychology*, 18(4), 302–309. https://doi.org/10.1080/14640746608400047 (publisher abstract excerpt and PubMed metadata accessed 1 January 2027).
 [167] Kowialiewski, B., Krasnoff, J., Mizrak, E., & Oberauer, K. (2023). Verbal working memory encodes phonological and semantic information differently. *Cognition*, article 105364. https://doi.org/10.1016/j.cognition.2022.105364 (PubMed abstract excerpt and publisher metadata accessed 1 January 2027).
 [168] Carnegie Mellon University. (n.d.). *The CMU Pronouncing Dictionary*. https://www.speech.cs.cmu.edu/cgi-bin/cmudict (official documentation search excerpt accessed 1 January 2027; inherited packaged dictionary cmudict 1.1.3).
+
+[169] Bass Ben & Friends. (n.d.). *Can I Have a Snack?*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/can-i-have-a-snack/ (accessed 2 January 2027; official song-family page and track list).
+
+[170] Bass Ben & Friends. (n.d.). *Pop Goes the Weasel*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/pop-goes-the-weasel/ (accessed 2 January 2027; official song-family page and track list).
+
+[171] Bass Ben & Friends. (n.d.). *Humpty Dumpty*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/humpty-dumpty/ (accessed 2 January 2027; official song-family page and track list).
+
+[172] Bass Ben & Friends. (n.d.). *Five Little Speckled Frogs*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/five-little-speckled-frogs/ (accessed 2 January 2027; official song-family page and track list).
+
+[173] Bass Ben & Friends. (n.d.). *Twinkle Twinkle Yellow Car*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/twinkle-twinkle-yellow-car/ (accessed 2 January 2027; official song-family page and track list).
+
+[174] Bass Ben & Friends. (n.d.). *Jack and Jill*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/jack-and-jill/ (accessed 2 January 2027; official song-family page and track list).
+
+[175] Bass Ben & Friends. (n.d.). *Coming Round the Mountain*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/coming-round-the-mountain/ (accessed 2 January 2027; official song-family page and track list).
+
+[176] Bass Ben & Friends. (n.d.). *Five Silly Snakes*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/five-silly-snakes/ (accessed 2 January 2027; official song-family page and track list).
+
+[177] Bass Ben & Friends. (n.d.). *Ding Dong Merrily on High*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/ding-dong-merrily-on-high/ (accessed 2 January 2027; official song-family page and track list).
+
+[178] Bass Ben & Friends. (n.d.). *Jingle Bells*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/jingle-bells/ (accessed 2 January 2027; official song-family page and track list).
+
+[179] Bass Ben & Friends. (n.d.). *Silent Night*. Kieran Simkin's Portfolio. https://kieransimkin.co.uk/bass-ben/silent-night/ (accessed 2 January 2027; official song-family page and track list).
 
 Model artifacts: sentence-transformers/all-MiniLM-L6-v2 revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 and Xenova/distilbert-base-uncased revision 395d67c8125b32d0ff69f3889b7fbeb51105da75. Exact ONNX and tokenizer digests and package versions appear in the exported research manifests. See repository source attribution for CMUdict, wordfreq, WordNet, VerbNet and Lancaster licensing.
 
@@ -2462,4 +2484,8 @@ At the zero-loss shift, mean identification widths at 96 cohorts were 41.67 pp (
 The deterministic feasibility envelope also shows that, for a realized observed contrast of zero and a hypothetical 10-point margin, the optimistic symmetric missingness ceiling under the mixture is 0.997% at 48 cohorts and 5.590% at 96 cohorts. For a realized observed contrast of -5 points it is infeasible at 48 cohorts and 0.621% at 96 cohorts. These are necessary best-case thresholds under equal cohort lower endpoints, not recommended targets or simulated power. Together the results motivate prospective response-completion measures and independent statistical review rather than additional unselected simulation grids. No method, margin, sample size or human-study design is approved.
 
 **Matched ablation of capacity-aware candidate ranking (1 January 2027).** To isolate the effect of the insertion-ranking heuristic, compare a pair-only control with a four-dimensional treatment on identical lexical inputs. Both arms retain the same four-dimensional described-actor capacity guard for initial portfolio scoring and every live exchange acceptance; only the sweep-start candidate-ranking signal differs. The control ranks by the two pair insertion gains, while the treatment ranks by both pair and both actor-triple gains. Candidate cap, global check budget, full mass-evaluation budget, sweep limit, lexical screen, occupied-role constraints, substitution policy, refill and compiler qualification are held fixed. The CI workflow builds both palettes from the same checksum-verified evidence, manifest, frozen genome, role and scene policies, opening inputs and WordNet release, then qualifies both under exact and near-phone policies. A post-census verifier requires matching input fingerprints, baseline vocabulary hashes, baseline role requirements, initial portfolio ordering and baseline capacity masses before producing the comparison. It reports candidate checks, mass evaluations and refusals, selected proxy masses, palette size, resource use and final 256-/264-bit schedules. The two pair and two actor-triple masses remain pre-grounding Cartesian proxies, not compiled semantic capacity or human memorability. Results are pending hosted qualification; no causal ranking benefit is claimed yet.
+
+**Official catalogue snapshot and source-derived motif expansion (2 January 2027).** A bounded crawl of the current Bass Ben & Friends landing page [139] and all 15 linked song-family pages [140,142–144,169–179] records 11 Nursery Ch00ns pages and four Winter tunes pages. The linked pages expose 50 and 24 track rows respectively (74 in total); these are page-level mix/companion entries, not deduplicated compositions and not comparable to the earlier 68 visible-record or 32 selected-lead counts. The [versioned catalogue snapshot and source register](glimmerfable-official-catalogue-audit-2027-01-02.md) preserve the exact query, scope, page counts and limitations. The separate motif-candidate pack records 121 distinct subject phrases, 76 action forms and 34 place leads; all remain pending lexical, pronunciation, semantic-confusability and contextual review. Nursery-rhyme guests and ambiguous locations are not promoted to the core cast or canonical settings. The v2 inventory preserves ten identified characters and eight setting leads but remains incomplete. Existing sampled branching witnesses cover all ten characters and eight settings; the exact schedule remains 24/25 words for the 32/33-byte comparison, so the 21/22-word target is still unmet. Figure R231 reports the per-page track-row distribution. No frozen codec or genome identity, checksum rule, or existing qualification control changes.
+
+![Figure R231. Current public Bass Ben catalogue snapshot: 15 linked song-family pages and 74 mix-level track rows.](figures/glimmerfable-official-catalogue-snapshot.svg)
 
