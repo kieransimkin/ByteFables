@@ -11,11 +11,12 @@
     "runStatus": "complete",
     "storage": "Bass Ben & Friends Media Pack / Creative Dossier - 2027-01-02 / KeywordMoves Sweep - 2027-01-02",
     "reportSha256": null,
-    "planSha256": "recorded in validated-plan.json; value not present in the report copy",
+    "planSha256": null,
     "collectionMethod": "48 explicit bounded native source tasks; UTF-8 per-task journal recovery; no automatic provider retries, pagination or fallback",
     "privacy": "The dossier text and literal phrase extraction remained local. No private dossier text, child names, credentials or paid API calls were sent to providers. Do not commit dossier-reference-text.txt or literal-dossier-keywords.json.",
     "rawExportsImported": false,
-    "rawExportTransferNote": "The report enumerates the original media-pack exports, but those raw files were not present in the accessible repository or Library at integration time. This commit records only report-backed summaries and recommendations; it does not claim to import the 1,506 underlying rows."
+    "rawExportTransferNote": "The report enumerates the original media-pack exports, but those raw files were not present in the accessible repository or Library at integration time. This commit records only report-backed summaries and recommendations; it does not claim to import the 1,506 underlying rows.",
+    "planSha256Availability": "The exact digest is recorded in the local validated-plan.json export; it was not present in the accessible report copy."
   },
   "separation": {
     "seoTargetResearch": {
