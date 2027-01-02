@@ -33,14 +33,14 @@ test('archived held-out panel reconciles all 2,048 trials and candidate censuses
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['16'].outcomes,{'correct-repair':470,'payload-ambiguous':41,budget:1});
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['24'].outcomes,{'correct-repair':512,'payload-ambiguous':0,budget:0});
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['32'].outcomes,{'correct-repair':510,'payload-ambiguous':0,budget:2});
- assert.deepEqual(r.heldoutPanel.byPositionInformation['known-position'].outcomes,{'correct-direct':0,'correct-repair':821,'wrong-direct':0,'wrong-repair':0,'payload-ambiguous':203,budget:0,'no-valid-payload':0,invalid:0});
- assert.deepEqual(r.heldoutPanel.byPositionInformation['unknown-position'].outcomes,{'correct-direct':0,'correct-repair':799,'wrong-direct':0,'wrong-repair':0,'payload-ambiguous':220,budget:5,'no-valid-payload':0,invalid:0});
+ assert.deepEqual(r.heldoutPanel.byPositionInformation['known-position'].outcomes,{'correct-repair':821,'payload-ambiguous':203,budget:0});
+ assert.deepEqual(r.heldoutPanel.byPositionInformation['unknown-position'].outcomes,{'correct-repair':799,'payload-ambiguous':220,budget:5});
 });
 
 test('per-size outcomes and candidate records remain distinct',()=>{
  const r=compareArchived();
- assert.deepEqual(r.heldoutPanel.byPayloadBytes['32'].outcomes,{'correct-direct':0,'correct-repair':736,'wrong-direct':0,'wrong-repair':0,'payload-ambiguous':284,budget:4,'no-valid-payload':0,invalid:0});
- assert.deepEqual(r.heldoutPanel.byPayloadBytes['33'].outcomes,{'correct-direct':0,'correct-repair':884,'wrong-direct':0,'wrong-repair':0,'payload-ambiguous':139,budget:1,'no-valid-payload':0,invalid:0});
+ assert.deepEqual(r.heldoutPanel.byPayloadBytes['32'].outcomes,{'correct-repair':736,'payload-ambiguous':284,budget:4});
+ assert.deepEqual(r.heldoutPanel.byPayloadBytes['33'].outcomes,{'correct-repair':884,'payload-ambiguous':139,budget:1});
  assert.ok(r.records.every(x=>x.heldoutKnownErasure.cases===32&&x.heldoutUnknownErasure.cases===32));
  assert.ok(r.records.every(x=>x.heldoutKnownCorrect+x.heldoutKnownAmbiguous+x.heldoutKnownBudget===32));
  assert.ok(r.records.every(x=>x.heldoutUnknownCorrect+x.heldoutUnknownAmbiguous+x.heldoutUnknownBudget===32));
