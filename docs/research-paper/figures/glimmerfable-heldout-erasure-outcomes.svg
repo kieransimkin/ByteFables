@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+<title id="title">GlimmerFable held-out erasure outcomes by checksum width</title>
+<desc id="desc">Four checksum widths, each with 512 synthetic held-out trials. Eight-bit: 128 correct, 382 ambiguous, 2 budget-censored. Sixteen-bit: 470 correct, 41 ambiguous, 1 budget-censored. Twenty-four-bit: 512 correct. Thirty-two-bit: 510 correct and 2 budget-censored. No wrong repairs were observed.</desc>
+<defs>
+  <pattern id="ambiguous" width="12" height="12" patternUnits="userSpaceOnUse">
+    <rect width="12" height="12" fill="#F0B95B"/>
+    <path d="M-3 12 L12 -3 M3 15 L15 3" stroke="#8B5B18" stroke-width="2" opacity=".65"/>
+  </pattern>
+  <pattern id="budget" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#D98B91"/>
+    <path d="M0 0 L10 10 M10 0 L0 10" stroke="#7F2C37" stroke-width="1.6" opacity=".75"/>
+  </pattern>
+</defs>
+<rect width="1400" height="900" rx="28" fill="#111B2A"/>
+<text x="72" y="76" fill="#F4F7FB" font-family="Arial,sans-serif" font-size="34" font-weight="700">Held-out erasure outcomes by checksum width</text>
+<text x="72" y="116" fill="#B5C3D4" font-family="Arial,sans-serif" font-size="19">2 January 2027 · 512 matched synthetic trials per width · total 2,048</text>
+<text x="72" y="154" fill="#8FA1B7" font-family="Arial,sans-serif" font-size="15">Each width: four grammar arms × two payload sizes × 32 held-out indices × known/unknown position.</text>
+<g font-family="Arial,sans-serif" font-size="16" fill="#DCE5F0">
+  <rect x="250" y="190" width="18" height="18" rx="4" fill="#2F8B75"/><text x="278" y="205">Correct repair</text>
+  <rect x="420" y="190" width="18" height="18" rx="4" fill="url(#ambiguous)"/><text x="448" y="205">Payload ambiguous</text>
+  <rect x="645" y="190" width="18" height="18" rx="4" fill="url(#budget)"/><text x="673" y="205">Budget-censored</text>
+</g>
+<g font-family="Arial,sans-serif">
+  <text x="90" y="290" fill="#F4F7FB" font-size="26" font-weight="700">8-bit</text>
+  <text x="90" y="318" fill="#9FAFC2" font-size="14">25.0% correct</text>
+  <rect x="250" y="252" width="900" height="56" rx="8" fill="#25364A"/>
+  <rect x="250" y="252" width="225" height="56" rx="8" fill="#2F8B75"/>
+  <rect x="475" y="252" width="671.484" height="56" fill="url(#ambiguous)"/>
+  <rect x="1146.484" y="252" width="3.516" height="56" fill="url(#budget)"/>
+  <text x="362" y="288" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">128 (25.0%)</text>
+  <text x="810" y="288" text-anchor="middle" fill="#38270E" font-size="20" font-weight="700">382 (74.6%)</text>
+  <path d="M1148 250 L1180 232 L1200 232" stroke="#E6A1A7" stroke-width="2" fill="none"/>
+  <text x="1210" y="237" fill="#F1B6BC" font-size="16" font-weight="700">2 budget</text>
+
+  <text x="90" y="420" fill="#F4F7FB" font-size="26" font-weight="700">16-bit</text>
+  <text x="90" y="448" fill="#9FAFC2" font-size="14">91.8% correct</text>
+  <rect x="250" y="382" width="900" height="56" rx="8" fill="#25364A"/>
+  <rect x="250" y="382" width="826.172" height="56" rx="8" fill="#2F8B75"/>
+  <rect x="1076.172" y="382" width="72.07" height="56" fill="url(#ambiguous)"/>
+  <rect x="1148.242" y="382" width="1.758" height="56" fill="url(#budget)"/>
+  <text x="663" y="418" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">470 (91.8%)</text>
+  <path d="M1112 380 L1168 362 L1200 362" stroke="#E6C17E" stroke-width="2" fill="none"/>
+  <text x="1210" y="367" fill="#F3CB83" font-size="16" font-weight="700">41 ambiguous</text>
+  <text x="1210" y="390" fill="#F1B6BC" font-size="16">1 budget</text>
+
+  <text x="90" y="550" fill="#F4F7FB" font-size="26" font-weight="700">24-bit</text>
+  <text x="90" y="578" fill="#9FAFC2" font-size="14">100.0% correct</text>
+  <rect x="250" y="512" width="900" height="56" rx="8" fill="#25364A"/>
+  <rect x="250" y="512" width="900" height="56" rx="8" fill="#2F8B75"/>
+  <text x="700" y="548" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">512 (100.0%)</text>
+
+  <text x="90" y="680" fill="#F4F7FB" font-size="26" font-weight="700">32-bit</text>
+  <text x="90" y="708" fill="#9FAFC2" font-size="14">99.6% correct</text>
+  <rect x="250" y="642" width="900" height="56" rx="8" fill="#25364A"/>
+  <rect x="250" y="642" width="896.484" height="56" rx="8" fill="#2F8B75"/>
+  <rect x="1146.484" y="642" width="3.516" height="56" fill="url(#budget)"/>
+  <text x="698" y="678" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700">510 (99.6%)</text>
+  <path d="M1148 640 L1180 622 L1200 622" stroke="#E6A1A7" stroke-width="2" fill="none"/>
+  <text x="1210" y="627" fill="#F1B6BC" font-size="16" font-weight="700">2 budget</text>
+</g>
+<g stroke="#6D7F95" stroke-width="1" opacity=".6">
+  <path d="M250 738 V750 M475 738 V750 M700 738 V750 M925 738 V750 M1150 738 V750"/>
+  <path d="M250 746 H1150"/>
+</g>
+<g fill="#9FAFC2" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">
+  <text x="250" y="774">0%</text><text x="475" y="774">25%</text><text x="700" y="774">50%</text><text x="925" y="774">75%</text><text x="1150" y="774">100%</text>
+</g>
+<rect x="72" y="812" width="1256" height="56" rx="12" fill="#1D2C40" stroke="#344A64"/>
+<text x="100" y="846" fill="#D5E0EC" font-family="Arial,sans-serif" font-size="16">Budget = exact census exceeded 100,000 candidates (lower bound 100,001), not a wrong repair. No wrong repairs were observed.</text>
+<text x="72" y="892" fill="#8294AA" font-family="Arial,sans-serif" font-size="13">Synthetic finite panel only. A 100% result describes these 512 fixtures, not a universal recovery guarantee or human-recall rate.</text>
+</svg>
