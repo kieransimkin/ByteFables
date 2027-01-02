@@ -33,6 +33,14 @@ test('archived held-out panel reconciles all 2,048 trials and candidate censuses
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['16'].outcomes,{'correct-repair':470,'payload-ambiguous':41,budget:1});
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['24'].outcomes,{'correct-repair':512,'payload-ambiguous':0,budget:0});
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['32'].outcomes,{'correct-repair':510,'payload-ambiguous':0,budget:2});
+ assert.equal(r.heldoutPanel.byChecksumWidth['8'].examinedCandidates,7984171);
+ assert.equal(r.heldoutPanel.byChecksumWidth['16'].examinedCandidates,6705693);
+ assert.equal(r.heldoutPanel.byChecksumWidth['24'].examinedCandidates,7033487);
+ assert.equal(r.heldoutPanel.byChecksumWidth['32'].examinedCandidates,8014632);
+ assert.equal(r.heldoutPanel.byChecksumWidth['8'].canonicalCandidateComparisons,132410);
+ assert.equal(r.heldoutPanel.byChecksumWidth['16'].canonicalCandidateComparisons,189063);
+ assert.equal(r.heldoutPanel.byChecksumWidth['24'].canonicalCandidateComparisons,301967);
+ assert.equal(r.heldoutPanel.byChecksumWidth['32'].canonicalCandidateComparisons,221848);
  assert.deepEqual(r.heldoutPanel.byPositionInformation['known-position'].outcomes,{'correct-repair':821,'payload-ambiguous':203,budget:0});
  assert.deepEqual(r.heldoutPanel.byPositionInformation['unknown-position'].outcomes,{'correct-repair':799,'payload-ambiguous':220,budget:5});
 });
