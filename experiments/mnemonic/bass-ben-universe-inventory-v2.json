@@ -513,7 +513,7 @@
     "Resolve all established and supporting characters, roles, relationships, goals and scene compatibility; keep nursery-rhyme guests and editorial additions outside the core roster unless separately confirmed.",
     "Review the eight existing setting leads and distinguish canonical settings from source-derived place leads such as City Road, Eagle, cobbler's bench, hill and mountain.",
     "Run lexical all-sense, morphology, pronunciation, homophone, near-pronunciation, semantic-confusability and contextual interchangeability screening on the v2 motif candidates before grammar integration.",
-    "Independently qualify reachable character and setting coverage in emitted languages at both target payload widths; current samples cover 10/10 characters and 8/8 settings, but the measured exact schedule remains 24/25 words rather than the 21/22-word target.",
+    "Independently qualify full-language character and setting reachability in the complete compiled story automaton at both target payload widths. The current receipt's openingCoverage value of nine counts eight setting branches plus one character-first branch; it is not proof of ten-character/eight-setting reachability, and character-first openings have no assigned setting in that audit. The measured exact schedule remains 24/25 words rather than the 21/22-word target.",
     "Measure exact word counts, recovery, grammar ambiguity, narrative coherence, resource size, latency and human memorability separately; no source inventory or surface witness alone qualifies a final model."
   ]
 }
