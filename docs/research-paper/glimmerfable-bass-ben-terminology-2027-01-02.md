@@ -97,7 +97,7 @@ Important boundaries:
 | Wob | Pronounced as spelled. | owner-confirmed |
 | Flava | Pronounced like British non-rhotic flavour; the final R is almost silent. | owner-confirmed |
 
-These cues must be applied before homophone and near-homophone exclusion. In particular, Kandi/candy is an intentional homophonic relationship in the character name; it must not be mistaken for two distinct sound choices. Ginge and Flava retain their owner-specified British pronunciations. Wob is pronounced as spelled.
+These cues must be applied before homophone and near-homophone exclusion. In particular, Kandi/candy is an intentional homophonic relationship in the character name; it must not be mistaken for two distinct sound choices. Ginge and Flava retain their owner-specified British pronunciations. Wob is pronounced as spelled. The existing [owner-pronunciation pack](../../experiments/mnemonic/bass-ben-alias-pronunciations-v1.json) remains the authoritative machine-readable ARPAbet transcription used by the lexical pipeline; this glossary repeats readable cues and does not replace those phoneme sequences.
 
 ## Genre and cultural distinctions
 
