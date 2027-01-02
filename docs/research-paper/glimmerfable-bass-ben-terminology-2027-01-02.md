@@ -17,7 +17,7 @@ The 20-track Nursery Ch00ns album count is an album-level unit. It must not be c
 
 ## Terminology inventory
 
-The following entries preserve the dossier's distinctions. The status field records whether an entry is dossier-described, creator-confirmed, or contextual; **none is yet admitted as an independent GlimmerFable encoding choice**.
+The following entries preserve the dossier's distinctions. The status field records whether an entry is dossier-described, creator-confirmed, or contextual; **none is yet admitted as an independent GlimmerFable encoding choice**. The isolated audit script checks each term's surface tokens against the pinned frequency/phonology evidence and WordNet 3.0, and attaches the existing owner-pronunciation pack. Its report is a preliminary evidence gate only; contextual meaning and interchangeability remain for review.
 
 | Term | Typed category | Meaning in source | Bass Ben connection | Evidence class |
 |---|---|---|---|---|
