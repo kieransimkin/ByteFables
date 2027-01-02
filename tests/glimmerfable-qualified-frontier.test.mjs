@@ -12,7 +12,7 @@ test('non-dominance preserves tradeoffs and ties; removes dominated rows',()=>{
 
 test('evidence accounting separates ambiguity, budget and wrong payloads',()=>{
  const rows=['correct-repair','correct-direct','payload-ambiguous','budget','wrong-repair','wrong-direct','invalid','no-valid-payload'].map(outcome=>({outcome}));
- const r=tally(rows,8);assert.equal(r.correct,2);assert.equal(r.wrong,undefined);assert.equal(r.outcomes.budget,1);
+ const r=tally(rows,8);assert.equal(r.correct,2);assert.equal(r.wrong,2);assert.equal(r.outcomes.budget,1);
  assert.throws(()=>tally(rows,9));assert.throws(()=>tally([{outcome:'unknown'}],1));
 });
 
@@ -33,14 +33,14 @@ test('archived held-out panel reconciles all 2,048 trials and candidate censuses
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['16'].outcomes,{'correct-repair':470,'payload-ambiguous':41,budget:1});
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['24'].outcomes,{'correct-repair':512,'payload-ambiguous':0,budget:0});
  assert.deepEqual(r.heldoutPanel.byChecksumWidth['32'].outcomes,{'correct-repair':510,'payload-ambiguous':0,budget:2});
- assert.deepEqual(r.heldoutPanel.byPositionInformation['known-position'].outcomes,{'correct-repair':691,'payload-ambiguous':307,budget:0});
- assert.deepEqual(r.heldoutPanel.byPositionInformation['unknown-position'].outcomes,{'correct-repair':929,'payload-ambiguous':116,budget:5});
+ assert.deepEqual(r.heldoutPanel.byPositionInformation['known-position'].outcomes,{'correct-direct':0,'correct-repair':821,'wrong-direct':0,'wrong-repair':0,'payload-ambiguous':203,budget:0,'no-valid-payload':0,invalid:0});
+ assert.deepEqual(r.heldoutPanel.byPositionInformation['unknown-position'].outcomes,{'correct-direct':0,'correct-repair':799,'wrong-direct':0,'wrong-repair':0,'payload-ambiguous':220,budget:5,'no-valid-payload':0,invalid:0});
 });
 
 test('per-size outcomes and candidate records remain distinct',()=>{
  const r=compareArchived();
- assert.deepEqual(r.heldoutPanel.byPayloadBytes['32'].outcomes,{'correct-repair':736,'payload-ambiguous':280,'budget':8});
- assert.deepEqual(r.heldoutPanel.byPayloadBytes['33'].outcomes,{'correct-repair':884,'payload-ambiguous':143,'budget':-3});
+ assert.deepEqual(r.heldoutPanel.byPayloadBytes['32'].outcomes,{'correct-direct':0,'correct-repair':736,'wrong-direct':0,'wrong-repair':0,'payload-ambiguous':284,budget:4,'no-valid-payload':0,invalid:0});
+ assert.deepEqual(r.heldoutPanel.byPayloadBytes['33'].outcomes,{'correct-direct':0,'correct-repair':884,'wrong-direct':0,'wrong-repair':0,'payload-ambiguous':139,budget:1,'no-valid-payload':0,invalid:0});
  assert.ok(r.records.every(x=>x.heldoutKnownErasure.cases===32&&x.heldoutUnknownErasure.cases===32));
  assert.ok(r.records.every(x=>x.heldoutKnownCorrect+x.heldoutKnownAmbiguous+x.heldoutKnownBudget===32));
  assert.ok(r.records.every(x=>x.heldoutUnknownCorrect+x.heldoutUnknownAmbiguous+x.heldoutUnknownBudget===32));
@@ -48,5 +48,6 @@ test('per-size outcomes and candidate records remain distinct',()=>{
  assert.equal(r.selectedModel,null);
  assert.equal(r.finalModelEligible,false);
  assert.equal(r.humanMemorabilityMeasured,false);
- assert.deepEqual(r.baselineFrontiers,r.provenance.baseline.rawSchema==='BFL-glimmerfable-qualified-frontier/1'?r.baselineFrontiers:null);
+ assert.ok(r.baselineFrontiers[32]&&r.baselineFrontiers[33]);
+ assert.ok(r.frontiers[32]&&r.frontiers[33]);
 });
