@@ -6,6 +6,7 @@ const root=new URL('../experiments/mnemonic/',import.meta.url);
 const catalogue=JSON.parse(readFileSync(new URL('bass-ben-official-catalogue-v2.json',root),'utf8'));
 const motifs=JSON.parse(readFileSync(new URL('bass-ben-catalogue-motif-candidates-v2.json',root),'utf8'));
 const inventory=JSON.parse(readFileSync(new URL('bass-ben-universe-inventory-v2.json',root),'utf8'));
+const terminology=JSON.parse(readFileSync(new URL('bass-ben-terminology-v1.json',root),'utf8'));
 
 test('current official catalogue snapshot accounts for all linked song-family pages and track rows',()=>{
  assert.equal(catalogue.schema,'BFL-bass-ben-official-catalogue/2');
@@ -71,6 +72,9 @@ test('v2 universe inventory preserves the ten-character and eight-setting roster
  assert.equal(inventory.currentCatalogueSnapshot.summary.songFamilyPages,15);
  assert.equal(inventory.currentCatalogueSnapshot.path,'experiments/mnemonic/bass-ben-official-catalogue-v2.json');
  assert.equal(inventory.motifCandidatePack,'experiments/mnemonic/bass-ben-catalogue-motif-candidates-v2.json');
+ assert.equal(inventory.terminologyCorpus,'experiments/mnemonic/bass-ben-terminology-v1.json');
+ assert.equal(terminology.schema,'BFL-bass-ben-terminology/1');
+ assert.equal(terminology.terminology.length,41);
  assert.ok(inventory.openGaps.some(x=>x.includes('24/25 words')));
  assert.ok(inventory.openGaps.some(x=>x.includes('21/22-word target')));
 });
